@@ -2536,6 +2536,7 @@ t[96550]={o="Use the Embroidered Scabbard to speak with the war veteran and hear
 t[96558]={o="Recover the Battle Cache buried on Mount Hyjal."}
 t[96559]={o="Locate Fenwick Togglespring's Pilot Survival Kit."}
 t[96561]={o="Find the fishing pond near the destroyed Alliance lumbermill in the Cradle of Tranquility."}
+t[96601]={o="Find something special and return to your befriended chicken. When you find it, /cheer at it before trying to give it what you have found."}
 t[96603]={o="Bring 10 Motes of Unstable Magic to Archmage Celindra in Dalaran."}
 t[96604]={o="Sit near Brakk's Basic Campfire and wait until you receive the Boosted Rest buff."}
 t[96605]={o="Sit near Kaga's Basic Campfire and wait until you receive the Boosted Rest buff."}
@@ -2920,6 +2921,7 @@ t[98575]={o="Read the Tainted Tablet and speak to Nartok inside the Den in the V
 t[98576]={o="Read the Glyphic Parchment and speak with Mai'ah near the entrance to the Den in the Valley of Trials."}
 t[98581]={o="Read the Archaic Rune and speak to Teo Hammerstorm in Anvilmar."}
 t[98601]={o="Read the Consecrated Scroll and speak to Aramis Hammerhand in the church in Deathknell."}
+t[98685]={o="Bring a Libram of Binding, 1 Pristine Black Diamond, 2 Large Brilliant Shards, and 1 Arcane Crystal to Lorekeeper Lydros in Dire Maul to receive an Arcanum of Binding."}
 t[98731]={o="Speak to Dendrite."}
 t[98738]={o="Speak to Dendrite."}
 t[98739]={o="Speak to Dendrite."}

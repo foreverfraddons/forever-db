@@ -1605,6 +1605,7 @@ t[8415]={d="Kommandant Ashlam Ehrenschlag sucht nach einem Paladin Eurer Reinhei
 t[84150]={o="Sammelt 15 Blutproben aus Winterspring und bringt sie zusammen mit 20 Gold und einem Paar Armschienen des Lichts zu Deliana in Ironforge."}
 t[84151]={o="Sammelt 15 Blutproben aus Winterspring und bringt sie zusammen mit 20 Gold und einem Paar Armschienen des Gläubigen zu Deliana in Ironforge."}
 t[84152]={o="Sammelt 15 Blutproben aus Winterspring und bringt sie zusammen mit 20 Gold und einem Paar Armschienen der Schattenkunst zu Deliana in Ironforge."}
+t[84153]={o="Sammelt 15 Blutproben aus Winterspring und bringt sie zusammen mit 20 Gold und einem Paar Armschienen der Furcht zu Deliana in Ironforge."}
 t[84154]={o="Sammelt 15 Blutproben aus Winterspring und bringt sie zusammen mit 20 Gold und einem Paar Armschienen der Ehre zu Deliana in Ironforge."}
 t[84155]={o="Sammelt 15 Giftproben aus Silithus und bringt sie zusammen mit 20 Gold und einem Paar Armschienen des Wildherzens zu Mokvar in Orgrimmar zurück."}
 t[84156]={o="Sammelt 15 Giftproben aus Silithus und bringt sie zusammen mit 20 Gold und einem Paar Bestienjägerbindungen zu Mokvar in Orgrimmar zurück."}
@@ -1616,20 +1617,27 @@ t[84160]={o="Sammelt 15 Giftproben aus Silithus und bringt sie zusammen mit 20 G
 t[84161]={o="Sammelt 15 Giftproben aus Silithus und bringt sie zusammen mit 20 Gold und einem Paar Armschienen der Furcht zu Mokvar in Orgrimmar zurück."}
 t[84162]={o="Sammelt 15 Giftproben aus Silithus und bringt es zusammen mit 20 Gold und einem Paar Armschienen der Ehre zu Mokvar in Orgrimmar zurück."}
 t[84163]={o="Bringt Deliana in Ironforge einen Gürtel des Wildherzens und ein Paar Handschuhe des Wildherzens."}
+t[84164]={o="Bringt Deliana in Ironforge einen Bestienjägergürtel und ein Paar Bestienjägerhandschuhe."}
 t[84165]={o="Bringt Deliana in Ironforge einen Gürtel des Magisters und ein Paar Handschuhe des Magisters."}
 t[84166]={o="Bringt Deliana in Ironforge einen Gürtel des Lichts und ein Paar Stulpen des Lichts."}
 t[84167]={o="Bringt Deliana in Ironforge einen Gürtel des Gläubigen und ein Paar Handschuhe des Gläubigen."}
 t[84168]={o="Bringt Deliana in Ironforge einen Gürtel der Schattenkunst und ein Paar Handschuhe der Schattenkunst."}
 t[8417]={d="In den Verwüsteten Landen gibt es einen geplagten Geist, der einst ein großer Held der Horde war. Die Ehre eines Kriegers stirbt nicht mit seinem Körper und es würde für Euch von Wert sein mit ihm zu sprechen.",o="Sprecht mit dem gefallenen Helden der Horde am Eingang zu den verwüsteten Landen."}
+t[84170]={o="Bringt Deliana in Ironforge einen Gürtel der Ehre und ein Paar Stulpen der Ehre."}
 t[84171]={o="Bringt Mokvar in Orgrimmar einen Gürtel des Wildherzens und ein Paar Handschuhe des Wildherzens."}
+t[84172]={o="Bringt Mokvar in Orgrimmar einen Bestienjägergürtel und ein Paar Bestienjägerhandschuhe."}
 t[84173]={o="Bringt Mokvar in Orgrimmar einen Gürtel des Magisters und ein Paar Handschuhe des Magisters."}
+t[84175]={o="Bringt Mokvar in Orgrimmar einen Gürtel der Schattenkunst und ein Paar Handschuhe der Schattenkunst."}
 t[84176]={o="Bringt Mokvar in Orgrimmar eine Kordel der Elemente und ein Paar Stulpen der Elemente."}
+t[84177]={o="Bringt Mokvar in Orgrimmar einen Gürtel der Furcht und ein Paar Wickeltücher der Furcht."}
 t[84178]={o="Bringt Mokvar in Orgrimmar einen Gürtel der Ehre und ein Paar Stulpen der Ehre."}
 t[84179]={o="Kehrt mit einem Paar Stiefel des Wildherzens, einem Kilt des Wildherzens und einer Schiftung des Wildherzens zu Deliana in Ironforge zurück."}
 t[8418]={d="Jetzt müssen wir die gereinigten Geißelsteine kombinieren und eine Waffe herstellen, die die Reihen der Untoten erschüttert. Das ist keine einfache Aufgabe, $n. Nur die Trolle des Versunkenen Tempels besitzen diese Art seltener Magie, die fähig ist, das Böse von etwas gegen sich selbst zu richten.$b$bIm Tempel sind die Trolle bekannt als Schlitzer, Mijan, Zolo, Hukku, Zul'lor und Loro. Verspürt keine Reue für ihre verderbten Seelen... sie sind nicht frei von Bösem.",o="Bringt die Voodoofedern zu Ashlam Valorfist."}
 t[84181]={o="Kehrt mit einem Paar Stiefel des Magisters, Gamaschen des Magisters und einem Mantel des Magisters zu Deliana in Ironforge zurück."}
 t[84182]={o="Kehrt mit einem Paar Stiefel des Lichts, Beinplatten des Lichts, und einer Schiftung des Lichts zu Deliana in Ironforge zurück."}
+t[84187]={o="Kehrt mit einem Paar Stiefel des Wildherzens, einem Kilt des Wildherzens und einer Schiftung des Wildherzens zu Mokvar in Orgrimmar zurück."}
 t[8419]={d="$n, ein Wichtel im Teufelswald namens Impsy hat nach Euch verlangt. Seine Bitte ist etwas merkwürdig, da er möchte, dass Ihr ihm ein Stück Teufelsstoff als Zeichen des guten Willens bringt. Bedenkt man die Macht, die Ihr bereits als Hexenmeister besitzt, kann ich nur vermuten, dass Ihr wisst, dass die Satyrn des Teufelswalds diesen Teufelsstoff bei sich tragen.$b$bIhr findet Impsy nördlich der Blutgiftfälle, von denen ich hörte, dass sie um diese Jahreszeit recht schön sein sollen.",o="Bringt ein Stück Teufelsstoff zu Impsy im Teufelswald."}
+t[84194]={o="Kehrt mit einem Paar Stiefel der Ehre, Beinplatten der Ehre und einer Schiftung der Ehre zu Mokvar in Orgrimmar zurück."}
 t[84198]={o="Gebt Deliana Euren Helm des Lichts und Eure Brustplatte des Lichts."}
 t[842]={d="Bringt diesen unterzeichneten Anwerbungsbrief nach Crossroads.$B$BSergra Darkthorn, verflucht sei sie, hat dort das Kommando. Sie ist eine grässliche Schamanin, die Euch erst schwindelig redet, bevor Sie Euch etwas Nützliches tun lässt. Thrall ist davon überzeugt, dass sie etwas ganz Besonderes ist, aber ich bin mir da nicht so sicher.$B$BMacht Euch selbst ein Bild davon, Jungspund ...",o="Folgt der Straße von Kargals fernem Farwatch-Außenposten nach Westen. Wendet Euch bei der Einmündung nach links und folgt dann der Straße in südliche Richtung. Sucht Sergra Darkthorn an der Kreuzung zweier Straßen in Crossroads auf."}
 t[8420]={d="Vielleicht klingt es ja etwas komisch bei einem Wichtel, aber ich würde gerne meinen eigenen Begleiter haben. Das hätte ich wirklich gerne. Es ist nicht gerecht, dass Niby mich hat und ich niemanden!$b$bEs braucht ja gar nicht lebendig zu sein. Ich bräuchte etwas, um mit der Anfertigung beginnen zu können, zum Beispiel etwas Teufelsstoff. Die Satyrn hier im Teufelswald haben manchmal Teufelsstoff, Ihr müsstet also nur genug von ihnen töten, um welchen zu finden. Das hört sich doch gut an, oder?",o="Bringt ein Stück Teufelsstoff zu Impsy im Teufelswald."}
@@ -2101,10 +2109,10 @@ t[8979]={d="Ich denke, ich bin dem Grund für das merkwürdige Verhalten auf die
 t[898]={d="Endlich! Jemand rettet mich!$b$bIch kann es nicht glauben, dass Ihr an den Wachen vorbeigekommen seid. Diese Fanatiker aus Theramore müssen verrückt sein. Sie haben unser Schiff versenkt und mich, den einzigen Überlebenden, eingesperrt. Sie nannten mich ihren Feind und eine Gefahr für die Allianz.$b$bIch! Eine Gefahr für diesen Riesenschwindel, den sie Allianz nennen? Ich war Decksmann auf einem Fuseltransporter zwischen Ratchet und Booty Bay.$b$bGenug geredet. Helft Ihr mir, zurückzukommen nach Ratchet, ja? Lasst es mich wissen, wenn Ihr bereit seid, hier auszubrechen.",o="Begleitet Gilthares Firebough sicher zurück zu Kapitän Brightsun in Ratchet."}
 t[8980]={d="Das ist in der Tat unerwartet. Es sieht ganz so aus, als ob Fenstad doch noch auf etwas gestoßen sein könnte. Ich habe Spuren von Substanzen gefunden, die in Gedanken beinflussenden Tränken Verwendung finden.$b$bEs ist nicht ungewöhnlich, dass man in Parfüm derartige Spuren auffindet, allerdings sind einige der Zutaten, die ich in den Düften finden konnte, doch recht... merkwürdig. Es handelt sich hierbei um Alchemiekünste, die nur den Erfahrensten vorbehalten sind, so wie die Mitglieder der Königlichen Apothekervereinigung.",o="Kehrt zu Fenstad Argyle außerhalb der Bank von Undercity zurück."}
 t[8982]={d="Wir müssen unbedingt herausfinden, wer der Lieferant ist. Ich habe sie erst kürzlich dabei beobachtet, wie sie einen Parfümflakon in ihrem Bündel verstaute. Sie sagte mir, dass sie es von Norman, dem Gastwirt, erworben hat.",o="Sprecht mit Gastwirt Norman in Undercity."}
-t[8983]={d="Ist etwas nicht in Ordnung mit meiner Ware? Nun, ich habe noch nie so viele Leute gesehen, die so sehr nach einer Sache verlangt haben.$b$bIch habe meine Bestände von einer Händlerin namens Mara Rennick. Sie ist neu in der Stadt.$b$bSie erwähnte, dass sie noch einige Waren beim Schneider im Magieviertel abzuliefern hätte.",o="Sprecht mit Mara Rennick bei der Schneiderei im Magierviertel von Undercity."}
-t[8984]={d="Hört mal, die Taten eines abtrünnigen Apothekers sind nicht mein Problem. Sollte er tatsächlich unsere Sache untergraben, werde ich die Erste sein, die Euch die richtige Richtung weist.$B$BSollte er unschuldig sein, wird er nichts zu verbergen haben, oder?$B$BIch habe meine Ware beim Apotheker Staffron Lerent erworben. Er arbeitet im Vorgebirge des Hügellands, irgendwo hinter dem Rabenholdtanwesen. Ehrlich gesagt, kam er mir etwas komisch vor.",o="Findet Apotheker Staffron Lerent hinter dem Ravenholdt-Anwesen im Vorgebirge von Hillsbrad."}
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["qtext"]
+t[8983]={d="Ist etwas nicht in Ordnung mit meiner Ware? Nun, ich habe noch nie so viele Leute gesehen, die so sehr nach einer Sache verlangt haben.$b$bIch habe meine Bestände von einer Händlerin namens Mara Rennick. Sie ist neu in der Stadt.$b$bSie erwähnte, dass sie noch einige Waren beim Schneider im Magieviertel abzuliefern hätte.",o="Sprecht mit Mara Rennick bei der Schneiderei im Magierviertel von Undercity."}
+t[8984]={d="Hört mal, die Taten eines abtrünnigen Apothekers sind nicht mein Problem. Sollte er tatsächlich unsere Sache untergraben, werde ich die Erste sein, die Euch die richtige Richtung weist.$B$BSollte er unschuldig sein, wird er nichts zu verbergen haben, oder?$B$BIch habe meine Ware beim Apotheker Staffron Lerent erworben. Er arbeitet im Vorgebirge des Hügellands, irgendwo hinter dem Rabenholdtanwesen. Ehrlich gesagt, kam er mir etwas komisch vor.",o="Findet Apotheker Staffron Lerent hinter dem Ravenholdt-Anwesen im Vorgebirge von Hillsbrad."}
 t[8985]={d="Hört mir gut zu, $C. Jetzt, da wir wissen, wo das letzte Stück des Amuletts zu finden ist, brauchen wir noch ein paar weitere Dinge, die wir in das Räuchergefäß hineingeben müssen. Wir brauchen einen Fokus, der stark genug ist, um den Geist meines verstorbenen Kameraden herbeizurufen.$B$BIsalien, unsere Priesterin, wuchs in Sternenhauch in Winterquell auf. Ihr müsst mir ein Relikt von Sternenhauch von den Frosthagelriesen der Frosthauchschlucht im Süden von Winterquell bringen, die dafür bekannt sind, von Zeit zu Zeit den Norden unsicher zu machen.",o="Bringt Bodley in der Blackrockspitze ein Relikt von Starbreeze."}
 t[8986]={d="Hört mir gut zu, $C. Jetzt, da wir wissen, wo das letzte Stück des Amuletts zu finden ist, brauchen wir noch ein paar weitere Dinge, die wir in das Räuchergefäß hineingeben müssen. Wir brauchen einen Fokus, der stark genug ist, um den Geist meines verstorbenen Kameraden herbeizurufen.$B$BMor Grauhuf, unser bester Druide, hatte viele enge Freunde im Zirkel des Cenarius, von denen einige den Silithiden zum Opfer gefallen sind. Ihr müsst mir einige Druidenüberreste von den Silithiden beschaffen, die den Bau des Regalschwarms im Südosten von Silithus bewohnen.",o="Bringt Bodley im Blackrock einige Druidenüberreste."}
 t[8987]={d="Hört mir gut zu, $C. Jetzt, da wir wissen, wo das letzte Stück des Amuletts zu finden ist, brauchen wir noch ein paar weitere Dinge, die wir in das Räuchergefäß hineingeben müssen. Wir brauchen einen Fokus, der stark genug ist, um den Geist meines verstorbenen Kameraden herbeizurufen.$B$BDie Geschwister, Jarien und Sothos, glaubten fest an die Lehren des Scharlachroten Kreuzzugs. Sie strebten danach, Ritter dieser abscheulichen Organisation zu werden. Geht zu Tyrs Hand, in den Östlichen Pestländern, und beschafft mir ein gleißendes Schwert des Zeloten von den dortigen Prätorianern.",o="Bringt Bodley im Blackrock ein gleißendes Schwert des Zeloten."}
@@ -3356,6 +3364,7 @@ t[96558]={o="Bergt den Kampfvorrat, der auf dem Hyjal vergraben ist."}
 t[96559]={o="Findet das Piloten-Überlebenspaket von Fenwick Togglespring."}
 t[96561]={o="Findet den Fischteich in der Nähe des zerstörten Sägewerks der Allianz in der Wiege der Ruhe."}
 t[966]={d="Eine Gruppe Hexenmeister hat sich in und um den Turm herum niedergelassen. Ich wollte ja schon früher nach Auberdine zurückkehren, um Elissa Bericht zu erstatten, aber ich befürchtete, hier etwas zu verpassen, solange ich fort wäre.$b$bDelgren vermutete, dass sich eine solche Gesellschaft beim Turm versammeln würde, aber er wusste nicht, warum.$b$bEin paar Pergamentfetzen, die die Hexenmeister bei sich führten, sind mir in die Hände gefallen, aber ich brauche noch mehr, um das Rätsel zu lösen. Ich warne Euch jedoch, geht lieber nicht in den Turm hinein, denn die Hexenmeister dort sind noch viel mächtiger!",o="Sammelt 4 abgenutzte Pergamentfetzen für Balthule Shadowstrike in der Nähe des Turms von Althalaxx."}
+t[96601]={o="Beschafft etwas Besonderes und kehrt zu dem Huhn zurück, das sich mit Euch angefreundet hat. Wenn Ihr es gefunden habt, dann benutzt erst /jubeln, ehe Ihr dem Huhn gebt. was Ihr gefunden habt."}
 t[96603]={o="Bringt Erzmagierin Celindra in Dalaran 10 instabile Magiepartikel."}
 t[96604]={o="Setzt Euch an Brakks einfaches Lagerfeuer und wartet, bis Ihr den verbesserten Ruhebonus erhalten habt."}
 t[96605]={o="Setzt Euch an Kagas einfaches Lagerfeuer und wartet, bis Ihr den verbesserten Ruhebonus erhalten habt."}
@@ -3749,7 +3758,7 @@ t[98463]={o="Besucht Nixxrax Fillamug in der Taverne Zum Salzigen Seemann in Boo
 t[98477]={o="Bringt Nuara Tremorhoof 10 instabile Magiepartikel."}
 t[985]={d="Ihr habt Euer Talent im Ausspähen unserer Feinde bereits unter Beweis gestellt, $n. Aber habt Ihr auch das Zeug dazu, sie zu bekämpfen?$B$BNicht alle Abenteurer ziehen ein offenes Gefecht der Kunst der Verstohlenheit und des Ausweichens vor.$B$BWenn Ihr glaubt, der Aufgabe gewachsen zu sein, solltet Ihr Euch das Furbolglager südlich von Auberdine vornehmen. Das stellt momentan die größte Bedrohung für unser Volk dar. Ihr werdet dort ein paar Mitglieder des Schwarzfellstamms finden. Tötet 8 Pfadfinder und 5 Windsprecher und kommt dann zu mir zurück.",o="Tötet 8 Pfadfinder der Schwarzfelle und 5 Windsprecher und kehrt dann zu Terenthis in Auberdine zurück."}
 t[98512]={o="Tötet 10 Auftragsmörder der Al'Aketh im Shen'darhochland."}
-t[98517]={o="Kehrt zu Sessaria Skystride oder Aarnor Galestrike auf der Insel Zephras zurück, um Eure Ausbildung zur Schamanin fortzusetzen. Ihr könnt per Himmelsseglertransport nach Zephras zurückkehren. Er legt vom Himmelsschauerplateau nordwestlich von Thunder Bluff in Mulgore ab."}
+t[98517]={o="Kehrt zu Sessaria Skystride oder Aarnor Galestrike auf der Insel Zephras zurück, um Eure Ausbildung zum Schamanen fortzusetzen. Ihr könnt per Himmelsseglertransport nach Zephras zurückkehren. Er legt vom Himmelsschauerplateau nordwestlich von Thunder Bluff in Mulgore ab."}
 t[98545]={o="Bringt den versiegelten Brief zu Glix Xizzix in Undercity."}
 t[98574]={o="Lest das geheiligte Memorandum und sprecht mit Branstock Khalder in Anvilmar."}
 t[98575]={o="Lest die besudelte Tafel und sprecht mit Nartok im Höhlenbau im Tal der Prüfungen."}
@@ -3821,11 +3830,15 @@ t[99202]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Kar Stormsinger."}
 t[99203]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Genn Fairweather."}
 t[99204]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Kildar."}
 t[99205]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Jartsam."}
+t[99206]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Randal Hunter."}
+t[99207]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Binjy Featherwhistle."}
 t[99208]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Velma Warnam."}
 t[99211]={o="Inspiziert die gepanzerten untoten Schlachtrösser, um Euer episches Reittier zu wählen."}
+t[99213]={o="Inspiziert die gepanzerten Reitpferde, um Euer episches Reittier zu wählen."}
 t[99214]={o="Inspiziert die gepanzerten reitbaren Säbler, um Euer episches Reittier zu wählen."}
 t[99215]={o="Inspiziert die gepanzerten reitbaren Wölfe, um Euer episches Reittier zu wählen."}
 t[99216]={o="Inspiziert die gepanzerten reitbaren Schreiter, um Euer episches Reittier zu wählen."}
+t[99218]={o="Inspiziert die gepanzerten reitbaren Raptoren, um Euer episches Reittier zu wählen."}
 t[99233]={o="Sprecht mit Griniblix dem Beobachter oberhalb der Schlägergrube in Düsterbruch."}
 t[99257]={o="Tötet einen verfallenen Pylonenbeschützer, um sein erschöpftes Kristallherz zu erhalten, und bringt es zu Historiker Biraxas im Tempel von Shen'dralas."}
 t[99258]={o="Werft das erschöpfte Kristallherz in einen instabilen Manariss. Kehrt mit dem Beweis für Erfolg oder Misserfolg zu Historiker Biraxas im Tempel von Shen'dralas zurück."}
@@ -7431,20 +7444,27 @@ t[84160]="Ein aufrichtiges Angebot"
 t[84161]="Ein aufrichtiges Angebot"
 t[84162]="Ein aufrichtiges Angebot"
 t[84163]="Die angemessene Entlohnung"
+t[84164]="Die angemessene Entlohnung"
 t[84165]="Die angemessene Entlohnung"
 t[84166]="Die angemessene Entlohnung"
 t[84167]="Die angemessene Entlohnung"
 t[84168]="Die angemessene Entlohnung"
 t[8417]="Ein geplagter Geist"
+t[84170]="Die angemessene Entlohnung"
 t[84171]="Die angemessene Entlohnung"
+t[84172]="Die angemessene Entlohnung"
 t[84173]="Die angemessene Entlohnung"
+t[84175]="Die angemessene Entlohnung"
 t[84176]="Die angemessene Entlohnung"
+t[84177]="Die angemessene Entlohnung"
 t[84178]="Die angemessene Entlohnung"
 t[84179]="Anthions Abschiedsworte"
 t[8418]="Erschaffung des Steins der Macht"
 t[84181]="Anthions Abschiedsworte"
 t[84182]="Anthions Abschiedsworte"
+t[84187]="Anthions Abschiedsworte"
 t[8419]="Die Bitte eines Wichtels"
+t[84194]="Anthions Abschiedsworte"
 t[84198]="Das Beste gibt's zum Schluss"
 t[842]="Crossroads-Wehrpflicht"
 t[8420]="Heiß und brennend"
@@ -9430,6 +9450,7 @@ t[96558]="Des Soldaten Trost"
 t[96559]="Versorgungspaket"
 t[96561]="Letzte Wünsche"
 t[966]="Der Turm von Althalaxx"
+t[96601]="GACK! GACK!"
 t[96602]="Mehr instabile Magie"
 t[96603]="Instabile Magie"
 t[96604]="Die große weite Welt"
@@ -9835,6 +9856,8 @@ t[985]="Wie groß ist die Bedrohung?"
 t[98512]="Auftragsmörder der Al'Aketh"
 t[98517]="Ruf des Feuers"
 t[98529]="Plunderkisten benötigt"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[98545]="Leonids Brief"
 t[98574]="Geheiligtes Memorandum"
 t[98575]="Besudelte Tafel"
@@ -9843,8 +9866,6 @@ t[98581]="Archaische Rune"
 t[986]="Ein verirrter Meister"
 t[98601]="Ein schwieriger Pfad"
 t[987]="<UNUSED>"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[98731]="Segen des großen Katzengeistes"
 t[98738]="Segen des großen windgetragenen Katzengeistes"
 t[98739]="Segen des großen Katzengeistes"
@@ -9866,6 +9887,7 @@ t[98898]="Kampf um die Darkspear-Inseln"
 t[98899]="Kampf um die Darkspear-Inseln"
 t[98900]="Kampf um die Darkspear-Inseln"
 t[98901]="Kampf um die Darkspear-Inseln"
+t[98902]="Kampf um die Darkspear-Inseln"
 t[98903]="Die Schlacht um die Darkspear-Inseln!"
 t[98904]="Die Schlacht um die Darkspear-Inseln!"
 t[98905]="Die Schlacht um die Darkspear-Inseln!"
@@ -9914,6 +9936,7 @@ t[99191]="Spendet Wolle"
 t[99192]="Spendet Seide"
 t[99193]="Spendet Magiestoff"
 t[99194]="Spendet Runenstoff"
+t[99195]="Noch mehr Runenstoff"
 t[99196]="Spendet Wolle"
 t[99197]="Spendet Seide"
 t[99198]="Spendet Magiestoff"
@@ -9925,11 +9948,15 @@ t[99202]="Schnell wie der Wind"
 t[99203]="Schnell wie der Wind"
 t[99204]="Schnell wie der Wind"
 t[99205]="Schnell wie der Wind"
+t[99206]="Schnell wie der Wind"
+t[99207]="Schnell wie der Wind"
 t[99208]="Schnell wie der Wind"
 t[99211]="Eine epische Fortbewegungsmethode"
+t[99213]="Eine epische Fortbewegungsmethode"
 t[99214]="Eine epische Fortbewegungsmethode"
 t[99215]="Eine epische Fortbewegungsmethode"
 t[99216]="Eine epische Fortbewegungsmethode"
+t[99218]="Eine epische Fortbewegungsmethode"
 t[99233]="Prügelei in Düsterbruch"
 t[99257]="Ein Herz aus Kristall"
 t[99258]="Manamanie"
