@@ -8,8 +8,8 @@ Sources in priority order: clientloc, client, questie, att, vmangos, cmangos, pf
 |---|---|---|---|---|
 | clientloc | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | client | 0 (0 only here) | 0 (0 only here) | 32011 (5341 only here) | 0 (0 only here) |
-| questie | 15571 (5192 only here) | 7492 (762 only here) | 24227 (246 only here) | 6098 (174 only here) |
-| att | 1729 (0 only here) | 243 (3 only here) | 14473 (3 only here) | 5201 (82 only here) |
+| questie | 15571 (5190 only here) | 7492 (761 only here) | 24227 (246 only here) | 6098 (172 only here) |
+| att | 1730 (0 only here) | 243 (2 only here) | 14435 (3 only here) | 5156 (82 only here) |
 | vmangos | 10381 (0 only here) | 9368 (507 only here) | 17707 (0 only here) | 4433 (0 only here) |
 | cmangos | 10384 (0 only here) | 10743 (650 only here) | 17718 (0 only here) | 4245 (0 only here) |
 | pfquest | 10385 (4 only here) | 8985 (19 only here) | 17712 (0 only here) | 4433 (0 only here) |
@@ -17,9 +17,9 @@ Sources in priority order: clientloc, client, questie, att, vmangos, cmangos, pf
 | spf | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | terrain | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 
-Merged: npc 15837, obj 12124, item 32280, quest 6361, qg 5697, qe 6049, vend 3933, rew 3206, drop 11033, odrop 3769, idrop 2750, qx 6098, nfac 7639, dng 237, ind 237, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3407, mtree 2883, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 103, wmo 1081, legacy 5, lcrit 6, explore 43, spf 33, zbord 58, abord 833, agrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 487, start 830, world 3136, spw 15877, spz 16542, qtext 6047
+Merged: npc 15837, obj 12123, item 32280, quest 6361, qg 5697, qe 6049, vend 3933, rew 3206, drop 11033, odrop 3769, idrop 2750, qx 6098, nfac 7639, dng 237, ind 237, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3407, mtree 2883, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 103, wmo 1081, legacy 5, lcrit 6, explore 43, spf 33, zbord 58, abord 833, agrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 487, start 830, world 3136, spw 15877, spz 16541, qtext 6048
 
-Forever-only entries (only the Forever source has them): npc 5192, obj 765, item 5590, quest 256
+Forever-only entries (only the Forever source has them): npc 5190, obj 763, item 5590, quest 254
 
 ## Disagreements
 
@@ -28,7 +28,7 @@ Forever-only entries (only the Forever source has them): npc 5192, obj 765, item
 | item.reqLevel | 685 |
 | npc.minLv | 642 |
 | npc.maxLv | 629 |
-| quest.minLevel | 290 |
+| quest.minLevel | 292 |
 | item.quality | 248 |
 | quest.level | 130 |
 | item.name | 85 |

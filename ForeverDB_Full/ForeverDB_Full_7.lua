@@ -2942,6 +2942,7 @@ t[98905]={o="Win a Darkspear Islands battleground and return back to Brelinda Mc
 t[98906]={o="Win a Darkspear Islands battleground and return back to Nizook Boof at The Merchant Coast."}
 t[98907]={o="Win a Darkspear Islands battleground and return back to Nizook Boof at The Merchant Coast."}
 t[98908]={o="Win a Darkspear Islands battleground and return back to Nizook Boof at The Merchant Coast."}
+t[98918]={o="Win in Darkspear Islands while holding at least three bases at the same time, then return to Brelinda McFarry at Northwatch Hold."}
 t[98919]={o="Win in Darkspear Islands while holding at least three bases at the same time, then return to Nizook Boof at The Merchant Coast."}
 t[99046]={o="Search for Sentinel Eralya Leafshadow on the road leading to the Oracle Glade."}
 t[99047]={o="Seek aid from Byancie in Dolanaar for Sentinel Eralya Leafshadow."}
