@@ -2411,7 +2411,10 @@ t[95809]={o="Return to Caitlin Grassman in Menethil Harbor."}
 t[95810]={o="Bring the Titan Relic to Prospector Whelgar in the Wetlands excavation site."}
 t[95816]={o="Bring the completed form to Elaine Compton in Redridge Mountains."}
 t[95817]={o="Meet Rotgath Stonebeard near the Great Forge in Ironforge."}
+t[95818]={o="Bring the requested materials to Rotgath Stonebeard near the Great Forge in Ironforge."}
 t[95819]={o="Bring the completed form to Jornah in The Barrens."}
+t[95820]={o="Meet Karolek at the Kodohide Leatherworkers shop in Orgrimmar."}
+t[95821]={o="Bring the requested materials to Karolek in the Kodohide Leatherworkers shop in Orgrimmar."}
 t[95882]={o="Bring the Scoutmaster's Eye to Neza Bloodsnout in Rog'mar."}
 t[95883]={o="Collect a Tortured Soul from the nearby undead in Beren's Peril in Silverpine Forest."}
 t[95884]={o="Find the Offering Stone in Beren's Peril in Silverpine Forest."}
