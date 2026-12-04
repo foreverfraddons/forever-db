@@ -1,6 +1,6 @@
 {
  "build": "2026-12-04",
- "chainPrereqs": 158,
+ "chainPrereqs": 160,
  "counts": {
   "abord": 833,
   "ach": 493,
@@ -18,7 +18,7 @@
   "fcost": 14,
   "fish": 0,
   "fpath": 1,
-  "gold": 1794,
+  "gold": 1808,
   "hol": 23,
   "idrop": 2750,
   "ieff": 9026,
@@ -33,7 +33,7 @@
   "note": 3,
   "npc": 15837,
   "nyi": 487,
-  "obj": 12125,
+  "obj": 12127,
   "odrop": 3767,
   "oskill": 0,
   "osummon": 0,
@@ -54,15 +54,15 @@
   "rare": 2,
   "resp": 10,
   "rew": 3210,
-  "seen": 2920,
+  "seen": 2953,
   "seff": 3931,
-  "skin": 25,
+  "skin": 28,
   "sla": 7390,
   "spf": 33,
-  "spm": 5461,
+  "spm": 5493,
   "spw": 15877,
-  "spz": 16542,
-  "start": 830,
+  "spz": 16544,
+  "start": 831,
   "taxi": 101,
   "train": 2,
   "trn": 3,
@@ -82,13 +82,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796359251,
-  "kills": 68095,
-  "mobs": 2897,
-  "submissions": 39
+  "built": 1796405991,
+  "kills": 70091,
+  "mobs": 2930,
+  "submissions": 45
  },
  "fixes": 7,
- "hash": "898f9c799e0515ca",
+ "hash": "84b8f2d4c04a9ae3",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -99,7 +99,7 @@
    "forever": true,
    "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
    "name": "questie",
-   "ref": "925c72f",
+   "ref": "a782782",
    "repo": "Questie/QuestieDB",
    "title": "QuestieDB (WoW Forever)"
   },
@@ -114,7 +114,7 @@
   {
    "licence": "GPL-3.0",
    "name": "cmangos",
-   "ref": "04bc476",
+   "ref": "be949c5",
    "repo": "cmangos/classic-db",
    "title": "cMaNGOS classic-db"
   },
@@ -137,7 +137,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "d6f0855",
+   "ref": "8b5e230",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -145,7 +145,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "legacy",
-   "ref": "a2dc727",
+   "ref": "16ab583",
    "repo": "cjber/legacy-forever",
    "title": "LegacyForever"
   },
@@ -153,7 +153,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "c7a1e42",
+   "ref": "5fe7e00",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
@@ -161,7 +161,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "25b978b",
+   "ref": "b735f6a",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
