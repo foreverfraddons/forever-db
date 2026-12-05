@@ -185,6 +185,28 @@ def main():
     check("trainers: who teaches Expert Blacksmithing (server data + a trainer opened in game)", tr["prank"]["164"]["3"] == [2836, 9999])
     check("vendors: limited stock seen in game wins, restock time kept", tr["vlim"]["167"]["4765"] == [5, 9000])
 
+    # ---- test creatures from the server databases are left out (unless met in game)
+    xb = json.load(open(os.path.join(tmp, "base.json")))
+    xb["npc"] = dict(xb.get("npc") or {}, **{"90001": ["World Blacksmithing Trainer", None, 60, 60, 0],
+                                             "90002": ["[UNUSED] Marlon Darnik", None, 1, 1, 0],
+                                             "90003": ["Unkillable Test Dummy", None, 60, 60, 0],
+                                             "90004": ["Testament Keeper", None, 1, 1, 0],
+                                             "90005": ["Test Banker", None, 1, 1, 0]})
+    xb["spw"] = dict(xb.get("spw") or {}, **{"c90001": [[0, 1, 2]]})
+    xb["prank"] = {}
+    xb["trainer"] = {"90001": {"t": 2, "s": {"3539": [1, 164, 125, 20]}}}
+    xb["tspell"] = {"3539": {"n": "Expert Blacksmith", "skill": 164, "step": 3}}
+    json.dump(xb, open(os.path.join(tmp, "base_x.json"), "w"))
+    xcol = os.path.join(tmp, "xcol"); os.makedirs(xcol)
+    with open(os.path.join(xcol, "rec.lua"), "w") as f:   # Test Banker met in game: stays
+        f.write('CommandCenterCollect = { ["sp"] = { ["c:90005"] = { [1429] = { 500, 500 } } } }\n')
+    run("tools/build.py", "--base", os.path.join(tmp, "base_x.json"), "--collected", xcol, "--out", os.path.join(tmp, "x.json"))
+    xd = json.load(open(os.path.join(tmp, "x.json")))
+    check("test creatures: World X Trainer / [UNUSED] / Test Dummy gone with their spots and trainer ranks",
+          not any(k in xd["npc"] for k in ("90001", "90002", "90003")) and "c90001" not in xd["spw"]
+          and 90001 not in (xd["prank"].get("164") or {}).get("3", []))
+    check("test creatures: real names and creatures met in game stay", "90004" in xd["npc"] and "90005" in xd["npc"])
+
     # ---- every client language
     lsp = os.path.join(tmp, "lsp.json"); json.dump({"ieff": {"25": [[1, 0, 0, 0, 0]]}}, open(lsp, "w"))
     run("tools/import_locales.py", "1.0", os.path.join(tmp, "lcache"), os.path.join(tmp, "lo.json"),

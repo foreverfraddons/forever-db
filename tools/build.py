@@ -1045,6 +1045,49 @@ def chain_prereqs(db):
     return n
 
 
+# test / placeholder creatures from the server databases (GM test NPCs, "World X Trainer", [UNUSED], [PH],
+# Placeholder, TEST, Debug, Only GM can see it, DNT): never in the release unless players met them in WoW Forever
+TEST_NPC = re.compile(r"(^World .*Trainer$)|\[(UNUSED|PH)\]|\bUNUSED\b|Placeholder|\btest\b|\bDEBUG\b|\bDebug\b"
+                      r"|Only GM can see it|\bDNT\b", re.I)
+
+
+def drop_test_npcs(db, recorded):
+    """remove test creatures and every reference to them (recorded creatures stay)"""
+    gone = {k for k, v in (db.get("npc") or {}).items()
+            if isinstance(v, list) and v and isinstance(v[0], str) and TEST_NPC.search(v[0]) and k not in recorded}
+    if not gone:
+        return 0
+    keys = {"c%d" % k for k in gone} | {"c:%d" % k for k in gone}
+    for t in ("npc", "trainer", "vlim", "gold", "nfac", "vendx", "trn", "resp", "ctype", "rare", "fcost", "vp"):
+        for k in gone:
+            (db.get(t) or {}).pop(k, None)
+    for t in ("spw", "spm", "spz", "seen", "qgreet", "zbordEd"):
+        for k in keys:
+            (db.get(t) or {}).pop(k, None)
+    for t in ("qg", "qe"):
+        for q, lst in list((db.get(t) or {}).items()):
+            if isinstance(lst, list):
+                db[t][q] = [x for x in lst if x not in keys and x not in gone]
+    for item, lst in list((db.get("vend") or {}).items()):
+        if isinstance(lst, list):
+            db["vend"][item] = [x for x in lst if x not in gone]
+    for t in ("drop", "skin"):
+        for item, rows in list((db.get(t) or {}).items()):
+            if isinstance(rows, list):
+                db[t][item] = [r for r in rows if not (isinstance(r, list) and r and r[0] in gone)]
+    for s in (db.get("prank") or {}).values():
+        for step, lst in s.items():
+            s[step] = [x for x in lst if x not in gone]
+    for lang in (db.get("loc") or {}).values():
+        for t in ("npc", "npcsub"):
+            for k in gone:
+                (lang.get(t) or {}).pop(k, None)
+                (lang.get(t) or {}).pop(str(k), None)
+    for k in gone:
+        ((db.get("src") or {}).get("npc") or {}).pop(k, None)
+    return len(gone)
+
+
 def apply_fixes(db, path, recorded_sp=None):
     """fixes.json: hand-checked corrections that win over the sources. Spots recorded in game stay."""
     if not path or not os.path.exists(path):
@@ -1113,6 +1156,10 @@ def main():
     droptables_tables(db, dt)
     extra = apply_extra(db, agg.get("x"))
     chained = chain_prereqs(db)
+    recorded_npcs = {int(k.split(":")[1]) for k in list(agg["loot"]) + list(agg["sp"]) if str(k).startswith("c:") and str(k).split(":")[1].isdigit()}
+    recorded_npcs |= {k for k in agg.get("npc", {}) if isinstance(k, int)}
+    recorded_npcs |= {k for t in ("trn", "vendx") for k in (db.get(t) or {}) if isinstance(k, int)}
+    print("test creatures left out:", drop_test_npcs(db, recorded_npcs))
     fixed = apply_fixes(db, a.fixes, agg["sp"])
     h = digest(db)
     db["meta"] = {
