@@ -170,6 +170,21 @@ def main():
     n2 = json.load(open(os.path.join(tmp, "nyi2.json")))
     check("never implemented: looted on the live servers (our recording) still counts", n2["drop"].get("288900") == [[500, 2500]])
 
+    # ---- trainers (profession ranks) and vendors' limited stock
+    tb = json.load(open(os.path.join(tmp, "base.json")))
+    tb["trainer"] = {"2836": {"t": 2, "s": {"3539": [5000, 164, 125, 20], "2743": [50, 164, 1, 0]}}}
+    tb["tspell"] = {"3539": {"n": "Expert Blacksmith", "learn": 3538, "skill": 164, "step": 3}}
+    tb["vlim"] = {"167": {"4765": [2, 9000]}}
+    json.dump(tb, open(os.path.join(tmp, "base_tr.json"), "w"))
+    tcol = os.path.join(tmp, "trcol"); os.makedirs(tcol)
+    with open(os.path.join(tcol, "qrec.lua"), "w") as f:
+        f.write('QuesticusCollect = { ["vendx"] = { [167] = { ["t"] = 9, ["i"] = { [4765] = { ["p"] = 100, ["n"] = 5 } } } },'
+                ' ["trn"] = { [9999] = { ["t"] = 9, ["s"] = { ["Expert Blacksmith"] = { 5000, 20 } } } } }\n')
+    run("tools/build.py", "--base", os.path.join(tmp, "base_tr.json"), "--collected", tcol, "--out", os.path.join(tmp, "tr.json"))
+    tr = json.load(open(os.path.join(tmp, "tr.json")))
+    check("trainers: who teaches Expert Blacksmithing (server data + a trainer opened in game)", tr["prank"]["164"]["3"] == [2836, 9999])
+    check("vendors: limited stock seen in game wins, restock time kept", tr["vlim"]["167"]["4765"] == [5, 9000])
+
     # ---- every client language
     lsp = os.path.join(tmp, "lsp.json"); json.dump({"ieff": {"25": [[1, 0, 0, 0, 0]]}}, open(lsp, "w"))
     run("tools/import_locales.py", "1.0", os.path.join(tmp, "lcache"), os.path.join(tmp, "lo.json"),

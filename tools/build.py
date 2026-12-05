@@ -27,6 +27,7 @@ Removed spots (QuesticusCollect.removed, players Ctrl-clicked "nothing here") de
 spw / spm points of that npc / object after the recordings are merged.
   meta {build, sources, counts}
 """
+import re
 import argparse, glob, json, os, sys, hashlib, datetime
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -708,6 +709,41 @@ def apply_extra(db, x):
         if rows:
             vendx[npc] = rows
     db["vendx"] = vendx
+    # limited stock: the vendor's count seen in game wins, the restock time stays from the server databases
+    vlim = {npc: {int(it) if str(it).isdigit() else it: v for it, v in rows.items()}
+            for npc, rows in (db.get("vlim") or {}).items()}
+    db["vlim"] = vlim
+    for npc, rows in vendx.items():
+        for it, row in rows.items():
+            if row.get("n"):
+                cur = vlim.setdefault(npc, {}).get(it)
+                vlim[npc][it] = [row["n"], cur[1] if cur and len(cur) > 1 else None]
+    # profession ranks: which trainers teach each rank of each profession
+    #   prank = {skill line: {step: [npc, ...]}}   step 1 Apprentice, 2 Journeyman, 3 Expert, 4 Artisan
+    ts = db.get("tspell") or {}
+    by_name = {v["n"]: (v["skill"], v["step"]) for v in ts.values() if isinstance(v, dict) and v.get("n") and v.get("step")}
+    prank = {}
+    def add_rank(skill, step, npc):
+        lst = prank.setdefault(int(skill), {}).setdefault(int(step), [])
+        if npc not in lst:
+            lst.append(npc)
+    for npc, tr in (db.get("trainer") or {}).items():
+        for sp in (tr.get("s") or {}):
+            v = ts.get(int(sp)) if str(sp).isdigit() else None
+            v = v or ts.get(sp) or ts.get(str(sp)) or {}
+            if isinstance(v, dict) and v.get("skill") and v.get("step"):
+                add_rank(v["skill"], v["step"], npc)
+    for npc, rows in (db.get("trn") or {}).items():        # trainers players opened in WoW Forever
+        for name, row in rows.items():
+            base = re.sub(r" \((available|unavailable|used)\)$", "", str(name))
+            sub = row[4] if isinstance(row, list) and len(row) > 4 else None
+            hit = by_name.get(base) or (by_name.get("%s %s" % (sub, base)) if sub else None)
+            if hit:
+                add_rank(hit[0], hit[1], npc)
+    for s in prank.values():
+        for lst in s.values():
+            lst.sort()
+    db["prank"] = prank
     db["oskill"] = x["oskill"]
     db["ctype"] = x["ctype"]
     for it, e in x["itemx"].items():

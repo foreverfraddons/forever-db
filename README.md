@@ -122,6 +122,10 @@ Tables:
 | `drop` / `odrop` / `idrop` | per item: {source, chance per 10000, ...} (0 = rate unknown) |
 | `vend` | per item: vendor ids |
 | `vp` | prices seen |
+| `vlim` | `{npc: {item: [how many the vendor has, seconds until one more comes back]}}` limited-stock (restocking) items: recipes, rare materials ... (VMaNGOS / cMaNGOS `npc_vendor` maxcount / incrtime; the count seen in game wins). `vendx[npc][item].n` is the count players saw |
+| `trainer` | `{npc: {t = type (0 class, 1 mounts, 2 professions, 3 pets), cl = class, need = spell you must know, s = {spell: [cost copper, needed skill, needed skill value, needed level]}}}` everything a trainer teaches (VMaNGOS / cMaNGOS `npc_trainer` + templates) |
+| `tspell` | `{spell: {n = name, learn = spell it teaches, skill = skill line, step = 1 Apprentice / 2 Journeyman / 3 Expert / 4 Artisan}}` for the spells trainers teach |
+| `prank` | `{skill line: {step: {npc, ...}}}` which trainers teach each profession rank, e.g. `prank[164][3]` = the Expert Blacksmithing trainers (server data + trainers players opened in WoW Forever, `trn`) |
 | `rew` | quest rewards |
 | `qrw` | quest rewards in detail (MaNGOS dumps): [quest] = {money in copper, full XP (classic formula from RewMoneyMaxLevel, before the grey-quest penalty), {choice items}, {fixed items}} |
 | `start` | item starts a quest |

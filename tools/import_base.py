@@ -32,7 +32,8 @@ TABLES = ["creature_template", "creature", "gameobject_template", "gameobject", 
           "creature_loot_template", "gameobject_loot_template", "item_loot_template", "reference_loot_template",
           "npc_vendor", "npc_vendor_template", "quest_template", "creature_questrelation",
           "creature_involvedrelation", "gameobject_questrelation", "gameobject_involvedrelation",
-          "quest_relations", "questgiver_greeting"]
+          "quest_relations", "questgiver_greeting",
+          "npc_trainer", "npc_trainer_template", "spell_template"]
 
 WORLD_DROP_USERS = 40     # a shared loot table used by this many creatures = world drop
 SPAWN_CAP = 120           # spawn points kept per creature/object
@@ -65,7 +66,8 @@ def final_patch(raw):
 def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
     out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "qrw",
-                           "qtext", "qgreet"]}
+                           "qtext", "qgreet",
+                           "trainer", "tspell", "vlim"]}
 
     # --- creatures
     ct = T["creature_template"]
@@ -85,6 +87,25 @@ def build(tables):
             npc_loot[e] = e
         if c_vtpl is not None and r[c_vtpl]:
             npc_vtpl[e] = r[c_vtpl]
+    # trainers: type (0 class, 1 mounts, 2 professions, 3 pets), class, the spell you must know, template
+    c_ttype, c_tcls = ct.col("trainertype", "trainer_type"), ct.col("trainerclass", "trainer_class")
+    c_tspell, c_ttpl = ct.col("trainerspell", "trainer_spell"), ct.col("trainertemplateid", "trainer_id")
+    c_flags = ct.col("npcflags", "npcflag", "npc_flags")
+    npc_ttpl = {}
+    for r in ct:
+        e = r[c_entry]
+        is_trainer = c_flags is not None and (r[c_flags] or 0) & 16          # UNIT_NPC_FLAG_TRAINER
+        if c_ttpl is not None and r[c_ttpl]:
+            npc_ttpl[e] = r[c_ttpl]
+            is_trainer = True
+        if is_trainer:
+            tr = {"t": r[c_ttype] if c_ttype is not None else None}
+            if c_tcls is not None and r[c_tcls]:
+                tr["cl"] = r[c_tcls]
+            if c_tspell is not None and r[c_tspell]:
+                tr["need"] = r[c_tspell]
+            tr["s"] = {}
+            out["trainer"][e] = tr
 
     # --- objects
     gt = T["gameobject_template"]
@@ -187,6 +208,81 @@ def build(tables):
     for npc, tpl in npc_vtpl.items():
         tpl_users[tpl].append(npc)
     vend(T["npc_vendor_template"], tpl_users)
+
+    # --- limited stock: {npc: {item: [how many the vendor has, seconds until one more comes back]}}
+    def vlim(t, owner_map=None):
+        e, item, mc, it = t.col("entry"), t.col("item"), t.col("maxcount"), t.col("incrtime")
+        if mc is None:
+            return
+        for r in t:
+            if not r[mc]:
+                continue
+            for npc in (owner_map.get(r[e], []) if owner_map is not None else [r[e]]):
+                out["vlim"].setdefault(npc, {})[r[item]] = [r[mc], r[it] if it is not None else None]
+    vlim(T["npc_vendor"])
+    vlim(T["npc_vendor_template"], tpl_users)
+
+    # --- what trainers teach: trainer["s"][spell] = [cost copper, needed skill, needed skill value, needed level]
+    def teach(t, owner_map=None):
+        e, sp, cost = t.col("entry"), t.col("spell"), t.col("spellcost")
+        rs, rv, rl = t.col("reqskill"), t.col("reqskillvalue"), t.col("reqlevel")
+        if e is None or sp is None:
+            return
+        for r in t:
+            for npc in (owner_map.get(r[e], []) if owner_map is not None else [r[e]]):
+                tr = out["trainer"].setdefault(npc, {"t": None, "s": {}})
+                tr["s"][r[sp]] = [r[cost] if cost is not None else None, r[rs] if rs is not None else 0,
+                                  r[rv] if rv is not None else 0, r[rl] if rl is not None else 0]
+    teach(T["npc_trainer"])
+    ttpl_users = defaultdict(list)
+    for npc, tpl in npc_ttpl.items():
+        ttpl_users[tpl].append(npc)
+    teach(T["npc_trainer_template"], ttpl_users)
+    out["trainer"] = {k: v for k, v in out["trainer"].items() if v["s"]}
+
+    # --- the spells trainers teach (VMaNGOS spell_template): name, the spell it teaches, and the profession
+    # rank it gives: {"n": name, "learn": spell, "skill": skill line, "step": 1 Apprentice .. 4 Artisan}
+    st = T["spell_template"]
+    s_e, s_name = st.col("entry", "id"), st.col("name", "spellname")
+    s_build = st.col("build")
+    if s_e is not None:
+        want = {s for tr in out["trainer"].values() for s in tr["s"]}
+        rows = {}
+        for r in st:
+            if s_build is not None and (r[s_build] or 0) > 5875:
+                continue
+            cur = rows.get(r[s_e])
+            if cur is None or (s_build is not None and (r[s_build] or 0) >= (cur[s_build] or 0)):
+                rows[r[s_e]] = r
+        def info(sid):
+            r = rows.get(sid)
+            if r is None:
+                return None
+            d = {}
+            if s_name is not None and r[s_name]:
+                d["n"] = r[s_name]
+            for k in (1, 2, 3):
+                ef, tr_ = st.col("effect%d" % k), st.col("effecttriggerspell%d" % k)
+                mv, bp = st.col("effectmiscvalue%d" % k), st.col("effectbasepoints%d" % k)
+                if ef is None:
+                    continue
+                if r[ef] == 36 and tr_ is not None and r[tr_]:              # SPELL_EFFECT_LEARN_SPELL
+                    d["learn"] = r[tr_]
+                if r[ef] == 44 and mv is not None:                          # SPELL_EFFECT_SKILL_STEP
+                    d["skill"], d["step"] = r[mv], (r[bp] or 0) + 1 if bp is not None else None
+            return d
+        for sid in want:
+            d = info(sid)
+            if d is None:
+                continue
+            if d.get("learn") and "step" not in d:
+                d2 = info(d["learn"]) or {}
+                if "step" in d2:
+                    d["skill"], d["step"] = d2["skill"], d2["step"]
+                if "n" not in d and d2.get("n"):
+                    d["n"] = d2["n"]
+            if d:
+                out["tspell"][sid] = d
 
     # --- quests
     qt = T["quest_template"]

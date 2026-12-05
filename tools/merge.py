@@ -40,7 +40,8 @@ PASS = ["qx", "nfac", "dng", "ind",    # single-source detail tables: first sour
         "zbord", "abord", "agrid",
         "qrw", "ptl", "qwk",
         "qgreet",                                                   # questgiver greetings (MaNGOS dumps)
-        "nyi"]                                                      # never implemented (AllTheThings), e.g. the Forever beta event loot
+        "nyi",
+        "trainer", "tspell", "vlim"]                                # trainers, their spells, vendors' limited stock (MaNGOS)                                                      # never implemented (AllTheThings), e.g. the Forever beta event loot
 FIELDS = {"npc": ["name", "sub", "minLv", "maxLv", "rank"], "obj": ["name"],
           "item": ["name", "quality", "reqLevel", "ilvl", "class", "subclass", "slot", "icon", "classes", "skill",
                    "skillRank", "races", "minFaction", "minRep"],

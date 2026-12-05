@@ -67,7 +67,16 @@
     "train",
     "vendx",
     "zbord",
-    "osummon", "zcross", "zcrossDel", "zbordEd", "walls", "fpath"
+    "osummon",
+    "zcross",
+    "zcrossDel",
+    "zbordEd",
+    "walls",
+    "fpath",
+    "trainer",
+    "tspell",
+    "prank",
+    "vlim"
   ],
   "prune": false,
   "max_rows": {

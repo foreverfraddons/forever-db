@@ -18,7 +18,11 @@
     "abord",
     "agrid",
     "qtext",
-    "qgreet"
+    "qgreet",
+    "trainer",
+    "tspell",
+    "prank",
+    "vlim"
   ],
   "prune": false
 }
