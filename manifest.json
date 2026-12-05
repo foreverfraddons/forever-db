@@ -40,7 +40,7 @@
   "prank": 21,
   "ptl": 0,
   "qe": 6066,
-  "qg": 5704,
+  "qg": 5705,
   "qgreet": 205,
   "qinfo": 267,
   "qmiss": 13,
@@ -49,7 +49,7 @@
   "qsp": 145,
   "qsrc": 46,
   "qtext": 6058,
-  "quest": 6366,
+  "quest": 6372,
   "qwk": 99,
   "qx": 6106,
   "rare": 2,
@@ -92,7 +92,7 @@
   "submissions": 50
  },
  "fixes": 7,
- "hash": "1e8cc82a9a5bbf1f",
+ "hash": "5ecf2c4dfa9e7d3c",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -141,7 +141,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "7a6d1a5",
+   "ref": "ee629c5",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
