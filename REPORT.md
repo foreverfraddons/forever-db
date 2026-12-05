@@ -17,7 +17,7 @@ Sources in priority order: clientloc, client, questie, att, vmangos, cmangos, pf
 | spf | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | terrain | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 
-Merged: npc 15837, obj 12127, item 32280, quest 6366, qg 5704, qe 6066, vend 3937, rew 3207, drop 11039, odrop 3767, idrop 2750, qx 6106, nfac 7639, dng 237, ind 239, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3407, mtree 2883, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 103, wmo 1081, legacy 6, lcrit 6, explore 43, spf 33, zbord 58, abord 833, agrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 487, start 831, world 3136, spw 15877, spz 16544, qtext 6058
+Merged: npc 15837, obj 12127, item 32280, quest 6366, qg 5704, qe 6066, vend 3937, rew 3207, drop 11039, odrop 3767, idrop 2750, qx 6106, nfac 7639, dng 237, ind 239, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3407, mtree 2883, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 103, wmo 1081, legacy 6, lcrit 6, explore 43, spf 33, zbord 58, abord 833, agrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 487, trainer 556, tspell 1882, vlim 298, start 831, world 3136, spw 15877, spz 16545, qtext 6058
 
 Forever-only entries (only the Forever source has them): npc 5176, obj 759, item 5590, quest 254
 

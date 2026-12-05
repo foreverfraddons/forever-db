@@ -1,5 +1,5 @@
 {
- "build": "2026-12-04",
+ "build": "2026-12-05",
  "chainPrereqs": 160,
  "counts": {
   "abord": 833,
@@ -18,7 +18,7 @@
   "fcost": 14,
   "fish": 0,
   "fpath": 1,
-  "gold": 1808,
+  "gold": 1817,
   "hol": 23,
   "idrop": 2750,
   "ieff": 9026,
@@ -37,6 +37,7 @@
   "odrop": 3767,
   "oskill": 0,
   "osummon": 0,
+  "prank": 21,
   "ptl": 0,
   "qe": 6066,
   "qg": 5704,
@@ -54,23 +55,26 @@
   "rare": 2,
   "resp": 10,
   "rew": 3210,
-  "seen": 2953,
+  "seen": 2964,
   "seff": 3931,
   "skin": 28,
   "sla": 7390,
   "spf": 33,
-  "spm": 5493,
+  "spm": 5522,
   "spw": 15877,
-  "spz": 16544,
+  "spz": 16545,
   "start": 831,
   "taxi": 101,
   "train": 2,
+  "trainer": 556,
   "trn": 3,
   "tset": 9,
+  "tspell": 1882,
   "umaa": 61,
   "umap": 60,
   "vend": 3603,
   "vendx": 10,
+  "vlim": 298,
   "vp": 35,
   "walls": 2,
   "wmo": 1081,
@@ -82,13 +86,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796405991,
-  "kills": 70091,
-  "mobs": 2930,
-  "submissions": 45
+  "built": 1796439693,
+  "kills": 73990,
+  "mobs": 2941,
+  "submissions": 50
  },
  "fixes": 7,
- "hash": "84b8f2d4c04a9ae3",
+ "hash": "93a4486685e1665c",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -99,7 +103,7 @@
    "forever": true,
    "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
    "name": "questie",
-   "ref": "a782782",
+   "ref": "7bf6f56",
    "repo": "Questie/QuestieDB",
    "title": "QuestieDB (WoW Forever)"
   },
@@ -137,7 +141,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "8b5e230",
+   "ref": "b331091",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -153,7 +157,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "5fe7e00",
+   "ref": "28bbafc",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
@@ -161,7 +165,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "b735f6a",
+   "ref": "e2ec905",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
