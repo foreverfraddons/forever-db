@@ -8,6 +8,7 @@ const crypto = require("crypto");
 const col = require("./lib/collector");
 const { Database } = require("./lib/database");
 const updater = require("./lib/updater");
+const addon = require("./lib/addon");
 const { spawn } = require("child_process");
 
 const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/sync-app/server.json";
@@ -27,7 +28,7 @@ let update = { state: "idle" };          // idle | checking | none | downloading
 
 function loadSettings() {
   settings = Object.assign({
-    wowPath: "", everyMinutes: 30, clearAfterSend: false, startWithWindows: true, closeToTray: true, watchGame: true, autoUpdate: true, install: "",
+    wowPath: "", everyMinutes: 30, clearAfterSend: false, startWithWindows: true, closeToTray: true, watchGame: true, autoUpdate: true, autoAddon: true, install: "",
   }, readJson("settings.json", {}));
   if (!/^[0-9a-f]{48}$/.test(settings.install)) settings.install = crypto.randomBytes(24).toString("hex");
   if (!col.isWowPath(settings.wowPath)) settings.wowPath = col.findWow();
@@ -69,7 +70,7 @@ function publicState() {
     version: app.getVersion(), settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
     wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
     batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
-    history: history.slice(-200).reverse(), status, update: Object.assign({}, update, { file: undefined }), serverReady: !!status.server, downloads: DOWNLOADS,
+    history: history.slice(-200).reverse(), status, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
   };
 }
 const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state", publicState()); };
@@ -113,6 +114,44 @@ async function syncNow(reason) {
   writeJson("history.json", history);
   status.syncing = false; push();
   return publicState();
+}
+
+// ------------------------------------------------------------------ the ForeverDB addon itself, kept up to date
+let addonState = { state: "idle", installed: {}, published: "" };
+let addonBusy = false, addonRetryAt = 0, addonEtag = "";
+const addonMissing = new Set();            // "<version>/<folder>": that published version has no such folder
+async function checkAddon(manual) {
+  if (addonBusy || !col.isWowPath(settings.wowPath) || (!settings.autoAddon && !manual)) return;
+  addonBusy = true;
+  try {
+    const p = await addon.published(addonEtag);
+    if (!p.same) { addonState.published = p.version; addonEtag = p.etag; }
+    const v = addonState.published;
+    const have = addon.installed(settings.wowPath);
+    addonState.installed = have; addonState.checked = Date.now();
+    const want = [...addon.ALWAYS, ...addon.IF_PRESENT.filter((f) => have[f])];
+    const behind = want.filter((f) => have[f] !== v && !addonMissing.has(v + "/" + f) && !(have[f] && addon.newer(have[f], v)));
+    if (v && behind.length && (manual || Date.now() >= addonRetryAt)) {
+      addonState.state = "updating"; addonState.message = "Updating the ForeverDB addon to " + v + " ..."; push();
+      const r = await addon.update(settings.wowPath, v, { onStep: (m) => { addonState.message = m; push(); } });
+      for (const f of behind) if (!r.folders.includes(f)) addonMissing.add(v + "/" + f);
+      addonState.installed = addon.installed(settings.wowPath);
+      if (r.folders.length) {
+        addonState.updatedAt = Date.now(); addonState.updatedTo = v;
+        db.loaded = false;
+        try {
+          if (Notification.isSupported()) new Notification({ title: "ForeverDB addon updated", body: "Version " + v + " is installed. Type /reload in game to use it.", icon: path.join(__dirname, "build", "icon.png") }).show();
+        } catch (e) { /* the app shows it too */ }
+      }
+    }
+    addonState.state = "ok"; addonState.message = ""; addonState.error = "";
+  } catch (e) {
+    // most often the game or another program is holding a file: try again in a while, not every 30 seconds
+    addonRetryAt = Date.now() + 10 * 60000;
+    addonState.state = "error"; addonState.error = String(e.message || e); addonState.message = "";
+  } finally {
+    addonBusy = false; push();
+  }
 }
 
 // ------------------------------------------------------------------ updates (from this repository's releases)
@@ -218,6 +257,8 @@ else {
     createTray();
     schedule();
     setTimeout(() => syncNow("start"), 4000);
+    setTimeout(() => checkAddon(false), 6000);
+    setInterval(() => checkAddon(false), 30000);            // every 30 seconds while the app runs
     if (app.isPackaged) {
       // shortly after start, every 30 minutes, and when the window is brought up after a while
       setTimeout(() => checkUpdate(false), 8000);
@@ -233,7 +274,7 @@ else {
 ipcMain.handle("state", async () => { await serverUrl(); return publicState(); });
 ipcMain.handle("sync-now", () => syncNow("manual"));
 ipcMain.handle("set-settings", (_, patch) => {
-  const allowed = ["wowPath", "everyMinutes", "clearAfterSend", "startWithWindows", "closeToTray", "watchGame", "autoUpdate"];
+  const allowed = ["wowPath", "everyMinutes", "clearAfterSend", "startWithWindows", "closeToTray", "watchGame", "autoUpdate", "autoAddon"];
   for (const k of allowed) if (patch && k in patch) settings[k] = patch[k];
   settings.everyMinutes = Math.max(5, Math.min(1440, Math.round(Number(settings.everyMinutes) || 30)));
   writeJson("settings.json", settings);
@@ -267,6 +308,7 @@ ipcMain.handle("db-overview", async () => {
 });
 ipcMain.handle("db-rows", (_, table, query) => (db.loaded ? db.rows(String(table), query || {}) : { total: 0, rows: [] }));
 ipcMain.handle("open-link", (_, url) => { if (ALLOWED_LINKS.some((a) => String(url).startsWith(a))) shell.openExternal(url); });
+ipcMain.handle("addon-check", async () => { await checkAddon(true); return publicState(); });
 ipcMain.handle("update-check", async () => { await checkUpdate(true); return publicState(); });
 ipcMain.handle("update-install", () => installUpdate());
 ipcMain.on("window", (_, what) => {

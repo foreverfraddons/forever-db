@@ -142,6 +142,16 @@ function render() {
   $("#sCollector").textContent = s.collectorInstalled ? "Installed (ForeverDB_Collector)" : "Not found - it comes with the ForeverDB addon";
   $("#sEvery").value = String(s.settings.everyMinutes); $("#sClear").checked = !!s.settings.clearAfterSend;
   $("#sStart").checked = !!s.settings.startWithWindows; $("#sTray").checked = !!s.settings.closeToTray;
+  const a = s.addon || { installed: {} };
+  const av = a.installed && a.installed.ForeverDB;
+  let at = av ? "Installed: " + av : s.wowOk ? "Not installed yet" : "Choose your game folder first";
+  if (a.state === "updating") at = a.message || "Updating ...";
+  else if (a.state === "error") at += " · couldn't update: " + a.error + " (trying again in a few minutes)";
+  else if (a.published) at += av === a.published ? " · up to date" : " · published: " + a.published;
+  if (a.updatedAt && a.state !== "updating") at += " · updated " + ago(a.updatedAt) + " - type /reload in game";
+  $("#sAddon").textContent = at;
+  $("#sAddonAuto").checked = s.settings.autoAddon !== false;
+  $("#addonBtn").disabled = a.state === "updating" || !s.wowOk;
   const u = s.update || { state: "idle" };
   const uText = { checking: "Checking for updates ...", none: "You have the newest version.", available: "Version " + u.version + " is available.",
     downloading: "Downloading version " + u.version + " ... " + Math.round((u.progress || 0) * 100) + "%", ready: "Version " + u.version + " is ready - restart to update.",
@@ -314,6 +324,8 @@ $("#sEvery").addEventListener("change", (e) => save({ everyMinutes: Number(e.tar
 $("#sClear").addEventListener("change", (e) => save({ clearAfterSend: e.target.checked }));
 $("#sStart").addEventListener("change", (e) => save({ startWithWindows: e.target.checked }));
 $("#sTray").addEventListener("change", (e) => save({ closeToTray: e.target.checked }));
+$("#sAddonAuto").addEventListener("change", (e) => save({ autoAddon: e.target.checked }));
+$("#addonBtn").addEventListener("click", async () => { $("#addonBtn").disabled = true; state = await window.api.addonCheck(); render(); });
 $("#updNow").addEventListener("click", () => window.api.updateInstall());
 $("#updLater").addEventListener("click", () => { dismissedUpdate = (state.update && state.update.version) || "x"; render(); });
 $("#sAuto").addEventListener("change", (e) => save({ autoUpdate: e.target.checked }));

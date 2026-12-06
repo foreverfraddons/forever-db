@@ -12,6 +12,7 @@ if (!window.api) {
     version: "1.0.0", labels, wowOk: true, collectorInstalled: true, serverReady: true, downloads: "",
     settings: { wowPath: "D:\\Blizzard\\World of Warcraft\\_forever_", everyMinutes: 30, clearAfterSend: true, startWithWindows: true, closeToTray: true, watchGame: true },
     batches: [{ account: "0de876f5e912", id: "k3v9x0q2m7ab", epoch: 5, saved: 2, recording: true, counts: { loot: 31, sp: 12, npc: 4 }, entries: 47, bytes: 15800, sent: false }],
+    addon: { state: "ok", installed: { ForeverDB: "2026.12.06.83", ForeverDB_Collector: "2026.12.06.83" }, published: "2026.12.06.83", updatedAt: now - 40 * 60000 },
     history: hist, status: { syncing: false, last: { at: now - 0.02 * day, ok: true, sent: 1, entries: 184 }, message: "Sent 184 new entries.", server: "demo" },
   };
   const days = (scale) => Array.from({ length: 30 }, (_, i) => ({ day: Math.floor(now / day) - 29 + i, entries: Math.round(scale * (40 + 30 * Math.sin(i / 2.3) + (i * 37 % 23) + i * 1.6)), syncs: 3 }));
@@ -29,7 +30,7 @@ if (!window.api) {
     online: () => ok({ ok: true, me, all }), setNick: (nick) => ok({ ok: true, nick }), chatInfo: () => ok({ url: "", demo: true }),
     dbOverview: () => ok({ ok: true, build: "2026-12-06", source: "sample", total: 270931, tables }),
     dbRows: (t, q) => { const rows = npc.filter((r) => !q.search || r.join(" ").toLowerCase().includes(q.search.toLowerCase())).map(([key, name, value]) => ({ key, name, value })); return ok({ total: rows.length, of: 15013, rows }); },
-    updateCheck: () => ok(state), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},
+    updateCheck: () => ok(state), addonCheck: () => ok(state), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},
   };
   window.DEMO_CHAT = [["Morrowgar", "anyone else mapping Zephras Isle today?", 14], ["Tinkwick", "yes - vendors on the north dock are all new", 12], ["Fatedfr", "nice, the rates for the crabs there just went live", 9], ["Ossa", "my sync shows 300+ entries from one evening, love it", 4]];
 }

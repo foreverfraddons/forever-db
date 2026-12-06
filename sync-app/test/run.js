@@ -35,12 +35,55 @@ const list = [{ tag_name: "latest", assets: [{ name: "forever.json.gz" }] }, rel
 check("updater: newest real release wins (1.10.0 over 1.2.0), others ignored", up.pick(list, "1.0.1").version === "1.10.0" && up.pick(list, "1.0.1").sha256.length === 64);
 check("updater: nothing when already newest", up.pick(list, "1.10.0") === null && up.newer("1.0.1", "1.0.0") && !up.newer("1.0.0", "1.0.0"));
 
+// addon updater: installs a published version's folders from the repo (here: served from this checkout)
+const addon = require("../lib/addon");
+const repoRoot = path.join(__dirname, "..", "..");
+const served = [];
+const fakeGet = async (url) => {
+  const m = /\/forever-db\/v9999\.01\.01\.1\/(.+)$/.exec(url);
+  const file = m && path.join(repoRoot, m[1]);
+  served.push(m && m[1]);
+  if (!file || !fs.existsSync(file)) return { status: 404, ok: false };
+  const buf = fs.readFileSync(file);
+  return { status: 200, ok: true, text: async () => buf.toString("utf8").replace(/^## Version:.*$/m, "## Version: 9999.01.01.1"), arrayBuffer: async () => buf };
+};
+const addonTests = (async () => {
+  const w = path.join(tmp, "wow3"), ao = path.join(w, "Interface", "AddOns");
+  fs.mkdirSync(path.join(ao, "ForeverDB"), { recursive: true });
+  fs.writeFileSync(path.join(ao, "ForeverDB", "ForeverDB.toc"), "## Version: 2026.12.06.83\n\nForeverDB.lua\n");
+  fs.writeFileSync(path.join(ao, "ForeverDB", "ForeverDB.lua"), "-- old\n");
+  fs.mkdirSync(path.join(ao, "ForeverDB_Collector"));
+  fs.writeFileSync(path.join(ao, "ForeverDB_Collector", "ForeverDB_Collector.toc"), "## Version: 1\n\nSent.lua\nDBCollector.lua\n");
+  fs.writeFileSync(path.join(ao, "ForeverDB_Collector", "Sent.lua"), "-- written by ForeverDB Sync\nDBCollectorSync = 5\n");
+  check("addon: installed versions read", addon.installed(w).ForeverDB === "2026.12.06.83" && !addon.installed(w).ForeverDB_Full);
+  check("addon: version order", addon.newer("2026.12.07.1", "2026.12.06.83") && addon.newer("2026.12.06.100", "2026.12.06.83") && !addon.newer("2026.12.06.83", "2026.12.06.83"));
+  const r = await addon.update(w, "9999.01.01.1", { get: fakeGet });
+  const now = addon.installed(w);
+  check("addon: ForeverDB and the collector updated, extras left alone", r.folders.join() === "ForeverDB,ForeverDB_Collector" && now.ForeverDB === "9999.01.01.1" && !now.ForeverDB_Full
+    && !served.some((s) => s && s.startsWith("ForeverDB_Full")));
+  check("addon: real files in place, licences too, nothing left behind", fs.statSync(path.join(ao, "ForeverDB", "ForeverDB_4.lua")).size > 1000000
+    && fs.existsSync(path.join(ao, "ForeverDB", "LICENSE-GPL.txt")) && fs.readdirSync(ao).sort().join() === "ForeverDB,ForeverDB_Collector");
+  check("addon: this PC's Sent.lua kept", fs.readFileSync(path.join(ao, "ForeverDB_Collector", "Sent.lua"), "utf8").includes("DBCollectorSync = 5"));
+  let threw = false;
+  try { await addon.update(w, "9999.01.01.1", { get: fakeGet }); } catch (e) { threw = true; }
+  check("addon: already up to date does nothing", !threw);
+  // a broken download changes nothing
+  fs.writeFileSync(path.join(ao, "ForeverDB", "ForeverDB.toc"), "## Version: 1.0\n\nForeverDB.lua\n");
+  const badGet = async (url) => (url.endsWith("ForeverDB_3.lua") ? { status: 500, ok: false } : fakeGet(url));
+  threw = false;
+  try { await addon.update(w, "9999.01.01.1", { get: badGet }); } catch (e) { threw = true; }
+  check("addon: a failed download leaves the installed copy untouched", threw && addon.installed(w).ForeverDB === "1.0" && fs.readdirSync(ao).length === 2);
+  let bad = false; try { addon.filesOf("..\\evil.lua\n"); } catch (e) { bad = true; }
+  check("addon: odd file names refused", bad);
+})();
+
 // the published database (the repo's own ForeverDB folder stands in for an installed addon)
 const repoDb = path.join(__dirname, "..", "..", "ForeverDB");
 const fake = path.join(tmp, "wow2");
 fs.mkdirSync(path.join(fake, "Interface", "AddOns"), { recursive: true });
 fs.symlinkSync(repoDb, path.join(fake, "Interface", "AddOns", "ForeverDB"), "junction");
 (async () => {
+  await addonTests;
   const db = new Database();
   const t0 = Date.now();
   const ov = await db.load(fake, path.join(tmp, "cache"), async () => { throw new Error("no network in tests"); });
