@@ -28,7 +28,7 @@ let update = { state: "idle" };          // idle | checking | none | downloading
 
 function loadSettings() {
   settings = Object.assign({
-    wowPath: "", everyMinutes: 30, clearAfterSend: false, startWithWindows: true, closeToTray: true, watchGame: true, autoUpdate: true, autoAddon: true, install: "",
+    wowPath: "", everyMinutes: 30, clearAfterSend: false, startWithWindows: true, closeToTray: true, watchGame: true, autoUpdate: true, autoAddon: true, theme: "riverglades", fx: "fireflies", bgImage: "", bgDim: 70, install: "",
   }, readJson("settings.json", {}));
   if (!/^[0-9a-f]{48}$/.test(settings.install)) settings.install = crypto.randomBytes(24).toString("hex");
   if (!col.isWowPath(settings.wowPath)) settings.wowPath = col.findWow();
@@ -274,7 +274,7 @@ else {
 ipcMain.handle("state", async () => { await serverUrl(); return publicState(); });
 ipcMain.handle("sync-now", () => syncNow("manual"));
 ipcMain.handle("set-settings", (_, patch) => {
-  const allowed = ["wowPath", "everyMinutes", "clearAfterSend", "startWithWindows", "closeToTray", "watchGame", "autoUpdate", "autoAddon"];
+  const allowed = ["wowPath", "everyMinutes", "clearAfterSend", "startWithWindows", "closeToTray", "watchGame", "autoUpdate", "autoAddon", "theme", "fx", "bgDim"];
   for (const k of allowed) if (patch && k in patch) settings[k] = patch[k];
   settings.everyMinutes = Math.max(5, Math.min(1440, Math.round(Number(settings.everyMinutes) || 30)));
   writeJson("settings.json", settings);
@@ -308,6 +308,43 @@ ipcMain.handle("db-overview", async () => {
 });
 ipcMain.handle("db-rows", (_, table, query) => (db.loaded ? db.rows(String(table), query || {}) : { total: 0, rows: [] }));
 ipcMain.handle("open-link", (_, url) => { if (ALLOWED_LINKS.some((a) => String(url).startsWith(a))) shell.openExternal(url); });
+// ------------------------------------------------------------------ look: the player's own pictures as background
+const IMAGE = /\.(jpe?g|png|webp|bmp)$/i;
+const shotsDir = () => path.join(settings.wowPath || "", "Screenshots");
+ipcMain.handle("shots", () => {
+  try {
+    if (!col.isWowPath(settings.wowPath)) return { files: [], error: "Choose your game folder first." };
+    const dir = shotsDir();
+    const files = fs.readdirSync(dir).filter((f) => IMAGE.test(f)).map((f) => ({ name: f, path: path.join(dir, f), at: fs.statSync(path.join(dir, f)).mtimeMs }))
+      .sort((a, b) => b.at - a.at).slice(0, 48);
+    return { files: files.map((f) => ({ name: f.name, path: f.path, thumb: nativeImage.createFromPath(f.path).resize({ width: 320 }).toJPEG(70).toString("base64") }))
+      .filter((f) => f.thumb).map((f) => Object.assign(f, { thumb: "data:image/jpeg;base64," + f.thumb })) };
+  } catch (e) { return { files: [] }; }
+});
+ipcMain.handle("set-bg", (_, file) => {
+  // only "none" or a picture from the game's Screenshots folder comes this way; other files go through the file dialog
+  file = String(file || "");
+  if (file && !(path.dirname(path.resolve(file)) === path.resolve(shotsDir()) && IMAGE.test(file) && fs.existsSync(file))) return publicState();
+  settings.bgImage = file; writeJson("settings.json", settings);
+  return publicState();
+});
+ipcMain.handle("pick-image", async () => {
+  const r = await dialog.showOpenDialog(win, { title: "Choose a background picture", properties: ["openFile"], filters: [{ name: "Pictures", extensions: ["jpg", "jpeg", "png", "webp", "bmp"] }] });
+  if (r.canceled || !r.filePaths[0] || !IMAGE.test(r.filePaths[0])) return { ok: false };
+  settings.bgImage = r.filePaths[0]; writeJson("settings.json", settings);
+  return { ok: true, state: publicState() };
+});
+ipcMain.handle("bg-image", () => {
+  try {
+    const f = settings.bgImage;
+    if (!f || !IMAGE.test(f) || !fs.existsSync(f)) return { ok: false };
+    // scaled down to screen size: lighter than the original file
+    let img = nativeImage.createFromPath(f);
+    if (img.isEmpty()) return { ok: false };
+    if (img.getSize().width > 2560) img = img.resize({ width: 2560 });
+    return { ok: true, url: "data:image/jpeg;base64," + img.toJPEG(85).toString("base64") };
+  } catch (e) { return { ok: false }; }
+});
 ipcMain.handle("addon-check", async () => { await checkAddon(true); return publicState(); });
 ipcMain.handle("update-check", async () => { await checkUpdate(true); return publicState(); });
 ipcMain.handle("update-install", () => installUpdate());

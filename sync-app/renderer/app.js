@@ -75,6 +75,7 @@ function render() {
   const waiting = s.batches.filter((b) => !b.sent).reduce((n, b) => n + b.entries, 0);
   const me = online && online.ok ? online.me : null, all = online && online.ok ? online.all : null;
 
+  applyLook();
   // status
   const pill = $("#statusPill");
   pill.className = "pill " + (s.status.syncing ? "busy" : s.status.last ? (s.status.last.ok ? "ok" : "bad") : "");
@@ -184,6 +185,42 @@ function fitStatus() {
   }
 }
 window.addEventListener("resize", () => state && fitStatus());
+
+// ------------------------------------------------------------------ look: theme, animated background, picture
+const THEMES = [["riverglades", "Riverglades", "#7ef0cf", "#17332e"], ["zephras", "Zephras Isle", "#6fd3f5", "#123a52"], ["hyjal", "Mount Hyjal", "#b79cff", "#2c2052"],
+  ["azshara", "Azshara Crater", "#ffb35c", "#4a2a10"], ["warsong", "Winter Warsong", "#a9d8ff", "#24384d"]];
+let lookKey = "", bgLoaded = "";
+async function applyLook() {
+  const st = state.settings, root = document.documentElement;
+  const theme = THEMES.some((t) => t[0] === st.theme) ? st.theme : "riverglades";
+  if (theme === "riverglades") root.removeAttribute("data-theme"); else root.dataset.theme = theme;
+  const fx = st.fx || "none";
+  window.FX.set(fx); root.classList.toggle("has-fx", fx !== "none");
+  const img = $("#bgImg");
+  if (st.bgImage) {
+    if (bgLoaded !== st.bgImage) {
+      const r = await window.api.bgImage();
+      bgLoaded = st.bgImage;
+      if (r && r.ok) img.style.backgroundImage = `url("${r.url}")`; else { img.style.backgroundImage = ""; bgLoaded = ""; }
+    }
+    img.hidden = !img.style.backgroundImage;
+  } else { img.hidden = true; img.style.backgroundImage = ""; bgLoaded = ""; }
+  img.style.setProperty("--dim", String((st.bgDim || 70) / 100));
+  root.classList.toggle("has-bg", !img.hidden);
+  // settings controls
+  const box = $("#themes");
+  if (!box.children.length) for (const [id, name, a, b] of THEMES) {
+    const btn = el("button"); btn.type = "button"; btn.dataset.theme = id;
+    const sw = el("i"); sw.style.background = `linear-gradient(135deg, ${b} 50%, ${a} 50%)`;
+    btn.append(sw, document.createTextNode(name));
+    btn.addEventListener("click", () => save({ theme: id }));
+    box.append(btn);
+  }
+  $$("button", box).forEach((b) => { b.classList.toggle("on", b.dataset.theme === theme); b.setAttribute("aria-pressed", b.dataset.theme === theme); });
+  $("#sFx").value = fx; $("#sDim").value = String(st.bgDim || 70); $("#dimRow").hidden = !st.bgImage;
+  $("#bgName").textContent = st.bgImage ? "Showing: " + st.bgImage.split(/[\\/]/).pop() : "Use one of your own in-game screenshots, or any picture on this PC.";
+  if (state.status && lookKey !== theme) { lookKey = theme; if (online) render(); }
+}
 
 // ------------------------------------------------------------------ chart: entries per day, one axis, two series
 function drawChart(allDays, myDays) {
@@ -324,6 +361,25 @@ $("#sEvery").addEventListener("change", (e) => save({ everyMinutes: Number(e.tar
 $("#sClear").addEventListener("change", (e) => save({ clearAfterSend: e.target.checked }));
 $("#sStart").addEventListener("change", (e) => save({ startWithWindows: e.target.checked }));
 $("#sTray").addEventListener("change", (e) => save({ closeToTray: e.target.checked }));
+$("#sFx").addEventListener("change", (e) => save({ fx: e.target.value }));
+$("#sDim").addEventListener("input", (e) => { $("#bgImg").style.setProperty("--dim", String(e.target.value / 100)); });
+$("#sDim").addEventListener("change", (e) => save({ bgDim: Number(e.target.value) }));
+$("#bgNone").addEventListener("click", async () => { $("#shots").hidden = true; state = await window.api.setBg(""); render(); });
+$("#bgFile").addEventListener("click", async () => { const r = await window.api.pickImage(); if (r.ok) { state = r.state; render(); } });
+$("#bgShots").addEventListener("click", async () => {
+  const box = $("#shots");
+  if (!box.hidden) { box.hidden = true; return; }
+  box.hidden = false; box.replaceChildren(el("div", "empty", "Looking in your Screenshots folder ..."));
+  const r = await window.api.shots();
+  box.replaceChildren();
+  if (!r.files.length) { box.append(el("div", "empty", r.error || "No screenshots found. Press Print Screen in game to take one - they land in the game's Screenshots folder.")); return; }
+  for (const f of r.files) {
+    const b = el("button"); b.type = "button"; b.title = f.name;
+    const im = new Image(); im.src = f.thumb; im.alt = "Screenshot " + f.name; b.append(im);
+    b.addEventListener("click", async () => { state = await window.api.setBg(f.path); box.hidden = true; render(); });
+    box.append(b);
+  }
+});
 $("#sAddonAuto").addEventListener("change", (e) => save({ autoAddon: e.target.checked }));
 $("#addonBtn").addEventListener("click", async () => { $("#addonBtn").disabled = true; state = await window.api.addonCheck(); render(); });
 $("#updNow").addEventListener("click", () => window.api.updateInstall());

@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<div class="bgimg" id="bgImg" hidden></div>
+<canvas id="fx" hidden aria-hidden="true"></canvas>
 <div class="shell">
   <aside class="side">
     <div class="brand drag">
@@ -149,6 +151,16 @@
         <label class="setrow"><div><b>Keep the ForeverDB addon up to date</b><span class="muted">While this app runs it looks for a newly published ForeverDB every 30 seconds and installs it into your AddOns folder. Type /reload in game to use the new one.</span></div><input type="checkbox" class="sw-in" id="sAddonAuto"></label>
       </div>
       <div class="card set">
+        <h2>Look</h2>
+        <div class="setrow"><div><b>Theme</b><span class="muted">Colours after places in WoW: Forever.</span></div><div class="themes" id="themes"></div></div>
+        <div class="setrow"><div><b>Animated background</b><span class="muted">A quiet moving scene behind the pages.</span></div>
+          <select class="in" id="sFx"><option value="none">None</option><option value="fireflies">Fireflies</option><option value="embers">Embers</option><option value="snow">Snowfall</option><option value="starlight">Starlight</option></select></div>
+        <div class="setrow"><div><b>Background picture</b><span class="muted" id="bgName">Use one of your own in-game screenshots, or any picture on this PC.</span></div>
+          <span class="inline"><button class="btn" id="bgShots">My screenshots</button><button class="btn" id="bgFile">Choose a file</button><button class="btn ghost" id="bgNone">None</button></span></div>
+        <div class="shots" id="shots" hidden></div>
+        <div class="setrow" id="dimRow" hidden><div><b>Darken the picture</b><span class="muted">So text stays easy to read.</span></div><input type="range" id="sDim" min="30" max="90" step="5" aria-label="Darken the picture"></div>
+      </div>
+      <div class="card set">
         <h2>Syncing</h2>
         <div class="setrow"><div><b>Send automatically every</b><span class="muted">Also sends a few seconds after you log out or /reload.</span></div>
           <select class="in" id="sEvery"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">hour</option><option value="180">3 hours</option><option value="720">12 hours</option></select></div>
@@ -171,6 +183,7 @@
 </div>
 <div class="tip" id="tip" hidden></div>
 <script src="demo.js"></script>
+<script src="fx.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
