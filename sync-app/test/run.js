@@ -9,7 +9,7 @@ const sv = path.join(wow, "WTF", "Account", "53470000#1", "SavedVariables");
 fs.mkdirSync(sv, { recursive: true });
 fs.mkdirSync(path.join(wow, "Interface", "AddOns", "ForeverDB_Collector"), { recursive: true });
 fs.writeFileSync(path.join(wow, "Interface", "AddOns", "ForeverDB_Collector", "DBCollector.lua"), "");
-fs.writeFileSync(path.join(sv, "ForeverDB_Collector.lua"), "﻿" + fs.readFileSync(path.join(__dirname, "sample.lua"), "utf8").replace(/\n/g, "\r\n"));
+fs.writeFileSync(path.join(sv, "ForeverDB_Collector.lua"), "﻿" + fs.readFileSync(path.join(__dirname, "sample.lua"), "utf8").replace(/\r?\n/g, "\r\n"));
 
 check("game folder recognised", col.isWowPath(wow) && col.collectorInstalled(wow));
 const [b] = col.readBatches(wow);
