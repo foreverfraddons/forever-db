@@ -24064,6 +24064,7 @@ t[457008]="Diario de Magus Rimtori"
 t[457056]="Bolsa roja"
 t[457387]="Reliquia de los enanos"
 t[460001]="Convergencia elemental"
+t[460002]="Línea ley"
 t[4608]="Brote de Brezomadera"
 t[463206]="Libro"
 t[463207]="Libro"
@@ -24443,9 +24444,9 @@ t[549887]="Laderas de Trabalomas"
 t[549889]="Trabalomas"
 t[549894]="Costasur"
 t[549896]="Aldea Piroleña"
-t[549897]="Molino Ámbar"
 end)()
 ;(function() if not W["esMX"] then return end local t = D.loc["esMX"]["obj"]
+t[549897]="Molino Ámbar"
 t[549899]="Costasur"
 t[549907]="Trabalomas"
 t[549908]="Castillo de Durnholde"
@@ -28030,7 +28031,6 @@ t[7483]={o="Lleva 1 tratado sobre rapidez, 1 diamante negro prístino, 2 fragmen
 t[7484]={o="Lleva 1 tratado sobre enfoque, 1 diamante negro prístino, 4 fragmentos luminosos grandes y 2 pieles de Sombra al Tradicionalista Lydros a La Masacre para conseguir un arcanum de enfoque."}
 t[7485]={o="Lleva 1 tratado sobre protección, 1 diamante negro prístino, 2 fragmentos luminosos grandes y 1 costura desgarrada de abominación al Tradicionalista Lydros a La Masacre para conseguir un arcanum de protección."}
 t[7486]={o="Recoge tu recompensa en el arca de Hydraxis."}
-t[7487]={o="Acércate al portal de entrada del Núcleo de Magma en las Profundidades de Roca Negra y recoge un trozo del Núcleo. Llévaselo a Lothos Levantagrietas a la Montaña Roca Negra."}
 t[7488]={o="Lleva la Membrana de Lethtendris a Latronicus Lanzaluna al Bastión Plumaluna de Feralas."}
 t[7489]={o="Lleva la Membrana de Lethtendris a Talo Pezuñahendida al Campamento Mojache de Feralas."}
 t[749]={o="Morin Acechanubes quiere que registres las cajas de la Caravana Devastada."}
@@ -28211,7 +28211,6 @@ t[79007]={o="Los restos carbonizados de la nota son tu única guía."}
 t[79008]={o="Los restos carbonizados de la nota son tu única guía."}
 t[7905]={o="Entrega el vale de entrada gratuita a Gelvas Roñoso en la Feria de la Luna Negra."}
 t[7907]={o="Lleva la baraja de Bestias a la Feria de la Luna Negra cuando pase por la ciudad."}
-t[7908]={o="Habla con Corto John Mitril en la Arena de la Vega de Tuercespina."}
 t[791]={o="Furl Ceñosprecio de la Atalaya de Cerrotajo quiere 8 retales."}
 t[79192]={o="Arrancas la nota de la tabla y lees el texto garabateado."}
 t[792]={o="Mata a 12 familiares viles. Regresa con Zureetha Vistalonga fuera de El Cubil."}
@@ -28539,10 +28538,10 @@ t[8506]={o="Llévale 20 lotos cárdenos al maestro Arrullanoche en la base aére
 t[8507]={o="Preséntate en el puesto de la Brigada de Forjaz cerca de Colmen'Zora. Prepara tu documentación de instrucción de campo sin firmar y consigue la documentación de instrucción de campo firmada del capitán Yunquenegro. A continuación, reúnete con Clamavientos Kaldon en el Fuerte Cenarion, en Silithus. Nota: curar o lanzar hechizos benéficos a un miembro de la Brigada de Forjaz, te marcará como JcJ."}
 t[8509]={o="Llévale 20 lágrimas de Arthas al Sargento Mayor Germaine en La Sala Militar de Forjaz."}
 t[851]={o="Lleva la cabeza de Verog a Regthar Portamorta, al oeste de El Cruce."}
-end)()
-;(function() if not W["esMX"] then return end local t = D.loc["esMX"]["qtext"]
 t[8510]={o="Llévale 20 lágrimas de Arthas al Sargento Mayor Germaine en la base aérea de Dun Morogh."}
 t[8511]={o="Llévale 10 piezas de cuero ligero a Bonnie Cazarrocas en La Sala Militar de Forjaz."}
+end)()
+;(function() if not W["esMX"] then return end local t = D.loc["esMX"]["qtext"]
 t[8512]={o="Llévale 10 piezas de cuero ligero a Bonnie Cazarrocas en la base aérea de Dun Morogh."}
 t[8513]={o="Llévale 10 piezas de cuero medio al soldado Porter en La Sala Militar de Forjaz."}
 t[8514]={o="Llévale 10 piezas de cuero medio al soldado Porter en la base aérea de Dun Morogh."}
@@ -33327,7 +33326,6 @@ t[7483]="El tratado sobre rapidez"
 t[7484]="El tratado sobre enfoque"
 t[7485]="El tratado sobre protección"
 t[7486]="Una recompensa de héroe"
-t[7487]="Armonización con el Núcleo"
 t[7488]="La membrana de Lethtendris"
 t[7489]="La membrana de Lethtendris"
 t[749]="La Caravana Devastada"
@@ -33560,9 +33558,9 @@ t[7835]="Un donativo de tejido mágico"
 t[7836]="Un donativo de paño rúnico"
 t[7837]="Un donativo extra de paño rúnico"
 t[7838]="El maestro mayor de la arena"
+t[7839]="Los vándalos de Vilrama"
 end)()
 ;(function() if not W["esMX"] then return end local t = D.loc["esMX"]["quest"]
-t[7839]="Los vándalos de Vilrama"
 t[784]="Vencer a los traidores"
 t[7840]="Lard perdió su almuerzo"
 t[7841]="Un mensaje para los Martillo Salvaje"
@@ -33627,7 +33625,6 @@ t[7902]="Péndolas vibrantes"
 t[7903]="Ojos de murciélago malignos"
 t[7905]="La Feria de la Luna Negra"
 t[7907]="La baraja de Bestias de la Luna Negra"
-t[7908]="El maestro de la arena"
 t[79091]="Archimago Antonidas: La autobiografía completa"
 t[79092]="Diario de investigación del archimago Theocritus"
 t[79093]="Rumi de Gnomeregan: Obras completas"

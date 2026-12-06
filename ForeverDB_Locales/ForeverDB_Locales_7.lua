@@ -5,1652 +5,6 @@ local L = GetLocale and GetLocale()
 local W = { [L or ""] = true, [({enGB="enUS",esMX="esES",ptPT="ptBR"})[L or ""] or ""] = true }
 if not L or ForeverDBLocaleAll then W = setmetatable({}, { __index = function() return true end }) end
 D.loc = D.loc or {}
-if W["frFR"] then D.loc["frFR"] = D.loc["frFR"] or {}; D.loc["frFR"]["qtext"] = D.loc["frFR"]["qtext"] or {} end
-;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["qtext"]
-t[9058]={d="J'ai découvert un moyen d'utiliser les carapaces des démons des cryptes. En combinant ces fragments avec des restes d'armures désacralisées perdues dans Naxxramas, je peux façonner une armure mortelle et extrêmement légère.$B$BApportez-moi les éléments nécessaires et je vous fabriquerai une armure d'un genre encore inconnu dans notre monde !",o="Le veneur Leopold, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des bottes de traqueur des cryptes si vous lui apportez les choses suivantes : 1 paire de Bottes désacralisées, 12 Débris d’armure en mailles, 1 Barre d’arcanite et 3 Cristaux de nexus."}
-t[9059]={d="J'ai découvert un moyen d'utiliser les carapaces des démons des cryptes. En combinant ces fragments avec des restes d'armures désacralisées perdues dans Naxxramas, je peux façonner une armure mortelle et extrêmement légère.$B$BApportez-moi les éléments nécessaires et je vous fabriquerai une armure d'un genre encore inconnu dans notre monde !",o="Le veneur Leopold, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des garde-mains de traqueur des cryptes si vous lui apportez les choses suivantes : 1 paire de Garde-mains désacralisés, 8 Débris d’armure en mailles, 1 Barre d’arcanite et 5 Peaux robustes traitées."}
-t[906]={d="Apportez la tête de Lok à Thork à la Croisée, $n <grogne>. Il devrait savoir ce qu'il est advenu de ma tribu sans le moindre mot--ha, mais je ne m'attends pas à ce qu'il croie que Mangletooth y a <grogne> contribué. Mais il est certain qu'il vous récompensera pour vous être $goccupé:occupée; de tels actes <reniflement>.$B$BJe vais continuer à vous bénir du pouvoir d'Agammagan aussi longtemps que je resterai dans cette cage, $n. Jusque-là, adieu.",o="Apporter le Crâne de Lok à Thork à la Croisée des Tarides."}
-t[9060]={d="J'ai découvert un moyen d'utiliser les carapaces des démons des cryptes. En combinant ces fragments avec des restes d'armures désacralisées perdues dans Naxxramas, je peux façonner une armure mortelle et extrêmement légère.$B$BApportez-moi les éléments nécessaires et je vous fabriquerai une armure d'un genre encore inconnu dans notre monde !",o="Le veneur Leopold, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera un ceinturon de traqueur des cryptes si vous lui apportez les choses suivantes : 1 Ceinturon désacralisé, 8 Débris d’armure en mailles, 1 Barre d’arcanite et 3 Cristaux de nexus."}
-t[9061]={d="J'ai découvert un moyen d'utiliser les carapaces des démons des cryptes. En combinant ces fragments avec des restes d'armures désacralisées perdues dans Naxxramas, je peux façonner une armure mortelle et extrêmement légère.$B$BApportez-moi les éléments nécessaires et je vous fabriquerai une armure d'un genre encore inconnu dans notre monde !",o="Le veneur Leopold, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Garde-poignets de traqueur des cryptes si vous lui apportez les choses suivantes : 1 paire de Protège-poignets désacralisés, 6 Débris d’armure en mailles, 1 Barre d’arcanite et 2 Peaux robustes traitées."}
-t[9063]={d="Un chasseur du nom de Torwa le Guide a demandé l'aide d'un druide. Il dit que nous seuls possédons les aptitudes et le respect envers la nature nécessaires pour l'aider.$B$BUne route relie le cratère d'Un'goro au désert de Tanaris. Vous trouverez Torwa près de l'endroit où la route pénètre dans le cratère.",o="Parler à Torwa Pathfinder au cratère d'Un'goro."}
-t[90647]={o="Apportez le bâton de la montagne à Tiala Blanchetête, au sommet d’Éternité."}
-t[9065]={d="$Tpunk;!  Kill Kobold Vermin, 2 of em.",o="Kill Kobold Vermin, 2 of em."}
-t[9068]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera une tunique de Brise-terre si vous lui apportez les objets suivants : 1 Tunique désacralisée, 25 Débris d'armure en mailles, 4 Barres d'arcanite et 3 Peaux robustes traitées."}
-t[9069]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera un kilt de Brise-terre si vous lui apportez les objets suivants : 1 paire de Cuissards désacralisés, 20 Débris d'armure en mailles, 3 Barres d'arcanite et 5 Peaux robustes traitées."}
-t[907]={d="À présent, $N, vous devez combattre les grands lézards-tonnerre. Ces bêtes sont si imposantes que le sol tremble lorsqu'ils parcourent les plaines. Prenez garde lorsque vous les combattez, car un faux pas peut vous jeter directement sous leurs pattes.$B$BVous trouverez les lézards-tonnerre au sud des Tarides. Ils sont connus sous les noms de Groins-tempête, Orageux et Têtes-tonnerre. Revenez me voir lorsque vous les aurez vaincus.",o="Apporter 3 doses de Sang de lézard-tonnerre à Jorn Skyseer, à Camp Taurajo."}
-t[9070]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera un couvre-chef de Brise-terre si vous lui apportez les objets suivants : 1 Couvre-chef désacralisé, 15 Débris d'armure en mailles, 4 Barres d'arcanite et 2 Cristaux de nexus."}
-t[90702]={o="Fouillez les environs à la recherche du contenu de la sépulture."}
-t[9071]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'Est vous fabriquera des spallières de Brise-terre si vous lui apportez les objets suivants : 1 paire de Spallières désacralisées, 12 Débris d'armure en mailles, 2 Barres d'arcanite et 2 Etoffes lunaires."}
-t[9072]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera des bottes de Brise-terre si vous lui apportez les objets suivants : 1 paire de Bottes désacralisées, 12 Débris d'armure en mailles, 1 Barre d'arcanite et 3 Cristaux de nexus."}
-t[9073]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera des garde-mains de Brise-terre si vous lui apportez les objets suivants : 1 paire de Garde-mains désacralisés, 8 Débris d'armure en mailles, 1 Barre d'arcanite et 5 Peaux robustes traitées."}
-t[9074]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera un ceinturon de Brise-terre si vous lui apportez les objets suivants : 1 Ceinturon désacralisé, 8 Débris d'armure en mailles, 1 Barre d'arcanite et 3 Cristaux de nexus."}
-t[9075]={d="Me ferez-vous l’honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d’autres débris d’armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d’armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l’armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera des protège-poignets de Brise-terre si vous lui apportez les objets suivants : 1 paire de Protège-poignets désacralisés, 6 Débris d'armure en mailles, 1 Barre d'arcanite et 2 Peaux robustes traitées."}
-t[90750]={o="Allez dire au paysan que le travail est fait."}
-t[9077]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une cuirasse de la faucheuse d’os si vous lui apportez les éléments suivants : 1 Cuirasse désacralisée, 25 Débris d'armure en cuir, 2 Barres d'arcanite et 6 Peaux robustes traitées."}
-t[9078]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des cuissards de la faucheuse d’os si vous lui apportez les éléments suivants : 1 paire de Cuissards désacralisés, 20 Débris d'armure en cuir, 1 Barre d’arcanite, 8 Peaux robustes traitées et 100 pièces d’or."}
-t[90789]={o="Récupérez la coquille prismatique pour l’archimage Xylem. L’archimage réside dans une tour au sommet des falaises d’Azshara."}
-t[9079]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera un casque de la faucheuse d’os si vous lui apportez les éléments suivants : 1 Heaume désacralisé, 15 Débris d'armure en cuir, 8 Peaux robustes traitées, 1 Cristal de nexus et 75 pièces d'or."}
-t[908]={d="Le Marteau du crépuscule s'est déplacé dans les ruines d'Ecrin-de-Lune des Profondeurs de Brassenoire. Leur présence forcera les élémentaires à travailler contre nous. Si nous ne nous occupons pas de cette région, ils en prendront complètement le contrôle.$B$B$N, allez à Brassenoire et trouvez la pierre de la brasse. Elle devrait se trouver quelque part, à proximité, dans l'eau. À l'intérieur, se trouve un Noyau de la Brasse, un objet qui, s'il est utilisé correctement, offrira un historique de toute l'activité des élémentaires. Si je l'avais, je pourrais, avec l'aide du Cercle terrestre, faire quelque chose pour les arrêter !",o="Apporter le Noyau de la Brasse à Je'neu Sancrea, à l’Avant-poste de Zoram'gar, dans Ashenvale."}
-t[9080]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des espauliers de la faucheuse d’os si vous lui apportez les éléments suivants : 1 paire d'Espauliers désacralisés, 12 Débris d'armure en cuir, 5 Peaux robustes traitées, 1 Cristal de nexus et 50 pièces d’or."}
-t[9081]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des solerets de la faucheuse d’os si vous lui apportez les éléments suivants : 1 paire de Solerets désacralisés, 12 Débris d'armure en cuir, 3 Peaux robustes traitées, 2 Cristaux de nexus et 25 pièces d’or."}
-t[90813]={o="Trouvez quelqu’un capable d’estimer la valeur du cristal colossal."}
-t[9082]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des gantelets de la faucheuse d’os si vous lui apportez les éléments suivants : 1 paire de Gantelets désacralisés, 8 Débris d'armure en cuir, 1 Barre d'arcanite et 5 Peaux robustes traitées."}
-t[9083]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une sangle de la faucheuse d’os si vous lui apportez les éléments suivants : 1 Sangle désacralisée, 8 Débris d'armure en cuir, 5 Peaux robustes traitées, 1 Cristal de nexus et 15 pièces d’or."}
-t[9084]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des brassards de la faucheuse d’os si vous lui apportez les éléments suivants : 1 paire de Brassards désacralisés, 6 Débris d'armure en cuir, 1 Barre d'arcanite, 2 Peaux robustes traitées et 10 pièces d'or."}
-t[9085]={d="Lorsque vous aurez anéanti les défenses des cercles d'invocation du Fléau, vous devrez affronter les acolytes qui les protègent.$b$bCe ne sont pas des hommes en réalité. Ce sont des Ombres, qui comptent parmi les créatures les plus terrifiantes du roi-liche. Elles peuvent être démasquées à l'aide des runes nécrotiques qu'elles portent, puis détruites par la magie ou la force des armes.",o="Rendez-vous sur un cercle d'invocation et tuez une Ombre funeste, puis retournez auprès du commandant Thomas Helleran, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[90854]={o="Apportez 2 renforts d’armure robustes et 1 $lpeau robuste traitée:peaux robustes traitées; à Zet’gan à Sylvancienne, sur le mont Hyjal."}
-t[9086]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera une tunique de marcherêve si vous lui apportez les choses suivantes : 1 Tunique désacralisée, 25 Débris d’armure en cuir, 6 Peaux robustes traitées et 2 Cristaux de nexus."}
-t[90865]={o="Récupérez 8 yeux guetteurs pour Eluneth."}
-t[9087]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera des garde-jambes de marcherêve si vous lui apportez les choses suivantes : 1 paire de Garde-jambes désacralisés, 20 Débris d’armure en cuir, 8 Peaux robustes traitées et 1 Cristal de nexus."}
-t[9088]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera un chapel de marcherêve si vous lui apportez les choses suivantes : 1 Couvre-chef désacralisé, 15 Débris d’armure en cuir, 6 Peaux robustes traitées et 2 Cristaux de nexus."}
-t[9089]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera des spallières de marcherêve si vous lui apportez les choses suivantes : 1 paire de Spallières désacralisées, 12 Débris d’armure en cuir, 5 Peaux robustes traitées et 1 Cristal de nexus."}
-t[909]={d="Sur l'élémentaire d'eau vaincu, vous trouvez un étrange globe d'eau. Vous avez la nette impression que l'objet a absorbé l'énergie de la créature. À l'intérieur du globe, vous discernez une eau aux reflets malsains. Le globe lui-même semble insensible à toute forme d'action physique.$B$BS'il y a une personne qui puisse comprendre ce qu'est cet objet, cela ne peut être que Je'neu Sancrea du Cercle terrestre. Il se trouve dans l'avant-poste de Zoram'gar de la Horde, à Ashenvale.",o="Apporter le Globe d'eau étrange à Je'neu Sancrea, à l’Avant-poste de Zoram'gar, dans Ashenvale."}
-t[9090]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera des bottes de marcherêve si vous lui apportez les choses suivantes : 1 paire de Bottes désacralisées, 12 Débris d’armure en cuir, 3 Etoffes lunaires et 2 Peaux robustes traitées."}
-t[90902]={o="Soignez 5 nécrogardes blessés avec votre technique Lumière sacrée."}
-t[9091]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera des garde-mains de marcherêve si vous lui apportez les choses suivantes : 1 paire de Garde-mains désacralisés, 8 Débris d’armure en cuir, 5 Peaux robustes traitées et 1 Cristal de nexus."}
-t[9092]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d'armures, fournissez-moi les autres ingrédients dont j'ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera un ceinturon de marcherêve si vous lui apportez les choses suivantes : 1 Ceinturon désacralisé, 8 Débris d’armure en cuir, 3 Etoffes lunaires et 2 Peaux robustes traitées."}
-t[9093]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera des Garde-poignets de marcherêve si vous lui apportez les choses suivantes : 1 paire de Protège-poignets désacralisés, 6 Débris d’armure en cuir, 1 Cristal arcanique et 2 Peaux robustes traitées."}
-t[9095]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une robe de givrefeu si vous lui apportez les ingrédients suivants : 1 Robe désacralisée, 25 Débris d'armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9096]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des jambières de givrefeu si vous lui apportez les ingrédients suivants : 1 paire de Jambières désacralisées, 20 Débris d'armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9097]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera un diadème de givrefeu si vous lui apportez les ingrédients suivants : 1 Diadème désacralisé, 15 Débris d'armure en tissu, 3 Etoffes lunaires et 3 Cristaux de nexus."}
-t[9098]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des protège-épaules de givrefeu si vous lui apportez les ingrédients suivants : 1 paire de Protège-épaules désacralisés, 12 Débris d'armure en tissu, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[9099]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des sandales de givrefeu si vous lui apportez les ingrédients suivants : 1 paire de Sandales désacralisées, 12 Débris d'armure en tissu, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[91]={d="Un ennemi de Stormwind s'est installé dans les collines à l’est des Carmines. D’infâmes voleurs utilisent les Arcanes pour répandre la terreur et la misère sur notre ville et ses habitants. Derrière cela, il y a une personne, Morganth ; c'est lui qui dirige cette entreprise maléfique.$b$bMorganth contrôle maintenant le clan des gnolls Sombrepoil, qu’il utilise pour ses exactions. De par la loi de Lakeshire, aider un ennemi du royaume est passible de la peine de mort.$b$bCes infâmes gnolls doivent être tués !$b$bRapportez-moi 10 pendentifs sombrepoil, et vous serez $grécompensé:récompensée;.",o="Apporter 10 Pendentifs sombrepoil au Bailli Conacher à l'Hôtel de ville de Comté-du-Lac."}
-t[910]={d="J'ai entendu parler des grands bateaux qui naviguent entre Cabestan et Baie-du-Butin ! C'est génial de voyager sur l'océan et de faire de grandes batailles navales. Peut-être que je serai un puissant marin de la Horde quand je serai grand ! Ouais !$B$BVous voulez bien m'emmener voir les quais de Cabestan, s'il vous plaît ? Je vous promets que je sauterai pas dans l'eau et que je ne ferai pas de bêtise. Je veux juste voir les grands bateaux et sentir l'eau salée de la mer ! Ouais !",o="Emmenez votre protégé sur les quais de Cabestan, dans les Tarides."}
-t[9100]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des gants de givrefeu si vous lui apportez les ingrédients suivants : 1 paire de Gants désacralisés, 8 Débris d'armure en tissu et 4 Etoffes lunaires."}
-t[9101]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une ceinture de givrefeu si vous lui apportez les ingrédients suivants : 1 Ceinture désacralisée, 8 Débris d'armure en tissu, 2 Cristaux des arcanes et 2 Etoffes lunaires."}
-t[9102]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des manchettes de givrefeu si vous lui apportez les ingrédients suivants : 1 paire de Manchettes désacralisées, 6 Débris d'armure en tissu, 1 Cristal arcanique et 1 Cristal de nexus."}
-t[9103]={d="Ce n’est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C’est pour ça qu’ils sont si chers. Tant qu’à mourir, autant que ce soit dans la peau d’un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j’ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une Robe de pestecœur si vous lui ramenez 1 Robe désacralisée, 25 Débris d’armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9104]={d="Ce n’est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C’est pour ça qu’ils sont si chers. Tant qu’à mourir, autant que ce soit dans la peau d’un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j’ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Jambières de pestecœur si vous lui ramenez 1 paire de Jambières désacralisées, 20 Débris d’armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9105]={d="Ce n’est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C’est pour ça qu’ils sont si chers. Tant qu’à mourir, autant que ce soit dans la peau d’un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j’ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera un Diadème de pestecœur si vous lui ramenez 1 Diadème désacralisé, 15 Débris d’armure en tissu, 3 Etoffes lunaires et 3 Cristaux de nexus."}
-t[9106]={d="Ce n’est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C’est pour ça qu’ils sont si chers. Tant qu’à mourir, autant que ce soit dans la peau d’un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j’ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Protège-épaules de pestecœur si vous lui ramenez 1 paire de Protège-épaules désacralisés, 12 Débris d’armure en tissu, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[9107]={d="Ce n’est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C’est pour ça qu’ils sont si chers. Tant qu’à mourir, autant que ce soit dans la peau d’un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j’ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Sandales de pestecœur si vous lui ramenez 1 paire de Sandales désacralisées, 12 Débris d’armure en tissu, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[9108]={d="Ce n'est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C'est pour ça qu'ils sont si chers. Tant qu'à mourir, autant que ce soit dans la peau d'un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j'ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Gants de pestecœur si vous lui ramenez 1 paire de Gants désacralisés, 8 Débris d’armure en tissu et 4 Etoffes lunaires."}
-t[9109]={d="Ce n'est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C'est pour ça qu'ils sont si chers. Tant qu'à mourir, autant que ce soit dans la peau d'un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j'ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une Ceinture de pestecœur si vous lui ramenez 1 Ceinture désacralisée, 8 Débris d’armure en tissu, 2 Cristaux des arcanes et 2 Etoffes lunaires."}
-t[911]={d="Ils disent qu'Orneval est la nouvelle frontière, et que le Rempart de Mor'shan dans les Tarides est à sa porte. Ça doit être génial d'être un pionnier, de trouver tout ce dont on a besoin dans la nature sauvage ! Ils disent que c'est là que la Horde et l'Alliance se battront le plus dans l'avenir, et je veux y être, $N !$B$BVous voulez bien m'emmener au Rempart de Mor'shan pour que je puisse voir à quoi ressemble la frontière, s'il vous plaît ? Je veux voir l'endroit où la Horde chasse ces sales elfes de la nuit puants !",o="Emmenez votre protégé au Rempart de Mor'shan dans la région nord des Tarides, juste à l'entrée d'Ashenvale."}
-t[9110]={d="Ce n'est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C'est pour ça qu'ils sont si chers. Tant qu'à mourir, autant que ce soit dans la peau d'un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j'ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Manchettes de pestecœur si vous lui ramenez 1 paire de Manchettes désacralisées, 6 Débris d’armure en tissu, 1 Cristal arcanique et 1 Cristal de nexus."}
-t[9111]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une Robe de foi si vous lui ramenez 1 Robe désacralisée, 25 Débris d’armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9112]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Jambières de foi si vous lui ramenez 1 paire de Jambières désacralisées, 20 Débris d’armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9113]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, vous fabriquera un Diadème de foi si vous lui ramenez 1 Diadème désacralisé, 15 Débris d’armure en tissu, 3 Etoffes lunaires et 3 Cristaux de nexus."}
-t[9114]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Protège-épaules de foi si vous lui ramenez 1 paire de Protège-épaules désacralisés, 12 Débris d’armure en tissu, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[9115]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Sandales de foi si vous lui ramenez 1 paire de Sandales désacralisées, 12 Débris d’armure en étoffe, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[9116]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Gants de foi si vous lui ramenez 1 paire de Gants désacralisés, 8 Débris d’armure en tissu et 4 Etoffes lunaires."}
-t[9117]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une Ceinture de foi si vous lui ramenez 1 Ceinture désacralisée, 8 Débris d'armure en tissu, 2 Cristaux des arcanes et 2 Etoffes lunaires."}
-t[9118]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Manchettes de foi si vous lui ramenez 1 paire de Manchettes désacralisées, 6 Débris d’armure en tissu, 1 Cristal arcanique et 1 Cristal de nexus."}
-t[9120]={d="Le phylactère est tout ce qui reste du maître de Naxxramas. Votre bon sens vous souffle de le détruire, afin que la liche ne puisse plus jamais se reformer. Heureusement, vous avez appris à faire taire la petite voix de la raison.$B$BIl y a aura bien quelqu'un, à la chapelle de l'Espoir de Lumière, qui sera disposé à vous payer grassement pour cet objet.",o="Apportez le Phylactère de Kel’Thuzad à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91208]={o="Trouvez la paladine effrayée au Glas."}
-t[91209]={o="Suivez la route vers l’est à la sortie du Glas pour rejoindre le village de Brill. Présentez-vous à Shari Morpuits afin de poursuivre votre entraînement."}
-t[9121]={d="Dans les profondeurs de Pestebois se trouve l'entrée de la citadelle de l'effroi, Naxxramas. Toutes les tentatives pour y pénétrer ont échoué en raison des balises magiques placées sur le portail runique - jusqu'à présent.$B$BNous avons mis au point un moyen d'entrer grâce à l'occultation arcanique - un vieux sortilège du Kirin Tor avec quelques modifications personnelles. Comme votre dévouement à la cause de l'Aube laisse encore un peu à désirer, $N, le prix en sera élevé. Peut-être préférerez-vous renoncer pour l'instant et revenir lorsque vous serez $grévéré:révérée; ou $gexalté:exaltée; afin de bénéficier d'une remise.",o="L'archimage Angela Dosantos à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est veut 5 Cristaux des arcanes, 2 Cristaux de nexus, 1 Orbe de piété et 60 pièces d'or. Vous devez aussi être <Honoré/Honorée> auprès de l'Aube d'argent."}
-t[9122]={d="Dans les profondeurs de Pestebois se trouve l'entrée de la citadelle de l'effroi, Naxxramas. Toutes les tentatives pour y pénétrer ont échoué en raison des balises magiques placées sur le portail runique - jusqu'à présent.$B$BNous avons mis au point un moyen d'entrer grâce à une sorte d'occultation arcanique permanente, un vieux sortilège du Kirin Tor avec quelques modifications personnelles. Cela étant dit, l'occultation est coûteuse. Mais puisque votre dévouement à la cause de l'Aube est admirable, nous sommes prêts à prendre en charge un partie des dépenses.",o="L'archimage Angela Dosantos à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est veut 2 Cristaux des arcanes, 1 Cristal de nexus et 30 pièces d'or. Vous devez aussi être <Révéré/Révérée> auprès de l'Aube d'argent."}
-t[9123]={d="Dans les profondeurs de Pestebois se trouve l'entrée de la citadelle de l'effroi, Naxxramas. Toutes les tentatives pour y pénétrer ont échoué en raison des balises magiques placées sur le portail runique - jusqu'à présent.$B$BNous avons mis au point un moyen d'entrer grâce à une sorte d'occultation arcanique permanente, un vieux sortilège du Kirin Tor avec quelques modifications personnelles. Cela étant dit, l'occultation est coûteuse. Cependant, votre dévouement à la cause de l'Aube est indéfectible ! Nous prendrons en charge toutes les dépenses.",o="L'archimage Angela Dosantos à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous accordera gratuitement l'Occultation arcanique. Vous devez être <Exalté/Exaltée> auprès de l'Aube d'argent."}
-t[9124]={d="Ça vous dirait de gagner une de ces jolies pièces ?$B$B<Leopold vous montre un insigne de la Croisade.>$B$BJ’ai un petit souci et vous pourriez peut-être m’aider à le résoudre, $N. Je fabrique des armures de traqueur des cryptes pour ceux qui sont assez fous pour s’aventurer dans Naxxramas. Bien qu’ils me fournissent l’essentiel du matériau de base pour réaliser ces armures, je manque continuellement de morceaux de démon des cryptes. Apportez-moi un bon paquet de ces morceaux et je vous les paierai avec un insigne, utilisable auprès des intendants.",o="Le veneur Leopold, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, veut que vous lui apportiez 30 Morceaux de démon des cryptes."}
-t[9126]={d="D’après les indications de don Julio, il faut des fragments d’os pour fabriquer l’armure de la faucheuse d’os. Beaucoup de fragments. Même si ceux qui sont assez cinglés pour s’aventurer dans Naxxramas me fournissent suffisamment de matériau de base pour réaliser l’armure, je n’ai jamais assez de fragments d’os du Fléau.$B$BAlors, qu’est-ce que vous en pensez ? Ça vous dirait de vous salir les mains et de détruire quelques bestioles du Fléau en même temps ? C’est du gagnant-gagnant.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, veut 30 Fragments d’os."}
-t[9128]={d="Salutations, $gaventurier:aventurière; ! Cherchez-vous du travail ? Je paye mes employés par le moyen d'insignes. Ces insignes peuvent être utilisés auprès de l'Intendant pour acheter des objets de puissance.$B$BIl vous suffit de m'apporter autant de noyaux des éléments que vous pouvez en porter. Le plus sera le mieux !$B$BVous les trouverez sur les élémentaires de formes et de tailles variées qui existent de par le monde.",o="L'archimage Angela Dosantos à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est veut 30 Noyaux des éléments."}
-t[91282]={o="Trouvez la forteresse de Bandarion et présentez-vous devant Breton Samuels."}
-t[91285]={o="Tuez 8 attaquants aileron noir et 8 oracles aileron noir, puis retournez voir Breton Samuels une fois que c’est fait."}
-t[91294]={o="Parlez aux habitants la forteresse de Bandarion."}
-t[913]={d="Le faucon-tonnerre, $N, est une bête féroce. Il est temps pour vous d'en affronter. Vous devez trouver où il rôde, puis m'apporter ses ailes comme preuve de votre chasse fructueuse.$B$BParvenez-y, et l'heure de notre séparation sonnera bientôt.",o="Trouver et tuer un faucon-tonnerre, et rapporter ses ailes à Jorn Skyseer, au Camp Taurajo."}
-t[9131]={d="Avez-vous déjà vu une armure de cuirassier, $c ? Non, bien sûr que non, vous n’êtes encore $gqu’un gamin:qu’une gamine;, un vulgaire moutard. Alors, laissez-moi vous dire une chose : c’est magnifique.$B$BVous vous demandez ce que cela à voir avec vous, hein ? Je vais vous le dire, $gle:la; môme. J’ai besoin de très nombreux morceaux de sombre fer, et je suis prêt à les payer.$B$BIls me serviront à créer des ensembles d’armures de cuirassier pour nos champions. Alors, ramenez-moi des morceaux et passez à la caisse.",o="Korfax, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, veut 30 Morceaux de sombre fer."}
-t[91316]={o="Récupérez 12 morceaux de bois solides à Ombreval, dans les clairières de Tirisfal."}
-t[91317]={o="Tuez 8 manœuvres ternis et 6 zélotes ternis, puis récupérez la tête du commandant Rudolph Gelhardt dans les clairières de Tirisfal."}
-t[9136]={d="Je fabrique un type d’armure spéciale, appelée marcherêve, pour les héros courageux qui entrent dans Naxxramas. Ils parviennent à me fournir la plupart des matériaux nécessaires, mais je suis toujours à l’affût de personnes capables de dénicher des palmes sauvages dans la flore de notre monde.$B$BVous penserez peut-être que ce travail est indigne de vous, mais sans ces palmes, il m’est impossible de fabriquer l’armure.$B$BJe suis aussi en mesure de vous rétribuer en vous remettant l’insigne de votre choix, car l’Aube et la Croisade me subventionnent.",o="Rayne de la chapelle de l’Espoir de Lumière dans les Maleterres de l’est veut 30 Palmes sauvages."}
-t[914]={d="Les druides des Cavernes des lamentations, les druides du Croc, sont une aberration. Ils appartenaient à un ordre de druides nobles voulant soigner les Tarides, mais ils tentent maintenant de plier cette terre à leurs fantasmes.$B$BIls ont quatre chefs, et chacun possède une gemme de rêve. Même à présent, leurs visages me hantent ! Vous devez les tuer et m'apporter les gemmes. Ces terres pourront peut-être ainsi connaître à nouveau la paix.$B$BAllez, $N. Vous les trouverez, tapis, au fond des Cavernes des lamentations.",o="Apporter les Gemmes de Cobrahn, d'Anacondra, de Pythas et de Serpentis à Nara Wildmane à Thunder Bluff."}
-t[9141]={d="Vous voulez une commission d'artisan ? Quoi ? Vous vous imaginez que je vais vous donner une de ces commissions si vivement recherchées juste parce que vous vous êtes $gmontré:montrée; ici ? Sûrement pas, feignasse. Des artisans du monde entier cherchent du travail ici sur le front.$B$BSi vous voulez une commission, vous allez devoir me montrer que vous êtes $gprêt:prête; à verser du sang pour la cause. Apportez-moi une marque de valeur et nous reparlerons.$B$BEt pour mettre vos petites mains poisseuses de $gbon à rien:bonne à rien; sur une de ces marques, vous n'avez qu'une chose à faire - commencez le carnage.",o="Le commandant d'ordonnance Metz, à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est, veut une Marque de valeur de l'Aube d'argent."}
-t[9142]={d="Vous savez comment ça se passe, mon petit. Pour une marque de valeur, vous recevez une commission d'artisan."}
-t[91488]={o="Apportez 5 peaux de sabot-de-mousse à Kurll à Valormok, en Azshara."}
-t[91497]={o="Apportez le sceau des gardiens, le sceau des guerriers et le sceau des Forestiers au tome d’invocation sin’dorei."}
-t[915]={d="DE LA GLACE ! Oh, s'il vous plaaaaîîîîîît, je peux avoir de la glace ?! La glace à la fraise est ma glace préférée, et la meilleure glace à la fraise du monde, c'est celle d'Aguilor & Dagharn ! C'est ma glace préférée dans le monde entier !$B$BJ'en ai mangé il y a longtemps aux courses des Salines, mais il paraît qu'ils en vendent en ville ! S'il vous plaît ? S'il vous plaaaaîîîîîît ? Avec une deuxième boule sur le dessus ??!?!",o="Aller chercher de la glace à la fraise pour votre protégé. Le gamin semble préférer la marque de glace Aguilor."}
-t[91500]={o="Détruisez les sceaux des Sin’dorei, puis apportez la tête de la magus Rimtori à Ag’tor Poing-de-Sang en Azshara."}
-t[9153]={d="Les nécropoles volantes du Fléau hantent les territoires de la Horde comme de l’Alliance. Les Terres foudroyées, Berceau-de-l’Hiver, les Steppes ardentes et Tanaris sont sillonnés par les ombres de ces forteresses aériennes.$B$BSeuls nos efforts coordonnés nous permettront de les repousser.$B$BLes nécropoles sont soutenues par des cercles magiques à proximité et dans chaque cercle, grouille une multitude de créatures mortes-vivantes. Nous avons découvert que nous pouvons détruire leurs défenses en abattant les hordes de créatures décérébrées qui entourent ces cercles.",o="Surveillez votre carte pour trouver une région subissant une attaque du Fléau. Allez-y et endommagez une nécropole en exterminant les créatures du Fléau aux alentours. Rapportez ensuite 10 de leurs Runes nécrotiques au commandant Thomas Helleran, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91531]={o="Apportez la tête du magus Rimtori à Belgrom Cogneroche à Orgrimmar."}
-t[91538]={o="Rapportez le tome d’invocation sin’dorei à Jediga, à Valormok."}
-t[9154]={d="Le Fléau est revenu, et ses serviteurs sont plus nombreux que jamais. L’Aube d’argent recrute tous les hommes et femmes ayant l’envie et les moyens de défendre nos contrées.$B$BSi vous souhaitez partager notre cause, apportez ce document au gardien des registres, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.",o="Apportez l’Annonce de l’appel aux armes au gardien des registres, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91547]={o="Apportez le tome d’invocation sin’dorei à Zevrost, à Orgrimmar."}
-t[91548]={o="Utilisez le tome d’invocation sin’dorei pour invoquer Vek’zol à l’autel des tempêtes dans les terres Foudroyées. Apportez le cœur de Vek’zol à Zevrost, à Orgrimmar."}
-t[91564]={o="Apportez 2 caisses en mithril et 1 $ltrousse:trousses; de réparation mécanique à Hnaz Bourdeflame."}
-t[91568]={o="Déterrez 10 fragments de trésors de Bien-nés à l’aide de la Pelle à trésor 3000. Apportez-les ensuite à Izvi Buldor, à Valormok."}
-t[91569]={o="Apportez une baguette de siphonnage de mana à Izvi Buldor à Valormok."}
-t[916]={d="Je suis venu à Sombrevallon pour observer les araignées Tissebois qui vivent dans la grotte de Sombrefil. Elles sont cousines d'une variété bien plus petite. Je pense que l'arbre-monde a eu un profond effet sur elles, et j'aimerais des spécimens à étudier pour confirmer cette hypothèse.$b$bD'abord, j'aimerais un peu de leur venin. Prélevez des glandes à venin de Tissebois sur les araignées à l'intérieur et autour de la grotte de Sombrefil, au nord. Je pourrai alors étudier les similitudes avec le venin de leurs cousines plus petites.",o="Apporter 10 Glandes à venin Tissebois à Gilshalan Windwalker, à Aldrassil."}
-t[91607]={o="Trouvez quelqu’un capable d’estimer la valeur du cristal colossal."}
-t[91608]={o="Collectez 5 bouteilles de miel sauvage dans des nids de guêpes à l’aide du pistolet à plombs de Kurll."}
-t[91610]={o="Pêchez 10 calmars hivernaux pour Kurll à Valormok."}
-t[91611]={o="Apportez un steak de requin mammouth à Kurll à Valormok."}
-t[9165]={d="Sans l’aide des aventuriers, ma caravane y serait restée, et moi avec ! Des créatures du Fléau surgissaient de toutes parts pour essayer de nous empêcher d’arriver jusqu’ici.$B$B<Le garde Didier s'éponge le front.>$B$BMaintenant il faut qu’on attende ici le grand maréchal Chambers. Il signera votre sauf-conduit à rapporter au commandant d’ordonnance Metz à la chapelle de l’Espoir de Lumière.$B$BAu fait $N, surveillez vos propos en présence de Chambers. C’est le genre d’officier qui vous arrache la tête pour mieux vous souffler dans les bronches, sauf qu’avec lui c’est pas une image...",o="Apportez le Sauf-conduit signé au commandant d'ordonnance Metz à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[91685]={o="Utilisez la baguette de siphonnage de mana sur la faille de ligne tellurique du lac Mennar. Ensuite, retournez voir Izvi Buldor avec la larme de Mennar."}
-t[91688]={o="Rendez-vous au sommet d’Éternité et parlez du village de survivants aux druides."}
-t[91696]={o="Escortez la matriarche peau-d’écorce hors de la tanière des Mort-bois et retournez au terrier des Peau-d’écorce."}
-t[91697]={o="Trouvez et parlez à l’ancienne Patte-de-brume et l’ancien Parlepin dans le terrier des Peau-d’écorce"}
-t[91698]={o="Récupérez une clé mort-bois sur un gardien mort-bois et retournez à la cage des Peau-d’écorce."}
-t[917]={d="À présent que j'ai le venin de ces araignées, j'aimerais étudier des spécimens vivants. Malheureusement, capturer une araignée géante est plus que je ne peux vous demander, jeune $c. Et je ne pourrais pas moi non plus maîtriser une araignée géante.$b$bSi vous pouvez trouver un œuf non encore éclos, alors il sera plus facile de posséder des spécimens, et je peux organiser les choses pour les enfermer avant que les araignées ne sortent.$b$bIl doit y avoir un nid, au plus profond de la grotte de Sombrefil. S'il vous plaît, partez chercher un œuf dans ce nid et rapportez-le-moi.",o="Apporter un Œuf d'araignée Tissebois à Gilshalan à Aldrassil."}
-t[91723]={o="Tuez 8 géomanciens kobolds à la mine Veine-de-jaspe, puis retournez voir Hamish Bergwort à la tour d’Azora."}
-t[91724]={o="Tuez 8 sorciers-voleurs défias au lac du Cairn, puis retournez voir Hamish Bergwort à la tour d’Azora."}
-t[91725]={o="Récupérez 5 fournitures d’enchantement volées dans les camps gnolls autour du lac du Cairn, puis allez voir Blixie Fitznicte près de la tour d’Azora."}
-t[91732]={o="Collectez 4 outils de minage dans la mine Veine-de-jaspe, puis retournez voir Hagar Lowe au camp de bûcherons du val d’Est."}
-t[91733]={o="Collectez la hache détrempée, la scie détrempée et la boîte à outils détrempée échouées en aval du camp de bûcherons du val d’Est, puis retournez voir Ormin Pelford."}
-t[91734]={o="Parlez à Jediga en Azshara."}
-t[91735]={o="Parlez à Jediga en Azshara."}
-t[91737]={o="Parlez à Jediga en Azshara."}
-t[91740]={o="Apportez la tête de Coassie à Merell Ross à la tour de la Crête."}
-t[91741]={o="Rapportez le livre au frère Paxton."}
-t[91743]={o="Récupérez 8 livres dérobés sur des Kobolds de la vallée de Comté-du-Nord et rapportez-les au frère Paxton."}
-t[91745]={o="Allez voir Kelsey Fond devant la mine de la Crête aux échos, dans la vallée de Comté-du-Nord."}
-t[91746]={o="Apportez la tête d’Ormepatte à Helene Tannepeau non loin de Comté-de-l’Or."}
-t[91751]={o="Dépecez des loups dans la forêt d’Elwynn jusqu’à obtenir 7 peaux de loups rugueuses et apportez-les à Helene Tannepeau non loin de Comté-de-l’Or."}
-t[91752]={o="Récupérez un sac de livres « d’images » auprès du trouve-qui-brille Narf et rapportez-le au maréchal McBride, devant l’abbaye de Comté-du-Nord."}
-t[91753]={o="Kitta Ventefeu de la tour d’Azora vous demande de récupérer 3 résidus lumineux. Vous pourrez obtenir des résidus lumineux en désenchantant les effigies en cire rudimentaires abandonnées par les géomanciens kobolds."}
-t[91754]={o="Récupérez 6 échantillons de sol non corrompu autour des contreforts du mont Hyjal."}
-t[91755]={o="Récupérez 12 feuilles verdoyantes sur des massifs corrompus dans les contreforts du mont Hyjal."}
-t[91758]={o="Allez voir Tordrin Tigelame près de l’écurie derrière l’abbaye de Comté-du-Nord."}
-t[91770]={o="Appliquez le cataplasme sur Fraxinus."}
-t[91772]={o="Suivez les traces des Kobolds avec le kit de pistage et allez avertir le maréchal Dughan, à Comté-de-l’Or."}
-t[91775]={o="Trouvez 6 livres perdus et « Les Joyeux Élémentaires », et rapportez-les au maréchal Dughan."}
-t[91777]={o="Récupérez « La Géomancie pour les jeunes sorciers curieux » et « Petit manuel des arcanes : La Magie en toute simplicité », puis rapportez-les au frère Paxton, à l’abbaye de Comté-du-Nord."}
-t[9178]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande FG-091 :$B$B120 cailloux denses.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 120 Cailloux denses et la Commission d’artisan - Cailloux denses au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9179]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande FG-428 :$B$B3 pansières impériales.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 3 Pansières impériales et la Commission d’artisan - Pansières impériales au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91794]={o="Récupérez 1 drapeau de la Horde et 3 morceaux de blason de la Horde pour Kal’tinzan à Sylvancienne."}
-t[918]={d="Les sylvains de Teldrassil sont des élémentaires de la Nature. D'une certaine manière, ils reflètent l'ordre naturel des plantes et des animaux sur notre Grand Arbre.$b$bAussi est-ce inquiétant de voir les sylvains devenir furieux.$b$bJe pense que cela a quelque chose à voir avec la terre. J'ai travaillé à différentes méthodes pour alimenter les plantes et aimerais les essayer sur des graines de sylvains. S'il vous plaît, pouvez-vous collecter des graines de sylvain autour du lac Al'Ameth et me les apporter ?",o="Apporter 8 Graines de sylvain à Denalan au lac Al'Ameth."}
-t[9181]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande FG-697 :$B$B3 marteaux volcaniques.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 3 Marteaux volcaniques et la Commission d’artisan - Marteaux volcaniques au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9182]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande FG-6020 :$B$B3 grandes haches en thorium.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 3 Grandes haches en thorium et la Commission d’artisan - Grandes haches en thorium au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9183]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande FG-80 :$B$B3 diadèmes radieux.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 3 Diadèmes radieux et la Commission d’artisan - Diadèmes radieux au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9184]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande TC-971 :$B$B10 bandeaux corrompus en cuir.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 10 Bandeaux corrompus en cuir et la Commission d’artisan - Bandeaux corrompus en cuir au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9185]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande TC-448 :$B$B25 renforts d'armure robustes.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 25 Renforts d'armure robustes et la Commission d’artisan - Renforts d'armure robustes au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91858]={o="Rendez-vous au Sépulcre dans la forêt des Pins-Argentés et parlez à Trevan Rol des voyageurs disparus du Cercle terrestre."}
-t[91859]={o="Parlez au nécrogarde Baldren à propos des mystérieux voyageurs du Cercle terrestre récemment passés au Sépulcre."}
-t[9186]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande TC-736 :$B$B9 ceintures corrompues en cuir.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 9 Ceintures corrompues en cuir et la Commission d’artisan - Ceintures corrompues en cuir au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91860]={o="Fouillez l’île de Fenris à l’est pour apprendre le sort des voyageurs du Cercle terrestre."}
-t[91861]={o="Inspectez le donjon de Fenris, au nord, et tentez de localiser le membre disparu du groupe du Cercle terrestre."}
-t[91862]={o="Récupérez la clé de l’île de Fenris sur des Gnolls poil-putride et utilisez-la pour libérer Lumina Chantelevent."}
-t[9187]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande TC-8485 :$B$B4 pantalons runiques en cuir.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 4 Pantalons runiques en cuir et la Commission d’artisan - Pantalons runiques en cuir au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91877]={o="Retrouvez Maerion Thaelemaches quelque part au mont Hyjal."}
-t[9188]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande CT-95 :$B$B6 pantalons en étoffe lumineuse.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 6 Pantalons en étoffe lumineuse et la Commission d’artisan - Pantalons en étoffe lumineuse au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91881]={o="Rencontrez Sefira Semperéclat à l’avant-poste."}
-t[91882]={o="Fouillez le mont Hyjal à la recherche de vestiges de la Grande Alliance."}
-t[91883]={o="Tuez Zarrat Aile-de-ver et rendez sa lance à Omnuron."}
-t[919]={d="De petits sylvains poussent près des eaux du lac Al'Ameth. J'ai bien peur que nous ne puissions plus rien faire pour ces jeunes sujets. Nous devons les arracher avant qu'ils ne grandissent trop et causent des problèmes.$B$BLorsque vous serez près du lac, arrachez les pousses de sylvains que vous verrez. Aidez-nous à garder une terre propre !",o="Apporter 12 Pousses de sylvain à Denalan au lac Al'Ameth."}
-t[9190]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande CT-635 :$B$B8 bottes en étoffe runique.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 8 Bottes en étoffe runique et la Commission d’artisan - Bottes en étoffe runique au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9191]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande CT-9999 :$B$B8 sacs en étoffe runique.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 8 Sacs en étoffe runique et la Commission d’artisan - Sacs en étoffe runique au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91920]={o="Récupérez 3 yeux de Murlocs et apportez-les à l’apothicaire Renferrel au Sépulcre."}
-t[91921]={o="Apporter la potion de Quinn à Quinn Yorick au lopin d’Ivar, au nord du Sépulcre."}
-t[91923]={o="Trouvez Celastrus l’Amer et détruisez-le, puis retournez voir Thylaen avec sa fronde brisée."}
-t[9194]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande CT-7229 :$B$B8 robes en étoffe runique.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 8 Robes en étoffe runique et la Commission d’artisan - Robes en étoffe runique au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9195]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande IN-11 :$B$B20 charges de sapeur gobelin.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 20 Charges de sapeur gobelin et la Commission d’artisan - Charges de sapeur gobelin au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91952]={o="Trouvez l’ermite Ketharas au mont Hyjal."}
-t[9196]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande IN-7 :$B$B20 grenades en thorium.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 20 Grenades en thorium et la Commission d’artisan - Grenades en thorium au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9197]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande IN-0 :$B$B4 coqs de combat gnome.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 4 Coqs de combat gnome et la Commission d’artisan - Coqs de combat gnome au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9198]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande IN-558 :$B$B14 tubes en thorium.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 14 Tubes en thorium et la Commission d’artisan - Tubes en thorium au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92]={d="Rien ne me ferait plus plaisir que de vous faire du goulash des Carmines. Mais il y a un petit problème. Lors la dernière attaque des orcs, j'ai dû nourrir la totalité des troupes de Stormwind. Mon garde-manger est complètement vide. Mais si vous me ramenez les ingrédients, je me ferai un plaisir de vous en préparer.$b$bIl me faut seulement 5 morceaux de Viande de condor coriace, 5 Groins de grands Broche-tripes et 5 portions de Chair croustillante d'araignée.",o="Le chef Breanna de Comté-du-Lac veut 5 morceaux de Viande de condor coriace, 5 Groins de grands Broche-tripes et 5 portions de Chair croustillante d'araignée."}
-t[920]={d="$n, n'est-ce pas ? J'ai entendu dire que Tenaron vous cherchait. Vous le trouverez à l'endroit le plus haut d'Aldrassil.$b$bIl se peut que nous vivions longtemps encore, mais ce serait mieux de ne pas le faire attendre trop longtemps.",o="Parler à Tenaron Stormgrip au sommet d'Aldrassil à Sombrevallon."}
-t[9200]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande AL-473 :$B$B10 potions de mana majeure.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 10 Potions de mana majeure et la Commission d’artisan - Potions de mana majeures au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92008]={o="Récupérez la commande de pièces détachées de Kaylaena Murmeprintemps auprès de Numi, à Long-Guet."}
-t[92009]={o="Transportez délicatement la caisse de pièces et de babioles jusqu’à Kaylaena Murmeprintemps au mont Hyjal."}
-t[9201]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande AL-1420 :$B$B15 potions de protection contre les Arcanes supérieure.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 15 Potions de protection contre les Arcanes supérieure et la Commission d’artisan - Potions de protection contre les Arcanes supérieures au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92011]={o="Fouillez les restes de la base de la Horde et récupérez 5 câbles effilochés, 5 morceaux de ferraille et 5 excréments calcifiés pour Kaylaena."}
-t[92014]={o="Rapportez 9 queues de renards feuillerousses à Johun « Uppercut » Dillas sur Hyjal."}
-t[92015]={o="Chassez les mouffettes autour de l’équipement de Johun sans les tuer."}
-t[92016]={o="Entrez dans le Puits d’éternité et examinez les racines de Nordrassil."}
-t[92017]={o="Obtenez 5 grandes plumes d’hippogriffe et 3 poils de chimère huileux pour Marn."}
-t[9202]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande AL-169110 :$B$B20 potions de soins majeure.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 20 Potions de soins majeure et la Commission d’artisan - Potions de soins majeures au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92020]={o="Apportez Le Grand Livre des gros lézards d’Hol’anyee à un druide au sommet du mont Hyjal."}
-t[9203]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande AL-90 :$B$B1 flacon de pétrification.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 1 Flacon de pétrification et la Commission d’artisan - Flacon de pétrification au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9204]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande PC-5 :$B$B40 anguilles pierre-écaille.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 40 Anguilles pierre-écaille et la Commission d’artisan - Anguilles pierre-écaille au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9205]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande PC-12 :$B$B30 poissons cuirassés.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 30 Poissons cuirassés et la Commission d’artisan - Poissons cuirassés au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9206]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande PC-9 :$B$B30 anguilles électriques.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 30 Anguilles électriques et la Commission d’artisan - Anguilles électriques au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92064]={o="Cassez la branche pour libérer Fenwick Changeressort."}
-t[92065]={o="Apportez la tête de Varrox Mornesabot au portier Hurlerage à Ursolan."}
-t[92066]={o="Trouvez le totem d’Ursoc et le totem d’Ursol dans le repaire des Noiregueules, puis retournez voir le gardien du savoir Nok à Ursolan."}
-t[92069]={o="Apportez les griffes du Grand ours et les défenses de l’Indompté à Ogtinc en Azshara."}
-t[92070]={o="Trouvez le propriétaire du collier de charmes ornés de plumes."}
-t[9208]={d="Avec les bons ingrédients, Zanza peut créer beaucoup de vieux enchantements trolls ! Vous connaissez la Garde sauvage ? Non, bien sûr que non. Votre cerveau est tout enfumé par la magie mineure des elfes.$B$BApportez-moi un arcanum de facture elfique que je puisse détruire cette aberration. Faites ça et vous aurez la Garde sauvage.",o="Zanza le Sans-Repos, de Zul'Gurub, veut un Arcanum de protection."}
-t[9209]={d="Avec les bons ingrédients, Zanza peut créer beaucoup de vieux enchantements trolls ! Vous connaissez la Garde sauvage ? Non, bien sûr que non. Votre cerveau est tout enfumé par la magie mineure des elfes.$B$BApportez-moi un arcanum de facture elfique que je puisse détruire cette aberration. Faites ça et vous aurez la Garde sauvage.",o="Zanza le Sans-Repos, de Zul'Gurub, veut un Arcanum de rapidité."}
-t[921]={d="Il est temps pour vous de partir en quête de votre destinée, $n. Mais avant que vous ne soyez $gprêt:prête; à vous aventurer au-delà de nos forêts enchantées, il y a beaucoup à apprendre de notre histoire récente.$b$bNotre peuple a beaucoup changé depuis la Bataille du mont Hyjal. Nordrassil n'est plus que l'ombre pâle de ce qu'il était autrefois... Son pouvoir avait battu Archimonde et repoussé la Légion ardente...$b$bIl y a une tâche que vous devez accomplir. Partez pour le Puits de lune au nord d'Aldrassil et apportez-moi une fiole de son eau.",o="Remplir la Fiole de cristal et la rapporter à Tenaron Stormgrip au sommet d'Aldrassil."}
-t[9210]={d="Avec les bons ingrédients, Zanza peut créer beaucoup de vieux enchantements trolls ! Vous connaissez la Garde sauvage ? Non, bien sûr que non. Votre cerveau est tout enfumé par la magie mineure des elfes.$B$BApportez-moi un arcanum de facture elfique que je puisse détruire cette aberration. Faites ça et vous aurez la Garde sauvage.",o="Zanza le Sans-Repos, de Zul'Gurub, veut un Arcanum de focalisation."}
-t[92100]={o="Trouvez le fourreau du vétéran de la Troisième guerre près de Sylvancienne."}
-t[92101]={o="Trouvez les marques laissées par le vétéran de la Troisième guerre au pied de la Grande élévation."}
-t[92102]={o="Utilisez le fourreau brodé pour retrouver le vétéran de la Troisième guerre au mont Hyjal, près du canon brisé du Repos du deuil."}
-t[92109]={o="Apportez 5 fioles vides, 5 brins de feuillargent et 5 pacifiques à la jeune alchimiste en herbe devant la grange de Ruisselune dans la marche de l’Ouest."}
-t[9211]={d="Ah, la Garde-glace. C’est une fine couche de magie protectrice qui recouvre certaines pièces d’équipement. Ceux qui se battent contre les créatures de glace ou de givre gagnent une protection améliorée contre leurs attaques en utilisant la Garde-glace.$B$BComme pour chaque chose que fabrique la Voix du courroux, il y a un prix à payer... Un prix qui ne baissera pas, même si vous passez la journée à geindre ! Alors, ça vous intéresse ?",o="Mataus la Voix du courroux, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, veut 10 Insignes de la Croisade et 30 pièces d’or."}
-t[92110]={o="Collectez 3 yeux de Murloc pour la jeune alchimiste en herbe devant la grange de Ruisselune dans la marche de l’Ouest."}
-t[92111]={o="Entrez dans le terrier des Peau-d’écorce et trouvez la Furbolg qu’ils nomment Osi."}
-t[92124]={o="Allez voir Daniel, l’assistant du frère Paxton à la bibliothèque."}
-t[9213]={d="Une idée de génie ! Suivant le même principe que la Garde-glace, l’Ombregarde se présente comme une fine couche de magie protectrice qui recouvre certaines pièces d’équipement. Et comme la Garde-glace, elle va vous coûter un gros paquet de fric.$B$B<Mataus tend la main et se frotte les doigts.>$B$BÇa vous intéresse ?",o="Mataus la Voix du courroux, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, veut 10 Insignes de la Croisade et 30 pièces d’or."}
-t[92147]={o="Tuez 18 harpies ailes-de-ver sur le mont Hyjal et rapportez leurs plumes à Phoebe Hauteplume."}
-t[92169]={o="Utilisez le bâton de la montagne sur 10 membres du Pacte noirépine au sommet d’Éternité afin de lever leurs protections, puis éliminez-les."}
-t[92171]={o="Rendez-vous au sanctuaire d’Aviana au mont Hyjal et cherchez le seigneur du ciel Omnuron pour lui demander de l’aide."}
-t[92189]={o="Apportez 2 pierres à aiguiser denses et 2 silex à aiguiser denses à Trigg Main-de-fer, à Sylvancienne, sur le mont Hyjal."}
-t[922]={d="$N, pouvez-vous apporter l'une des graines que vous avez trouvées à mon ami, Rellian Greenspyre ? Il est druide à Darnassus, et la dernière fois que nous avons parlé il m'a révélé son intérêt concernant mes travaux sur les sylvains. Il avait quelques idées de son côté et il appréciera d'avoir une graine comme spécimen à étudier.$B$BMerci, $N. Vous m'avez été d'un grand secours. J'espère qu'un jour, vous verrez les fruits de mon labeur.$B$BRellian parcourt souvent les chemins de l'Enclave cénarienne à Darnassus.",o="Apporter une Graine de sylvain à Rellian Greenspyre à Darnassus."}
-t[9221]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets puissants ?$B$BIl faut que je vous prévienne : si vous faites un achat alors que votre niveau de réputation auprès de l'Aube est Amical, vous paierez un gros supplément. Je vous conseille d'améliorer votre réputation auprès de l'Aube avant d'aller plus avant dans vos projets.",o="En échange de 30 Insignes de l'Aube et 30 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9222]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets d'une grande puissance ?$B$BIl faut que je vous prévienne : si vous faites un achat alors que votre niveau de réputation auprès de l'Aube est Amical, vous paierez un très gros supplément. Je vous conseille d'améliorer votre réputation auprès de l'Aube avant d'aller plus avant dans vos projets.",o="En échange de 110 Insignes de l'Aube et 110 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9223]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets puissants ?$B$BIl faut que je vous prévienne : si vous faites un achat alors que votre niveau de réputation auprès de l'Aube est Honoré, vous paierez un supplément que je qualifierais de prohibitif. Je vous conseille d'améliorer votre réputation auprès de l'Aube avant d'aller plus avant dans vos projets.",o="En échange de 20 Insignes de l'Aube et 20 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9224]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets d'une grande puissance ?$B$BIl faut que je vous prévienne : si vous faites un achat alors que votre niveau de réputation auprès de l'Aube est Honoré, vous paierez un très gros supplément. Je vous conseille d'améliorer votre réputation auprès de l'Aube avant d'aller plus avant dans vos projets.",o="En échange de 75 Insignes de l'Aube et 75 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9225]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets d'une grande puissance ?$B$BIl faut que je vous prévienne : les articles épiques achetés lorsqu'on est révéré auprès de l'Aube sont encore très chers. Je vous conseille d'améliorer votre réputation auprès de l'Aube avant d'aller plus avant dans vos projets.",o="En échange de 45 Insignes de l'Aube et 45 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9226]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets puissants ?$B$BLes objets proposés à ceux qui sont révérés auprès de l'Aube ont un prix tout à fait raisonnable. Je vous encourage à faire un achat !",o="En échange de 7 Insignes de l'Aube et 7 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9227]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets puissants ?$B$BVous bénéficiez d'une remise sur les objets proposés à ceux qui sont exaltés auprès de l'Aube. Je vous encourage à faire un achat !",o="En échange de 6 Insignes de l'Aube et 6 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9228]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets d'une grande puissance ?$B$BCeux qui sont exaltés auprès de l'Aube bénéficient de nos meilleures offres ! Je vous encourage à faire un achat.",o="En échange de 27 Insignes de l'Aube et 27 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9229]={d="Ramaladni était un guerrier de la Confrérie, et un élève du généralissime Mograine avant même la création de l’Aube ! Quand il a appris la nouvelle de la mort de Mograine, il a été submergé par la colère et la haine.$B$BComprenez-moi bien, $N, quand on laisse la rage et la vengeance prendre les rênes, on cesse d’être un être humain. On devient la personnification des émotions qui nous contrôlent. Et c’est ainsi que Ramaladni, esprit du châtiment, est entré dans Naxxramas pour satisfaire sa vengeance... et n’est jamais revenu.$B$BAllez dans Naxxramas et découvrez ce qui est arrivé à Ramaldani.",o="Entrez dans Naxxramas et découvrez le Destin de Ramaladni."}
-t[923]={d="Une maladie décime les sylvains. Nous essayons d'en trouver la cause, mais tant que nous n’y parvenons pas nous devons arracher les sylvains contaminés, pour la sécurité de Teldrassil. Ceux qui poussent près du lac d'Aigue-vive, au nord de Teldrassil, sont les plus atteints. Nous devons les arracher !$b$bDétruisez les sylvains que vous trouvez, et prélevez la Tumeur moussue qui se développe sur eux. Apportez-moi les tumeurs afin qu'elles soient brûlées.",o="Apporter 5 Tumeurs moussues à Rellian Greenspyre à Darnassus."}
-t[9230]={d="Réparer cet anneau pourrait bien être un vrai défi, $N. Il a été fabriqué à partir des runes que l’on trouve sur les bâtiments du Fléau, comme Naxxramas. D’autres objets sont nécessaires, mais votre premier souci doit être de récupérer ces runes de givre. Si vous me fournissez ce dont j’ai besoin, cet anneau retrouvera sa gloire première.",o="Korfax, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, veut que vous lui rameniez 1 Rune de givre, 1 Saphir bleu et 1 Barre d’arcanite."}
-t[92317]={o="Obtenez une goutte de vie volée sur des créatures du Fléau dans les ruines du mont Hyjal, puis retournez voir Ketharas."}
-t[9232]={d="Vous vous imaginez être $gun héros:une héroïne; de l’Aube, pas vrai ? J’ai vu nos plus grands soldats submergés par la racaille de Kel’Thuzad ! Après ça, combien pensez-vous que je vais parier sur $gun ahuri fraîchement débarqué:une ahurie fraîchement débarquée; ?$B$B<Wilheim soupire.>$B$BM’enfin, c’est pas comme si j’avais le choix. Y’a personne d’autre, alors autant vous aider.$B$BOmarion m’a laissé avec un seul patron. C’est tout ce que j’ai à mon répertoire... Je peux faire quelques variations sur ce thème de pantalon, il faudra juste que vous me trouviez les matériaux.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 2 Runes de givre, 2 Essences d'eau, 2 Saphirs bleus et 30 pièces d’or."}
-t[92328]={o="Tournez les deux engrenages et connectez les deux terminaux de batterie de chaque côté du lanceur de glaives de Kaylaena."}
-t[92329]={o="Allez à la crête au sud de l’atelier de Kaylaena et trouvez un moyen bruyant d’attirer Ghansurok la chimère pour l’attaquer."}
-t[9233]={d="Wilhelm,$B$BSi vous lisez ceci, c’est que je suis enfin mort. Je tiens à ce que vous sachiez que mes dernières pensées ont été pour vous et pour votre complète incompétence en matière d’artisanat. Malheureusement, $gle porteur:la porteuse; de ce recueil est encore pire que vous dans ce domaine.$B$BCe livre contient le reste de mes recettes. Fabriquez ce $gqu’il:qu’elle; vous demandera. Je suis certain que vous allez lui faire payer une fortune parce qu’au fond de vous, vous n’êtes qu’un misérable.$B$BAvec tout mon mépris,$B$BOmarion",o="Remettre le Recueil d’Omarion à l’artisan Wilhelm à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92335]={o="Allez chercher une pincée de cendres d’Azgalor dans les ruines de Dae’gun, au mont Hyjal."}
-t[9234]={d="Grâce à vous et Omarion (qu’il repose en paix), je suis maintenant capable de forger des gantelets plaie-de-glace. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 5 Runes de givre, 12 barres de thorium, 2 barres d'arcanite, 2 Essences d'eau et 200 pièces d’or."}
-t[92343]={o="Récoltez 10 coiffes racinaires de Nordrassil dans le repaire des Noiregueules pour Nara Crin-Sauvage aux Pitons-du-Tonnerre."}
-t[92344]={o="Récoltez 10 coiffes racinaires de Nordrassil dans le repaire des Noiregueules pour Mathrengyl Pasdelours à Darnassus."}
-t[92345]={o="Parlez à Mathrengyl Pasdelours à l’enclave Cénarienne, à Darnassus."}
-t[92346]={o="Parlez à Nara Crin-Sauvage à la cime des Anciens, aux Pitons-du-Tonnerre."}
-t[9235]={d="Grâce à vous et Omarion (qu’il repose en paix), je suis maintenant capable de forger des brassards plaie-de-glace. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 4 Runes de givre, 12 barres de thorium, 2 barres d'arcanite, 2 Essences d'eau et 200 pièces d’or."}
-t[9236]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de forger la cuirasse plaie-de-glace. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 8 Runes de givre, 16 barres de thorium, 2 barres d'arcanite, 4 Essences d'eau et 300 pièces d’or. Vous devez aussi être <Exalté/Exaltée> par l’Aube d’argent."}
-t[9237]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de coudre une cape glaciaire. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 5 Runes de givre, 4 Rouleaux d’étoffe runique, 2 Essences d’eau, 4 Soies d’araignée toilacier et 200 pièces d’or. Vous devez aussi être <Exalté/Exaltée> par l’Aube d’argent."}
-t[9238]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de coudre des poignets glaciaires. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 4 Runes de givre, 2 Rouleaux d’étoffe runique, 2 Essences d’eau, 2 Soies d’araignée toilacier et 200 pièces d’or."}
-t[9239]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de coudre des gants glaciaires. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 5 Runes de givre, 4 Rouleaux d’étoffe runique, 4 Essences d’eau, 2 Soies d’araignée toilacier et 200 pièces d’or."}
-t[924]={d="La Graine démoniaque est un outil puissant au service de la Légion ardente. Elle repose dans une caverne du pic de Brume-funeste, au-dessus d'un diabolique autel de feu.$b$bJ'ai préparé des Pierres de puissance qui, lorsqu'elles seront placées près de la graine, couperont sa connexion avec la Légion.$b$bPrenez une pierre sur la table et portez-la à l'autel de feu au sommet du pic de Brume-funeste. Voyagez à l'ouest, puis au nord lorsque la route se divise. Le pic sera sur votre gauche. L'escalade la plus sûre s'effectue par la face nord.$b$bEt faites vite, le pouvoir de la pierre faiblit avec le temps.",o="Prendre une Pierre de puissance imparfaite. L'apporter à l'autel de feu avant que le pouvoir de la pierre n'expire, puis revenir à Ak'Zeloth."}
-t[9240]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de coudre un gilet glaciaire. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 8 Runes de givre, 8 Rouleaux d’étoffe runique, 6 Essences d’eau, 4 Soies d’araignée toilacier et 300 pièces d’or. Vous devez aussi être <Exalté/Exaltée> par l’Aube d’argent."}
-t[92401]={o="Enquêtez sur la disparition d’Edward Tissecœur dans les ruines de Lordaeron."}
-t[9241]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner des brassards polaires. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 4 Runes de givre, 12 Cuirs enchantés, 3 Essences d'eau, 3 Peaux robustes traitées et 200 pièces d’or."}
-t[92415]={o="Apportez la lettre tachée de sang à la directrice de l’orphelinat Rossignol, à Hurlevent."}
-t[9242]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner des gants polaires. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 5 Runes de givre, 12 Cuirs enchantés, 3 Essences d'eau, 3 Peaux robustes traitées et 200 pièces d’or."}
-t[92421]={o="Récupérez 25 membres intacts dans les ruines de Lordaeron pour Morbin Plaie-lumineuse, à Fossoyeuse."}
-t[92422]={o="Tuez Rath’mael, dans les ruines de Lordaeron, pour le nécrogarde Kristof, à Brill."}
-t[9243]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner des jambières polaires. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 8 Runes de givre, 16 Cuirs enchantés, 5 Essences d'eau, 5 Peaux robustes traitées et 300 pièces d’or. Vous devez aussi être <Exalté/Exaltée> par l’Aube d’argent."}
-t[92432]={o="Allez voir l’image de l’archimage Modera près de la cité de Dalaran."}
-t[92433]={o="Apportez 6 mini-burgers de cerf savoureux à Hnaz Bourdeflame, à Sylvancienne."}
-t[92434]={o="Trouvez un moyen d’entrer dans Dalaran sur les rives du lac Lordamere."}
-t[9244]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner des brassards glacécaille. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 4 Runes de givre, 16 Ecailles de scorpide épaisses, 5 Essences d'eau, 3 Peaux robustes traitées et 200 pièces d’or."}
-t[92446]={o="Apportez la carcasse de lapin dans les bois au sud, attirez Gratte-tête, éliminez-le et rapportez ses griffes à Zet’gan."}
-t[92449]={o="Éliminez 3 soldats oubliés et 12 voraces écorcheurs."}
-t[9245]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner des gantelets glacécaille. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 5 Runes de givre, 16 Ecailles de scorpide épaisses, 5 Essences d'eau, 3 Peaux robustes traitées et 200 pièces d’or."}
-t[92456]={o="Récupérez une floraison gangrimprégnée de la cité de Dalaran pour Shylamiir à Hurlevent."}
-t[92457]={o="Éliminez 8 vestiges en chasse, 8 vestiges saturés et 8 échos de mana dans Dalaran pour l’archimage Modera, qui se tient devant la cité."}
-t[92458]={o="Collectez le granule arcanique pour l’image de l’archimage Modera, près de la cité de Dalaran."}
-t[92459]={o="Parlez à l’archimage Célindra, dans la cité de Dalaran."}
-t[9246]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner une cuirasse glacécaille. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 8 Runes de givre, 24 Ecailles de scorpide épaisses, 7 Essences d'eau, 5 Peaux robustes traitées et 300 pièces d’or. Vous devez aussi être <Exalté/Exaltée> par l’Aube d’argent."}
-t[92460]={o="Parlez à Rorian le Cherchejour dans le bosquet de Thendal."}
-t[92461]={o="Éliminez 8 jeunes vuldrènes dans le bosquet de Thendal."}
-t[92462]={o="Éliminez 8 mouches-cirrus agaçantes dans le bosquet de Thendal."}
-t[92463]={o="Détruisez la reine mouche-cirrus dans le bosquet de Thendal."}
-t[92464]={o="Parlez à Yala Veillevent dans le bosquet de Thendal."}
-t[92465]={o="Tuez 6 vents tourbillonnants et 7 convertis al’aketh dans le bosquet de Thendal."}
-t[92466]={o="Apportez une chevalière d’Akir au sculpte-vent Boro."}
-t[92467]={o="Trouvez la cime des esprits et buvez le sapta de terre."}
-t[92468]={o="Apportez le quartz brut au sculpte-vent Boro dans le bosquet de Thendal."}
-t[92469]={o="Signalez la présence des Al’Aketh à Rorian le Cherchejour dans le bosquet de Thendal."}
-t[9247]={d="$N,$B$BVous avez déjà servi les intérêts de l’Aube d’argent dans le passé, et toujours au meilleur de vos capacités. L’appel du clairon retentit une fois de plus, comme aux heures les plus noires de notre histoire.$B$B$N, veuillez vous présenter au gardien des registres, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, si vous êtes $gprêt:prête; à nous aider encore une fois.",o="Rapportez cette lettre au gardien des registres, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92470]={o="Tuez 8 charognards urseras et récupérez la tête d’Urs’anah, la mère de la tanière, dans le bosquet de Thendal."}
-t[92471]={o="Parlez à Aetheen des Trombes dans le bosquet de Thendal."}
-t[92472]={o="Présentez-vous à la connétable Aonda à Shen’dar."}
-t[92473]={o="Récupérez 6 griffes d’urseras faméliques sur les urseras faméliques dans le bosquet de Thendal."}
-t[92474]={o="Sautez du haut de la tour de guet du bosquet de Thendal et utilisez votre compétence Marche sur l’air pour ralentir votre chute."}
-t[92479]={o="Lisez la lettre écrite à la hâte et parlez à Tordrin Tigelame à l’abbaye de Comté-du-Nord."}
-t[9248]={d="Ishnu-alah, $R. Montrez-moi une preuve de la mort d’un seigneur du Conseil abyssal, et je vous récompenserai avec un objet qui devrait vous aider dans vos combats contre les Qiraji.",o="Aurel Feuilledor du Fort cénarien, en Silithus, veut que vous lui apportiez 1 Sceptre abyssal. Vous devez également être Honoré par le Cercle cénarien."}
-t[92481]={o="Examinez le cristal de rappel luminescent, puis parlez à Dorii Murméclat dans le bosquet de Thendal."}
-t[92482]={o="Lisez la note gribouillée, puis parlez à Tai’ree Doublevue dans le bosquet de Thendal."}
-t[92483]={o="Lisez la note simple, puis parlez à Akeri Lamebrune dans la tour de guet, dans le bosquet de Thendal."}
-t[92484]={o="Examinez le cristal de rappel bourdonnant, puis parlez au sculpte-vent Boro dans le bosquet de Thendal."}
-t[92485]={o="Lisez le parchemin plié, puis parlez à Xyton Vent-argent dans le bosquet de Thendal."}
-t[92489]={o="Tuez l’élémentaire de mana pour le grand sorcier Andromath à Hurlevent."}
-t[925]={d="On dit que Cairne Sabot-de-sang est l'un des plus grands héros de la Horde de tous les temps. Quand je serai grand, je veux être un héros de la Horde, moi aussi !$B$BVous connaissez Cairne, $N ? Vous pouvez me faire une faveur, s'il vous plaît ? Vous pouvez avoir son empreinte de sabot pour moi ? Je sais pas comment lui demander, et c'est sans doute une personne bien trop occupée pour s'occuper de quelqu'un comme moi... Mais pas vous ! Vous êtes $gun aventurier:une aventurière;, comme lui ! Je parie qu'il vous donnerait facilement son empreinte de sabot !$B$BS'il vous plaît ?",o="Allez aux Pitons-du-Tonnerre pour tenter d'obtenir l'empreinte de sabot de Cairne pour votre protégé."}
-t[9250]={d="Avec la hampe reconstituée, Atiesh est presque entièrement réparé. Il ne manque plus maintenant que la tête et le talon. Bon, il restera aussi un problème mineur à régler, le bâton servant de canal au maléfique Sargeras.$B$BTrouvez quelqu'un pour vous aider à retrouver les parties manquantes du bâton et pour l'exorciser.",o="Trouvez quelqu’un pour vous aider à récupérer les deux dernières parties du bâton, et pour le débarrasser du mal qui l’habite."}
-t[92500]={o="Trouvez le Joyau de l’horizon dans les nids de harpie aile-de-ver au mont Hyjal et apportez-le à Ketharas."}
-t[9251]={d="Vous vous demandez pourquoi vous êtes encore en vie. Après tout, vous avez en votre possession un objet hautement maléfique. La réponse est incertaine, $N. Je ne fais que ce que je dois.$B$BKel'Thuzad trône à Naxxramas, d'où il tisse ses complots... Il recherche ce que vous possédez et il possède ce que vous recherchez.$B$BEn ce qui concerne le talon du bâton, le nain Brann Barbe-de-bronze le détenait quand il est entré dans Ahn'Qiraj. Il n'y est plus mais le talon du bâton y est resté.$B$BSi vous parvenez à en récupérer les morceaux, rapportez-les-moi.",o="Anachronos, aux Grottes du temps en Tanaris, veut la Tête d’Atiesh et le Talon d’Atiesh."}
-t[92514]={o="Parlez à Illaya Ambrevent et Coriella Calmebrise à Shen’dar."}
-t[92515]={o="Collectez 10 fourrures de fièregriffe sur les fièregriffes des hautes-terres de Shen’dar."}
-t[92516]={o="Tuez 8 jeunes hippogriffes, 6 protecteurs hippogriffes et une matriarche hippogriffe dans les hautes-terres de Shen’dar."}
-t[92517]={o="Tuez 10 bandits des hautes-terres et leur chef, Bennic « Mauvais vent », dans les hautes-terres de Shen’dar."}
-t[92519]={o="Récupérez une caisse de toniques empaquetés au laboratoire de Jorell, à la ferme de Go’shek, puis retournez voir le docteur Gregory Victor au Trépas-d’Orgrim."}
-t[92528]={o="Fouillez Falaath pour tenter de percer à jour les intentions de la secte dans les hautes-terres de Shen’dar."}
-t[92529]={o="Présentez-vous au missionnaire Jasaan près de l’entrée de Falaath. Si vous perdez votre marque d’Akir, retournez voir Sania Flot-d’Argent à Shen’dar pour la récupérer."}
-t[92532]={o="Lisez la note chiffonnée qu’on vous a donnée, puis cherchez la maître-lame Ren dans la tour de guet de Thendal."}
-t[92533]={o="Récupérez un kriss de ritualiste maléfique ainsi qu’un bâton en écorce noueuse recourbé des sectateurs noirépines."}
-t[92544]={o="Tuez 6 brutes al’aketh, 4 néophytes al’aketh et Malduko Fracasse-nuage dans le bosquet de Thendal."}
-t[92550]={o="Rendez-vous dans les ruines de Falaath et tuez 6 mande-foudre al’aketh et 4 foudres vivantes et rapportez la tête du commandant Cyclas."}
-t[92551]={o="Récupérez 10 paquets de fournitures de Shen’dar volées à Falaath, dans les hautes-terres de Shen’dar."}
-t[92553]={o="Collectez 3 petits œufs et 8 morceaux de viande de trotteur sur les créatures des hautes-terres de Shen’dar."}
-t[9257]={d="Cette dernière besogne sera la plus difficile de toutes, $N. Vous avez déjà affronté et vaincu un Dieu très ancien et le général du roi-liche, mais vous devez maintenant faire face à la main de Sargeras.$B$BApportez le bâton à Stratholme. C'est là-bas que vous trouverez une étendue de terre consacrée : le sol sur lequel les plus grands chevaliers du Lordaeron ont été abattus. Placez le bâton souillé sur le sol sacré et préparez-vous à ce qu'une entité au pouvoir immense s'en échappe... Exécutez l'être démoniaque qui contrôle le bâton, puis revenez me trouver.",o="Anachronos, aux Grottes du temps en Tanaris, veut que vous emportiez Atiesh, le grand bâton du Gardien, à Stratholme et que vous le placiez sur la Terre consacrée. Abattez l'entité qui sera extraite du bâton et retournez le voir."}
-t[92579]={o="Apportez le rapport écrit d’Aonda à Valennia Poing-Tempête, à Valanaar."}
-t[92591]={o="Utilisez la torche de survivant sur le tas d’os, puis récupérez l’amulette de réanimation."}
-t[92592]={o="Utilisez la torche de survivant sur le tas d’os, puis récupérez l’amulette de réanimation."}
-t[92593]={o="Entrez dans Dae’gun et localisez un poste d’observation en hauteur, puis retournez faire votre rapport à Johun."}
-t[92594]={o="Détruisez 15 massifs corrompus pour Kaylaena Murmeprintemps à l’atelier des contreforts Souillés."}
-t[92595]={o="Écoutez ce qu’Illaya Ambrevent a à dire."}
-t[92596]={o="Asseyez-vous et discutez avec Rathiril Lance-Solaire."}
-t[92597]={o="Utilisez votre compétence raciale Lecture de ligne tellurique à la ligne tellurique dans le bosquet de Thendal."}
-t[92598]={o="Utilisez votre compétence raciale Vue céleste à la convergence élémentaire dans le bosquet de Thendal."}
-t[9260]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Stormwind de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certain, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur de Stormwind et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[92609]={o="Collectez 9 plumes de chouettes d’Hyjal pour Zet’gan."}
-t[9261]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Ironforge de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certain, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur d'Ironforge et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[92612]={o="Rendez-vous à Havrenuit à Reflet-de-Lune et demandez l’aide de Dendrite Brasétoile de la part de Ketharas."}
-t[9262]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Darnassus de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certaine, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur de Darnassus et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[9263]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Orgrimmar de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certain, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur d'Orgrimmar et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[9264]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Thunder Bluff de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certaine, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur de Thunder Bluff et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[92640]={o="Parlez à Valennia Poing-Tempête à Valanaar et suivez ses instructions."}
-t[92642]={o="Éliminez 4 soigneurs al’aketh et 8 bagarreurs al’aketh dans les plaines Aérelles."}
-t[92643]={o="Trouvez le transfuge de la secte à la maison dans les hautes-terres, au nord-ouest de Valanaar."}
-t[92644]={o="Apportez le cristal luminescent à Talaanis Chantelombre, à Valaanar."}
-t[92645]={o="Tuez la commandante Belguilos dans les plaines Aérelles."}
-t[92646]={o="Prenez le portail vers les hauteurs des flèches Rohashi et rejoignez Elaadrin Trombecalme et Ayessa Chantelaube dans leur confrontation avec la grande prêtresse Lorthuna."}
-t[9265]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Undercity de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certain, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur d'Undercity et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[92679]={o="Écoutez ce qu’Alvarion Champ-des-Vents a à dire et trouvez Aamelia Champ-des-Vents au verger Champ-des-Vents."}
-t[92682]={o="Collectez 10 pommes d’orage mûres et tuez 5 bandits affamés au verger Champ-des-Vents."}
-t[92683]={o="Récupérez 5 tas de poussière de voltemouche sur des voltemouches dans les plaines Aérelles."}
-t[92684]={o="Récupérez 7 filets de trotteur des trombes des plaines sur des trotteurs des trombes hargneux dans les plaines Aérelles."}
-t[92685]={o="Récupérez 7 masques de bandit tachés de sang sur des bandits de grand chemin dans les plaines Aérelles."}
-t[9269]={d="Cette dernière besogne sera la plus difficile de toutes, $N. Vous avez déjà affronté et vaincu un Dieu très ancien et le général du roi-liche, mais vous devez maintenant faire face à la main de Sargeras.$B$BApportez le bâton à Stratholme. C’est là-bas que vous trouverez une étendue de terre consacrée : le sol sur lequel les plus grands chevaliers du Lordaeron ont été abattus. Placez le bâton souillé sur le sol sacré et préparez-vous à ce qu’une entité au pouvoir immense s’en échappe... Exécutez l’être démoniaque qui contrôle le bâton, puis revenez me trouver.",o="Anachronos, aux Grottes du temps en Tanaris, veut que vous emportiez Atiesh, le grand bâton du Gardien, à Stratholme et que vous le placiez sur la Terre consacrée. Abattez l’entité qui sera extraite du bâton et retournez le voir."}
-t[92693]={o="Parlez à Aamelia Champ-des-Vents quand serez prête à affronter le chef des bandits."}
-t[92698]={o="Parlez de l’assemblage du cyclone défectueux à Aamelia Champ-des-Vents."}
-t[92699]={o="Allez voir Elaadrin Trombecalme à Valanaar."}
-t[927]={d="Le cœur de Noiremousse le Fétide est couvert d'une mousse sombre et huileuse. En fait, ce qui permet d’identifier ce cœur, c’est sa pulsation, lente et rythmée.$b$bPeut-être que Denalan voudra voir ce cœur ?",o="Apporter le Cœur moussu à Denalan au lac Al'Ameth."}
-t[9270]={d="Cette dernière besogne sera la plus difficile de toutes, $N. Vous avez déjà affronté et vaincu un Dieu très ancien et le général du roi-liche, mais vous devez maintenant faire face à la main de Sargeras.$B$BApportez le bâton à Stratholme. C’est là-bas que vous trouverez une étendue de terre consacrée : le sol sur lequel les plus grands chevaliers du Lordaeron ont été abattus. Placez le bâton souillé sur le sol sacré et préparez-vous à ce qu’une entité au pouvoir immense s’en échappe... Exécutez l’être démoniaque qui contrôle le bâton, puis revenez me trouver.",o="Anachronos, aux Grottes du temps en Tanaris, veut que vous emportiez Atiesh, le grand bâton du Gardien, à Stratholme et que vous le placiez sur la Terre consacrée. Abattez l’entité qui sera extraite du bâton et retournez le voir."}
-t[92700]={o="Allez voir Ayessa Chantelaube à Valanaar."}
-t[92701]={o="Apportez le rapport écrit d’Aonda à Valennia Poing-Tempête, à Valanaar."}
-t[92702]={o="Trouvez une branche assez solide pour pouvoir atteindre Fenwick Changeressort."}
-t[92703]={o="Parlez à Alvarion Champ-des-Vents à Valanaar."}
-t[92706]={o="Apportez la nageoire dorsale de Bruuz à Gazleu, à Cabestan."}
-t[92707]={o="Apportez les garde-poignets de goliath à Drum Lagangrène à Trépas-d’Orgrim."}
-t[92708]={o="Écoutez ce qu’Ayessa Chantelaube a à dire."}
-t[92709]={o="Écoutez ce qu’Elaadrin Trombecalme a à dire."}
-t[9271]={d="Cette dernière besogne sera la plus difficile de toutes, $N. Vous avez déjà affronté et vaincu un Dieu très ancien et le général du roi-liche, mais vous devez maintenant faire face à la main de Sargeras.$B$BApportez le bâton à Stratholme. C’est là-bas que vous trouverez une étendue de terre consacrée : le sol sur lequel les plus grands chevaliers du Lordaeron ont été abattus. Placez le bâton souillé sur le sol sacré et préparez-vous à ce qu’une entité au pouvoir immense s’en échappe... Exécutez l’être démoniaque qui contrôle le bâton, puis revenez me trouver.",o="Anachronos, aux Grottes du temps en Tanaris, veut que vous emportiez Atiesh, le grand bâton du Gardien, à Stratholme et que vous le placiez sur la Terre consacrée. Abattez l’entité qui sera extraite du bâton et retournez le voir."}
-t[92727]={o="Découvrez ce qui est arrivé à Fillion Flammebrise."}
-t[92741]={o="Rendez-vous dans la forêt de Trombenoire et récupérez 8 serres de criailleuses pour Iaadaria Vent-Amer à Valanaar."}
-t[92742]={o="Utilisez le kit d’échantillonnage d’eau de puits pour collecter des échantillons dans les puits de la ferme des Jansen et de la ferme des Molsen."}
-t[92743]={o="Maintenez votre réputation auprès des Magram et rapportez une couronne de conquérant trouvée dans les terres Ingrates à Warug au village des Magram."}
-t[92744]={o="Alba Lunepâle vous demande de récupérer 7 branchies de Murloc de Longrivage sur les côtes de la marche de l’Ouest."}
-t[92745]={o="Tuez 4 terrassiers kobold à la mine Veine-de-Jango et 6 mineurs Rivepatte à la carrière de la côte de l’Or."}
-t[92747]={o="Récupérez 8 fournitures d’ingénierie suspectes à Ruisselune."}
-t[92748]={o="Rendez-vous au quartier des Nains à Hurlevent et cherchez un ingénieur pour vous aider."}
-t[92749]={o="Obtenez 10 bâtons de dynamite basique en les fabriquant, en les échangeant ou à l’hôtel des ventes, puis retournez voir Fée Dérailleur dans le quartier des Nains, à Hurlevent."}
-t[92750]={o="Parlez à une personne du renseignement de Hurlevent pour obtenir un détonateur à distance."}
-t[92751]={o="Apportez le kit de détonateur à distance à Fée Dérailleur, au quartier des Nains de Hurlevent."}
-t[92752]={o="Retournez voir Alba Lunepâle à la marche de l’Ouest."}
-t[92753]={o="Trouvez la forge cachée dans les Mortemines et placez les explosifs de destruction ultime à proximité. Rejoignez ensuite Alba Lunepâle à la sortie des Mortemines."}
-t[92754]={o="Maintenez votre réputation auprès des Magram et rapportez 3 potions de protection contre l’Ombre supérieures à Mirda, au village des Magram, en Désolace."}
-t[92755]={o="Maintenez votre réputation auprès des Gelkis et rapportez 3 essences mystiques supérieures à Haléa au village des Gelkis, en Désolace."}
-t[928]={d="Bien que je puisse vous entretenir encore longtemps des Puits de lune et de Teldrassil, je dois vous faire partir. Corithras Moonrage va vous attendre. J'ai versé l'eau de la fiole que vous m'avez apportée dans ce récipient que vous devez lui remettre.$b$bCherchez Corithras. Vous le trouverez au Puits de lune à Dolanaar. Suivez la route vers le sud à partir d'Aldrassil et vers Sombrevallon, et continuez à suivre les pavés ronds lorsque la route se dirige vers l'ouest.$b$bAttention, restez toujours sur la route, $n. Il y a de dangereuses bêtes, le soir, dans les forêts.",o="Apporter le Récipient à moitié plein à Corithras Moonrage à Dolanaar."}
-t[92814]={o="Maintenez votre réputation auprès des Gelkis et rapportez un masque blanc de bandit à Molkar au village des Gelkis, en Désolace."}
-t[92817]={o="Maintenez votre réputation auprès des Gelkis et rapportez un harnais barbare à Talra au village des Gelkis, en Désolace."}
-t[92818]={o="Maintenez votre réputation auprès des Magram et rapportez 2 haches massives en fer à Grolkar au village des Magram, en Désolace."}
-t[92819]={o="Utilisez le détonateur."}
-t[92833]={o="Utilisez le bâton de la montagne pour priver Ve’han Poigneserre du pouvoir qu’il a volé, puis éliminez-le."}
-t[92834]={o="Récupérez 10 charmes de pierre de vent al’aketh sur des sectateurs al’aketh au nord de Valanaar, dans les plaines Aérelles ou au sanctuaire d’Akir."}
-t[92840]={o="Emportez l’Index Esoteria aux pierres dressées surplombantes, dans les hautes-terres de Shen’dar, et utilisez-le sur les formations de pierre des vents de la zone pour collecter des données."}
-t[92841]={o="Améliorez votre réputation auprès des Magram et localisez Orgrul près de la vallée des Ossements, au sud du village des Magram."}
-t[92842]={o="Retrouvez le cousin disparu quelque part sur le mont Hyjal."}
-t[92844]={o="Maintenez votre réputation auprès des Magram et rapportez 426 os à la malédiction bénigne à Orgrul au sud du village des Magram, en Désolace."}
-t[92846]={o="Maintenez votre réputation auprès des Magram et tuez des nécromanciens renégats dans la vallée des Ossements."}
-t[92847]={o="Maintenez votre réputation auprès des Magram et rapportez 3 morceaux d’écorce pétrifiée et 3 larmes imprégnées à Orgrul."}
-t[92849]={o="Continuez à chercher Fillion Flammebrise."}
-t[92850]={o="Tuez la matriarche criailleuse dans la tanière des Criailleuses, puis rapportez sa tête à Fillion Flammebrise à Valanaar."}
-t[92858]={o="Apportez le bâton d’Ohk’zi à Latronicus Lancelune au bastion de Pennelune."}
-t[92859]={o="Rapportez 5 fourrures de chimère du Berceau-de-l’Hiver et 5 plumes de chouette du Berceau-de-l’Hiver à Evie Tourbouillon."}
-t[92860]={o="Allez voir Valennia Poing-Tempête et faites-lui savoir que l’Ordre suprême soutiendra son camp dans sa lutte contre les Al’Aketh."}
-t[92867]={o="Éliminez les Rochepoings, le Syndicat et les Fânécorces qui se sont introduits dans le donjon de Stromgarde, puis retournez auprès du paysagiste Lomar."}
-t[92871]={o="Allez voir Valennia Poing-Tempête et faites-lui savoir que les Sculpte-vents soutiendront son camp dans sa lutte contre les Al’Aketh."}
-t[92872]={o="Jetez la bourse de poussière tombale dans la Grande mer, puis retournez auprès du conservateur Alaric dans la crypte du donjon de Stromgarde."}
-t[92873]={o="Maintenez votre réputation auprès des Magram et rapportez à Orgrul 426 os à la malédiction grave à l’issue d’un rituel réussi."}
-t[92878]={o="Apportez une preuve de la mort de Namida Totem-sinistre à Blaise Montgomery, au camp Mojache."}
-t[92880]={o="Apportez le rapport de Yorana à Valennia Poing-Tempête à Valanaar."}
-t[92881]={o="Parlez à Talaanis Chantelombre à Valanaar."}
-t[92893]={o="Maintenez votre réputation auprès du clan Magram et tuez 5 captifs gelkis disséminés dans la vallée des Ossements. Retournez voir Orgrul une fois cette tâche terminée."}
-t[92894]={o="Maintenez votre réputation auprès du clan Magram et utilisez le bâton de nécromancie amélioré pour relever complètement des morts-vivants qui luttent pour émerger du sol un peu partout dans la vallée des Ossements. Retournez voir Orgrul une fois que l’armée des Magram aura grandi."}
-t[929]={d="Tout d'abord, laissez-moi vous en dire plus à propos de la quête que vous devez accomplir. Les druides de Darnassus utilisent l'eau des Puits de lune de Teldrassil, et leurs Puits de lune doivent être remplis de temps en temps. En utilisant ces fioles spécialement conçues, vous pouvez collecter l'eau des Puits de lune.$b$bApportez ce récipient jusqu'au Puits de lune à l’extérieur du village de Brise-stellaire à l'est, et remplissez-le d'un peu de ses eaux. Puis revenez me voir. Lorsque vous aurez accompli votre tâche, je reprendrai l'histoire là où Tenaron s’est arrêté.",o="Remplir la Fiole de jade et la rapporter à Corithras Moonrage à Dolanaar."}
-t[92909]={o="Ozwin Pignondefer, à la ferme des Saldean, veut que vous lui rapportiez 14 isoressorts de golem et 5 gyrostabiliseurs de moissonneur."}
-t[92910]={o="Apportez l’assemblage autocognitif de précision à Ozwin Pignondefer, à la ferme des Saldean."}
-t[92911]={o="Ozwin Pignondefer, à la ferme des Saldean, veut que vous lui rapportiez 8 isoressorts de golem, 4 modulateurs en cuivre et une lunette basique."}
-t[92914]={o="Explorez Shen’dralas pour trouver d’autres pylônes semblables à celui que vous avez découvert."}
-t[9292]={d="Sur le cadavre de l'abomination, vous découvrez un cristal lézardé, animé d'une lente pulsation d'énergie nécrotique.",o="Apportez le Cristal nécrotique lézardé au lieutenant Orrin à l'extérieur des portes de Stormwind."}
-t[92947]={o="Tuez 7 gardiens al’aketh, 7 mande-esprit al’aketh et 7 maîtres-lame al’aketh, puis faites votre rapport à Hyusaa Vivebrise au sanctuaire d’Akir."}
-t[9295]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez la Lettre déchirée au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[92959]={o="Traquez et abattez l’ancien corrompu Fracécorce, puis plantez une graine dans ses restes."}
-t[9296]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
-t[92960]={o="Récupérez 6 essences éphémères pour Elaena Murmevent."}
-t[9297]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
-t[9298]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
-t[9299]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez la Note détériorée au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[93]={d="Je vais vous confier un petit secret : mon gâteau au \"crabe\" brun est en réalité fait de pattes d'araignée ! C'est vrai que cela semble un peu répugnant, mais leur goût est merveilleux ! Apportez-moi des Pattes d'araignées fondantes et je vous en préparerai quelques-uns.$B$BVous en trouverez sur les araignées Tisse-venin qui nichent au nord, entre les collines et la rivière.",o="Récupérer 6 Pattes d'araignée fondantes et les porter au chef Grual de Darkshire."}
-t[930]={d="Pendu à cette plante, sous ses feuilles, se trouve un grand fruit rond.$B$BDenalan voudra étudier ce fruit, c'est certain.",o="Apporter le Fruit luminescent à Denalan au lac Al'Ameth."}
-t[9300]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez la Page abîmée au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[9301]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez l'Enveloppe tachée de sang au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[93016]={o="Parlez à Mordent Ombrégale, à Shen’dralas, pour obtenir des informations sur les cristaux que vous avez réparés."}
-t[9302]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez la Missive froissée au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[93030]={o="Parlez au chevalier du deuil pour en apprendre davantage sur sa quête inachevée."}
-t[93034]={o="Améliorez votre réputation auprès des Gelkis et localisez Nerlokh près de la vallée des Ossements, loin à l’est du village des Gelkis."}
-t[93035]={o="Maintenez votre réputation auprès des Gelkis et éliminez 6 ravageurs morts-vivants, puis retournez voir Nerlokh à l’entrée sud de la vallée des Ossements."}
-t[93036]={o="Allez voir Sania Flot-d’Argent à Shen’dar."}
-t[93037]={o="Maintenez votre réputation auprès du clan Gelkis et rapportez 1 atours nécromantiques à Nerlokh, à l’entrée de la vallée des Ossements."}
-t[9304]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez le Document taché au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[93041]={o="Maintenez votre réputation auprès du clan Gelkis et rapportez le crâne maudit et les atours nécromantiques gelkis à Uthek la Sage au village des Gelkis."}
-t[93044]={o="Maintenez votre réputation auprès des Gelkis et rapportez les larmes de Theradras à Uthek la Sage au village des Gelkis."}
-t[93045]={o="Maintenez votre réputation auprès des Gelkis et dissipez la malédiction nécromantique présente sur le crâne maudit. Retournez ensuite faire votre rapport à Nerlokh, près de la vallée des Ossements."}
-t[93058]={o="Maintenez votre réputation auprès du clan Gelkis et sauvez 5 captifs gelkis dans la vallée des Ossements. Retournez voir Nerlokh lorsque vous aurez terminé."}
-t[93062]={o="Maintenez votre réputation auprès du clan Gelkis et dissipez la malédiction de 8 invocations échouées un peu partout dans la vallée des Ossements."}
-t[93065]={o="Parlez à Valennia Poing-Tempête dans les plaines Aérelles."}
-t[93066]={o="Maintenez votre réputation auprès des Magram et tuez des Hurans dans la retraite des Dos-hirsute. Retournez ensuite voir Hagiak sur le front des Magram de l’autre côté de la vallée des Ossements, en Désolace."}
-t[93072]={o="Maintenez votre réputation auprès du clan Magram et tuez 2 éclaireurs renégats, 6 maraudeurs renégats et 8 nécromanciens renégats avant de retourner voir Hagiak sur le front des Magram."}
-t[93089]={o="Parlez à Elaadrin Trombecalme lorsque vous serez prête à quitter l’île de Zéphras."}
-t[93090]={o="Parlez à Ayessa Chantelaube lorsque vous serez prête à quitter l’île de Zéphras."}
-t[931]={d="Les feuilles de la plante flamboient dans la lumière de la forêt, lui donnant une aura pulsante et sinueuse.$B$BVous pensez que Denalan en souhaiterait un spécimen.",o="Apporter les Racines flamboyantes à Denalan au lac Al'Ameth."}
-t[9310]={d="Sur le cadavre de la créature, vous découvrez un cristal qui émet faiblement de l'énergie nécrotique.",o="Apportez le Cristal nécrotique voilé au lieutenant Rukag dans la cour de Fossoyeuse."}
-t[93122]={o="Maintenez votre réputation auprès des Gelkis et inspectez les points d’intérêt des Centaures dans Shen’dralas. Retournez ensuite voir Nerlokh à l’entrée de la vallée des Ossements pour lui faire part de mes découvertes."}
-t[93125]={o="Améliorez votre réputation auprès des Gelkis et escortez Rokren hors de la planque des renégats. Retrouvez ensuite Nerlokh près de la vallée des Ossements pour l’informer de ce qui s’est passé."}
-t[93127]={o="Réactivez les pierres sentinelles au nord, à l’ouest et au sud de la zone occupée par les adeptes de la secte noirépine."}
-t[93128]={o="Maintenez votre réputation auprès des Gelkis et tuez le khan Jehn au village des Magram. Retournez voir Uthek la Sage au village des Gelkis lorsque vous aurez réussi."}
-t[93129]={o="Maintenez votre réputation auprès des Magram et rapportez 6 fournitures volées à Hagiak sur le front des Magram."}
-t[93159]={o="Allez parler à l’étrange ermite de la forêt de Trombenoire pour en savoir plus à son sujet."}
-t[93160]={o="Collectez 8 glands de Trombenoire dans la forêt de Trombenoire."}
-t[93161]={o="Trouvez quelqu’un qui serait intéressé par la garde antique que vous avez trouvée dans les ruines de Ban’aethal."}
-t[93165]={o="Récupérez 5 oreilles de sectateurs al’aketh sur les sectateurs al’aketh dans la forêt de Trombenoire, au sanctuaire d’Akir ou dans les plaines Aérelles."}
-t[93172]={o="Détruisez 10 creux du vent dans la forêt de Trombenoire."}
-t[93176]={o="Utilisez les objets du kit d’entomologiste novice pour trouver et attraper une tarentule arborescente, un spécimen de charançon des foins et un pique-chair."}
-t[93188]={o="Maintenez votre réputation auprès des Magram et retournez voir Orgul près de l’entrée nord de la vallée des Ossements."}
-t[9319]={d="Nous ne sommes pas les seuls à célébrer cette fête, $N. Toutes les créatures, toutes les cultures, sont touchées par les flammes. Même dans les lieux les plus sombres, des feux sont allumés.$B$BSi vous souhaitez le vérifier par vous-même, voyagez dans les profondeurs. Cherchez les feux de joie qui brûlent dans Stratholme, dans la Scholomance, parmi les ogres de Hache-tripes et dans les salles du pic Rochenoire lui-même ; j'attendrai votre retour.",o="Trouvez et touchez les feux de joie situés au pic Blackrock, à Hache-tripes, dans la Scholomance et à Stratholme. Puis retournez voir le gardien des flammes de la fête."}
-t[93196]={o="Maintenez votre réputation auprès des Magram et exécutez un rituel de nécromancie pour ressusciter le khan Jehn. Vous trouverez le site rituel dans une tente du lac situé au centre du village Magram."}
-t[93197]={o="Remettez les paquets de lettres de Sebelia du camp du sommet du mont Hyjal à l’aubergiste Vizzie à Long-Guet."}
-t[932]={d="Je vous avertis, $N, cette affaire doit rester entre nous. Les satyres nous embarrassent déjà suffisamment, et celui-ci est beaucoup trop proche.$B$BIl s'appelle le seigneur Melenas. Il réside dans la caverne proche de Gangreroche où il a rassemblé de nombreux guerriers grells. Son cœur est aussi noir que la nuit, et il prépare quelque chose d'abominable.$B$BVous devez le trouver à l'intérieur de sa caverne proche juste au nord d'ici, et m'apporter sa tête.",o="Tuer le seigneur Melenas et apporter sa tête à Tallonkai Swiftroot à Dolanaar."}
-t[9322]={d="La fête du Feu du solstice d'été est célébrée partout en Azeroth, et les terres contrastées de Kalimdor ne font guère exception. À vous voir, un voyage ne vous ferait pas de mal.$B$BLe solstice d'été ne peut être pleinement apprécié que si vous voyez les grands feux bleutés de par le monde. Les célébrants ont allumé des feux dans l'ouest de la froide région de Berceau-de-l'hiver, dans le nord-est d'Azshara, près du Repos des Vaillants dans les terres désolées de Silithus, et près de l'entrée de la luxuriante contrée d'Un'Goro. Revenez quand vous aurez achevé votre voyage.",o="Visitez les campements du solstice d'été en Azshara, en Silithus, au cratère d'Un'Goro et à Berceau-de-l'Hiver, puis revenez voir le Gardien des flammes."}
-t[93224]={o="Récupérez 5 totems centaures sculptés en tuant des Centaures de n’importe quel clan un peu partout en Désolace, puis rapportez-les au capitaine Pentigast à la combe de Nijel."}
-t[93225]={o="Récupérez 5 totems centaures sculptés en tuant des Centaures de n’importe quel clan un peu partout en Désolace, puis rapportez-les à Gurda Crin-Sauvage au poste de Rôdeur-fantôme."}
-t[93226]={o="Apportez le sac totémique à l’intendant du village des Magram en Désolace, afin d’augmenter considérablement votre réputation auprès de ce clan. Vous devez avoir un niveau de réputation Neutre ou supérieur auprès des Centaures du clan Magram."}
-t[93227]={o="Apportez le sac totémique à l’intendant du village des Gelkis en Désolace, afin d’augmenter considérablement votre réputation auprès de ce clan. Vous devez avoir un niveau de réputation Neutre ou supérieur auprès des Centaures du clan Gelkis."}
-t[9323]={d="Notre célébration de la flamme se répand à travers les territoires, $c. Aucun lieu n’est assez éloigné pour ne pas ressentir la chaleur de notre fête, et les plus grands feux brillent de flammes d’un bleu intense. Allez les voir.$b$bVous en trouverez un juste au nord du pic Blackrock. Les autres sont près d’une ville en ruine au cœur des Maleterres de l’est, le long de la route des falaises dans les montagneuses Hinterlands, et sur la voie de la Porte des ténèbres dans les Terres foudroyées.$b$bRevenez une fois que votre voyage sera terminé.",o="Rendez visite aux campements de la fête du Feu situés dans les Terres foudroyées, les Maleterres de l’est, les Hinterlands, et la gorge des Vents brûlants, puis allez parler au gardien des flammes de la fête."}
-t[9324]={d="Cette flamme, dérobée au cœur même d'Orgrimmar, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Maître des traditions saura sûrement vous en dire plus...",o="Rapportez la Flamme d'Orgrimmar au Maître des traditions."}
-t[9325]={d="Cette flamme, dérobée aux chamans des Pitons du Tonnerre, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Maître des traditions saura sûrement vous en dire plus...",o="Rapportez la flamme de Thunder Bluff au Maître des traditions."}
-t[9326]={d="Cette flamme, dérobée dans les ruines au-dessus de Fossoyeuse, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Maître des traditions saura sûrement vous en dire plus...",o="Rapportez la flamme d'Undercity au Maître des traditions."}
-t[93269]={o="Apportez le courrier de Long-Guet à l’aubergiste Sebelia au sommet du mont Hyjal."}
-t[933]={d="Il y a un autre Puits de lune au sud-est de l'entrée vers Darnassus, sur les rives des bassins d'Arlithrien. Les Sentinelles ont des problèmes lors de leurs patrouilles dans ce secteur. Ils sont attaqués par les furbolgs du clan Pin-tordu, de plus en plus sauvages.$b$bSoyez $gprudent:prudente; quand vous chercherez le Puits, et gardez la main près de vos armes.",o="Remplir la Fiole de tourmaline et la rapporter à Corithras Moonrage à Dolanaar."}
-t[9330]={d="Cette flamme, dérobée au cœur même de Hurlevent, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Conteur de la fête saura sûrement vous en dire plus...",o="Rapportez la flamme de Stormwind au Conteur de la fête."}
-t[9331]={d="Cette flamme, dérobée au cœur même de Forgefer, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Conteur de la fête saura sûrement vous en dire plus...",o="Rapportez la flamme d'Ironforge au Conteur de la fête."}
-t[93317]={o="Récupérez 6 morceaux de viande de clampant chantevent."}
-t[93318]={o="Tuez Vulgara l’Insatiable dans les hautes-terres de Shen’dar et rapportez sa tête à Danarii Soufflevoile."}
-t[93319]={o="Collectez 10 pierres de vent chapardées sur des bandits des hautes-terres, dans les hautes-terres de Shen’dar."}
-t[9332]={d="Cette flamme, dérobée sur les côtes de Teldrassil, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Conteur de la fête saura sûrement vous en dire plus...",o="Rapportez la flamme de Darnassus au Conteur de la fête."}
-t[93320]={o="Allez voir Yorana Roseauvent à la tour de guet orientale dans les plaines Aérelles."}
-t[93341]={o="Inspectez les jardins Lugubres près de Shen’dralas, puis retournez voir Mithéra au temple des environs."}
-t[93362]={o="Abattez des plantes dans les jardins Lugubres, puis retournez voir Mithéra, à Shen’dralas."}
-t[93383]={o="Patientez pour ouvrir le kit de survie personnel en toute sécurité."}
-t[93394]={o="Trouvez le magistère Kirandis à l’intérieur du temple de Shen’dralas."}
-t[934]={d="Cependant, tout n'était pas parfait sur Teldrassil. Les plans soigneusement conçus de Staghelm pour le nouvel Arbre Monde s'étaient déroulés comme il l'avait espéré. Mais il y eut un petit problème, un problème sans doute à l'origine des nombreuses difficultés rencontrées sur Teldrassil.$B$B. Mais je ne vais pas m'étendre maintenant sur ce sujet. Vous devez vous rendre au dernier puits de lune, au nord-ouest, dans la clairière de l'Oracle. Sous les branches de l'arbre-oracle se trouve le premier et le plus puissant de nos puits. Remplissez un flacon de son eau et revenez me voir.",o="Remplir la Fiole d'améthyste et la rapporter à Corithras Moonrage à Dolanaar."}
-t[93404]={o="Rendez-vous à Maraudon, récupérez une fiole d’eau de Chanteterre et apportez-la à Astrebois, aux jardins Lugubres, en Désolace."}
-t[93406]={o="Trouvez 4 lettres manquantes dans les collines au nord de Long-Guet et rapportez-les à l’aubergiste Vizzie."}
-t[93407]={o="Trouvez des graines d’épineux dans les forêts du sommet du mont Hyjal et rapportez-les à Tiala Blanchetête."}
-t[93422]={o="Tuez la messagère noirépine et emparez-vous du message qu’elle porte."}
-t[93429]={o="Tuez 10 Perdus dans le sanctuaire des Friches."}
-t[93430]={o="Trouvez le pêcheur perdu qui a volé l’appât de Pelluk et récupérez ce dernier."}
-t[93443]={o="Rapportez la caisse perdue à Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[93444]={o="Tuez un sabre-de-nuit gardien. Avec sa carcasse, appâtez Ghansurok vers l’extrémité nord du pic et abattez-la. Revenez avec le cœur de la chimère."}
-t[93450]={o="Prenez l’épée inachevée de Vindael et trouvez le moyen de la convoyer dans le monde des esprits. Ensuite, rapportez-lui la lame fantasmatique, à Shen’dralas."}
-t[93461]={o="Parlez à Rathiril Lance-Solaire et Coriella Calmebrise à Shen’dar."}
-t[93464]={o="En Désolace, trouvez le mage qui connaît le pouvoir de la draenéthyste."}
-t[93465]={o="Emparez-vous des notes de Gimashi sur la draenéthyste et rapportez-les à Azore Aldamort."}
-t[935]={d="Sans la bénédiction d'Alexstrasza la Lieuse de vie et celle de Nozdormu l'Éternel, la croissance de Teldrassil ne fut pas parfaite. On rapporte que des bêtes étranges sortaient de ses racines et que des furbolgs enragés attaquaient des voyageurs.$b$bJe ne peux qu'espérer que l'archidruide trouvera rapidement la solution. Je vais verser le contenu de toutes les fioles que vous m'avez amenées dans ce récipient, pour que vous l'apportiez à Darnassus.$b$bApportez-le à Fandral Staghelm, vous le trouverez dans le bosquet des druides.",o="Apporter le Récipient plein à l'archidruide Fandral Staghelm à Darnassus."}
-t[93510]={o="Trouvez l’ancre du lac Placide, évoquée dans les souvenirs d’enfance du vétéran."}
-t[93521]={o="Rapportez les notes de recherche de Ve’han à Tiala Blanchetête."}
-t[93546]={o="Cherchez des gisements de fer spectral à Shen’dralas et collectez 10 morceaux de minerai de fer spectral. Retournez voir Vindael, à Shen’dralas, quand vous en aurez suffisamment."}
-t[93547]={o="Semez des graines d’épineux près de l’auberge, de la tour de stockage et du groupe d’arbres du camp des druides loyalistes."}
-t[93551]={o="Utilisez le fourreau brodé pour retrouver le vétéran de la Troisième guerre au mont Hyjal, près du canon brisé du Repos du deuil."}
-t[93552]={o="Récupérez 15 blocs de pierres de vent sur des pierres de vent brutes dans le bosquet de Thendal."}
-t[93567]={o="Écoutez l’histoire du vétéran de la Troisième guerre au canon brisé de Repos du deuil."}
-t[93568]={o="Rapportez le collier partiellement digéré à quelqu’un qui le reconnaît. Vous trouverez sans doute son propriétaire à l’intérieur ou dans les environs de Shen’dralas, en Désolace."}
-t[93574]={o="Trouvez quelqu’un intéressé par la carapace de Nécrobi."}
-t[93584]={o="Tuez 10 adeptes noirépines et 10 sectateurs marqués par la nature."}
-t[93585]={o="Escortez le père Tuttle jusqu’au havre Boueux."}
-t[93594]={o="Trouvez Astrebois dans les jardins Lugubres, à Shen’dralas, en Désolace."}
-t[936]={d="Pardonnez-moi, $c, mais j'aimerais prendre quelques instants de votre temps, si cela est possible.$B$BLe Cercle cénarien de Thunder Bluff est très intéressé par des $gaventuriers aguerris tels:aventurières aguerries telles; que vous pour lui prêter main-forte dans un projet crucial. Bien que je n’en connaisse pas les détails, je peux vous dire que Hamuul Runetotem lui-même mène ce projet.$B$BJe vous en prie, si cela vous intéresse, allez lui parler en personne à la Cime des Anciens dans Thunder Bluff.",o="Parler à l'archidruide Hamuul Runetotem à Thunder Bluff."}
-t[93601]={o="Cherchez un Huran important dans la retraite de Dos-hirsute."}
-t[93604]={o="Rendez-vous aux souilles de Tranchebauge, récupérez du sang virulent d’Agamaggan, puis apportez-le à Kog’thug le Brave à la retraite des Dos-hirsute, en Désolace. Kog’thug a jugé nécessaire de vous rappeler que le simple sang d’Agamaggan du kraal de Tranchebauge ne serait pas suffisant."}
-t[93606]={o="Apaisez le conflit entre les Hurans en apportant un bouquet de bienfaisance et le sang virulent d’Agamaggan à Quolga. Vous trouverez de quoi faire un bouquet de fleurs dans les jardins Lugubres, près de Shen’dralas, en Désolace."}
-t[93609]={o="Apportez le collier de la mélancolie à Mithéra, au temple de Shen’dralas, en Désolace."}
-t[93615]={o="Trouvez les chatons de Shalla’kal sur les terres du mont Hyjal."}
-t[93617]={o="Dissuadez les cerfs d’agir en prédateurs."}
-t[9362]={d="Nous n'avons pas beaucoup de temps, $n ! Mes sorts de divination m'ont révélé une puissante source de magie. Je ne peux pas quitter la tour, et je souhaiterais vous demander de tuer la vile créature en possession de cet artefact.$b$bCe minable petit imbécile est connu sous le nom de seigneur de guerre Krellian, il se cache derrière ses gardes dans le temple de Zin-Malor. Réduisez-le en cendres et prenez cette coquille prismatique à laquelle il tient tant.",o="Récupérez la Coquille prismatique pour l'archimage Xylem. L'archimage réside dans une tour au sommet des falaises d'Azshara."}
-t[9364]={d="Mes recherches m'ont révélé une propriété unique de la coquille prismatique.$B$BEmportez-la et lancez votre sort de métamorphose sur les Fouette-bile en Azshara. Si vous attendez un peu, l'aura chaotique de la coquille les fera se scinder en plusieurs clones plus petits pendant quelques instants. Tuez ces clones aussi vite que possible, et la coquille absorbera leur essence.$B$BUne fois la coquille pleine, revenez me trouver.",o="Métamorphosez les Fouette-bile d’Azshara, puis tuez les clones qui apparaissent quelques instants plus tard. Quand vous aurez tué 50 clones de métamorphose, retournez voir l’archimage Xylem en Azshara."}
-t[93644]={o="Le texte semble suggérer que l’auteur du journal se trouve quelque part à Shen’dralas."}
-t[93663]={o="Trouvez le messager disparu et faites en sorte de livrer l’envoi de Dar au havre Boueux."}
-t[9367]={d="Le solstice d'été est à nouveau là !$B$BChaque année, comme le veut la tradition, des Gardiens des flammes sont choisis pour entretenir les feux de joie dans nos capitales. Des feux brûlent dans tout Azeroth, mais il faut absolument que les nôtres soient les plus chauds et les plus vifs pour rendre l'hommage qui convient à la saison.$B$BEn fait, j'ai une tâche à vous confier, si vous voulez bien. On ne m'a pas encore dit si les feux de toutes les capitales brûlaient correctement. Allez-y vous-même, réchauffez-vous et vérifiez que les feux sont bien chauds !",o="Touchez les feux de joie à l'intérieur de Stormwind, Ironforge et Darnassus, puis parlez à n'importe quel Maître des traditions de la fête dans une des capitales."}
-t[93678]={o="Apportez la transcription des notes d’Azore à Magtoor au havre Boueux dans le marais des Chagrins."}
-t[93679]={o="Observez la vision d’Onku avec Magtoor."}
-t[9368]={d="Le solstice d'été est à nouveau là !$b$bChaque année, comme le veut la tradition, des Gardiens des flammes sont choisis pour entretenir les feux de joie dans nos capitales. Des feux brûlent dans tout Azeroth, mais il faut absolument que les nôtres soient les plus chauds et les plus vifs pour rendre l'hommage qui convient à la saison.$b$bEn fait, j'ai une tâche à vous confier, si vous voulez bien. On ne m'a pas encore dit si les feux de toutes les capitales brûlaient correctement. Allez-y vous-même, réchauffez-vous et vérifiez que les feux sont bien chauds !",o="Touchez les feux de joie à l'intérieur d'Orgrimmar, Thunder Bluff et Undercity, puis parlez à n'importe quel Maître des traditions de la fête dans une des capitales."}
-t[93680]={o="Récupérez la clé des égouts de Dalaran pour le magus Wordeen Toisevide à Moulin-de-Tarren."}
-t[93684]={o="Trouvez le Draeneï qui recherche de la draenéthyste dans les terres Foudroyées."}
-t[93685]={o="Trouvez une sphère de draenéthyste sans défaut dans les terres Foudroyées, puis apportez-la à Kum’isha le Collecteur. Mais attention, cette gemme, l’une des plus rares sur Azeroth, peut être détenue par n’importe laquelle des créatures peuplant cette région."}
-t[937]={d="On m'a envoyée ici avec un petit groupe de Sentinelles pour protéger l'arbre-oracle des harpies qui ont construit leurs nids tout autour de la clairière. Nous essayons de les repousser petit à petit.$b$bLorsque l'arbre-oracle a tenté d'envoyer un messager avec un rapport, il a été attaqué par un groupe de harpies et tué.$b$bSi vous vous sentez suffisamment $gpréparé:préparée; pour cette tâche, allez à leurs nids, tuez-les et rapportez-moi leurs ceintures en guise de preuves de vos exploits.",o="Acquérir 6 Ceintures plumesang et les apporter à la Sentinelle Arynia Cloudsbreak à la clairière de l'Oracle."}
-t[93735]={o="Trouvez Riaani Ventenuit dans la partie ouest de Valanaar."}
-t[93736]={o="Récupérez 10 essences de creux du vent sur les creux du vent de la forêt de Trombenoire."}
-t[93737]={o="Parlez à Riaani Ventenuit et écoutez ce qu’il a à dire."}
-t[93738]={o="Faites votre rapport à Ayessa Chantelaube à Valanaar."}
-t[93739]={o="Allez trouver Nazgrel au fort Grommash afin de recevoir de nouvelles instructions. Suivez ses indications pour retrouver Vol’jin, Cairne Sabot-de-Sang et dame Sylvanas Coursevent, puis entretenez-vous avec chacun d’eux."}
-t[93740]={o="Récupérez 10 charmes de pierre de vent sur les cadavres de sectateurs al’aketh dans les plaines Aérelles."}
-t[93746]={o="Confrontez Belathaan Voeu-Radieux sur la route qui mène au sanctuaire d’Akir."}
-t[93747]={o="Plantez les graines enchantées près de la baliste abîmée, de la catapulte abîmée et de la machine volante abîmée."}
-t[93759]={o="Récupérez 2 tranches de venaison d’Hyjal sur des cerfs d’Hyjal non corrompus et 6 tubercules-flèches écarlates pour le ragoût de l’ermite."}
-t[93773]={o="Faites votre rapport à Ketharas, au mont Hyjal."}
-t[9378]={d="Dans les profondeurs de Pestebois se trouve l'entrée de la citadelle de l'effroi, Naxxramas. Toutes les tentatives pour y pénétrer ont échoué en raison des balises magiques placées sur le portail runique - jusqu'à présent.$B$BNous avons mis au point un moyen d'entrer grâce à une sorte d'occultation arcanique permanente, un vieux sortilège du Kirin Tor avec quelques modifications personnelles. Cela étant dit, l'occultation est coûteuse. Cependant, votre dévouement à la cause de l'Aube est indéfectible ! Nous prendrons en charge toutes les dépenses.",o="L'archimage Angela Dosantos à la chapelle de l'Espoir de Lumière dans les Maleterres de l'Est vous accordera gratuitement l'Occultation arcanique. Vous devez être $GExalté:Exaltée; auprès de l'Aube d'argent."}
-t[93786]={o="Terrassez 12 journaliers de Ruissepré et retournez voir Krom’rosh pour l’informer de votre succès."}
-t[93787]={o="Volez 6 sacoches de nourriture à la ferme de l’Alliance à Ruissepré et retournez voir Krom’rosh."}
-t[93788]={o="Récupérez 10 haches d’abattage sur les bûcherons du camp de bûcherons de Turner pour Kreza Sombreronce, à Rog’mar."}
-t[93791]={o="Parlez à Belann Vif-Bois à Valanaar."}
-t[93797]={o="Apportez un rameau imprégné de vent à Belann Vif-Bois, à Valanaar."}
-t[938]={d="La fourrure du tigre à dents de sabre est d'un gris particulier, tranchant avec les couleurs de la forêt environnante. Tandis qu'elle repose là, vous remarquez qu'elle est gravement blessée, de profondes lacérations déchirent son dos et son ventre.$b$bElle lève la tête et vous regarde, ses yeux bleus brillant d'intelligence. Elle a l'air de souhaiter vous suivre.",o="Escorter Brume vers la Sentinelle Arynia Cloudsbreak au puits de lune, près de l'arbre-oracle."}
-t[93825]={o="Récoltez 12 touffes de mousse voile-de-lune et retournez voir Suma Crin-de-mousse."}
-t[93826]={o="Triomphez de 8 totémiques mort-bois et de 8 soigne-gangrène mort-bois avant de retourner voir l’ancien Parlepin."}
-t[93827]={o="Récupérez 16 amulette enchantée de harpie et retournez voir Thobon Griffesève."}
-t[93828]={o="Récoltez 10 lots d’herbes séchées suspendues dans la tanière des Peau-d’écorce et rapportez-les à Fennar Crin-de-mousse."}
-t[93830]={o="Remplissez l’outre que vous a donné Fennar Crin-de-mousse à la mare devant la tanière des Furbolgs mort-bois."}
-t[93831]={o="Cueillez 30 baies des ours sur le mont Hyjal et retournez voir Osi Patte-de-brume."}
-t[93832]={o="Détruisez 6 gargouilles factionnaires éternels dans la base de l’Alliance en ruines dans les niveaux supérieurs d’Hyjal, puis retournez voir l’ancienne Patte-de-brume."}
-t[93833]={o="Rapportez 5 corps de chouette à l’ancien Parlepin dans le terrier des Peau-d’écorce sur Hyjal."}
-t[93834]={o="Rapportez 10 morceaux de hannetons fouisseurs à Dala Clairegueule."}
-t[93835]={o="Prenez le portail vers les hauteurs des flèches Rohashi et rejoignez Elaadrin Trombecalme et Ayessa Chantelaube dans leur confrontation avec la grande prêtresse Lorthuna."}
-t[93836]={o="Parlez à Talaanis Chantelombre à Valanaar."}
-t[93848]={o="Retournez voir Ketharas et informez-le de ce qui s’est passé au sommet d’Éternité."}
-t[9386]={d="Vous ne manquez pas de passion ni d'enthousiasme ? Si vous êtes $gpartant:partante; pour retourner dans les profondeurs, je vous récompenserai bien volontiers.$B$BCherchez les feux de joie qui brûlent dans Stratholme, dans la Scholomance, dans Hache-tripes et dans les murs du pic Rochenoire lui-même ; j'attendrai votre retour avec impatience, $N.",o="Trouvez et touchez les feux de joie situés au pic Rochenoire, à Hache-Tripes, dans la Scholomance et à Stratholme, puis parlez au gardien des flammes de la fête."}
-t[9388]={d="En ce jour, $n, de nombreuses flammes brûlent de par le monde. Les plus délicates à entretenir sont vertes. Sans supervision, elles ne brûlent pas longtemps. Soyez <gentil/gentille>, faites en sorte que les feux d’émeraude continuent à brûler pour notre Gardien des flammes, d’accord ?$B$BVous les trouverez près de Ratchet dans les Tarides, non loin du Glaive du maître à Sombrivage, dans la forêt d’Ashenvale, à côté du pont de l’avant-poste d’Aile-argent, et près du chemin de la combe des Cisailles, le long de la grand-route des Serres-Rocheuses.",o="Rendez-vous aux feux de joie d’Ashenvale, des Tarides, de Sombrivage et des Serres-Rocheuses, puis parlez au Gardien des flammes de la fête."}
-t[9389]={d="Lors de la fête du solstice d’été, il est de tradition d’illuminer le pays en allumant une multitude de flammes. Certains disent que les feux verts sont les plus raffinés. En tout cas, ce sont les plus compliqués à entretenir.$B$BAssurez-vous qu’ils brûlent toujours dans les Royaumes de l’est pour le compte de notre Gardien des flammes. Vous les trouverez près de Dun Modr dans les Paluns, non loin du village de Bois-du-Bûcher dans la forêt des Pins argentés, sur les falaises qui dominent le phare de la Marche de l’ouest, et à côté de la tour en ruine des contreforts d’Hillsbrad.",o="Rendez-vous aux feux de joie des contreforts d’Hillsbrad, de la forêt des Pins argentés, de la Marche de l’ouest et des Paluns, puis parlez au Gardien des flammes de la fête."}
-t[939]={d="Vous étudiez la simple flûte de bois que vous avez récupérée après avoir vaincu Xavaric.$B$BLe bois noueux semble solide mais les spirales et les motifs de sa surface semblent se mouvoir quand vous tournez l’instrument entre vos mains. Soudain, vous êtes pris d’un sentiment d’appréhension...$B$BVous vous ébrouez, pensant que votre esprit vous joue des tours.$B$BIl est possible de trouver auprès d'autres satyres des indices relatifs à ce que vous avez trouvé. Apportez vos découvertes au druide Eridan Bluewind qui vit dans la partie sud de Gangrebois.",o="Apporter la Flûte de Xavaric et 5 échantillons de Lien maudit Jadefeu à Eridan Bluewind, dans le sud de Gangrebois."}
-t[93926]={o="Trouvez le garde-paix Vaaniel à la tour de guet occidentale."}
-t[93927]={o="Récupérez la note trouvée à proximité de la dépouille du garde-paix et lisez-la pour décider d’un plan d’action."}
-t[93948]={o="Apportez la chevalière de la famille Chantelombre à Talaanis Chantelombre, à Valaanar."}
-t[93949]={o="Tuez des sauteciels à Valanaar jusqu’à avoir éliminé 8 sauteciels enchantés."}
-t[93951]={o="Collectez 8 plumes de duvet d’hippogriffe dans les hautes-terres de Shen’dar."}
-t[93952]={o="Éliminez 9 garde-tanière mort-bois et retournez voir Brerufa"}
-t[93958]={o="Parlez à Valennia Poing-Tempête dans le sanctum intérieur du sanctuaire d’Akir."}
-t[93963]={o="Allez trouver Randal Emerson au donjon de Hurlevent afin de recevoir de nouvelles instructions. Suivez ses indications pour retrouver le roi Magni Barbe-de-Bronze, le Grand Bricoleur Mekkanivelle et Tyrande Murmevent, puis entretenez-vous avec chacun d’eux."}
-t[93976]={o="Livrez la lame à la connaissance de Kreza Sombreronce sur les quais à l’est de Rog’mar."}
-t[94]={d="Mon adversaire, Morganth, est un puissant mage vicieux qui vit dans la Tour d'Ilgalar dans les Carmines. J'ai élaboré un moyen pour l'espionner, l'Œil d'Azora, et je peux maintenant l'observer de loin.$B$BMais pour connaître ses pensées, j'ai besoin d'assistance.$B$BSi vous le voulez, portez mon Glyphe d'Azora à la Tour d'Ilgalar. Placez-le sur la Statue de lion près de la tour.$B$BLorsque cela sera fait, j'aurai une vision des plans futurs de Morganth.",o="Placer le Glyphe d'Azora sur la Statue de lion près de la Tour d'Ilgalar dans les Carmines."}
-t[940]={d="On entend murmurer la forêt qui loue vos grandes prouesses, $n. Les harpies une fois délogées de leurs nids, un grand calme s'est répandu sur la forêt, ses créatures se sentant à nouveau en sécurité. J'ai eu peur d'envoyer un autre messager à l'archidruide, mais je sais que vous, vous parviendrez à lui remettre un message.$b$bApportez-lui ceci et sachez que la forêt veillera à votre sécurité le long du chemin menant à la Forêt de pierre.",o="Apportez l’écorce gravée à l’archidruide Fandral Forteramure à Darnassus."}
-t[94003]={o="Reprenez le Rempart des Briseciel à Zaal Pare-tempête au sanctuaire d’Akir."}
-t[94004]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94006]={o="Parlez avec Urs’endris près de la cascade au nord-est de Valanaar."}
-t[94007]={o="Présentez-vous à Quel’ana Vent-Vif à Valanaar."}
-t[94013]={o="Utilisez le bâtonnet de domptage pour dompter une alpha vuldrène des plaines Aérelles. Entraînez-vous à combattre à ses côtés, puis rapportez le bâtonnet de domptage à Quel’ana Vent-Vif à Valanaar."}
-t[94050]={o="Parlez à Quel’dora Vent-Vif à Valanaar."}
-t[941]={d="J'ai débarrassé le cœur de cette ignoble mousse, mais il reste contaminé…$b$bEssayez de placer le cœur dans ce pot. Il est rempli d’un terreau spécial qui pourrait le nettoyer et le guérir.",o="Planter le Cœur corrompu dans le Pot de Denalan."}
-t[9415]={d="Vous êtes les nouvelles recrues du maréchal Bluewall ? Évidemment que c’est vous.$B$BQu’est-ce que vous attendez ? De bons soldats meurent dans le désert. N’êtes-vous pas contents de les rejoindre ?$B$BAllez, bougez-vous, et tâchez de ne pas mourir d’insolation en route.",o="Parlez au maréchal Bluewall au campement de l’Alliance, près de Ruche’Zora."}
-t[9416]={d="Vous devez être l’une des nouvelles recrues du général Kirika. Il était temps que vous vous pointiez. On s’use vite, dans le désert.$B$BLes nains reçoivent des renforts tous les jours, et nous ne pouvons pas nous permettre de perdre du terrain dans notre combat pour les ressources de Silithus.$B$BLe général vous donnera vos instructions. Moi, je n’ai pas à vous former, j’avais juste à vous trouver.",o="Parlez au général Kirika au campement de la Horde, près de Ruche’Regal."}
-t[9419]={d="Nous nous sommes aperçus il y a peu que la Horde exploitait les ressources du désert de Silithus, mais nous ne nous en sommes pas préoccupés. Nous estimions qu’il n’était pas utile de cantonner un grand nombre de soldats dans ce désert étouffant.$B$BMais nous avons réalisé que ces ressources étaient précieuses, et nous faisons l’impossible pour rattraper notre retard.$B$BSi vous acceptez de nous aider, allez dans le désert, récupérez la silithyste et revenez ici.",o="Trouver de la Silithyste et la livrer à l’ Extracteur de silithyste, puis parler au maréchal Bluewall au campement de l'Alliance près de Ruche'Zora."}
-t[942]={d="Le fossile ressemble de manière frappante à un autre que j'ai vu une fois à Ironforge. Un Archéologue du nom de Flagongut l'avait apporté à notre conférence annuelle de la Ligue des Explorateurs. Il croyait que le fossile détenait un pouvoir que l'on aurait pu réveiller d'une certaine façon.$b$bLa dernière fois que j'ai entendu parler de lui, Flagongut s'était installé à la taverne de l'Eau-profonde, au Port de Menethil, attendant une escorte pour le mener à l'Excavation de Whelgar. Recherchez-le et montrez-lui le Fossile de Remtravel. Peut-être pourra-t-il révéler les secrets du passé.$b$bLe bateau pour le Port de Menethil part d'Auberdine.",o="Apporter le mystérieux Fossile à l'Archéologue Flagongut au Port de Menethil."}
-t[94212]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94213]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94214]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94215]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94216]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94217]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94218]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94219]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[9422]={d="Depuis quelque temps, nous exploitons les cristaux du désert de Silithus. Ses seuls dangers étaient la chaleur étouffante, la poussière et la faune locale.$B$BMais l’Alliance semble avoir compris ce que nous avons découvert ici. Désormais, c’est la course à qui s’emparera de ces ressources… et empêchera l’autre de l’avoir.$B$BJ’ai besoin de tous les bras disponibles. Puis-je compter sur les vôtres ?",o="Trouver de la Silithyste et la livrer à un Extracteur de silithyste, puis parler au général Kirika au campement de la Horde près de Ruche’Regal."}
-t[94220]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94221]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94222]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94223]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94224]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94225]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94226]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94227]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94228]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94229]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94230]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94231]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94232]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94233]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94234]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94235]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94236]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94237]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94238]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94239]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94240]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94241]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94242]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94243]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94244]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94245]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94246]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94247]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94248]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94249]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94250]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94251]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94252]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94253]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94254]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94255]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94256]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94257]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94258]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94259]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94260]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94261]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94262]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94263]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94264]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94265]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94266]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94267]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94268]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94269]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94270]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94271]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94272]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94273]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94274]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94275]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94276]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94277]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94278]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94279]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94280]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94281]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94282]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94283]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94284]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94285]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94286]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94287]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94288]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94289]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94290]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94291]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94292]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94293]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94294]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94295]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94296]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94297]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94298]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94299]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[943]={d="Le Prospecteur Whelgar détient à présent le fossile original, en son site des marécages. Quand j'ai découvert la Pierre de Relu, j'ai cru y voir la solution à l'énigme du fossile.$b$bAlors que je taillais la route pour aller à la rencontre de Whelgar, j'ai subi une attaque de raptors et la relique fut perdue. J'ignore laquelle des ces créatures chamarrées a bien pu l'avaler, mais si vous pouvez la retrouver, je peux libérer le pouvoir de ces artefacts.$B$BApportez-moi donc la Pierre de Relu, et le fossile original que Whelgar possède.",o="L'archéologue Flagongut au Port de Menethil veut que vous lui apportiez la Pierre de Relu et le Fossile de Flagongut."}
-t[94300]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94301]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94302]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94303]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94304]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94305]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94306]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94307]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94308]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94309]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94310]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94311]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94312]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94313]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94314]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94315]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94316]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94317]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94318]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94319]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94320]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94321]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94322]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94323]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94324]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94325]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94326]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94327]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94328]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94329]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94330]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94331]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94332]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94333]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94334]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94335]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94336]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94337]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94338]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94339]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94340]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94341]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94342]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94343]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94344]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94345]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94346]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94347]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94348]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94349]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94350]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94351]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94352]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94353]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94354]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94355]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94356]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94357]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94358]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94359]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94360]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94369]={o="Parlez à Talaanis Chantelombre à Valanaar."}
-t[94373]={o="Apportez 2 pendentifs d’ours crins-de-givre à Teo Martel-tempête, à Courbenclume."}
-t[94374]={o="Trouvez la pierre d’esprit et buvez le sapta de terre."}
-t[94375]={o="Apportez le quartz brut à Teo Martel-tempête, à Courbenclume."}
-t[94399]={o="Rapportez 5 morceaux de viande de dimeurtrodon et 5 morceaux de viande de pterreurdactyle à Mor’vek, dans le cratère d’Un’Goro."}
-t[944]={d="C'est étrange que des nagas soient là, à Sombrivage. Mais... la présence du Marteau du crépuscule l'est encore plus. Ce culte vénère de très anciens seigneurs de la terre. Des seigneurs vaincus il y a longtemps de cela.$b$bLe Glaive du Maître, au sud, est un endroit où est tombé l'un de ces anciens seigneurs.$b$bAllez-y et cherchez d'autres sectateurs du Marteau du crépuscule.$b$bPrenez cette fiole de divination. Utilisez-la pour créer une coupe de divination après avoir enquêté au Glaive du Maître. Puis parlez-moi par l'intermédiaire de cette coupe.",o="Trouver des informations, puis utiliser la Fiole de divination pour créer une Coupe de divination. Utiliser la coupe pour parler à Onu."}
-t[94411]={o="Tuez 6 apprentis de l’Ordre suprême dans les hautes-terres de Shen’dar."}
-t[94413]={o="Tuez 6 voyants novices des Sculpte-vents dans les hautes-terres de Shen’dar."}
-t[94414]={o="Parlez à Halaan Œil-de-Faucon et empruntez son don pour observer le pylône d’ancrage au loin."}
-t[94427]={o="Parlez à Tanis Aulnebois, à Fossoyeuse."}
-t[94434]={o="Apporter 10 morceaux d’étoffe de lin à Tanis Aulnebois, à Fossoyeuse."}
-t[94435]={o="Retournez voir Danitha Morr, à la forteresse de Bandarion."}
-t[94436]={o="Parlez au nécrogarde Billmuth, à la forteresse de Bandarion . Si vous égarez votre Symbole de vie, retournez voir Danitha Morr pour en obtenir un autre."}
-t[94438]={o="Prenez le Symbole de vie et utilisez-le pour ressusciter le nécrogarde Falgan dans la vallée de Tissevenin. Si vous égarez votre Symbole de vie, retournez voir Danitha Morr pour en obtenir un autre."}
-t[94440]={o="Dérobez les plans d’attaque de la Croisade écarlate aux croisés écarlates de la vallée de Tissevenin, puis retrouvez le nécrogarde Billmuth à la forteresse de Bandarion."}
-t[94441]={o="Parlez à Danitha Morr au donjon de la forteresse de Bandarion."}
-t[94449]={o="Trouvez Bruegs Flammené en Dun Morogh."}
-t[94465]={o="Apportez la torche de la flamme dormante à Braldir Houppecendre au Loch Modan."}
-t[94466]={o="Apportez 1 échantillon de goudron de feu et 1 bourse de réactifs à Braldir Houppecendre au Loch Modan."}
-t[94467]={o="Éliminez la manifestation de feu mineure, et placez sa braise rougeoyante dans le brasero, en haut de l’Autel de la flamme éternelle."}
-t[94468]={o="Apportez la torche de la flamme éternelle à Bruegs Flammené en Dun Morogh."}
-t[94479]={o="Arpentez les contreforts Souillés à la recherche d’une personne intéressée par la pièce métallique que vous avez trouvée."}
-t[94480]={o="Apportez la nourriture volée à Gorg à Rog’mar."}
-t[94481]={o="Nourrissez 8 recrues de Rog’mar au terrain d’entraînement."}
-t[94483]={o="Tuez 8 prêtres de Fort-Lointain et 12 éclaireurs de Fort-Lointain au sud de la rivière."}
-t[94484]={o="Trouvez Elegael Piquepatte dans la partie nord-est de la forêt de Trombenoire et parlez-lui."}
-t[94485]={o="Récupérez 8 morceaux de mousse des larmes de la Dame."}
-t[94486]={o="Collectez 20 plumes sur des criailleuses trombenoire dans la forêt de Trombenoire."}
-t[94487]={o="Collectez 10 possessions ensanglantées sur des fantassins al’aketh et des chasse-tempêtes al’aketh dans la forêt de Trombenoire."}
-t[94488]={o="Tuez le commandant Haalien et apportez sa tête à Elegael Piquepatte dans la forêt de Trombenoire."}
-t[94489]={o="Entrez dans la tanière de la Noctegriffe et soignez 7 druides, puis trouvez Jorel Chantelevent dans la forêt de Trombenoire."}
-t[94490]={o="Apportez la missive déchirée à Elegael Piquepatte dans la forêt de Trombenoire."}
-t[94491]={o="Apportez la missive à Lotheluum, à Valanaar, et informez-le de la situation."}
-t[94493]={o="Parlez à Elegael Piquepatte dans la partie nord-est de la forêt de Trombenoire."}
-t[94494]={o="Trouvez Norric Lochthane au Loch Modan."}
-t[94495]={o="Trouvez Hervdana Saegrund dans les Paluns."}
-t[94497]={o="Remplissez l’outre marron vide au pied de la cascade, sous la grotte de Herdvana, et rapportez-la-lui dans les Paluns."}
-t[94499]={o="Remplissez l’outre rouge vide aux chutes de Guet-de-Pierre près des Murlocs marcheurs de l’ombre et retournez voir Hervdana Saegrund dans les Paluns."}
-t[945]={d="Au secours !$b$bJe me promenais autour du Glaive du Maître, et ces infâmes sectateurs m'ont entourée. Encore heureux que je sois douée pour me cacher !$b$bPouvez-vous m'aider à m'échapper ? Et j'aurais aussi besoin de dire à ma sœur Therysil que je vais bien. Elle est à Ashenvale au sud, au sanctuaire d'Aessina.",o="Aider Therylune à s'échapper, puis dire à Therysil au Sanctuaire d'Aessina que sa sœur est saine et sauve."}
-t[94500]={o="Remplissez l’outre bleue vide dans les eaux d’Astranaar en Orneval et rapportez-la à Hervdana Saegrund dans les Paluns."}
-t[94501]={o="Apportez la fiole d’eau la plus pure à Norric Lochthane au Loch Modan."}
-t[94502]={o="Buvez le sapta d’eau et purifiez la corruption de l’étang de Stendel dans la marche de l’Ouest. Retournez voir Norric au Loch Modan une fois votre tâche terminée."}
-t[94503]={o="Parlez à la manifestation d’eau mineure dans la marche de l’Ouest."}
-t[94504]={o="Améliorez votre réputation auprès du terrier des Peau-d’écorce jusqu’au niveau Neutre."}
-t[94505]={o="Rapportez l’éclat d’eau à Norric Lochthane au Loch Modan."}
-t[94532]={o="Tuez 8 mystiques des Carmines, 8 trappeurs des Carmines et 6 brutes des Carmines pour Neza Flaire-Sang à Rog’mar."}
-t[94533]={o="Trouvez Snargl dans les collines Hirsutes, tuez-le, et rapportez son groin à Neza Flaire-Sang."}
-t[94535]={o="Collectez 40 échantillons de minerai volé sur les Gnolls des collines Hirsutes pour Kreza Sombreronce."}
-t[94556]={o="Escortez Jom-jom jusqu’à Poing-Serré, à Bolder’ok."}
-t[94568]={o="Parlez à Talaanis Chantelombre et assistez à la conversation."}
-t[94613]={o="Rendez-vous à la grange des Charron pour enquêter sur les chevaux disparus."}
-t[94614]={o="Tuez 8 oracles aileron-fangeux et 8 guerriers aileron-fangeux le long de la rivière à proximité de la grange des Charron."}
-t[94615]={o="Cherchez des indices concernant la disparition des chevaux près des écuries de la grange des Charron."}
-t[94617]={o="Tuez le coyote nommé Fourre-Suie et rapportez sa fourrure à Benjy Charron."}
-t[94618]={o="Trouvez l’un des chevaux qui ont fui la grange des Charron après l’attaque des coyotes et donnez-lui un peu de fourrage."}
-t[94638]={o="Trouvez Ur’endra dans les hautes-terres de Shen’dar et tuez-la."}
-t[94668]={o="Allez voir Jezap à l’arène du maître du sang."}
-t[94669]={o="Versez le dépôt de garantie pour vous qualifier pour l’arène du maître du sang."}
-t[94670]={o="Terrassez Buz’bec dans l’arène du maître du sang."}
-t[94672]={o="Terrassez 8 écumeurs du Crépuscule et 8 néophytes du Crépuscule à Clairsoleil pour Tran’gul, à Rog’mar."}
-t[94678]={o="Tuez 8 mystiques des Carmines, 8 trappeurs des Carmines et 6 brutes des Carmines pour Cédric Dalton, à la garde du Sud."}
-t[94679]={o="Repérez Snargl dans les collines Hirsutes, tuez-le et apportez son museau à Cédric Dalton, à la garde du Sud."}
-t[94680]={o="Récupérez 3 missives du Crépuscule sur les ténébromanciens du Crépuscule à Clairsoleil pour Tran’gul, à Rog’mar."}
-t[947]={d="Je prépare une potion qui nécessite des champignons rares, des champignons qui ne poussent que dans une certaine caverne. La caverne en question se trouve au-delà des Chutes de la Bondissante, à l'est et légèrement au nord le long des montagnes.$b$bJ'irais bien moi-même, mais le Bosquet des Anciens m'a conseillé de me tenir à l'écart de cet endroit. Nos vénérables alliés pressentent que cette caverne est l'antre d'une nouvelle créature maléfique, ici à Sombrivage.$b$bS'il vous plaît, $n, ramassez ces champignons pour moi. Et pendant que vous y êtes, explorez la caverne pour confirmer le pressentiment des Anciens.",o="Apporter 5 Pédoncules d'Amanite et 1 Amanite phalloïde à Barithras Moonshade à Auberdine."}
-t[94727]={o="Convainquez un mineur du Marteau du crépuscule de Clairsoleil de livrer ses secrets."}
-t[94733]={o="Repérez Fé’bam à Bolder’ok."}
-t[94734]={o="Ramassez 8 doucebaies et 12 olalgue:algues;  de rivière pour Fé’bam."}
-t[94737]={o="Apportez le paquet de friandises à Jezap Clicabrac, à Bolder’ok."}
-t[94739]={o="Terrassez Kronk dans l’arène du maître du sang."}
-t[94744]={o="Trouvez Da’grosh dans les collines à l’ouest de Rog’mar."}
-t[94745]={o="Éliminez 8 fanatiques du Crépuscule, 8 corrupteurs du crépuscule et 8 champions du Crépuscule au Suaire du Crépuscule pour Da’grosh."}
-t[94748]={o="Sauvez 5 éclaireurs de Rog’mar au Suaire du Crépuscule pour Da’grosh."}
-t[94768]={o="Terrassez le suzerain Kilgar dans le Suaire du Crépuscule et rapportez sa tête à Da’grosh."}
-t[94774]={o="Parlez à la grande prêtresse Laurena à Hurlevent."}
-t[94775]={o="Parlez à la grande prêtresse Laurena à Hurlevent."}
-t[94776]={o="Parlez à la grande prêtresse Laurena à Hurlevent."}
-t[94782]={o="Allez voir Zet’gan à l’avant-poste."}
-t[94789]={o="Trouvez Veyric Hametonne dans les hautes-terres Arathies."}
-t[94792]={o="Utilisez le bâtonnet de domptage pour dompter un sanglier Rochecuir. Entraînez-vous à ses côtés, puis rapportez le bâtonnet de domptage à Joséphine Carson."}
-t[94793]={o="Parlez à Isaac Chan à Comté-de-l’Or."}
-t[948]={d="Onu, un Ancien du savoir au Bosquet des Anciens, est au courant de votre voyage vers les Chutes de la Bondissante et souhaite vous parler. Le bosquet se trouve au sud, blotti près des montagnes.$b$bLes Anciens sont patients et sages, $n. Mais si Onu souhaite votre conseil à propos de ce que vous avez vu aux chutes, alors j'ai peur que ce soit urgent.",o="Parler à Onu au Bosquet des Anciens."}
-t[94819]={o="Parlez à la grande prêtresse Mims à Forgefer."}
-t[94820]={o="Parlez à la grande prêtresse Mims à Forgefer."}
-t[94821]={o="Parlez à la grande prêtresse Mims à Forgefer."}
-t[94824]={o="Parlez à la grande prêtresse Mims à Forgefer."}
-t[94829]={o="Récupérez 5 souvenirs des fermiers sur les écumeurs du Crépuscule et déposez-les sur les tombes à l’ouest de la ferme d’Elbrim."}
-t[94832]={o="Montrez l’anneau à Daythor Brellan."}
-t[94841]={o="Rapportez la caisse perdue à Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[94842]={o="Rassemblez 4 carapaces d’écrevisse géante, 4 parts de purin frais et 8 têtes de Murlocs aileron-fangeux pour Halligan Turner."}
-t[94843]={o="Plantez 5 arbrisseaux autour du camp de bûcherons grâce au kit de plantation de Halligan Turner."}
-t[94857]={o="Allez chercher de l’aide au camp de bûcherons de Turner."}
-t[94858]={o="Trouvez les affaires de la famille du fermier Elbrim dans la grange voisine et rapportez-les-lui."}
-t[94861]={o="Partez avec Hurley pour aider Kurty."}
-t[94863]={o="Utilisez le bâtonnet de domptage pour dompter un loup forestier gris. Entraînez-vous à ses côtés, puis rapportez le bâtonnet de domptage à Joséphine Carson."}
-t[94864]={o="Utilisez le bâtonnet de domptage pour dompter un jeune ours des forêts. Entraînez-vous à ses côtés, puis rapportez le bâtonnet de domptage à Joséphine Carson."}
-t[94872]={o="Apportez le sac totémique à l’intendant du village des Magram en Désolace, afin d’augmenter considérablement votre réputation auprès de ce clan. Vous devez avoir un niveau de réputation Neutre ou supérieur auprès des Centaures du clan Magram."}
-t[94873]={o="Apportez le sac totémique à l’intendant du village des Gelkis en Désolace, afin d’augmenter considérablement votre réputation auprès de ce clan. Vous devez avoir un niveau de réputation Neutre ou supérieur auprès des Centaures du clan Gelkis."}
-t[94877]={o="Terrassez 8 écumeurs du Crépuscule, 8 ténébromanciens du Crépuscule et 8 néophytes du Crépuscule à Clairsoleil, pour Demar Brant."}
-t[94879]={o="Récupérez 5 pages du Crépuscule à Clairsoleil pour Ashe Ambrehall, au donjon de Fort-Lointain."}
-t[94881]={o="Récupérez 25 charmes du Crépuscule sur les ténébromanciens du Crépuscule et sur les néophytes du Crépuscule à Clairsoleil pour Ashe Ambrehall, au donjon de Fort-Lointain."}
-t[94884]={o="Apportez le catalyseur de cristal rempli à Ashe Ambrehall, au donjon de Fort-Lointain."}
-t[94885]={o="Livrez le registre du grand maréchal à Demar Brant, au donjon de Fort-Lointain."}
-t[94886]={o="Trouvez le sergent Faillan près du Suaire du Crépuscule, à l’ouest."}
-t[94887]={o="Trouvez le maréchal Ryan au Suaire du Crépuscule."}
-t[94888]={o="Secourez 5 éclaireurs de Fort-Lointain au Suaire du Crépuscule pour le sergent Faillan."}
-t[94889]={o="Éliminez 8 fanatiques du Crépuscule, 8 corrupteurs du crépuscule et 8 champions du Crépuscule au Suaire du Crépuscule pour le sergent Faillan."}
-t[94890]={o="Terrassez le suzerain Kilgar dans le Suaire du Crépuscule et rapportez sa tête au sergent Faillan."}
-t[94891]={o="Retournez voir Ashe Ambrehall au donjon de Fort-Lointain."}
-t[94892]={o="Apportez l’écu du maréchal Ryan au chevalier-commandant Demar Brant au donjon de Fort-Lointain."}
-t[94893]={o="Apportez l’écu du maréchal Ryan à Abigail Lawson, à la place de la Cathédrale de Hurlevent."}
-t[94894]={o="Apportez la tête de Kilgar à Bolvar Fordragon au donjon de Hurlevent, à Hurlevent."}
-t[94895]={o="Rapportez la caisse perdue à Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[94896]={o="Récupérez 8 effets abandonnés dans les ruines de Ban’aethal."}
-t[94897]={o="Trouvez Resaan dans les ruines de Ban’aethal."}
-t[949]={d="Nous ne connaissons pas le but du Marteau du crépuscule au Glaive du Maître.$b$bFouillez leur camp au Glaive… Essayez de trouver quelque chose qui puisse nous indiquer leurs intentions.$b$bCar nous devons les connaître avant d'établir un plan.",o="Trouver un indice au Camp du Marteau du crépuscule au Glaive du Maître."}
-t[94907]={o="Invoquez un esclave du Crépuscule depuis un conduit du Suaire du Crépuscule et capturez-le à l’aide de la pierre d’âme d’Ambrehall."}
-t[94911]={o="Parlez à Turak Totem-Runique aux Pitons du Tonnerre."}
-t[94912]={o="Parlez à Sheldras Arbrelune à Hurlevent."}
-t[94913]={o="Utilisez le sort Téléportation : Reflet-de-Lune pour vous rendre à Reflet-de-Lune. Une fois sur place, allez parler à Dendrite Brasétoile au village de Havrenuit."}
-t[94914]={o="Utilisez le sort Téléportation : Reflet-de-Lune pour vous rendre à Reflet-de-Lune. Une fois sur place, allez parler à Dendrite Brasétoile au village de Havrenuit."}
-t[94923]={o="Trouvez le chapeau de Robbie au bord de la rivière, près des Murlocs."}
-t[94924]={o="Tuez 12 braconniers de Rog’mar pour le guetteur Cornélius."}
-t[94925]={o="Rapportez 8 peaux de lion prisées au guet de Terral."}
-t[94926]={o="Apportez le maillet de Komuk au donjon de Fort-Lointain pour prouver que l’Ogre a été vaincu."}
-t[94927]={o="Aidez Dunston à s’évader de Bolder’ok et retournez voir le guetteur Cornélius."}
-t[94928]={o="Livrez le paquet de peaux de lions à Friz Faiblétincelle au port de Poudremèche."}
-t[94929]={o="Apportez la cargaison à Demar Brant au donjon de Fort-Lointain, sur les rives Claires."}
-t[94930]={o="Rapportez la caisse perdue à Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[94931]={o="Récupérez 8 lames de scie dans les camps de Gnolls des collines Hirsutes pour Halligan Turner, à la scierie."}
-t[94946]={o="Embarquez à bord d’un perceciel au départ de l’île de Zéphras pour vous rendre à Dalaran, puis parlez à Denaaris Trombétoile à votre arrivée."}
-t[94947]={o="Empruntez le portail éolide vers Hurlevent et présentez-vous à Bolvar Fordragon dans le donjon de Hurlevent."}
-t[94961]={o="Apportez 20 os de doigt du Crépuscule à Fuzzle."}
-t[94962]={o="Terrassez Ronge-Os dans l’arène du maître du sang."}
-t[94963]={o="<Fuzzle grogne.>"}
-t[94964]={o="Terrassez Mog’thar dans l’arène du maître du sang."}
-t[94965]={o="Terrassez Sniffegroin dans l’arène du maître du sang."}
-t[94968]={o="Infiltrez-vous dans le bastion Krol’dok et retournez à Krom’rosh avec la preuve de la mort de son chef."}
-t[94971]={o="Parlez à Danitha Morr pour apprendre à invoquer votre cheval de guerre."}
-t[94972]={o="Récupérez le tome du Crépuscule au bastion Krol’dok."}
-t[94973]={o="Trouvez quelqu’un à Rog’mar qui pourrait s’y connaître en matière de moule."}
-t[94974]={o="Apportez 4 échantillons de cuir épais et 12 barres de fer à Kreza Sombreronce."}
-t[94975]={o="Récupérez 15 oreilles de sectateurs auprès du Marteau du crépuscule dans le bastion Krol’dok."}
-t[94978]={o="Utilisez le bâtonnet de domptage pour dompter un clampant chantevent près d’un point d’eau. Entraînez-vous à combattre à ses côtés, puis rapportez le bâtonnet de domptage à Quel’ana Vent-Vif à Valanaar."}
-t[94979]={o="Utilisez le bâtonnet de domptage pour dompter un trotteur des trombes hargneux des plaines Aérelles. Entraînez-vous à combattre à ses côtés, puis rapportez le bâtonnet de domptage à Quel’ana Vent-Vif à Valanaar."}
-t[94980]={o="Trouvez quelqu’un au donjon de Fort-Lointain qui pourrait s’y connaître en matière de moule."}
-t[94981]={o="Apportez 4 échantillons de cuir épais et 12 barres de fer à Alphonse Dumas."}
-t[94982]={o="Infiltrez le bastion Krol’dok et rapportez au commandant Brant la preuve de la mort de son chef."}
-t[94983]={o="Récupérez 8 bracelets de sectateurs auprès du Marteau du crépuscule dans le bastion Krol’dok."}
-t[94984]={o="Tuez Nar’gurk au bastion Krol’dok et récupérez toute information de valeur."}
-t[94992]={o="Ramenez le cheval perdu à la grange des Charron."}
-t[94997]={o="Apportez la sacoche de souvenirs maudits à Ashe Ambrehall au donjon de Fort-Lointain."}
-t[94998]={o="Apportez la sacoche de souvenirs maudits à Mélanie Sable."}
-t[94999]={o="Livrez le colis surprise d’Eleanor au gardien Fredericks, à la garde du Sud."}
-t[95]={d="Je travaillais dans une ferme, au sud-est... Des cavaliers noirs du défilé de Deuillevent sont venus dans ma ferme et ont massacré toute ma famille alors que j'étais absent !$B$BQuand je suis rentré, j'ai vu une silhouette indistincte rôder près de ma grange, en train d'enterrer quelque chose. Il s'est enfui avant que j'aie pu l'attraper, et je n'ai pas pu m'attarder, car je suis parti aussitôt à sa poursuite. Du coup, je n'ai pas vu ce qu'il avait caché.$B$BSi vous pouviez découvrir ce qu'a enterré le cavalier noir, je vous en serai reconnaissant. L'endroit exact est derrière la vieille souche d'arbre près de la grange.",o="Aller à la ferme de Sven et trouver ce qui a été enterré derrière la vieille souche d'arbre."}
-t[950]={d="Consulter le Tome du crépuscule rend fou. Au premier regard, le texte commence à flotter et danser ; images et enluminures s'entremêlent pour créer des formes grotesques.$b$bVous arrivez tout juste à déchirer une page de ces gribouillages déments avant qu'un vertige ne vous submerge.",o="Apporter les Gribouillages déments à Onu."}
-t[95006]={o="Quand vous le souhaiterez, parlez à Orokai afin de découvrir ce qu’il a appris grâce à la branche diffusant une faible lueur."}
-t[95026]={o="Éliminez 3 soldats oubliés et 12 voraces écorcheurs."}
-t[95027]={o="Rendez-vous au sud dans la vallée et collectez des plumes de chouettes dans leurs nids."}
-t[95033]={o="Tan’jani vous demande d’aller voir le féticheur Uzer’i au camp Mojache, en Féralas."}
-t[95034]={o="Parlez avec Lumina Chantelevent, au Sépulcre."}
-t[95036]={o="Allez voir Trevan Rol, au Sépulcre, et apportez-lui les matériaux nécessaires."}
-t[95041]={o="Récupérez 7 cartes de données des archives de Gnomeregan aux alentours de Gnomeregan, puis rapportez-les à Jemma Coupecircuit à Forgefer."}
-t[95042]={o="Apportez une gemme de Kor à Ulric Voile-de-givre, en Orneval."}
-t[95059]={o="Livrez la caisse de Faiblétincelle au chevalier-commandant Demar Brant, à Fort-Lointain."}
-t[95062]={o="Livrez la caisse de Faiblétincelle à Krom’rosh, à Rog’mar."}
-t[95063]={o="Terrassez Chub’chob, maître du sang de Bolder’ok, dans l’arène du maître du sang, puis allez à Bolder’ok pour annoncer à Poing-Serré que vous avez triomphé des épreuves de l’arène du maître du sang."}
-t[95064]={o="Tuez 12 recrues de Rog’mar pour le guetteur Cornélius, au guet de Terral."}
-t[95065]={o="Rapportez 1 verroterie rutilante et 3 poignée d’asticots à Gilbert Gray au port de Hurlevent."}
-t[95066]={o="Apportez le rapport à Demar Brant au donjon de Fort-Lointain."}
-t[951]={d="Le parchemin que vous avez découvert au Glaive du Maître est la page d'un texte ancien… écrit par des elfes ! Il est souillé de la corruption du Marteau du crépuscule. Ainsi, le culte utilise l'ancienne magie des elfes pour ramener ses vieux maîtres dans notre monde.$b$bVoyagez jusqu'aux ruines de Mathystra au nord-est, et cherchez d'anciennes reliques, dans l'herbe et parmi les pierres brisées. En les étudiant, il se peut que nous comprenions comment le Marteau du crépuscule compte exploiter la magie des elfes.",o="Apporter 6 Reliques de Mathystra à Onu, au Bosquet des Anciens."}
-t[95107]={o="Tuez le chef Cri-Puissant et rapportez son bâton à l’ancien Parlepin dans le terrier des Peau-d’écorce."}
-t[95108]={o="Tuez 2 mystiques du trépas mort-bois et détruisez 2 chaudrons mort-bois dans leur tanière."}
-t[95111]={o="Parlez à Ott et demandez-lui de vous forger une lame."}
-t[95118]={o="Tuez 8 oracles murlocs et 9 guerriers murlocs le long du rivage d’Estevent."}
-t[95119]={o="Tuez 10 boucaniers des mers de l’Est et 10 mousquetaires des mers de l’Est le long du rivage d’Estevent, au nord du port de Poudremèche."}
-t[95120]={o="Apportez une preuve de la mort du vieil Appât-Pourri au maître des quais Sifflebruit."}
-t[95121]={o="Récupérez 12 yeux de Murloc et 6 morceaux de chair de clampant des sables pour Fimbo Lubrimitz."}
-t[95122]={o="Tuez 8 écumeurs des mers de l’Est et 8 bombardiers des mers de l’Est pour le maître des quais Sifflebruit."}
-t[95123]={o="Volez 5 barils de poudre des mers de l’Est pour le maître des quais Sifflebruit."}
-t[95124]={o="Terrassez l’amiral Lamora et trouvez où se cachent ses trésors. Ensuite, rapportez le butin au maître des quais Sifflebruit."}
-t[95125]={o="Regardez Ott forger votre lame."}
-t[95126]={o="Apportez le chef-d’œuvre d’Ott à Trevan Rol, dans la forêt des Pins-Argentés."}
-t[95140]={o="Utilisez la lame de sélénargent pour tuer le vieil Œil-de-feu, dans la forêt des Pins-Argentés."}
-t[95141]={o="Parlez à Krom’rosh à l’avant-poste de Rog’mar, sur les rives Claires."}
-t[95143]={o="Trouvez Tan’jani à Rog’mar sur les rives Claires."}
-t[95144]={o="Livrez la caisse mystérieuse de Rouspétille à Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[95147]={o="Apportez le message de Bolain au capitaine Dalton, à la garde du Sud."}
-t[95148]={o="Apportez le rapport sur les Gnolls de la garde du Sud au chevalier-commandant, au donjon de Fort-Lointain."}
-t[95156]={o="Récupérez 3 ballots de foin pour Amber, au terrain d’entraînement."}
-t[95161]={o="Remettez la lettre tachée de sang à Avette Boichu dans le bois de la Pénombre."}
-t[95162]={o="Réunissez 10 morceaux de viande de sanglier pour Na’zok, près de Bolder’ok."}
-t[95163]={o="Ramenez 10 jeunes brochepâles à la ferme de Na’zok, près de Bolder’ok."}
-t[95165]={o="Placez une charge explosive déclenchable à distance sur les trois bateaux des mers de l’Est."}
-t[95183]={o="Ramassez 10 bonnes pierres pour Hamur, à Bolder’ok."}
-t[95184]={o="Apportez 8 pierres à aiguiser solides à Amber Murmelame, au terrain d’entraînement de Fort-Lointain."}
-t[95189]={o="Rendez l’écu de Lordaeron à dame Dena Kennedy, à Hurlevent."}
-t[95194]={o="Retrouvez l’agent du SI:7 stationné sur l’île de Theramore."}
-t[95195]={o="Récupérez 10 insignes ensanglantés et remettez-les au général Marcus Jonathan, à Hurlevent."}
-t[95196]={o="Retrouvez Sully McCleary dans le marécage d’Âprefange et apprenez-en davantage sur votre mission."}
-t[95198]={o="Utilisez le déguisement du SI:7 pour espionner Jaina et son cercle rapproché dans la tour des mages de Theramore."}
-t[952]={d="Si vous avez suffisamment de temps pour servir de $gmessager:messagère; pour l'arbre-oracle, je pourrais vous demander de remettre un message au bosquet des Anciens, à Sombrivage, au sud d'Auberdine.$b$bVous aurez probablement à effectuer le voyage en hippogryphe, mais j'ai foi en vos compétences. Apportez ceci à Onu, l'Ancien du savoir. Il attend un mot de ma part, tout comme j'attendais un mot de la Clairière de l'Oracle.",o="Livrer le message de Fandral à Onu, au bosquet des Anciens, à Sombrivage, au sud d’Auberdine."}
-t[95204]={o="Rapportez l’écu de Lordaeron à Oran Serpenroule, à Fossoyeuse."}
-t[95212]={o="Récupérez 6 fourrures de léopard en parfait état et rapportez-les à la ferme des Distillambre."}
-t[95213]={o="Rapportez le baril de poudre vide au responsable Thesten à la carrière de Gol’Bolar."}
-t[95214]={o="Récupérez 16 tas de poudre explosive volés sur les Troggs à l’est de la carrière de Gol’Bolar, puis retournez voir le responsable Thesten."}
-t[95216]={o="Récupérez la souche hautement toxique auprès de Croc-Flétri dans les ruines de Lordaeron, pour Theodore Griffs, à Fossoyeuse."}
-t[95217]={o="Récupérez 12 barres de cuivre et 4 peaux de sanglier cuirassées, puis apportez-les à Frast Dokner."}
-t[95218]={o="Parlez à Sefira Semperéclat."}
-t[95219]={o="Apportez le tonneau du port de Poudremèche à Mardrack Puisevert au bastion de Pennelune, en Féralas."}
-t[95248]={o="Rendez-vous au sommet d’Éternité et parlez du village de survivants aux druides."}
-t[95250]={o="Récupérez la tête du baron dans les ruines de Lordaeron et rapportez-la au capitaine Truman."}
-t[95254]={o="Apportez la pince de Traquepince à Fimbo Lubrimitz."}
-t[95260]={o="Trouvez une personne capable de vous aider à identifier le monstre dessiné sur la peau peinte au port de Poudremèche."}
-t[95261]={o="Récupérez 15 entrailles de bête et 8 champignons cadavériques pour Argo Sifflécume."}
-t[95262]={o="Entrez dans la prison d’Alcaz et découvrez ce qu’il est advenu du roi de Hurlevent."}
-t[95263]={o="Retournez voir Sully McCleary dans le marécage d’Âprefange."}
-t[95264]={o="Rapportez la nouvelle à Mathias Shaw, à Hurlevent."}
-t[95267]={o="Appâtez le monstre marin grâce au large amas d’appâts, puis apportez sa tête à Argo Sifflécume."}
-t[95273]={o="Versez le tonique de purification peau-d’écorce que Fennar Crin-de-mousse vous a donné dans l’eau au fond de la tanière des Mort-bois."}
-t[95278]={o="Livrez la missive à Krom’rosh à Rog’mar."}
-t[95283]={o="Parlez à Nazeer Pique-sanglante à Mur-de-Fougères."}
-t[95284]={o="Retrouvez les Kor’krons d’élite disparus."}
-t[95285]={o="Parler à la sergente Ulka pour en apprendre davantage à propos de la situation sur l’île d’Alcaz."}
-t[95288]={o="Récupérez 8 marchandises de contrebande pour Friz Faiblétincelle au port de Poudremèche."}
-t[95293]={o="Livrez la surprise de Friz au capitaine Courbepièce, au rivage d’Estevent."}
-t[95294]={o="Retournez voir Friz Faiblétincelle au port de Poudremèche."}
-t[95295]={o="Parlez au contact de Friz à Baie-du-Butin."}
-t[95296]={o="Parlez au maître des quais Pétivape au port Gentepression, en Tanaris."}
-t[953]={d="Vous trouverez à l'est les ruines d'Ameth'Aran. Elles sont habitées par les esprits sans repos des Bien-nés qui vivaient autrefois dans ces murs, quand les serviteurs d'Azshara y pratiquaient librement leur puissante magie.$b$bOn m'a envoyée pour explorer les ruines et trouver deux grandes tablettes, sur lesquels sont racontées les histoires d'Ameth'Aran et de sa chute. Alors que je lisais les runes, j'ai été surprise par les esprits, et je me suis enfuie.$b$bS'il vous plaît, si vous le pouvez, aventurez-vous dans les ruines et déchiffrez les tablettes pour moi.",o="Étudier les tablettes qui parlent d'Ameth'Aran et de sa chute, puis retourner voir la Sentinelle Tysha Moonblade à Sombrivage."}
-t[95309]={o="Pénétrez dans la prison d’Alcaz et trouvez le commandant Folkar."}
-t[95312]={o="Parlez à Fizbuz Mithril à Gadgetzan."}
-t[95314]={o="Récupérez 8 bouteilles d’élixir des murmures à Ombreval, puis retournez voir Carolai Anise à Brill."}
-t[95315]={o="Apportez la correspondance du capitaine Nials à Demar Brant au donjon de Fort-Lointain, le long de la côte sud-est des rives Claires."}
-t[95316]={o="Utilisez les pommes de pin pour détruire les postes de travail du Règne des cendres."}
-t[95317]={o="Trouvez 12 notes d’expérience sur les cendres gangrenées."}
-t[95318]={o="Tuez 12 acolytes des cendres."}
-t[95319]={o="Récupérez 8 cristaux de gelée gangrenée et 1 cristal de gelée gangrenée immaculé."}
-t[95320]={o="Trouvez le démon emprisonné."}
-t[95321]={o="Demandez des explications à Tazzik au port Gentepression, en Tanaris."}
-t[95322]={o="Trouvez la malle de la Voile sanglante aux abords de Baie-du-Butin, dans la vallée de Strangleronce."}
-t[95325]={o="Trouvez le livre de comptes de la KapitalRisk dans le camp de la KapitalRisk, près du lac Nazfériti dans la vallée de Strangleronce."}
-t[95326]={o="Tuez l’agent de la KapitalRisk et ramenez sa cargaison à Ruzzgot, à Baie-du-Butin."}
-t[95327]={o="Retournez voir Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[95328]={o="Rapportez le résidu d’horreur murmurante au père Lankester dans le Quartier de la Guerre de Fossoyeuse."}
-t[95329]={o="Rendez-vous au guet de Terral pour demander son rapport au guetteur Cornélius."}
-t[95330]={o="Remettez les surplus de la ferme de Cassandra à Halligan Turner, au camp de bûcherons de Turner."}
-t[95349]={o="Embarquez à bord d’un perceciel au départ de l’île de Zéphras pour vous rendre en Mulgore, puis parlez à Alaana Marchetempête à votre arrivée."}
-t[95350]={o="Voyagez jusqu’à Orgrimmar et parlez à Thrall dans la vallée de la Sagesse."}
-t[95378]={o="Récupérez les ossements de Frezzlie Popsiffle, Tyaeha Noirserment et Dazka Noirsommeil."}
-t[95379]={o="Tuez Brashann Mornesombre et fouillez son corps pour trouver sa pierre d’âme."}
-t[95380]={o="Récoltez 8 limons de gelée gangrenée."}
-t[95383]={o="Livrez le magot secret de Friz à Tazzik, au port Gentepression."}
-t[95384]={o="Apportez le parchemin partiel à Dudd Sifflerouleau, à Baie-du-Butin."}
-t[95385]={o="Apportez le parchemin partiel à Dudd Sifflerouleau, à Baie-du-Butin."}
-t[954]={d="Les ruines de Bashal'Aran à l'est sont infestées de serviteurs démoniaques. Les fées et les satyres qui ont élu domicile dans la région se nourrissent des énergies magiques du secteur, et leurs pouvoirs augmentent avec le temps passé sur place.$b$bMais malgré cela, j'ai remarqué un sanctuaire dont ils ne s'approchent jamais. A l’ouest des ruines, au sommet d'un petit promontoire, filtre une étrange aura bleue... Il doit y avoir une explication à la répugnance des démons.$b$bJ'aimerais que vous enquêtiez à ce propos.",o="Trouver la source de l’aura bleue dans les Ruines de Bashal'Aran."}
-t[95417]={o="Trouvez les Ogres disparus dans les grottes situées sous Clairsoleil pour Frappe-orteils."}
-t[95418]={o="Apportez la tête de Chogg à Tran’gul à Rog’mar."}
-t[95420]={o="Apportez la tête de Chogg à la cité ogre située au nord."}
-t[95424]={o="Tuez 7 marteleurs du Crépuscule et 7 mandefeu du Crépuscule pour Poing-Serré à Bolder’ok."}
-t[95425]={o="Récupérez Éclate-crâne, qui est détenu par Clank à Bolder’ok."}
-t[95426]={o="Récupérez 8 cargaisons d’approvisionnement de la Horde sur les terrains d’entraînement au nord de Rog’mar."}
-t[95427]={o="Tuez Chogg’Zac dans les cavernes de Clairsoleil et rapportez ses têtes à Frappe-orteils."}
-t[95428]={o="Retournez voir Krom’rosh à Rog’mar."}
-t[95431]={o="Trouvez l’Ogre de Bolder’ok dans la caverne proche."}
-t[95432]={o="Recrutez 5 mineurs ogres."}
-t[95433]={o="Obtenez la masse d’exécution du bourreau Morg dans le Suaire du Crépuscule et rapportez-la à Poing-Serré à Bolder’ok."}
-t[95454]={o="Cherchez le roi Varian Wrynn dans la prison d’Alcaz."}
-t[95472]={o="Apportez la chemise tachée de sueur de Tazzik à Friz Faiblétincelle au port de Poudremèche."}
-t[95483]={o="Retournez voir Thrall à Orgrimmar et informez-le du sort de Varian Wrynn."}
-t[95494]={o="Récupérez 6 peaux de lion des savanes sur les matriarches des savanes et les patriarches des savanes dans les Tarides."}
-t[95495]={o="Apportez le tas de peaux à l’ermite vivant sur la crête qui surplombe les collines Arides dans les Tarides."}
-t[955]={d="Si j'avais à raconter l'histoire de ma vie, il ne fait pas de doute qu'elle dépasserait les limites de votre patience. Disons que ma vie a été longue et douloureuse, et cette forme spectrale qui est la mienne à présent est peut-être le pire de tous ces tourments.$b$bJe suis retenu ici par les pouvoirs de la magie. Bien que mes mots puissent sonner faux, je vous assure que je vous serais reconnaissant au-delà de tout si vous pouviez m’aider à identifier ce qui me retient prisonnier. Un sceau fait partie de ce dispositif, et en examinant les boucles d'oreilles des fées et des grells, je pourrais en trouver la trace.",o="Acquérir 8 Boucles d'oreilles de grell pour Asterion à Bashal'Aran."}
-t[95507]={o="Récupérez 8 gibiers piégés dans les pièges déclenchés un peu partout dans les Tarides."}
-t[95508]={o="Aidez Walton à survivre à la rencontre avec Terry Grangodet et les soldats de Kul Tiras."}
-t[95511]={o="Examinez les sabres de monte pour choisir votre première monture."}
-t[95534]={o="Résolvez le mystère de Strahnbrande et rapportez vos découvertes à Hautebrande."}
-t[9556]={d="You've no doubt been fighting long and hard among the towers, $r. We would like to give something back to you in return for your defense of these lands, but first, you must prove to us you understand the weight of the tragedies that took place here.$b$bWalk the streets of Stratholme and find a vial of the holy water. Once you have it, travel to the mage quarter of Stormwind or the Undercity... There, if you are victorious within these lands, you will find my colleague.",o="Collect a bottle of Stratholme Holy Water from within the city of Stratholme and deliver it to the Lordaeron Mage within the Mage Quarter of Stormwind or the Undercity when your side is victorious in the Eastern Plaguelands."}
-t[95561]={o="Trouvez 6 pommes fraîches pour Tessa Aube-Radieuse, au donjon de Fort-Lointain."}
-t[95562]={o="Tuez Chogg’Zac dans les grottes sous Clairsoleil et récupérez ses têtes pour l’apprentie Claire."}
-t[95568]={o="Récoltez 10 graines non corrompues pour Ketharas."}
-t[95569]={o="Sauvez 12 œufs de chouette d’Hyjal et apportez-les à Ketharas."}
-t[95599]={o="Retrouvez le vieux coffre correspondant à cette clé dans les environs, à Féralas."}
-t[956]={d="Si les grells sont entrés en contact avec le sceau qui verrouille ma prison éternelle, je crois en connaître la cause. Il ne fait pas de doute que le sceau est en la possession du satyre qui les dirige.$b$bJe ressens fortement que cela doit être vrai, $n. L'un des satyres le possède à présent. Si vous pouvez l'obtenir, je serais si proche de pouvoir passer les barreaux de ma prison que les larmes me monteraient aux yeux.",o="Obtenir l'Ancien sceau de pierre de lune et l'apporter à Asterion à Bashal'Aran."}
-t[95601]={o="Tuez 5 brutes surpuissantes et 10 ritualistes du Crépuscule et retournez voir Frappe-orteils à Clairsoleil."}
-t[95602]={o="Détruisez 5 cercles rituels du Crépuscule dans les grottes situées sous Clairsoleil."}
-t[95603]={o="Tuez 5 chauves-souris de la pénombre nichées dans la cathédrale de Fort-Lointain pour sœur Rolande."}
-t[95611]={o="Enterrez les restes au sanctuaire de Ketharas."}
-t[95613]={o="Apportez 5 bougies sanctifiées à sœur Rolande, au donjon de Fort-Lointain."}
-t[95615]={o="Déposez 3 bougies mémorielles sur les tombes du cimetière de la chapelle pour sœur Rolande, au donjon de Fort-Lointain."}
-t[95621]={o="Rendez-vous jusqu’à l’épave de la caravane et apprenez-en davantage sur les raisons de la venue des Kultirassiens."}
-t[95642]={o="Absorbez 25 échantillons dans le catalyseur de cristal auprès des sectateurs du Marteau du crépuscule et des cercles rituels du Crépuscule dans la grotte sous Clairsoleil, pour l’apprentie Claire."}
-t[95643]={o="Tuez 5 ritualistes du Crépuscule et 5 brutes surpuissantes dans les grottes sous Clairsoleil."}
-t[95646]={o="Tuez une horreur des hautes-terres dans les excavations et rapportez son cœur-racine à Rethiel le Gardien vert dans les Paluns."}
-t[95647]={o="Trouver Ardin Grassman dans les excavations"}
-t[95663]={o="Rendez-vous dans les Paluns et retrouvez l’agente nécrotraqueuse dans les collines qui dominent le campement gueule-de-dragon."}
-t[95664]={o="Apportez la relique des Titans à la cime des Anciens, aux Pitons-du-Tonnerre, et cherchez quelqu’un qui saura vous en apprendre davantage à son sujet."}
-t[95682]={o="Éliminez les forces des Gueules-de-dragon présentes sur le site de fouilles, puis retournez auprès de l’agent des nécrotraqueurs à l’extérieur et remettez-lui tout ce que vous aurez récupéré."}
-t[95697]={o="Pénétrez dans les excavations des Paluns et rapportez de la viande de raptor des fourrés."}
-t[957]={d="C'est le savoir de l'un des plus puissants Bien-nés qui a créé le sceau fermant ma prison. À Ameth'Aran, dans les ruines au sud, jumelles de celles-ci, brûle une flamme antique, de couleur bleue. Dans cette flamme, ce sceau pourrait être détruit.$b$bSoyez $gprudent:prudente; dans les ruines, $n.",o="Détruire l'Ancien sceau de pierre de lune à la flamme antique qui se trouve dans Ameth'Aran, puis retourner voir Asterion à Bashal'Aran."}
-t[95737]={o="Parlez à Caitlin Grassman au port de Menethil."}
-t[95748]={o="Utilisez la peau et le charbon pour créer une reproduction de la tablette de la troisième légende trolle."}
-t[95753]={o="Atteignez l’autre totem, à l’extrémité de l’énorme squelette, avant la fin du temps imparti."}
-t[95766]={o="Trouvez l’étrange oiseau des terres corrompues du versant sud-ouest."}
-t[95769]={o="Apportez 6 rouleaux d’étoffe runique à Mez’dan à Sylvancienne, sur le mont Hyjal."}
-t[95770]={o="Explorez le récif Infâme et trouvez l’entrée de la grotte."}
-t[95772]={o="Cherchez Daewyn, le frère de Dorin Lame-chantante, dans les Excavations de Whelgar."}
-t[95773]={o="Récupérez 10 tridents d’écaille-de-mer sur des tirailleurs écaille-de-mer."}
-t[95774]={o="Tuez des Hurans et récupérez 4 parures d’Olgra pour le mémorial de Mankrik."}
-t[95775]={o="Utilisez la peau et le charbon pour créer des reproductions des tablettes trouvées dans la cité Submergée."}
-t[95776]={o="Tuez Var’Taka dans la cité Submergée."}
-t[95786]={o="Trouvez le maître des traditions Dibbs à Austrivage et apportez-lui l’ensemble de rapports de reconnaissance de la côte Sauvage."}
-t[95787]={o="Utilisez la peau et le charbon pour créer des reproductions des tablettes trouvées dans la cité Submergée."}
-t[95788]={o="Récupérez 5 fétiches d’I’lalai sur des Trolls de la cité Submergée."}
-t[95789]={o="Récupérez 10 artéfacts imprégnés de vaudou sur les pirates sel-augures de la cité Submergée."}
-t[95790]={o="Récupérez 15 pages de journal partiellement digérées à la terrasse du Façonneur."}
-t[95791]={o="Éliminez 3 légistes sel-augures ainsi que le capitaine Lèveffroi dans la cité Submergée."}
-t[95792]={o="Tuez 8 dragonnets cendrécailles et 4 guerriers cendrécailles pour Gélinda Resplencuivre."}
-t[95793]={o="Tuez 12 gangregardes sentinelles à Dae’gun."}
-t[95795]={o="Retournez voir Dorin Lame-chantante"}
-t[95798]={o="Apportez le fétiche d’Ilalai à Abra Cadabra, à Dalaran."}
-t[95799]={o="Remettez les traductions d’Ilalai du maître des traditions Dibbs à l’historien Karnik, à Forgefer."}
-t[958]={d="$C. J'aurais quelque chose à vous demander.$b$bConnaissez-vous les ruines d'Ameth'Aran ? Si ce n'est pas le cas, vous les trouverez à l’est de la route principale, à quelque distance au sud. Alors qu'elles abritaient de nombreux Bien-nés puissants, elles ne sont plus à présent que l’image de la destruction à laquelle leurs expériences ont abouti.$b$bLes Sentinelles disent que les esprits des Bien-nés sont toujours là, et qu'ils manient toujours leurs instruments magiques. Nous devons nous emparer de ces reliques, afin de les détruire.",o="Retrouver 7 Reliques de Bien-né pour Thundris Windweaver à Auberdine."}
-t[95803]={o="Apportez la tête de Rudolph Gelhardt à Sylvanas Coursevent, à Fossoyeuse."}
-t[95805]={o="Portez l’encens fumant jusqu’au sanctuaire de An’she et de Mu’sha, dans les collines au sud-est. Vous avez dix minutes avant que l’encens ne soit réduit en cendres !"}
-t[95809]={o="Retourner voir Caitlin Grassman au port de Menethil"}
-t[95810]={o="Apportez la relique des Titans au prospecteur Whelgar sur le site de fouilles des Paluns."}
-t[95882]={o="Apportez l’œil du maître-éclaireur à Neza Flaire-Sang à Rog’mar."}
-t[95883]={o="Récupérez une âme torturée sur les morts-vivants des environs, au Péril de Beren, dans la forêt des Pins-Argentés."}
-t[95884]={o="Trouvez la pierre à offrandes au Péril de Beren, dans la forêt des Pins-Argentés."}
-t[95885]={o="Utilisez l’âme torturée pour faire une offrande de sang sur la pierre à offrandes au Péril de Beren."}
-t[959]={d="Oups !$b$bJ'ai eu une petite mésaventure, comme vous pouvez le voir ! La cargaison du matin venant de Baie-du-Butin était énorme. Enorme je dirais ! J'ai jamais vu autant de caisses. Bien, j'essayais d'expédier rapidement les choses alors j'ai commencé à décharger un peu plus que je ne pouvais soutenir. C'est à ce moment-là que tout s'est cassé la gueule.$b$bAvant que je sache ce qu'il se passait, j'ai vu cette peste de Magglish le Dingue filer avec une bouteille de porto vieille de 99 ans. Je l'ai poursuivi jusqu'aux Cavernes des lamentations. Pas question d'y rentrer, quand même.$b$bPeut-être êtes-vous suffisamment $gcourageux:courageuse; pour aller le retrouver ?",o="Le grutier Bigglefuzz de Ratchet veut que vous repreniez la Bouteille de porto vieille de 99 ans à Magglish le Dingue, qui se cache dans les Cavernes des lamentations."}
-t[95912]={o="Apportez la bannière du maître-lame à Amber Murmelame, au donjon de Fort-Lointain."}
-t[95913]={o="Récupérez 3 fourrures de coyote pour Tessa Aube-Radieuse, au donjon de Fort-Lointain."}
-t[95924]={o="Tuez 6 matriarches ravasaures, 9 ravasaures cuiraciers et Crête-venin à la terrasse du Façonneur."}
-t[95925]={o="Trouvez des points de repère intéressants sur la terrasse du Façonneur et complétez la carte des explorateurs à chacun d’eux."}
-t[95926]={o="Récupérez un fragment de cristal épuisé, incolore, près du cristal achromatique, sur la terrasse du Façonneur."}
-t[95928]={o="Apportez un cristal humide, un cristal chargé, un cristal nocif et un cristal ardent de la terrasse des Façonneurs à Mayena Chercheterre."}
-t[95934]={o="Trouvez un cristal de draconite cubique pour Gélinda Resplencuivre."}
-t[95935]={o="Apportez la tête de Scaldaron à Cédric Dalton, à la garde du Sud."}
-t[95936]={o="Apportez la tête de Scaldaron à Krom’rosh, à Rog’mar."}
-t[95943]={o="Retrouvez la caisse de contremaître à Bertrand Front-de-fer, et rapportez-la-lui au donjon de Fort-Lointain."}
-t[95951]={o="Récupérez du bois dans les tas de bois de paysan au camp de bûcherons de Turner, puis taillez-les en 20 lances transperçantes de fortune."}
-t[95955]={o="Empalez 10 crocilisques d’eau douce, puis retournez voir Tan’jani, à Rog’mar."}
-t[95957]={o="Donnez la chope écumeuse de Zizplink à Gray Aube-Radieuse, au port de Poudremèche."}
-t[95961]={o="Trouvez Gray Aube-Radieuse au port de Poudremèche."}
-t[95975]={o="Cueillez 20 fleurs sauvages et apportez-les à Tessa Aube-Radieuse, au donjon de Fort-Lointain."}
-t[95981]={o="Tuez 8 sorciers de Dalaran et 8 guetteurs de Dalaran pour le prêtre des ombres Allister au Sépulcre."}
-t[95982]={o="Livrez 10 ragoûts de fruits de mer saumâtres à Jasper Engrechange au port de Poudremèche."}
-t[95983]={o="Apportez le crâne rongé au guetteur Cornélius, au guet de Terral."}
-t[95984]={o="Apportez un bec de haut-trotteur intact au guetteur Cornélius, au guet de Terral."}
-t[95986]={o="Utilisez l’appel des hauts-trotteurs pour appeler le chef de la troupe de lions. Tuez la bête et récupérez sa peau pour le guetteur Cornélius au guet de Terral."}
-t[95988]={o="Récupérez 3 unités de bave de clampant, d’appât frais, de dégraissant gobelin et de poison périmé pour l’aubergiste Zizplink, au port de Poudremèche."}
-t[95991]={o="Apportez le croc de Gueule-Fantôme à Wheatley, au donjon de Fort-Lointain."}
-t[95992]={o="Apportez le croc de Gueule-Fantôme à Tan’jani, à Rog’mar."}
-t[95998]={o="Asseyez-vous près du feu de camp basique de Sam et attendez de recevoir l’amélioration Repos amplifié."}
-t[95999]={o="Apportez le bâton brisé de l’incinérateur Gar’im au magistrat Salomon à Comté-du-Lac."}
-t[96]={d="Prendre l'éclat. Prendre l'éclat et donner la vie.$B$BDonner la vie et comprendre. Comprendre que l'eau, c'est la vie... La corruption détruit la vie.$B$BLe pouvoir de l'eau protège et donne la vie.",o="Apporter l'Éclat d'eau à Islen Waterseer dans les Tarides."}
-t[96003]={o="Utilisez l’œil d’influence infinie sur Bethra’zel et Mazzotripe pour siphonner leur puissance avant de leur porter un coup fatal."}
-t[96009]={o="Ramassez 10 tas de bois au camp de bûcherons de Turner pour Bertrand Front-de-fer, du donjon de Fort-Lointain."}
-t[96010]={o="Récupérez des éclats et des fragments de pylône, conservés sous bonne garde dans les villages des Magram et des Gelkis. Rapportez-les à Mordent Ombrégale."}
-t[96015]={o="Terrassez 5 mineurs ogres et 5 subjugateurs du Crépuscule dans la grotte proche du Suaire du Crépuscule pour le sergent Faillan."}
-t[96016]={o="Remettez l’œil de la tempête à Bath’rah la Vigie des vents, dans les montagnes d’Alterac."}
-t[96018]={o="Obtenez le tamis de mana à l’intérieur du temple de Shen’dralas et utilisez-le pour collecter des cristaux de mana ancestral. Quand vous avez suffisamment de mana, renforcez les pylônes et retournez voir Mordent Ombrégale."}
-t[96025]={o="Retrouvez l’amie d’Elaena au sommet d’Hyjal."}
-t[96026]={o="Apportez 10 pierres de lest lourdes à Hamur, à Bolder’ok."}
-t[96031]={o="Parlez à Gretta Finfuseau, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96044]={o="Parlez à Tognus Flammesilex, à Kharanos, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96045]={o="Parlez à Vosur Brakthel, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96046]={o="Parlez à Yarr Martèlepierre, à Kharanos, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96047]={o="Parlez à Thamner Pol, à Kharanos, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96050]={o="Parlez à Paxton Ganter, près du lac Glacial en Dun Morogh, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96055]={o="Parlez à Reyna Branchepierre, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96056]={o="Parlez à Balthus Ecorchepierre, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96057]={o="Parlez à Uthrar Threx, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96058]={o="Parlez à Bronk Bâfrengin, à Kharanos, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96059]={o="Parlez à Thonys Pierrepilier, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96060]={o="Servez-vous de la lame fantasmatique pour tuer 8 animaux sauvages à Shen’dralas, puis retournez voir Vindael, au temple."}
-t[96063]={o="Récupérez 8 fioles d’émanations du marécage pour Slibo Bekdanlo."}
-t[96067]={o="Aidez Slibo à tester sa création."}
-t[96075]={o="Récupérez la mission de Nefarian sur le général Drakkisath, la licence de surveillant sur le seigneur Wyrmthalak, tous deux au pic Rochenoire, ainsi que le contrat de mariage de Barbe-de-Bronze sur l’empereur Thaurissan, dans les profondeurs de Rochenoire. Rapportez ensuite ces documents à Pix Xizzix, à Baie-du-Butin."}
-t[96076]={o="Rendez-vous à Hache-Tripes pour récupérer une graine de gangrevigne sur Alzzin le Modeleur, un souvenir antique sur le prince Tortheldrin et une bague de petit doigt orné d’un diamant en pierre terrestre sur le roi Gordok. Rapportez ensuite ces objets à Pix Xizzix, à Baie-du-Butin."}
-t[96077]={o="Apportez l’anneau à Michelle Belle à l’auberge de la Fierté du lion, dans la forêt d’Elwynn."}
-t[96078]={o="Apportez les reproductions des tablettes au maître Gadrin, au village de Sen’jin, à Durotar."}
-t[96081]={o="Trouvez 20 étoffes de tisse-mage pour frère Lowley, au donjon de Fort-Lointain."}
-t[96082]={o="Pansez les plaies de 3 soldats blessés pour frère Lowley."}
-t[96083]={o="Parlez à sœur Rolande, à la chapelle du donjon de Fort-Lointain."}
-t[96084]={o="Prélevez un échantillon d’eau potable dans les plaines pour sœur Rolande, à la chapelle du donjon de Fort-Lointain."}
-t[96085]={o="Trouvez la créature à l’origine de la contamination de l’eau potable et abattez-la, avant de retrouver sœur Rolande à la chapelle du donjon de Fort-Lointain."}
-t[96088]={o="Récupérez la larme d’Ysera sur l’ombre d’Eranikus dans le temple Englouti, la marque de Xavius sur Varrox Mornesabot au repaire des Noiregueules, ainsi que le cachet de Freya sur Nanaya à la terrasse du Façonneur. Rapportez ensuite ces reliques à Pix Xizzix, à Baie-du-Butin."}
-t[96101]={o="Asseyez-vous près du feu de camp basique de Raan et attendez de recevoir l’amélioration Repos amplifié."}
-t[96102]={o="Parlez à Snang, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96103]={o="Apportez le crâne rongé à Neza Flaire-Sang, à Rog’mar."}
-t[96104]={o="Apportez un bec de haut-trotteur intact à Neza Flaire-Sang, à Rog’mar."}
-t[96105]={o="Utilisez l’appel des hauts-trotteurs pour appeler le chef de la troupe de lions. Tuez la bête et récupérez sa peau pour Neza Flaire-Sang à Rog’mar."}
-t[96107]={o="Apportez 6 plumes de busard des plaines à Neza Flaire-Sang, à Rog’mar."}
-t[96108]={o="Apportez 4 échantillons de venin de vipère de la clairière à Neza Flaire-Sang, à Rog’mar."}
-t[96109]={o="Rapportez 6 peaux de lion prisées à Neza Flaire-Sang, à Rog’mar."}
-t[96125]={o="Trouvez Dunston Willis quelque part à Bolder’ok."}
-t[96126]={o="Trouvez Gronok le Boucher, tuez-le, et rapportez la clé des chaînes à Dunston."}
-t[96130]={o="Abattez Chakuyak, puis rapportez sa fourrure."}
-t[96131]={o="Apportez la branche diffusant une faible lueur à Ketharas."}
-t[96135]={o="Utilisez les totems tordus pour mettre un terme au rituel des Hurans."}
-t[96137]={o="Terrassez 10 jeunes ravageurs noirs et 7 ravageurs noirs, puis retournez voir Sirra Von’Indi à Sombre-Comté pour de plus amples informations."}
-t[96138]={o="Terrassez 8 guerriers Brisepoing et 4 sous-chefs Brisepoing, puis retournez voir Sirra Von’Indi à Sombre-Comté pour en savoir plus."}
-t[96139]={o="Fouillez la Colline-aux-Corbeaux à la recherche de tout élément intéressant, puis retournez voir Sirra Von’Indi à Sombre-Comté."}
-t[96145]={o="Retrouvez Phoebe Hauteplume au sanctuaire d’Aviana."}
-t[962]={d="La Société royale des apothicaires, basée dans la grande ville d'Undercity de Lordaeron, m'a envoyée ici pour une mission très particulière, $n. Peut-être souhaitez-vous m'aider, et ainsi aider la Dame noire, dans nos efforts pour faire progresser les Réprouvés.$b$bJ'ai récemment étudié un spécimen rare de flore appelé Fleur de serpent. Je crois qu'en grande quantité cette herbe a un bon potentiel.$b$bMalheureusement, elle ne pousse qu’au plus profond des Cavernes des lamentations, un réseau de cavernes situé dans les Tarides.",o="L'Apothicaire Zamah à Thunder Bluff veut que vous récoltiez 10 Fleurs de serpent."}
-t[96204]={o="Accompagnez Lumina Chantelevent et aidez-la à s’échapper du donjon de Fenris."}
-t[96209]={o="Allez voir Orokai à Reflet-de-Lune."}
-t[96222]={o="Rapportez le fragment de clé des Maraudines à Umarak, en Désolace."}
-t[96241]={o="Utilisez l’extracteur de toxines pour récolter 5 échantillons de toxine de la cime du Chagrin sur des cadavres rongés, à la cime du Chagrin."}
-t[96243]={o="Trouvez Teo Martel-tempête en Dun Morogh."}
-t[96252]={o="Récupérez 8 bracelets hauteplumes ternis dans les nids des Harpies ailes-de-ver."}
-t[96255]={o="Tuez la gelée gangrecendre éveillée."}
-t[96259]={o="Tuez 10 jeunes araignées de la cime du Chagrin et 5 soldates de la cime du Chagrin."}
-t[96260]={o="Récupérez 3 fils de soie cristalline sur des tisseuses de la cime du Chagrin."}
-t[96261]={o="Tuez la mère des couvées Valraxx, à la cime du Chagrin."}
-t[96262]={o="Ramassez 10 pommes de pin piquantes aux pieds d’arbres sains."}
-t[96264]={o="Éliminez Charlga Trancheflanc au kraal de Tranchebauge et recueillez des renseignements sur les plans des Hurans."}
-t[96294]={o="Apportez la lettre récupérée sur la mère des couvées Valraxx à Muln Rageterre, sur le plateau de Guette-ciel."}
-t[96296]={o="Trouvez et enlevez 6 nœuds corrompus des arbres avoisinants."}
-t[963]={d="À la suite des batailles au Puits d'éternité, j'ai appris qu'Ameth'Aran avait été détruit, et son peuple tué, y compris mon bel amour Anaya.$b$bJe n'aurais jamais cru, des milliers d'années plus tard, que des souvenirs d'Anaya hanteraient toujours mes rêves. Frappé de stupeur, j'ai erré dans les bois de Sombrivage, et j’ai retrouvé les ruines d'Ameth'Aran... Là j’ai vu l'esprit hanté de ma bien-aimée.$b$bElle doit être libérée, mais je n'ai pas le cœur de faire cela. Son esprit doit être détruit.",o="Libérer l'esprit d'Anaya Dawnrunner et rapporter son pendentif à Cerellean Whiteclaw à Auberdine."}
-t[96301]={o="Entrez dans le Puits d’éternité et observez ses effets sur le cœur dégoulinant de venin."}
-t[96302]={o="Prenez l’encens de Marn et laissez la fumée purifier l’air à proximité de la dépouille d’Archimonde."}
-t[96303]={o="Utilisez la branche enchantée pour libérer 5 feux follets près de Nordrassil."}
-t[96321]={o="Trouvez quelqu’un sur le mont Hyjal qui pourrait être intéressé par le bâton diffusant une faible lueur."}
-t[96322]={o="Parlez à Gangrechique."}
-t[96332]={o="Pénétrez dans la prison d’Alcaz, puis tuez 15 soldats strashaz ainsi que 8 enchanteresses strashaz. Rapportez également la tête de la maîtresse des marées Ca’zass à la sergente Ulka."}
-t[96334]={o="Pénétrez dans la prison d’Alcaz et récupérez 8 foulards rouge sang sur les Humains qui s’y trouvent."}
-t[96335]={o="Récupérez la clé de menottes d’Alcaz sur l’Interrogateur dans la prison d’Alcaz."}
-t[96337]={o="Utilisez la note que Mason Connery vous a remise pour trouver son trésor caché."}
-t[96369]={o="Retournez voir le commandant Folkar."}
-t[96381]={o="Entrez dans la prison d’Alcaz et tuez 15 soldats strashaz, ainsi que 8 enchanteresses strashaz. Rapportez également la tête de la maîtresse des marées Ca’zass à Sully McCleary."}
-t[96390]={o="Tuez 10 espions sombrefer à Dun Morogh."}
-t[96391]={o="Remettez la carte sombrefer au terre-voyant Farsen, à Dun Morogh."}
-t[96392]={o="Parlez au terre-voyant Farsen et demandez-lui de vous prêter sa double vue pour observer la menace des Sombrefer."}
-t[96393]={o="Pénétrez dans la salle des Thanes, sous le Vieux Forgefer, et emparez-vous de la tête de Durgen Mornemartel."}
-t[96394]={o="Tuez 15 apparitions enragées et 10 âmes tourmentées, puis accordez le repos à l’esprit de Courbenclume."}
-t[96395]={o="Apaisez l’esprit de Faldrim Courbenclume, puis retournez voir la domestique fantomatique dans la salle des Thanes."}
-t[964]={d="La clé pour accéder à Scholomance s'appelle une Clé squelette. Elle doit être forgée à partir des restes d'un squelette - de plusieurs en fait - et doit être renforcée des métaux les plus robustes dans un moule particulier. Enfin, un sceau de pouvoir provenant d'une créature naturellement capable d'ouvrir le portail de Scholomance permettra à la clé d'avoir la fonction désirée.$B$BMais commençons par le commencement, $N. Nous allons avoir besoin de Fragments de squelette pour forger la clé. Les squelettes d'Andorhal devraient nous les fournir, mais ceux en dehors des murs devraient pouvoir faire l'affaire également.",o="Apporter 15 Fragments de squelette au Pharmacien Dithers à la Barricade, dans les Maleterres de l'ouest."}
-t[96403]={o="Récupérez 8 héritages nains dans la salle des Thanes."}
-t[96408]={o="Inspectez le campement qui domine la carrière de Gol’Bolar."}
-t[96435]={o="Jetez les ossements des démonistes dans le tas d’os près des flaques de gelée."}
-t[96438]={o="Examinez le site de la bataille du convent de Mannoroc en Désolace."}
-t[96449]={o="Utilisez le vieux canot du port de Menethil pour chercher Aeonas."}
-t[96476]={o="Cherchez des traces d’Aeonas au sanctuaire d’Émeraude dans Gangrebois."}
-t[96494]={o="Repérez le point de renfort noirépine à l’entrée du sommet d’Hyjal."}
-t[965]={d="Salutations, jeune $r. Je m'appelle Elissa Starbreeze, et il est de mon devoir de protéger Auberdine de tout mal.$b$bÀ cette fin, j'ai envoyé Balthule Shadowstrike observer les événements étranges qui se produisent près de la Tour d'Althalaxx au nord-est.$b$bIl aurait déjà dû revenir. J'ai peur qu'il ait rencontré un danger imprévu dans la forêt. J'apprécierais beaucoup si vous pouviez le trouver et vous assurer qu'il va bien.",o="Trouver Balthule Shadowstrike près de la Tour d'Althalaxx à Sombrivage."}
-t[96529]={o="Apportez les renseignements noirépines à maître Mathias Shaw à Hurlevent."}
-t[96550]={o="Utilisez le fourreau brodé pour parler au vétéran et découvrir son histoire au surplomb de Sylvancienne."}
-t[96558]={o="Récupérez la cache de combat enfouie sur le mont Hyjal."}
-t[96559]={o="Localisez le kit de survie de pilote de Fenwick Changeressort."}
-t[96561]={o="Trouvez l’étang de pêche situé près de la scierie de l’Alliance en ruines au Berceau de la tranquillité."}
-t[966]={d="Un groupe de démonistes s'est établi autour et à l'intérieur de la tour. Je serais retourné à Auberdine pour rendre compte à Elissa plus tôt, mais j'avais peur de rater quelque chose une fois parti.$b$bDelgren suspectait qu'une telle compagnie puisse se rassembler à la tour, mais il n’en savait pas la cause.$b$bQuelques morceaux de parchemins appartenant à ces démonistes ont atterri entre mes mains, mais j'en ai besoin d'autres pour compléter le puzzle. Je vous avertis cependant de ne pas vous aventurer dans la tour, les démonistes qui s'y trouvent sont beaucoup trop puissants !",o="Collecter 4 Parchemins passés pour Balthule Shadowstrike près de la Tour d'Althalaxx."}
-t[96603]={o="Apportez 10 granules de magie instable à l’archimage Célindra, à Dalaran."}
-t[96604]={o="Asseyez-vous près du feu de camp basique de Brakk et attendez de recevoir l’amélioration Repos amplifié."}
-t[96605]={o="Asseyez-vous près du feu de camp basique de Kaga et attendez de recevoir l’amélioration Repos amplifié."}
-t[96606]={o="Asseyez-vous près du feu de camp basique de Lyreena et attendez de recevoir l’amélioration Repos amplifié."}
-t[96607]={o="Asseyez-vous près du feu de camp basique d’Eleanor et attendez de recevoir l’amélioration Repos amplifié."}
-t[96608]={o="Asseyez-vous près du feu de camp basique d’Eric et attendez de recevoir l’amélioration Repos amplifié."}
-t[96609]={o="Apportez 10 bouteilles de vin chatoyant de Lune-d’Argent à Arille Mirazur à Dalaran."}
-t[96616]={o="Récupérez 12 silphiums d’Hyjal."}
-t[96622]={o="Livrez le cataplasme de silphium d’Hyjal à Enho et Maruke."}
-t[96626]={o="Parlez à Tomas, à Comté-de-l’Or, pour apprendre à cuisiner."}
-t[96627]={o="Parlez à Sam Salsepareille près de Comté-de-l’Or."}
-t[96628]={o="Apportez le paquet de fournitures à Eric Brillemartel près de Kharanos."}
-t[96629]={o="Parlez à Gremlock Pilsnor, à Kharanos, pour apprendre à cuisiner."}
-t[96630]={o="Apportez le journal à Lyreena Lamebrune, près de Dolanaar."}
-t[96634]={o="Parlez à Zarrin, à Dolanaar, pour apprendre à cuisiner."}
-t[96638]={o="Parlez à Raan Aile-sauvage près de Shen’dar."}
-t[9664]={d="Bienvenue dans les Maleterres, $n. Comme vous le savez, les réprouvés et leurs alliés continuent à tenir les territoires à l’ouest d’ici, malgré tous nos efforts. Les commandants de l’Alliance ont décidé qu’ici, dans l’est, nous allons établir de nouvelles fortifications pour resserrer l’étau autour de nos ennemis.$B$BNous devons nous emparer des tours abandonnées depuis les jours anciens de Lordaeron, et les reconstruire pour atteindre notre objectif. Ces régions sont dangereuses, nous pourrions avoir besoin de votre aide.",o="Capturez la Tour de la garde de la couronne, la Tour du Mur d’est, la Tour du Col du nord et la Tour de Pestebois dans les Maleterres de l’est. Revenez ensuite voir l’émissaire Whitebeard à la Chapelle de l’Espoir de Lumière."}
-t[96646]={o="Parlez à Zerril Douce-Brise à Shen’dar pour apprendre à cuisiner."}
-t[9665]={d="Les agents des Réprouvés ont découvert un complot de l’Alliance pour établir de nouvelles bases dans les Maleterres de l’est, en profitant de tours abandonnées dans toute la région.$B$BNous devons à tout prix repousser les incursions de l’Alliance, car nous ne pouvons pas nous permettre de les laisser établir une présence significative sur notre frontière est. Notre plan actuel est de les chasser des tours dont ils auraient pu s’emparer, et d’occuper celles que nous avons sous notre contrôle pour prévenir leurs attaques à venir.",o="Capturez la Tour de la garde de la couronne, la Tour du Mur d’est, la Tour du Col du nord et la Tour de Pestebois dans les Maleterres de l’est. Revenez ensuite voir l’émissaire Gormok à la Chapelle de l’Espoir de Lumière."}
-t[96652]={o="Apportez le journal à Brakk près de Tranchecolline."}
-t[96655]={o="Parlez au cuisinier Torka, à Tranchecolline, pour apprendre à cuisiner."}
-t[96656]={o="Parlez à Eleanor Shackleton, près de Brill."}
-t[96658]={o="Parlez à William Pickman, à Brill, pour apprendre à cuisiner."}
-t[96659]={o="Apportez le paquet de fournitures à Kaga Sabot-sauvage près de Sabot-de-Sang."}
-t[96661]={o="Parlez à Pyall Sabots-Feutrés, à Sabot-de-Sang, pour apprendre à cuisiner."}
-t[96666]={o="Améliorez votre réputation auprès du terrier des Peau-d’écorce jusqu’au niveau Amical."}
-t[96674]={o="Capturez et ramenez 6 moutons en fuite."}
-t[96676]={o="Apportez l’équipement de l’Alliance à Johun « Uppercut » Dillas sur Hyjal."}
-t[967]={d="Mon maître, Delgren le Purificateur, est un paladin qui a gracieusement offert son assistance pour défendre nos forêts contre les démons et les morts-vivants. Il m'a beaucoup appris sur le Feu sacré et sur l'art de la bataille.$b$bDelgren doit être mis au courant des opérations du culte immédiatement.$b$bVous le trouverez loin au sud, au poste de Maestra dans la forêt d'Ashenvale. Faites vite, j'ai peur que la menace que représente la Rive noire n'augmente d'heure en heure.",o="Remettre la Lettre de Balthule à Delgren le Purificateur dans la forêt d'Ashenvale."}
-t[96770]={o="Tuez le féticheur Zum’rah et rapportez sa tête à l’archimage Lan’dalock, à Dalaran."}
-t[96771]={o="Rendez-vous au bastion Krol’dok et terrassez Zalfan Lunombre."}
-t[96772]={o="Récupérez le journal de Zarla dans les profondeurs de la prison d’Alcaz."}
-t[96773]={o="Récupérez l’Œil du Porte-froid dans les souilles de Tranchebauge."}
-t[96774]={o="Récupérez une idole antique des Gurubashi dans la cité Submergée."}
-t[96775]={o="Tuez le féticheur Zum’rah et rapportez sa tête à Mazu’kon, en Mulgore."}
-t[96776]={o="Récupérez le cristal connu sous le nom de radiance d’An’she, dans Maraudon."}
-t[96779]={o="Trouvez le seigneur Tomas dans le donjon de Fort-de-Durn, dans les contreforts de Hautebrande, et tuez-le. Revenez ensuite voir Myrokos Sourdeforme."}
-t[96781]={o="Volez le rapport d’éclaireur de Barton, puis rapportez-le à Myrokos Sourdeforme, au manoir de Ravenholdt."}
-t[96782]={o="Retrouvez la lame de la maison Perenolde et l’égide royale de Perenolde dans les ruines d’Alterac. Rapportez-les ensuite à Myrokos Sourdeforme."}
-t[96783]={o="Volez un uniforme du Syndicat au manoir de Nordclos afin d’infiltrer le donjon de Stromgarde."}
-t[96784]={o="Portez le déguisement d’un membre du Syndicat, puis trouvez quelqu’un qui soit au courant de la transaction secrète au donjon de Stromgarde."}
-t[96785]={o="Dans le donjon de Stromgarde, trouvez de quoi convaincre Anastasia de vous révéler les détails de cette transaction secrète."}
-t[96786]={o="Interrompez la transaction secrète et récupérez l’objet destiné au Syndicat. Rapportez-le ensuite à Myrokos Sourdeforme, au manoir de Ravenholdt."}
-t[96796]={o="Apportez la pièce détachée à la bricoleuse du nom de Kaylaena dans la partie basse d’Hyjal."}
-t[96797]={o="Rendez-vous au Rempart-du-Néant dans les terres Foudroyées et retrouvez le sergent Danneth."}
-t[96798]={o="Trouvez le sergent Danneth quelque part dans les grottes des Anneaux du serpent, au sud-est de Rempart-du-Néant."}
-t[96799]={o="Parlez au sergent Danneth, à Rempart-du-Néant."}
-t[968]={d="Bien qu'affreusement usé et égratigné, le titre est encore lisible sur la couverture :$B$BLes puissances d'en bas.$B$BÀ l'intérieur du livre écorné se trouve une liste de noms imprononçables affublés d'horribles titres, des méthodes de culte, des sacrifices conseillés... dont beaucoup incluent des créatures humanoïdes, vivantes.$B$BAu verso de la couverture, sont inscrits les mots suivants : \"Runes et malédictions de Bonegrip, la caverne lugubre, Ironforge. Propriétaire : Gerrig Bonegrip.\"$B$BSi Bonegrip vend de tels livres, peut-être qu'il rachètera celui-ci.",o="Apporter le Livre : Les puissances d'en bas à Gerrig Bonegrip, dans la caverne lugubre de Forgefer."}
-t[96800]={o="Récupérez La Magie perdue des maîtres des runes au monastère Écarlate."}
-t[96811]={o="Escortez le sergent Danneth hors des grottes des Anneaux du serpent, jusqu’au Rempart-du-Néant."}
-t[96812]={o="Retournez voir la directrice Aria, à Dalaran, et informez-la de l’intention du sergent Danneth de recueillir Randal."}
-t[96821]={o="Tuez 6 rampantes noirecrêtes et 6 rôdeuses noirecrêtes dans le sud de Durotar, puis informez-en Gar’thok à Tranchecolline."}
-t[96822]={o="Récupérez la hache d’armes d’écumeur, l’arc d’écumeur et le bouclier d’écumeur aux alentours du donjon de Tiragarde, puis rapportez-les à Turroc à Tranchecolline."}
-t[96825]={o="Le cuisinier Torka de Tranchecolline souhaite que vous ramassiez 8 figues de Barbarie dans les terres des Tranchecrins à l’ouest de la ville."}
-t[96830]={o="Cherchez des signes de la présence de la Horde au nord-ouest du mont Hyjal."}
-t[96833]={o="Prévenez les autres habitants de la montagne de la présence de la chimère agressive nommée Ghansurok."}
-t[96873]={o="Pa’zula du village de Sen’jin vous demande de récupérer 3 résidus lumineux. Vous pourrez obtenir des résidus lumineux en désenchantant les pendentifs maléficiés obtenus sur les Trolls des îles de l’Écho."}
-t[96874]={o="Ug’thok d’Orgrimmar souhaite que vous récupériez 5 échines défraîchies sur les bêtes des falaises du Tonnerre, en plus de 5 silex à aiguiser brutes."}
-t[96875]={o="Kamari d’Orgrimmar souhaite que vous récupériez 5 peaux de lézard rugueuses sur les bêtes des falaises du Tonnerre, ainsi que 2 peaux légères traitées."}
-t[96876]={o="Rapportez son sac à Ukor dans le sud de Durotar."}
-t[96877]={o="Rapportez le sabot d’Halikor à Orgrimmar."}
-t[96895]={o="Trouvez le membre de l’Aube d’argent près de l’entrée de Fossoyeuse."}
-t[96896]={o="Assistez à la conversation entre Danitha Morr et Leonid Barthalomew le Révéré."}
-t[96897]={o="Tuez 8 néophytes sombres et 8 massacreurs sombres dans les clairières de Tirisfal."}
-t[96898]={o="Rassemblez 12 fragments de cristal nécrotique dans les clairières de Tirisfal."}
-t[96899]={o="Retrouvez Leonid Barthalomew à la forteresse de Bandarion, dans les clairières de Tirisfal."}
-t[969]={d="Rien qu’à vous regarder, je vois que vous voulez un charme de chance. Mau'ari sait tout !$B$BLà-bas, dans le sud du Berceau, vous trouverez un canyon où les géants collectent des éclats de glace. Vous pouvez toujours prélever vous-mêmes des éclats sur le canyon. Ils ont une puissante qualité de réflexion.$B$BRapportez 10 Eclats cognegivre, et mon charme de chance sera à vous.",o="Collecter 10 Eclats cognegivre pour le sorcier-docteur Mau'ari à Long-guet."}
-t[96912]={o="Gagnez 10 duels."}
-t[96913]={o="Terminez 3 batailles pour le goulet des Chanteguerres."}
-t[96914]={o="Éliminez 25 personnages-joueurs de la faction adverse au goulet des Chanteguerres."}
-t[96915]={o="Terminez 3 batailles pour le bassin Arathi."}
-t[96930]={o="Retournez voir le corbeau curieux."}
-t[96931]={o="Touchez l’effigie de la corneille située sur le pont surplombant le Berceau de la tranquillité pour invoquer la déesse sauvage, Jereman."}
-t[96939]={o="Parlez au dieu sauvage Marrosis."}
-t[96957]={o="Récoltez 20 os blanchis par le soleil."}
-t[96959]={o="Allumez les deux feux de joie à Dae’gun et retournez voir Yashiro."}
-t[96964]={o="Parlez au dieu sauvage Renalard."}
-t[96971]={o="Récupérez 8 paquets de fournitures abandonnées."}
-t[96978]={o="Parlez au dieu sauvage Kala’th."}
-t[96979]={o="Remplissez la goudre de Galvinquam Feuilsyre à la cascade un peu plus loin."}
-t[96982]={o="Examinez les kodos de monte pour choisir votre première monture."}
-t[96983]={o="Frayez-vous un chemin à travers Dae’gun avec Yashiro."}
-t[96984]={o="Récupérez le granule arcanique pour le magus Wordeen Toisevide à Moulin-de-Tarren."}
-t[96986]={o="Triomphez d’Atrexis le Chevalier de la tombe dans la cité de Dalaran pour Melisara à Moulin-de-Tarren."}
-t[96987]={o="Récupérez La fondation de Dalaran dans la cité de Dalaran pour Rexxie Pincentime près de l’entrée des égouts."}
-t[96988]={o="Récupérez 6 noyaux de sentinelles fissurés dans la cité de Dalaran pour le docteur Martin Felben à Fossoyeuse."}
-t[96989]={o="Examinez les raptors de monte pour choisir votre première monture."}
-t[96991]={o="Apportez les affaires de Galvinquam à Marn Eucorne au sommet."}
-t[96992]={o="Fouillez les bâtiments calcinés du Berceau de la tranquillité pour trouver 6 supports en métal et 30 clous, puis retournez voir Johun « Uppercut » Dillas sur Hyjal."}
-t[96994]={o="Examinez les loups de monte pour choisir votre première monture."}
-t[96996]={o="Examinez les trotteurs de monte et choisissez votre première monture."}
-t[96997]={o="Examinez les chevaux morts-vivants pour choisir votre première monture."}
-t[96998]={o="Apportez l’étui de peintures de guerre à quelqu’un qui pourrait le reconnaître."}
-t[96999]={o="Apportez l’étui de peintures de guerre à quelqu’un au village de Sen’jin."}
-t[97]={d="Prévenez immédiatement le commandant Ebonlocke que les écritures concordent, $N ! Ses soupçons étaient fondés !",o="Prévenir le commandant Ebonlocke."}
-t[970]={d="La lettre de Balthule est désespérée. Ce culte de la Rive noire m'irrite au plus haut point et doit être éradiqué. J'ai eu affaire à quelques vermines de la Rive noire au nord-est d'ici à Ordil'Aran. L'un d'entre eux possède une gemme d'âme, qui je crois détient le secret de la puissance de ce culte.$B$BApportez-la-moi, et je serai capable de déchiffrer les secrets qu'elle contient.",o="Trouver une Gemme d'âme luminescente et la rapporter à Delgren le Purificateur au poste de Maestra."}
-t[97000]={o="Fouillez les camps de l’Alliance détruits d’Hyjal à la recherche de traces du père d’Abigail Sawyer, Lawrence."}
-t[97001]={o="Apportez le registre de la famille Sawyer à Abigail Sawyer dans le quartier de la Guerre de Fossoyeuse."}
-t[97003]={o="Rapportez la tête de Chol’aruk à Gur’ak dans les Tarides."}
-t[97005]={o="Rapportez la tête de Chol’aruk à Bainham dans les Tarides."}
-t[97006]={o="Apportez le registre de la famille Sawyer au surveillant royal Bauhaus dans le quartier des Marchands de Fossoyeuse."}
-t[97007]={o="Rendez le registre de la famille Sawyer notarié à Abigail Sawyer dans le quartier de la Guerre."}
-t[97009]={o="Apportez 12 pointes de gangrechiens à Maerion Thaelemaches à Dae’gun."}
-t[97010]={o="Grimpez au sommet de la tour des mages et lancez un éclat de rune explosive pour indiquer à Maerion Thaelemaches de lancer son attaque contre les démons."}
-t[97017]={o="Examinez les béliers de monte pour choisir votre première monture."}
-t[97018]={o="Apprenez la compétence Apprenti cavalier auprès d’Ultham Corne-de-fer."}
-t[97022]={o="Parlez à Danitha Morr à la forteresse de Bandarion."}
-t[97045]={o="Examinez les chevaux pour choisir votre première monture."}
-t[97046]={o="Examinez les mécanotrotteurs de monte pour choisir votre première monture."}
-t[97047]={o="Dans la base de Kurzen, trouvez la clé de la cage de Wendel ainsi qu’un déguisement pour lui permettre de s’évader."}
-t[97048]={o="Allez voir la capitaine Aransas à Baie-du-Butin."}
-t[97049]={o="Récupérez 8 essences de gelée suintante à la terrasse du Façonneur."}
-t[97074]={o="Apprendre la compétence Apprenti cavalier auprès de Jartsam."}
-t[971]={d="Comme il se peut que vous le sachiez, je recueille le savoir. Le savoir ancien. Le savoir puissant. Le savoir qui ouvre les portes et le savoir qui réveille Ceux qui dorment.$b$bIl court des rumeurs sur une pièce de savoir, le Manuscrit de Lorgalis, loin dans les Profondeurs de Brassenoire, dans Ashenvale. Cet endroit est la demeure d'elfes depuis longtemps disparus. Des elfes qui avaient réuni de grandes connaissances avant que leur cité ne tombe en ruines.$b$bFouillez les Profondeurs de Brassenoire à la recherche du manuscrit. Faites-le, et je ne l'oublierai pas. Même pas après... les derniers jours.",o="Apporter le « Manuscrit de Lorgalis » à Gerrig Bonegrip à Forgefer."}
-t[97119]={o="Apportez 6 mini-burgers de cerf savoureux à Ortak Lomgok, à Sylvancienne."}
-t[97130]={o="Récupérez une idole antique des Gurubashi dans la cité Submergée."}
-t[97168]={o="Si vous voulez aider Eldrun Brise-tempête de Forgefer, apportez-lui un diamant d’Azeroth et un diamant noir en parfait état."}
-t[97169]={o="Servez-vous du clairvoyant au centre du sous-sol du Grand ossuaire de la Scholomance. Cela attirera des esprits que vous devrez combattre. Les vaincre fera apparaître le chevalier de la mort Ravassombre. Tuez-le. Rapportez la tête de Ravassombre à Eldrun Brise-tempête dans la caverne Lugubre de Forgefer."}
-t[97170]={o="Apprendre la compétence Apprenti cavalier auprès de Randal Hunter."}
-t[97171]={o="Examinez les chevaux pour choisir votre première monture."}
-t[97173]={o="Récupérez un totem rituel noiregueule au repaire des Noiregueules."}
-t[97174]={o="Parlez à Danitha Morr à la forteresse de Bandarion, dans les clairières de Tirisfal."}
-t[97175]={o="Rendez-vous à Orgrimmar et procurez-vous l’encensoir d’exorcisme du grand-prêtre Zayus. Vous devrez faire un don de 150 pièces d’or pour l’obtenir."}
-t[97176]={o="Servez-vous de l’encensoir d’exorcisme pour révéler les esprits tourmentés de Val-Terreur et les libérer de leurs tourments. Lorsque vous aurez délivré 25 esprits, retournez auprès de Danitha Morr à la forteresse de Bandarion dans les clairières de Tirisfal."}
-t[97177]={o="Rapportez l’encensoir d’exorcisme à Danitha Morr à la forteresse de Bandarion, dans les clairières de Tirisfal."}
-t[97178]={o="Parlez à Ott, à Moulin-de-Tarren, dans les contreforts de Hautebrande."}
-t[97179]={o="Apportez 40 échantillons d’étoffe runique, 6 barres d’arcanite, 10 larmes d’Arthas, 5 fioles d’eau sacrée de Stratholme et 150 pièces d’or à Ott dans les contreforts de Hautebrande."}
-t[97180]={o="Apportez le caparaçon en arcanite à Danitha Morr à la forteresse de Bandarion afin qu’elle l’inspecte."}
-t[97182]={o="Procurez-vous une nourriture spéciale destinée à nourrir un esprit équin. Nathanos le Flétrisseur, dans les Maleterres de l’Est, pourra peut-être vous en fournir. Rendez-vous à Hache-Tripes, en Féralas, et terrassez Tendris Crochebois. Sa mort libérera l’ancien esprit équin. Donnez-lui ensuite cette nourriture spéciale afin de l’apaiser. Enfin, présentez-lui le caparaçon en arcanite et espérez qu’il accepte de lui accorder la bénédiction dont il a besoin."}
-t[97183]={o="Rapportez le caparaçon en arcanite béni à Danitha Morr à la forteresse de Bandarion, dans les clairières de Tirisfal."}
-t[97184]={o="Rapportez un diamant d’Azeroth et un diamant noir en parfait état à Danitha Morr à la forteresse de Bandarion dans les clairières de Tirisfal."}
-t[97185]={o="Utilisez le clairvoyant au cœur des sous-sols du Grand ossuaire de Scholomance. Vous ferez ainsi apparaître les esprits qui devront répondre de leurs actes. En les vainquant, vous ferez venir le chevalier de la mort Ravassombre. Terrassez-le et récupérez l’âme égarée du destrier déchu. Remettez l’esprit de vindicte ainsi que le caparaçon enchanté béni au destrier déchu de Ravassombre."}
-t[97186]={o="Rapportez 20 biscuits enrichis en manne à Nathanos le Flétrisseur dans les Maleterres de l’Est. L’Aube d’argent est la seule à en fournir. Vous devrez également remettre à Nathanos 50 pièces d’or en compensation de son temps."}
-t[97188]={o="Apprendre la compétence Apprenti cavalier auprès de Binjy Siffleplume."}
-t[97194]={o="Apprendre la compétence Apprenti cavalier auprès de Kildar."}
-t[97196]={o="Récupérez l’œil du Porte-froid dans les souilles de Tranchebauge."}
-t[97197]={o="Récupérez un fragment des terres de Feu dans les profondeurs de Rochenoire pour Alaana Marchetempête, en Mulgore."}
-t[97198]={o="Récupérez un totem rituel noiregueule au repaire des Noiregueules."}
-t[97200]={o="Apprendre la compétence Apprenti cavalier auprès de Xar’Ti."}
-t[97203]={o="Apprendre la compétence Apprenti cavalier auprès de Velma Warnam."}
-t[97204]={o="Apprendre la compétence Apprenti cavalier auprès de Kar Chante-l’Orage."}
-t[97205]={o="Apprenez la compétence Apprenti cavalier auprès de Genn Beautemps."}
-t[97220]={o="Apportez la cargaison de la Conciergerie à l’entrée de la réserve des Fromages de Trias, dans le quartier commerçant."}
-t[97222]={o="Montez la livraison destinée au corps de garde à l’étage de la boutique de Trias et déposez-la devant la porte."}
-t[97223]={o="Apportez les œufs de la matriarche griffesang à Xar’Ti, au village de Sen’jin."}
-t[97225]={o="Récupérez 8 idoles de Loas oubliées sur les îles de l’Écho. Apportez-les au maître Gadrin, au village de Sen’jin."}
-t[97234]={o="Apportez le matériel de lecture enveloppé à la bibliothèque de Hurlevent."}
-t[97236]={o="Apportez le crochet de Githyiss à quelqu’un d’Aldrassil qui s’intéresse tout particulièrement à l’étude des araignées."}
-t[97237]={o="Trouvez les matériaux de lecture situés dans la bibliothèque et apportez-les à Roy Lewells, au parc de Hurlevent."}
-t[97242]={o="Prélevez des spécimens d’herbe polisson et de roseau qui poussent près des eaux de la vallée de l’Honneur et retournez voir Kor’geld à la boutique Alchimie et potions de Yelmak."}
-t[97243]={o="Apportez la torche de la flamme dormante à Olariaan Vivebrûle au sanctuaire des Flammes, dans les plaines Aérelles."}
-t[97244]={o="Tuez le prêtre céleste Faladiel dans les plaines Aérelles, puis récupérez son cœur."}
-t[97245]={o="Trouvez le repaire de Kuramaa dans les hautes-terres de Shen’dar et vainquez l’esprit au combat. Une fois victorieuse, rapportez le masque de Kuramaa à Olariaan Vivebrûle dans les plaines Aérelles."}
-t[97246]={o="Allez à la Fosse à feu de Borstan et dites à ce dernier que Thatog vous demande d’apporter son déjeuner à Migi."}
-t[97249]={o="Apportez son repas à Migi derrière le fort Grommash."}
-t[97250]={o="Tuez des soldats de l’Alliance qui empiètent sur les Tarides, à la frontière du marécage d’Âprefange. Puis retournez voir le grunt Logmar, au camp Taurajo."}
-t[97253]={o="Récupérez 5 poignées de pièces complexes au camp des pirates, au sud de Cabestan, puis retournez voir Wrenix le Misérable, à Cabestan."}
-t[97257]={o="Attendez qu’Olariaan commence le rituel au brasero d’offrande, puis suivez ses instructions. Vous devez remettre la flamme éternelle à Valanaar avant la fin du temps imparti."}
-t[97263]={o="Apportez le paquet égaré à Eldrun."}
-t[97264]={o="Éliminez 12 ours crocs acérés dans les zones environnantes, puis retournez voir Sarna Corne-Brune."}
-t[97265]={o="Éliminez différents Satyres fielfuries à Sargeron, en Désolace, puis retournez auprès d’Aka’rai au village de Proie-de-l’Ombre."}
-t[97275]={o="Apportez la potion de Yelmak à Whuut."}
-t[97277]={o="Trouvez le camp de Grund et Gozwin dans les collines du nord-ouest. Récupérez le journal de mécano de Gozwin et tuez le léopard des neiges rôdeur."}
-t[97279]={o="Récupérez 6 armes d’entraînement abandonnées, puis retournez auprès de Kzan Trancheronce, dans l’Antre."}
-t[97281]={o="Apportez l’orbe de tempête émoussé à Rezlak, près du ravin Asséché."}
-t[97282]={o="Apportez 5 organes de lézard-tonnerre chargés à Rezlak, près du ravin Asséché."}
-t[97284]={o="Éliminez des Orcs de la Lame ardente à la forteresse de Hache-Tonnerre, en Désolace, puis retournez auprès de Vahlarriel Tueur-de-démons à la combe de Nijel."}
-t[97287]={o="Allez parler à l’image de l’archimage Modera, près de Dalaran."}
-t[97288]={o="Apportez la tête abominable au maître apothicaire Faranell à Fossoyeuse."}
-t[97289]={o="Apportez la tête du baron au corps d’Othmar, à Fossoyeuse."}
-t[97290]={o="Faites votre rapport au maître apothicaire Faranell, à Fossoyeuse."}
-t[97291]={o="Récupérez un calot toxique auprès de Grisette Fauve dans le quartier des Marchands, de la cloquette auprès de la maîtresse des herboristes et de l’essence d’agonie auprès du marchand de poison du quartier des Voleurs, pour le maître apothicaire Faranell à Fossoyeuse."}
-t[97292]={o="Injectez le sérum sifflant dans le dispositif au-dessus du corps d’Othmar, pour le maître apothicaire Faranell."}
-t[973]={d="Ilkrud Magthrull ? Oui, je le connais. Il s'agit d'un puissant démoniste orc qui s’est établi au Sanctuaire de Scarfeu, un endroit très maléfique dans le sud-ouest d'Ashenvale.$b$bIl n'a pas été plus qu'un simple désagrément jusqu'à présent, et je n'ai pas eu affaire à lui, mais il semble que le temps soit venu.",o="Apporter le Tome d'Ilkrud Magthrull à Delgren le Purificateur au Poste de Maestra."}
-t[97319]={o="Retrouvez le cousin disparu quelque part sur le mont Hyjal."}
-t[97326]={o="Rapportez 8 rochers lisses à Thra derrière le fort Grommash."}
-t[97327]={o="Entrez dans le repaire des Noiregueules et récupérez 5 bourses noiregueules pour Ekkal, qui se trouve dans les ruines d’Eldarath en Azshara."}
-t[97328]={o="Récupérez 8 cargaisons volées dans les ruines de Zul’Kunda, dans la vallée de Strangleronce, et apportez vos trouvailles à quelqu’un, à Baie-du-Butin."}
-t[97329]={o="Obtenez la clé primitive auprès des Trolls des ruines de Zul’Kunda, dans la vallée de Strangleronce, et apportez-la à Zimmix Krachétincelle."}
-t[97331]={o="Conduisez Zimmix Krachétincelle hors des ruines de Zul’Kunda, puis informez le maître des quais Lozouïe de votre sauvetage."}
-t[97332]={o="Apportez le paquet doublement renouvelé au maître des quais Sifflebruit, au port de Poudremèche, sur les rives Claires."}
-t[97378]={o="Apportez l’aile de Mirrécaille à Melor Sabot-de-Pierre, aux Pitons-du-Tonnerre."}
-t[97386]={o="Le commandant Aggro’gosh du campement Grom’gol vous demande de tuer des Ogres au tertre des Ogres mosh’Ogg."}
-t[974]={d="Les sources chaudes ne cesseront de m’étonner ; d’où vient cette chaleur ?$B$BVu à quel point les sources sont proches de la crête de la Fournaise, je me demande si l’influence du volcan n’est pas responsable. J’ai créé un thermomètre pour lire et enregistrer la température de différentes parties du volcan et trouver la plus chaude. La chaleur est exprimée en degrés Kraklenheit !$B$BVoici, prenez-le et faites des mesures de température sur la crête, dès que vous voyez un point chaud !",o="Découvrir la zone la plus chaude de la crête de la Fournaise, pour Krakle, au cratère d'Un'Goro. Quand vous trouvez une zone de chaleur, cliquez avec le bouton droit de la souris sur le thermomètre afin de prendre la température. Continuez vos recherches jusqu’à avoir trouvé la zone la plus chaude."}
-t[97403]={o="Tuez 15 ravageurs noroît et retournez voir Rilan Howard dans le nord du Berceau-de-l’Hiver."}
-t[97404]={o="Tuez les vieilles matriarches crocs acérés Kuroma et Kamuro, puis rapportez leurs têtes à Sarna Corne-Brune."}
-t[97405]={o="Knaz Bourdeflamme vous demande de tuer 3 magiciens mosh’Ogg, 3 combattants mosh’Ogg, 3 marteleurs mosh'Ogg et 3 chamans mosh’Ogg au tertre des Ogres mosh’Ogg."}
-t[97411]={o="Procurez-vous 15 échantillons de venin de Silithus et 20 pièces d’or, et apportez-les avec une paire de brassards de Sancteforge à Mokvar, à Orgrimmar."}
-t[97420]={o="Récupérez 4 barils de pétrole brut auprès des installations de la KapitalRisk au lac Nazfériti, puis retournez voir Gnaz Bourdeflamme dans la vallée de Strangleronce."}
-t[97447]={o="Procurez-vous 15 échantillons de sang du Berceau-de-l’hiver et 20 pièces d’or, et apportez-les avec une paire de manchettes des éléments à Deliana, à Forgefer."}
-t[97448]={o="Apportez une corde des éléments et une paire de gantelets des éléments à Deliana, à Forgefer."}
-t[97453]={o="Tuez 6 herbes carnivores au sud de Grom’gol, puis informez la mère de Gemmil."}
-t[97485]={o="Achetez un paquet d’herbes à Nida l’herboriste, un fagot de brindilles de cèdre à Nata la fournisseuse de composants d’enchantements, des fibres tendineuses à Mahu le fournisseur de matériel de travail du cuir, ainsi que du silex et de l’amadou de cérémonie à Naal le fournisseur de matériel de cuisine. Combinez ces composants, puis répandez l’encens depuis la cime des Chasseurs."}
-t[97490]={o="Localisez un Géant appelé Vexegrêle dans les collines du sud du Berceau-de-l’Hiver et récupérez la mousse givrée qui pousse sur son corps."}
-t[975]={d="Avant de vous donner ce charme, je vous expliquerai comment l’utiliser.$B$BSi vous le portez sur vous, vous trouverez certains objets spéciaux sur les créatures que vous combattrez. Sans le charme, pas d’objets spéciaux, vous voyez ?$B$BCes objets s’appellent des E'ko. Si vous trouvez n'importe lequel de ces objets, apportez-le à la vieille Mau'ari, qui saura vous aider.$B$BAttendez ici pendant que je prépare votre charme.",o="Attendre un instant, puis reparler au sorcier-docteur Mau'ari pour recevoir le Charme de chance."}
-t[97530]={o="Le chef de la sécurité Bilgewhizzle du port Gentepression en Tanaris veut que vous retrouviez un bracelet particulièrement brillant perdu près de la base des Ogres cognedunes."}
-t[97534]={o="Quinn vous demande de collecter 7 débris du désert et de les lui rapporter à Gadgetzan."}
-t[97536]={o="Jhordy Lapforge vous demande de jeter la caisse de déchets radioactifs dans le désert de Tanaris à bonne distance de Gadgetzan et des autres ordures, puis de retourner le voir."}
-t[97538]={o="Tah Sabot-d’Hiver des Pitons-du-Tonnerre voudrait obtenir 30 cosses de bourbielle au lac Mirkfallon."}
-t[97539]={o="Rapportez 12 soies d’araignée chirurgicales au docteur Gregory Victor au Trépas-d’Orgrim, dans les hautes-terres Arathies."}
-t[97540]={o="Tooga s’est désaltéré, montrez-lui le chemin du retour vers sa femme, Torta."}
-t[97558]={o="Apportez à Shelene Rhobart 8 membranes d’ailes de chauve-souris de la pénombre, 6 peaux de sombredogue et 3 peaux de Murloc aileron noir."}
-t[97583]={o="Achetez de la gelée nutritive et apportez-la à votre amie la gelée nerveuse. Si elle paraît fatiguée, essayez de danser avec elle pour attirer son attention."}
-t[976]={d="Delgren m'a demandé d'apporter un message et du ravitaillement à la Sentinelle Starbreeze à Auberdine, mais je déteste partir seul. La forêt regorge de dangereux adversaires et je ne veux pas prendre le risque que le ravitaillement ou des informations capitales tombent entre de mauvaises mains.$b$bSi vous et quelques autres pouvez m'accompagner en tant que gardes, je partirai tout de suite. Si vous nous protégez, aucun doute que ces marchandises arriveront à bon port.",o="Parler à Delgren le Purificateur, au Poste de Maestra, après avoir escorté Feero à travers la Forêt d'Ashenvale."}
-t[97617]={o="Rapportez 8 artéfacts non étudiés, un casque de mineur de la Ligue des explorateurs et un piolet en parfait état à Dorgaron, à la frontière entre le Loch Modan et les terres Ingrates."}
-t[97663]={o="Éliminez des ogres dans la vallée de la Poussière afin de récupérer les fournitures volées de Mus’hale. Utilisez-les ensuite pour réaliser des reproductions des gravures sur pierre des environs, puis retournez auprès de Mus’hale à Kargath."}
-t[977]={d="Maintenant que j’ai ce dont j’ai besoin pour construire les parties mécaniques mobiles, il ne me manque qu’une seule chose. Deux choses, en fait. Deux cornes !$B$BLes patriarches et matriarches Chardon de glace sont ceux qui ont les plus grandes cornes. Ces yétis se trouvent dans les grottes, au sud-est. Il y en a un grand nombre là bas, vous n’aurez pas de problèmes à les trouver.$B$BRappelez-vous que je ne veux que les plus belles cornes, sans la moindre éraflure !",o="Collecter 2 Cornes de yéti en parfait état pour Umi Rumplesnicker, à Long-guet"}
-t[978]={d="Les plumes d’Indomptables des Hinterlands contiennent des traces de magie. Toutefois, ces créatures ne semblent pas avoir de pouvoirs particuliers. La magie semble faire partie de leur essence.$B$BPendant mes études, j’ai entendu qu’une importante population d’Indomptables résidait dans les terres enneigées du Berceau-de-l'Hiver. Ces créatures auraient-elles les mêmes pouvoirs ? Aidez-moi à trouver les réponses à ces questions, $N. Allez au Berceau-de-l'Hiver et collectez des plumes qui traînent au sol, puis revenez me voir.",o="Collecter 10 Plumes de Chouettard lunaire, dans le Berceau-de-l'Hiver, puis retourner voir Erelas Ambersky, à Rut'theran."}
-t[97821]={o="Trouvez quelqu’un dans les terres Ingrates qui s’intéresserait à cette découverte."}
-t[97883]={o="Apportez la tête de Rend Main-Noire au major Mattingly, à Hurlevent."}
-t[97884]={o="Rendez-vous à Clairsoleil, sur les rives Claires, et récupérez le tome des techniques de forge de la famille Tremayne."}
-t[97891]={o="Apportez la potion instable au docteur Martin Felben, à l’Apothicarium, avant la fin du temps imparti."}
-t[97894]={o="Prenez des nouvelles de Gorbold Main-d’acier à Auberdine, à Sombrivage. Borgus a parlé d’un bateau, au quai le plus au sud du port de Hurlevent, qui peut vous y emmener."}
-t[97899]={o="Parlez à Whuut, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[979]={d="Oui, oui, ces plumes semblent contenir le même enchantement que j'ai remarqué précédemment… Bien que je ne sache pas vraiment ce que nous pourrions découvrir, je vous conjure de continuer à chercher des réponses, $N.$B$BL'une de mes collègues a voyagé récemment au Berceau-de-l'Hiver afin d'y observer les indomptables, dans leur habitat naturel. Pourquoi ne pas essayer de la retrouver et voir ce qu'elle a pu découvrir...",o="Trouver Ranshalla dans l’est du Berceau-de-l'Hiver."}
-t[97900]={o="Parlez à Dwukk, à Tranchecolline, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97901]={o="Parlez à Jhag, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97902]={o="Parlez à Mukdrak, à Tranchecolline, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97903]={o="Parlez à Rawrk, à Tranchecolline, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97904]={o="Parlez à Lau’Tiki au village de Sen’jin, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97905]={o="Parlez à Jandi, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97906]={o="Parlez à Karolek, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97907]={o="Parlez à Krunn, à Tranchecolline, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97908]={o="Parlez à Thuwd, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97914]={o="Remettez la lettre de Thundris à Baros Alexston, à Hurlevent. Thundris a mentionné un navire d’Auberdine qui peut vous y conduire."}
-t[97915]={o="Parlez à l’alchimiste Mallory, dans la forêt d’Elwynn près de Hurlevent, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97916]={o="Parlez à Argus le forgeron, à Comté-de-l’Or, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97917]={o="Parlez à Betty Quin, à Hurlevent, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97918]={o="Parlez à Fée Dérailleur, à Hurlevent, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97919]={o="Parlez à Michelle Belle, à Comté-de-l’Or, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97920]={o="Parlez à Lee Brown, près de Comté-de-l’Or, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97921]={o="Parlez à l’herboriste Pomeroy, au camp de bûcherons du val d’Est dans la forêt d’Elwynn, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97922]={o="Parlez à Adele Fielder, à Comté-de-l’Or, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97923]={o="Parlez à Gelman Main-de-pierre, à Hurlevent, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97924]={o="Parlez à Helene Tannepeau, à Comté-de-l’Or, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97925]={o="Parlez à Eldrin, au camp de bûcherons du val d’Est dans la forêt d’Elwynn, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97926]={o="Remettez la réponse d’Alexston à Thundris Tissevent, à Auberdine, en Sombrivage."}
-t[97927]={o="Parlez à Kray, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97928]={o="Parlez à Thrag Sabot-de-Pierre, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97929]={o="Parlez à Mot Aube-Glorieuse, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97930]={o="Parlez à Twizwick Pulvérouage, dans la mine de la KapitalRisk en Mulgore, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97931]={o="Parlez à Vira Jeune-Sabot, à Sabot-de-Sang, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97932]={o="Parlez à Uthan Eau-plate, à Sabot-de-Sang, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97933]={o="Parlez à Komin Sabot-d’Hiver, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97934]={o="Parlez à Chaw Cuir-solide, à Sabot-de-Sang, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97935]={o="Parlez à Brek Sabot-de-Pierre, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97936]={o="Parlez à Yonn Entaille-Profonde, à Sabot-de-Sang, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97937]={o="Parlez à Vhan, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97938]={o="Parlez à Cyndra Murmegent à Dolanaar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97939]={o="Parlez à Elisa Main-d’acier à Auberdine, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97940]={o="Parlez à Alanna Œil-de-corbeau, à la clairière de l’Oracle de Teldrassil, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97941]={o="Parlez à Jenna Lemkenilli à Auberdine, en Sombrivage, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97942]={o="Parlez à Byancie, à Dolanaar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97943]={o="Parlez à Astaia, à Darnassus, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97944]={o="Parlez à Malorne Feuillelame, à Dolanaar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97946]={o="Parlez à Nadyia Tissecrin, sur la route qui relie Dolanaar à Darnassus, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97948]={o="Parlez à Kurdram Martel-de-pierre, à Auberdine, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97949]={o="Parlez à Radnaal Tissecrin, sur la route qui relie Dolanaar à Darnassus, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97950]={o="Parlez à Trianna, à Darnassus, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97951]={o="Parlez à Carolai Anise, à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97952]={o="Parlez à Basil Frye, à Fossoyeuse, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97953]={o="Parlez à Vance Tristefosse, à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97954]={o="Parlez à Graham Van Talen, à Fossoyeuse, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97955]={o="Parlez à l’infirmière Neela, à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97956]={o="Parlez à Clyde Kellen, à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97957]={o="Parlez à Faruza, à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97958]={o="Parlez à Shelene Rhobart, sur la route qui relie Brill à Fossoyeuse, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97959]={o="Parlez à Brom Killian, à Fossoyeuse, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97960]={o="Parlez à Rand Rhobart, sur la route qui relie Brill à Fossoyeuse, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97961]={o="Parlez à Bowen Brisboise, sur la route qui relie le Glas à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97963]={o="Parlez à Nyassa Prestepotion, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97964]={o="Parlez à Aedi Triple-Forgé, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97965]={o="Parlez à Naleeia Racommode, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97967]={o="Parlez à Fenn Beautemps, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97968]={o="Parlez à Syriel Noctepluie, à Valanaar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97969]={o="Parlez à Indari Tissesoleil, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97970]={o="Parlez à Messana Vent-de-Crête, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97971]={o="Parlez à Mendalass Racommode, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97972]={o="Parlez à Taleen Fil-Luisant, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97973]={o="Parlez à Taleen Fil-Luisant, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97977]={o="Récupérez 4 totems pins-tordus et apportez-les à Tarindrella."}
-t[97979]={o="Lancez Lumière d’Elune et Camouflage dans l’ombre."}
-t[97985]={o="Tuez Cœur-d’orage aux Mille pointes et emparez-vous de son cœur."}
-t[97986]={o="Parlez au médecin de l’autre camp avancé de l’Aube d’argent, au nord-ouest du lac de Noirbois, dans les Maleterres de l’Est."}
-t[97987]={o="Parlez à Saera Wirraway dans le parc de Hurlevent."}
-t[97988]={o="Parlez à Corswyn Aseril dans la vallée de la Sagesse, à Orgrimmar."}
-t[98]={d="Stalvan Mistmantle est un dépravé. De nombreuses victimes ont perdu la vie entre ses mains. Il est sans aucun doute coupable d'un nombre incalculable de crimes et de méfaits. Et maintenant ce dément menace Darkshire. Seule la Lumière sait quels actes abjects il prépare. Allez jusqu'à sa chaumière au nord de la ville, $c, et exécutez Stalvan.$b$bLorsque ce sera fait, allez voir Madame Eva et montrez-lui son anneau familial. Après tout, c'est elle qui a eu la prémonition qui nous a conduits jusqu'à cette terrible découverte. Mais Darkshire est désormais plus sûr grâce à elle.",o="Tuer Stalvan Mistmantle et montrer son anneau familial à Madame Eva."}
-t[980]={d="Il y a d’autres sources chaudes dans un endroit appelé le Berceau-de-l'Hiver, loin au nord. Ce qui est étrange, c’est qu’il n’y a pas de volcan à proximité ; intéressant n’est-ce pas ?$B$BSi vous voulez en apprendre plus, vous devriez aller au Berceau-de-l'Hiver et parler à une de mes amies. Son nom est Donova Snowden, et elle réside aux environs de ces sources.$B$BMerci de m’aider avec mon thermomètre et à plus tard !",o="Se rendre au Berceau-de-l'Hiver et parler à Donova Snowden."}
-t[98013]={o="Éliminez 12 myrmidons tempécailles, 8 ensorceleuses tempécailles et 6 guerriers tempécailles pour Arbal, au bosquet des Anciens."}
-t[98021]={o="Allez voir Gryan Roidemantel à la colline des Sentinelles, dans la marche de l’Ouest."}
-t[98024]={o="Faites votre rapport à Thork à la Croisée, dans les Tarides."}
-t[98025]={o="Trouvez Jai’vhanel et terrassez-la, puis récupérez l’une de ses plumes. La chouette noire a été aperçue pour la dernière fois au nord des ruines d’Ameth’Aran, près du pied de la montagne. Signalez la mort de Jai’vhanel à la sentinelle Glynda Nal’Shea, à Auberdine."}
-t[98027]={o="Apportez le collier de lune resplendissante à Maliynn à Astranaar."}
-t[98028]={o="Apportez le globe d’eau trouble à Onu, au bosquet des Anciens, à Sombrivage."}
-t[98042]={o="Obtenez un œil sans pareil auprès d’un disciple ou d’un nervi du Crépuscule, au Glaive du Maître à Sombrivage, puis trouvez quelqu’un à Auberdine qui accepte de le prendre."}
-t[98046]={o="Rapportez le réceptacle asséché à Lariia, au temple de la Lune, à Darnassus."}
-t[98059]={o="Remettez la requête confidentielle de la compagnie qui vous a été confiée à la comptabilité, à l’intérieur de l’hôtel de ville de Hautebrande."}
-t[98065]={o="Rapportez les restes de puits de lune à Tyrande Murmevent, au temple de la Lune, à Darnassus."}
-t[98067]={o="Placez des hiboux sentinelles à l’entrée des profondeurs du fort Cénarien, à la banque de Darnassus, à l’auberge de la terrasse des Artisans et aux portes de la ville pour la sentinelle Dalia Lamesoleil au temple de la Lune, à Darnassus."}
-t[98069]={o="Rapportez 8 fournitures de Librevent volées à Jandia, au poste de Librevent."}
-t[98070]={o="Tuez 5 harpies hurlantes, 5 Volplumes hurlantes et 5 imploratrices célestes hurlantes."}
-t[98071]={o="Apportez les bouteilles de cépage de Ruissautomne à Dun Garok, au sud-est des contreforts de Hautebrande, puis revenez avec un sac de houblon artisanal."}
-t[98072]={o="Récupérez 8 écailles cramoisies immaculées, puis apportez-les à James Halloran, au port de Menethil."}
-t[98093]={o="Sulhasa des Tarides du sud souhaite que vous éliminiez 7 lézards cuir-tempête et 7 traqueuses jappecroc dans les environs afin qu’elle puisse quitter son arbre en toute sécurité."}
-t[98094]={o="La grande exécutrice Darthalia vous charge de remettre des ordres mis à jour au nécrotraqueur Masoj, au sud de Moulin-de-Tarren, à l’extérieur de Dun Garok."}
-t[98095]={o="Le nécrotraqueur Masoj vous demande de placer les trois flacons d’apothicaire sur les hauteurs des contreforts de Hautebrande, puis de revenir le voir."}
-t[98096]={o="Trouvez la commandante Chantevrai à la halte de Talrendis, en Azshara, pour obtenir des informations sur ce qu’est devenue Keldara Lamesoleil."}
-t[981]={d="Vous méritez bien une récompense pour tout ce que vous avez accompli. Retournez voir Delgren et dites-lui qu'Athrikus Narassin gît à terre par vos soins et que le Culte de la Rive noire est vaincu et démantelé.",o="Aller voir Delgren le Purificateur au Poste de Maestra."}
-t[98109]={o="Parlez à Adon, le Haut-Elfe qui se trouve au nord-ouest des ruines de Valnord, sur la route de Quel’Thalas."}
-t[98155]={o="Apportez 5 fourrures pestepoil immaculées à Kristy Grant."}
-t[98156]={o="Rapportez le paquet de fourrures immaculées à Kimberly Grant."}
-t[98189]={o="Apportez la statuette de Menethil au capitaine Rudepoing, au donjon de Menethil."}
-t[98190]={o="Apportez la statuette de Menethil au généralissime Bolvar Fordragon, au donjon de Hurlevent."}
-t[98191]={o="Apportez la statuette de Menethil au seigneur Grayson Brisombre, à la cathédrale de la Lumière."}
-t[98192]={o="Apportez 8 peaux de raptor intactes à Krak, à Mur-de-Fougères."}
-t[98197]={o="Récupérez 6 morceaux de bois de construction de Khaz Modan et 30 unités de fer de Khaz Modan au port de Menethil pour Valstag Gueule-de-fer."}
-t[982]={d="Au large de Sombrivage, plus au nord, il y a deux épaves de bateau : l’Aube argentée et le Voile de brume. Il y a quelque temps, ces deux bateaux sont tombés sur ces maudits murlocs, alors qu’ils faisaient voile à travers la vaste mer jusqu’à Auberdine. Ils reposent maintenant au fond des eaux, comme autant de trophées au crédit de ces démons.$B$BLes deux capitaines n’ont pas survécu et leurs journaux de bord et effets personnels sont toujours dans leurs coffrets. Je voudrais que vous les récupériez ; cela serait symboliquement très important pour tous les équipages de cette contrée.",o="Récupérez le coffret de l’Aube argentée et le coffret du Voile de brume pour Gorbold Main-d’acier, à Auberdine. Ces deux objets se trouvent à bord des épaves des navires respectifs, au nord du village."}
-t[98203]={o="Tuez le féticheur fânécorce nommé Ti’ik dans une grotte à l’ouest d’Hiri’watha, puis rapportez sa tête."}
-t[98205]={o="Terrassez 8 jeunes incendiaires et 8 dragonnets incendiaires."}
-t[98208]={o="Récupérez Nord’el pour Sylessa Murmesoir, au port de Menethil."}
-t[98209]={o="Apportez Nord’el à Thundris Tissevent à Auberdine, en Sombrivage. Sylessa vous a parlé d’un bateau qui peut vous y conduire en partant du port de Menethil."}
-t[98215]={o="Apportez 20 écailles de dragon sombre tombées à Drazzit Suintevalve."}
-t[98216]={o="Utilisez la pierre de Goaz près du gardien de Goaz, puis rapportez sa pierre-clé titanesque au prospecteur Whelgar."}
-t[98219]={o="Allez parler au lieutenant Farren Orinelle à Austrivage, dans les contreforts de Hautebrande."}
-t[98221]={o="Le capitaine Rudepoing du donjon de Menethil vous demande de détruire 4 plans d’attaque dans le campement de Hargnecroc."}
-t[98223]={o="Rapportez le grimoire en lambeaux au capitaine Rudepoing, au port de Menethil."}
-t[98230]={o="Trouvez Howin Genteplume le long de la route à l’est du port de Menethil."}
-t[98231]={o="Apportez 10 queues de wyrm à Gizzix Glougloutache."}
-t[98233]={o="Récupérez l’épée d’entraînement de Jameson et rapportez-la au garde Jameson."}
-t[98240]={o="Apportez la caisse cramoisie à Howin Genteplume, près de la route à l’est du port de Menethil."}
-t[98245]={o="Obtenez 10 incisives de tranchegueule pour Howin Genteplume."}
-t[98246]={o="Obtenez 12 œufs de tranchegueule en parfait état pour Howin Genteplume."}
-t[98247]={o="Apportez l’étiquette d’envoi au personnel du poste de l’Administration commerciale d’Azeroth dans les Carmines."}
-t[98248]={o="Apportez l’étiquette d’envoi au personnel du poste des Transports logistiques Durotar près de la Croisée dans les Tarides."}
-t[98251]={o="Tuez 6 cerfs à corne noireet 6 ours d’Orneval, puis retournez auprès de Va’xug Cendrerage, au nord-ouest du lac Tombeciel."}
-t[98252]={o="Guidez l’Œil de Kilrogg de Va’xug jusqu’à la route principale d’Orneval."}
-t[98282]={o="Procurez-vous une glande de traqueur intacte au rocher de Thelgen, et apportez-la à Caitlin Grassman, au port de Menethil."}
-t[98283]={o="Apportez la tête de Carnage à Rethiel le Gardien vert, dans la Ceinture verte."}
-t[98284]={o="Parlez à Nasalanna Chantelevent, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[98285]={o="Parlez à l’étrange ermite, dans la forêt de Trombenoire, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[98286]={o="Parlez à Nasalanna Chantelevent, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[98291]={o="Tuez 8 récupérateurs gueules-de-dragon, 5 lieurs d’âme gueules-de-dragon et 3 infitrateurs gueules-de-dragon dans la retraite des Gueules-de-dragon afin d’aider Howin Genteplume."}
-t[98293]={o="Récupérez 30 armes gueules-de-dragon dans la retraite des Gueules-de-dragon, puis apportez-les au capitaine Rudepoing, au donjon de Menethil."}
-t[98297]={o="Tuez le draconide maîtrisé aux portes des Gueules-de-dragon, comme vous l’a demandé Howin Genteplume."}
-t[98298]={o="Rapportez 6 morceaux worgens à Dalar Tisselaube au Sépulcre."}
-t[98299]={o="Tuez 5 réfugiés malades et 5 réfugiés hagards pour Dalar Tisselaube au Sépulcre."}
-t[983]={d="Hé ! J'ai besoin d'aide pour ma dernière invention, la bigobox. Elle permet de parler aux gens à distance !$B$BVous en avez peut-être déjà vu, ce sont des boîtes avec un levier dessus. Le seul problème, c'est qu'il faut une maintenance permanente.$B$BElles ont toutes un problème différent, mais j'ai eu une idée géniale. J'ai placé chacune d'elle près de la créature qui possède les éléments appropriés pour la réparer. En ce moment, la bigobox 827 est en panne. C'est juste au sud d'Auberdine, vraiment tout près. Il faut 6 pattes de clampants pour la réparer. Je vous payerai pour ça...",o="Réunir 6 Pattes de clampants et les mettre dans la bigobox 827."}
-t[98300]={o="Apportez la missive de Howin au roi Magni Barbe-de-Bronze, à Forgefer."}
-t[98310]={o="Utilisez la pierre de Goaz près d’Adoss, Modr, Golm et Neru, puis rapportez leurs cœurs au prospecteur Whelgar."}
-t[98313]={o="Remettez le paquet de reliques de Whelgar à l’historien Karnik, à Forgefer."}
-t[98319]={o="Trouvez le montagnard Cornélius dans l’antre Gris pour la montagnarde Gretchen."}
-t[98321]={o="Récupérez 8 cargaisons de Flammesilex à l’antre Gris pour Tongus Flammesilex, à Kharanos."}
-t[98322]={o="Allez voir la montagnarde Gretchen à l’ouest de Kharanos."}
-t[98323]={o="Apportez le rapport de la montagnarde Gretchen à Senir Blanchebarbe, à Kharanos."}
-t[98325]={o="Parlez au seigneur de guerre Sangredent pour vous mettre au service du corps expéditionnaire de Kargath."}
-t[98326]={o="Éliminez Hurlegivre et récupérez le sac de poissons de Gretta Ganter, à Brassetout."}
-t[98340]={o="Parlez à Dendrite Brasétoile au village de Havrenuit, à Reflet-de-Lune."}
-t[98341]={o="Partez à la recherche de l’avatar de Saeyleenan dans la partie sud de Reflet-de-Lune et découvrez ce qu’il peut vous apprendre sur la nature du félin du vent."}
-t[98342]={o="Récupérez la relique du croc, la relique de la griffe et la relique de l’ombre furtive dans le refuge des saisons de Malfurion, puis rapportez-les à l’esprit du Grand félin."}
-t[98362]={o="Retournez aux Pitons-du-Tonnerre et parlez à Turak Totem-runique, sur la cime des Anciens."}
-t[98386]={o="Éliminez 12 grandes tarentules et détruisez 6 œufs de tarentule à la scierie d’Alther, dans les Carmines, pour aider le contremaître Oslow."}
-t[98387]={o="Rapportez 8 armes volées et 10 fournitures de Rochenoire au maréchal Marris de Comté-du-Lac."}
-t[98389]={o="Libérez 6 victimes entoilées dans la grotte des tisse-nuit pour Aramis Mainmartel, au Glas."}
-t[98391]={o="Parlez à Sœur Aquinne à Darnassus."}
-t[98392]={o="Récupérez l’amulette de Hurlehaine, l’amulette de la maîtresse des vents Gaedress et l’amulette de la mère sorcière Arysa, puis rapportez-les à la sentinelle Arynia Éclairciel dans la clairière de l’Oracle."}
-t[98393]={o="Parlez à Dendrite Brasétoile au village de Havrenuit, à Reflet-de-Lune."}
-t[98394]={o="Partez à la recherche de l’esprit du Grand félin dans la partie sud de Reflet-de-Lune, et découvrez ce qu’il peut vous apprendre sur la nature du félin."}
-t[98396]={o="Récupérez la relique du croc, la relique de la griffe et la relique de l’ombre furtive dans le refuge des saisons de Malfurion, puis rapportez-les à l’esprit du Grand félin."}
-t[98397]={o="Retournez à Darnassus et parlez à Mathrengyl Pasdelours, dans l’enclave Cénarienne."}
-t[98398]={o="Trouvez l’écorce de l’arbre de l’Oracle dans les environs afin de recevoir son message."}
-t[984]={d="Certains de mes frères ont été sauvés de justesse d'un furbolg corrompu à Teldrassil, et je me suis juré d'arrêter ces atrocités avant que d'autres ne soient blessés... ou pire.$B$BJ'ai déjà vu des prémices de corruption à Sombrivage, mais il faut que je cherche d'autres signes ailleurs. Je pense qu'il serait logique de poursuivre les investigations auprès des furbolgs. Pourriez-vous trouver un de leurs camps et me dire s’il y a des signes de corruption ?",o="Trouver un camp de furbolgs corrompus à Sombrivage et retourner voir Terenthis dans Auberdine."}
-t[98403]={o="Tuez 8 tissebois souillées et rapportez la gangremousse mûre de Xethorr le Malfaisant à Tallonkai Viveracine, à Dolanaar."}
-t[98404]={o="Récupérez la relique du croc, la relique de la griffe et la relique de l’ombre furtive dans le refuge des saisons de Malfurion, puis rapportez-les à l’avatar de Saeyleenan."}
-t[98405]={o="Partez à la recherche de l’esprit du Grand félin dans la partie sud de Reflet-de-Lune, et découvrez ce qu’il peut vous apprendre sur la nature du félin."}
-t[98407]={o="Récupérez 5 colliers cloutés sur des vandales des Carmines pour l’adjoint Feldon, près de Comté-du-Lac."}
-t[98417]={o="Maseara Lune-d’Automne vous demande de fouiller la région située à l’ouest du Chant des forêts, parmi les démons de Satyrnaar. À votre retour, faites-lui part de tout indice concernant son époux, Kurothel."}
-t[98418]={o="Tuez 5 voleurs, 5 gangreliges, 5 traîtres et 5 implorateurs de l’enfer de Xavian. Retournez ensuite auprès de Maseara Lune-d’Automne au Chant des forêts."}
-t[98423]={o="Remettez le traité de l’entente à Magni Barbe-de-Bronze, à Forgefer."}
-t[98424]={o="Récupérez les pages du superviseur Vibrouage se trouvant encore à l’intérieur de la mine de la KapitalRisk, et apportez-les à Morin Traqueur-de-Nuage, près de Sabot-de-Sang."}
-t[98427]={o="Apportez la clé de déboiseur à Morin Traqueur-de-Nuage, à l’extérieur de Sabot-de-Sang."}
-t[98430]={o="Aidez Périth Sabot-tempête à fuir le rocher des Crins-pâles, et allez aux Pitons-du-Tonnerre pour informer Cairne Sabot-de-Sang que Périth est sain et sauf."}
-t[98435]={o="Apportez le rapport de Corne-Tonnerre à l’archidruide Hamuul Totem-Runique, aux Pitons-du-Tonnerre."}
-t[98459]={o="Apportez le cadeau de Tom à Bart Aiguemer au port de Menethil, dans les Paluns."}
-t[98461]={o="Apportez la note de Hollee à Tarrel Tisseroche près du port de Menethil, dans les Paluns."}
-t[98462]={o="Rapportez 5 fourrures de chimère noroît et 5 plumes de chouette du Berceau-de-l’Hiver à Evie Tourbouillon."}
-t[98463]={o="Rendez visite à Nixxrax Razlebock à la taverne du Loup de mer, à Baie-du-Butin, dans la vallée de Strangleronce."}
-t[98477]={o="Rapportez 10 granules de magie instable à Nuara Tremble-Sabot."}
-t[985]={d="Vous avez déjà prouvé vos qualités dans le domaine de la reconnaissance, $N. Avez-vous aussi les qualités nécessaires pour affronter l'adversaire ?$B$BLes aventuriers ne préfèrent pas tous le combat direct à l'art de la ruse et de l'évasion.$B$BSi vous pensez être à la hauteur de la tâche, sachez que la plus grande menace pour notre peuple est aujourd'hui le camp furbolg au sud d'Auberdine. Vous y trouverez des furbolgs de la tribu Noirbois. Tuez 8 Guides et 5 Messagers du vent et revenez me voir.",o="Tuer 8 Guides et 5 Messagers du vent Noirbois puis retourner voir Terenthis à Auberdine."}
-t[98512]={o="Tuez 10 assassins al’aketh dans les hautes-terres de Shen’dar."}
-t[98545]={o="Portez la lettre scellée à Glix Xizzix à Fossoyeuse."}
-t[98574]={o="Lisez la note sanctifiée, et parlez à Branstock Khalder, à Courbenclume."}
-t[98575]={o="Lisez la tablette corrompue, et parlez à Nartok, à l’intérieur de l’Antre, dans la vallée des Épreuves."}
-t[98576]={o="Lisez le parchemin glyphé, et parlez à Mai’ah, près de l’entrée de l’Antre de la vallée des Épreuves."}
-t[98581]={o="Lisez la rune archaïque, puis parlez à Teo Martel-tempête, à Courbenclume."}
-t[986]={d="$N, votre habileté m'a déjà été utile. Puis-je à nouveau vous demander d'aider Griffe-sinistre et son maître Volcor ? Je vais vous fabriquer une cape magique qui vous permettra de vous déplacer librement au milieu des créatures de Sombrivage pendant que vous le chercherez.$B$BPour faire cette cape, j'ai besoin de cinq belles peaux de géniteur ou de matriarche traquelune. Vous trouverez ces tigres au sud de la Sinueuse ou beaucoup plus au sud, non loin d'Ashenvale.",o="Trouver 5 Belles peaux de traquelune et les apporter à Terenthis, à Auberdine."}
-t[98601]={o="Lisez le parchemin consacré et parlez à Aramis Mainmartel, dans l’église du Glas."}
-t[98731]={o="Aller voir l'esprit du Grand ours, au nord-ouest de Reflet-de-Lune et apprendre ce qu'il peut vous enseigner sur la nature de l'ours. Quand cela est fait, retourner voir Dendrite Starblaze, à Havrenuit, dans Reflet-de-Lune."}
-t[98738]={o="Aller voir l'esprit du Grand ours, au nord-ouest de Reflet-de-Lune et apprendre ce qu'il peut vous enseigner sur la nature de l'ours. Quand cela est fait, retourner voir Dendrite Starblaze, à Havrenuit, dans Reflet-de-Lune."}
-t[98739]={o="Parlez à Dendrite."}
-t[98815]={o="Rapportez 4 peaux de raptor des fourrés à James Halloran, le tanneur, au port de Menethil."}
-t[98823]={o="Apportez la relique des Titans à Muln Rageterre, sur le plateau de Guette-ciel au nord-ouest de Mulgore."}
-t[98824]={o="Apportez la relique des Titans au Grand Explorateur Magellas, dans le hall des Explorateurs de Forgefer."}
-t[98887]={o="Apportez 3 marques d’honneur des îles des Sombrelances à l’un des porteguerres de la Horde, devant les champs de bataille."}
-t[98889]={o="Apportez 3 marques d’honneur des îles des Sombrelances à l’un des porteguerres de la Horde, devant les champs de bataille."}
-t[98893]={o="Apportez 3 marques d’honneur des îles des Sombrelances à l’un des porteguerres de la Horde, devant les champs de bataille."}
-t[98895]={o="Apportez 3 marques d’honneur des îles des Sombrelances à un général de brigade de l’Alliance, devant les champs de bataille."}
-t[98897]={o="Apportez 3 marques d’honneur des îles des Sombrelances à un général de brigade de l’Alliance, devant les champs de bataille."}
-t[98899]={o="Apportez 3 marques d’honneur des îles des Sombrelances à un général de brigade de l’Alliance, devant les champs de bataille."}
-t[98901]={o="Apportez 3 marques d’honneur des îles des Sombrelances à un général de brigade de l’Alliance, devant les champs de bataille."}
-t[98903]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Brelinda McFarry, au fort de Guet-du-Nord."}
-t[98904]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Brelinda McFarry, au fort de Guet-du-Nord."}
-t[98905]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Brelinda McFarry, au fort de Guet-du-Nord."}
-t[98906]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Nizook Giclette, sur la côte des Marchands."}
-t[98907]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Nizook Giclette, sur la côte des Marchands."}
-t[98908]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Nizook Giclette, sur la côte des Marchands."}
-t[98919]={o="Remportez la victoire sur les îles des Sombrelances en contrôlant au moins trois bases en même temps, puis retournez voir Nizook Giclette, sur la côte des Marchands."}
-t[99]={d="Mon mépris pour ce malheureux fou d'Arugal augmente à mesure que je déchiffre son enchantement. J'ai presque fini mes recherches pour y parvenir.$b$bMa compréhension sera totale quand j'aurai compris ce qui cause l'étrange comportement des habitants de Bois-du-Bûcher. Le jour, les paysans sont des gens normaux. Mais la nuit venue ils se transforment en worgens Ragelune.$b$bJe dois puiser l'énergie des chaînes qu'a enchantées Arugal. Rapportez-moi 6 chaînes enchantées de Bois-du-Bûcher, $N.",o="Rapporter 6 Chaînes enchantées de Bois-du-Bûcher à Dalar Dawnweaver au Sépulcre."}
-t[990]={d="$N, ma maîtresse, Raene Wolfrunner, vous attend à la cité d'Astranaar dans Ashenvale. Peut-être que grâce à vous, nous pourrons réduire la corruption qui y règne.$B$BEn partant d'ici, vous devez prendre plein sud en restant près de la route ; vous trouverez sans problème votre chemin en suivant cette direction.",o="Trouver Raene Wolfrunner dans Ashenvale."}
-t[99046]={o="Partez à la recherche de la sentinelle Eralya Feuillombre sur la route menant à la clairière de l’Oracle."}
-t[99047]={o="Allez chercher l’aide de Byancie à Dolanaar pour la sentinelle Eralya Feuillombre."}
-t[99048]={o="Trouvez Heglan Ombredœil au nord du donjon de Tiragarde."}
-t[99049]={o="Trouvez des traces de ce qui a attaqué Heglan Ombredœil."}
-t[99050]={o="Récupérez 6 frondes de flagellant humide, une fiole vide et de l’eau de source pour Byancie à Dolanaar."}
-t[99051]={o="Récupérez 9 ailerons épineux de Nagas."}
-t[99052]={o="Tuez le Géant des mers au large de la côte nord de Durotar, puis rapportez une preuve de votre victoire."}
-t[99053]={o="Aidez la sentinelle Lynessa Floraisombre à s’échapper du Refuge des saisons de Ban’ethil et escortez-la jusqu’à la sentinelle Kyra Chantétoile à Dolanaar."}
-t[99073]={o="Apportez le baume luxuriant à la sentinelle Eralya Feuillombre sur la route vers l’arbre-oracle."}
-t[99079]={o="Trouvez la longue-marche Malah Longuebrise à l’est de Sabot-de-Sang, près de la frontière de Mulgore."}
-t[99080]={o="Tuez 6 Centaures galak et 4 estafettes galak, puis apportez la tête d’Herak le Pilleur à Baine Sabot-de-Sang."}
-t[99081]={o="Apportez le rapport de la longue-marche Malah au brave Course-Sauvage à Sabot-de-Sang."}
-t[99082]={o="Sollicitez une audience auprès de Cairne Sabot-de-Sang aux Pitons-du-Tonnerre."}
-t[991]={d="$N, l'un de mes vieux amis est aussi venu à Ashenvale pour aider les Sentinelles, mais il est déjà reparti.$B$BIl cherchait un objet qui pourrait retarder les attaques des furbolgs contre notre peuple : un Bâtonnet créé par un sorcier diabolique, aujourd’hui mort.$B$BAvant de partir, il a dit qu'il cherchait une gemme pour ce Bâtonnet.$B$BIl pensait que la gemme était cachée dans le sanctuaire près du lac Falathim, au pied de la montagne à l'ouest. La gemme était là avant l’invasion.$B$BTrouvez mon ami, je vous en prie, $N.",o="Trouver Teronis dans Ashenvale."}
-t[99101]={o="Apportez le rapport de la longue-marche Malah à Baine Sabot-de-Sang."}
-t[99108]={o="Battez 3 autres personnages-joueurs en duel ou guerriers novices pour Tang Sabot-de-Pierre."}
-t[99123]={o="Aidez Pal’juh à sortir de la combe des Kolkar, puis informez-en maître Vornal, au village de Sen’jin."}
-t[99127]={o="Jetez un œil aux pièges à poissons dans le lac de Cristal."}
-t[99128]={o="Tuez 7 Murlocs et 4 ruisseliers murlocs au lac de Cristal, puis retournez voir Jason Mathers."}
-t[99129]={o="Parlez du problème de Murlocs de Jason à Remy « Deux fois »."}
-t[99130]={o="Récupérez 6 fioles de sang d’animal et 18 pétales de brunelle pour confectionner un appât à Murlocs, puis retournez voir Remy « Deux fois » à Comté-de-l’Or."}
-t[99131]={o="Retournez voir Jason Mathers."}
-t[99134]={o="Punissez 5 nécrogardes pour l’exécuteur Zygand."}
-t[99141]={o="Obtenez les rapports des nécrogardes Dillinger et Kristof et de Gordo pour l’exécuteur Zygand."}
-t[99142]={o="Récoltez 5 herbes sépulcrales et apportez-les à l’apprenti apothicaire Holland."}
-t[99143]={o="Récupérez 6 morceaux de camelote rutilante dans le camp murloc voisin."}
-t[99144]={o="Aidez Bareth Pierre-d’Aube à fuir l’avant-poste des Croisés, puis allez à Brill pour informer Shari Morpuits que Bareth est sain et sauf."}
-t[99152]={o="Rassemblez 6 os faiblement luminescents pour Hilda la Briseuse."}
-t[99153]={o="Trouvez le fragment de cristal caché sous Ombreval pour Ephram Barbaro."}
-t[99156]={o="Apportez le cœur de Fendécorche à la nécrogarde Linnea."}
-t[99158]={o="Apportez la caisse de bougies au père Gavin, au refuge de Brumepins."}
-t[99159]={o="Rassemblez 14 morceaux de petit bois."}
-t[99160]={o="Détruisez 10 élémentaires de glace mineurs."}
-t[99161]={o="Tuez Avala et récupérez son noyau."}
-t[99162]={o="Récupérez les fusils des montagnards disparus."}
-t[99187]={o="Rendez-vous dans le repaire des Noiregueules, en Kalimdor, et récupérez le reliquaire de Tyr."}
-t[992]={d="Nous avons un poste temporaire vacant de géomètre novice à la Compagnie des Eaux de Gadgetzan, si ça vous intéresse !$B$BComme les nomades s'emparent de tous nos puits, nous devons exploiter tous les points d'eau libres ! Il y en a dans le désert, mais seulement pour ceux qui les étudient en premier.$b$bPrenez cette fiole de sourcier et récoltez un échantillon d'eau de la mare près du Guet de Tristesable. Juste sous le nez des trolls. Rapportez-moi la fiole pleine quand vous aurez fini !",o="Utiliser la Fiole de sourcier vide à la mare près du Guet de Tristesable. Une fois l'échantillon récolté, remettre la Fiole de sourcier pleine au grand géomètre Fizzledowser à Gadgetzan."}
-t[99202]={o="Apprenez la compétence Compagnon cavalier auprès de Kar Chante-l’Orage."}
-t[99203]={o="Apprenez la compétence Compagnon cavalier auprès de Genn Beautemps."}
-t[99204]={o="Apprenez la compétence Compagnon cavalier auprès de Kildar."}
-t[99205]={o="Apprenez la compétence Compagnon cavalier auprès de Jartsam."}
-t[99206]={o="Apprenez la compétence Compagnon cavalier auprès de Randal Hunter."}
-t[99208]={o="Apprenez la compétence Compagnon cavalier auprès de Velma Warnam."}
-t[99214]={o="Examinez les sabres en armure pour choisir votre monture épique."}
-t[99216]={o="Examinez les trotteurs en armure pour choisir votre monture épique."}
-t[99217]={o="Examinez les kodos en armure pour choisir votre monture épique."}
-t[99257]={o="Tuez un protecteur de pylône décrépit, récupérez son cœur de cristal épuisé et rapportez-le à l’historien Biraxas, au temple de Shen’dralas."}
-t[99258]={o="Lancez le cœur de cristal épuisé dans une faille de mana instable. Retournez voir l’historien Biraxas au temple de Shen’dralas avec une preuve de réussite ou d’échec."}
-t[99260]={o="Parlez à Elaadrin Trombecalme, à Valanaar."}
-t[993]={d="La cape est terminée, $N. Nous devons trouver Volcor à présent. J'espère seulement que nous sommes encore dans les temps.$B$BLa magie de la cape, une fois invoquée, ne durera pas longtemps. Cinq minutes, peut-être. Ce sera à vous de choisir quand l'utiliser. Je suggèrerais d'attendre de trouver Griffe-sinistre.$B$BSi ce qu'il m'a dit est vrai, vous trouverez son maître dans une caverne au sud d'ici. Griffe-sinistre vous attendra le long de la route. Faites-lui un signe de la main lorsque vous le verrez et il vous indiquera la direction de son maître.",o="Trouver Volcor, à Sombrivage, et lui donner la Cape enchantée de traquelune."}
-t[99367]={o="Examinez les chevaux cuirassés pour choisir votre monture épique."}
-t[994]={d="Ça va, $N. Sortons de là. Nous nous fraierons un passage jusqu'à la route ; Griffe-sinistre devrait encore y être. Une fois là bas, nous pourrons nous séparer.$B$BTerenthis va vouloir que vous lui racontiez immédiatement ce qui s'est passé, vous irez donc à Auberdine dès que nous serons sortis vivants d'ici.",o="Protéger Volcor jusqu'à la route puis aller voir Terenthis à Auberdine."}
-t[99411]={o="Ahab Sabot-de-Blé, à Sabot-de-Sang en Mulgore, veut que vous nourrissiez son précieux chiot, Kyle le Frénétique. Donnez de la Viande de trotteur tendre à Kyle puis retournez voir Ahab Sabot-de-Blé."}
-t[99435]={o="Suivez Reginald Windsor dans Hurlevent. Protégez-le de tout danger ! Parlez à l’écuyer Rowe si vous avez de nouveau besoin de contacter Reginald Windsor."}
-t[995]={d="D’accord... si vous le voulez, nous nous échapperons d’ici.$B$BRappelez vous, une fois que vous aurez quitté ce lieu, allez à Auberdine et rencontrez Terenthis. C’est là que je vais me rendre aussi, et j’y serai probablement avant vous.",o="S'échapper de la grotte des furbolgs et aller voir Terenthis à Auberdine."}
-t[99670]={o="Retournez voir Jereman au Berceau de la tranquillité."}
-t[997]={d="Vous allez vers le sud ? Au lac Al'Ameth ? Si c'est le cas, j'ai une tâche à vous confier... $B$BMon collègue Denalan campe le long du rivage oriental du lac, où il étudie la flore de Teldrassil. Il a demandé qu'on lui envoie un paquet de Terre rare de Darnassus, mais il y a eu du retard et le paquet vient seulement d'arriver à Dolanaar.$B$BPouvez-vous le lui apporter ?",o="Rapporter le paquet de Terre rare à Denalan au lac Al'Ameth."}
-end)()
-D.loc = D.loc or {}
 if W["frFR"] then D.loc["frFR"] = D.loc["frFR"] or {}; D.loc["frFR"]["quest"] = D.loc["frFR"]["quest"] or {} end
 ;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["quest"]
 t[1]="The \"Chow\" Quest (123)aa"
@@ -2848,7 +1202,6 @@ t[3362]="La vallée des Chardonniers"
 t[3363]="La fleur-de-chant corrompue"
 t[3364]="Une livraison de thé brûlant"
 t[3365]="Rapporter la Tasse"
-t[3366]="L'Éclat luminescent"
 t[3367]="Les pierres de Suntara"
 t[3368]="Les pierres de Suntara"
 t[3369]="Au coeur des cauchemars"
@@ -3080,7 +1433,6 @@ t[3907]="Discordance des flammes"
 t[3908]="C'est un Secret pour tout le monde"
 t[3909]="L'élixir de Videre"
 t[391]="Les Emeutes de la Prison"
-t[3911]="The Last Element"
 t[3912]="Rendez-vous à la tombe"
 t[3913]="Une situation grave"
 t[3914]="L'épée de Linken"
@@ -3705,7 +2057,6 @@ t[537]="Le conseil noir"
 t[538]="Austrivage"
 t[5381]="La Main d'Iruxos"
 t[5382]="Docteur Theolen Krastinov, le boucher"
-t[5383]="Krastinov's Bag of Horrors"
 t[5384]="Kirtonos le héraut"
 t[5385]="Les restes de Trey Lightforge"
 t[5386]="La prise du jour"
@@ -3841,7 +2192,6 @@ t[5655]="Le maléfice de faiblesse"
 t[5656]="Le maléfice de faiblesse"
 t[5657]="Le maléfice de faiblesse"
 t[5658]="Toucher de faiblesse"
-t[5659]="<NYI> Toucher de faiblesse"
 t[566]="ON RECHERCHE : baron Vardus"
 t[5660]="Toucher de faiblesse"
 t[5661]="Toucher de faiblesse"
@@ -4033,7 +2383,6 @@ t[6128]="Rassembler les ingrédients du remède"
 t[6129]="Soigner la maladie"
 t[613]="Le pied-bot de Maury"
 t[6130]="Pouvoir contre le poison"
-t[6131]="Allié des Grumegueules"
 t[6132]="Faites-moi sortir de là !"
 t[6133]="L'ordre du seigneur forestier"
 t[6134]="Chasse à l'ectoplasme"
@@ -4066,14 +2415,11 @@ t[6186]="La venue du Flétrisseur"
 t[6187]="L'ordre doit être rétabli"
 t[619]="Allécher Negolash"
 t[62]="La mine de Fargodeep"
-t[620]="The Monogrammed Sash"
 t[6201]="<UNUSED> The Legacy of the Ashbringer"
 t[621]="Le secret de Zanzil"
 t[622]="La cocotte du caporal Kaleb"
-t[6221]="Les Mort-bois du nord"
 t[623]="De derrière les fagots"
 t[624]="Devinette de Cortello"
-t[6241]="Les Tombe-hiver s'agitent"
 t[625]="Devinette de Cortello"
 t[626]="Devinette de Cortello"
 t[6261]="Dungar Longdrink"
@@ -4458,17 +2804,13 @@ t[7461]="Folie intérieure"
 t[7462]="Le trésor des Shen'dralar"
 t[7463]="Rafraîchissement arcanique"
 t[747]="La chasse commence"
-t[7478]="Libram of Rapidity"
-t[7479]="Libram of Focus"
 t[748]="Eau empoisonnée"
-t[7480]="Libram of Protection"
 t[7481]="Légendes elfiques"
 t[7482]="Légendes elfiques"
 t[7483]="Libram de Rapidité"
 t[7484]="Libram de focalisation"
 t[7485]="Libram de Protection"
 t[7486]="La récompense du héros"
-t[7487]="Harmonisation avec le Cœur du Magma"
 t[7488]="Le filet de Lethtendris"
 t[7489]="Le filet de Lethtendris"
 t[749]="La Caravane dévastée"
@@ -4496,7 +2838,6 @@ t[7508]="Forger Quel'Serrar"
 t[7509]="Forger Quel'Serrar"
 t[751]="La Caravane dévastée"
 t[752]="Une humble contribution"
-t[7521]="Tonneraan le Cherchevent"
 t[753]="Une humble contribution"
 t[754]="Purification de Winterhoof"
 t[7541]="Un service pour la Horde"
@@ -4653,8 +2994,6 @@ t[7805]="Un don d'étoffe runique"
 t[7806]="Encore de l'étoffe runique"
 t[7807]="Un don de laine"
 t[7808]="Un don de soie"
-end)()
-;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["quest"]
 t[78088]="Un artéfact étrange"
 t[78089]="Les conseils de Hurlevent"
 t[7809]="Un don de tisse-mage"
@@ -4668,6 +3007,8 @@ t[7811]="Un don d'étoffe runique"
 t[7812]="Encore de l'étoffe runique"
 t[78124]="Almanach de Nar’thalas"
 t[78127]="Le compendium de Dalaran"
+end)()
+;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["quest"]
 t[7813]="Un don de laine"
 t[7814]="Un don de soie"
 t[78142]="Envoûtements et glamours"
@@ -4774,7 +3115,6 @@ t[7903]="Yeux de chauve-souris maléfique"
 t[7904]="<UNUSED>"
 t[7905]="La foire de Sombrelune"
 t[7907]="Suite de Fauves de Sombrelune"
-t[7908]="Arena Master"
 t[79091]="Archimage Antonidas : L’autobiographie intégrale"
 t[79092]="Le journal de recherche de l’archimage Théocritus"
 t[79093]="Rumi de Gnomeregan : Le recueil d’œuvres"
@@ -5959,7 +4299,6 @@ t[9027]="Remonter à la source"
 t[9028]="La source est découverte !"
 t[9029]="Un chaudron bouillonnant"
 t[903]="Les rôdeurs des Tarides"
-t[9030]="Anthion's Parting Words"
 t[9032]="Le triste destin de Bodley"
 t[9033]="Les échos de la guerre"
 t[9034]="Cuirasse de cuirassier"
@@ -6011,7 +4350,6 @@ t[9077]="La cuirasse de la faucheuse d'os"
 t[9078]="Les cuissards de la faucheuse d'os"
 t[90789]="Barbe-d’écailles"
 t[9079]="Le casque de la faucheuse d'os"
-t[908]="Parmi les ruines"
 t[9080]="Les espauliers de la faucheuse d'os"
 t[9081]="Les solerets de la faucheuse d'os"
 t[90813]="Le gros lot !"
@@ -6025,7 +4363,6 @@ t[90865]="Les ruines ont des yeux"
 t[9087]="Les garde-jambes de marcherêve"
 t[9088]="Le chapel de marcherêve"
 t[9089]="Les spallières de marcherêve"
-t[909]="Baron Aquanis"
 t[9090]="Les bottes de marcherêve"
 t[90902]="Redécouverte de la Lumière"
 t[9091]="Les garde-mains de marcherêve"
@@ -7655,8 +5992,6 @@ t[98896]="Affrontement sur les îles des Sombrelances"
 t[98897]="Affrontement sur les îles des Sombrelances"
 t[98898]="Affrontement sur les îles des Sombrelances"
 t[98899]="Affrontement sur les îles des Sombrelances"
-end)()
-;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["quest"]
 t[98900]="Affrontement sur les îles des Sombrelances"
 t[98901]="Affrontement sur les îles des Sombrelances"
 t[98902]="Affrontement sur les îles des Sombrelances"
@@ -7674,6 +6009,8 @@ t[990]="Voyage vers Ashenvale"
 t[99046]="La messagère égarée"
 t[99047]="Toujours en vie"
 t[99048]="Une main en moins"
+end)()
+;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["quest"]
 t[99049]="Une menace venue d’en bas"
 t[99050]="La bonté du Grand arbre"
 t[99051]="Une menace venue d’en bas"
@@ -86996,6 +85333,7 @@ t[457056]="붉은색 가방"
 t[457387]="드워프 가보"
 t[459259]="기계 팔"
 t[460001]="정기의 합일"
+t[460002]="지맥"
 t[4608]="나무괴물 씨눈"
 t[461155]="제어장치"
 t[463206]="책"
@@ -87584,9 +85922,9 @@ t[555725]="알터랙 도시"
 t[555726]="힐스브래드 구릉지"
 t[555727]="안돌할"
 t[555728]="스트란브래드"
-t[555731]="스트란브래드"
 end)()
 ;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["obj"]
+t[555731]="스트란브래드"
 t[555753]="공동묘지"
 t[555755]="힐스브래드 구릉지"
 t[555756]="그림자송곳니 성채"
@@ -90085,7 +88423,6 @@ t[3361]={d="우린 놈리건에서 트로그들을 몰아내는데는 성공했�
 t[3362]={d="덤불나무 골짜기에 가본 적 있나요? 그곳은 굉장히 위험한 곳이에요.$B$B그곳에는 괴상한 짐승들이 있어서 잠시도 마음을 놓을 수가 없답니다! 이름이... 옹이진 덤불나무괴물과 억센뿌리 덤불나무괴물이었던 거 같아요...$B$B어쨌든, 그 골짜기로 들어가고 싶은데 덤불나무괴물들이 그렇게 진을 치고 있으니... 바로 이 때문에 당신의 도움이 필요한 거예요. 녀석들을 좀 처치해주면 제가 다시 돌아가기가 훨씬 수월할 거예요. 어때요? 도와주시겠어요?",o="가젯잔에 있는 트란렉이 옹이진 덤불나무괴물 8마리와 억센뿌리 덤불나무괴물 8마리를 처치해달라고 부탁했습니다."}
 t[3364]={d="여보시오. 앤빌마에 있는 두르난 퍼커터가 주문한 이 맛있는 뜨거운 새벽주를 갖다줘야 하는데 지금에야 생각났지 뭐요! 나는 그렐린이 부탁한 술을 먼저 가져다줘야 하는데다 앤빌마까지 배달을 가면, 새벽주가 식어버려서 항상 불평을 듣고는 했소.$B$B당신은 나보다 빨라 보이는데, 이 뜨거운 새벽주를 두르난에게 갖다주겠소? 새벽주는 5분 동안만 뜨거운 상태가 유지되니 빨리 가져다 줘야 하오. 두르난은 '차가운' 새벽주를 주문한 게 아니니까. 앤빌마는 저 너머 북동쪽 첩첩산중 안에 있는 마을이오.$B$B그럼 부탁하겠소, $n. 그리고, 빈 잔을 찾아오는 것도 잊지 마시오!",o="앤빌마의 두르난 퍼커터에게 뜨거운 새벽주를 전해줘야 합니다. 새벽주는 5분이 지나면 식어버리니 그전에 가져가야 합니다."}
 t[3365]={d="어, 좋다! 이렇게 귀신이라도 얼어죽을 만한 추운 겨울날에는 소주... 아니, 이 뜨거운 새벽주만한 게 없지. 덕분에 잘 마셨소이다.$B$B$n, 수고스럽겠지만 여기 이 빈 술잔을 노리에게 되돌려주지 않겠소?",o="노리 프라이드드리프트에게 노리의 머그잔을 가져가야 합니다."}
-t[3366]={d="이 조각은 밝은 녹색을 띠고 있습니다. 겉은 단단해 보이지만 그 안에는 연기 같은 것이 소용돌이치고 있습니다. 수정 안의 연기는 눈길을 끌며 뭔가 굉장히 불길한 예감이 듭니다.혹시 이 이상한 조각에 대한 얘기를 해줄 이가 있는지 톱니항에서 찾아보는 게 좋을 것 같습니다. ",o="톱니항으로 가서 악몽의 조각에 숨겨진 의미를 밝혀내야 합니다. "}
 t[3367]={d="<신음하는 도리우스>$B$B난... 깊은 상처를 입었소, $r 친구. 현...현기증이 나는군... 세상이 빙글빙글 돌아... 속에서 피가...$B$B아이언포지로 돌아가야만 하오. 날 좀 도와 주시오.",o="도리우스가 아이언포지로 돌아가는 것을 도와야 합니다."}
 t[3368]={d="아우야,$B$B네가 이 편지를 읽고 있다면 나는 이미 이승을 뜬 것이란다. 이 편지가 어떤 경로로 너한테 전달되었는지는 모르겠구나. 하지만 이 편지를 네게 가져다준 사람에게 감사를 표하고 합당한 보상을 해주길 바란다.$B$B선타라 비석 말인데, 그 돌은 정말 존재하며 검은무쇠단 드워프들이 가지고 있단다. 녀석들의 두목인 검은 라소릭이 선타라 비석의 마력을 이용해 내 발굴단을 노예로 만들고는 용광로로 끌고 가 버렸단다. 그들은 정신이 홀린 채 흑요암이라는 것을 완성하기 위해 밤낮없이 일하고 있다.$B$B그들을 도와 다오, 아우야. 내가 남기는 마지막 부탁이다.$B$B- 도리우스",o="아이언포지의 탐험가의 전당에 있는 소리우스에게 그을린 편지를 가져가야 합니다."}
 t[3369]={d="이 조각에는 엄청난 비밀이 숨겨져 있어요. 이건 바로 에메랄드의 꿈을 이루는 순수한 정수죠. 하지만 내가 이 조각에서 본 것은 꿈이 아니로군요. 이런 환영을 악몽이라고 하지요.$B$B당신을 놀라게 할 생각은 없었어요. 아무래도 가능한 빨리 이 조각을 현명한 드루이드에게 전해주는 것이 좋겠어요.$B$B장로의 봉우리에 있는 하뮬 룬토템을 찾아야 해요. 썬더 블러프로 가세요. 더 이상은 말해줄 사실이 없군요.",o="장로의 봉우리에 있는 하뮬 룬토템에게 악몽의 조각을 가져가야 합니다."}
@@ -90290,7 +88627,6 @@ t[3907]={d="당신을 둘러싸고 있는 대기에서 사악한 기운이 느�
 t[3908]={d="보시다시피 전 제가 어떻게 여기까지 오게 됐는지 전혀 모르겠어요. 아무도 몰라요. 모두에게 비밀이거든요! 아무것도 기억할 수 없어요...$B$B그렇지만 당신이 가져온 물건을 보니... 뭔가 기억이 나네요.$B$B제 칼. 제 칼을 어떻게든 연마하려고 했던 것 같은데, 왜 그랬는지는 확실히 기억이 나질 않네요. 더 자세한 얘기를 못 해드려서 죄송하지만 도저히 기억이 나질 않아요!$B$B어쨌든 이 칼을 가져가야 할 곳은 알고 있어요. 여명의 설원에 있는 도노바 스노우덴을 찾아가세요. 온천 근처에 있을 텐데 도노바가 그곳에서 칼을 손질할 수 있을 겁니다.",o="여명의 설원에 있는 도노바 스노우덴에게 링쿠의 훈련용 검을 가져가야 합니다."}
 t[3909]={d="뭐라고요? 링쿠가... 까먹었다니요?$B$B아, 기억을 잊어버렸다는 거군요...$B$B자, 여기 칼 받으세요. 다 완성된 건 아닙니다. 완성할 수 있는 사람을 내가 알고 있긴 한데, 그 사람이랑 대화를 하는 게 좀 힘들 거예요.$B$B당신을 도와줄 수 있는 사람이 있으니까 잘 들어 두세요. 지금 모두 설명하기에는 좀 벅찬데, 어떻게든 앞날의 비약을 구해야 해요. 그일을 도와줄 수 있는 사람이라면 그레간 브루스퓨 밖에 없어요. 그 친구는 좀 찾기가 힘든데, 내가 마지막으로 봤을 때는 페랄라스의 숲에 있었어요.",o="페랄라스 북쪽에서 그레간 브루스퓨를 찾아야 합니다. 그에게서 앞날의 비약을 얻는 방법을 배워 여명의 설원에 있는 도노바 스노우덴에게 돌아가야 합니다."}
 t[391]={d="한 가지는 분명히 하지. 난 자넬 믿지 않아. 하지만 상황이 이렇다 보니 말이야, 자네 하나 때문에 일이 더 악화될 리는 없겠지만...$b$b자, 그러면 이렇게 하세. 저리 내려가서 스레드와 얘기를 하게. 그리고 정말 자네가 진정 우리편이라면 그를 처치하고 머리카락을 내게 가져오게.$b$b만에 하나 자네가 스레드와 한패라면 돌아오지 않겠지만... 대신 나중에 만나게 되면 나머지 친구들과 자네는 저 세상 구경을 하게 될 테니 명심하게.",o="바질 스레드를 처치하고 그 증거로 그의 머리카락을 감옥에 있는 교도소장 델워터에게 가져가야 합니다."}
-t[3911]={d="There is work to be had for those venturing into the depths, $N.$B$BThe Dark Irons have mastered creation of extremely powerful golems.$B$BInitial reports from our spies indicate that the dwarves use a unique power source to give their creations incomparable killing power.$B$BJust imagine what we could do with our abominations if we could get our hands on this essence of the elements! Turn that city upside down if you must, but do not return until you have found the essence! Payment will be worth the risk.",o="Travel to Blackrock Depths and recover 10 Essence of the Elements. Your first inclination is to search the golems and golem makers. You remember Vivian Lagrave also muttering something about elementals."}
 t[3912]={d="이 비약이 있으면 보통 눈으로는 볼 수 없는 자와 대화를 할 수 있답니다...$B$B앞날의 비약과 링쿠의 강화된 검을 지니고 타나리스의 가젯잔 바로 밖에 있는 무덤으로 가 보세요. 그곳에서 비약을 마시면 물약의 효과에 놀라겠지만 긴장할 건 없어요.$B$B당신이 \"다른\" 형태가 되면 북쪽으로 산에 도착할 때까지 쭉 가세요. 바위 틈새를 뒤지다 보면 개리얀이라는 자를 만날 수 있을 겁니다.$B$B당신이 \"다른\" 형태일 때만 말을 하니까 명심하도록 하세요.",o="가젯잔 밖에 있는 무덤으로 가서 앞날의 비약을 사용하십시오. 도노바의 지시에 따라 개리얀을 찾아야 합니다."}
 t[3913]={d="자네가 묘지로 되돌아가면 묘비가 하나 있을 걸세... 평범한 묘비가 아니라 다른 묘비들 사이에서도 눈에 띌 게야. 그 안에 비밀이 담겨 있지.$B$B묘비를 밀어 보게. 그 속에 든 비밀을 알게 될 테니...",o="부활한 후, 개리얀이 말한 묘비를 찾아야 합니다."}
 t[3914]={d="눈부신 빛이 번쩍하고 지나가니 다시 검을 집을 수 있습니다. 검이 변신하였습니다!",o="운고로 분화구에 있는 링쿠에게 링쿠의 명검을 가져가야 합니다."}
@@ -90320,13 +88656,13 @@ t[4003]={d="이번 검은무쇠단 드워프들에 대한 공격 작전이 성�
 t[4004]={d="넌 내 남편을 죽인 거야, $r! 이제 내 아이는 아버지도 없이 이 세상에 태어나게 될 거라고.$B$B<당신을 지목하는 모이라 공주>$B$B분명히 말해 두는데, 이 아이가 아이언포지 왕국의 다음 통치자가 될 거다. 이 그릇된 행동에 대한 대가로 너와 너희 족속을 세상 끝날까지 샅샅이 찾아 처치하고 말 거야!$B$B<제왕 타우릿산이 공주에게 건 마법의 효과가 아직 완전히 가시지 않은 것이 아닌가 생각됩니다.>$B$B날 혼자 있게 내버려둬, $r. 너희 대족장이 분명히 이 일에 대해서 듣고 안달일 거야.",o="스랄에게 돌아가야 합니다!"}
 t[4005]={d="이 보급품 가방을 가지고 타나리스로 가시오. 해적단 소굴이라는 곳으로 가서 원형으로 놓인 돌을 찾아야 하오. 가장 동쪽에 인접한 반도에서 그 비밀을 찾을 수 있을 것이오.$B$B그 원 안에서 아쿠오르의 책을 읽으면 어떤 생물이 나타나는데, 그대가 모아온 물건을 불바람과 싸울 때 필요한 토템으로 만들어 줄 것이오.$B$B아쿠에멘타스가 잠에서 깨어나면 아주 불쾌해 하겠지만 그가 토템을 만들려면 그대는 반드시 그 원 안에 있어야 한다는 것을 명심하시오.",o="아쿠오르의 책, 은백색 발톱, 그리고 강철나무 심장을 가지고 타나리스로 가십시오. 아쿠오르의 책을 사용해 아쿠에멘타스를 소환해야 합니다. 토템을 완성하면 마샬의 야영지에 있는 J.D. 콜리에게 가져가야 합니다."}
 t[401]={d="편지를 거의 다 번역했습니다. 잠시 후에 다시 찾아오면 끝나 있을 겁니다.",o="잠시 기다렸다가 시라 본인디와 다시 대화해야 합니다."}
-end)()
-;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
 t[4021]={d="콜카르일족에 대한 자네의 성공은 호드에서 크게 치하하는 바일세. 하지만 살아남은 콜카르일족이 완전히 미쳐 버렸다네. 콜카르 파견대가 복수를 위해 그들의 고향인 잊혀진 땅을 떠나 불모의 땅으로 왔다는 보고가 들어왔네. 최근에 받은 보고에 의하면 녀석들이 지금 서쪽에서 이곳 감시탑 쪽을 향해 달려 오고 있다고 하네!$B$B콜카르 침입자들에 맞서 불모의 땅을 지켜내야 하네. 놈들을 계속 처치하다 보면 그들의 우두머리인 장군 크롬자르가 나타날 걸세. 그를 해치우고 그 증거로 내게 녀석의 깃발 조각을 가져오게.$B$B우린 자네를 믿네, $n.",o="크로스로드 서쪽에 있는 렉타르 데스게이트에게 크롬자르의 깃발 조각을 가져가야 합니다."}
 t[4022]={d="용군단은 네가 이글거리는 협곡에서 한 일에 대해 알고 있다.$B$B내게 보여 줘. 허물 말이야, 이 바보 같은 $R.",o="벨라로크 윈드블레이드에게서 받은 검은용군단 허물을 키루스 테레펜터스에게 보여줘야 합니다."}
 t[4023]={d="용군단을 찾는 것인가? 내게 너의 가치를 입증하라, 나약한 $R.",o="키루스 테레펜터스에게 자신의 가치를 증명해 보여야 합니다. 키루스가 이미 당신이 가치가 없다는 사실을 알고 있는 것 같은 느낌이 듭니다."}
 t[4024]={d="난 불의 산에서 나오는 격렬한 화염을 맛보고 싶다. 검은바위가 녹아 들어가는 화염의 폭포를 직접 맞아 보고 싶다. 그 정기, 그 격렬한 화염이 바로 내가 원하는 것이다.$B$B검은바위 나락에는 라그나로스의 불로 태어난 밸가르라는 순수한 화염의 존재가 살고 있다. 밸가르를 처치하고 그의 불타는 시체에서 그 내면의 불 일부를 내게 가져와라.$B$B그의 시체에 검은용군단 허물을 사용해 내면의 화염을 안전하게 추출하도록 해라. 성공하면 보상받게 될 것이다.",o="검은바위 나락으로 가서 밸가르를 처치하십시오. 이 거인이 검은바위 나락 내에 살고 있다는 것만 알고 있으며 밸가르의 시체에 변형된 검은용군단 허물을 사용해 불의 정수를 추출해야만 합니다. 키루스 테레펜터스에게 담겨진 불의 정수를 가져가야 합니다."}
 t[404]={d="스컬지가 티리스팔 숲에 침투하여 브릴 서쪽 지역에 있는 오래된 다리 근처를 완전히 오염시켰네.$B$B그곳으로 가서 썩어 문드러진 망자와 심하게 훼손된 시체들을 눈에 띄는 대로 처치한 다음 내게 썩은 발톱을 가져오게. 그리하면 죽음의경비대에서 보상이 있을 것이네.",o="브릴에 있는 죽음경비병 딜링거에게 썩은 발톱 7개를 가져가야 합니다."}
+end)()
+;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
 t[405]={d="남쪽 언더시티에 계신 강력한 고위 마법사 베소르 아이스샤드님께서 스컬지를 상대할 수 있는 실력 있는 요원을 보내 달라고 명하셨네. 그래서 자네를 보내려고 하는데 말이야.$B$B이 명령서를 베소르님께 드리면 임무를 내리실 걸세. 정확한 내용은 나도 모르지만 대충 듣기로는 마음이 흔들리고 있는 마술사를 포섭하는 것과 관련된 일이라고 하니 위험한 일이 될 거야.$B$B단단히 준비하도록 하고 절대로 실패해서는 안 된다는 것을 명심하게. 베소르님을 찾으려면 언더시티의 마법 지구로 가보도록 하게.",o="언더시티에 있는 베소르 아이스샤드에게 세브렌의 명령서를 보여 줘야 합니다."}
 t[4061]={d="우리가 이글거리는 협곡에 처음 급습했을 때 기계들이 나타났었네. 더 자세히 조사한 결과, 그 기계들이 불타는 평원에서 수입되고 있다는 사실을 알게 됐지. 아마 검은바위 나락에서 오는걸게야. 바로 이 때문에 자네가 필요한 것일세.$B$B자네의 첫 임무는 불타는 평원으로 가서 그 지역의 바위 골렘류나 하급 바위 정령류에게서 원소 파편을 구해 오는 것이야. 충분한 양을 모아 내게 가져오면 녀석들의 근원을 파악할 수 있을 것일세.",o="불타는 평원으로 가서 제사장 테오도라 뮬바다니아에게 가져갈 부서진 원소 파편 10개를 모아야 합니다. 그 지역의 골렘과 정령들에게서 이 파편을 구할 수 있을 거라고 테오도라가 말했던 것이 기억납니다."}
 t[4062]={d="G.L.A.$B$B이 '약자'가 정령 파편에 새겨져 있군. 약자 밑에는 어떤 계급 표시 같은 게 있네. 자네가 불타는 평원에서 파괴한 기계들은 'IV 계급' 이었지만 아마도 이건 낮은 계급일 것일세.$B$B이 파편 견본을 동쪽 야영지에 있는 로트윌 베리아투스에게 가져가 보시게. 그는 정령과학 분야에서 꽤 이름이 높은 학자이니 우리 연구를 도와 줄 수 있을지 모르네.",o="로트윌 베리아투스에게 원소 파편 견본을 가져가야 합니다. 테오도라가 로트윌은 동쪽 야영지에 있다고 얘기했던 것이 기억납니다."}
@@ -90827,7 +89163,6 @@ t[537]={d="자네가 가져온 편지는 아르거스 재림회 회원인 나가
 t[538]={d="혹시 긴 여행도 마다하지 않으신다면 제가 스톰윈드 도서관의 장서를 다시 보충하기 위한 일을 부탁 드렸으면 합니다.$B$B대전쟁 이후 멸망한 옛 알터랙 왕국에는 방대한 양의 장서가 있었답니다. 그 도시가 멸망해 버린 것도 비극이지만 더 큰 비극은 그 방대한 지식이 모든 소실되었다는 것입니다! 우리는 최대한 그 지식을 복원해 내야 합니다.$B$B사우스쇼어는 알터랙의 폐허에서 가장 가까운 마을이랍니다. 그곳으로 가서 현자 딥스를 만나 보십시오. 그가 알터랙 폐허로 가는 길과 거기서 어떤 책을 찾아야 할지를 알려 줄 겁니다.",o="사우스쇼어에 있는 현자 딥스와 대화해야 합니다."}
 t[5381]={d="불타는칼날단의 악마의 상자 안에는 강한 힘을 지닌 이룩소스의 손이 들어 있습니다. 불타는칼날단은 이룩소스의 손으로 만노로크 소굴에 있는 악마의 차원문을 열려고 합니다. 우리 세계에 악마들이 밀려오는 것을 반드시 막아야만 합니다!$B$B천둥도끼 요새에 있는 붉은 수정에 이 악마의 곡괭이를 사용해서 악마의 상자를 열도록 하십시오.",o="천둥도끼 요새에서 악마의 상자를 찾아서 그늘수렵 마을에 있는 타이가 와이즈메인에게 가져가십시오. 악마의 곡괭이도 함께 돌려줘야 합니다."}
 t[5382]={d="크라스티노브는 수천 명을 죽인 살인자예요. 벌 받아 마땅한 자이니 녀석에게 정의의 처단을 내려야만 해요.$B$B녀석을 찾아 수없이 많은 무고한 생명에게 가한 고통을 그대로 되돌려주세요. 녀석을 처치한 후 우리의 시체를 불태워 주세요. 잿더미로 만들어 버리는 겁니다.",o="스칼로맨스 내에서 학자 테올렌 크라스티노브를 찾아 처치한 후 에바 사크호프의 유해와 루시엔 사크호프의 유해를 불태우십시오. 임무를 완수하면 에바 사크호프에게 돌아가야 합니다."}
-t[5383]={d="You open the bag to discover various instruments of torture. Amidst the paraphernalia, an odd object catches your eye: A vial of blood - still warm to the touch.$B$BYou think that the Sarkhoff's might be interested in your discovery.",o="Take the Bag of Horrors to Eva Sarkhoff on Caer Darrow."}
 t[5384]={d="바로 이거예요.$B$B<에바가 가방 안에 있는 유리병을 가리킵니다.>$B$B무고한 이들의 피. 크라스티노브가 자기 주인을 기쁘게 하기 위해 사용하는 가장 순수한 피죠.$B$B키르토노스는 이 피로 소환할 수 있어요. 그리고 이 피로 키르토노스를 처치해야만 합니다.$B$B이 피를 전령의 창으로 가져가서 화로 위에 올려 놓으세요. 키르토노스가 나타날 거예요. 저항할 수 없죠. 그가 나타나면 1천 명의 무고한 죽음에 대한 분노와 화를 그에게 쏟아 놓으세요.$B$B성공하면 우리의 감사뿐 아니라 그 이상을 얻게 될 겁니다.",o="순결한 피를 가지고 스칼로맨스로 돌아가야 합니다. 사자의 창을 찾아 사자의 화롯불에 순결한 피를 올려 놓으면 키르토노스가 영혼을 차지하기 위해 나타납니다. 용맹하게 싸우고 단 한 발짝도 물러서지 마십시오! 키르토노스를 처치한 후 에바 사크호프에게 돌아가야 합니다."}
 t[5385]={d="유해를 담은 자루를 조심스럽게 메고 악령의 숲과 잿빛 골짜기의 경계에 있는 제시 문보우에게 돌아갈 준비를 합니다. 이 성기사의 친구들에게 유해를 건네주면 제대로 된 장례식을 치러 줄 수 있을 것입니다.",o="트레이 라이트포지의 유해를 악령의 숲에 있는 제시 문보우에게 가져다주어야 합니다."}
 t[5386]={d="이곳 침묵의 초소에 있으면 생선 요리 냄새가 정말 그립답니다. 그늘수렵 마을의 트롤들이 고기를 낚는데는 최고지요... 그런데 안타깝게도 켄타우로스들이 여기 저기 활동하고 있어 트롤 마을로 여행할 시간이 거의 없습니다. 흠...$B$B제 부탁 좀 들어 주십시오. 그늘수렵 마을의 지나르질렌이라는 어부에게서 제가 좋아하는 붉은복어를 가져다주십시오. 여기서 남쪽 길을 따라가면 트롤 마을 서쪽에 도착할 수 있을 겁니다.",o="그늘수렵 마을에 있는 지나르질렌과 대화한 후 나타카 롱혼에게 붉은복어 2마리를 가져가야 합니다."}
@@ -90933,7 +89268,6 @@ t[5654]={d="$N 우르쿄를 만날 시간입니다.  그는 오크 도시의 정
 t[5655]={d="$N, 당신이 집에서 너무 멀리 떨어져 있지 않도록 여기로 보냈습니다.  우리의 가장 위대한 사제인 우르쿄가 당신과 이야기하기를 원하기 때문에 당신이 집으로 돌아가도록 하기 위해 저를 보냅니다.  넌 저리로가.  당신은 오크 도시에 있는 정령의 계곡으로 가서 우르쿄와 대화합니다.  그는 지금 당신을 기다리고 있습니다.",o="오그리마에 있는 우르쿄와 대화하십시오."}
 t[5656]={d="It always warms my undying heart to see priests from all cultures wander the world. To know that power exists that is not arcane and well within our grasp. That's why it is my honor to direct you home, $N.$B$BUr'kyo, your great priest in Orgrimmar, has asked for your presence. You can find him in the Valley of Spirits.",o="오그리마에 있는 우르쿄와 대화하십시오."}
 t[5657]={d="Home. Return home, young $r.$B$BYour spiritual leader Ur'kyo begs you to return to him and speak about the path you travel.$B$BGo to the Valley of Spirits in the great Horde city of Orgrimmar. You will find him there.",o="오그리마에 있는 우르쿄와 대화하십시오."}
-t[5659]={d="This isn't the place for you, $N. You should head to the War Quarter in Undercity as soon as possible. Aelthalyste has called all her priests and priestesses there as soon as they are ready. It's time they learn more about their power and how to harness it.$B$BShe will not tolerate tardiness or excuses, so you'd best be on your way.",o="언더시티에 있는 애살리스테와 대화하십시오."}
 t[566]={d="고위집행관 다살리아의 명에 따라, 바르두스 남작이라는 인간을 포세이큰에 대한 범죄 혐의로 지명 수배한다. 바르두스는 비밀결사대라는 조직의 고위 간부로 알려져 있다.$b$b그는 타렌 밀농장 북쪽에 있는 알터랙 산맥의 고원에서 마지막으로 목격되었다.$b$b위 범죄자를 처치할 것을 명한다. 바르두스 남작을 제거한 증거를 고위집행관 다살리아에게 가져오는 자에게 보상금이 지급될 것이다.",o="바르두스 남작을 처치하고 그 증거로 그의 머리카락을 타렌 밀농장에 있는 고위집행관 다살리아에게 가져가야 합니다."}
 t[5660]={d="You be far from home, $c. You be needed there, back in your city under the ground. Your mistress, the one you be callin' Aelthalyste be needin' you back there. Like my tribe, there things you must learn only from her. Don't be stayin' here too long. You should be headin' to the War Quarter as fast as a zeppelin can carry you.",o="언더시티에 있는 애살리스테와 대화해야 합니다."}
 t[5661]={d="You be far from home out here in the Bloodhoof Village, $N. I be sent here to find priests of my own tribe to send back to speak to our leaders, but that not mean I cannot help you too.$B$BI hear word that your head priestess spirit want all Forsaken to come to her--there are things you must learn.$B$BGo to meet Aelthalyste in the War Quarter in that city of yours.",o="언더시티에 있는 애살리스테와 대화해야 합니다."}
@@ -91109,7 +89443,6 @@ t[6128]={d="물은 내가 가젤을 위해 만들 약의 기초 역할을 할 �
 t[6129]={d="$n, 자네가 재료를 충분히 가져와 준 덕분에, 치료약을 10회 분이나 만들수 있었네. 난 이 지역 관계자들과 함께 좋은 약을 만들기 위해 노력하고 있지. 우선적으로 자네가 도와줄 일이 좀 있네. 불모의 땅 북부 전역에 걸쳐서 가젤들이 병을 앓고 있지. 이 연고로 그들을 치료해주게.$B$B임무를 완수하면 달의 숲에 있는 덴드리트 스타블레이즈에게 가보게. 자네와 대화를 원할 거야. 세나리온 의회에 우리가 감사하고 있다고 전해주게. 그리고 자네의 도움에 대해서도 미리 감사를 표하고 싶군.",o="불모의 땅 북부에 퍼져 있는 병든 가젤 10마리를 찾아 잘 듣는 동물 연고를 발라서 치료해야 합니다. 병든 가젤은 크로스로드를 동서로 가로지르는 길의 북쪽에 있다고 합니다."}
 t[613]={d="이런 젠장! 그 느림보 마우리 녀석이 의족에 자물쇠를 채워 놓았는데 열 수가 없어!. 내가 녀석에게서 받아 내야 할 게 이 의족 안에 있단 말이지!$B$B이 자물쇠를 열 수 있는 열쇠를 찾아야 하오. 마우리는 북동쪽에 있는 오우거 소굴에서 모쉬오그일족 오우거들과 노름을 했었다고 하던데 말이야. 녀석이 아직 살아 있을 때 들은 적이 있는데, 마지막으로 오우거 소굴에 갔을 때 돈을 너무 많이 따서 놈들에게 쫓겼다고 했었어. 그 오우거 놈들이 그 열쇠를 가지고 있을지도 모른다는 거지.$B$B놈들에게 열쇠가 있다면 많은 수를 처치해야 우리가 찾는 열쇠를 얻을 수 있을 거요.",o="무법항에 있는 \"바다늑대\" 맥킨리에게 마우리의 열쇠를 가져가야 합니다."}
 t[6130]={d="You've learned what it means to cure poison without the benefit of spiritual aid.  Remember what others must endure in fighting poisonous afflictions as you soon embrace your newfound power over poison.$B$BYou should now return to Turak Runetotem in Thunder Bluff, $N.  He, no doubt, has a very important spell to teach you now that the student understands the lesson given unto $g him : her;.$B$BFarewell, young druid.  We shall speak again.",o="썬더 블러프 장로의 봉우리에 있는 투락 룬토템에게 돌아가야 합니다."}
-t[6131]={d="The Timbermaw are the only furbolg tribe to escape the corruption. However, many other races kill furbolg blindly now, without bothering to see if they are friend or foe. For this reason, the Timbermaw furbolg trust very few.$B$B Are you interested in proving yourself? Drive back the corrupted Deadwood tribe and we may one day consider you an ally. You'll find the Deadwood warriors, pathfinders and gardeners to the south.",o="그라즐이 마른가지일족 전사, 길잡이, 정원사를 각각 5마리씩 처치하여 자기 일족의 친구임을 입증해달라고 요청했습니다."}
 t[6132]={d="나 좀 꺼내주세요!$B$B나는 마라우딘일족과 할 얘기가 있어 뾰족바위 골짜기로 왔답니다. 그들과 거래를 좀 해볼 참이었는데... 말도 못 붙이게 하더라고요! 나를 잡아먹으려나 봐요.$B$B날 여기서 꺼내 주면 내 형제인 호르니즈가 섭섭치 않게 대가를 지급할 거예요. 호르니즈는 동쪽의 코도 무덤 옆에 있는 우리 야영지에 있어요.$B$B서둘러 주세요! 켄타우로스 몇 녀석들이 솥을 가지러 숲으로 간다고 한지 2분도 안 됐어요!",o="멜릿자 브림버즐을 호위한 후, 잊혀진 땅의 코도 무덤에 있는 호르니즈 브림버즐과 대화해야 합니다."}
 t[6133]={d="쿠엘리시엔 오두막의 하이 엘프가 내 물건, 바로 내 물건을 지니고 있어. 내 일대기를 상세히 기록한 문서지.$B$B질문은 안 돼! 너무 많이 알려고 들지 마. 내가 말하는 대로만 해, 이 한심한 친구야! 기록부를 찾으라고.$B$B그리고 최대한 많은 분쟁과 재난을 일으켜서 고통을 줘야 해. 알겠지?",o="동부 역병지대의 북쪽 경계로 이동하여 쿠엘탈라스 기록부를 찾아야 합니다. 기록부는 쿠엘리시엔 오두막 어딘가에 있습니다. 순찰자 8명, 길잡이 8명, 수렵꾼 8명을 해치워야 합니다."}
 t[6134]={d="남동쪽으로 가면 마그람일족 유령들이 자주 출몰하는 뼈의 골짜기라는 계곡이 있다네. 듣기에도 으스스하지 않나? 그러니 마그람에 가면 얼마나 겁이 나겠어! 그 계곡의 유령의 힘을 흡수한다면 분명 같은 수의 켄타우로스만큼 가치가 있을 거야.$B$B자, 이 유령 유인기 상자를 가져 가라고. 골짜기에 있는 큼지막한 해골 사이에 유령 유인기 상자를 놓아두면 골리아스의 유령들이 나타날거야. 조금 떨어져서 주위를 살피다가 유령이 나타나면 처치하고 유령의 플라스마를 가져오게. 그걸 마그람일족에게 팔아치울 거야.",o="잊혀진 땅의 호르니즈 브림버즐에게 유령의 플라스마 8개와 유령 유인기 상자를 가져가야 합니다."}
@@ -91140,13 +89473,10 @@ t[6185]={d="이미 말했듯이 당신의 첫 임무는 정찰 임무요. 특별
 t[6186]={d="<얼굴에 핏기가 싹 가시는 플린트>$B$B나...나타노스가 이런 짓을 했단 말이오? 나타노스가 블라이트콜러란 말이오?$B$B어째서? 그... 그는 너무나도 고귀한, 모든 이의 존경을 받던 순찰대장이었는데... 하이 엘프 밑에서 훈련을 받을 수 있었던 유일한 인간이 이제는 포세이큰의 무자비한 요원이 되었단 말인가?$B$B이... 이런 부탁을 해서 미안하지만 이 일에 대해 폴드라곤 대영주님께 즉시 보고해야 하오. 부디 스톰윈드로 가서 이 소식을 전해주시오.",o="스톰윈드로 대영주 볼바르 폴드라곤을 찾아가 나타노스 매리스의 운명에 대한 소식을 전해야 합니다."}
 t[6187]={d="이 세계에 순찰대장이 몇이나 되는지 아는가? 인간으로서 순찰대장 자리를 오른 사람이 몇이나 있었는지 아는가?$B$B나타노스는 전례 없이 훌륭한 업적을 이루었지. 십 년이나 계속된 전쟁 속에서 얼라이언스를 승리로 이끈 천재적인 전략가였어.$B$B하지만 지금은... 포세이큰의 투사가 되어버렸다니... 아니야. 이건 말도 안 돼. 질서를 회복해야 해.$B$B군대를 소집하게. 군대를 이끌고 역병지대로 돌아가 이 블라이트콜러라는 자를 처치하도록 하게.$B$B행운을 빌겠네. 이번 싸움에는 행운이 필요할 테니 말이야.",o="군대를 동원해 동부 역병지대로 가서 나타노스 블라이트콜러 및 그를 보호하려는 호드와 전면전을 벌이십시오. 호드는 죽을 힘을 다해 자신들의 순찰대장을 보호하려고 할 테니 정신을 바짝 차려야 합니다."}
 t[62]={d="노스샤이어에 있는 광산에만 문제가 있는 게 아니오! 엘윈의 개미굴 광산도 코볼트의 소굴이 되어 버렸다는 보고를 받았소.$b$b광산을 정찰하여 보고 내용이 사실인지 확인한 후 내게 돌아오시오. 개미굴 광산은 골드샤이어에서 남쪽 방향, 스톤필드 농장과 맥클루어 포도밭 사이에 있소.",o="개미굴 광산을 조사하고 골드샤이어에 있는 치안대장 더그한에게 돌아가야 합니다."}
-t[620]={d="This fine sash has the letters \"HS\" embroidered along its hem.",o="Return the Monogrammed Sash to its owner."}
 t[621]={d="추방자 잔질은 무법항 북동쪽의 주부왈의 폐허와 아보라즈의 폐허에서 그의 부하들과 함께 살고 있어요. 자기 일족에게 추방당했죠. 왜냐고요? 그야... 잔질이 다른 이의 마음을 조종하는 능력이 있어서 일족의 지도자들이 그를 두려워하기 때문이죠.$B$B그는 정글 식물의 혼합물을 사용해 다른 이의 의지는 약화시키고 육체적인 힘은 강하게 만들고 있어요. 잔질의 혼합물은 다른 이를 조종하고자 하는 자들에게 무척 유용할 거예요.$B$B그의 혼합물 견본을 가져오면, 혼합물을 유용하게 사용할 방법을 찾아보죠.",o="무법항에 있는 크랭크 피즐버브에게 잔질의 혼합물 12개를 가져가야 합니다."}
 t[622]={d="당신이 혈석을 구하러 간 동안 냄비 수리를 끝냈어요. 그리고 증기 피리도 부착해 놓았고, 여기 보세요! 바닥에는 다리뼈도 자를 수 있는 신형 칼까지 달아 놓았어요!$B$B보시다시피, 내 오래된 냄비는 이제 완벽한 요리 기계가 됐어요. 냄비 주인도 만족할 거예요.",o="반란군 야영지에 있는 하사관 칼레브에게 크라젝의 수리된 냄비를 가져가야 합니다."}
-t[6221]={d="우리 남서쪽에 바로 마른나무 펄볼그 야영지가 있습니다.  부패가 야영지에 만연해 있으니 문제가 되기 전에 없애고 싶습니다.$B$B죽은 나무 부족은 사악하지만 그들의 마음을 더럽히는 것은 지옥의 영향입니다.  그들의 적대감은 타고난 특성이 아니지만 어쩔 수 없습니다.  이런 이유로 나는 내 형제들과 싸워야 하는 것이 매우 슬픕니다.$B$B부디 $N, 해야 할 일을 하십시오. 자세한 내용은 언급하지 마십시오.  그들은 나를 너무 많이 화나게 했습니다.",o="Nafien은 Deadwood Den Watchers 5명, Deadwood Avengers 5명, Deadwood Shamans 5명을 죽이라고 합니다."}
 t[623]={d="당신이 없는 동안 그로이로부터 전갈이 왔소. 지난번에 보내준 아키리스 갈대에 상당히 만족했다고 하더군. 그리고 아키리스 갈대를 급하게 더 찾는 고객이 있다고 하오.$B$B그런데 나는 앞으로 일주일 동안은 테라모어 섬으로 갈 계획이 없는데 말이야. 괜찮다면 당신이 내 대신 아키리스 갈대를 가져다주면 좋을 것 같은데... 어떻소, 구미가 당기지 않소?$B$B당신 먼지진흙 습지대가 어딘지 알고 있지 않소? 나도 그곳에 가면 조심하려고 하지만 당신이 테라모어 섬의 친구들의 일원이 아니라면 그곳은 위험할 수 있소.",o="테라모어 섬에 있는 선원 그로이에게 아키리스 갈대 한 묶음을 가져가야 합니다."}
 t[624]={d="많은 이들이 오가는 화려한 다리가 있지$b죽음의 고개 동쪽, 붉은마루 산맥 남쪽$b그 밑에서 무언가가 당신을 기다리고 있지$b어떤 이는 암시라고, 어떤 이는 단서라 하는 그것$b그것은 영원토록 그곳에 있지$b슬픔의 늪에서 시간을 견디며",o="수수께끼를 풀어야 합니다."}
-t[6241]={d="나무구렁은 혼자 있는 경향이 있습니다, $N.  우리는 그들이 신뢰할 수 있다는 것이 입증된 사람들에게 안전한 통행을 허용하지만 가능한 한 다른 펄볼그 부족을 피하려고 노력합니다. $B$BL겨울눈 부족이 점점 더 우리에게 적대적이 되고 있음을 최근에 알게 되었습니다.  그들은 자신이 이해하지 못하는 것에 대한 두려움과 증오에 완전히 사로잡힌 분노 상태에 있는 것 같습니다.$B$B그들의 수를 줄일 수 있다면 $N, 우리에게 큰 도움이 될 것입니다.",o="살파가 눈사태일족 토템술사, 보초, 길잡이를 각각 6마리씩 처치해달라고 요청했습니다."}
 t[625]={d="칼림도어의 먼 땅 당신을 기다리는 그곳$b위험이 희망과 운명을 꺾어 버리는 곳$b불모의 땅 동쪽 지독한 날씨$b어둡고 위험한 먼지진흙 습지대$b그러나 거기엔 기꺼이 시험에 도전하려는 자들을 위한 단서가 있네$b남서쪽 동굴에서 누군가 찾아 줄 날을 기다린다네",o="수수께끼를 풀어야 합니다."}
 t[626]={d="위대한 혼란의 땅 로데론으로!$b용감한 병사들이 죽음에 맞서 싸우는 곳$b그 거대한 혼란을 뚫고 당신의 길을 찾으라$b거기서 이 수수께끼의 결말을 알게 되리$b동부 내륙지의 해안을 따라, 거대한 폭포의 밑바닥$b물밑에서 보물이 당신을 부르고 있다!",o="수수께끼를 풀어야 합니다."}
 t[6261]={d="이 상자에 루이스가 부탁한 장비를 모두 넣었으니 루이스에게 전해주실 수 있으시겠습니까?$B$B서부 몰락지대에 있는 토르를 이미 만나 보셨다면 그리핀을 타고 다시 그리로 갈 수 있을 겁니다. 우리 그리핀 조련사인 덩가 롱드링크는 상업 지구에서 만날 수 있을 겁니다.$B$B덩가를 만난 후 이 상자를 최대한 빨리 루이스에게 전해 주십시오. 서부 몰락지대에 있는 전사들을 새 장비도 없이 전투에 내보낼 수는 없으니까요!",o="그리핀 조련사 덩가 롱드링크에게 오스릭의 상자를 가져가야 합니다."}
@@ -91485,17 +89815,13 @@ t[7461]={d="충분히 들으셨나요? 그대는 말보다 실천을 중요하�
 t[7462]={d="도서관에 가면 계단 밑에 오래된 궤짝이 하나 있는데, 그 안에서 원하는 걸 골라가세요.",o="도서관으로 되돌아가 셴드랄라의 보물을 찾아야 합니다. 임무 완수에 대한 보상을 받으십시오!"}
 t[7463]={d="$R 마법사로군! 정말 신기해. 마법사를 본 지가... 500년은 된 것 같군! 그래, 요즘은 어떻게 지내시오?$B$B당신의 갈증을 해소해줄 만한 게 있긴 하오만 먼저 내 부탁을 하나 들어줘야겠소.$B$B<킬킬거리는 리드로스>$B$B엘드레탈라스에 이례적인 사건이 하나 발생했소. 물의 정령 하나가 도서관 동쪽 서고에 거처를 잡았지 뭐요. 녀석의 출현 사실을 기록해야 하오이다!$B$B굽이나무 지구로 가서 히드로스폰의 정수를 추출해 오시오. 그걸 내게 가지고 오면 아주 유용한 주문을 하나 가르쳐 주도록 하지.",o="혈투의 전장에 있는 굽이나무 지구로 가서 물의 정령인 히드로스폰을 처치하십시오. 히드로스폰의 정수를 가지고 도서관에 있는 현자 리드로스에게 돌아가야 합니다."}
 t[747]={d="당신은 전도 유망한 풍모를 지니고 있으며, 우리 부족에서 스스로 가치를 증명하게 될 것이오. 아마 머지않아 위대한 도시 썬더 블러프에서 당신이 환영 받을 날이 올 거요. 하지만 그 전에 먼저 우리 아버지이신 호크윈드 족장님께 당신의 능력을 증명해 보여야 하오.$b$b이곳 붉은구름 고원의 타우렌들은 자신의 훌륭한 사냥 실력에 대해 자부심을 가지고 있소. 우리 타우렌은 필요에 의해 사냥을 하기도 하고, 실력을 겨루기 위해 사냥을 하기도 하지. 그런데 지금 마을에 고기는 거의 바닥났고 옷을 만들 깃털도 필요한 상황이오. 근처에 있는 초원타조를 사냥해 마을에 필요한 물자를 보충하여 당신의 능력을 증명해 보시오.",o="나라체 야영지에 있는 그룰 호크윈드가 초원타조 깃털 7개와 초원타조 고기 7덩이를 가져다 달라고 부탁했습니다."}
-t[7478]={d="Master Winthalus lost the Libram of Rapidity in the east wing. The Libram will allow for a minor haste cantrip to be placed upon your equipment. Parlor tricks, really...$B$BRegardless, if you are interested, you will need to present the Libram along with some basic reagents.$B$BHrm... I believe it also requires blood of heroes, a pristine black diamond, and large brilliant shards. I could be wrong!$B$B<Lydros shrugs.>",o="Bring a Libram of Rapidity, 1 Pristine Black Diamond, 2 Large Brilliant Shards, and 2 Blood of Heroes to Lorekeeper Lydros in Dire Maul to receive an Arcanum of Rapidity."}
-t[7479]={d="This libram almost aroused interest in one of the younger Lorekeeper's familiars. Poor thing, it was only a few weeks old.$B$BThose among you who are more magically inclined might find this item interesting.$B$BThe Libram of Focus was lost in this wing. I can only assume one of the Highborne spirits holds it in their possession.$B$BBring the Libram along with some large brilliant shards, skin of shadow, and a pristine black diamond and I shall conjure the Arcanum.",o="Bring a Libram of Focus, 1 Pristine Black Diamond, 4 Large Brilliant Shards, and 2 Skin of Shadow to Lorekeeper Lydros in Dire Maul to receive an Arcanum of Focus."}
 t[748]={d="고블린과 놈들의 부하들이 우리의 신성한 우물들을 점령하고 더럽히고 있소! 이건 절대 용납할 수 없는 일이오.$B$B우물을 정화하기 위해서는 각 우물을 위한 정화의 토템상을 만들어야 하오. 그러고 나서 당신이 그 토템상을 우물로 가져가 정화의 의식을 수행해 주시오.$B$B우선 윈터후프 우물을 위한 정화의 토템상을 만들어야 하는데, 그러기 위해서는 대지의 도움을 받아야 하오. 토템상에 필요한 재료는 남서쪽에 서식하는 초원늑대의 앞발과 다자란 초원타조의 발톱이오. 앞발과 발톱을 구해 내게 돌아오시오.",o="블러드후프에 있는 멀 썬더혼에게 초원늑대 앞발 6개와 초원타조 갈퀴발톱 4개를 가져가야 합니다."}
-t[7480]={d="He wept like an infant at the loss of this libram. Mind you, I myself have wept over texts - there is no greater loss than that of knowledge and history - but to cry over this nearly useless jumbling of incantations? Preposterous! It left me to believe that the Prince was doing him a favor in flaying the flesh from his bones.$B$BBring the Libram along with a pristine black diamond, large brilliant shards, and a frayed abomination stitching and I shall recreate the Arcanum.$B$BOh, and check the north wing.",o="Bring a Libram of Protection, 1 Pristine Black Diamond, 2 Large Brilliant Shards, and 1 Frayed Abomination Stitching to Lorekeeper Lydros in Dire Maul to receive an Arcanum of Protection."}
 t[7481]={d="몇 년 전, 카리엘 윈탈루스라는 엘프 스승이 고대 엘프 유물 몇 개를 가지고 폐허가 된 고향을 피해 달아났소.$B$B이 사라진 엘프 스승을 쫓다 보니 쿠엘탈라스의 폐허에서 불타는 평원을 지나 망망대해를 건너 페랄라스에 도착하게 됐지.$B$B윈탈루스는 오늘날 혈투의 전장으로 알려진 엘드레탈라스의 전당에서 은신처를 찾은 것으로 추측하고 있소이다.$B$B그 자를 찾아야 하오, 모험가여. 그자가 살았든 죽었든 그가 가지고 간 유물은 반드시 되찾아야 하오이다!",o="혈투의 전장을 뒤져 텔미우스 드림시커를 찾으십시오. 찾을 수 있는 정보는 모두 찾아 모자케 야영지에 있는 현자 코로루스크에게 돌아가야 합니다."}
 t[7482]={d="몇 년 전, 카리엘 윈탈루스라는 엘프 스승이 고대 엘프 유물 몇 개를 가지고 폐허가 된 고향을 피해 달아났습니다.$B$B이 사라진 엘프 스승을 쫓다 보니 쿠엘탈라스의 폐허에서 불타는 평원을 지나 망망대해를 건너 페랄라스에 도착하게 됐답니다.$B$B윈탈루스는 오늘날 혈투의 전장으로 알려진 엘드레탈라스의 전당에서 은신처를 찾은 것으로 추측하고 있습니다.$B$B그자를 찾아야 합니다, 모험가여. 그 자가 살았든 죽었든 그가 가지고 간 유물은 반드시 되찾아야 합니다!",o="혈투의 전장을 뒤져 텔미우스 드림시커를 찾으십시오. 찾을 수 있는 정보는 모두 찾아 페더문 요새에 있는 학자 룬쏜에게 돌아가야 합니다."}
 t[7483]={d="카리엘 윈탈루스님께서 동쪽 서고에 있던 신속의 성서를 잃어버리셨소. 그 고서를 지니고 있으면 하급 신속 주문의 영향을 받게 되는데, 해봐야 속임수일 뿐이야...$B$B어쨌든 영석을 얻을 생각이 있거든 그 고서를 다른 기본 재료들 몇 가지와 함께 내놓아야 할 것이오.$B$B보자... 영웅의 피, 온전한 검은 다이아몬드, 그리고 눈부신 큰 결정이 필요한 걸로 알고 있는데, 확실하게는 잘 모르겠소이다!$B$B<어깨를 으쓱해 보이는 리드로스>",o="신속의 성서, 온전한 검은 다이아몬드 1개, 눈부신 큰 결정 2개, 그리고 영웅의 피 2개를 혈투의 전장에 있는 현자 리드로스에게 갖다 주고 신속의 영석을 받아야 합니다."}
 t[7484]={d="이 고서는 젊은 현자들 중 한 명이 기르던 하수인 하나가 관심을 가질 뻔했었소. 불쌍한 것, 태어난 지 몇 주밖에 안 됐었는데...$B$B마법에 좀 소질이 있는 자라면 이 물건이 아주 흥미로워 보일 것이오.$B$B이 서고에 있던 집중의 성서가 분실됐는데, 아마도 귀족 엘프의 혼령이 가져가 버린 것이라 생각하오이다.$B$B그 고서와 눈부신 큰 결정 몇 개, 어둠의 허물, 그리고 온전한 검은 다이아몬드를 하나 가져오면 내가 그 영석을 만들어 주겠소.",o="집중의 성서, 온전한 검은 다이아몬드 1개, 눈부신 큰 결정 4개, 그리고 어둠의 허물 2개를 혈투의 전장에 있는 현자 리드로스에게 갖다 주고 집중의 영석을 받아야 합니다."}
 t[7485]={d="왕자께서 이 고서를 잃어버리더니 아주 어린애처럼 우시더군. 나도 책을 잃고 운 적이야 있소이다만... 지식과 역사를 잃는 것보다 더 큰 손실은 없으니까 말이오. 하지만 그런 쓸모 없고 말도 안 되는 고서를 잃고 운다니 무슨 터무니없는 일이란 말이오? 토르텔드린 왕자께서 자기 몸에 상처를 내는 걸 보면서 오히려 잘 됐다는 생각이 들더이다.$B$B보호의 성서와 온전한 검은 다이아몬드 하나, 눈부신 큰 결정 몇 개, 그리고 닳아해진 누더기골렘 조각을 하나 가져오면 내가 영석을 다시 만들어주지.$B$B아, 그리고 가려면 북쪽으로 가보시오.",o="보호의 성서, 온전한 검은 다이아몬드 1개, 눈부신 큰 결정 2개, 그리고 닳아해진 누더기골렘 조각 1개를 혈투의 전장에 있는 현자 리드로스에게 갖다 주고 보호의 영석을 받아야 합니다."}
 t[7486]={d="$n, 군주들에 대한 너의 충성은 우리가 이 세계의 모든 생명체에게 기대했던 것을 초월했다.$B$B너희 종족들이 갖고 있는 감사 또는 선행에 대한 보상이란 개념을 잘 이해할 수는 없다만, 이런 경우라면 정말 상을 내려야 할 것 같다.$B$B이 섬의 남쪽 물 밑을 살펴보면 궤짝이 하나 있을 터인데, 그 안에 네게 내릴 상이 들어있다.$B$B가라, $n. 가서 차지하라.",o="히드락시스의 궤짝에 든 보상을 차지하십시오."}
-t[7487]={d="Rifts stir, tear, and collapse all around us, $r. Not two paces from where I stand is a tear leading through the depths of Blackrock Mountain, into the maw of the Firelord.$B$BSurprised? Pity... The mortal races cannot comprehend that which they cannot see, touch, or feel.$B$BI assure you, the portal is there and access is possible.$B$BI've piqued your interest? Attunement is simple. Venture into the Molten Core and retrieve a core fragment. Return it to me and I shall attune your essence with the portal.",o="검은바위 나락에 있는 화산 심장부 입구의 차원의 문으로 가서 핵 조각을 찾아야 합니다. 핵 조각을 갖고 검은바위 산에 있는 로소스 리프트웨이커에게로 돌아가십시오."}
 t[7488]={d="잔인함이 자신의 마법 중독만큼이나 지독한 레스텐드리스라는 이름의 타락한 블러드 엘프가 혈투의 전장으로 도망쳤습니다. 그녀는 그곳의 마법의 힘을 잡아들이는 그물 장치를 만들었는데, 그대로 내버려두면 우리 세계에 다시는 회복할 수 없는 피해가 생기게 될 것입니다!$B$B그녀를 멈춰주십시오. 그녀를 찾아 그 그물도 회수해주십시오. 아마도 혈투의 전장에서 굽이나무 지구의 사티로스 녀석들 근처에 있을 겁니다. 그물을 내게 가져오면 그 안에 갇힌 힘을 다시 무사히 자연으로 흘려보내겠습니다.",o="페랄라스의 페더문 요새에 있는 라트로니쿠스 문스피어에게 레스텐드리스의 그물을 가져가야 합니다."}
 t[7489]={d="레스텐드리스라는 블러드 엘프가 도를 넘었네. 마법의 힘을 모으는 데 치중한 나머지 자신의 동료들을 배반하고 아주 사악한 장치를 만들었지. 혈투의 전장에서 타락한 마법의 힘을 빨아들이는 그물을 만들어낸 걸세. 지금도 그 힘을 모으며 자신의 적들에게 언젠가 풀어놓을 계획을 꾸미고 있다네.$B$B레스텐드리스를 멈춰야만 하네. 혈투의 전장의 굽이나무 지구에서 그녀를 찾아 물리치고 그 그물을 가져오게. 좀 더 명석한 블러드 엘프들에게 보내 연구를 할 수 있도록 할 테니까 말이야.",o="페랄라스의 모자케 야영지에 있는 탈로 쏜후프에게 레스텐드리스의 그물을 가져가야 합니다."}
 t[749]={d="며칠 전, 투자개발회사의 짐마차가 경호를 받으며 황소바위 호수의 북쪽 가장자리를 따라 이동하는 것을 발견했소. 우린 이전 전투에서 병사 둘을 잃었기 때문에 재빨리 짐마차를 공격해 파괴했소.$b$b우린 짐마차의 잔해에 불을 지르곤 놈들의 보급 상자를 확인하지 못하고, 상자들이 모두 불타 버릴 거라고 생각했소. 하지만 투자개발회사의 구조대가 불에 탄 마차 근처에서 목격된 걸 보니 우리 생각이 틀렸던 모양이오.$b$b짐마차가 있는 곳으로 가서 상자의 내용물을 좀 확인해 주시오.",o="모린 클라우드스토커가 습격당한 짐마차 행렬에 실려 있는 보급상자의 내용물을 확인해 달라고 부탁했습니다."}
@@ -91521,7 +89847,6 @@ t[7508]={d="이 임무를 맡으려면 현자 리드로스에게 무딘 칼을 �
 t[7509]={d="이 달궈지지 않은 고대의 검을 오닉시아의 동지로 가져가 오닉시아를 싸움에 끌어들이도록 하시오.$B$B이 칼을 달구려면 꾀를 써야 하는데, 전투 중에는 오닉시아가 반드시 당신을 불태워 죽이려 할 것이오. 이 달궈지지 않은 고대의 검을 근처에 꽂아 놓고 오닉시아의 화염 숨결로 달구어지기를 기대할 수밖에 없소이다. 그 후에도 살아남았다면 달궈진 고대의 검을 다시 뽑아든 후 그 용을 처치하시오.$B$B달궈진 고대의 검을 불타는 오닉시아의 시신에 꽂으면 가공된 고대의 검이 될 것이오.",o="오닉시아가 달궈지지 않은 고대의 검에 화염 숨결을 내뿜도록 한 후, 달궈진 고대의 검을 뽑으십시오. 달궈진 고대의 검은 언제까지나 달구어져 있지 않으니 서둘러야 합니다. 마지막 단계로 오닉시아의 시체에 달궈진 고대의 검을 꽂으십시오. 이렇게 하면 쿠엘세라 검을 가질 수 있습니다."}
 t[751]={d="뚜껑을 열자 잘 분류된 광석과 광물, 그리고 투자개발회사가 멀고어에서 채굴 작업을 진행 중임을 나타내는 물건들이 빼곡히 들어 있습니다. 광석과 광물 위에서 단단히 묶여 있는 종이 뭉치를 꺼냅니다.$b$b동쪽의 작은 언덕에서 작업하는 소리가 희미하게 들리고 큰 불에서 나는 연기가 보입니다.",o="블러드후프 마을 근처에 있는 모린 클라우드스토커에게 투자개발회사의 문서를 가져가야 합니다."}
 t[752]={d="우리 부족원들은 조화로운 삶을 공유하며 살아가고 있지. 삶도 같이 하고 일도 함께 하면서 말일세.$b$b부족이 서로 조화롭게 어울려 살아가기 위해서는 그에 따른 책임이 따른다네. 그런 의미에서 그대에게 작은 부탁 하나 하지.$b$b우리 어머니께서 오늘 아침 나라체 남동쪽에 있는 우물로 물을 길러 떠나셨지. 벌써 출발하신 지 꽤 되었다네. 내가 여기서 부족 일을 돌보는 동안 자네가 어머니를 찾아 무슨 일이 생기신 건 아닌지 좀 알아봐 주겠나?",o="족장 호크윈드가 나라체 야영지 남동쪽에 있는 우물 근처에서 그의 어머니를 찾아봐 달라고 부탁했습니다."}
-t[7521]={d="I have told you all that I know, $N. It is you who must find elementium. It is you who must destroy the Firelord's corporeal form.$B$BDo this and gain the blessing of Thunderaan.",o="바람추적자 썬더란을 감옥에서 구출하려면 바람추적자 결속의 오른쪽과 왼쪽 절반, 엘레멘티움 막대 10개, 불의 군주의 정수를 데미트리안 대영주에게 바쳐야 합니다."}
 t[753]={d="내 소싯적에는 여행도 많이 다니곤 했지만 이젠 몸이 예전같지 않구먼. 그래도 아직은 부족을 위해 내 소임을 다할 정도는 된다네. 나이 든 노파이니 때론 예전보다 시간이 좀 더 걸리는 편이긴 하지만 말이야.$b$b자네는 의욕이 넘치는 $c 같군. 그 젊은 혈기로 부탁 하나만 들어주지 않겠나? 우물에 있는 물병을 내 아들, 나라체 야영지의 족장에게 좀 가져다주게나.$b$b보잘것 없는 부탁이지만 잘해내 준다면 마을 장로들의 인정을 받을 수 있다는 사실을 잊지 말게.",o="우물에 있는 물병을 집어서 우물에서 북서쪽에 있는 나라체 야영지의 족장 호크윈드에게 가져가야 합니다."}
 t[754]={d="윈터후프 우물을 정화할 토템상이 완성되었소. 이제 이 토템상을 우물로 가져가 정화의 의식을 수행하도록 하시오. 윈터후프 우물은 남동쪽에 있는데 괘씸한 고블린 녀석들이 지키고 있소.$B$B쉽지 않은 일이겠지만 우물을 다시 사용하려면 반드시 해야 할 일이오.$B$B행운이 함께하기를 비오.",o="윈터후프 우물에서 윈터후프 정화의 토템상을 사용한 후 멀 썬더혼에게 돌아가야 합니다."}
 t[755]={d="나라체의 타우렌들을 위해 작은 일도 마다하지 않는 마음과 배우고자 하는 열의는 아주 고귀한 성품일세. 그대라면 언젠가 썬더 블러프에서도 위대한 $c|1으로서;로서; 이름을 떨칠 수 있을 거라 믿네.$b$b그 전에 먼저 세 가지로 이루어진 대지모신의 의식을 수행해야 하네.$b$b첫 번째 시험은 힘의 의식일세. 예언자 그레이텅을 찾아가 족장 호크윈드가 보냈다고 전하게.$b$b나라체 야영지 남쪽으로 곧장 가면 언덕에 숨겨진 그의 거처를 찾을 수 있을 걸세.",o="나라체 야영지 정남쪽에 있는 언덕에 사는 예언자 그레이텅을 찾아가야 합니다."}
@@ -91600,4 +89925,5615 @@ t[7723]={d="안타깝게도 바로 이 두꺼운 손가락 때문에 내 활약�
 t[7724]={d="늘 이런 식이지. 이 늙은 한셀이 잠깐 쉬면서 내 인생을 회고해 보려고만 하면 위에서 다른 할 일이 떨어진단 말이지.$B$B이것 참! 이리 와 보게. 어서 이리 와 보라고...$B$B그러니까, 거대한 용암거미들이 무슨 소동을 벌이고 있다고 하는데, 오일피스트 말로는 녀석들이 뒤꽁무니 한 가운데에 있는... 뭐 어쨌든, 구멍에서 불을 뿜어 대며 어린 아이들을 놀래킨다는군.$B$B우리가 녀석들을 처치해야 할 모양이야. 아니지, 우리라기보다는 자네가 좀 처치해 주게.",o="이글거리는 협곡의 고원과 용암 웅덩이에 서식하는 불타는 용암거미 20마리를 찾아 처치해야 합니다. 불타는 용암거미를 충분히 처치한 후에는 이글거리는 협곡에 있는 한셀 헤비핸드에게 가야 합니다."}
 t[7725]={d="이미 잔류물을 모아다 주긴 하셨지만... 저야 늘 잔류물이 더 필요하니, 이 재미있는 놀이를 한 번 더 해 보고 싶다면 얼마든지 그렇게 하십시오.$B$B보상금은 예전만큼 많이 드릴 수는 없지만, 제 말을 들을 수 있는 모든 고블린 친구들에게 당신이 해 주신 일에 대해 잘 얘기해 두도록 하겠습니다.$B$B제 고블린 친구들은 소문에 아주 민감하거든요.",o="페랄라스에서 눈에 띄는 아무 거인에게나 조브린의 형상축소기를 사용해 좀 더 다루기 쉬운 형태로 변환하십시오. 페랄라스의 잊혀진 해안 부두에 있는 조브린 팬대즐에게 이 변형된 거인들에게서 얻을 수 있는 축소화 잔류물 10개를 가져가야 합니다."}
 t[7726]={d="일거리가 더 필요하시다고요? 정령의 몸 안에 있는 찐득찐득한 물체를 채취하는 영웅적인 임무가 당신의 모험에 대한 갈증을 해소하기에는 부족했나 보군요. 어쩌면 같은 일을 반복하는 것은 당신의 그 밑도 끝도 없는 욕구를 채우려는 허망한 시도에 불과한 것이 아닐지...$B$B좋습니다. 감상적인 얘긴 이만하죠. 전 정말로 물의 정령 핵이 더 필요합니다. 여기에 작업장을 세우려고 안간힘을 쓰고 있는 형편이라 보상은 그리 크게 해 드리지 못하겠지만... 당신이 도와 주셨다는 소문을 반드시 널리 퍼뜨려 드리겠습니다. 제가 무역회사 친구들을 좀 아니까 믿으셔도 됩니다.",o="페랄라스의 잊혀진 해안에 있는 바다 정령과 바다 물보라 정령에게서 물의 정령 핵 6개를 모아 부두 근처에 있는 조브린 팬대즐에게 가져가야 합니다."}
+t[7727]={d="발가락에 물집이 잡혔어, $c 친구. 내 발 말이야. 발 꼴이 이래서야 어떻게 싸운단 말인가? 그러니 자네가 좀 도와 줘야겠네.$B$B잿가루 채석장 용암 지대로 원정대를 보내 탐험을 할 수 있도록 스크랜지와 버니네이트가 나에게 어떤 괴물을 처치하는 임무를 맡겼지. 무슨 인센도사우루스인가 하는 말도 안 되는 괴물들이 저 아래에서 온갖 문제를 일으키고 있다고 하는군. 어서 가서 인센도사우루스가 완전히 멸종될 때까지는 돌아오지 말게.",o="용광로에 있는 잿가루 채석장 안의 용암 지대를 점령하고 있는 인센도사우루스 20마리를 처치한 후, 이글거리는 협곡에 있는 한셀 헤비핸드에게 돌아가야 합니다."}
+t[7728]={d="다음은 도난당한 물건이다.$B$B*가열로 바람구멍 1개$B*감시병의 망원경 1개$B$B이 도난당한 물건들을 찾아 되돌려 주는 자에게는 보상이 주어진다.$B$B토륨 대장조합은 이글거리는 협곡에 사는 비양심적이고 시기심이 가득한 검은무쇠단 드워프들이 이 물건들을 훔친 것이라 확신하고 있다.$B$B문제의 망원경은 감시병들에게 있어 아주 훌륭한 도구였고 바람구멍은 대체할 수 없을 만큼 뛰어난 대장 도구였다.$B$B분실된 물건을 찾으면 작업반장 스크랜지에게 가져와야 한다.",o="이글거리는 협곡에 있는 작업반장 스크랜지에게 가열로 바람구멍과 감시병의 망원경을 찾아 가져가야 합니다. 이 물건들에 대해 가지고 있는 유일한 정보는 다음과 같습니다. 검은무쇠 드워프들이 훔쳐간 것이 분명합니다. 가열로 바람구멍은 대장장이들이 사용하는 대장 도구입니다. 감시병의 망원경은 감시병들에게 값으로 따질 수 없을 만큼 중요한 감시 도구입니다."}
+t[7729]={d="작업반장 스크랜지가 이글거리는 협곡에서 경쟁 선별하는 데 도움이 될 실력 있는 남녀 몇 명을 모집하고 있다.$B$B이 일에 관심이 있는 자들은 이글거리는 협곡으로 가서 눈에 띄는 검은무쇠단 감독관과 검은무쇠단 노예상인을 모조리 처치하도록 한다.$B$B검은무쇠단을 충분히 처치하고 그들의 피가 옷을 적시게 되면 작업반장 스크랜지에게 돌아가도록 한다. 피가 충분히 묻으면 자연히 알게 될 테니 얼마나 많이 묻어야 하는지 묻지 말 것.",o="검은무쇠 감독관 15명과 검은무쇠 노예상인 15명을 처치하고 임무를 완수한 후, 이글거리는 협곡에 있는 작업반장 스크랜지에게 돌아가야 합니다."}
+t[773]={d="썬더 블러프의 장로들에게 인정을 받으려면, 다음으로 지혜의 의식을 완수해야만 하네.$b$b이제 예언의 의식을 잘 통과했으니 붉은 바위 언덕에 잠들어 계시는 선조님들의 가호를 받을 자격은 있을 것이지만, 오직 예언의 물을 마신 자만이 그 가호를 받을 수 있다네.$b$b썬더 블러프 동쪽에 있는 붉은 바위 언덕으로 가서 고대의 영혼을 찾도록 하게.",o="썬더 블러프 동쪽에 있는 붉은 바위 언덕으로 가서 고대의 영혼과 대화해야 합니다."}
+t[7730]={d="우리가 간신히 수집한 정찰 보고에 의하면 놀들의 서식지 남쪽에 위치한 적은 곤충류인 듯하오. 솔직히 말해, 녀석들이 감정이 있는 놈들이냐 하는 것은 상관없소이다. 놀들이 우리에게 미친 듯이 달려들도록 만든다면 녀석들은 놀들만큼이나, 아니 어쩌면 그 이상으로 큰 위협이오.$B$B이 주크애쉬 곤충들이 서식하는 곳 깊숙이 쳐들어가시오. 고통의 구덩이라고 알려진 그곳에서 녀석들의 수를 줄이고 보고할 만한 게 있거든 내게 보고하도록 하시오. 녀석들을 처치한 증거로 주크애쉬 등껍질을 가져오면 되오.",o="페랄라스의 모자케 야영지에 있는 아도겐 스위프트스트라이더에게 주크애쉬 등껍질 20개를 가져가야 합니다."}
+t[7731]={d="우리 정찰병 중 한 명이 고통의 구덩이를 조사하다 그 뒤틀린 땅 위를 돌아다니는 거대한 곤충을 한 마리 목격했다는 보고가 있었소. 그 녀석은 다른 곤충들보다 훨씬 더 컸다고 하더군. 덩치만 더 큰 게 아니라 다른 곤충들이 가지고 있지 않은 어떤 오라를 분비하는 것 같소이다. 우린 녀석을 채찍쐐기라고 부르기로 했소.$B$B이 새로운 위협을 다루는 최선의 방법을 알아내기 위해서는 채찍쐐기의 내장 기관이 아주 귀중한 연구 재료가 될 거요. 녀석의 분비선을 잘라내 즉시 내게 가져와 주시오!",o="고통의 구덩이에서 채찍쐐기를 물리치고 페랄라스의 모자케 야영지에 있는 아도겐 스위프트스트라이더에게 분비선을 가져가야 합니다."}
+t[7732]={d="주크애쉬 곤충들이 모자케 야영지에 가하는 위협에 아주 잘 대처해 주었소. 하지만 이 녀석들이 일으키고 있는 위협이 끝나려면 아직 멀었으니 호드를 대신해 당신에게 마지막 임무를 한 가지 더 맡기고 싶소.$B$B이 문서에는 그동안 우리가 이 주크애쉬 곤충들에 대해 수집해 온 모든 정보가 자세히 기록되어 있소. 이걸 오그리마 골목길에 있는 질지빈 드럼로어에게 전달해 주시오. 그는 이런 낯선 생물들에 대해서는 전문가이니 우리가 모아 온 정보로 뭔가 해낼 수 있기를 바라오이다.",o="오그리마 골목길에 사는 질지빈 드럼로어에게 모자케 야영지 주크애쉬 보고서를 전달해야 합니다."}
+t[7733]={d="믿어지지 않겠지만, 가죽을 모으기에 훨씬 더 나은 장소를 알고 있습니다! 페랄라스 북쪽 무쇠설인 소굴 깊숙한 곳에 또 다른 설인 무리가 살고 있지요. 이 녀석들은 당신이 예전에 상대했던 녀석들보다 훨씬 더 강한 녀석들입니다. 더 큰 도전을 원한다면 정신 바짝 차리는 게 좋을 겁니다!$B$B녀석들의 가죽 10개를 가져오면 아주 후하게 보상하도록 하죠. 가죽을 가지고 돌아오면 거래를 하도록 하겠습니다.",o="페랄라스의 페더문 요새에 있는 프랫 맥그루벤에게 무쇠설인 가죽 10개를 가져가야 합니다."}
+t[7734]={d="믿어지지 않겠지만, 가죽을 모으기에 더 나은 장소를 알고 있소! 페랄라스 북쪽 무쇠설인 소굴 깊숙한 곳에 또 다른 설인 무리가 살고 있소이다. 이 녀석들은 당신이 예전에 상대했던 녀석들보다 훨씬 더 강한 녀석들이오. 더 큰 도전이라면 빈틈없이 채비를 갖춰야 할 것이오!$B$B녀석들의 가죽 10개를 갖고 오면 아주 후하게 보상을 해 주겠소. 가죽을 가지고 돌아오면 거래를 하도록 하겠소.",o="페랄라스의 모자케 야영지에 있는 장도르 스위프트스트라이더에게 무쇠설인 가죽 10개를 가져가야 합니다."}
+t[7735]={d="유별나게 두껍고 튼튼해 보이는 온전한 설인 가죽을 찾았습니다. 무쇠설인 소굴에 사는 설인들의 가죽보다도 더 두껍고 튼튼합니다.$B$B페더문 요새에 있는 프랫 맥그루벤이 설인 가죽을 취급하니 이 가죽에 상당히 관심을 가질 것 같습니다.",o="페랄라스의 페더문 요새에 있는 프랫 맥그루벤에게 온전한 설인 가죽을 가져가야 합니다."}
+t[7738]={d="아주 완전해 보이는 설인 가죽을 찾았습니다. 심지어 무쇠설인 소굴에 사는 설인들의 가죽보다도 훨씬 더 두껍고 튼튼하다는 것을 쉽게 알아차릴 수 있습니다.$B$B모자케 야영지에 있는 장도르 스위프트스트라이더가 설인 가죽을 취급하니 이 가죽에 상당히 관심을 가질 것 같습니다.",o="페랄라스의 모자케 야영지에 있는 장도르 스위프트스트라이더에게 완전한 설인 가죽을 가져가야 합니다."}
+t[775]={d="이제 우리의 위대한 도시에서 그대는 존경과 찬양을 받게 될 것이로다. 대지모신의 의식을 완수할 만한 능력이 있는 $R|1이라면;라면; 그 영광을 얻을 자격이 있음이 틀림없도다.$B$B그대에게 마지막 임무를 부여하노니, 썬더 블러프의 가장 높은 벼랑 꼭대기에 기거하는 고귀한 지도자 케른 블러드후프를 찾도록 하라.",o="썬더 블러프에 있는 케른 블러드후프와 대화해야 합니다."}
+t[776]={d="그대는 대지모신의 의식을 충실히 수행하여 썬더 블러프에서 당당한 지위를 얻었네.$B$B그러나 애써 얻은 지위를 유지하기 위해선 주민들에게 그대의 능력을 계속 증명해 보여야만 하지.$B$B그대도 알다시피 우리는 사냥꾼들이네. 그러니 우리의 사냥 능력을 계속 보여줘야 하네. 멀고어 아래에는 알라치아라는 거대한 코도가 살고 있지. 그대의 능력을 증명해 보이려면 알라치아를 추적해 처치한 다음 알라치아의 뿔을 내게 가지고 오게.",o="썬더 블러프에 있는 케른 블러드후프가 알라치아의 뿔을 가져다 달라고 부탁했습니다."}
+t[7761]={d="멍청이에게 고한다.$B$B외부인들이 주인님의 둥지에 접근하는 것을 네 녀석이 막을 수 있으리라 믿지는 않는다. 십중팔구 네가 죽을 경우에 대비해 이 보주 자체에는 외부인들이 바로 검은날개 둥지로 순간이동을 할 수 없도록 안전장치가 내장되어 있다.$B$B오직 손에 드라키사스의 징표가 있는 자들만이 이 보주를 사용할 수 있다. 다행히도 드라키사스는 너처럼 무능하지 않아서 자신이 직접 그 낙인을 지키고 있다!$B$B- 대족장 렌드 블랙핸드$B$B추신 - 이 편지는 파괴해라, 멍청이.",o="아주 멍청한 오크로군요. 지배의 보주를 사용하려면 드라키사스의 낙인을 찾아 드라키사스의 징표를 받아야 할 거 같습니다. 이 편지에 따르면 드라키사스 사령관이 낙인을 지키고 있다고 하니 조사해 보는 것이 좋겠습니다."}
+t[777]={d="자, 여기 있습니다.$B$B전 이 덮개 뒤에 몸을 숨길 거예요.$B$B이리 와서 여기 숨으세요.",o="로트윌 베리아투스에게 5번 기어를 가져가야 합니다."}
+t[778]={d="하하! 드디어 다 됐군! 족쇄가 완성되었단 말이야!$B$B루시앙! 세르보! 준비해!$B$B연금술, 공학, 그리고 불가사의의 완벽한 결정체를 직접 볼 준비가 됐나요?$B$B이제 강력한 정령을 불러낼 거예요. 오늘은 우리 모두 새로운 걸음을 내딛는 뜻 깊은 날이 될 거라고요.",o="팜레터 수호정령을 물리치고 로트윌 베리아투스에게 로트윌의 정령 봉인 족쇄를 되찾아 가야 합니다."}
+t[7781]={d="치열한 전투를 마친 후의 익숙한 느낌이 되살아나며 반갑기까지 한 승리의 고통이 온몸에 퍼집니다. 앞에는 전투로 인해 상처 입은 거대한 네파리안의 머리가 놓여 있습니다. 용사여, 이 머리를 대영주에게 가져가십시오.",o="스톰윈드에 있는 대영주 볼바르 폴드라곤에게 네파리안의 머리를 가져가야 합니다."}
+t[7782]={d="영웅의 계곡으로 가서 야전사령관인 아프라샤비와 얘기하도록 하게.",o="스톰윈드에 있는 영웅의 계곡으로 가서 야전사령관 아프라샤비와 대화하십시오."}
+t[7783]={d="치열한 전투를 마친 후의 익숙한 느낌이 되살아나며 반갑기까지 한 승리의 고통이 온몸에 퍼집니다. 지금 당신의 앞에 전투로 인해 상처 입은 거대한 네파리안의 머리가 놓여 있습니다. 용사여, 이 머리를 대족장에게 가져가십시오.",o="오그리마에 있는 스랄에게 네파리안의 머리을 가져가야 합니다."}
+t[7784]={d="이제 힘의 골짜기로 가서 대군주 사울팽을 만나보게나.",o="오그리마에 있는 대군주 사울팽과 대화하십시오. 힘의 골짜기에서 당신을 기다리고 있습니다."}
+t[7785]={d="필멸의 생명체여, 환생의 관을 조사하십시오. 이 결정에서 바람추적자가 새로이 태어날 것입니다!",o="환생의 관을 조사한 후, 대영주 데미트리안에게 가져다주십시오."}
+t[7786]={d="제가 아는 건 모두 얘기해 드렸습니다, $N. 엘레멘티움을 찾는 건 당신 몫입니다. 불의 군주의 육체를 파괴하는 것도 그렇고요.$B$B그러면 당신은 썬더란의 축복을 얻게 될 것입니다.",o="바람추적자 썬더란을 감옥에서 해방시키려면 실리더스에 있는 대영주 데미트리안에게 바람추적자의 족쇄의 오른쪽 조각과 왼쪽 조각, 엘레멘티움 주괴 10개, 그리고 불의 군주의 정수를 가져가야 합니다."}
+t[7787]={d="바람추적자를 물리쳤습니다. 애처롭게 쓰러져 있는 데미트리안에게 잠들어 있는 성검을 주어 우레폭풍을 깨운 그의 배신 행위를 일깨워 주도록 하십시오.",o="잠들어 있는 바람의 성검을 대영주 데미트리안 앞에 내 놓아야 합니다."}
+t[7788]={d="젊은 $C|1이여;여;, 이 터널 너머에서 그대는 투쟁과 동요의 현장을 경험하게 될 것입니다. 호드는 신성한 숲을 더럽히고 울창한 푸른 나무들을 베어내며 자신들의 전쟁 기계를 가동시키는 동력으로 사용하고 있습니다.$B$B이 길을 따라 전쟁노래 협곡으로 가서 은빛날개 요새를 지켜 주십시오. 침략자인 호드 군대를 이 땅에서 몰아내 주십시오!$B$B호드를 몰아내고 무공 훈장을 얻으십시오. 훈장을 가져오시면 보상을 지급하겠습니다.",o="전쟁노래 협곡으로 들어가 호드를 무찌르고 전쟁노래 협곡 명예 훈장을 얻어 은빛날개 숲에 있는 파수꾼 파송에게 돌아가야 합니다."}
+end)()
+;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
+t[7789]={d="The wilds of the Ashenvale forest will succumb to the might of the Horde, $r. Nothing the Silverwing say or do can stop our sovereign imperative. Kalimdor belongs to the Horde. How dare they attempt to prevent us from harvesting what is rightfully ours!$B$BLet the pride swell in your chest as you cut down their weak attempts at slowing our progress. Destroy the Silverwing Sentinels, and earn a Mark of Honor.  Return to me with such a Mark, $N, and you will be rewarded.",o="전쟁노래 협곡으로 진입하여 얼라이언스 진영을 무찌르고 전쟁노래 협곡 명예 훈장을 얻으십시오. 몰샨 주둔지에 있는 부대장 쉐터스컬에게 가져가야 합니다."}
+t[7790]={d="Defeat the Warsong Mill, then return to me.",o="톤드로릴 강 일대에서 스카이본이 힘겨워하는 원인을 알아내야 합니다."}
+t[7795]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Clavicus Knavingham."}
+t[78]={d="자넬 도와줄 만한 사람을 알고 있네. 내가 스톰윈드 경비병을 지휘하던 시절에 우리는 다크샤이어에 있는 진홍 까마귀 선술집에서 술을 마시곤 했지. 선술집주인 스미츠는 그 지역에서 일어나는 일이라면 모르는 게 없었다네. 그에게 이 일지를 보여주고 뭔가 알고 있는지 물어보게나.",o="선술집주인 스미츠에게 색 바랜 일지 페이지를 가져가야 합니다."}
+t[780]={d="동쪽에 있는 칼날가시 협곡의 전투멧돼지들이 우리 부족의 사냥터를 침범하고 있소. 그 전투맷돼지들은 우리와 전쟁 중인 뾰족털 가시멧돼지 놈들이 조련시킨 것이오.$b$b이 괘씸한 짐승들을 처치하고 우리 아이들을 위해 스튜를 만들 수 있도록 주둥이와 갈비살을 몇 점 가져다주시오.",o="나라체 야영지에 있는 그룰 호크윈드가 전투멧돼지를 처치하고 전투멧돼지 주둥이 8개와 전투멧돼지 갈비살 8점을 가져다 달라고 부탁했습니다."}
+t[7800]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Raedon Duskstriker."}
+t[7805]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Mistina Steelshield."}
+t[78088]={o="알살락스의 보주를 잿빛 골짜기의 마에스트라 주둔지에 있는 수호자 델그렌에게 가져가야 합니다."}
+t[78089]={o="알살락스의 보주를 스톰윈드에 있는 성기사 캐서린에게 가져가야 합니다."}
+t[78090]={o="스톰윈드에서 흑마법사 성소를 찾아낸 후 보주에 관한 조언을 구해야 합니다."}
+t[78091]={o="붉은마루 산맥의 검은바위부족 소환사에게서 소환사의 소금 14개를 입수한 다음, 스톰윈드에 있는 울슐라 델린에게 가야 합니다."}
+t[78092]={o="잿빛 골짜기에 있는 악마에게서 만노로스의 티끌 12개를 입수해야 합니다. 모은 티끌과 알살락스의 보주를 악마벼락 협곡에 있는 만노로스의 창으로 가져가야 합니다."}
+t[78093]={o="보주 조각을 델그렌에게 반환해야 합니다."}
+t[781]={d="지도를 꼼꼼히 살펴보니 뾰족털 대족장이 나라체 야영지에 대한 대대적인 포위 공격을 계획하고 있다는 사실을 알아냅니다.$b$b이는 분명히 족장 호크윈드에게 유용한 정보가 될 것입니다!",o="나라체 야영지에 있는 족장 호크윈드에게 뾰족털일족의 작전도를 가져가야 합니다."}
+t[7810]={d="검투사가 되는게 이렇게 간단할 리 없습니다! 구루바시에서 행사를 운영하는 해적단원이 더 알지도 모릅니다.",o="가시덤불 골짜기에 원형투기장에 있는 땅딸보 존 미스릴과 대화하십시오."}
+t[7811]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Bubulo Acerbus."}
+t[7815]={d="녀석들의 커다란 눈망울에 속아넘어가지 말게! 저 무쇠턱바다거북 녀석들은 위협적인 놈들이야. 저 덩치만 큰 녀석들이 내 미끼를 계속 훔쳐가는 통에 적어도 5분마다 하나씩 낚싯줄을 끊어 먹고 있으니 말이야.$B$B나와 레반터스크 마을 주민들을 도와 주는 셈치고 녀석들을 처치해 주게. 녀석들의 무리 전체를 처치해 버리게나!",o="무쇠턱바다거북 15마리를 처치하고 동부 내륙지의 레반터스크 마을에 있는 낚시꾼 카툼에게 돌아가야 합니다."}
+t[7816]={d="안녕하신가! 저 밖에 다른 녀석들과는 다른 특이한 거북이 한 마리가 있다네. 감메리타라고 하는 무쇠턱바다거북의 우두머리인데, 아주 더러운 좀도둑 파충류지.$B$B글쎄, 내가 가지고 있는 제일 좋은 미끼를 훔쳐 가지 않았겠나. 낚싯줄에서 바로 뚝 끊어 가 버리더군! 그때부터는 고기잡이가 영 예전만하지 못하다네.$B$B감메리타를 찾아서 그 뱃속에 있는 내 미끼를 되찾아 주게나.",o="감메리타를 처치하고 카툼의 최고급 미끼를 되찾아 동부 내륙지의 레반터스크 마을에 있는 낚시꾼 카툼에게 돌아가야 합니다. 카툼이 감메리타는 해안에서 다른 거북들과 함께 있다고 얘기해 줬습니다."}
+t[7818]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Ralston Farnsley."}
+t[782]={d="2차 대전쟁 때 용 데스윙과 동맹을 맺었던 호드에게서 데스윙의 부관인 블랙래쉬와 헤마투스가 저 먼 동쪽 레슬로 협곡에 갇혀 있었다는 사실을 우리는 익히 알고 있소. 우리는 반드시 타락한 옛 동지를 처단하여 호드라는 이름의 명예를 회복하여야 하오!$B$B우리는 토그룬과 그의 오우거 용병 부대를 고용해 비룡의 감옥을 여는 열쇠인 대지의 봉인을 찾고 있었소.$B$B그런데 토그룬이 우리를 배신하고 봉인을 가져가 버렸으니 보프 야영지로가서 봉인을 되찾아 오시오!",o="우두머리 토그룬을 처치하고 카르가스에 있는 고른에게 대지의 봉인을 가져가야 합니다."}
+t[7823]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Rumstag Proudstrider."}
+t[7824]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Vehena."}
+t[78261]={o="그림자송곳니 성채에서 젤토스의 뿔을 찾아야 합니다. 그런 다음 장작나무 마을 주변에 있는 C의 비밀 점선 지점에 반환해야 합니다. 이 일은 혼자서 완료해야 합니다."}
+t[7828]={d="많은 용감한 트롤들이 동부 내륙지의 사나운 야생 동물들에게 목숨을 잃었소. 은빛갈기늑대들은 우리 사냥꾼들에게 가장 큰 위협 중 하나지. 녀석들은 덤불이나 지형을 이용해 숨어 기다리다가 기회가 생기면 습격하곤 한다오.$B$B이런 포악한 것들을 그냥 내버려둬서는 안 되오!$B$B은빛갈기늑대를 잡으려면 은빛갈기늑대처럼 생각해야 하오. 놈들을 추적하여 모두 처치해 버리시오!",o="긴발톱 은빛갈기늑대 15마리와 긴울음 은빛갈기늑대 15마리를 처치한 후 동부 내륙지의 레반터스크 마을에 있는 사냥꾼 마코르에게 돌아가야 합니다. 마코르가 이 늑대들은 동부 내륙지의 황야에 숨어 있다고 얘기해 줬습니다."}
+t[7829]={d="동부 내륙지에서 아주 성미 고약한 편에 속하는 야생 동물로 포악한 올빼미야수를 꼽을 수 있소. 많은 우수한 레반터스크 전사들이 녀석들의 잔인한 발톱과 부리에 목숨을 잃었지.$B$B눈에 띄는 포악한 올빼미야수를 모조리 처치해 주시오, $c 친구. 도저히 더 이상 살육을 참지 못하게 되었을 때 다시 날 찾아오시오. 그때 가서 당신의 공로를 재어 보고 평가해서 판단하겠소.",o="포악한 올빼미야수 20마리를 처치한 후 동부 내륙지의 레반터스크 마을에 있는 사냥꾼 마코르에게 돌아가야 합니다. 마코르가 포악한 올빼미야수는 동부 내륙지의 황야에 서식한다고 얘기해 줬습니다."}
+t[783]={d="젊은 $c|1이여;여;. 노스샤이어에 오신 것을 환영합니다. 이곳에서 해야 할 임무가 있으니 각오를 단단히 하셔야 할 겁니다.$B$B스톰윈드 경비대는 노스샤이어의 평화를 지키기 위해 밤낮으로 노력하고 있습니다. 하지만 지금은 병사들이 변방으로 파견된 상황이고 수많은 크고 작은 위협들이 다가오고 있어 평화를 유지하기가 쉬운 일이 아닙니다. 그래서 현재는 고향과 자신의 동맹국을 지키려는 뜻이 있는 자라면 누구든지 지원자로 받아들이고 있습니다.$B$B이러한 부름에 응하고자 이곳에 오셨다면 제 상관이신 치안대장 맥브라이드님을 만나 보시기 바랍니다. 그분은 뒤로 보이는 수도원 안에 계십니다.",o="치안대장 맥브라이드와 대화해야 합니다."}
+t[7830]={d="자칭 와일드해머라는 쓰레기 같은 드워프 녀석들이 그리핀을 훈련해 트롤을 살해하고 있소. 분명 끔찍한 일이 아닐 수 없지만 걱정하지 마시오. 곧 정의가 실현될 테니까 말이야.$B$B일단 지금은 이 지역의 나이 든 그리핀들의 뿌리를 뽑아 버리는 데 집중하도록 하시오. 녀석들은 우두머리 뾰족부리그리핀이라는 이름으로 알려져 있소.$B$B한 마리를 처치한 후 그 깃털을 가지고 내게 돌아오시오.",o="우두머리 뾰족부리그리핀 한 마리를 처치하고 그 우두머리 그리핀의 깃털을 동부 내륙지의 레반터스크 마을에 있는 사냥꾼 마코르에게 가져가야 합니다. 마코르의 얘기로는 우두머리 뾰족부리그리핀은 주로 동부 내륙지의 황야에 서식하는 희귀종이라고 합니다."}
+t[7836]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Rashona Straglash."}
+t[7839]={d="쓰레기 같은 썩은가지부족 녀석들이 우리 마을에 쳐들어와서는 내 도구들을 훔쳐가 버렸소! 예비 도구들이 있긴 하지만 녀석들이 훔쳐간 도구는 내가 어렸을 때 목숨을 구해 준 어떤 마음씨 착한 노움이 준 선물이란 말이오.$B$B내게 그 무엇보다 소중한 그 도구들을 되찾고 싶소이다.$B$B마코르의 보고에 의하면 그 도구들은 아골와타와 샤올와타 신전 근처에서 발견되었다고 하오. 그 신전들은 동부 내륙지의 북동부 지역에 있소. 내 도구들을 되찾아 주시오!",o="동부 내륙지의 레반터스크 마을에 있는 대장장이 슬래그트리에게 슬래그트리의 잃어버린 연장을 찾아 되찾아줘야 합니다. 대장장이 슬래그트리의 말에 의하면 그 도구들은 동부 내륙지의 북동쪽 지역에 있는 썩은가지부족 신전들 중 하나에 있을 것이라고 얘기했으며 굼벵이 바위굴도 조사해 보는 것이 좋겠습니다."}
+t[784]={d="프라우드무어 함장이 이끄는 쿨 티라스의 인간들이 몇 년 전 아키몬드를 물리치기 위해 듀로타를 선공했네. 제이나 프라우드무어는 대족장님과 맺은 불가침 조약도 깨고 말이지.$b$b하지만 사악한 인간들의 침략 행위는 저지당했고 타이라가드 요새도 함락됐어. 그런데 최근 살아남은 프라우드무어 함장의 병력들이 부대장 베네딕트의 지휘 아래 타이라가드 요새를 탈환하기 위해 우리 땅을 넘보고 있네. 이 자들은 외교 조약을 완전히 무시하고 있지.$b$b남쪽의 타이라가드 요새로 가서 침략자 인간 무리를 처단해주게나.",o="쿨 티라스 선원 10명과 쿨 티라스 해병 8명, 그리고 부대장 베네딕트를 처치한 다음 칼바위 언덕에 있는 가르톡에게 돌아가십시오."}
+t[7840]={d="라드 비밀 장소에서 소풍하고 있는데 못생기고 나쁜 썩은가지부족 트롤이 커다란 막대기로 라드 때렸다. 라드 레반터스크로 도망쳐서 돌아왔는데 점심 두고 왔다. 라드 배고프다. 네가 특별한 비밀 장소로 가서 라드 점심 가져오지 않을래? 라드 무섭다. 북쪽으로 가라! 저기 북쪽에 있는 섬에 특별한 비밀 장소 있다.",o="동부 내륙지의 레반터스크 마을에 있는 라드에게 라드의 점심을 가져가야 합니다. 라드가 점심을 북쪽에 있는 섬에 두고왔다고 했습니다. 썩은가지부족 트롤을 조심하십시오."}
+t[7841]={d="와일드해머 드워프들이 우리 적들과 거래를 하고 새로운 동맹을 맺고 있네. 이번에는 하이 엘프들과 손을 잡은 모양이야.$B$B<침을 뱉는 오토>$B$B와일드해머 드워프 녀석들에게 우리 적들의 피로 통첩장을 보내야겠네. 깊은골짜기 하이 엘프를 만나는 대로 모조리 처치하고 경고 삼아 그 시체들을 내버려두게.$B$B감히 트롤들에게 덤벼서는 안 되지!",o="깊은골짜기 길잡이 15명, 깊은골짜기 정찰대 15명, 깊은골짜기 명사수 15명, 그리고 깊은골짜기 순찰대 15명을 처치한 후 동부 내륙지의 레반터스크 마을에 있는 오토 모지코에게 돌아가야 합니다. 깊은골짜기 하이 엘프들은 동부 내륙지 북서쪽 지역에 있는 쿠엘다닐 오두막에 있습니다."}
+t[7842]={d="와일드해머 드워프들과 그리핀은 트롤과 랩터가 친한만큼이나 가까운 관계라고 하지. 역겨운 일이긴 하지만 우리에게 유리하게 이용할 수 있다네. 또 다른 통첩장을 보내는 거지.$B$B동부 내륙지에서 눈에 띄는 그리핀을 모조리 처치하고 그 깃털을 모아 오게. 그걸로 최후 통첩장을 만들 것이야.",o="동부 내륙지의 레반터스크 마을에 있는 오토 모지코에게 동부 내륙지에 서식하는 그리핀을 처치하고 길고 고운 깃털 10개를 가져가야 합니다. 그리핀들은 동부 내륙지 전역에 서식하는 것으로 알려져 있습니다."}
+t[7843]={d="<그리핀 깃털 몇 개가 감싸고 있는 피에 흠뻑 젖은 긴 창을 건네주는 오토>$B$B자, 받게. 맹금의 봉우리, 마을 정중앙 우물 옆으로 이걸 가져가서 꽂게. 땅에 콱 박아 버리라고! 저 드워프 녀석들에게 트롤들이 장난을 치고 있는 게 아니라는 걸 보여 주게! 이 일이 끝나거든 내게 돌아오게나. 살아서 돌아온다면 좋겠군.",o="동부 내륙지 서쪽 지역에 있는 맹금의 봉우리로 가서 마을 중앙에 있는 우물 옆에 와일드해머일족에게 보내는 최후통첩장을 전달한 후, 레반터스크 마을에 있는 오토 모지코에게 돌아가야 합니다. 분노하는 와일드해머 드워프들과 난폭한 얼라이언스 일원들을 조심하십시오."}
+t[7844]={d="동부 내륙지에는 서로 다른 세 트롤 부족이 살고 있답니다. 이 세 부족 간의 닮은 점이라고는 모두 트롤이고 동부 내륙지에 산다는 것밖에 없죠.$B$B썩은가지부족이라 불리는 트롤들은 그 이름에 잘 드러나듯이 아주 타락한 집단입니다. 그들은 다른 트롤들과 인간형 생물들을 잡아먹고 살거든요.$B$B줄진님께서 여기 계셨더라면 손목 한번 까딱하는 것만으로도 녀석들을 모두 쓸어버렸을 텐데... 안타깝게도 줄진님께서 아직 돌아오시지 않았으니 우리가 어떻게든 알아서 해결할 수밖에 없답니다.$B$B이 지역의 쓰레기 같은 녀석들을 처리하는 것을 당신에게 맡기겠어요!",o="썩은가지부족 무두장이 30명과 썩은가지부족 예언자 15명을 처치하고 동부 내륙지의 레반터스크 마을에 있는 비술사 야요진에게 돌아가야 합니다. 야요진은 이 트롤들이 동부 내륙지의 북동부 지역에 있는 샤올와타 및 아골와타 신전 근처에 있다고 가르쳐 주었습니다."}
+t[7845]={d="무식한 썩은가지부족 녀석들이 대담하게도 한밤중에 우리 마을에 쳐들어 와서 내 남편을 납치했어요. 우리 첩자에 의하면 내 남편이 아직 죽지 않고 진타알로 꼭대기에 갇혀 있다고 합니다. 타락한 여사제 헥스가 내 남편을 실체 없는 혈신 학카르에게 제물로 바칠 거라고 합니다.$B$B내 남편을 꼭 구해 주십시오! 그는 우리 마을에 반드시 필요한 존재입니다.",o="동부 내륙지에 있는 레반터스크 마을의 주술사 쏜터스크가 그녀의 남편인 장로 쏜터스크를 진타알로에서 구해 달라고 부탁했습니다. 장로 쏜터스크는 동부 내륙지의 남쪽에 위치한 썩은가지부족의 수도인 진타알로의 꼭대기에 갇혀 있다고 합니다."}
+t[7846]={d="수호자 히타야가 가지고 있는 열쇠가 있어야만 족쇄를 풀 수가 있네. 그녀는 동굴 근처에 있네만 경비병이 호위하고 있으니 조심하는 게 좋아.$B$B내가 집에 돌아갈 수 있도록 그녀를 죽이고 열쇠를 가지고 와서 날 풀어 주게.",o="수호자 히타야를 죽이고 족쇄 열쇠를 찾아서 진타알로에 갇혀 있는 장로 쏜터스크에게 돌아가야 합니다."}
+t[7847]={d="레반터스크 마을에 있는 내 아내 주술사 쏜터스크에게 돌아가게. 그리고 나도 곧 돌아갈 거라고 전해 주게! 물론 그녀가 자네에게 보상을 할 걸세.",o="장로 쏜터스크가 레반터스크 마을에 있는 주술사 쏜터스크에게 돌아가서 자신이 진타알로에서 풀려났다는 사실을 전해 달라고 부탁했습니다."}
+t[7848]={d="$r|1이여;여;, 우리 주변의 모든 것에는 균열이 생기고 흔들리며 무너져갑니다. 여기서 불과 두 발짝도 떨어지지 않은 곳에 검은바위 산의 심연으로 통하는 균열이 있다면 믿어지십니까? 바로 불의 군주의 입으로 통하지요.$B$B놀라셨나요? 애석한 일이로군요... 필멸의 생명체들은 자신이 보고, 만지고 느낄 수 있는 것이 아니면 전혀 이해하지 못하니 말입니다.$B$B분명히 말해두는데, 차원의 문은 정말로 존재하며 안으로 들어갈 수도 있습니다.$B$B귀가 솔깃해지셨나요? 방법은 간단합니다. 검은바위 나락으로 가서 핵 조각을 하나 가져오기만 하면 되죠. 제게 돌아오시면 그대의 정기를 차원의 문과 조화시켜 드리겠습니다.",o="검은바위 나락의 화산 심장부 입구에 있는 차원의 문으로 가서 핵 조각을 하나 찾아야 합니다. 핵 조각을 가지고 검은바위 산에 있는 로소스 리프트웨이커에게로 돌아가십시오."}
+t[7849]={d="우리 마을의 다른 이들처럼 나도 사랑하는 이를 그 야만인들에게 잃었소. 불쌍한 것! 내 쌍동이 동생 말코르도 주술사이신 쏜터스크님의 남편처럼 썩은가지부족이 습격했을 때 납치되었소. 그리고 불행히도 잔인한 방법으로 살해되었지. 지금은 썩은가지부족의 수액괴물과 늑대들이 동생의 유골을 훼손하고 있소이다.$B$B동생의 목숨은 구하지 못했지만 영혼은 아직 구할 수 있을 거요. 당신이 동생의 유골을 수습해 주시오.",o="레반터스크 마을의 사냥꾼 마코르에게 쌍둥이 동생인 말코르의 해골을 찾아서 가져가야 합니다. 마코르가 말하기를 썩은가지부족의 수액괴물과 늑대들이 동생의 유골을 훼손하고 있다고 합니다. 또한 진타알로의 신전 근처에는 수액괴물이 가득한 쓰레기 폐허와 늑대 우리가 있다고 합니다."}
+t[785]={d="Thrall is a most wise and noble leader. His tenacity on the battlefield is matched only by his diplomatic tact.$b$bThe Darkspear Trolls have proven to be invaluable allies to orckind. Out of loyalty and honor we have sworn a pact of protection with them.$b$bThe Warchief has sent orders to make sure our Darkspear friends in Sen'jin Village are not under any direct threat. One of their most trusted scouts, Lar Prowltusk is keeping a close watch on their western flank.$b$bSeek out Lar and assist as needed.",o="Seek out Lar Prowltusk on the western flank of Sen'jin Village."}
+t[7850]={d="썩은가지부족이 그렇게 흉포한 건 바로 타락한 여사제 헥스가 만든 이상한 물건 때문입니다.$B$B진타알로를 잘 찾아보면 얼룩진 피가 담긴 용기를 찾을 수 있을 겁니다. 얼룩진 피가 담긴 용기는 실체 없는 혈신의 타락한 마법을 내뿜고 있는데 이 기운이 썩은가지부족에게 힘을 주고 이성을 상실하게 하는 것입니다.$B$B나쁜 기운을 정화하고 실체 없는 혈신의 음모를 막을 수 있도록 얼룩진 피가 담긴 용기를 가져오세요.",o="진타알로에서 얼룩진 피가 담긴 용기 10개를 찾아 동부 내륙지에 있는 레반터스크 마을의 주술사 쏜터스크에게 돌아가야 합니다."}
+t[786]={d="목소리를 낮춰. 콜카르 켄타우로스들이 콜카르 바윗골 서쪽 능선을 넘어 공격해 오고 있어.$b$b어젯밤 놈들이 습격하는 동안 나는 놈들의 마을로 숨어 들어가 이 더러운 짐승들이 듀로타의 트롤과 오크에 대한 삼중 공격을 계획하고 있다는 사실을 알아냈지.$b$b반드시 놈들의 계획을 막아야 해. 당신이 병사들을 소집해 콜카르 바윗골에 잠입하여 놈들의 공격 계획서를 없애 주지 않겠나?$b$b내가 마지막으로 확인한 바로는 네 명의 우두머리가 있었고 그 중 세 명이 세 개의 공격 계획서를 각각 하나씩 가지고 있었어.",o="센진 마을 외곽에 있는 라르 프라울터스크가 콜카르 바윗골에 있는 3개의 공격 계획서를 없애 달라고 부탁했습니다."}
+t[7861]={d="주술사 쏜터스크님의 명령으로 타락한 여사제 헥스와 그녀의 부하를 현상 수배한다!$B$B타락한 여사제 헥스와 그녀의 아만자시 정예 경비병을 모두 해치우는 자에게는 엄청난 상금이 지급될 것이다.",o="타락한 여사제 헥스와 썩은가지부족 아만자시 경비병 20명을 해치운 후, 동부 내륙지의 레반터스크 마을에 있는 주술사 쏜터스크와 대화해야 합니다. 동부 내륙지의 진타알로 꼭대기에 가면 타락한 여사제 헥스와 아만자시 경비병을 찾을 수 있습니다."}
+t[7862]={d="경비대장이었던 말코르의 죽음으로 현재 레반터스크의 경비대장 자리가 공석으로 남아있다. 레반터스크의 경비대장을 맡고 싶은 자는 다음 시험을 통과한 다음 주술사 쏜터스크님에게 신청서를 제출하도록 하라.$B$B썩은가지부족 광전사 처치$B썩은가지부족 어둠사냥꾼 처치$B썩은가지부족 혈투사 처치$B썩은가지부족 영혼사냥꾼 처치",o="썩은가지부족 광전사 20명, 썩은가지부족 어둠사냥꾼 20명, 썩은가지부족 혈투사 20명, 썩은가지부족 영혼사냥꾼 20명을 처치한 후, 동부 내륙지의 레반터스크 마을에 있는 주술사 쏜터스크에게 돌아가야 합니다."}
+t[78676]={o="붉은십자군 수도원에서 보스카의 눈을 찾아야 합니다. 그런 다음 장작나무 마을 주변에 있는 C의 비밀 점선 지점에 반환해야 합니다. 이 일은 혼자서 완료해야 합니다."}
+t[787]={d="트롬카! 난 스랄님으로부터 신병 훈련 임무를 받은 아이트리그라 하네.$b$b지금의 호드는 예전과 많이 달라졌네. 한 때 권력에 굶주린 불타는 군단과 결탁한 앞잡이들이 세력을 불렸다네. 나는 환멸을 느껴 호드를 떠났던 적이 있네. 그 후 인간 무리에 포로로 잡혔었는데 대족장님께서 나를 구해 주셨다네. 나는 대족장님의 뜻에 공감하여 다시 돌아왔다네. 그분께서는 주술사들의 지도하에 악마의 세력에서 벗어난 자유로운 호드를 꿈꾸셨지.$b$b동굴 막사에 있는 고르넥이 자네에게 앞으로의 훈련 내용을 자세히 알려줄 걸세.",o="동굴 막사에 있는 고르넥과 대화하십시오."}
+t[7871]={d="젊은 $C|1이여;여;, 이 터널 너머에서 그대는 투쟁과 동요의 현장을 경험하게 될 것입니다. 호드는 신성한 숲을 더럽히고 울창한 푸른 나무들을 베어내며 자신들의 전쟁 기계를 가동시키는 동력으로 사용하고 있습니다.$B$B이 길을 따라 전쟁노래 협곡으로 가서 은빛날개 요새를 지켜 주십시오. 침략자인 호드 군대를 이 땅에서 몰아내 주십시오!$B$B호드를 몰아내고 무공 훈장을 얻으십시오. 훈장을 가져오시면 보상을 지급하겠습니다.",o="전쟁노래 협곡으로 들어가 호드를 무찌르고 전쟁노래 협곡 명예 훈장을 얻어 은빛날개 숲에 있는 파수꾼 파송에게 돌아가야 합니다."}
+t[7872]={d="젊은 $C|1이여;여;, 이 터널 너머에서 그대는 투쟁과 동요의 현장을 경험하게 될 것입니다. 호드는 신성한 숲을 더럽히고 울창한 푸른 나무들을 베어내며 자신들의 전쟁 기계를 가동시키는 동력으로 사용하고 있습니다.$B$B이 길을 따라 전쟁노래 협곡으로 가서 은빛날개 요새를 지켜 주십시오. 침략자인 호드 군대를 이 땅에서 몰아내 주십시오!$B$B호드를 몰아내고 무공 훈장을 얻으십시오. 훈장을 가져오시면 보상을 지급하겠습니다.",o="전쟁노래 협곡으로 들어가 호드를 무찌르고 전쟁노래 협곡 명예 훈장을 얻어 은빛날개 숲에 있는 파수꾼 파송에게 돌아가야 합니다."}
+t[7873]={d="젊은 $C|1이여;여;, 이 터널 너머에서 그대는 투쟁과 동요의 현장을 경험하게 될 것입니다. 호드는 신성한 숲을 더럽히고 울창한 푸른 나무들을 베어내며 자신들의 전쟁 기계를 가동시키는 동력으로 사용하고 있습니다.$B$B이 길을 따라 전쟁노래 협곡으로 가서 은빛날개 요새를 지켜 주십시오. 침략자인 호드 군대를 이 땅에서 몰아내 주십시오!$B$B호드를 몰아내고 무공 훈장을 얻으십시오. 훈장을 가져오시면 보상을 지급하겠습니다.",o="전쟁노래 협곡으로 들어가 호드를 무찌르고 전쟁노래 협곡 명예 훈장을 얻어 은빛날개 숲에 있는 파수꾼 파송에게 돌아가야 합니다."}
+t[7874]={d="The wilds of the Ashenvale forest will succumb to the might of the Horde, $r. Nothing the Silverwing say or do can stop our sovereign imperative. Kalimdor belongs to the Horde. How dare they attempt to prevent us from harvesting what is rightfully ours!$B$BLet the pride swell in your chest as you cut down their weak attempts at slowing our progress. Destroy the Silverwing Sentinels, and earn a Mark of Honor.  Return to me with such a Mark, $N, and you will be rewarded.",o="전쟁노래 협곡으로 진입하여 얼라이언스 진영을 무찌르고 전쟁노래 협곡 명예 훈장을 얻어 몰샨 주둔지에 있는 부대장 쉐터스컬에게 가져가야 합니다."}
+t[7875]={d="The wilds of the Ashenvale forest will succumb to the might of the Horde, $r. Nothing the Silverwing say or do can stop our sovereign imperative. Kalimdor belongs to the Horde. How dare they attempt to prevent us from harvesting what is rightfully ours!$B$BLet the pride swell in your chest as you cut down their weak attempts at slowing our progress. Destroy the Silverwing Sentinels, and earn a Warsong mark of honor.  Return to me with such a mark, $N, and you will be rewarded.$B",o="전쟁노래 협곡으로 진입하여 얼라이언스 진영을 무찌르고 전쟁노래 협곡 명예 훈장을 얻어 몰샨 주둔지에 있는 부대장 쉐터스컬에게 가져가야 합니다."}
+t[7876]={d="The wilds of the Ashenvale forest will succumb to the might of the Horde, $r. Nothing the Silverwing say or do can stop our sovereign imperative. Kalimdor belongs to the Horde. How dare they attempt to prevent us from harvesting what is rightfully ours!$B$BLet the pride swell in your chest as you cut down their weak attempts at slowing our progress. Destroy the Silverwing Sentinels, and earn a Mark of Honor.  Return to me with such a Mark, $N, and you will be rewarded.",o="전쟁노래 협곡으로 진입하여 얼라이언스 진영을 무찌르고 전쟁노래 협곡 명예 훈장을 얻어 몰샨 주둔지에 있는 부대장 쉐터스컬에게 가져가야 합니다."}
+t[7877]={d="도서관에 가면 계단 밑에 오래된 궤짝이 하나 있는데, 그 안에서 원하는 걸 골라가도록 하게.",o="도서관으로 되돌아가 셴드랄라의 보물을 찾아야 합니다. 임무 완수에 대한 보상을 받으십시오!"}
+t[788]={d="우선 당신의 굳어진 몸을 풀어줄 만한 일부터 시작하도록 하지. 사실 곧바로 불모의 땅으로 보내 코도를 잡아오라고 하고 싶지만 그러다 당신이 죽어버리기라도 하면 곤란한 일이지. 아무래도 살아 있는 것이 죽는 것보단 우리한테 도움이 될 테니 말이오.$b$b우선은 점박이멧돼지가 당신에게 적합한 상대일 거요. 멧돼지들은 북쪽으로 가면 많이 있소.",o="점박이멧돼지 10마리를 처치한 다음 동굴 막사에 있는 고르넥에게 돌아가십시오."}
+t[78823]={o="조잡한 그림을 가시덤불 골짜기에 있는 헤멧 네싱워리에게 가져가야 합니다."}
+t[78830]={o="황야의 땅에 있는 가릭에게서 진홍빛 전리품 깃을 입수한 후, 가시덤불 골짜기에 있는 헤멧 네싱워리에게 가야 합니다."}
+t[7886]={d="당신은 전쟁노래 협곡에서 우리의 노력에 대한 당신의 가치를 입증했습니다.  계속해서 대의를 돕고 더 많은 부적을 가져오십시오.  이렇게 하면 우리의 신뢰를 더욱 높일 수 있습니다.",o="마지막 임무로 Silverwing Talisman of Merit를 얻었습니다. 저에게 다시 말을 걸면 보상을 받을 수 있습니다."}
+t[7887]={d="당신은 전쟁노래 협곡에서 우리의 노력에 대한 당신의 가치를 입증했습니다.  계속해서 대의를 돕고 더 많은 부적을 가져오십시오.  이렇게 하면 우리의 신뢰를 더욱 높일 수 있습니다.",o="마지막 임무로 Silverwing Talisman of Merit를 얻었습니다. 저에게 다시 말을 걸면 보상을 받을 수 있습니다."}
+t[7888]={d="당신은 전쟁노래 협곡에서 우리의 노력에 대한 당신의 가치를 입증했습니다.  계속해서 대의를 돕고 더 많은 부적을 가져오십시오.  이렇게 하면 우리의 신뢰를 더욱 높일 수 있습니다.",o="마지막 임무로 Silverwing Talisman of Merit를 얻었습니다. 저에게 다시 말을 걸면 보상을 받을 수 있습니다."}
+t[789]={d="고참 전사나 서툰 풋내기나 할 것 없이 모두 무릎을 꿇게 만드는 것이 바로 전갈의 독침이지. 당신의 용기를 증명해 보이고 싶다면 북서쪽에 있는 전갈들을 처치하고 그 증거로 일꾼전갈 꼬리 10개를 가져오시오.$b$b그 꼬리에서 독액을 추출하면 전갈 독침의 해독약을 만들 수 있소. 부상병을 치료하려면 많은 양의 해독약을 미리 준비해 놓고 있어야 하지. 하지만 당신과 같이 강한 자라면 해독약 같은 건 필요 없을 거라 믿지만...",o="동굴 막사에 있는 고르넥을 위해 일꾼전갈 꼬리 10개를 모아야 합니다."}
+t[79]={d="난 지난 몇 년 동안 이 스탈반이라는 인물의 이야기를 추적해 다녔지요. 몇 년 전 귀족들이 학살당했을 당시에도 나는 헤거드 씨와 함께 조사를 나갔답니다. 그때 이 낡은 보고서들을 찾았지만 이 필체가 숲 속의 그 미치광이의 것인 줄은 전혀 몰랐군요. 당신이 찾아낸 증거들이 그의 유죄를 입증한 셈입니다. 이걸 즉시 이본로크 사령관께 가져가 당신이 발견한 사실들을 알려 드리세요.",o="사령관 알시아 이본로크에게 진흙투성이의 일지 페이지를 가져가야 합니다."}
+t[790]={d="오, $C 친구를 만나다니! 여기서 나 혼자 아무도 모르게 죽게 되는 줄만 알았는데... 아까 골짜기에서 전갈을 사냥하던 중에 유난히 사악해 보이는 녀석을 하나 발견했었지. 그래서 놈에게 뛰어들어 녀석의 발톱을 힘껏 내리쳤지만 곧 내 다리 가까이로 기어오더군.$b$b그놈의 독침에 대해서는 무방비 상태였던 터라, 녀석이 순식간에 다가와 내 가슴을 찌르는 바람에 피를 많이 흘리고 말았소. 제발 날 위해 그 전갈 녀석을 처치해 주시오! 그래서 반드시 내 잃어버린 명예를 되찾아 주었으면 하오. 여기에서 남쪽에 있는 언덕에서 녀석과 싸웠었소.",o="사르코스를 처치하고 그의 발톱을 하나주아에게 가져가야 합니다."}
+t[79007]={o="길잡이로 삼을 만한 물건이라곤 불타버린 쪽지의 잔해뿐입니다."}
+t[79008]={o="길잡이로 삼을 만한 물건이라곤 불타버린 쪽지의 잔해뿐입니다."}
+t[7905]={d="다크문 축제가 열리고 있습니다! 놀랍고 신기한 구경거리들이 가득하니 하나도 놓치지 마십시오!$B$B자, 무료 상품 교환권을 받으십시오. 이 교환권을 다크문 축제의 겔바스 그림게이트에게 가져가면 됩니다.$B$B지금 유랑단이 엘윈 숲의 골드샤이어 외곽에 도착했으니 놓치지 마세요! 바로 오늘 가보십시오!",o="다크문 축제가 열리고 있는 장소로 가서 겔바스 그림게이트에게 무료 상품 교환권을 제출해야 합니다."}
+t[7907]={d="이제 야수 카드를 모두 모아 한 벌이 완성되자 신기하게도 처음 여덟 개와 뒷면 모양이 똑같은 아홉 번째 카드가 나타납니다. 이 카드에는 \"이 카드들을 다크문 축제 상품 교환원에게 돌려주면 보상을 받을 것입니다.\"라고 적혀 있습니다. 다크문 유랑단은 몇 달에 한 번씩 멀고어와 골드샤이어를 번갈아 가며 들른다고 합니다. 다음에 유랑단이 이곳에 올 때까지 기다려야 합니다.",o="다크문 유랑단이 마을에 오면 야수 카드 한벌을 돌려줘야 합니다."}
+t[791]={d="세월은 내 전투 능력을 앗아가고 기력도 쇠해 이제 나는 다른 일을 맡고 있다네.$b$b바로 이 고지에서 침략자가 없는지 감시하는 일이지. 이곳에서 우리의 세력이 커짐에 따라 내가 전쟁 나팔을 부는 횟수도 나날이 줄고 있네.$b$b그래서 우리 땅을 지키는 젊은이들을 돕기 위한 장비를 만들며 무료함을 달래고 있지.$b$b내 자네를 위해 소지품을 보관할 수 있는 가방을 만들어 주도록 하지. 그러려면 약간의 천 조각이 필요하니 좀 가지고 오게. 천 조각은 인간과 켄타우로스들이 즐겨 사용하니, 그들에게 구할 수 있을 거야.",o="칼바위 언덕 감시탑에 있는 펄 스콘브로우가 캔버스 천조각 8개를 가져다 달라고 부탁했습니다."}
+t[79192]={o="당신은 판자에서 쪽지를 뜯어내 휘갈긴 글귀를 읽습니다."}
+t[792]={d="여기 시험의 골짜기에서 많은 걸 배울 수 있을 거라 믿어요. 난 당신을 지도하기 위해 이곳으로 파견되었습니다.$B$B얼마 전 이곳에서 점점 커가고 있는 악의 세력을 발견했어요. 자칭 불타는칼날단이라는 일족이 시험의 골짜기에 소굴을 마련했더군요. 놈들은 북동쪽 동굴 안에 숨어서 악마의 하수인을 내보내 대혼란을 야기하려 하고 있어요.$B$B첫 임무로 놈들의 하수인을 처치하도록 하세요. 언젠가는 불타는칼날단을 완전히 소탕하러 가야겠지만... 지금은 될 수 있는 한 많이 처치하고 돌아오세요. 살아남을 수 있다면 말이죠.",o="악마의 하수인 12마리를 처치해야 합니다. 임무를 완수한 뒤 동굴 막사 바깥에 있는 주리타 파게이즈에게 돌아가십시오."}
+t[7921]={d="당신은 전쟁노래 협곡에서 우리의 노력에 대한 당신의 가치를 입증했습니다.  계속해서 대의를 돕고 더 많은 부적을 가져오십시오.  이렇게 하면 우리의 신뢰를 더욱 높일 수 있습니다.",o="마지막 임무로 Silverwing Talisman of Merit를 얻었습니다. 저에게 다시 말을 걸면 보상을 받을 수 있습니다."}
+t[7922]={d="You have proven your value to our efforts in Warsong Gulch. Continue to rage against the Silverwing Sentinels! Bring me more marks of honor!",o="마지막 임무로 전쟁노래 명예 훈장을 얻었습니다. 저에게 다시 말을 걸면 보상을 받을 수 있습니다."}
+t[79229]={o="잊혀진 땅에서 약탈당한 야영지에 관해 아는 인물을 찾아야 합니다."}
+t[7923]={o="마지막 임무로 전쟁노래 명예 훈장을 얻었습니다. 저에게 다시 말을 걸면 보상을 받을 수 있습니다."}
+t[79235]={o="잊혀진 땅 약탈자를 찾아야 합니다."}
+t[79236]={o="무법항에 있는 토칼에게 체리 그로그주를 가져간 후 이야기를 마저 들어야 합니다."}
+t[7924]={o="마지막 임무로 전쟁노래 명예 훈장을 얻었습니다. 저에게 다시 말을 걸면 보상을 받을 수 있습니다."}
+t[79242]={o="아라시 고원 해안에서 일라리 더스크페더를 찾아 도난당한 전리품 은닉처를 알아내야 합니다."}
+t[7925]={o="마지막 임무로 전쟁노래 명예 훈장을 얻었습니다. 저에게 다시 말을 걸면 보상을 받을 수 있습니다."}
+t[7926]={d="다크문 축제가 열린다오! 무척이나 놀랍고 신기한 구경거리가 가득하니 하나도 놓치지 마시오!$B$B자, 다크문 축제 상품권으로 교환할 수 있는 무료 상품 교환권을 드리겠소. 이걸 다크문 유랑단의 겔바스 그림게이트에게 가져가시오.$B$B지금 썬더 블러프 외곽 멀고어에서 열리고 있으니 기회를 놓치지 마시오! 바로 오늘 가보시오!",o="다크문 축제가 열리고 있는 장소로 가서 겔바스 그림게이트에게 무료 상품 교환권을 제출해야 합니다."}
+t[7927]={d="이제 차원문 카드를 모두 모아 한 벌이 완성되자 신기하게도 처음 여덟 개와 뒷면 모양이 똑같은 아홉 번째 카드가 나타납니다. 이 카드에는 \"이 카드들을 다크문 축제 상품 교환원에게 돌려주면 보상을 받을 것입니다.\"라고 적혀 있습니다. 다크문 유랑단은 몇 달에 한 번씩 멀고어와 골드샤이어를 번갈아 가며 들른다고 합니다. 다음에 유랑단이 이곳에 올 때까지 기다려야 합니다.",o="다크문 유랑단이 마을에 오면 차원문 카드 한벌을 돌려줘야 합니다."}
+t[7928]={d="이제 대장군 카드를 모두 모아 한벌이 완성되자 신기하게도 처음 여덟 개와 뒷면 모양이 똑같은 아홉 번째 카드가 나타납니다. 이 카드에는 \"이 카드들을 다크문 축제 상품 교환원에게 돌려주면 보상을 받을 것입니다.\"라고 적혀 있습니다. 다크문 유랑단은 몇 달에 한 번씩 멀고어와 골드샤이어를 번갈아 가며 들른다고 합니다. 다음에 유랑단이 이곳에 올 때까지 기다려야 합니다.",o="다크문 유랑단이 마을에 오면 대장군 카드 한벌을 돌려줘야 합니다."}
+t[7929]={d="이제 정령 카드를 모두 모아 한 벌이 완성되자 신기하게도 처음 여덟 개와 뒷면 모양이 똑같은 아홉 번째 카드가 나타납니다. 이 카드에는 \"이 카드들을 다크문 축제 상품 교환원에게 돌려주면 보상을 받을 것입니다.\"라고 적혀 있습니다. 다크문 유랑단은 몇 달에 한 번씩 멀고어와 골드샤이어를 번갈아 가며 들른다고 합니다. 다음에 유랑단이 이곳에 올 때까지 기다려야 합니다.",o="다크문 유랑단이 마을에 오면 정령 카드 한벌을 돌려줘야 합니다."}
+t[793]={d="대지의 봉인은 레슬로 협곡에 있는 다이아몬드 기둥, 오팔 기둥, 자수정 기둥에 보관된 세 개의 마법석에 의해 유지되고 있소. 대지의 봉인을 해제하려면 대지의 봉인을 사용하여 기둥 안에서 작동되고 있는 마법석을 제거해야만 하오.$B$B검은 비룡 블랙래쉬와 헤마투스는 만만한 상대가 아니니 조심하시오. 놈들을 처치하고 놈들이 차고 있는 굴레를 내게 가져다주시오.$B$B레슬로 협곡으로 가려면 황야의 땅의 동쪽 먼 곳으로 여행해야 하오. 협곡은 헤아릴 수 없이 많은 비룡의 서식지이니 조심하도록 하시오.",o="대지의 봉인을 사용하여 다이아몬드, 오팔, 자수정의 기둥을 작동시켜 마법석을 모아야 합니다. 마법석을 대지의 봉인에 놓아 블랙래쉬와 헤마투스의 봉인을 풀어줘야 합니다. 블랙래쉬와 헤마투스를 처치하고 고른에게 블랙래쉬의 굴레, 헤마투스의 굴레와 대지의 봉인을 가져가야 합니다."}
+t[79358]={o="뒤틀린 불의 토템 5개, 뒤틀린 대지 토템 5개, 뒤틀린 바람 토템 5개, 뒤틀린 물 토템 5개를 모아 아라시 고원에 있는 베이릭 썬더헤임에게 전달해야 합니다."}
+t[79360]={o="가시덩굴 우리에서 서슬깃 차를가를 처치하고 가시멧돼지의 계획에 관한 정보를 수집해야 합니다."}
+t[79361]={o="뒤틀린 불의 토템 5개, 뒤틀린 대지 토템 5개, 뒤틀린 바람 토템 5개, 뒤틀린 물 토템 5개를 모아 버섯구름 봉우리에 있는 프레이트 클라우드시어에게 전달해야 합니다."}
+t[79362]={o="까마귀 언덕 묘지에 있는 해골로부터 그랜트의 철퇴를 찾아낸 후, 다크샤이어에 있는 시라 본인디를 찾아가 자세한 정보를 알아봐야 합니다."}
+t[79363]={o="에이들의 은신처에서 데피아즈단 어둠의암살자 7명과 데피아즈단 마법부여사 7명을 처치한 후, 다크샤이어에 있는 시라 본인디를 찾아가 자세한 정보를 알아봐야 합니다."}
+t[79364]={o="버섯구름 봉우리에 있는 프레이트 클라우드시어와 대화해야 합니다."}
+t[79365]={o="버섯구름 봉우리의 높새바람 봉우리에 있는 라우 클리프러너에게 가야 합니다."}
+t[79366]={o="뒤틀린 토템을 사용해 가시멧돼지 의식을 막아야 합니다."}
+t[7937]={d="\"동쪽계곡으로 가서 당신의 행운을 맞이하라.\"$B$B세이지가 건네 준 점괘를 만지자 약간 따뜻한 기운이 느껴집니다. 점괘를 손에 꼭 쥐자 엘윈 숲에 있는 동쪽계곡 벌목지의 환영이 나타납니다. 그 환영에 좀 더 집중하자 동물 우리 옆에 있는 신비의 건초더미가 보입니다.",o="엘윈 숲의 동부 벌목지로 가서 당신의 행운을 찾아야 합니다."}
+t[7938]={d="\"죽음의 폐광으로 가서 당신의 행운을 맞이하라.\"$B$B세이지가 건네 준 점괘를 만지자 약간 따뜻한 기운이 느껴집니다. 점괘를 손에 꼭 쥐자 서부 몰락지대의 폐허가 된 작은 마을인 문브룩 내부에 있는 죽음의 폐광의 환영이 나타납니다. 그 환영에 좀 더 집중하자 구불구불한 통로를 지나 희미하게 빛나는 문 앞에 도달합니다... 이 차원의 문은 폐광의 중심부로 연결됩니다. 차원의 문을 통과하자 어디에선가 이상한 궤짝이 나타납니다.",o="서부 몰락지대의 죽음의 폐광으로 가서 당신의 행운을 찾아야 합니다."}
+t[794]={d="내가 점을 쳐본 바에 의하면 불타는칼날단 소굴 깊숙한 곳에 강한 힘을 지닌 무언가가 숨겨져 있는 게 보여요. 짐승들과 흑마법이 그것을 지키고 있지요.$B$B불타는칼날단 메달이라 불리는 것인데, 당신의 다음 임무는 소굴 안에서 그 물건을 찾아 가져오는 거예요.$B$B하지만 그 물건을 가지고 있는 놈은 이전에 당신이 상대했던 하수인들보다 훨씬 강할 테니 조심하도록 하세요.$B$B가세요. 그들의 소굴은 북서쪽으로 가면 찾을 수 있을 거예요.",o="동굴 막사 외부에 있는 주리타 파게이즈에게 불타는 칼날단 메달을 가져가야 합니다."}
+t[7944]={d="\"통곡의 동굴로 가서 당신의 행운을 맞이하라.\"$B$B세이지가 건네 준 점괘를 만지자 약간 따뜻한 기운이 느껴집니다. 점괘를 손에 꼭 쥐자 불모의 땅의 십자로 남서쪽에 있는 동굴의 환영이 나타납니다. 그 환영에 좀 더 집중하자 구불구불한 통로를 지나 희미하게 빛나는 차원문 앞에 도달합니다... 이 차원문은 이 동굴의 중심부로 연결됩니다. 차원문을 통과하자 어디에선가 이상한 궤짝이 나타납니다.",o="불모의 땅에 있는 통곡의 동굴로 가서 당신의 행운을 찾아야 합니다."}
+t[79442]={o="폭풍우의 눈을 알터랙 산맥에 있는 바람감시자 바스라에게 전달해야 합니다."}
+t[7945]={d="\"회색갈기 바위굴로 가서 당신의 행운을 맞이하라.\"$B$B세이지가 건네 준 점괘를 만지자 약간 따뜻한 기운이 느껴집니다. 점괘를 손에 꼭 쥐자 멀고어에 있는 회색갈기 바위굴의 환영이 나타납니다. 그 환영에 좀 더 집중하자 동굴 입구 근처에 있는 나무 그루터기가 보입니다.",o="멀고어의 잿빛 동굴로 가서 당신의 행운을 찾아야 합니다."}
+t[7961]={d="These rabbits are breeding uncontrollably.  Something must be done!$b$bHelp us $n, you're our only hope.",o="Kill 5 rabbits and return to Jon LeCraft by the forge on Designer Island."}
+t[7962]={d="I want LeCrafty rabbit pelts.  Get me some from LeCrafty Rabbits.$b$bThis is important!",o="Bring 3 LeCrafty Rabbit Pelts to Jon LeCraft."}
+t[79624]={o="알아볼 수 없는 조리법을 읽을 줄 아는 오우거를 찾아야 합니다."}
+t[79677]={o="스콩크의 요리에 필요한 재료를 모은 뒤, 아라시 고원에 있는 스콩크에게 가져가야 합니다."}
+t[79678]={o="스콩크와 함께 조리법으로 만든 요리를 시식해야 합니다."}
+t[79939]={o="최근 만노로크 소굴에서 벌어진 전투에 관한 단서를 수집한 후, 부서진 전투망치를 스톰윈드에 있는 성기사 캐서린에게 반환해야 합니다."}
+t[79940]={o="성기사 캐서린과 대화하여 부서진 망치에 관해 자세히 알아봐야 합니다."}
+t[79945]={o="십자군 사령관의 명령서를 성기사 캐서린에게 가져가야 합니다."}
+t[79946]={o="캐서린과 대화하여 아이오나스에 관해 자세히 알아본 후, 붉은십자군 수도원에서 찾아봐야 합니다."}
+t[79963]={o="아이오나스를 치유해야 합니다."}
+t[79970]={o="스톰윈드 빛의 대성당에서 아이오나스를 만나야 합니다."}
+t[79974]={o="땅에 떨어져 있던 배낭에 묻은 흙을 털어낸 뒤 내부를 살펴보자, 여러 보급품과 양피지가 들어 있습니다."}
+t[79975]={o="분사되는 물이 공기를 습하게 만들자 장관이 펼쳐집니다."}
+t[79976]={o="누군지 몰라도 간발의 차로 놓친 듯합니다."}
+t[79980]={o="무엇이 기다리는지 알아내야 합니다."}
+t[8]={d="이보시오! 감당하기 힘들만큼 많은 실성한 좀비와 거미들을 상대로 싸워온 젊은이의 청 하나 들어주지 않으시겠소?$B$B여기 이 편지를 브릴에 있는 여관주인에게 가져가야 하는데... 이름이 리니 뭐라고 하더군. 성이야 몰라도 상관없소.$B$B어쨌든 그 여관은 세상을 헤쳐나가려는 역병의 희생자들이 모여있는 아담하고 아늑한 곳이지. 필요하면 휴식을 취하기에도 좋은 장소라오. 한번 다녀와보시오. 돌아오면 수고비는 넉넉히 주겠소.",o="티리스팔 숲에 있는 여관주인 리니에게 평범한 편지를 가져가야 합니다."}
+t[80]={d="난 오랫동안 그 스탈반이란 녀석을 주시해 왔소. 만약 이 일지를 녀석이 작성했다면 이로써 녀석의 죄가 분명히 입증되는 것이오.$b$b지금까지 마을 등기부를 관리해 오고 있는 서기관 달트리는 필체 감정 전문가의 수준이라고 할 수 있소. 그에게 이 일지를 보여 주고 이 필체가 등록된 서명의 필체와 일치하는지 확인해 보도록 하시오.",o="서기관 달트리에게 피투성이의 일지 페이지를 보여 주어야 합니다."}
+t[8001]={d="I am Corpus and you are a wretched speciman, YES! You will do nicely, It has become overcrowded in this town and it is getting harder to find a empty grave. Can you help me get rid of some of the filthy zombies investing my graves, 5 should be enough to guarantee me a resting space.",o="Kill 5 Wretched Zombies"}
+t[804]={d="당신이 나를 위해 해준 용감한 행동에 크게 감명 받았소. 내가 이렇게 쉽게 죽을 수는 없지 않겠소! 반드시 이겨 낼 것이오!$b$b하지만 다른 이의 도움 없이는 동굴 막사로 돌아갈 수 없다는 게 문제구료. 동굴 막사로 돌아가 고르넥에게 내 상황을 좀 전해 주시오. 아마 그는 날 도와 줄 수 있을 거요.",o="동굴 막사에 있는 고르넥에게 하나주아의 현재 상황을 전해야 합니다."}
+t[80411]={o="줄파락에서 카즈도르의 부적을 찾아낸 후, 라벤홀트 장원에 있는 파라드에게 가져가야 합니다. 이 퀘스트는 혼자 수행해야 합니다."}
+t[805]={d="이곳 시험의 골짜기에서 불타는칼날단을 상대로 한 시험은 이것으로 끝났어요. 하지만 당신이 발견한 사실들을 보고해 줬으면 좋겠는데...$B$B트롤들의 마을인 센진 마을로 가서 장로 가드린을 찾도록 하세요. 센진 마을은 시험의 골짜기 밖으로 나가 동쪽으로 가다 보면 나오는 갈림길에서 오른쪽에 있습니다.$B$B가드린에게 불타는칼날단이 시험의 골짜기까지 넘보고 있다고 전하세요. 녀석들이 벌써 센진 마을에까지 이른 것은 아닌지 그에게 알아보세요.$B$B가세요, $N. 서둘러야 합니다. 불타는칼날단의 소굴의 악이 더 큰 위협을 예고하는 건 아닌지 걱정이군요.",o="센진 마을에 있는 가드린 장로와 대화하십시오."}
+t[80526]={o="계획을 들을 준비가 되는 대로 파라드와 대화해야 합니다."}
+t[8053]={d="자네는 이교도로군. 이교도들은 우리 부족의 한 부분을 차지하지. 이교도들은 잔달라의 자유사상가들이야. 자유사상가는 억압을 두려워하지 않고, 자신의 신념을 위해 죽음도 감수하지. 자네도 자네의 믿음 때문에 죽음도 감수할 거라는 걸 알고 있네. 그건 우리 부족의 인정을 받을 만한 일이자, 자네 스스로 자신의 가치를 입증할 기회를 얻을 만한 일이지.$B$B우리에게는 마력의 보물이 반드시 필요하다네. 줄구룹으로 가서 학카르의 졸개들을 처치한 후, 내가 찾고 있는 물건인 잔달라 자유사상가의 전투 장비를 가져오게.$B$B어서 가 보게나.",o="줄구룹에서 고대 학카리 팔보호구를 구해 가시덤불 골짜기의 요잠바 섬에 있는 파괴자 진로크에게 가져가야 합니다. 잔달라 부족에게 약간 우호적 이상의 평판이어야 합니다."}
+t[8054]={d="자네가 믿는 바는 우리에겐 아주 낯선 것일세, 이교도여. 고대 잔달라 부족에게는 한때 이교도라는 낙인이 찍혔었지. 당시는 구루바시 제국이 강대했을 때였다네. 이교도들은 감히 학카르의 사제들에게 덤벼들었고, 그 때문에 마치 하찮은 벌레처럼 쫓겨 죽임을 당했다네. 하지만 그 이교도들은 혈신과 대적한 자신들의 싸움에서 결코 흔들리지 않았지. 우리는 바로 그 자유사상가들이 치른 대가를 명예롭게 여긴다네.$B$B줄구룹에서 학카르의 졸개들을 처치하고 내가 찾는 마력의 보물을 가져오게. 성공하면 큰 보상을 받게 될 것이야.$B$B자, 어서 가 보게.",o="줄구룹에서 고대 학카리 어깨걸이를 구해 가시덤불 골짜기의 요잠바 섬에 있는 파괴자 진로크에게 가져가야 합니다. 잔달라 부족에게 우호적 이상의 평판이어야 합니다."}
+t[8055]={d="전투를 위한 방어구가 있으면 부족 내에서 힘을 갖게 된다네. 광신도들인 자유사상가들은 이런 식으로 명예를 누렸지. 그들은 자신들의 가슴보호갑에 강력한 모조를 부여했다네. 적과 맞섰을 때 자신들의 믿음은 흔들릴지언정 자신들의 가슴보호갑은 흔들리지 않도록 말이야.$B$B그런 가슴보호갑을 소유하려면 부족민들 사이에서 존경을 받아야만 하네. 줄구룹으로 가서 내가 필요로 하는 마력의 보물을 구해 오게. 줄구룹 내의 멍청이들에게 가장 큰 고통을 안기고 빼앗아서 내게 가져오게나. 자유사상가로서의 자네 가치를 아주 확고히 입증해 보여주게나.",o="줄구룹에서 고대 학카리 휘장을 구해 가시덤불 골짜기의 요잠바 섬에 있는 파괴자 진로크에게 가져가야 합니다. 잔달라 부족에게 매우 우호적 이상의 평판이어야 합니다."}
+t[8056]={d="The augurs of our tribe are revered for their gifts of the divine sight, ya mon.  They ain't a witch doctor; they spend their time castin' bones or readin' the leaves for insight - not hexin' people.  As a shaman, you already know somethin' about the power of augury; we Zandalar prize the insight they give to the tribe.$B$BBring me an offerin' of the Paragons of Power from inside Zul'Gurub and prove your worth to us.  Do this for us, and I'll give ya some bracers that our augurs prize above all others!  ",o="줄구룹에서 고대 학카리 어깨갑옷을 구해 가시덤불 골짜기의 요잠바 섬에 있는 줄다자르의 메이위키에게 가져가야 합니다.B 또한 잔달라 부족에게 약간 우호적 이상의 평판이어야 합니다."}
+t[8057]={d="제사장은 우리 부족의 핵심적인 일원이에요. 그들이 얘기하는 징후를 귀담아듣는 게 현명하죠. 동물들과 교감하고, 필요한 경우 그 동물들을 영혼에게 바치기도 하면서 우리에게 하늘의 뜻을 알려 주죠. 옛날에는 제사장의 통찰력과 지혜 덕에 우리 부족에서 분리된 구루바시 부족과의 전쟁에서 우리가 우세할 수 있었어요.$B$B줄구룹 내에서 마력의 보물을 구해 돌아와, 우리 부족에게 당신의 가치를 입증해 보이세요. 그러면 잔달라의 제사장이 갖고 싶어할 팔보호구를 주겠어요.",o="줄구룹에서 고대 학카리 손목갑옷을 구해 가시덤불 골짜기의 요잠바 섬에 있는 줄다자르의 메이위키에게 가져가야 합니다. 잔달라 부족의 평판이 우호적 이상이어야만 합니다."}
+t[8058]={d="복수는 곧 힘이지. 잔달라 구원자가 바로 그 힘일세. 우리 부족에게는 많은 적들이 있는데, 구원자가 그들에게 정확한 복수를 행하지. 적이 우리에게 행한 죄를 응징하지 않고 넘어가는 일은 절대 없네. 구원자가 바로 그 응징을 맡는다네. 적들은 우리의 복수를 두려워하네. 당연히 그래야지. 영원히 그렇게 두려워할 거야.$B$B우리의 구원자가 되게나. 줄구룹 내에서 마력의 보물을 찾아오게. 부족의 이름으로 학카르의 졸개들을 처치하고 복수를 하면 자네에게 상을 내리겠네.",o="줄구룹에서 고대 학카리 어깨갑옷을 구해 가시덤불 골짜기의 요잠바 섬에 있는 파괴자 진로크에게 가져가야 합니다. 잔달라 부족에게 약간 우호적 이상의 평판이어야 합니다."}
+t[8059]={d="흑마법사는 악마를 상대할 때 위험한 입장을 취하고 있지만, 우리의 악마주의자들은 여기서 한 걸음 더 나아갑니다.  고대의 불가사의한 의식을 통해 그들은 악마가 그들의 존재에 들어오도록 허용합니다.  하지만 악마가 그들을 소유하게 두지 않고 내부에서 악마를 노예로 삼아 자신의 명령을 위해 짐승의 힘을 흡수합니다.  소수만이 통달할 수 있는 위업입니다.$B$B귀신이 악마의 힘을 배우려면 줄구룹에서 얻은 힘의 귀감이 있어야 합니다.  그곳으로 가서 우리가 찾는 것을 되찾으십시오.",o="줄구룹에서 고대 학카리 손목갑옷을 구해 가시덤불 골짜기의 요잠바 섬에 있는 천리안 알타빔에게 가져가야 합니다. 잔달라 부족에게 약간 우호적 이상의 평판이어야 합니다."}
+t[806]={d="불타는칼날단이 듀로타에까지 발을 들여 놓게 할 수는 없네. 악의 세력이 퍼지기 전에 밟아 줘야 돼!$B$B내 알아본 바에 의하면 피즐 다크스톰이라는 고블린 흑마법사가 북서쪽 천둥 골짜기에 야영지를 설치했네. 거기에서 피즐 다크스톰은 그 숭배자들과 함께 혼란과 재앙을 불러 일으키고 있어.$B$B피즐 다크스톰을 찾아 처치하고 놈의 발톱을 가져오게.",o="칼바위 언덕에 있는 오르그닐 소울스카에게 피즐의 발톱을 가져가야 합니다."}
+t[8060]={d="우리 부족의 마법사들은 환영술사들로 알려져 있다네. 주문을 외울 때 강력한 모조를 사용하는데, 종종 부족의 적들을 현혹시키거나 혼란스럽게 만들지!$B$B<사악하게 웃는 알타빔>$B$B적들을 그들 스스로 자신의 광기로 인해 무릎 꿇게 만드는 강한 환영술사를 보면 그야말로 장관일세!$B$B환영술사의 도를 배우고 싶거든 줄구룹으로 가서 내가 원하는 마력의 보물을 가져오게. 그러면 우리 환영술사들이 마법 주문을 사용할 때 착용하는 손목띠를 주도록 하지.",o="줄구룹에서 고대 학카리 팔보호구를 구해 가시덤불 골짜기의 요잠바 섬에 있는 천리안 알타빔에게 가져가야 합니다. 잔달라 부족에게 약간 우호적 이상의 평판이어야 합니다."}
+t[8061]={d="우리 잔달라 부족은 천상의 권한을 전하는 이들에게 힘을 실어 준다네. 우리 사제들은 단순히 치유사들이 아니라 성자들일세. 악이란 학카르처럼 외부에서, 부족 내부에서 나타나기도 하지만 내부에서 나타나기도 하는 것이지. 성자들은 부족민들 사이에서 재판관 역할을 하면서 구루바시를 내부에서 집어삼켰던 바로 그 악으로부터 우리를 보호한다네.$B$B줄구룹으로 가서 구루바시로부터 마력의 보물을 되찾아오게. 성자가 된다는 것이 어떤 것인지 배우고 우리를 악으로부터 보호해 주게나.",o="줄구룹에서 고대 학카리 손목갑옷을 구해 가시덤불 골짜기의 요잠바 섬에 있는 천리안 알타빔에게 가져가야 합니다. 잔달라 부족에게 약간 우호적 이상의 평판이어야 합니다."}
+t[8062]={d="구루바시 제국의 멸망 이후 찾아온 암흑기에는 잔달라 수렵꾼들이 자신들의 역량을 발휘해 부족의 생계를 유지했다고 합니다. 사냥꾼들은 우리 부족의 수렵꾼들과 매우 비슷하다고 하지요. 물론, 사냥감을 좇는 것이 수렵꾼의 본질을 구현하는 것이긴 하답니다. 하지만 줄구룹에서 사냥을 함으로써 우리 최정예 수렵꾼들 사이에서 진정한 당신의 수준이 드러나게 될 겁니다.$B$B줄구룹 내에서 마력의 보물을 몇 개 가져와 보십시오. 그러면 제2의 수렵꾼이 되기 위한 첫 걸음을 내딛는 것이 될 테니까요.",o="줄구룹에서 다음의 마력의 보물을 가시덤불 골짜기의 요잠바 섬에 있는 장님 팔디르에게 가져가야 합니다: 고대 학카리 팔보호구 1개 잔달라 부족에게 약간 우호적 이상의 평판이어야 합니다."}
+t[8063]={d="잔달라 부족의 개혁가들은 도적들과 유사하지만, 무엇보다 그들은 광기... 혼돈... 그리고 존재의 예측 불가능성을 기꺼이 받아들인답니다. 전장에서 아주 무서운 광경을 만들어 내는 그들은 우리 부족이 분열된 후 찾아온 잔인한 시기에 우리 적들 사이에 혼란과 파괴의 씨를 뿌렸답니다. 그들이 없었다면 우리 부족은 여기 이렇게 존재할 수 없었을 겁니다.$B$B줄구룹에서 내가 찾고 있는 마력의 보물을 가져오면 개혁가가 아끼는 방어구 중 첫 번째 것을 드리도록 하죠. 내면의 광기를 받아들이세요!",o="줄구룹에서 고대 학카리 어깨갑옷을 구해 가시덤불 골짜기의 요잠바 섬에 있는 장님 팔디르에게 가져가야 합니다. 잔달라 부족에게 약간 우호적 이상의 평판이어야 합니다."}
+t[8064]={d="우리 잔달라 부족은 드루이드의 도를 알지 못해요. 자연은 우리가 필요에 의해 개척해 나가야 하는 것이지 그 반대가 되어서는 안 되죠. 그래도 자연의 법칙과 가장 잘 조화를 이루는 건 아마 제사장일 텐데, 거기에는 그럴 만한 이유가 있어요. 짐승의 영혼을 바침으로써 곧 그들 중 하나가 된다는 것이 어떠한 것인가를 알게 되죠. 바로 그것이 자연의 진정한 힘이랍니다.$B$B줄구룹 내에서 마력의 보물을 구해 와서 당신의 가치를 입증해 보이세요. 그러면 강력한 물건을 주겠어요. 바로 많은 잔달라 제사장들이 사용하는 허리띠예요. 그래요, 아주 강한 모조를 갖고 있죠! 야 몬!",o="줄구룹에서 고대 학카리 장식띠를 구해 가시덤불 골짜기의 요잠바 섬에 있는 줄다자르의 메이위키에게 가져가야 합니다. 또한 잔달라 부족에게 우호적 이상의 평판을 얻어야 합니다."}
+t[8065]={d="제사장의 힘의 궁극적 상징은 그들이 무엇을 입느냐는 것이죠. 그 중에서도 튜닉은 그들 자신과 그들이 추구하는 천상의 지혜 사이의 연결을 상징한답니다. 흔히 제물로 바친 야수들의 여러 부위를 엮어 튜닉을 만들곤 하는데, 이로써 자신들이 가진 천부적 재능과의 연결을 기억하게 되죠.$B$B줄구룹 내에서 마력의 보물을 구해 와서 당신의 가치를 입증해 보이세요. 그러면 제사장의 진정한 힘을 발휘하는 튜닉이 당신 것이 될 것입니다.",o="줄구룹에서 고대 학카리 휘장을 구해 가시덤불 골짜기의 요잠바 섬에 있는 줄다자르의 메이위키에게 가져가야 합니다. 또한 잔달라 부족에게 매우 우호적 이상의 평판을 얻어야 합니다."}
+t[8066]={d="포식자는 먹이를 스토킹하는 방법을 알고 있지만 성공적인 포식자는 무리를 이루고 나면 공격하는 방법을 알고 있습니다.  줄구룹에서 성공하려면... 그리고 잔달라 포식자처럼 될 기회를 얻으려면 두 가지 모두를 마스터해야 합니다.$B$B줄구룹에서 힘의 귀감의 선택 부품을 가져오세요.  내 보상은 장신구가 생산하는 힘이 될 것이고, 당신은 잔달라 포식자의 허리띠가 될 것입니다. 교환할 가치가 있는 장비입니다.",o="줄구룹에서 다음의 마력의 보물을 구해 가시덤불 골짜기의 요잠바 섬에 있는 장님 팔디르에게 가져가야 합니다: 고대 학카리 어깨걸이 1개 잔달라 부족에게 우호적 이상의 평판이어야 합니다."}
+t[8067]={d="우리 잔달라 부족은 업적 달성을 상징하기 위해 착용하는 물건을 아주 소중히 여긴답니다. 하지만 그 물건에서 뿜어져 나오는 힘을 감지하기 위해 착용하고 있는 물건을 꼭 눈으로 봐야 할 필요는 없지요. 힘은 눈에 보이는 것을 초월하니까요. 잔달라 수렵꾼의 장비가 그런 것인데, 그 중에서도 가장 소중히 여겨지는 것이 바로 어깨보호대입니다. 수렵꾼의 어깨보호대는 착용한 자가 눈에 띄지 않도록 해 주고... 원하는 경우 자신의 존재를 드러낼 수도 있답니다.$B$B줄구룹에서 마력의 보물이 당신을 기다리고 있습니다. 내가 찾는 물건을 가져오면 수렵꾼의 어깨보호대를 드리도록 하겠습니다.",o="줄구룹에서 다음의 마력의 보물을 구해 가시덤불 골짜기의 요잠바 섬에 있는 장님 팔디르에게 가져가야 합니다: 고대 학카리 아이기스 1개 잔달라 부족에게 매우 우호적 이상의 평판이어야 합니다."}
+t[8068]={d="마력은 충분한 힘을 지닌 자가 형상화할 수 있는 천연적이고 근본적인 힘일세. 모조는 우리가 이 힘을 확장한 것인데, 환영술은 그러한 강력한 마력 조작의 한 형태라네. 실제로 있지도 않은 적에게 어떻게 이길 수 있겠는가? 우리 잔달라 부족은 이 진리의 위력을 잘 알기에 환영술사들을 명예롭게 여긴다네.$B$B줄구룹에서 우리가 필요로 하는 마력의 보물을 가져오게. 그러면 부족의 존경을 얻을 뿐 아니라 우리 최정예 환영술사들이 착용하는 강력한 어깨보호대를 주도록 하지!",o="줄구룹에서 고대 학카리 어깨걸이를 구해 가시덤불 골짜기의 요잠바 섬에 있는 천리안 알타빔에게 가져가야 합니다. 잔달라 부족에게 우호적 이상의 평판이어야 합니다."}
+t[8069]={d="잔달라 부족은 장비로 지위와 권력을 인지한다네. 우리 겉옷은 최고급 재료로 만들고 우리가 사용하는 모조를 혼합해 우릴 아주 강하게 만들지. 그건 환영술사도 마찬가지일세. 그들의 로브는 자신들의 겉모습에 환영의 본질을 형상화한다고들 하지. 전설에 따르면, 그들의 고대 로브는 단 한 번도 그 모습이 똑같았던 적이 없었다고 하네.$B$B내가 자네에게 환영술사의 로브를 하나 주지... 하지만 먼저 부족민들 사이에서 노력을 통해 존경의 위치를 차지해야만 해. 줄구룹에서 마력의 보물을 가져오게!",o="줄구룹에서 고대 학카리 조끼를 구해 가시덤불 골짜기의 요잠바 섬에 있는 천리안 알타빔에게 가져가야 합니다. 잔달라 부족에게 매우 우호적 이상의 평판이어야 합니다."}
+t[8070]={d="구루바시 제국이 멸망하고 난 후 오래지 않아, 우리 잔달라 부족도 부족 내부의 악에 의해 거의 최후의 패배를 맞을 뻔했지. 바로 그때 부족에서 성자들이 들고 일어나 동족을 파괴하려는 자들을 추방함으로써 부족의 존속을 지켰지. 그들은 우리가 영혼들과의 조화를 지속할 수 있도록 할 뿐 아니라 우리의 육체도 보호해 준다네.$B$B줄구룹으로 가서 학카르와 구루바시 부족의 타락을 직접 목격해 보게나. 우리가 원하는 마력의 보물을 그들에게서 빼앗아 오게. 성공하면 보상이 있을 것이야!",o="줄구룹에서 고대 학카리 장식띠를 구해 가시덤불 골짜기의 요잠바 섬에 있는 천리안 알타빔에게 가져가야 합니다. 잔달라 부족에게 우호적 이상의 평판이어야 합니다."}
+t[8071]={d="잔달라 부족의 성자들은 모두 부족의 보호자라는 것을 증명하는 특유의 어깨보호대를 걸치고 있지. 그 어깨보호대에는 우리 부족을 위협하는 자들을 가려내는 데 도움이 되는 강력한 모조로 짜여 있다네. 사제인 자네도 가치가 있고 없는 자들을 판별해야 하니 그런 어깨보호대가 아주 유용할 것이야.$B$B줄구룹에서 학카르의 졸개들과 싸워 내가 찾는 마력의 보물을 가져오면 그 보답으로 우리 최정예 성자들이 걸치는 어깨보호대를 주기로 하겠네.",o="줄구룹에서 고대 학카리 아이기스를 구해 가시덤불 골짜기의 요잠바 섬에 있는 천리안 알타빔에게 가져가야 합니다. 잔달라 부족에게 매우 우호적 이상의 평판이어야 합니다."}
+t[8072]={d="잔달라 부족 전설의 개혁가들 중에는 광기의 카르바살이라는 자가 있습니다. 전설에 의하면 카르바살이 처음으로 부족의 적들을 마주했을 때 특별히 \"광기의 옷감\"으로 짠 어깨보호대를 사용했다고 합니다. 어깨보호대는 물론 눈에 보이지 않을 정도로 빠르게 휘두르는 두 개의 단검 때문에 그의 모습이 가려졌다고도 합니다. 오늘날의 개혁가들은 자신들의 어깨보호대를 부족 내에서의 지위를 상징하는 물건으로서 아주 소중히 여긴답니다.$B$B내가 찾는 마력의 보물을 가져오시면 당신에게 그런 어깨보호대를 드릴 테니 적들에게 광기를 엮어 넣게 될 겁니다.",o="줄구룹에서 고대 학카리 벨트를 구해 가시덤불 골짜기의 요잠바 섬에 있는 장님 팔디르에게 가져가야 합니다. 잔달라 부족에게 우호적 이상의 평판이어야 합니다."}
+t[8073]={d="시력을 잃은 지는 오래됐지만 조금도 아깝지 않답니다. 비록 우리 부족 내에서는 몸에 걸치는 장비들이 지위와 존재 이유를 나타낸다고 하지만, 아주 강력한 장비에서는 단순히 눈만으로는 볼 수 없는 힘이 뿜어져 나오지요. 귀하디 귀한 잔달라 개혁가의 튜닉도 예외는 아닌 것이, 그 자비가 집중할 수 있는 혼돈과 광기의 천연 마력이 뿜어져 나오기 때문이지요.$B$B내가 필요로 하는 마력의 보물은 줄구룹에 있습니다. 내가 찾는 것들을 가져오시면 그 전설의 튜닉을 하나 드리도록 하죠... 광기를 발휘하는 자에게는 어울리는 장비지요.",o="줄구룹에서 고대 학카리 아이기스를 구해 가시덤불 골짜기의 요잠바 섬에 있는 장님 팔디르에게 가져가야 합니다. 잔달라 부족에게 매우 우호적 이상의 평판이어야 합니다."}
+t[8074]={d="Augurs know the mojo of the elements, mon.  They use it as a means to guide the tribe to glory.  In the dark days after the Gurubashi Empire ripped itself up, our augurs led us to our safe haven in the South Seas.  They've also led us back here to the Vale, right back to the heart of evil brewin' in Zul'Gurub.$B$BBring me an offerin' of the Paragons of Power from inside Zul'Gurub and prove your worth to us.  Do it and I'll give ya a belt that our augurs use - one with powerful mojo inside it!",o="줄구룹에서 고대 학카리 벨트를 구해 가시덤불 골짜기의 요잠바 섬에 있는 줄다자르의 메이위키에게 가져가야 합니다. 또한 잔달라 부족에게 우호적 이상의 평판이어야 합니다."}
+t[8075]={d="잔달라의 오거들은 모두 호버크라는 독특한 가슴 부분을 착용합니다.  그것은 강한 사슬로 짜여진 최고급 비단과 옷감에 맞습니다.  그것은 그들의 신성뿐만 아니라 권위의 상징이기도 합니다.  정령과 대화하는 데 일생을 바치는 자를 만나는 것은 결코 현명한 일이 아닙니다...$B$BB줄구룹 내부에서 마력의 보물을 제게 가져와 당신의 가치를 증명해 주십시오.  그렇게 하시면 우리 오거들이 입고 싶어할 최고의 호버크 중 하나를 드리겠습니다!",o="줄구룹에서 고대 학카리 휘장을 구해 가시덤불 골짜기의 요잠바 섬에 있는 줄다자르의 메이위키에게 가져가야 합니다. 또한 잔달라 부족에게 매우 우호적 이상의 평판이어야 합니다."}
+t[8076]={d="악마 같은 사람은 권력을 단순히 소유하는 것이 아니라 완전히 구현하려고 합니다.  한 명 이상의 악마들과 악마와의 싸움에서 패배했습니다.  적들이 우리를 위협하고 있는 상황에서(특히 줄구룹에서) 악마가 우리 적들에게 발휘할 수 있는 힘은 희생할 가치가 있습니다.  우리의 생존은 우리를 파괴하려는 자들을 분쇄하는 데 달려 있습니다.  구루바시 제국의 몰락이 우리에게 이것을 가르쳐 주었습니다.$B$B줄구룹으로 가서 필요한 힘의 보물을 얻으십시오.  이렇게 하면 귀한 악마 아이템이 당신의 것이 될 것입니다.",o="줄구룹에서 고대 학카리 장식띠를 구해 가시덤불 골짜기의 요잠바 섬에 있는 천리안 알타빔에게 가져가야 합니다. 잔달라 부족에게 우호적 이상의 평판이어야 합니다."}
+t[8077]={d="잔달라 부족에서 권력의 궁극적 상징은 바로 전투 장비일세. 악령술사의 로브는 고급 룬무늬 옷감과 파괴적인 힘이 담긴 모조를 한 옷감을 융합시켜 만든 것으로, 이 로브의 외관을 보는 자들의 정신은 공포로 가득 찬다고 하네... 특히 악령술사가 마침내 제압하게 되는 악마들은 더욱 그렇지.$B$B줄구룹으로 가서 아주 특수한 마력의 보물을 가져와야 하네. 어려운 일이 되겠지만 성공하면 자네도 확실히 그런 로브를 얻게 될 것이야.",o="줄구룹에서 고대 학카리 조끼를 구해 가시덤불 골짜기의 요잠바 섬에 있는 천리안 알타빔에게 가져가야 합니다. 잔달라 부족에게 매우 우호적 이상의 평판이어야 합니다."}
+t[8078]={d="줄구룹 내에 궁극의 복수가 기다리고 있네. 절대로 학카르가 다시 일어나서는 안 되네. 학카르는 구루바시 제국을 내부에서부터 파괴했고 어떤 제물에도 만족하지 않았지. 이제 트롤족에게 남은 것은 고대 영광의 그림자뿐이며, 그게 학카르 때문인 것을 알고 있네.$B$B자신의 숙명을 받들어 구원자가 되게. 악의 졸개들에게 재앙을 퍼붓게나. 줄구룹은 반드시 잔달라의 복수를 맛봐야만 하네. 복수의 증거로 마력의 보물을 가져오면 구원자의 허리띠를 받게 될 걸세. 진정한 힘을 얻게 되는 거야.$B$B자, 어서 가게나.",o="줄구룹에서 고대 학카리 벨트를 구해 가시덤불 골짜기의 요잠바 섬에 있는 파괴자 진로크에게 가져가야 합니다. 잔달라 부족에게 우호적 이상의 평판이어야 합니다."}
+t[8079]={d="구원자 권력의 상징은 바로 흉갑이라네. 아주 강력한 모조로 제작된 그 흉갑은 우리가 존경하는 자들에게만 주어지지. 바로 잔달라 복수의 상징인 것일세.$B$B구원자가 되는 것은 복수 그 자체가 되는 것을 뜻한다네. 우리가 필요로 하는 마력의 보물을 줄구룹에서 가져오게. 그걸 가져오면 녀석들이 우리에게서 앗아간 모조를 되찾도록 하지. 학카르의 졸개들이 그 대가를 치르도록 만들면 구원자의 흉갑을 상으로 주겠네.$B$B어서 가게. 우리의 복수를 해 주게.",o="줄구룹에서 고대 학카리 조끼를 구해 가시덤불 골짜기의 요잠바 섬에 있는 파괴자 진로크에게 가져가야 합니다. 또한 잔달라 부족에게 매우 우호적 이상의 평판이어야 합니다."}
+t[808]={d="꿈에서 나를 부르는 우리 형 민시나의 목소리를 들었네.$B$B형은 동쪽에 있는 메아리 섬의 흑마법사, 잘라제인에게 잡혀가서 죽고 말았지.$B$B하지만 형은 죽어서도 자유로울 수 없었어. 잘라제인은 형의 영혼에 마법을 걸어 민시나의 해골에 가두어 놓았네. 꿈속에서 난 민시나의 해골을 보았네. 메아리 섬 일대에서 가장 큰 섬에 있는 힘의 마법진에 다른 해골들과 함께 있었어. 해골이 거기에 있는 한, 형의 가혹한 운명은 끝나지 않을 거야.$B$B제발 그 마법진을 찾아 민시나의 해골을 내게 가져다주게.$B$B부디 형을 자유롭게 해 줘!",o="메아리 섬에 있는 힘의 마법진에서 민시나의 해골을 찾아와야 합니다. 센진 마을에 있는 장로 가드린에게 민시나의 해골을 가져가야 합니다."}
+t[8080]={d="전쟁은 병사들과 싸워야 한다, 어떤 병사라도 말할 것이다.  빈약한 장비나 배고픈 상태에서 싸운 전투는 시작도 하기 전에 졌다고 합니다!$B$B그래서 아라시 분지가 중요합니다.  분지에는 필수 자원을 보유하고 있는 주요 지역이 있습니다.  금속, 무기, 식량, 목재 등 모든 것이 필요하며 그곳에서 모든 것을 얻을 수 있습니다.$B$B내가 당신에게 원하는 것은 $N입니다.  아라시 분지로 들어가 적보다 더 많은 기지를 확보하여 전투에서 승리하고 명예 훈장을 가지고 내게 돌아오십시오.",o="아라시 분지의 전투를 승리로 이끌고 아라시 보급품 상자를 구해 임시 주둔지에 있는 하사관 매클리어에게 가져가야 합니다."}
+t[8081]={d="전쟁은 병사들과 싸워야 한다, 어떤 병사라도 말할 것이다.  빈약한 장비나 배고픈 상태에서 싸운 전투는 시작도 하기 전에 졌다고 합니다!$B$B그래서 아라시 분지가 중요합니다.  분지에는 필수 자원을 보유하고 있는 주요 지역이 있습니다.  금속, 무기, 식량, 목재 등 모든 것이 필요하며 그곳에서 모든 것을 얻을 수 있습니다.$B$B내가 당신에게 원하는 것은 $N입니다.  아라시 분지로 들어가 적보다 더 많은 기지를 확보하여 전투에서 승리하고 자원 상자를 가지고 나에게 돌아오십시오.",o="Arathi Basin 전투에서 승리하고 Arathi Resource Crate를 받아 Refuge Pointe에 있는 Sergeant Maclear에게 반환하십시오."}
+t[809]={d="불타는 군단이 패한 최후의 대전쟁 이후, 나는 오크 사회 내에서 마력이 불러온 타락과 부정을 연구해 왔네. 자네가 가져온 이글거리는 목걸이를 통해 그동안 걱정해왔던 것이 사실이었음을 확인했지.$B$B이 목걸이는 악마의 씨앗이라고 하는 마력의 물건을 중심으로 결성된 불타는칼날단 이교도 집단의 것이야. 그 씨앗은 반드시 파괴되어야만 하네! 불모의 땅, 공포의 안개봉우리 꼭대기에 있지.$B$B여기서 서쪽으로 가면 불모의 땅 경계 부근에 전초 기지가 보일 거야. 그곳에서 내 조수인 아크젤로스를 만나 보게. 앞으로 당신이 할 일을 알려줄 게야.",o="불모의 땅에 있는 아크젤로스와 대화하십시오."}
+t[81]={d="드란에게 가져갈 리플을 술통에 안전하게 잘 담았는지, 또 그 사람이 부탁했던 병도 몇 개 따로 챙겨 뒀는지 한번 더 확인했소. 드란을 좋아해서 한 일은 아니오. 소중한 리플이 흔들리면 맛이 없어지니까... 감사는 접어 두시오.$B$B자, 오그리마의 고물상에 있는 드란 드로퍼스에게 이 술통을 가져다주시오. 그리고 부탁이니, 내 대신 말톤에게 안부 좀 전해 주시오. 좋은 술을 준비해두었으니 술친구가 생각나면 언제든 주저 말고 찾아오라고 말이오.",o="오그리마에 있는 드란 드로퍼스에게 술통을 가져가야 합니다."}
+t[810]={d="You would do well to learn how dangerous this land can be, $c.$B$BThe wildlife here can teach us such things... if we are wise and observant.$B$BThe scorpids are a perfect example of survival in Durotar. If you are to survive, it would be wise to take on some of their characteristics as your own. Their hardened carapaces can protect you from the harshness of the sun, or even a deadly weapon.$B$BBring me 6 Small Scorpid Carapaces from the Clattering Scorpids, $N, and I shall see about rewarding you justly.",o="Bring 6 Small Scorpid Carapaces to Kor'ghan in Sen'jin Village."}
+t[8105]={d="아라시 분지에서는 자원과 영토를 놓고 전투를 벌이고 있소. 우리 부대에 필요한 보급품을 대려면 그곳 거점을 반드시 확보해야 하오. 아라시 분지 기지에서 멀리 떨어진 거점들을 공격하는 임무를 맡기겠소이다.$B$B적이 점령하고 있는 금광, 제재소, 대장간, 그리고 농장을 공격하시오. 적의 깃발을 찾아서 모두 뽑아 버리는 거요!$B$B네 곳의 깃발을 모두 뽑은 다음 돌아와 보고하시오.",o="금광, 제재소, 대장간, 그리고 농장을 공격한 후 임시 주둔지에 있는 야전사령관 오슬라이트에게 돌아가십시오."}
+t[811]={d="One of the other traits of the scorpids is their fierce loyalty. They will protect one another if they are in danger--you've probably already seen this behavior in your first scorpid hunt.$B$BYou would do well to heed that lesson and adapt it for yourself: we are stronger as one; we are weak when we are divided into many.$B$BBring me 8 Large Scorpid Carapaces from the Armored Scorpids and I shall reward you for learning this wisdom.",o="Bring 8 Large Scorpid Carapaces to Kor'ghan in Sen'jin Village."}
+t[8114]={d="$N, 아라시 분지의 전투에서 펼친 놀라운 위업으로 당신은 큰 명예를 얻었소. 스스로 훌륭한 $C임을 입증해 보였고, 우리가 결코 무릎 꿇지 않을 거란 사실을 똑똑히 가르쳐 주었소!$B$B이번에는 좀 어려운 임무를 맡겼으면 하는데... 아라시 분지에 있는 거점을 적어도 네 곳 확보해 주시오. 그럴 수만 있다면 자원을 얻을 수 있을 뿐만 아니라 호드 놈들에게 우리 힘이 더 세다는 걸 보여줄 수 있을 것이오!$B$B어서 가시오, $N. 행운이 함께하기를!",o="아라시 분지로 가서 거점 네 곳을 점령한 후 임시 주둔지에 있는 야전사령관 오슬라이트에게 돌아가십시오."}
+t[8115]={d="$N, 자원을 놓고 싸우는 아라시 분지의 전투는 진정 치열하지 않소? 아라소르 연맹은 당신의 눈부신 활약을 절실히 필요로 하고 있소.$B$B임무를 하나 더 맡아 주시오.$B$B우리는 아라시 분지에서 포세이큰 파멸단의 세력을 무력화하기 위한 맹공격을 계획하고 있소. 전장의 모든 전략적 요충지에서 놈들을 몰아내야만 하오!$B$B쉽진 않겠지만 이 일을 할 수 있는 자가 있다면 바로 당신일 거요.",o="아라시 분지에서 동시에 다섯 곳의 거점을 점령하는 임무를 완수한 다음 임시 주둔지에 있는 야전사령관 오슬라이트에게 돌아가십시오."}
+t[812]={d="마침 잘 왔군. 자네에게 급한 부탁이 있네.$B$B난 이 근처에서 맹독전갈 몇 마리와 싸우고 있었는데, 부주의로 그만 한 놈에게 깊이 찔리고 말았어. 당신에게 얘기하고 있는 지금도 몸 속에 독이 퍼져 나가는 게 느껴져. 이런 속도라면 아마 한 시간도 채 견디지 못할 것 같아. 그래서 도움이 필요해.$B$B오그리마에 있는 코간에게 가면 해독약을 만들어 줄 거야.$B$B제발 코간을 빨리 찾으라고. 서둘러 줘. 난 오래 버틸 수 없을 것 같아. 코간은 어둠의 틈이라는 곳에서 찾을 수 있을 거야.",o="오그리마에서 코간을 찾아서 해독약을 받은 다음, 불모의 땅과 인접한 듀로타 변두리에 있는 리나그에게 맹독전갈 해독약을 가져가야 합니다."}
+t[8120]={d="자네도 들었겠지만, 아라소르 연맹이 아라시 분지에 대규모 병력을 파견하고 있다고 한다. 식량과 보급품이 필요한 얼라이언스 바보들이 그곳의 풍부한 자원을 확보하려는 것이지. 놈들에게 아라시 분지는 절대로 다시 인간의 손에 넘어가지 않을 것이라는 걸 가르쳐 줘야 한다!$B$B아라시 분지로 가서 금광, 제재소, 대장간, 마구간을 공격하라. 놈들의 깃발을 끌어내려 그곳이 호드의 것임을 천명하라.$B$B어서 가라, $N... 임무를 완수한 후 돌아와서 보고하도록!",o="아라시 분지의 금광, 제재소, 대장간, 그리고 마구간을 공격한 다음 해머폴에 있는 죽음경비대장 드와이어에게 돌아가십시오."}
+t[8121]={d="$N, 아라시 분지의 치열한 전투에서 펼친 자네의 활약상은 이미 많은 이의 귀에 들어갔다. 이번 임무도 훌륭히 완수할 것이라 믿네.$B$B이제 아라소르 연맹 놈들에게 본때를 보여 줄 때가 왔어. 아라시 분지에서 놈들의 세력은 미미하고 곧 모든 걸 잃게 되리란 사실을 똑똑히 가르쳐 줘야 해. 아라시 분지의 전략적 요충지 네 곳을 동시에 점령하는 임무를 맡아줘.$B$B$N, 성공하면 파멸단으로부터 큰 인정과 존경을 받게 될 거야.",o="아라시 분지로 가서 네 곳의 거점을 동시에 확보하는 임무를 완수한 다음 해머폴에 있는 죽음의경비대장 드와이어에게 돌아가십시오."}
+t[8122]={d="워낙 전황이 어지러워서 확실치는 않지만, 첩보원의 보고에 의하면 아라소르 연맹의 결의가 약해진 것 같다는군. 이 틈을 이용해 놈들에게 일격을 가해야 한다! 아라시 분지로 돌아가서 전면전을 시작하라. 놈들을 모조리 처치하고 다섯 곳의 전략 요충지를 모두 점령하라! 적의 최전방 병력을 처참히 쓸어서 앞으로 자네의 잔혹함에 치를 떨게 하도록!$B$B어서 가서 파멸단의 위대한 승리를 이루라!",o="아라시 분지로 가서 다섯 곳의 거점을 동시에 확보하는 임무를 완수한 다음 해머폴에 있는 죽음의경비대장 드와이어에게 돌아가십시오."}
+t[8123]={d="아라소르 연맹은 아라시를 되찾기 위해 비용을 아끼지 않고 있습니다.  그들과 얼라이언스의 모든 종족은 이제 이 머나먼 지역으로 흘러들어 피난처 포인트에서 거점을 확장하려고 합니다.  우리는 그들을 막아야 합니다. 그들을 막는 가장 좋은 방법은 보급품을 가져가는 것입니다.$B$B당신이 우리를 도울 수 있습니다, $N.  풍부한 광산, 비옥한 땅, 숙련된 장인으로 유명한 아라시 분지로 들어갑니다.  가능한 모든 기지를 점령하고 통제하고, 전투에서 승리하고, 획득한 명예 훈장을 가지고 나에게 돌아오십시오.",o="아라시 분지 전투를 승리로 이끌고 아라시 보급품 상자를 구해 해머폴에 있는 죽음의추적자 몰티스에게 가져가야 합니다."}
+t[8124]={d="아라소르 연맹은 아라시를 되찾기 위해 비용을 아끼지 않고 있습니다.  그들과 얼라이언스의 모든 종족은 이제 이 머나먼 지역으로 흘러들어 피난처 포인트에서 거점을 확장하려고 합니다.  우리는 그들을 막아야 합니다. 그들을 막는 가장 좋은 방법은 보급품을 가져가는 것입니다.$B$B당신이 우리를 도울 수 있습니다, $N.  풍부한 광산, 비옥한 땅, 숙련된 장인으로 유명한 아라시 분지로 들어갑니다.  가능한 모든 기지를 점령하고 통제하고, 전투에서 승리하고, 얻은 자원을 가지고 나에게 돌아오십시오.",o="아라시 분지 전투에서 승리하고 아라시 자원 상자를 얻어 해머폴에 있는 죽음추적자 모티스에게 가져가십시오."}
+t[813]={d="맹독전갈은 듀로타에 서식하는 가장 위험한 전갈 중 하나지. 해독약 없이 놈들을 사냥하러 나간 것 자체가 리나그의 잘못이지만, 지금 그를 탓해 봤자 아무 소용없는 일이고...$B$B오그리마 입구 근처에서 맹독전갈 독주머니 몇 개를 구해오면 내가 해독약을 만들어 주도록 하지.$B$B서둘러 움직이라고. 호드의 일원이 도움을 필요로 하고 있으니.",o="오그리마에 있는 코간에게 맹독전갈 독주머니 4개를 가져가야 합니다."}
+t[814]={d="Cook and clean--that's all I do!$B$BYou want to eat, you get me some more meat! I don't have all day to hunt and prepare food for all these louses. You got to learn to pull your own weight around here if you wanna be treated equal.$B$BGet me some Chunks of Boar Meat if you want to make yourself useful... or you don't want to starve to death.",o="Bring 10 Chunks of Boar Meat to Cook Torka in Razor Hill."}
+t[8149]={d="우리는 아제로스의 추수절 기간 동안 우리를 대신해 희생을 감수한 영웅들에게 감사를 표하고 있습니다. 그러한 영웅 중엔 최후의 희생까지 마다하지 않은 경우도 있답니다. 얼라이언스에서 인정하는 영웅들은 많이 있지만, 빛의 수호자 우서 경의 일화만큼 비극적인 건 없지요.$B$B우서 경께 경의를 표할 수 있도록 우리를 도와 서부 역병지대에 있는 그분의 무덤으로 이 공물을 가져가 주십시오. 그분의 석상에 공물을 바친 다음 내게 돌아오십시오. 저는 추수절이 끝날 때까지만 이곳에 머무를 예정이니, 어서 우서 경께 공물을 바치고 돌아와 주시기 바랍니다.",o="서부 역병지대에 있는 우서 경의 무덤으로 가서 그의 석상에 우서의 공물을 사용한 후, 추수절이 끝나기 전에 아이언포지 외곽에 있는 와그너 해머스트라이크에게 돌아가야 합니다."}
+t[815]={d="이런! 아침 식사 준비를 깜빡 잊을 뻔했군.$B$B어서 가서 붉은발톱랩터 알을 몇 개 구해 오게. 내일 식사 준비를 하려면 적어도 3개는 필요하단 말이야.$B$B붉은발톱랩터는 안 그래도 사납지만, 특히 알을 보호하기 위해서라면 죽음을 불사하기도 하지. 그리고 알을 땅속 깊이 숨겨 두기도 한다네. 하지만 센진 마을에서 남동쪽에 있는 메아리 섬으로 가면 곳곳에서 놈들을 쉽게 찾을 수 있을 거야.",o="칼바위 언덕에 있는 요리사 토르카에게 붉은발톱랩터 알 3개를 가져가야 합니다."}
+t[8150]={d="우리는 아제로스의 추수절 기간에 우리를 대신해 희생을 감수한 영웅들에게 감사를 표하고 있소. 이러한 영웅 중엔 최후의 희생까지 마다하지 않은 일도 있지. 호드에서 인정하는 영웅들은 많이 있지만, 그롬 헬스크림님만큼 힘과 희생의 모범을 보인 자는 없소이다.$B$B그롬님께 경의를 표할 수 있도록 잿빛 골짜기의 악마벼락 협곡에 있는 그분의 기념비로 이 공물을 가져가 주시오. 기념비 아래쪽에 이 공물을 바친 다음 내게 돌아오시오. 나는 추수절이 끝날 때까지만 이곳에 머무를 예정이니, 시간 낭비하지 말고 어서 그롬에게 공물을 바치고 오도록 하시오.",o="잿빛 골짜기의 악마벼락 협곡에 있는 그롬 헬스크림의 기념비로 가서 기념비 아래쪽에 그롬의 공물을 사용한 후, 추수절이 끝나기 전에 오그리마 바깥에 있는 야브니르 나샤크에게 돌아가야 합니다."}
+t[8151]={d="아즈샤라의 오그틴크가 당신과 같은 노련한 사냥꾼을 모집했습니다.  그는 세나리온 의회를 돕기 위해 부족을 떠난 펄볼그 사냥꾼입니다.  그의 가르침은 그의 기술을 공유하는 다른 사람들의 지혜를 풍부하게 하고 균형을 유지하도록 안내하기 위한 것입니다.  그와 대화하는 것이 좋을 것입니다.$b$b오그틴크는 엘다라스 폐허에서 북동쪽에 있는 아즈샤라의 절벽 꼭대기에 있습니다.",o="아즈샤라에 있는 오그틴크와 대화해야 합니다."}
+t[8152]={o="희망의 빛 예배당으로 이동한 후, 이전에 발견한 물에 젖은 단서에 관해 수소문해야 합니다."}
+t[8153]={d="순록은 아제로스에서 가장 강력한 뿔을 가지고 있지. 이 뿔은 자신을 공격하는 자를 들이받거나 종종 상대방의 몸에 상처를 입히는 등 순록이 자기 방어를 위해 사용하곤 한다. 완전한 순록 뿔은 최고의 자신감을 지닌 짐승의 영혼을 나타내는 것이야.$B$B네가 그런 뿔을 지니고 있으면 그와 똑같은 자신감이 생길 것이다. 덩치큰 이끼발굽순록을 잡아 완전한 순록 뿔을 구해 내게 가져오게.",o="아즈샤라에 있는 엘다라스 폐허의 북동쪽 절벽 꼭대기에 있는 오그틴크에게 완전한 순록 뿔 한 쌍을 가져가야 합니다."}
+t[8154]={d="전쟁은 병사들과 싸워야 한다, 어떤 병사라도 말할 것이다.  빈약한 장비나 배고픈 상태에서 싸운 전투는 시작도 하기 전에 졌다고 합니다!$B$B그래서 아라시 분지가 중요합니다.  분지에는 필수 자원을 보유하고 있는 주요 지역이 있습니다.  금속, 무기, 식량, 목재 등 모든 것이 필요하며 그곳에서 모든 것을 얻을 수 있습니다.$B$B내가 당신에게 원하는 것은 $N입니다.  아라시 분지로 들어가 적보다 더 많은 기지를 확보하여 전투에서 승리하고 명예 훈장을 가지고 내게 돌아오십시오.",o="아라시 분지의 전투를 승리로 이끌고 아라시 보급품 상자를 구해 임시 주둔지에 있는 하사관 매클리어에게 가져가야 합니다."}
+t[8155]={d="전쟁은 병사들과 싸워야 한다, 어떤 병사라도 말할 것이다.  빈약한 장비나 배고픈 상태에서 싸운 전투는 시작도 하기 전에 졌다고 합니다!$B$B그래서 아라시 분지가 중요합니다.  분지에는 필수 자원을 보유하고 있는 주요 지역이 있습니다.  금속, 무기, 식량, 목재 등 모든 것이 필요하며 그곳에서 모든 것을 얻을 수 있습니다.$B$B내가 당신에게 원하는 것은 $N입니다.  아라시 분지로 들어가 적보다 더 많은 기지를 확보하여 전투에서 승리하고 명예 훈장을 가지고 내게 돌아오십시오.",o="아라시 분지의 전투를 승리로 이끌고 아라시 보급품 상자를 가지고 임시 주둔지에 있는 하사관 매클리어에게 돌아가야 합니다."}
+t[8156]={d="전쟁은 병사들과 싸워야 한다, 어떤 병사라도 말할 것이다.  빈약한 장비나 배고픈 상태에서 싸운 전투는 시작도 하기 전에 졌다고 합니다!$B$B그래서 아라시 분지가 중요합니다.  분지에는 필수 자원을 보유하고 있는 주요 지역이 있습니다.  금속, 무기, 식량, 목재 등 모든 것이 필요하며 그곳에서 모든 것을 얻을 수 있습니다.$B$B내가 당신에게 원하는 것은 $N입니다.  아라시 분지로 들어가 적보다 더 많은 기지를 확보하여 전투에서 승리하고 명예 훈장을 가지고 내게 돌아오십시오.",o="아라시 분지의 전투를 승리로 이끌고 아라시 보급품 상자를 구해 임시 주둔지에 있는 하사관 매클리어에게 가져가야 합니다."}
+t[8157]={d="전쟁은 병사들과 싸워야 한다, 어떤 병사라도 말할 것이다.  빈약한 장비나 배고픈 상태에서 싸운 전투는 시작도 하기 전에 졌다고 합니다!$B$B그래서 아라시 분지가 중요합니다.  분지에는 필수 자원을 보유하고 있는 주요 지역이 있습니다.  금속, 무기, 식량, 목재 등 모든 것이 필요하며 그곳에서 모든 것을 얻을 수 있습니다.$B$B내가 당신에게 원하는 것은 $N입니다.  아라시 분지로 들어가 적보다 더 많은 기지를 확보하여 전투에서 승리하고 자원 상자를 가지고 나에게 돌아오십시오.",o="Arathi Basin 전투에서 승리하고 Arathi Resource Crate를 받아 Refuge Pointe에 있는 Sergeant Maclear에게 반환하십시오."}
+t[8158]={d="전쟁은 병사들과 싸워야 한다, 어떤 병사라도 말할 것이다.  빈약한 장비나 배고픈 상태에서 싸운 전투는 시작도 하기 전에 졌다고 합니다!$B$B그래서 아라시 분지가 중요합니다.  분지에는 필수 자원을 보유하고 있는 주요 지역이 있습니다.  금속, 무기, 식량, 목재 등 모든 것이 필요하며 그곳에서 모든 것을 얻을 수 있습니다.$B$B내가 당신에게 원하는 것은 $N입니다.  아라시 분지로 들어가 적보다 더 많은 기지를 확보하여 전투에서 승리하고 자원 상자를 가지고 나에게 돌아오십시오.",o="Arathi Basin 전투에서 승리하고 Arathi Resource Crate를 받아 Refuge Pointe에 있는 Sergeant Maclear에게 반환하십시오."}
+t[8159]={d="전쟁은 병사들과 싸워야 한다, 어떤 병사라도 말할 것이다.  빈약한 장비나 배고픈 상태에서 싸운 전투는 시작도 하기 전에 졌다고 합니다!$B$B그래서 아라시 분지가 중요합니다.  분지에는 필수 자원을 보유하고 있는 주요 지역이 있습니다.  금속, 무기, 식량, 목재 등 모든 것이 필요하며 그곳에서 모든 것을 얻을 수 있습니다.$B$B내가 당신에게 원하는 것은 $N입니다.  아라시 분지로 들어가 적보다 더 많은 기지를 확보하여 전투에서 승리하고 자원 상자를 가지고 나에게 돌아오십시오.",o="Arathi Basin 전투에서 승리하고 Arathi Resource Crate를 받아 Refuge Pointe에 있는 Sergeant Maclear에게 반환하십시오."}
+t[816]={d="제발, 제발 저를 도와 주세요. 내 아들 크론이 며칠 전 사냥을 나가서 아직 돌아오지 않고 있어요. 크론은 불모의 땅 서쪽의 분노의 강으로 악어 사냥을 떠났어요. 제발 아무 일도 없어야 할 텐데...$B$B강한 아이지만 겁도 없고 고집도 세서 늘 문제랍니다.$B$B악어는 힘도 세고 포악하다고 그렇게도 주의를 줬건만... 원래 거친 아이라서 제 말은 잘 듣지 않는다니까요.$B$B그 아이의 흔적이라도 찾아다 주세요. 분노의 강 강둑에 있는 악어를 다 죽여서라도...",o="칼바위 언덕의 북서쪽 농장에 있는 미샤 토크렌에게 크론의 흔적을 가져가야 합니다."}
+t[8160]={d="아라소르 연맹은 아라시를 되찾기 위해 비용을 아끼지 않고 있습니다.  그들과 얼라이언스의 모든 종족은 이제 이 머나먼 지역으로 흘러들어 피난처 포인트에서 거점을 확장하려고 합니다.  우리는 그들을 막아야 합니다. 그들을 막는 가장 좋은 방법은 보급품을 가져가는 것입니다.$B$B당신이 우리를 도울 수 있습니다, $N.  풍부한 광산, 비옥한 땅, 숙련된 장인으로 유명한 아라시 분지로 들어갑니다.  가능한 모든 기지를 점령하고 통제하고, 전투에서 승리하고, 획득한 명예 훈장을 가지고 나에게 돌아오십시오.",o="아라시 분지 전투를 승리로 이끌고 아라시 보급품 상자를 구해 해머폴에 있는 죽음의추적자 몰티스에게 가져가야 합니다."}
+t[8161]={d="아라소르 연맹은 아라시를 되찾기 위해 비용을 아끼지 않고 있습니다.  그들과 얼라이언스의 모든 종족은 이제 이 머나먼 지역으로 흘러들어 피난처 포인트에서 거점을 확장하려고 합니다.  우리는 그들을 막아야 합니다. 그들을 막는 가장 좋은 방법은 보급품을 가져가는 것입니다.$B$B당신이 우리를 도울 수 있습니다, $N.  풍부한 광산, 비옥한 땅, 숙련된 장인으로 유명한 아라시 분지로 들어갑니다.  가능한 모든 기지를 점령하고 통제하고, 전투에서 승리하고, 획득한 명예 훈장을 가지고 나에게 돌아오십시오.",o="아라시 분지 전투를 승리로 이끌고 아라시 보급품 상자를 구해 해머폴에 있는 죽음의추적자 몰티스에게 가져가야 합니다."}
+t[8162]={d="아라소르 연맹은 아라시를 되찾기 위해 비용을 아끼지 않고 있습니다.  그들과 얼라이언스의 모든 종족은 이제 이 머나먼 지역으로 흘러들어 피난처 포인트에서 거점을 확장하려고 합니다.  우리는 그들을 막아야 합니다. 그들을 막는 가장 좋은 방법은 보급품을 가져가는 것입니다.$B$B당신이 우리를 도울 수 있습니다, $N.  풍부한 광산, 비옥한 땅, 숙련된 장인으로 유명한 아라시 분지로 들어갑니다.  가능한 모든 기지를 점령하고 통제하고, 전투에서 승리하고, 획득한 명예 훈장을 가지고 나에게 돌아오십시오.",o="아라시 분지 전투를 승리로 이끌고 아라시 보급품 상자를 구해 해머폴에 있는 죽음의추적자 몰티스에게 가져가야 합니다."}
+t[8163]={d="아라소르 연맹은 아라시를 되찾기 위해 비용을 아끼지 않고 있습니다.  그들과 얼라이언스의 모든 종족은 이제 이 머나먼 지역으로 흘러들어 피난처 포인트에서 거점을 확장하려고 합니다.  우리는 그들을 막아야 합니다. 그들을 막는 가장 좋은 방법은 보급품을 가져가는 것입니다.$B$B당신이 우리를 도울 수 있습니다, $N.  풍부한 광산, 비옥한 땅, 숙련된 장인으로 유명한 아라시 분지로 들어갑니다.  가능한 모든 기지를 점령하고 통제하고, 전투에서 승리하고, 얻은 자원을 가지고 나에게 돌아오십시오.",o="아라시 분지 전투에서 승리하고 아라시 자원 상자를 얻어 해머폴에 있는 죽음추적자 모티스에게 가져가십시오."}
+t[8164]={d="아라소르 연맹은 아라시를 되찾기 위해 비용을 아끼지 않고 있습니다.  그들과 얼라이언스의 모든 종족은 이제 이 머나먼 지역으로 흘러들어 피난처 포인트에서 거점을 확장하려고 합니다.  우리는 그들을 막아야 합니다. 그들을 막는 가장 좋은 방법은 보급품을 가져가는 것입니다.$B$B당신이 우리를 도울 수 있습니다, $N.  풍부한 광산, 비옥한 땅, 숙련된 장인으로 유명한 아라시 분지로 들어갑니다.  가능한 모든 기지를 점령하고 통제하고, 전투에서 승리하고, 얻은 자원을 가지고 나에게 돌아오십시오.",o="아라시 분지 전투에서 승리하고 아라시 자원 상자를 얻어 해머폴에 있는 죽음추적자 모티스에게 가져가십시오."}
+t[8165]={d="아라소르 연맹은 아라시를 되찾기 위해 비용을 아끼지 않고 있습니다.  그들과 얼라이언스의 모든 종족은 이제 이 머나먼 지역으로 흘러들어 피난처 포인트에서 거점을 확장하려고 합니다.  우리는 그들을 막아야 합니다. 그들을 막는 가장 좋은 방법은 보급품을 가져가는 것입니다.$B$B당신이 우리를 도울 수 있습니다, $N.  풍부한 광산, 비옥한 땅, 숙련된 장인으로 유명한 아라시 분지로 들어갑니다.  가능한 모든 기지를 점령하고 통제하고, 전투에서 승리하고, 얻은 자원을 가지고 나에게 돌아오십시오.",o="아라시 분지 전투에서 승리하고 아라시 자원 상자를 얻어 해머폴에 있는 죽음추적자 모티스에게 가져가십시오."}
+t[8166]={d="$N, 아라시 분지에서는 자원과 영토를 놓고 전투를 벌이고 있소. 우리 부대에 필요한 보급품을 대려면 그곳 거점을 반드시 확보해야 하오. 아라시 분지 기지에서 멀리 떨어진 거점들을 공격하는 임무를 맡기겠소이다.$B$B적이 점령하고 있는 금광, 제재소, 대장간, 그리고 농장을 공격하시오. 적의 깃발을 찾아서 모두 뽑아 버리는 거요!$B$B네 곳의 깃발을 모두 뽑은 다음 돌아와 보고하시오.",o="금광, 제재소, 대장간, 그리고 농장을 공격한 후 임시 주둔지에 있는 야전사령관 오슬라이트에게 돌아가십시오."}
+t[8167]={d="$N, 아라시 분지에서는 자원과 영토를 놓고 전투를 벌이고 있소. 우리 부대에 필요한 보급품을 대려면 그곳 거점을 반드시 확보해야 하오. 아라시 분지 기지에서 멀리 떨어진 거점들을 공격하는 임무를 맡기겠소이다.$B$B적이 점령하고 있는 금광, 제재소, 대장간, 그리고 농장을 공격하시오. 적의 깃발을 찾아서 모두 뽑아 버리는 거요!$B$B네 곳의 깃발을 모두 뽑은 다음 돌아와 보고하시오.",o="금광, 제재소, 대장간, 그리고 농장을 공격한 후 임시 주둔지에 있는 야전사령관 오슬라이트에게 돌아가십시오."}
+t[8168]={d="아라시 분지에서는 자원과 영토를 놓고 전투를 벌이고 있소. 우리 부대에 필요한 보급품을 대려면 그곳 거점을 반드시 확보해야 하오. 아라시 분지 기지에서 멀리 떨어진 거점들을 공격하는 임무를 맡기겠소이다.$B$B적이 점령하고 있는 금광, 제재소, 대장간, 그리고 농장을 공격하시오. 적의 깃발을 찾아서 모두 뽑아 버리는 거요!$B$B네 곳의 깃발을 모두 뽑은 다음 돌아와 보고하시오.",o="금광, 제재소, 대장간, 그리고 농장을 공격한 후 임시 주둔지에 있는 야전사령관 오슬라이트에게 돌아가십시오."}
+t[8169]={d="자네도 들었겠지만, 아라소르 연맹이 아라시 분지에 대규모 병력을 파견하고 있다고 한다. 식량과 보급품이 필요한 얼라이언스 바보들이 그곳의 풍부한 자원을 확보하려는 것이지. 놈들에게 아라시 분지는 절대로 다시 인간의 손에 넘어가지 않을 것이라는 걸 가르쳐 줘야 한다!$B$B아라시 분지로 가서 금광, 제재소, 대장간, 마구간을 공격하라. 놈들의 깃발을 끌어내려 그곳이 호드의 것임을 천명하라.$B$B어서 가라, $N... 임무를 완수한 후 돌아와서 보고하도록!",o="아라시 분지의 금광, 제재소, 대장간, 그리고 마<name>간을 공격한 다음 해머폴에 있는 죽음경비대장 드와이어에게 돌아가십시오."}
+t[817]={d="우리가 사용하는 가죽의 상당 수는 듀로타 호랑이에게서 얻고 있소. 모포, 갑옷, 천막... 정말 쓰임새가 다양하지. 그게 바로 우리가 이 짐승을 사냥함과 동시에 보호하는 이유라오.$B$B말하자면, 지금이 놈들의 머릿수를 좀 추려내야 할 시기라는 거요. 주민의 수가 늘면서 비축해둔 가죽의 양보다 수요가 많아지기 시작했기 때문이지. 좀 더 사냥해 질 좋은 가죽을 준비해 놓는 수밖에 없소.$B$B당신이 듀로타 호랑이 가죽 4필을 가져다주면 보상을 해 주도록 하지. 호랑이는 남쪽에 있는 섬에서 찾을 수 있소.",o="센진 마을에 있는 벨린 팡에게 듀로타 호랑이 가죽 4필을 가져가야 합니다."}
+t[8170]={d="자네도 들었겠지만, 아라소르 연맹이 아라시 분지에 대규모 병력을 파견하고 있다고 한다. 식량과 보급품이 필요한 얼라이언스 바보들이 그곳의 풍부한 자원을 확보하려는 것이지. 놈들에게 아라시 분지는 절대로 다시 인간의 손에 넘어가지 않을 것이라는 걸 가르쳐 줘야 한다!$B$B아라시 분지로 가서 금광, 제재소, 대장간, 마구간을 공격하라. 놈들의 깃발을 끌어내려 그곳이 호드의 것임을 천명하라.$B$B어서 가라, $N... 임무를 완수한 후 돌아와서 보고하도록!",o="아라시 분지의 금광, 제재소, 대장간, 그리고 마구간을 공격한 다음 해머폴에 있는 죽음경비대장 드와이어에게 돌아가십시오."}
+t[8171]={d="자네도 들었겠지만, 아라소르 연맹이 아라시 분지에 대규모 병력을 파견하고 있다고 한다. 식량과 보급품이 필요한 얼라이언스 바보들이 그곳의 풍부한 자원을 확보하려는 것이지. 놈들에게 아라시 분지는 절대로 다시 인간의 손에 넘어가지 않을 것이라는 걸 가르쳐 줘야 한다!$B$B아라시 분지로 가서 금광, 제재소, 대장간, 마구간을 공격하라. 놈들의 깃발을 끌어내려 그곳이 호드의 것임을 천명하라.$B$B어서 가라, $N... 임무를 완수한 후 돌아와서 보고하도록!",o="아라시 분지의 금광, 제재소, 대장간, 그리고 마구간을 공격한 다음 해머폴에 있는 죽음경비대장 드와이어에게 돌아가십시오."}
+t[81762]={o="스톰윈드 빛의 대성당에서 성기사 캐서린과 대화해야 합니다."}
+t[81764]={o="테라모어로 이동한 후 정체불명의 상인을 찾아야 합니다."}
+t[81765]={o="엘릭과 대화하여 자세한 정보를 알아내야 합니다."}
+t[81766]={o="서신을 스톰윈드 빛의 대성당에 있는 성기사 캐서린에게 전달해야 합니다."}
+t[81790]={o="그레고리의 쪽지에 적힌 단서를 활용해 의식에 필요한 마법 재료가 어디에 있는지 알아내야 합니다. 동료의 도움이 필요할 것입니다."}
+t[818]={d="눈이 많이 나빠지긴 했지만 완전히 안 보이는 건 아니야. 그래도 예전과 달리 먼 곳을 보려면 연금술을 이용해 마법의 힘을 자주 빌려야 하지. 그래도 수습생은 받아들이지 않았네. 수습생이 되기를 자청한 이들 중에 그만한 자격이 되는 트롤이나 오크는 없었거든.$B$B물론 자네도 나라면 충분한 자격이 있다고 생각하겠지.$B$B그래서 말인데 내가 몇 가지 필요한 게 있다네. 자네가 좀 구해다 줄 텐가?$B$B온전한 마크루라의 눈과 붉은톱니게 점액이 필요하다네. 마크루라나 붉은톱니게는 바닷가에서 찾을 수 있을 거야. 그럼 또 보게 되길...",o="센진 마을에 있는 장로 보르날에게 온전한 마크루라의 눈 4개와 붉은톱니게 점액 8병을 가져가야 합니다."}
+t[8181]={d="모쉬아루 서판을 철저히 조사해 봤는데, 나쁜 소식일세. 학카르는 자네가 녀석을 사로잡는 데 쓴 바로 그 알을 통해서 그의 진정한 모습, 즉 신의 모습으로 다시 태어날 수 있다네. 예킨야는 그 알이 학카르를 가두기 위한 것이라고 했지만, 그게 아니라 학카르를 환생시키기 위한 거였어! 그 트롤 녀석이 자네를 속인 걸세!$B$B예킨야를 찾아가 그 알을 달라고 하게나. 학카르의 환생을 막기에 너무 늦지 않았기를 빌라고!",o="예킨야와 대화해야 합니다."}
+t[8182]={d="음, 우리가 가장 염려하던 대로 되어 버렸네. 전설에 의하면 영혼의 약탈자는 절대 권력을 거머쥐고 악과 공포로 고대 트롤 사회를 지배했다고 하네. 지금 그를 멈추지 못하면 이번에는 아제로스 전역을 지배하게 될지도 모르네!$B$B이 어둠의 물결을 막는 데 도움을 줄 수 있을 만한 잔달라 부족 트롤 사절단이 있는데, 그들은 줄쿤다의 폐허 서쪽, 가시덤불 골짜기 해안에서 떨어져 있는 요잠바 섬에서 야영하고 있네. 그들의 지도자인 몰소르와 얘기해 보게. 그리고 그가 학카르를 물리칠 방법을 알고 있기를 빌어 보자고.",o="가시덤불 골짜기에 있는 몰소르와 대화해야 합니다."}
+t[8183]={d="학카르의 심장 안에서 타오르는 열기가 느껴집니다. 영혼의 약탈자 학카르를 물리치긴 했지만, 그 힘의 핵은 아직도 이 저주 받은 기관 속에 남아 있습니다.",o="요잠바 섬에 있는 몰소르에게 학카르의 심장을 가져가야 합니다."}
+t[8184]={o="이 물건들을 가져오시면 강력한 마법을 만들어 드리겠습니다!"}
+t[8185]={o="이 물건들을 가져오시면 강력한 마법을 만들어 드리겠습니다!"}
+t[8186]={o="이 물건들을 가져오시면 강력한 마법을 만들어 드리겠습니다!"}
+t[8187]={o="이 물건들을 가져오시면 강력한 마법을 만들어 드리겠습니다!"}
+t[8188]={o="이 물건들을 가져오시면 강력한 마법을 만들어 드리겠습니다!"}
+t[8189]={o="이 물건들을 가져오시면 강력한 마법을 만들어 드리겠습니다!"}
+t[819]={d="맥주통의 한쪽 귀퉁이에 붙여진 꼬리표에는 다음과 같은 문구가 적혀 있습니다.$B$B\"첸 스톰스타우트-$B$B원기를 북돋아 언제나 활기차게!\"",o="첸의 빈 술통에 대해 아는 이를 찾아야 합니다."}
+t[8190]={o="이 물건들을 가져오시면 강력한 마법을 만들어 드리겠습니다!"}
+t[81900]={o="저주받은 땅의 야수에 관해 박식한 전문가를 찾아야 합니다."}
+t[8191]={o="이 물건들을 가져오시면 강력한 마법을 만들어 드리겠습니다!"}
+t[81917]={o="불지옥 사슬 5개를 저주받은 땅에 있는 혈법사 린노어에게 가져가야 합니다."}
+t[81919]={o="해방된 칼레팩투스의 지옥 마력 혈액을 저주받은 땅에 있는 혈법사 린노어에게 가져가야 합니다."}
+t[8192]={o="이 물건들을 가져오시면 강력한 마법을 만들어 드리겠습니다!"}
+t[81924]={o="페랄라스, 아즈샤라, 동부 내륙지의 수호자 영혼에게 스스로를 증명한 후 페랄라스에 있는 티리시우스에게 가야 합니다."}
+t[82]={d="그럼, 그간 들어온 보고에 대해서 얘기해 주겠소. 녀석들이 한때 맹독의 둥지가 있던 물 웅덩이에서 물을 모조리 빨아먹고 있다고 하오. 또... 다른 건 아무것도 아는 게 없소.$B$B그러니... 먼저 녀석들에 대해 좀 더 자세히 파악하는 것이 급선무요! 맹독의 둥지로 가서 그 생물들의 신체 기관을 좀 갖다주시오. 센티파르 기관 5개를 구해 연금술사 페슬저그에게 조사를 부탁하시오. 그 친구라면 분명 녀석들의 정체를 알아낼 수 있을 거요!",o="맹독의 둥지에서 센티파르 곤충 기관 5개를 구해 가젯잔에 있는 연금술사 페슬저그에게 가져가야 합니다."}
+t[8201]={d="사실일세. 학카르는 이제 줄구룹에 살면서 우리 신들의 힘을 뒤집어쓰고 있어. 이에 매혹된 대사제들이 우리가 섬기는 가장 신성한 신들의 힘을 학카르에게 쏟아붓고 있다네. 학카르는 곧 아제로스의 그 누구보다도 큰 힘을 지니게 될 걸세! 그를 멈추어야만 해!$B$B이 신성한 굴레를 가져가서 우리 신들의 힘을 학카르에게 집중시키고 있는 대사제들의 머리카락을 묶어 오게.$B$B이 일을 마치거든 다시 내게 오게나.",o="역술사의 머리카락 5개를 신성한 굴레에 묶은 후, 요잠바 섬에 있는 엑잘에게 구루바시 부족 머리카락으로된 전리품을 가져가야 합니다."}
+t[82062]={o="튼튼한 나그네와 대화해야 합니다."}
+t[82084]={o="사서가 요청한 마법책 재료를 찾아 수집해야 합니다."}
+t[821]={d="첸의 이름을 딴 이 걸작품을 한번 맛보겠소? 스톰스타우트 맥주는 독한 술이오. 내 스승께서 첸의 양조 방법을 배워 내게 전수하셨지. 이 술을 만들려면 당신이 몇 가지를 준비해야 하는데, 그 정도 수고쯤은 할 만한 가치가 충분히 있는 술이오.$B$B사바나 사자 어금니 5개, 초원타조 신장 5개, 그리고 천둥도마뱀의 뿔 1개를 구해다 주시오. 불모의 땅 전역에 거주하는 동물들에게서 이 재료들을 찾을 수 있을 거요.",o="톱니항에 있는 양조업자 드론에게 사바나 사자 어금니 5개, 초원타조 신장 5개와 천둥도마뱀의 뿔 1개를 가져가야 합니다."}
+t[822]={d="스톰스타우트 맥주 맛 어떻소? 정말 일품이지 않소이까?$B$B첸의 또 다른 양조법도 배운 적이 있는데, 구미가 당기지 않소? 만드는 데 그리 오래 걸리지도 않고 당신의 여행 길에 아마 도움이 될 거요.$B$B폭풍도마뱀의 번개 분출선 5개, 거대한 천둥매의 천둥매 타액 분비선 1개, 그리고 저 불모의 땅 코도 간 1개를 가져다주시오.$B$B아까도 말했지만, 정말 훌륭한 술이 나올 거요. 내가 전에 얘기했던 그 트로그 에일 맥주라오.",o="톱니항에 있는 양조업자 드론에게 번개 분출선 5개, 천둥매 타액 분비선 1개, 코도 간 1개를 가져가야 합니다."}
+t[8227]={d="이리저리 흩어져 있는 미끼와 낚시 도구들 사이에 돌돌 말아 놓은 비단 줄자가 있습니다. 줄자에 붙어 있는 꼬리표에 다음과 같이 쓰여 있습니다.$B$B\"내트 페이글, 먼지진흙 습지대.\"",o="먼지진흙 습지대에 있는 내트 페이글에게 내트의 줄자를 돌려줘야 합니다."}
+t[823]={d="우리 센진 마을에도 나름대로 문제가 있다네. 자네의 도움에 감사하네. 하지만 자네가 가져온 불타는칼날단 소식은 모두에게 나쁜 소식이 될 거야.$B$B칼바위 언덕에 주둔하는 오르그닐 소울스카라는 오크가 있는데 불타는칼날단과 같은 악의 무리로부터 듀로타를 지키는 임무를 맡고 있네! 오르그닐에게 가서 시험의 골짜기에서 온 소식과 함께 우리가 곤경에 처했다고 얘기해주게. 아마 소식을 기다리고 있을 거야.$B$B칼바위 언덕은 북쪽에 있네.",o="칼바위 언덕에 있는 오르그닐 소울스카와 대화하십시오."}
+t[8231]={d="폭풍히드라는 이곳 아즈샤라에서만 서식하는 수륙 양생의 짐승으로, 강하고 회복력이 대단한 녀석이지.$B$B폭풍히드라의 단단하고 반짝이는 비늘은 바로 사냥꾼의 힘을 그대로 반영하는 것이다.$B$B아즈샤라의 해안을 따라 서식하는 폭풍히드라를 추적해 사냥하고 녀석들의 비늘을 내게 가져와라.",o="아즈샤라에 엘다라스 폐허의 북동쪽 절벽 꼭대기에 있는 오그틴크에게 폭풍히드라 비늘 6개를 가져가야 합니다."}
+t[8232]={d="이제 나는 녹색 비룡인 몰파즈를 처치하고 그 이빨을 내게 가져오는 위험한 사냥을 부탁할 것이다. 몰파즈는 슬픔의 늪에 있는 아탈학카르 신전의 깊은 곳에서 살고 있다.$B$B그 비룡은 여럿이서 힘을 합쳐 상대해야 할 적이니, 녀석을 처치하고자 하는 다른 이들을 찾아보도록 해라.$B$B그 비룡의 이빨은 사냥꾼이 다른 동료들과 함께 노력하여 알아내게 되는 힘을 상징하는 것이다. 그걸 내개 가져오면 많은 것을 알게 될 것이야.",o="아즈샤라에 엘다라스 폐허의 북동쪽 절벽 꼭대기에 있는 오그틴크에게 몰파즈의 이빨을 가져가야 합니다."}
+t[8233]={d="조라크 라벤홀트 경이 자네가 와주기를 청하고 있소. 라벤홀트 경이 처한 문제는 비밀이어서 내가 더 이상 얘기해 줄 수가 없소이다.$b$b라벤홀트 장원은 힐스브래드 구릉지에 있는 던홀드 요새의 북서쪽 산에 있는 오솔길을 따라가면 찾을 수 있을 것이오. 자, 어서 가보시오.",o="라벤홀트 장원에 있는 조라크 라벤홀트 경과 대화해야 합니다."}
+t[8234]={d="하지만 우선 해야 할 일이 있소. 내가 잃어버렸다는 물건은 작은 파란색 가방인데, 그 안에는 내 개인적인 물건들이 들어 있소이다.$B$B그 도적들은 이미 죽었으니 그 녀석들 뒤를 좇느라 애쓰진 않아도 되오. 우리가 알고 있는 건 그 바보 녀석들이 가방을 열지 못하자, 아즈샤라의 어떤 나무구렁일족 주술사에게 성스러운 유물이라며 팔아 버렸다는 것이라오.$B$B아즈샤라로 가서 교묘한 계략이나 무력을 이용해 그 주술사에게서 가방을 되찾아 오시오. 첫번째 방법을 권장하오. 가방을 손에 넣거든 아즈샤라에 있는 대마법사 실렘에게 가져가시오.",o="아즈샤라에 있는 나무구렁일족 주술사에게서 봉인된 하늘색 자루를 되찾은 후, 그 가방을 아즈샤라에 있는 대마법사 실렘에게 가져가야 합니다."}
+t[8235]={d="라벤홀트 경이 우리 둘 모두의 도움을 원하는군. 이 가방에 걸려 있는 마법을 제거하고 싶은 것이야.$B$B유감스럽게도, 최근에 마법 무효화에 관한 책 몇 권을 빼앗겼는데, 야만인들이 파괴해 버리고 말았다네. 그 책의 잔해들은 여전히 내게 아주 소중한 것일세.$B$B암호화된 페이지를 충분하게 가져오면 내가 다시 합칠 수 있다네. 숲수액괴물들은 뭐든 집어 먹는 습성이 있으니 그 녀석들을 처치하는 게 제일 나을 게야. 녀석들은 아즈샤라 북동부에 있을 테니 그리로 가 보게나.",o="아즈샤라에 있는 대마법사 실렘에게 암호화 된 페이지 10개를 가져가야 합니다."}
+t[8236]={d="It will take some time to decipher the fragments and remove the enchantment.  When I am complete, I'll deliver the bag to Lord Ravenholdt personally.$b$bThere is still the matter of the key, said to be held by a green drake known as Morphaz.  The drake has made its home deep in the Temple of Atal'Hakkar, the entrance to which lies in the Swamp of Sorrows.$b$bGather your friends and venture to his lair.  Lord Ravenholdt will await your return with the key.",o="조라크 라벤홀트 경에게 하늘색 열쇠를 가져가야 합니다."}
+t[824]={d="속세의 고리회는 자연의 원소를 연구, 보존하는 데 헌신하는 주술사 단체라네. 그들은 정신 나간 고대 신이나 전설, 구전에 관해서라면 대부분의 학자가 아는 것보다 훨씬 더 많은 내용을... 잊어 버렸지.$B$B자네는 운이 좋은 편이군. 내가 이곳 잿빛 골짜기에 사는 속세의 고리회 일원을 하나 알고 있으니까 말일세. 조람 해안에 있는 조람가르 전초기지로 가서 제네우 생크리에게 자네가 찾은 걸 보여 주게. 그 구슬의 중요성을 알아낼 자는 제네우 밖에 없을 테니까.",o="잿빛 골짜기의 조람가르 전초기지에 있는 제네우 생크리에게 더럽혀진 물구슬을 가져가야 합니다."}
+t[8240]={d="여러 가지 학카리 장신구를 파괴하는 것은 우리에게 대단히 중요한 일일세. 얼마나 중요한지 우리 부족이 아닌 외부인이 스스로 이 일을 해준다면 환영할 정도라네!$B$B줄구룹에서 찾은 장신구 중 아무것이나 잔자의 제단으로 가져가서 파괴하도록 하게. 이번만 우리 부족의 명예 징표 하나를 추가로 더 주도록 하지. 이건 자네가 평소에 받는 것보다 훨씬 더 많은 것일세.$B$B잔자의 축복을 직접 느껴 보게!",o="줄구룹에서 찾은 학카리 장신구 중 아무거나 가져와 요잠바 섬에 있는 잔자의 제단에서 파괴한 후, 제단 근처에 있는 빈차샤와 대화해야 합니다."}
+t[825]={d="우리의 유능한 정찰병의 보고에 의하면 프라우드무어 함대의 잔해가 타이라가드 요새 바로 동쪽 듀로타 해안에 남아 있다고 하네.$b$b인간과 동맹을 맺고 있는 노움이라 알려진 작고 비열한 종족이 기계에 대한 뛰어난 지식을 보유하고 있다는 것은 너무나 유명하지. 적을 알고 나를 알면 백전백승이라 하지 않나. 적을 잘 파악해서 그들이 보유한 신기술을 역으로 활용할 수만 있다면 크게 도움이 될 거야.$b$b난파선으로 가서 얼라이언스가 사용하는 도구를 찾아오도록.",o="칼바위 언덕의 가르톡이 해안에 있는 난파선에서 노움 공구 3개를 찾아 달라고 지시했습니다."}
+t[8250]={d="대마법사 실렘이 최근 당신과 같이 경험이 풍부한 자를 찾고 있었소이다.$b$b그를 찾을 생각이라면 아즈샤라로 가면 될 것이오. 그의 탑은 절벽 꼭대기에 있고 그리로 올라갈 수 있는 방법은 대마법사의 거만한 하인이 시전하는 순간이동으로만 가능하오이다.$b$b사나스는 대마법사의 탑 아래 야영지를 꾸리고 있지. 그를 찾으려면 아즈샤라의 큰 길로 가서 엘다라스 폐허의 입구에 갈림길로 가면 되오. 그곳에서 절벽이 나올때까지 쭉 북쪽으로 가시오.",o="대마법사 실렘을 만나기 위한 허가를 얻기 위해 사나스 림요를 찾아야 합니다."}
+t[8251]={d="아즈샤라의 블러드 엘프들은 자신들이 구한 마법 물건을 분쇄하는 방법을 고안해냈다네. 그들이 만드는 반짝이는 가루는 보통 마력 추출 주문으로 얻을 수 있는 재료와는 달라.$B$B그 티끌을 좀 사오라고 수습생을 보냈더니 녀석들이 그 아일 바로 죽여 버렸지 뭔가. 그 대가를 치르게 해야 하네.$B$B얘기는 이 정도만 하고, 이제 북부 아즈샤라에 있는 블러드 엘프들을 찾아가게. 좀 더 설득력 있는 방법을 써서 그 반짝이는 가루를 얻어 오게나.",o="대마법사 실렘에게 반짝이는 가루 10개를 가져가야 합니다."}
+t[8252]={d="자네 주위를 둘러보게나. 원한의꼬리일족은 아즈샤라의 폐허와 해변을 무참히 침략했네. 최근에 이 비열한 녀석들은 지금까지 아즈샤라에서만 볼 수 있는 희귀한 재료를 알아볼 수 있을 만큼 주변 지리를 익혀왔지.$B$B그 희귀한 재료란 마력 깃든 산호를 말하는 걸세. 뭔가 알 수 없는 이유로 녀석들이 거기에 끌리고 있어. 이 산호가 만에 조금밖에 남아있지 않지만 내 연구에 아주 중요한 재료라네. 원한의꼬리일족 세이렌에게서 마력 깃든 산호를 빼앗아 오게나.",o="대마법사 실렘에게 마력 깃든 산호 6개를 가져가야 합니다."}
+t[8253]={d="아탈라이의 가라앉은 사원 깊은 곳에는 몰파즈라는 이름을 가진 녹색 비룡이 산다네.$B$B오래 전, 녀석은 날 습격해서 내 수습생을 통째로 삼켜버렸다네. 수습생을 잃어본 적이야 전에도 있었지만 그 견습생은 특히나 크고 질 좋은 신비의 결정을 갖고 있었다네.$B$B자네의 강한 친구들을 이끌고 사원으로 쳐들어가게. 몰파즈를 쓰러뜨리고 그 영생의 뱃속에서 신비의 결정을 꺼내 오게나.",o="몰파즈에게서 신비의 결정을 되찾아 대마법사 실렘에게 가져가야 합니다."}
+t[8254]={d="하늘은 스스로 돕는 자를 돕는다고 하던가요... 방법은 중요하지 않아요. 이유가 더 중요한 법이지요.$B$B지금 세나리온 의회에서 도움의 손길을 절실하게 필요로 하고 있습니다. 오그틴크를 찾아가 보십시오. 아즈샤라의 엘다라스 폐허에서 북동쪽에 있는 절벽 꼭대기로 가세요.",o="아즈샤라에서 오그틴크를 찾아야 합니다."}
+t[8255]={d="아즈샤라에 사는 덩치큰 이끼발굽순록은 한때 악령의 숲에서 살았었지. 그 고결한 짐승은 선천적으로 질병이나 독에 대한 저항력이 강해서 그곳의 오염에도 영향 받지 않았지. 하지만 선조에게 대대로 물려 받은 분별력을 가지고 있던 이 짐승들은 오염된 그 지역을 떠나기로 선택했다네.$B$B슬픈 일이지만 부탁하네. 그 짐승들에게서 건강한 순록의 분비샘을 4개만 구해 오게. 악령의 숲을 치유하는 데 쓸 회복의 비약을 만들 거니까.",o="건강한 순록의 분비샘 4개를 찾아 아즈샤라의 오그틴크에게 가져가야 합니다. 오그틴크는 엘다라스 폐허의 북동쪽 절벽 꼭대기에 있습니다."}
+t[8256]={d="이 원기회복 연고의 경우 간단한 공식을 사용해야 합니다. 한 부분은 독이고 두 부분은 치료입니다.  하나의 치료법을 얻었으니 이제 독을 모아야 합니다.$b$b엘다라스의 폐허를 배회하는 잔존하는 명가와 같은 강력한 언데드는 때때로 악이 너무 주입되어 병약한 녹색 점액으로 합쳐집니다.  살아 있는 자에게는 이 물질을 불사의 영액이라고 합니다.$b$b이 사악한 원소의 힘 때문에 나는 단 하나의 영액만 필요로 합니다.",o="아즈샤라의 오그틴크에게 불사의 영액을 가져다주어야 합니다. 오그틴크는 엘다라스 폐허 북동쪽 절벽 꼭대기에 있습니다."}
+t[8257]={d="Now the last part, the second cure.$b$bThe green drake Morphaz is known to be immune to all forms of poison and disease -- many druids died to bring us this information.  There is no doubt his blood is potent for our needs.$b$bA courier from the Cenarion Circle will take the parts you have already collected while you gather the last.  Summon your allies and seek out the drake's lair in the sunken temple of Atal'Hakkar.  Bring his blood to Greta Mosshoof in Felwood.",o="아탈학카르 신전에서 몰파즈를 처치하고 그의 피를 악령의 숲에 있는 그레타 모스후프에게 가져다주어야 합니다. 가라앉은 신전의 입구는 슬픔의 늪에 있습니다."}
+t[8258]={d="Death Knight Darkreaver lords over the Great Ossuary in the Scholomance.  He threatens to twist the spirit realm to do his own bidding, and he must be stopped!  This is where the scryer you helped make comes into play.$B$BUse the divination scryer in the heart of the Great Ossuary's basement to call forth Darkreaver's spirit minions.  Defeat the spirits and the death knight himself will appear.  $N, bring me his head!  Only his demise will reverse the damage done to the spirit realm!",o="스칼로맨스 대형 납골당 지하실 가운데에 예언의 탐지기를 놓으십시오. 그러면 영혼들이 나타날 것입니다. 모두 물리치면 죽음의 기사 다크리버가 나타납니다. 그를 쓰러뜨리십시오. 오그리마 지혜의 골짜기에 있는 사고른 크레스트스트라이더에게 다크리버가 죽었다는 증거로 그의 머리카락을 가져가야 합니다."}
+t[826]={d="의술사 잘라제인은 동쪽의 메아리 섬에 살고 있네. 그 섬들은 바로 우리의 고향이지.$B$B거기에서 그는 육지로 트롤들을 보내 우리 주민들에게 마법을 걸어 노예로 삼기 위해 납치해 가고 있네.$B$B놈을 막아야 하네.$B$B잘라제인과 이젠 그의 앞잡이가 된 검은창 부족 트롤들을 처치하게. 그리고 악의 지배가 끝났음을 확인할 수 있도록 그 증거를 가져오게.",o="잘라제인을 처치해야 합니다. 부두교 트롤 8명과 주술에 걸린 트롤 8명을 처치해야 합니다. 가드린에게 잘라제인의 머리카락을 가져가야 합니다."}
+t[8266]={d="전쟁노래 협곡에서 정상에 오르는 것이 때때로 어려울 수 있다는 것을 이해합니다.  그래도 승리를 거두지 못하더라도 우리를 위한 당신의 노력은 중요합니다.$B$B전쟁노래 협곡의 시련 중 하나를 완료하고 승리를 거두지 못하더라도 여전히 희생의 리본을 받게 됩니다.  센티넬이 우리 대신 행동한 것에 대한 보상을 받을 수 있도록 가져오세요... 이번에는 이기지 못하더라도.",o="희생의 리본을 센티넬 파송에게 가져가면 센티넬이 우리 대신 행동한 것에 대한 보상을 받을 수 있습니다."}
+t[8267]={d="I understand that it can be difficult at times to come out on top in Warsong Gulch. Still, your effort on our behalf - even when victory is not achieved - is important.$B$BShould you complete one of the trials inside Warsong Gulch and not achieve victory, you will still receive a Ribbons of Sacrifice. Bring it to me so that the Outriders may reward you for acting on our behalf... even if you weren't able to win this time.",o="Outriders가 우리를 대신하여 행동한 것에 대한 보상을 받을 수 있도록 희생의 리본을 Shatterskull 선장에게 가져가십시오."}
+t[8268]={o="Outriders가 우리를 대신하여 행동한 것에 대한 보상을 받을 수 있도록 희생의 리본을 Shatterskull 선장에게 가져가십시오."}
+t[8269]={d="전쟁노래 협곡에서 정상에 오르는 것이 때때로 어려울 수 있다는 것을 이해합니다.  그래도 승리를 거두지 못하더라도 우리를 위한 당신의 노력은 중요합니다.$B$B전쟁노래 협곡의 시련 중 하나를 완료하고 승리를 거두지 못하더라도 여전히 희생의 리본을 받게 됩니다.  센티넬이 우리 대신 행동한 것에 대한 보상을 받을 수 있도록 가져오세요... 이번에는 이기지 못하더라도.",o="희생의 리본을 센티넬 파송에게 가져가면 센티넬이 우리 대신 행동한 것에 대한 보상을 받을 수 있습니다."}
+t[827]={d="불타는칼날단은 오그리마 동쪽에 있는 해골 바위굴이라는 동굴에서 출몰하고 있소. 놈들은 그 동굴 안에서 고약한 의식을 거행하며, 이글거리는 목걸이로 자신들의 살을 태우고 있지.$B$B내 생각으론 놈들이 착용한 이글거리는 목걸이가 마력의 열쇠인 것 같소. 하지만 그 이글거리는 목걸이를 수집해서 직접 연구해 보기 전까지는 단정할 수 없겠지.$B$B해골 바위굴로 가서 숭배자들을 처치하고 이글거리는 목걸이를 모아 오시오. 그러면 놈들의 비밀을 밝혀내는데 큰 도움이 될 거요.",o="해골 바위굴에 있는 숭배자들을 처치하고 이글거리는 목걸이를 모아야 합니다. 야영지에 있는 마르고즈에게 수집한 목걸이를 가져가야 합니다."}
+t[8274]={d="Got some time to spare?  Kill me some Murlocs and I'll give you something shiny!",o="Kill 5 Murlocs and come back to the test character."}
+t[8275]={d="얼라이언스의 영웅들이여, 잠시 주목해 주십시오! 그 동안 우리는 실리시드라는 위협적인 존재를 너무도 오랫동안 그대로 방치해 두었습니다. 우리의 적에 의해 자유를 되찾은 녀석들은 대대적인 세력 확장을 위해 꾸준히 준비해 왔습니다.$B$B지금 실리더스에서는 세나리온 의회의 군대가 저 흉측한 생물과 맞서 싸울 용사들을 모집하고 있습니다. 여기 모이신 용감한 모험가들도 동참해 주시기 바랍니다!$B$B너무 늦기 전에 서두르십시오! 아제로스를 지킬 수 있도록 도와주십시오! 실리더스로 가 세나리온 요새에 있는 바람소환사 프라우드혼을 찾아가면 임무를 알려줄 것입니다!",o="실리더스의 세나리온 요새에 있는 바람소환사 프라우드혼과 대화해야 합니다."}
+t[8276]={d="호드의 용사들은 들으시오! 오랜 시간 방치해 뒀던 존재들이 큰 위협이 되어 다가오고 있습니다. 아제로스에서 실리시드 곤충 집 근처의 땅이 진동하는 것으로 보아 녀석들이 대규모로 이동하는 것 같습니다. 이는 세력 확장을 위한 준비 과정이라고 할 수 있습니다.$B$B지금 실리더스에서는 세나리온 의회의 군대가 실리시드와 맞서 싸울 용사들을 모집하고 있습니다. 너무 늦기 전에 서두르십시오! 더 이상 놈들이 우리의 땅을 더럽히게 놔둘 수는 없습니다!$B$B용감한 투사들은 세나리온 요새에 있는 바람소환사 프라우드혼을 찾아가십시오! 실리시드를 무찌릅시다!",o="실리더스의 세나리온 요새에 있는 바람소환사 프라우드혼과 대화해야 합니다."}
+t[8277]={d="안녕하세요, 저는 비틱스 픽클스프라그라고 합니다. 제 사촌 노글은 세나리온 요새의 연금술사들에게 희귀한 약초를 팔아 생계를 꾸리고 있답니다. 지금은 그 일도 못 하고 있지만요... 어쨌든 마지막으로 약초를 캐러 나갔다가 돌아왔을 때 노글은 독에 중독되어 있었어요.$B$B가까스로 독이 퍼지는 속도를 늦추기는 했지만 완전히 해독하려면 중독시킨 놈의 독액 샘플이 있어야 한답니다.$B$B노글이 북쪽에서 돌아왔으니까 돌꼬리전갈 아니면 모래그물 바위거미의 독에 중독된 게 틀림없어요. 녀석들의 독침과 송곳니를 가져다주시면 해독약을 만들 수 있을 거예요. 좀 도와주시겠어요?",o="실리더스에서 돌꼬리전갈 독침 8개와 모래그물 바위거미 송곳니 8개를 모은 후, 세나리온 요새에 있는 비틱스 픽클스프라그에게 돌아가야 합니다."}
+t[8278]={d="이런! 어쩌죠? 해독약이 효과가 없어요. 노글은 멀리 남쪽에서 독성이 더 강한 생물에게 물린 게 분명해요.$B$B그리로 가서 샘플을 좀 더 가져다주실 수 있나요? 다행히 녀석들은 독성이 더 강하기 때문에 지난번만큼 많은 샘플이 필요하지는 않아요. 하지만 남쪽 지역에는 독성을 가진 생물의 종류가 더 많기 때문에 지난번보다 더 다양한 종류의 견본을 가져와야 해요.",o="실리더스에서 돌꼬리집게전갈 독침 3개, 돌꼬리채찍전갈 독침 3개, 긴다리 바위거미 송곳니 3개를 모은 후, 세나리온 요새에 있는 비틱스 픽클스프라그에게 돌아가야 합니다."}
+t[8279]={d="황혼의망치단은 탈영한 자를 절대 그냥 두지 않습니다. 그들은 지금까지 날 짐승 사냥하듯 추적해 왔습니다! 그러니 당연히 그들의 적은 나의 친구입니다!$B$B이 서판을 해독하려면 황혼의망치단 서기관이 비밀문서를 해독할 때 사용하던 황혼의 사전이 필요합니다. 얼마나 중요한 책이면 세 개의 장으로 나누어 각각 다른 곳에 보관하겠습니까? 황혼의 사전은 황혼의 문지기라는 자들이 가지고 있습니다. 황혼의망치단 야영지에 가면 그들을 찾을 수 있을 겁니다.",o="실리더스에 있는 은둔자 오르텔에게 황혼의 사전 1,2,3 장을 가져가야 합니다."}
+t[828]={d="우리 주술사 마르고즈가 불타는칼날단의 음모에 대한 새로운 사실을 하나 알고 있네. 그가 오그리마 외곽의 산 속에 있는 해골 바위굴에 대해 알려 주었지. 그곳에는 수많은 불타는칼날단 이교도들이 숨어 있다고 하네.$B$B해골 바위굴로 가기 전에 마르고즈를 만나 얘기해 보도록 하게. 그는 현명한 자이니까 분명 도움이 될만한 조언을 얻을 수 있을거야.$B$B지금 북쪽에 있는 모래바람 협곡과 해안가 사이에서 야영을 하고 있네.$B$B그의 조언을 따르게, 하지만 그가 뭐라고 하든 자네가 그 숭배자 놈들을 처치해야 한다는 사실은 변함이 없네!",o="마르고즈와 대화하십시오."}
+t[8280]={d="세나리온 요새는 전략적으로 가장 중요한 곳입니다. 여기만 사수할 수 있다면 틀림없이 실리시드를 제압할 수 있습니다. 그러기 위해서는 보급로를 확보해야 합니다.$B$B수송 마차를 위협하는 가장 큰 적은 실리시드가 아니라 사막의 벌레들입니다. 오늘 아침에도 여명초를 싣고 오던 대규모 수송단이 작살미늘벌레 떼에게 습격당하는 일이 있었습니다. 안전한 보급로를 확보할 수 있도록 작살미늘벌레를 해치워 주셨으면 합니다.",o="실리더스의 세나리온 요새에 있는 바람소환사 프라우드혼이 작살미늘벌레 15마리를 처치해 달라고 부탁했습니다."}
+t[8281]={d="도와주신 덕분에 지금까지는 잘 버티고 있지만 아직 보급로가 완전히 안전하다고 보기는 어렵습니다. 작살미늘벌레가 사라지고 나면 남쪽으로부터 작살미늘벌레의 사촌쯤 돼 보이는 덩치가 좀 더 큰 망치미늘벌레가 북쪽으로 이동해 올 게 뻔합니다.$B$B이를 막으려면 꽤 많은 수의 망치미늘벌레와 싸워야 하겠지만 보급로가 위협받는 것을 보고만 있을 수는 없으니 다시 한번 도와주시기 바랍니다.",o="실리더스의 세나리온 요새에 있는 바람소환사 프라우드혼이 망치미늘벌레 20마리를 처치해 달라고 부탁했습니다."}
+t[8282]={d="여기가 어디죠? 제 가방은 어디 있죠? *숨을 헐떡이며* 이런, 그 죽음의 갈고리라는 거대한 전갈에게 쫓기는 동안 잃어버린 게 분명해요. 전 그 때 돌꼬리채찍전갈의 둥지로 도망쳤죠.$B$B잃어버린 가방 안에는 각종 희귀한 재료들이 들어 있어요. 그게 없으면 저와 비틱스는 세나리온 요새에서 필요로 하는 약을 만들 수가 없어요. 제가 아직 몸이 회복되지 않아 직접 갈 수가 없으니 제 대신 가방을 찾아 주실 수는 없을까요?$B$B제가 죽음의 갈고리와 마주쳤던 곳은 남쪽 산자락에 있는 브론즈비어드 야영지 뒤쪽이었습니다.",o="실리더스의 남부 산맥에서 노글의 자루를 찾아 세나리온 요새에 있는 노글에게 가져가야 합니다."}
+t[8283]={d="난폭한 전갈인 죽음의 갈고리가 실리시드를 피해 남부 산맥 지역으로 이동했다. 죽음의 갈고리의 출현으로 인해 남부 지역에서의 정찰과 탐험 활동이 크게 위협받고 있는 상황이다. 죽음의 갈고리를 해치우는 자에게는 큰 보상이 기다리고 있다. 죽음의 갈고리를 해치운 자는 세나리온 요새 감시탑 꼭대기에 있는 경비대장인 비쉬 코주스를 찾아가면 보상을 받을 수 있을 것이다.",o="경비대장 비쉬 코주스에게 죽음의 갈고리 집게발을 가져가야 합니다."}
+t[8284]={d="한 때 이곳의 북서쪽에는 황혼의망치단 이교도의 대규모 야영지가 있었습니다. 지금은 온통 정령들로 가득하고, 여기저기 흩어져 있는 장작과 천막만이 야영지가 있었음을 알려주고 있지만 말입니다...$B$B그곳에서 서판 조각을 몇 개 발견하기는 했지만 그 수가 너무 적어 아무리 맞춰 봐도 소용이 없답니다. 나머지 조각들을 찾아 주실 수 있을까요? 그렇게만 되면 이곳 실리더스에서 황혼의망치단에 대한 실마리를 찾게 될 겁니다.",o="실리더스의 세나리온 요새에 있는 지질학자 락스베인이 황혼의 서판 조각 8개를 모아 달라고 부탁했습니다."}
+t[8285]={d="오르텔이라는 황혼의망치단원이 탈영해 마파람 마을 남쪽 산맥에서 은둔 생활을 한다는 소문이 있습니다. 그의 도움을 받는다면 서판을 해독할 수 있을 것 같습니다.$B$B이 복원한 서판을 가지고 오르텔을 찾아가 보세요.",o="실리더스에 있는 은둔자 오르텔에게 복원한 서판을 가져다줘야 합니다."}
+t[8286]={d="저의 주인께서 도착하셨을 때 저는 죽음을 눈앞에 두고 있었습니다. 그분은 만신창이가 된 제 몸에 단 한 번의 숨결을 불어넣고 상처가 치료될 때까지 오랜 세월을 기다리셨습니다.$B$B\"그대가 원한다면 영생을 누릴 것이다.\"라는 그분의 말씀에 저는 감시자가 되기로 했습니다.$B$B이제 저 사막으로 눈을 돌려야 합니다. 두 번째 전쟁이 눈앞으로 다가왔습니다. 가서 청동 용혈족의 안식처를 찾아야 합니다. 시간의 동굴로 가서 저의 주인께서 돌아오셨는지 확인해 주실 수 있겠습니까? 제가 나설 때가 되었는지 확인해야만 합니다.",o="타나리스에 있는 시간의 동굴로 가서 노즈도르무 혈족인 아나크로노스를 찾아야 합니다."}
+t[8287]={d="아, 여기 있군요. 이건 정말 유용한 정보인데... 세나리온 의회의 군대가 실리더스에 도착한다는 내용을 봤습니다! 황혼의망치단을 쫓아내려는 것이겠죠? 아마 큰 도움이 될 겁니다.$B$B이 양피지를 지휘관 마랄리스에게 가져다주세요. 그렇게만 해 준다면 황혼의망치단을 저지하고 난 그들로부터 벗어날 수 있을 겁니다!",o="지휘관 마랄리스에게 해독된 서판 탁본을 가져가야 합니다."}
+t[8288]={d="낭비할 시간이 없습니다! 우리에게는 영웅이 필요합니다! 내가 부탁한 일을 완수하려면 군대가 필요할 것입니다. 하지만 오직 한 명만이 최고가 되어 노즈도르무 후손의 동맹군을 지휘할 수 있습니다.$B$B검은바위의 지배자 소굴에는 무시무시한 존재가 있습니다. 바로 용기대장 래쉬레이어가 네파리안의 내부 성서로 가는 길을 막아선 채 투쟁의 전당을 지키고 있습니다. 이 악랄한 존재를 해치우고 그의 머리를 가져다줄 수 있겠습니까? 이 일을 마치면 그대도 여정을 계속할 수 있을 것입니다.",o="실리더스의 세나리온 요새에 있는 흐르는 모래의 바리스톨스에게 용기대장 래쉬레이어의 머리를 가져가야 합니다."}
+t[829]={d="당신이 가져온 불타는 목걸이는 강력하고 악마적인 도구입니다.  유감스럽게도 그들의 기원을 추측하는 것은 주술사로서의 능력 밖의 일입니다.  그들을 연구하려면 흑마법사가 필요합니다.$B$B네루 파이어블레이드에게 불타는 목걸이를 가져가세요.  그는 숙련된 흑마법사이지만 자신의 힘을 사용하여 악마를 물리친다고 공언하며 오컬트에 대한 그의 연구는 선량하다고 주장합니다.  그것이 사실이든 거짓이든 듀로타의 악마 교단에 맞서는 그의 도움이 필요할 수 있습니다.$B$B오그리마의 그림자 틈에 있는 니루를 찾을 수도 있습니다.",o="오그리마에 있는 네루 파이어블레이드에게 목걸이 견본을 가져가야 합니다."}
+t[8290]={d="Beyond this tunnel you will find a field of strife and turmoil, young $c. The Horde continue to decimate our sacred forest, cutting down the evergreen foliage to power their machines of war.$B$BEnter Warsong Gulch and defend Silverwing Hold. Push back the invading Horde forces!$B$BDo this, and earn a talisman of merit.  Bring me such a talisman, $N, and I shall reward you.",o="전쟁노래 협곡으로 들어가 호드를 무찌르고 전쟁노래 협곡 명예 훈장을 얻어 은빛날개 숲에 있는 파수꾼 파송에게 돌아가야 합니다."}
+t[8291]={d="젊은 $C|1이여;여;, 이 터널 너머에서 그대는 투쟁과 동요의 현장을 경험하게 될 것입니다. 호드는 신성한 숲을 더럽히고 울창한 푸른 나무들을 베어내며 자신들의 전쟁 기계를 가동시키는 동력으로 사용하고 있습니다.$B$B이 길을 따라 전쟁노래 협곡으로 가서 은빛날개 요새를 지켜 주십시오. 침략자인 호드 군대를 이 땅에서 몰아내 주십시오!$B$B호드를 몰아내고 무공 훈장을 얻으십시오. 훈장을 가져오시면 보상을 지급하겠습니다.",o="전쟁노래 협곡으로 들어가 호드를 무찌르고 전쟁노래 협곡 명예 훈장을 얻어 은빛날개 숲에 있는 파수꾼 파송에게 돌아가야 합니다."}
+t[8294]={d="The wilds of the Ashenvale forest will succumb to the might of the Horde, $r. Nothing the Silverwing say or do can stop our sovereign imperative. Kalimdor belongs to the Horde. How dare they attempt to prevent us from harvesting what is rightfully ours!$B$BLet the pride swell in your chest as you cut down their weak attempts at slowing our progress. Destroy the Silverwing Sentinels, and earn a Warsong mark of honor.  Return to me with such a mark, $N, and you will be rewarded.",o="전쟁노래 협곡으로 진입하여 얼라이언스 진영을 무찌르고 전쟁노래 협곡 명예 훈장을 얻으십시오. 몰샨 주둔지에 있는 부대장 쉐터스컬에게 가져가야 합니다."}
+t[8295]={d="The wilds of the Ashenvale forest will succumb to the might of the Horde, $r. Nothing the Silverwing say or do can stop our sovereign imperative. Kalimdor belongs to the Horde. How dare they attempt to prevent us from harvesting what is rightfully ours!$B$BLet the pride swell in your chest as you cut down their weak attempts at slowing our progress. Destroy the Silverwing Sentinels, and earn a Warsong mark of honor.  Return to me with such a mark, $N, and you will be rewarded.",o="전쟁노래 협곡으로 진입하여 얼라이언스 진영을 무찌르고 전쟁노래 협곡 명예 훈장을 얻으십시오. 몰샨 주둔지에 있는 부대장 쉐터스컬에게 가져가야 합니다."}
+t[8297]={d="전쟁은 병사들과 싸워야 한다, 어떤 병사라도 말할 것이다.  빈약한 장비나 배고픈 상태에서 싸운 전투는 시작도 하기 전에 졌다고 합니다!$B$B그래서 아라시 분지가 중요합니다.  분지에는 필수 자원을 보유하고 있는 주요 지역이 있습니다.  금속, 무기, 식량, 목재 등 모든 것이 필요하며 그곳에서 모든 것을 얻을 수 있습니다.$B$B내가 당신에게 원하는 것은 $N입니다.  아라시 분지로 들어가 적보다 더 많은 기지를 확보하여 전투에서 승리하고 명예 훈장을 가지고 내게 돌아오십시오.",o="아라시 분지의 전투를 승리로 이끌고 아라시 보급품 상자를 가지고 임시 주둔지에 있는 하사관 매클리어에게 돌아가야 합니다."}
+t[8298]={d="War must be fought with soldiers, any soldier will tell you. They'll also say that a battle fought with poor gear or on an empty stomach is lost before it starts!$B$BThat is why Arathi Basin is important. There are key areas in the basin that hold essential resources. Metals, weapons, food, lumber - all are needed, and all can be gained there.$B$BThat is what I want from you, $N. Enter Arathi Basin, win the battle by holding more bases than the enemy, and return to me with a crate of resources.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Sergeant Maclear at Refuge Pointe."}
+t[8299]={d="아라소르 연맹은 아라시를 되찾기 위해 비용을 아끼지 않고 있습니다.  그들과 얼라이언스의 모든 종족은 이제 이 머나먼 지역으로 흘러들어 피난처 포인트에서 거점을 확장하려고 합니다.  우리는 그들을 막아야 합니다. 그들을 막는 가장 좋은 방법은 보급품을 가져가는 것입니다.$B$B당신이 우리를 도울 수 있습니다, $N.  풍부한 광산, 비옥한 땅, 숙련된 장인으로 유명한 아라시 분지로 들어갑니다.  가능한 모든 기지를 점령하고 통제하고, 전투에서 승리하고, 획득한 명예 훈장을 가지고 나에게 돌아오십시오.",o="아라시 분지 전투를 승리로 이끌고 아라시 보급품 상자를 구해 해머폴에 있는 죽음의추적자 몰티스에게 가져가야 합니다."}
+t[83]={d="노스샤이어의 데피아즈 패거리는 삼베 복면을 쓰지만 엘윈의 데피아즈 패거리는 좋은 리넨 복면을 쓴답니다. 리넨은 질 좋은 빨간 리넨 셔츠의 재료로 쓰이죠.$B$B붉은 리넨 복면을 가져오시면 그걸 사용해서 멋진 걸 만들어 드릴께요.$B$B엘윈 숲 도처에 데피아즈 패거리의 야영지가 있습니다.",o="동부 벌목지에 있는 사라 팀버레인에게 붉은 리넨 복면 6개를 가져가야 합니다."}
+t[830]={d="낡고 빛 바랜 봉투를 열자 공문서처럼 보이는 문서가 나옵니다. 그 안에는 프라우드무어 함장의 인장이 찍혀 있습니다.$b$b중요한 문서인 것 같아 보입니다. 칼바위 언덕에 있는 사령관 가르톡에게 유용한 정보가 될 것 같습니다.",o="칼바위 언덕에 있는 가르톡에게 함장 프라우드무어의 명령서를 가져가야 합니다."}
+t[8300]={d="The League of Arathor is sparing no expense in their move to retake Arathi. They, and all the races of the Alliance, now stream to this distant region, intent on expanding their hold from Refuge Pointe. We must stop them, and the best means to stop them is to take their supplies.$B$BYou can help us, $N. Enter Arathi Basin, known for its rich mines, fertile land and skilled craftsman. Capture and control every base you can, win the battle, and return to me with the resources you gain.",o="Win the battle for Arathi Basin, get an Arathi Resource Crate, and return it to Deathstalker Mortis at Hammerfall."}
+t[8301]={d="노즈도르무 혈족은 절대 약한 종족을 신뢰하지 않습니다. 그대가 영웅이라는 것을 제가 알고 있다 해도 저의 주인께 다시 한 번 증명해야 할 것입니다.$B$B하이브아쉬, 하이브조라, 하이브레갈에서 실리시드 떼가 극성을 부리며 우리의 생존을 위협하고 있습니다. 그리로 가서 실리시드를 해치우고, 실리시드 등껍질 조각을 가져다줄 수 있겠습니까? 더 이상 들 수 없을 만큼 모으면 제게 돌아오십시오. 그대에게 큰 힘을 실어 드리겠습니다.",o="실리시드 등껍질 조각 200개를 모아 바리스톨스에게 가져가야 합니다."}
+t[8302]={d="신중하게 부관을 선택하십시오. 임무를 마치고 돌아올 때마다 새로운 부관을 한 명씩 선택할 수 있습니다.$B$B이런 말을 하는 이유는 실리시드 등껍질 조각이 더 필요하기 때문입니다. 서두르십시오!",o="실리시드 등껍질 조각 200개를 모아 바리스톨스에게 가져가야 합니다."}
+t[8303]={d="드디어 때가 되었습니다.$B$B많은 사실을 숨긴 것에 대해 사과의 마음을 전합니다. 심지어 우리 주위에도 적들이 너무 많아서 함부로 누설할 수 없었음을 이해해 주시기 바랍니다. 이 마법책을 읽고 마법을 익히시기 바랍니다. 제가 준 지식을 익히고 저의 주인을 찾아가십시오.",o="타나리스의 시간의 동굴에 있는 아나크로노스를 찾아가야 합니다."}
+t[8304]={d="내 아내 여군주 나탈리아가 실종됐소.$B$B사실 몇 주간 이상한 행동을 하더니 사라졌소이다. 주위에 아무도 없는데 그녀 혼자서 중얼거리는 것을 막은 적도 여러 번 있었소. 그녀는 자신은 아무 이상 없으니 연구를 계속하겠다고 고집했었소.$B$B그녀를 마지막으로 본 건 남쪽에 있는 브론즈비어드 야영지로 가는 모습이었소.$B$B내 병사들은 워낙 넓은 지역을 방어하느라 여력이 없소. 그대가 브론즈비어드 야영지로 가서 드워프들에게 그녀의 행방에 대해 알아봐 주시오.",o="실리더스의 세나리온 요새에 있는 지휘관 마랄리스가 브론즈비어드 야영지에 있는 드워프들에게 부인의 행방을 조사해봐 달라고 부탁했습니다. 브론즈비어드 야영지는 세나리온 요새의 남쪽에 있습니다. 정보를 수집한 후 지휘관 마랄리스에게 돌아가야 합니다."}
+t[8305]={d="실리더스의 남쪽 사막에 있는 신성한 관문 근처에는 눈물의 결정이 하나 있다. 이것은 흐르는 모래의 전쟁 동안 우리가 얼마나 많은 피해를 입었는지를 잘 보여 주는 상징이니라. 이 눈물의 결정을 찾아서 과거의 진실을 알아보도록 하라.",o="실리더스에서 눈물의 결정의 위치를 찾아 그 안을 응시하십시오."}
+t[8306]={d="하이브레갈로 가서 나의 사랑하는 여군주 나탈리아가 어떻게 되었는지 알아봐 주겠소? 혼자 하기에는 벅찰 테니 친구들과 같이 가는 게 좋을 것이오. 곤충 집에 들어가기 전에 드워프들에게 가서 조언을 구하는 것도 잊지 마시오. 곤충 집에 살고 있는 실리시드를 해치울 수 있는 방법을 알려줄 것이오.$B$B그리고 그들의 말처럼 그녀가 미친 것이 사실이라면... 그대가 해야 할 일을 하시오.$B$B<고개를 돌리는 지휘관 마랄리스>",o="실리더스의 세나리온 요새에 있는 지휘관 마랄리스가 여군주 나탈리아를 찾아 달라고 했습니다. 수집된 정보에 의하면 남쪽에 있는 하이브레갈에서 여군주 나탈리아 마랄리스를 찾을 수 있을 겁니다. 곤충 집에 들어가기 전에 브론즈비어드 야영지에 있는 드워프들을 찾아가야 합니다. 드워프들이 조언과 함께 다른 일을 줄 것입니다. 마지막으로 마랄리스가 했던 말 '그대가 해야 할 일을 하라.'를 기억해야 합니다."}
+t[8307]={d="사막에 적응해 생활한다는 것은 대단히 어려운 일입니다. 아우버다인의 수풀과 새들이 그리울 때도 있고, 특히 이렇게 건조한 환경에서는 먹을 수 있는 음식이 몇 가지 되지도 않습니다. 약초에 대해 배우려는 중인데 사막에는 또 약초가 별로 없어요.$B$B여기서 서쪽에 있는 황혼의망치단 놈들이 미늘벌레를 식용으로 사냥하는 장면을 목격했습니다. 그런데 미늘벌레 고기는 무척이나 쓰단 말이죠. 대체 어떻게 요리해야 좋은 맛을 낼 수 있는지 도통 모르겠어요. 혹시 놈들의 주둔지로 가서 조리법에 관한 어떤 정보라도 알아내면 제게 가져다주세요.",o="세나리온 요새 서쪽에 있는 황혼의망치단 주둔지로 가서 미늘벌레 고기 조리법에 대한 정보를 알아내야 합니다."}
+t[8308]={d="이 편지를 읽게 될 이에게:$B$B누군가 이 편지를 읽고 있다면 나는 이미 죽었거나 곧 죽게 될 것이네. 말로 설명하기는 어렵지만 어찌됐든 동료 대부분이 사망했다네.$B$B나는 티탄에 대한 정보를 알아냈지. 티탄과 고대 신 간에 큰 싸움이 있었네. 그래, 바로 그 자비로운 고대 신 말이야. 나는 안퀴라즈로 가는 고대 터널을 발견하고 그 안으로 들어갔네.$B$B이 편지를 내가 있던 야영지에 있는 친구에게 전달해 줄 것을 부탁하네. 그리고 내 원숭이에게 먹을것과 마실 것을 충분히 주고 꼭 안아 주었으면 좋겠구먼.$B$B-위대한 탐험가 브란 브론즈비어드$B$B추신. 나이트 엘프를 찬양하는 미친 고대 신을 조심하게.",o="실리더스 남쪽에 있는 브론즈비어드 야영지에 브란 브론즈비어드의 잃어버린 편지를 가져가야 합니다."}
+t[8309]={d="우리가 처음 곤충 집을 공격하고 마랄리스 여군주가 정신이 나간 후로 세 곳의 곤충 집에서 실리시드가 쏟아져 나오고 있네! 활발해진 실리시드의 활동과 그 이상한 수정들을 덮고 있는 상형 문자 사이에 어떤 관계가 있는 것 같네.$B$B세 곳의 곤충 집에 있는 수정들의 탁본이 필요하네. 탁본을 구할 수만 있다면 이 광기의 비밀을 밝혀낼 있을게야.$B$B자네가 이 탁본 도구를 가지고 동료들과 함께 곤충 집으로 가 줄 수 있겠나? 세 곳의 곤충 집에 있는 수정의 탁본을 모두 구하면 다시 돌아오게.",o="실리더스의 브론즈비어드 야영지에 루트거 글립쉐이퍼가 하이브아쉬, 하이브조라, 하이브레갈로 가서 각 곤충 집에 있는 문자가 새겨진 수정의 상형 문자 탁본을 구해 달라고 부탁했습니다. 지질학자의 탁본 도구를 사용하여 고대 상형 문자의 탁본을 만든 후 루트거 글립쉐이퍼에게 돌아가야 합니다."}
+t[831]={d="인간들은 믿을 수 없어. 그 나약한 족속들이 언젠가 우릴 배신할 걸 알면서도 그들과 함께 싸워왔지.$b$b프라우드무어 함장은 죽어서도 속임수를 쓰는군. 그가 죽기 전 비열한 인간들이 그의 계획을 완성시켜 놨네.$b$b그가 죽은 후에도 그의 영향력은 베네딕트와 함께 살아 있는 것 같네. 그러니 프라우드무어의 병사들이 우리 해안을 당장에라도 공격해 오지 않으리라고 누가 장담할 수 있겠나?$b$b서둘러 이 명령서를 오그리마에 있는 나즈그렐님께 가져가야 하네! 그 분은 스랄의 요새에서 찾을 수 있을 걸세.",o="오그리마에 있는 스랄의 요새로 가서 함장 프라우드무어의 명령서를 나즈그렐에게 전달해야 합니다."}
+t[8310]={d="상형 문자 그리고 실리시드와 퀴라지의 언어를 보다 쉽게 판독할 수 있는 공식을 만들 수 있을 것 같습니다! 필요한 게 없냐고 물었나요? 물어봐 줘서 고맙습니다! 필요한 것은 뇌입니다! 좀 더 자세히 말하면 세 군데의 곤충 집에 살고 있는 각 종류의 실리시드 뇌가 필요합니다. 뇌를 가져다 줄 수 있겠습니까? 그러면 루트거의 작업도 성공할 것입니다.",o="실리더스의 브론즈비어드 야영지에 있는 프랭칼 스톤브리지가 하이브조라 실리시드 뇌, 하이브아쉬 실리시드 뇌, 하이브레갈 실리시드 뇌를 가져가야 합니다."}
+t[8311]={d="저도 사탕을 얻으러 다니고 싶은데 몸이 아파서 나갈 수가 없어요! 사탕을 모아다주시면 제가 가지고 있는 거랑 바꿔 드릴게요! 분명 마음에 드실 거예요. 이걸 먹으면 우스꽝스러우면서도 무시무시한 모습으로 변할 수 있거든요!$B$B할로윈 축제에 모든 대도시의 여관 주인들은 사탕을 나누어 준답니다. 여관 주인들과 얘기해 보고 원하는 대로 해 주세요! 그리고 아이언포지에 있는 탈바쉬라는 작은 노움도 사탕을 나눠 주고 있어요. 사탕을 모두 모으면 제게 가져다주세요!",o="스톰윈드, 아이언포지, 다르나서스의 여관 주인들, 그리고 아이언포지에 있는 탈바쉬 델 키젤과 얘기해 보십시오. 그들이 원하는 행동을 보여 주면 상으로 사탕을 받을 수 있습니다. 스톰윈드 보육원의 제스퍼에게 스톰윈드 초코바, 놈리건 젤리, 아이언포지 박하사탕, 다르나서스 양갱을 가지고 돌아가야 합니다."}
+t[8312]={d="잉! 저도 사탕 얻으러 다니고 싶은데 몸이 아파서 할 수가 없어요! 제 대신 사탕을 가져다주시면 제가 가지고 있는 거랑 바꿔 드릴게요! 이 사탕이라면 마음에 드실 거예요. 이걸 먹으면 우스꽝스러우면서도 무시무시한 모습으로 변할 수 있거든요!$B$B큰 도시의 여관 주인 아저씨, 아줌마들은 모두 할로윈 축제에 나눠 줄 사탕을 지니고 계세요. 그 아저씨 아줌마들과 얘기해 보시고 해 달라는 대로 해 주세요! 그리고 센진 마을에 있는 칼리 레믹이라는 트롤 언니도 사탕을 나눠 주고 있어요. 잉! 어서 사탕을 모아서 가져다주세요!",o="오그리마, 언더시티, 썬더 블러프의 여관 주인들, 그리고 센진 마을에 있는 칼리 레믹과 얘기해 보십시오. 그들이 원하는 행동을 보여 주면 사탕을 받을 수 있습니다. 오그리마 보육원에 있는 스풉스에게 썬더 블러프 양갱, 검은창 젤리, 오그리마 초코바, 언더시티 박하사탕을 가지고 돌아가야 합니다."}
+t[8313]={d="미늘벌레 고기 조리법이 나온 부분은 확실히 보이지만 한 번도 들어 보지 못한 약초와 양념에 대한 내용이 나옵니다. 캘랜드라스라면 사막에서 자라는 식물에 대해 잘 알고 있을 테니 이 부분을 설명해 줄 수 있을 겁니다.",o="세나리온 요새 여관에 있는 캘랜드라스에게 찢어낸 조리법 페이지를 가져다 줘야 합니다."}
+t[8314]={d="거의 판독 직전까지 왔네! 우리는 자네가 가져다준 탁본을 이용해서 여기 이 수정 프리즘에 상형 문자를 복원했다네. 퀴라지와 미지의 존재들은 이 상형 문자를 통해 실리시드와 다양한 메시지를 주고받는 것이 분명하네.$B$B유감스럽게도 우리가 상형 문자에서 알아낼 수 있는 이게 전부라네. 수정에 숨겨진 의미를 풀 수 있는 방법을 찾아야 하네.$B$B세나리온 요새에 있는 지질학자 락스베인에게 문자가 새겨진 수정 프리즘을 가져다줄 수 있겠나? 그녀라면 분명 도움을 줄 수 있을 것이네.",o="브론즈비어드 야영지에 있는 루트거 글립쉐이퍼가 실리더스의 세나리온 요새에 있는 지질학자 락스베인에게 문자가 새겨진 수정 프리즘을 가져가 달라고 부탁했습니다."}
+t[8315]={d="이 상형 문자는 거대한 용의 뼈에서 세 마리의 실리시드와 만나기로 했다는 퀴라지의 밀사를 보여주고 있군요. 이것은 일종의 암호라고 추측되는군요. 이 암호는 밀사를 소환하는 열쇠일 겁니다.$B$B상형 문자 암호의 사본을 만들어 줄 테니 사막에 있는 그락카론드의 무덤에서 사용하세요. 내 추측이 맞다면 대군주는 새로운 정보를 보낼 준비가 되었다고 생각하게 될 겁니다. 대군주를 해치우고 밀사와 만나세요. 수정의 비밀을 풀려면 그가 필요해요...",o="실리더스의 세나리온 요새에 있는 지질학자 락스베인이 퀴라지 밀사에게서 수정 해독 장치를 되찾아 달라고 부탁했습니다. 세나리온 요새 남쪽에 있는 그락카론드의 무덤에 부름의 상형 문자를 가지고 간 후 사막에서 대군주를 소환해야 합니다. 퀴라지 밀사가 나타나면 밀사를 해치우고 수정 해독 장치를 회수한 후 지질학자 락스베인에게 돌아가야 합니다. 이 일을 완료하려면 군대를 소집해야 합니다!"}
+t[8317]={d="이 조리법은 아주 간단해 보이네요. 훈제 사막 경단을 만들어 먹을 준비를 슬슬 시작해야겠군요. 절 좀 도와주지 않겠어요?",o="세나리온 요새의 캘랜드라스가 훈제 사막 경단 10개를 부탁했습니다."}
+t[8318]={d="황혼의망치단 이교도 중 일부는 알 수 없는 글귀가 적힌 작은 서류들을 가지고 다니는데, 당신이 그 서류들을 좀 가져와 줬으면 합니다.$B$B그 글귀가 무슨 뜻인지는 알 수 없지만 그건 중요하지 않습니다! 녀석들은 그 서류들을 가지고 다른 집단과 비밀리에 정보를 주고 받습니다. 따라서 그 비밀 서류들을 빼내면 녀석들의 정보망은 제 기능을 잃게 되는 것입니다!",o="세나리온 요새에 있는 보르 와일드메인에게 암호화된 황혼의 문서 10개를 가져가야 합니다."}
+t[832]={d="<펜던트 모양의 눈에서 목소리가 흘러 나오며...>$B$B가즈우즈?$B$B가즈우즈... 어서 보고해!$B$B네가 해골 바위굴에서 뭔가 발견했단 소릴 들었는데. 각오해야 할 거야!$B$B가즈우즈, 어서 대답해! 아니면 네루 파이어블레이드에게 자네가 여기 있다고 일러 버리겠어. 그럼 아마 그가 자네를 무자비하게 공격할 걸.$B$B네루에게는 함부로 맞서지 않는 게 좋을 거야.$B$B가즈우즈, 듣고 있는 거야?",o="이 눈을 네루 파이어블레이드에게 가져가야 합니다."}
+t[8320]={d="황혼의망치단이라는 정신 나간 이교도 놈들은 파괴를 일삼고 있소이다. 실리더스 곳곳에 주둔지를 차리고 밤낮으로 수상한 의식을 치르고 있지 뭐요?! 뭔지는 알 수 없지만 사막에 흩어져 있는 붉은 수정과 관련이 있는 것 같소.$B$B언젠가는 놈들의 비밀이 밝혀지겠지... 하지만 일단 눈앞에 닥친 위협을 막는 것이 우선이오. 서쪽에 있는 놈들의 주둔지로 가서 황혼의 대지술사들을 찾아 줄 수 있겠소?. 그 독사 같은 것들의 우두머리라고 할 수 있는 놈들이지... 그렇기 때문에 반드시 처치해야 하는 것이오!",o="황혼의 대지술사 10명을 처치하고 세나리온 요새에 있는 후움 와일드메인에게 돌아가십시오."}
+t[8321]={d="우리는 황혼의망치단 놈들의 또 다른 작전 기지를 하나 발견했소. 바로 황혼의 터라는 곳으로 실리더스의 북동쪽 구석에 자리 잡은 동굴이지... 그 동굴에는 이교도 지휘부관인 타락의 바이랄이 자주 나타나고 있소. 이자가 바로 당신이 처치해야 할 인물이오. 성공하면 그의 인장 반지를 가지고 돌아오시오.$B$B행운을 빌겠소, $N! 황혼의 터는 정말 무서운 곳이라오.",o="세나리온 요새에 있는 후움 와일드메인에게 바이랄의 인장 반지를 가져다 주어야 합니다."}
+t[8322]={d="남녘해안에 있는 녀석들은 에일 맥주를 무척 좋아하는데 그중에서도 남녘해안 여관에서 파는 맥주를 최고로 친다네. 이 점을 잘 이용하면 할로윈 축제의 들뜬 분위기를 틈타 몇 달까지는 아니더라도 몇 주 동안은 녀석들이 최근에 생산한 맥주를 아주 못 쓰게 만들어 놓을 수 있을 거야.$B$B여기 썩은 달걀을 가지고 가서 남녘해안 여관 안에 있는 양조통에 집어넣으면 되네. 혼자 갔다가 발각되면 위험할 수 있으니 조심하는 게 좋을 걸세!$B$B만약 성공한다면 남녘해안에 있는 놈들에게는 잊지 못할 맛으로 기억되겠지... 일을 마치면 다시 내게 돌아오게.",o="사우스쇼어 여관 안에 있는 맥주통에 썩은 달걀을 집어넣어야 합니다."}
+t[8323]={d="이제 황혼의 사전은 찾았으니 작은 부탁 하나만 들어주시면 됩니다.$B$B제가 이전에 몸담고 있던 황혼의망치단은 한 달에 한 번 암호화된 비밀 교단 소식지를 발간합니다.$B$B저를 찾는 데 진전이 있다거나 수색을 취소했다면 '진정한 신봉자'에 어떤 식으로든 기록되어 있을 것입니다.$B$B이 정보가 제게 무척 중요한 것은 사실이지만 그 소식지에는 다른 유용한 정보도 많이 있습니다. 황혼의망치단원에게서 암호화된 문서를 구해다 주시기 바랍니다.",o="은둔자 오르텔이 암호화된 황혼의 문서 10개를 가져다 달라고 부탁했습니다."}
+t[833]={d="가장 용감한 타우렌만이 우리의 신성한 묘지인 붉은 바위 언덕에 잠들 수 있네. 썬더 블러프를 건설하고 수호하는데 기여한 위대한 전사들과, 부족 및 지도자들의 더 큰 대의를 위해 자신의 생명을 바친 자들에게 주어지는 대단한 영광이지.$b$b하지만 우리의 신성한 땅에 악한 위험이 드리워지고 있는 것 같네. 뾰족털일족 약탈자 무리가 이 묘지를 황폐하게 하고 있어. 한창때였다면 모르겠지만, 난 이미 놈들을 몰아내기에는 너무 늙어 버렸네.$b$b반드시 놈들을 처단해야 하네.",o="현자 레인토템이 붉은 바위 언덕에 있는 뾰족털일족 약탈자 8명을 처치해 달라고 부탁했습니다."}
+t[8331]={d="우리는 황혼의망치단을 계속 공격하면 실리더스에서 진행 중인 작전을 늦출 수 있으리라 예상했지만 유감스럽게도 판단착오였소. 그동안 황혼의망치단보다 훨씬 강력한 암흑의 힘을 가진 심연의 의회에서 야영지 곳곳에 흩어진 신비한 바람의 돌을 통해 그들을 조종하고 있다는 사실을 알아냈소. 당신의 다음 임무는 심연의 의회를 상대하는 것이오.$B$B세나리온 요새의 동쪽에 있는 오렐 골드리프와 얘기해 보시오. 이번 일에는 그녀의 기술이 꼭 필요할 거요.",o="세나리온 요새에 있는 오렐 골드리프와 얘기해야 합니다."}
+t[8332]={d="바람의 돌을 이용하면 심연의 의회 소속 군주를 불러내 공격할 수 있을 거라는 게 우리 생각이에요. 하지만 그러려면 바람의 돌과 교신할 수 있어야 하고, 심연의 의회에서 당신을 황혼의망치단 지휘 부관이라고 믿도록 속여야 합니다.$B$B이 작전이 성공하려면 황혼의 신도 계급장과 똑같은 모조품이 필요해요. 제가 그걸 만들 수는 있는데 눈부신 큰 결정 하나와 심연의 기사단을 처치하면 얻할 수 있는 심연의 문장이 필요해요.$B$B재료를 구해 갖고 오면 바로 계급장을 만들어 드리겠습니다.",o="세나리온 요새에 있는 오렐 골드리프에게 눈부신 큰 결정 1개, 심연의 문<name> 3개를 가져다 주어야 합니다."}
+t[834]={d="나는 가즈로님의 부하 레즐락이라 하오. 두목께서 오크족을 도우라고 이곳 듀로타로 날 보내셨지. 지금까지 모든 일이 순조롭게 풀리고 있었소. 짐마차를 제외하고... 그걸 안전하게 관리하는 일은 정말 어렵단 말이야! 때문에 지금 좀 어려움을 겪고 있다오.$b$b무사히 도착하리라 믿었던 지난번 짐마차가... 어디 보자, 그게 어디였더라... 아마 칼바람 협곡이었을 거요. 아무튼 그곳 먼지바람일족 하피들 손에 넘어가고 말았소.$b$b짐마차에 실려 있던 보급품을 찾지 못하면 난 아무 일도 할 수 없다오! 거대한 협곡을 따라 남쪽으로 가면 암벽을 가로지르는 계곡이 보일 거요.",o="보급품 부대 5개를 찾은 다음 오그리마 근처에 있는 레즐락에게 돌아가십시오."}
+t[8341]={d="심연의 군주들은 바람의 돌을 통해서만 소환할 수 있고, 그것도 황혼의망치단만이 교신할 수 있어요. 그런데... 제가 변장을 하여 심연의 군주들을 완벽하게 속일 수 있는 방법을 알아냈어요!$B$B그러려면 망치단 최고위층만이 착용할 수 있는 황혼의 신도 지휘관 반지가 반드시 필요해요. 눈부신 큰 결정과 심연의 인장을 가지고 오면 하나 만들어 드리죠.",o="세나리온 요새에 있는 오렐 골드리프에게 눈부신 큰 결정 5개, 심연의 인장 3개를 가져다 주어야 합니다."}
+t[8343]={d="오렐 골드리프가 심연의 군주 하나를 소환하여 해치울 수 있는 방법을 찾은 것 같다고 하오! 몹시 위험한 일이겠지... 하지만 누군가가 이 일을 할 수 있다면 그건 바로 세나리온 의회에서 많은 존경과 신임을 얻은 당신일 거요.$B$B행운이 함께하길 바라오. 자, 어서 가서 오렐과 얘기를 나눠보시오.",o="세나리온 요새에 있는 오렐 골드리프와 얘기해야 합니다."}
+t[8348]={d="후움이 그러던데 심연의 군주를 소환하는 방법을 알아내셨다고요! 대단한 성과입니다.$B$B그런데 그들 중 하나를 해치운다면 더욱 위대한 업적을 남길 수 있지 않겠습니까?! 놈의 부하들에게는 분명 엄청난 충격이 될 겁니다. 이해하셨으면 어서 행동에 옮기시고 그 증거로 인장을 가져다주십시오.",o="세나리온 요새에 있는 보르 와일드메인에게 심연의 인장을 가져다 주어야 합니다."}
+t[8349]={d="Now that you have a medallion and can summon an Abyssal Duke, speak with Bor Wildmane.  He will set you on a task against the Abyssal Council.$B$BGood luck, $N.  And if you ever need more medallions, return to me.",o="세나리온 요새에 있는 보르 와일드메인과 얘기해야 합니다."}
+t[835]={d="가즈로님이 언젠가 이런 말씀을 하신 적이 있었소. \"레즐락, 인생을 살면서 마음에 깊이 새겨 두어야 할 사실이 한 가지 있다네. 무슨 일이든 제대로 하려면 직접 해야 한다는 거지.\"$B$B짐마차를 모두 잃는다면 그때는 정말 손을 쓸 수도 없을 지경이 될 테니, 직접 나서서 문제를 해결할 참이었소. 정말이오. 모래바람 협곡은 칼바람 협곡에서 동쪽 방향으로 가면 있다오. 그곳 하피들을 모두 처치한다면 안전하게 그쪽 길을 이용할 수 있을 거요.$B$B가즈로께서는 이런 말도 하셨소. \"대가를 치를 각오만 되어 있다면 불가능한 일은 없네.\" 어떻소, $n, 나를 좀 도와 주겠소?",o="레즐락을 위해 모래바람 협곡 근처에 있는 먼지바람일족 여전사 12명과 먼지바람일족 폭풍마녀 8명을 처치해야 합니다."}
+t[8351]={d="이제 당신이 황혼의 의회의 수장으로 변장할 수 있으니 보르 와일드메인이 당신과 이야기하고 싶어할 것이 확실합니다.  그를 만나러 가서 매우 어려운 임무를 수행할 준비를 하십시오...",o="세나리온 요새에 있는 보르 와일드메인과 얘기해야 합니다."}
+t[8352]={d="마침 후움과 당신 얘기를 하던 중이었습니다. 심연의 군주들에게 맞설 준비가 되셨다고요!$B$B미리 말씀드리지만 이번 일은 몹시 위험하기 때문에 지원 병력이 꼭 필요할 겁니다. 친구 한두 명이 아니라, 최고의 전투 전문가들로 구성된 정예 부대 말이지요. 구성원들이 당신만큼 강하다면 승산이 훨씬 높을 겁니다!$B$B성공할 경우 항상 그렇듯이 증거를 가지고 제게 돌아오십시오. 당신이 깜짝 놀랄 만한 보상을 드리겠습니다.",o="세나리온 요새에 있는 보르 와일드메인에게 심연의 홀을 가져다 주어야 합니다."}
+t[8353]={d="아, 아픈 아이를 위해 대신 오셨다는 말입니까? 사탕 달라고 조를 나이는 한참 지나보인다고 말하려던 참이었습니다.$B$B좋습니다! 제가 드릴 것은 아이언포지 박하사탕이고, 닭 흉내를 좀 보고 싶습니다! 그래요, 닭! 닭은 박하 향기를 참 좋아하지요... 그런 소리 처음 듣는다고요? 뭐, 별로 좋아하지 않는 닭도 있겠지요. 아무튼 제 앞에서 닭 흉내를 내 보십시오. 못하시면 박하사탕도 없습니다! 하하하!$B$B준비되셨나요? 자, 그럼 어디 한 번 봅시다!",o="여관주인 파이어브루를 위해 닭 흉내를 내야 합니다. 그러면 아이언포지 박하사탕을 받을 수 있습니다!"}
+t[8354]={d="아, 아픈 아이를 위해 대신 오셨다는 말입니까? 사탕 달라고 조를 나이는 한참 지나보인다고 말하려던 참이었습니다.$B$B좋습니다! 제가 드릴 건 언더시티 박하사탕이고, 닭 흉내를 좀 보고 싶습니다! 그래요, 닭! 닭은 박하 향기를 참 좋아하지요... 그런 소리 처음 듣는다고요? 뭐, 별로 좋아하지 않는 닭도 있겠지요. 아무튼 제 앞에서 닭 흉내를 내 보십시오. 못하시면 박하사탕도 없습니다! 하하하!$B$B준비되셨나요? 자, 그럼 어디 한 번 봅시다!",o="여관주인 노먼을 위해 닭 흉내를 내면 언더시티 박하사탕을 받을 수 있습니다!"}
+t[8355]={d="사탕 하나 주면 안 잡아먹지라고? 하하하!$B$B아픈 아이를 위해 좋은 일을 하고 있다는 것은 알겠지만 그렇다고 맛있는 놈리건 젤리를 그냥 내어 줄 수는 없소. 하지만... 만약 기차 소리를 내준다면! 하하하, 정말 듣고 싶군! 기차 소리를 내주면 젤리를 드리겠소!$B$B칙칙폭폭, 칙칙폭폭!",o="탈바쉬 델 키젤을 위해 기차 소리를 내야 합니다. 그러면 놈리건 젤리를 받을 수 있습니다!"}
+t[8356]={d="재미있는 복장이군요... 당신이 아픈 아이를 돕고 있는 맘씨 착한 분이라는 걸 알고 있지만 절 위해 한 가지를 해 주셔야겠습니다!$B$B당신, 힘이 아주 세 보이네요. 또 복장도 멋있고... 어디 제게 힘자랑을 한 번 해보세요! 맞아요! 힘자랑이요. 어서 절 위해 해주세요!$B$B힘자랑을 하셔야만 맛있는 스톰윈드 초코바를 드리겠어요. 정말 멋진 할로윈 축제 선물이 될 겁니다.",o="여관주인 앨리슨에게 힘자랑을 해야 합니다. 그러면 스톰윈드 초코바를 받을 수 있습니다!"}
+t[8357]={d="아픈 아이를 돕는 일이라는 건 알겠지만 그래도 뭔가 보여 주셔야 해요! 축제의 전통을 무시할 수는 없죠. 뭐가 좋을까...$B$B요즘 양갱 값이 굉장히 비싸니까 춤 정도는 보여 주셔야겠어요! 그 정도는 돼야죠. 어디 춤 솜씨 좀 볼까요! 절 위해 멋진 춤을 춰주신다면 맛있는 양갱을 드리겠어요!",o="여관주인 셀리에네를 위해 춤을 추어야 합니다. 그러면 다르나서스 양갱을 받을 수 있습니다!"}
+t[8358]={d="사탕 하나 주면 안 잡아먹지라고 하셨습니까? 호호, 맙소사!$B$B아픈 아이를 위해 좋은 일을 하고 있다는 것은 알겠지만 그렇다고 해서 그냥 드릴 수는 없네요. 제게는 아픈 아이에게 줄 맛있는 검은창 젤리가 있답니다... 제 앞에서 기차소리를 흉내 내신다면! 호호, 그렇답니다. 그게 제가 원하는 거랍니다! 기차소리를 흉내 내 보신다면 이 젤리를 드리겠습니다!$B$B칙칙폭폭, 칙칙폭폭!",o="칼리 레믹을 위해 기차소리를 내면 검은창 젤리를 받을 수 있습니다!"}
+t[8359]={d="오, 재미있는 복장이군요... 손님은 좋은 분이고 아픈 아이를 돕고 있다는 것은 알고 있지만 절 위해서 한 가지를 해 주셔야겠네요!$B$B어디 보자... 손님은 강해 보이고, 또 그런 복장을 하고 있으니... 힘자랑을 해 보세요! 바로 그거예요. 어서 힘자랑을 한 번 해 보세요!$B$B힘자랑을 하시면 맛있는 오그리마 초코바를 드리겠어요. 정말 멋진 할로윈 축제 선물이 될 거예요.",o="여관주인 그리쉬카를 위해 힘자랑을 하면 오그리마 초코바를 받을 수 있습니다!"}
+t[836]={d="노움의 목소리가 다시 로봇에서 흘러나옵니다.$B$B\"긴 활주로로 사용할 수 있을 만한 넓고 안전한 장소로 OOX-09/HL을 옮겨가야겠소. 은폐 기능이 탑재되어 있지만 다시 작동할 수 있도록 하려면 나도 시간이 좀 필요하오. 로봇을 현재 있는 곳에서, 보자 그러니까, 전망대 절벽 너머 해안까지 호위해주시오. 그곳이라면 이륙하기에 충분할 거요!\"$B$B\"해안까지 무사히 호위해 간 후에 무법항으로 와서 날 찾으시오! 오글소프 오브노티쿠스, 이상!\"",o="전망대 절벽 너머 해안까지 OOX-09/HL을 호위해 간 후 무법항에 있는 오글소프 오브노티쿠스에게 보고해야 합니다."}
+t[8360]={d="아픈 아이를 돕고 있다는 것은 알겠지만 그래도 뭔가 보여주셔야겠는데요! 전통을 무시할 수는 없지 않겠어요? 뭐가 좋을까...$B$B요즘 양갱이 굉장히 비싸니 춤 정도는 보여주셔야 하지 않을까 싶네요! 그 정도는 돼야죠? 어디 손님 춤 솜씨 좀 볼까요! 절 위해 춤을 춰 주신다면 맛있는 양갱을 드리겠어요!",o="여관주인 팔라를 위해 춤을 추면 썬더 블러프 양갱을 받을 수 있습니다!"}
+t[8361]={d="우리는 황혼의망치단 이교도들이 의식을 통해 강력한 고위 정령을 소환하는 장면을 목격했습니다. 이 정령들이 이교도들이 숭배하는 존재인지, 아니면 더 강력한 세력과 연결해 주는 매개 역할을 하는 것인지는 알 수 없습니다. 한 가지 확실한 것은 황혼의망치단이 이 정령들로부터 명령을 받고 있다는 것입니다.$B$B심연의 기사단과 교신할 방법을 찾아 해치워 주기 바랍니다! 명령 체계를 무너뜨리는 것처럼 병력을 혼란에 빠뜨리는 좋은 방법은 없으니까 말입니다. 돌아오실 때는 증거를 가지고 오십시오.",o="실리더스의 세나리온 요새에 있는 보르 와일드메인이 심연의 기사단을 처치하고 그 증거로 심연의 인장을 가져다 달라고 부탁했습니다."}
+t[8365]={d="무역회사에서 보내서 오셨나요? 당신이라면 절 도와 줄 수 있을 것 같군요. 잘 들으세요. 저는 아제로스 상류층 사교계에 최신 유행 의류를 공급하고 있답니다. 국왕과 왕비, 대족장과... 호드가 왕비를 뭐라고 하는지는 잘 모르지만, 아무튼 대족장 부인까지 모두 제 까다로운 안목으로 고른 옷을 입죠. 그리고 제일 마음에 드는 점은 그들 모두 터무니없이 높은 가격에 옷을 사간다는 거예요.$B$B그러니까... 당신이 도와 줄 일은 해적단 소굴로 가서 어떤 수를 써서든지 해적 모자를 많이 가지고 오는 거예요. 할 수 있겠어요?",o="타나리스의 스팀휘들 항구에 있는 거만한 의류상의 부탁으로 남쪽바다 해적 모자 20개를 모아서 가져가야 합니다."}
+t[8366]={d="이런 황당한! 스팀휘들 무역회사가 내게 불가능한 임무를 요구하고 있소!$B$B나한테 남쪽바다해적단 무법자들에게 혼쭐을 내달라는군. 문제는 내 몸이 두 개가 아니라는 거요. 난 여기 남아 이곳의 평화를 지켜야 하니까...$B$B최근 남쪽바다해적단은 무역회사가 정기적으로 상납하는 돈을 받고도 모른 척 노략질을 하고 있소. 당신이 나 대신 가서 놈들에게 따끔한 맛을 보여 주시오.$B$B남쪽으로 그리 멀지 않은 곳에 있는 해적단 소굴로 가면 놈들을 찾을 수 있을게요. 고맙소, $N. 신세 잊지 않겠소!",o="타나리스의 스팀휘들 항구에 있는 보안과장 빌지위즐이 남쪽바다해적단 무법자, 약탈자, 부두일꾼, 칼잡이를 각각 10명씩 처치해 달라고 부탁했습니다."}
+t[8367]={d="호드를 위해 얼라이언스와 치열하게 싸우는 것은 커다란 영광일 터! 아무리 적은 수가 모였다고 하더라도 치열한 전선에서 호드를 위해 싸워 온 이들이야말로 진정 이 시대의 위대한 용사요. 우리는 산발적인 소규모 전투가 아니라 하나로 조직화된 전쟁을 통해 적들을 섬멸할 것이오.$B$B아라시 분지, 알터랙 계곡, 전쟁노래 협곡으로 가서 얼라이언스를 무찌르시오! 커다란 영광을 위하여! 호드를 위하여!",o="전장 밖에 있는 호드 전쟁인도자에게 검은창 군도 명예 훈장, 전쟁노래 협곡 명예 훈장, 아라시 분지 명예 훈장, 알터랙 계곡 명예 훈장을 각각 3개씩 가져가야 합니다."}
+t[8368]={d="전쟁노래 협곡에서 벌어지는 은빛날개 파수대와의 전투는 대단히 중요하오. 얼라이언스는 자기들 소유도 아닌 숲을 보호한다는 구실로 우리 호드 최대의 목재 공급원을 빼앗고 오히려 본래 주인인 우리를 쫓아내려 하고 있소.$B$B절대로 내버려둬서는 안 되오! 당신이 위대한 호드의 용사라는 증거를 가지고 내게 돌아오시오!",o="전장 밖에 있는 호드 전쟁인도자에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[8369]={d="잘 들으시오. 알터랙 계곡에서 벌어지고 있는 전투에 대해 지금까지 무슨 말을 들었는지는 모르겠지만 한 가지 확실한 것은 스톰파이크 원정대가 먼저 우리 서리늑대부족의 영토를 침략했다는 것이오. 얼라이언스가 호드 영토를 침략하는 것을 그냥 앉아서 보고만 있는 건 이 도끼를 장식장에 진열해 놓고 남은 일생을 수치 속에 보내는 것과 같소. 어서 가서 침략자들을 몰아내시오!",o="전장 밖에 있는 호드 전쟁인도자에게 알터랙 계곡 명예 훈장 3개를 가져가야 합니다."}
+t[837]={d="우리가 이 땅에 도착했을 때 서슬갈기 가시멧돼지들이 대부분을 점령하고 있었지. 우리 입장에서 놈들은 눈엣가시 같은 존재였어. 각고의 노력 끝에 대부분 몰아냈지만, 아직 일부 지역에 살아남은 것들이 완강히 저항하고 있네.$b$b이런 상황이 너무 오래 지속되고 있는 것도 문제고, 또 전략적인 측면으로 봤을 때도 더 이상 서슬갈기일족이 우리 땅에 남아 있는 걸 용납할 수 없지. 여기에서 서쪽으로 가면 놈들의 야영지가 있네. 가시덤불이 보이는 곳에서 놈들을 찾을 수 있을 걸세. 지금은 듀로타에 있는 놈들만 상대해야 하지만 나중엔 칼림도어 전지역에서 놈들을 섬멸해야 할 걸세.",o="칼바위 언덕의 가르톡을 위해 서슬갈기 가시멧돼지 4 마리와 서슬갈기일족 정찰병 4 마리, 서슬갈기일족 사막길잡이 4 마리, 서슬갈기일족 전투호위병 4 마리를 처치해야 합니다."}
+t[8370]={d="Our conflict with the Alliance has escalated to a true war.  No longer are false pretenses to enter into battle used or expected by either side at this point.$B$BThe battle for the Arathi Basin is one of resources, plain and simple.  Either the Alliance gets the resources and uses them against us or we get them and use them to keep our war efforts going.  Help the Defilers maintain the flow of resources we need, $N!",o="전장 밖에 있는 호드 전쟁인도자에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8371]={d="호드를 상대로 싸우는 여러 전투는 모두 연관되어 있네.$B$B우리가 어떤 전장에서 승리하면 다른 전장에서 호드가 우리를 치는 데 쓸 자원을 손에 넣을 수 없지. 이와 마찬가지로, 우리가 어떤 전장에서 패하면 다른 곳에 있는 적에게 유리한 상황이 전개될 걸세.$B$B얼라이언스에는 이런 상황을 전체적으로 잘 이해하고 있고 전투 경험이 풍부한 대원들이 필요해! $N, 모든 전장에서 우리를 도와 호드를 물리친 후 돌아와 보고하도록!",o="전장 밖에 있는 얼라이언스 준장에게 검은창 군도 명예 훈장, 전쟁노래 협곡 명예 훈장, 아라시 분지 명예 훈장, 알터랙 계곡 명예 훈장을 각각 3개씩 가져가야 합니다."}
+t[8372]={d="오크들이 숲을 파괴하는 것을 막기 위해 지금 은빛날개 파수대가 전쟁노래 정찰대와 교전 중일세. 은빛날개 파수대가 특별히 이 숲을 지키려는 이유는 자연을 사랑하기 때문만은 아니라네.$B$B이 숲은 대규모 공격으로부터 잿빛 골짜기를 방어할 수 있는 울타리를 이루고 있네. 이 숲이 없다면 아스트라나르는 단 하루나 이틀 만에 불모의 땅으로 병합될 수밖에 없지.$B$B전쟁노래 정찰대와의 전투에 참여해 최선을 다해 주게! 얼라이언스를 위해!",o="전장 밖에 있는 얼라이언스 준장에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[8373]={d="할로윈 축제에서 가장 마음에 안 드는 점은 바로 포세이큰이 남녘해안에 터뜨리겠다는 그 구린내 폭탄이오. 세상에 어느 종족이 독립을 기념하는 축제에 그런 지저분한 물건을 사용하리라고 상상이나 하겠소?$B$B자, 이 탈취제를 받으시오. 소나무 성분을 이용하여 악취를 제거하는 효과가 있소. 이걸로 할로윈 축제 동안 이 마을에 호드가 떨어뜨릴 구린내 폭탄을 제거해 주시오.$B$B남녘해안이 더럽혀지지 않도록 최선을 다해 주시오. 그러면 나도 그 답례로 할로윈 축제 선물을 드리겠소. 분명 당신 마음에 들 거요. 그럼 허락하는 것으로 생각해도 되겠소?",o="구린내 폭탄 탈취제를 사용하여 사우스쇼어에 떨어진 포세이큰 구린내 폭탄을 제거한 후 하사관 허트만에게 돌아가야 합니다."}
+t[8374]={d="전쟁에서 승리하는 것은 단순히 적을 무찌르는 것 이상의 의미가 있네. 승리는 적보다 많은 물자 확보라는 결과로 이어지는 경우가 많지.$B$B아라시 분지에는 상당한 규모의 자원이 있네. 어디든 먼저 움직이는 쪽이 차지할 수 있지.$B$B우리 얼라이언스가 승리하면 더 많은 무기를 제작하여 보급할 수 있다네. 호드가 이기면 우리의 심장을 겨눌 무기를 적의 손에 들려주는 꼴이 되는 거야!",o="전장 밖에 있는 얼라이언스 준장에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8375]={d="난 실수는 용납하지 않아! 사실 호드의 주장대로 알터랙 계곡은 서리늑대부족의 영토라네.$B$B자네도 알겠지만 스톰파이크 원정대는 광석과 유물을 찾기 위한 평화적인 목적으로 계곡에 왔다네. 그런데 서리늑대부족은 매우 잔인하고 야만적이기 짝이 없는 방법으로 그들을 살해한 거야.$B$B결코 잊어서는 안 되네! 예고도 없이 기습 공격을 한 비열한 놈들 손에 희생된 용감한 드워프들을! 지금 당장 알터랙 계곡 전장으로 달려가게. 얼라이언스를 위하여!",o="전장 밖에 있는 얼라이언스 준장에게 알터랙 계곡 명예 훈장 3개를 가져가야 합니다."}
+t[838]={d="카엘 다로우의 섬에는 스컬지의 요새 역할을 하는 학교, 스칼로맨스가 있다네. 우리의 적들은 그 요새 안에 머무르면서 자신들의 힘을 강화할 연구를 진행하고 있지. 그곳에는 문 하나가 길을 막고 있는데, 아무리 들어가려고 애를 써도 올바른 열쇠가 없으면 들어갈 수 없다네.$B$B스칼로맨스에 대해서라면 연금술사 디더스가 아주 잘 알고 있는데, 어떻게 하면 열쇠를 구할 수 있는지도 알고 있지. 자네는 주어진 임무를 아주 잘 수행하는 자라는 것을 내게 입증했으니 자네에게 이 임무를 맡기기로 함세. 연금술사 디더스와 이 일에 대해 얘기해 보게.",o="서부 역병지대의 보루에 있는 연금술사 디더스와 대화하십시오."}
+t[8383]={d="알터랙 계곡의 전투가 계속됩니다, $N!  $N 님, 늦게까지 할 일을 다 하셨습니까?",o="알터랙 계곡 전장에서 전투가 치열하게 진행되고 있네! 자네는 자신의 역할을 다했는가?"}
+t[8384]={d="전쟁에서 이기는 것은 단순히 상대를 이기고 이기는 것 이상입니다.  승리는 단순히 적보다 더 많이 생산하는 것으로 귀결되는 경우가 많습니다.$B$B아라시 분지에 있는 것은 어느 쪽이 먼저 차지하든 상당한 양의 자원 공급입니다.$B$B얼라이언스가 승리하면  우리 군대를 위한 더 많은 검과 창.  호드가 이기면 그 검과 창은 여전히 ​​만들어지고 우리를 겨누고 있을 것입니다!  지금이 아라시 분지의 얼라이언스를 도울 때입니다, $N.",o="전장 밖에 있는 얼라이언스 준장에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8385]={d="아, $N.  계속해서 다양한 최전선에서 경험을 쌓으시기 바랍니다.  현장에 있는 많은 젊은이들이 당신과 같은 노련한 베테랑을 우러러봅니다.",o="이보게, 자네의 경험을 좀 빌릴 수 없겠나? 다른 전장에서 싸우고 있는 우리 동료들이 자네처럼 풍부한 경험을 가진 전문가를 손꼽아 기다리고 있네."}
+t[8386]={d="전쟁노래 협곡에서 벌어지고 있는 전투는 단지 숲을 보호하기 위한 것만이 아니라 잿빛 골짜기와 불모의 땅 사이에 형성된 자연의 보호막을 지키기 위함이라는 것을 잊지 말게. 협곡에서 가지고 온 새로운 소식이라도 있나?",o="전쟁노래 협곡에서 벌어지고 있는 전투는 단지 숲을 보호하기 위한 것만이 아니라 잿빛 골짜기와 불모의 땅 사이에 형성된 자연의 보호막을 지키기 위함이라는 것을 잊지 말게. 협곡에서 가지고 온 새로운 소식이라도 있나?"}
+t[8387]={o="알터랙 계곡에서는 아직도 치열한 전투가 벌어지고 있소! 다시 알터랙 계곡으로 돌아가 우리 서리늑대부족의 영토에서 침략자들을 몰아내시오!"}
+t[8388]={d="많은 용감한 전사들이 당신을 존경합니다, $N.  당신은 계속해서 얼라이언스와의 싸움에서 모두의 모범이 될 것입니다.  여행에서 어떤 소식을 가져오나요?",o="알터랙 계곡 명예 훈장 3개, 아라시 분지 명예 훈장 3개, 전쟁노래 협곡 명예 훈장 3개를 전장 밖에 있는 호드 전쟁인도자에게 가져가십시오."}
+t[8389]={d="전쟁노래 협곡에서 은빛날개 센티넬과의 전투는 매우 중요합니다.  얼라이언스는 자기 소유가 아닌 숲을 보호한다는 구실로 가장 큰 목재 공급원 중 하나인 호드를 거부하려 합니다.$B$B이런 일이 일어나지 않도록 하십시오, $N!  호드를 합당하게 섬겼다는 증거를 가지고 내게 돌아오십시오!",o="전쟁노래 명예 훈장 3개를 전장 밖에 있는 호드 전쟁인도자에게 가져가십시오."}
+t[8390]={o="전장 밖에 있는 호드 전쟁인도자에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8391]={d="전쟁에서 이기는 것은 단순히 상대를 이기고 이기는 것 이상입니다.  승리는 단순히 적보다 더 많이 생산하는 것으로 귀결되는 경우가 많습니다.$B$B아라시 분지에 있는 것은 어느 쪽이 먼저 차지하든 상당한 양의 자원 공급입니다.$B$B얼라이언스가 승리하면  우리 군대를 위한 더 많은 검과 창.  호드가 이기면 그 검과 창은 여전히 ​​만들어지고 우리를 겨누고 있을 것입니다!  지금이 아라시 분지의 얼라이언스를 도울 때입니다, $N.",o="전장 밖에 있는 얼라이언스 준장에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8392]={d="전쟁에서 이기는 것은 단순히 상대를 이기고 이기는 것 이상입니다.  승리는 단순히 적보다 더 많이 생산하는 것으로 귀결되는 경우가 많습니다.$B$B아라시 분지에 있는 것은 어느 쪽이 먼저 차지하든 상당한 양의 자원 공급입니다.$B$B얼라이언스가 승리하면  우리 군대를 위한 더 많은 검과 창.  호드가 이기면 그 검과 창은 여전히 ​​만들어지고 우리를 겨누고 있을 것입니다!  지금이 아라시 분지의 얼라이언스를 도울 때입니다, $N.",o="전장 밖에 있는 얼라이언스 준장에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8393]={d="전쟁에서 승리하는 것은 단순히 적을 무찌르는 것 이상의 의미가 있네. 승리는 적보다 많은 물자 확보라는 결과로 이어지는 경우가 많지.$B$B아라시 분지에는 상당한 규모의 자원이 있네. 어디든 먼저 움직이는 쪽이 차지할 수 있지.$B$B우리 얼라이언스가 승리하면 더 많은 무기를 제작하여 보급할 수 있는 것이고 호드가 이기면 우리의 심장을 겨눌 무기를 적의 손에 들려주는 꼴이 되는 거야! 지금은 아라시 분지로 가서 얼라이언스를 도와야 할 때라네.",o="전장 밖에 있는 얼라이언스 준장에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[83934]={o="빛바랜 언더마인화를 무법항에 있는 픽스 시직스에게 가져가야 합니다."}
+t[8394]={d="전쟁에서 승리하는 것은 단순히 적을 무찌르는 것 이상의 의미가 있네. 승리는 적보다 많은 물자 확보라는 결과로 이어지는 경우가 많지.$B$B아라시 분지에는 상당한 규모의 자원이 있네. 어디든 먼저 움직이는 쪽이 차지할 수 있지.$B$B우리 얼라이언스가 승리하면 더 많은 무기를 제작하여 보급할 수 있다네. 호드가 이기면 우리의 심장을 겨눌 무기를 적의 손에 들려주는 꼴이 되는 거야! 지금은 아라시 분지로 가서 얼라이언스를 도와야 할 때라네.",o="전장 밖에 있는 얼라이언스 준장에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8395]={d="전쟁에서 승리하는 것은 단순히 적을 무찌르는 것 이상의 의미가 있네. 승리는 적보다 많은 물자 확보라는 결과로 이어지는 경우가 많지.$B$B아라시 분지에는 상당한 규모의 자원이 있네. 어디든 먼저 움직이는 쪽이 차지할 수 있지.$B$B우리 얼라이언스가 승리하면 더 많은 무기를 제작하여 보급할 수 있다네. 호드가 이기면 우리의 심장을 겨눌 무기를 적의 손에 들려주는 꼴이 되는 거야!",o="전장 밖에 있는 얼라이언스 준장에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8396]={d="전쟁에서 승리하는 것은 단순히 적을 무찌르는 것 이상의 의미가 있네. 승리는 적보다 많은 물자 확보라는 결과로 이어지는 경우가 많지.$B$B아라시 분지에는 상당한 규모의 자원이 있네. 어디든 먼저 움직이는 쪽이 차지할 수 있지.$B$B우리 얼라이언스가 승리하면 더 많은 무기를 제작하여 보급할 수 있다네. 호드가 이기면 우리의 심장을 겨눌 무기를 적의 손에 들려주는 꼴이 되는 거야!",o="전장 밖에 있는 얼라이언스 준장에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8397]={d="전쟁에서 이기는 것은 단순히 상대를 이기고 이기는 것 이상입니다.  승리는 단순히 적보다 더 많이 생산하는 것으로 귀결되는 경우가 많습니다.$B$B아라시 분지에 있는 것은 어느 쪽이 먼저 차지하든 상당한 양의 자원 공급입니다.$B$B얼라이언스가 승리하면  우리 군대를 위한 더 많은 검과 창.  호드가 이기면 그 검과 창은 여전히 ​​만들어지고 우리를 겨누고 있을 것입니다!  지금이 아라시 분지의 얼라이언스를 도울 때입니다, $N.",o="전장 밖에 있는 얼라이언스 준장에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8398]={d="호드와의 오랜 전쟁으로 인해 물자가 급속도로 바닥나고 있네. 지속적인 자원 공급을 위해서는 아라시 분지를 우리 손에 넣는 것이 매우 중요하네! 얼라이언스를 위하여 아라시 분지에는 다녀온 건가?",o="호드와의 오랜 전쟁으로 인해 물자가 급속도로 바닥나고 있네. 지속적인 자원 공급을 위해서는 아라시 분지를 우리 손에 넣는 것이 매우 중요하네! 얼라이언스를 위하여 아라시 분지에는 다녀온 건가?"}
+t[8399]={d="오크들이 숲을 파괴하는 것을 막기 위해 지금 은빛날개 파수대가 전쟁노래 정찰대와 교전 중일세. 은빛날개 파수대가 특별히 이 숲을 지키려는 이유는 자연을 사랑하기 때문만은 아니라네.$B$B이 숲은 대규모 공격으로부터 잿빛 골짜기를 방어할 수 있는 울타리를 이루고 있네. 이 숲이 없다면 아스트라나르는 단 하루나 이틀 만에 불모의 땅으로 병합될 수밖에 없지.$B$B전쟁노래 정찰대와의 전투에 참여해 최선을 다해 주게! 얼라이언스를 위해!",o="전장 밖에 있는 얼라이언스 준장에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[84]={d="여기 있어요. 이 파이를 빌리에게 가져다주세요. 빌리 그 녀석, 이 파이를 먹고 목이라도 막혀 고생이나 했으면 좋겠네요!",o="맥클루어 포도밭에 있는 빌리 맥클루어에게 돼지 삼겹살 파이를 가져가야 합니다."}
+t[840]={d="흠, 꽤 강해 보이는 $C 친구로군.$B$B내 둘도 없는 친구인 카르갈이 불모의 땅에서 임무를 수행할 신병을 모집 중이지. 호드를 위해 정의로운 일을 하고 싶지 않나? 지금이 좋은 기회라네.$B$B이 징병 추천서를 카르갈에게 가져가서 그의 서명을 받을 수 있을지 알아보게.",o="칼바위 언덕에서 서쪽 길을 따라 다리 건너의 불모의 땅으로 가야 합니다. 다리 건너에 있는 오크 전초 기지에 멈추십시오. 불모의 땅 전초 기지에 있는 카르갈 배틀스카에게 징병 추천서를 전달하십시오."}
+t[8400]={d="오크들이 숲을 파괴하는 것을 막기 위해 지금 은빛날개 파수대가 전쟁노래 정찰대와 교전 중에 있네. 은빛날개 파수대가 특별히 이 숲을 지키려는 이유는 그들이 자연을 사랑하기 때문만은 아니라네.$B$B이 숲은 대규모 공격으로부터 잿빛 골짜기를 방어할 수 있게 해 주는 전략적 장벽을 이루고 있네. 이 숲이 없다면 아스트라나르는 하루나 이틀 안에 불모의 땅으로 병합되게 될 수밖에 없네.$B$B전쟁노래 정찰대와의 전투에 참여해 최선을 다해 주게! 얼라이언스를 위해!",o="전장 밖에 있는 얼라이언스 준장에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[8401]={d="오크들이 숲을 파괴하는 것을 막기 위해 지금 은빛날개 파수대가 전쟁노래 정찰대와 교전 중에 있네. 은빛날개 파수대가 특별히 이 숲을 지키려는 이유는 그들이 자연을 사랑하기 때문만은 아니라네.$B$B이 숲은 대규모 공격으로부터 잿빛 골짜기를 방어할 수 있게 해 주는 전략적 장벽을 이루고 있네. 이 숲이 없다면 아스트라나르는 하루나 이틀 안에 불모의 땅으로 병합되게 될 수밖에 없네.$B$B전쟁노래 정찰대와의 전투에 참여해 최선을 다해 주게! 얼라이언스를 위해!",o="전장 밖에 있는 얼라이언스 준장에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[8402]={d="오크들이 숲을 파괴하는 것을 막기 위해 지금 은빛날개 파수대가 전쟁노래 정찰대와 교전 중일세. 은빛날개 파수대가 특별히 이 숲을 지키려는 이유는 자연을 사랑하기 때문만은 아니라네.$B$B이 숲은 대규모 공격으로부터 잿빛 골짜기를 방어할 수 있는 울타리를 이루고 있네. 이 숲이 없다면 아스트라나르는 단 하루나 이틀 만에 불모의 땅으로 병합될 수밖에 없지.$B$B전쟁노래 정찰대와의 전투에 참여해 최선을 다해 주게! 얼라이언스를 위해!",o="전장 밖에 있는 얼라이언스 준장에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[8403]={d="오크들이 숲을 파괴하는 것을 막기 위해 지금 은빛날개 파수대가 전쟁노래 정찰대와 교전 중에 있네. 은빛날개 파수대가 특별히 이 숲을 지키려는 이유는 그들이 자연을 사랑하기 때문만은 아니라네.$B$B이 숲은 대규모 공격으로부터 잿빛 골짜기를 방어할 수 있게 해 주는 전략적 장벽을 이루고 있네. 이 숲이 없다면 아스트라나르는 하루나 이틀 안에 불모의 땅으로 병합되게 될 수밖에 없네.$B$B전쟁노래 정찰대와의 전투에 참여해 최선을 다해 주게! 얼라이언스를 위해!",o="전장 밖에 있는 얼라이언스 준장에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[8404]={d="전쟁노래 협곡에서 벌어지고 있는 전투는 단지 숲을 보호하기 위한 것만이 아니라 잿빛 골짜기와 불모의 땅 사이에 형성된 자연의 보호막을 지키기 위함이라는 것을 잊지 말게. 협곡에서 가지고 온 새로운 소식이라도 있나?",o="전쟁노래 협곡에서 벌어지고 있는 전투는 단지 숲을 보호하기 위한 것만이 아니라 잿빛 골짜기와 불모의 땅 사이에 형성된 자연의 보호막을 지키기 위함이라는 것을 잊지 말게. 협곡에서 가지고 온 새로운 소식이라도 있나?"}
+t[8405]={o="전쟁노래 협곡 명예 훈장 3개를 전장 밖에 있는 얼라이언스 준장에게 가져가십시오."}
+t[8406]={o="전쟁노래 협곡 명예 훈장 3개를 전장 밖에 있는 얼라이언스 준장에게 가져가십시오."}
+t[8407]={o="전쟁노래 협곡 명예 훈장 3개를 전장 밖에 있는 얼라이언스 준장에게 가져가십시오."}
+t[8408]={d="전쟁노래 협곡에서 벌어지고 있는 전투는 단지 숲을 보호하기 위한 것만이 아니라 잿빛 골짜기와 불모의 땅 사이에 형성된 자연의 보호막을 지키기 위함이라는 것을 잊지 말게. 협곡에서 가지고 온 새로운 소식이라도 있나?",o="전쟁노래 협곡에서 벌어지고 있는 전투는 단지 숲을 보호하기 위한 것만이 아니라 잿빛 골짜기와 불모의 땅 사이에 형성된 자연의 보호막을 지키기 위함이라는 것을 잊지 말게. 협곡에서 가지고 온 새로운 소식이라도 있나?"}
+t[8409]={d="썩은 계란이 통 안에 성공적으로 배치되었습니다.  사우스쇼어 여관의 앞으로의 에일 맥주는 망가질 것이 분명합니다!$B$B이제 티리스팔 숲의 고리버들 축제에 있는 암흑의 소환사 얀카에게 보고하고 성공을 보고해야 합니다.",o="티리스팔 숲의 밀짚인형 축제에 있는 암흑의 소환사 얀카에게 돌아가야 합니다."}
+t[841]={d="내가 한번 맞혀 보지. 어디... 당신이 하려던 그 무슨 세계 종말적인 사악한 일을 시간 안에 마치지 못한 거 아닌가? 아니지, 그게 아니라, 아마... 모래 속에 떨어뜨려 버렸겠지! 뭐, 이유야 어쨌든 당신에게 팔 여분의 동력원이 있긴 한데, 이번에는 열 개. 그렇지, 사막유랑단 물주머니 10개가 필요하다고!$B$B요즘은 모두 사정이 좋지 않은데다 동력원이 나무에서 자라는 것도 아니라서 말이야. 흠, 하지만 정말로 나무에서 자란다면 어떨까? 아예 동력원 나무를 만들어 버릴까...",o="가젯잔에 있는 선임기술자 빌지위즐에게 사막유랑단 물주머니 10개를 가져가 다른 동력원과 맞바꿔야 합니다."}
+t[8410]={d="바람의감시자 바스라가 지혜로운 주술사를 찾고 있다는 전갈이 왔소. 그런데 원소들을 모아 가져가야 대화상대로 인정하겠다는군.$B$B타렌 제분소 동쪽에 있는 강을 따라 북쪽으로 올라가다 보면 바스라를 찾을 수 있을 거요. 폐허가 나올 때까지 강을 거슬러 올라가야 하오.",o="물, 불, 대지, 바람의 샘플을 수집하여 바람의감시자 바스라에게 가져가야 합니다."}
+t[8411]={d="환영합니다, $c.  당신은 나에게 요소를 가져오고 우리는 이야기를합니다. $b$b내가 당신을 신뢰하기 전에 필요한 불, 공기, 물, 그리고 지구.  나는 당신이 지식이 있다는 것을 알게되었습니다.",o="바람의감시자 바스라에게 바람, 불, 대지, 물의 원소를 가져가야 합니다."}
+t[8412]={d="이곳의 정령들은 더 이상 나를 좋아하지 않습니다.$b$b당신은 누구보다 토템에 대해 잘 알고 있고, 저는 저를 보호하기 위해 영혼 토템이 필요합니다.  우리는 이미 요소를 얻었고 이제 더 많은 자연이 필요합니다.  좀 더 원초적.$b$b서부 역병지대에서는 발톱으로 곰을 죽이고 눈으로 거미를 죽일 수 있습니다.  썩은 새는 모든 것을 먹으므로 둘 중 하나를 가질 수 있습니다.",o="바람의감시자 바스라에게 정기의 토템을 만드는데 필요한 재료들을 가져가야 합니다."}
+t[8413]={d="The spirit totem just isn't enough.  We be needin' some voodoo magic to make it work jus' right.$b$bThe trolls in the sunken temple have feathers strong with voodoo magics.  Go there and kill Gasher, Mijan, Zolo, Hukku, Zul'lor, and Loro.  Then we have magic enough for a real spirit totem.",o="바람의감시자 바스라에게 부두 깃털들을 가져가야 합니다."}
+t[84135]={o="돌멩이와 같은 물건을 사용해 기계 부품을 꺼내야 합니다."}
+t[84137]={o="부력 인도 촉진제의 활용처를 찾아야 합니다."}
+t[84138]={o="여명의 설원에서 박사 유르겐스의 동료 나미에게 책과 관련된 상황을 설명해야 합니다."}
+t[8414]={d="반갑소, $c|1이여;여;. 이렇게 음울한 곳에서 당신 같이 빛의 힘을 행하는 자는 언제든지 환영이라오.$B$B당신의 신성한 힘으로 이곳으로 끊임없이 몰려오는 언데드와 싸울 수 있도록 도와주시오. 그리고 스컬지석을 최대한 많이 모아서 대사제이신 텔다니스님께 가져다주시오. 텔다니스 대사제님께서는 여기서 그리 멀지 않은 슬픔의 언덕에서 우서 경의 무덤을 지키고 계시다오.$B$B은빛 여명회 위임봉이 있어야만 스컬지석을 찾을 수 있으니 은빛 여명회 위임봉을 가지고 있지 않다면 저쪽에 있는 은빛장교 퓨어하트와 얘기해 보시오.",o="서부 역병지대에 있는 대사제 텔다니스에게 앞잡이의 스컬지석 20개를 모아 가져가야 합니다."}
+t[84146]={o="눈망루 마을에서 불타는 평원 상공에서 벌어진 비행선 사고로 유실됐던 나미의 붉은 가방을 찾아야 합니다."}
+t[84147]={o="여명의 설원 혈액 견본 15개와 20골드, 자연의정수 팔보호구를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[84148]={o="여명의 설원 혈액 견본 15개와 20골드, 야수추적자 손목띠를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[84149]={o="여명의 설원 혈액 견본 15개와 20골드, 원소술사 손목띠를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[8415]={d="사령관 아쉬람 발러피스트가 청정함과 용맹을 지닌 성기사가 필요하다고 요청해 왔소. 서부 역병지대의 남쪽에 있는 서리바람 거점으로 가면 그를 찾을 수 있을 것이오. 그를 찾아서 빛을 수호할 수 있도록 도와주시오!",o="서리바람 거점에 있는 사령관 아쉬람 발러피스트와 대화해야 합니다."}
+t[84151]={o="여명의 설원 혈액 견본 15개와 20골드, 기원의 팔보호구를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[84153]={o="여명의 설원 혈액 견본 15개와 20골드, 공포의 안개 팔보호구를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[84154]={o="여명의 설원 혈액 견본 15개와 20골드, 용맹의 팔보호구를 가지고 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[84155]={o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 자연의정수 팔보호구 1개와 함께 가져가야 합니다."}
+t[84157]={o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 원소술사 손목띠 1개와 함께 가져가야 합니다."}
+t[84158]={o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 기원의 팔보호구 1개와 함께 가져가야 합니다."}
+t[8416]={d="그대가 가져온 스컬지석에서 악마가 깨끗이 정화되었소.$B$B난 사령관인 아쉬람의 계획을 알고 있소이다. 그에게는 단 하나의 마력을 잃은 스컬지석이 반드시 필요할 겁니다. 스컬지를 물리칠 수 있도록 사령관 아쉬람에게 스컬지석을 가져다주시오.",o="서리바람 거점에 있는 사령관 아쉬람 발러피스트에게 마력을 잃은 스컬지석을 가져가야 합니다."}
+t[84160]={o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 정령의 손목띠 1개와 함께 가져가야 합니다."}
+t[84161]={o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 공포의 안개 팔보호구 1개와 함께 가져가야 합니다."}
+t[84162]={o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 용맹의 팔보호구 1개와 함께 가져가야 합니다."}
+t[84169]={o="아이언포지에 있는 델리아나에게 공포의 안개 허리띠 1개와 공포의 안개 장갑 1개를 가져가야 합니다."}
+t[8417]={d="저주받은 땅에 가면 한때 호드의 위대한 영웅이었던 영혼이 있는데 문제가 있는 것 같소. 비록 그의 육체는 죽었지만 전사의 명예는 영원할 것이오. 그와 대화해보고 무슨 일인지 알아내 그를 돕도록 하시오.",o="저주받은 땅의 입구에 있는 호드 영웅의 넋과 대화해야 합니다."}
+t[84173]={o="오그리마에 있는 모크바르에게 원소술사 허리띠와 원소술사 장갑을 가져가야 합니다."}
+t[84178]={o="오그리마에 있는 모크바르에게 용맹의 허리띠와 용맹의 건틀릿을 가져가야 합니다."}
+t[8418]={d="Now we must combine the inert scourgestones and create a weapon to shatter the ranks of undead.  This is no trivial task, $n.  Only the trolls of the sunken temple carry the kind of rare magic able to turn the evil of something against itself.$b$bIn the temple, the trolls are known as Gasher, Mijan, Zolo, Hukku, Zul'lor, and Loro.  Do not feel remorse for their corrupt souls... they are not without evil.",o="아쉬람 발러피스트에게 황색 부두 깃털, 청색 부두 깃털, 녹색 부두 깃털을 각 2개씩 가져가야 합니다."}
+t[84189]={o="원소술사 장화, 원소술사 다리보호구, 원소술사 어깨보호대를 하나씩 가지고 오그리마에 있는 모크바르에게 돌아가야 합니다."}
+t[8419]={d="악령의 숲에 사는 임프시라는 임프가 당신에게 부탁이 있답니다. 좀 수상하긴 하지만 어쨌든 \"신뢰 관계\"의 증표로 지옥 옷감을 한 장 가져오라더군요. 흑마법사로서 당신의 능력을 보아하니, 악령의 숲에서 지옥 옷감을 갖고 다니는 사티로스에 대해서 잘 알고 있을 것 같군요.$b$b피멍울 폭포 바로 위쪽에서 임프시를 찾을 수 있을 겁니다. 그곳은 매년 이맘 때쯤이면 무척이나 아름다운 경치를 뽐내지요.",o="악령의 숲에 있는 임프시에게 지옥 옷감을 한 장 가져가야 합니다."}
+t[842]={d="내가 서명한 이 징병 추천서를 크로스로드로 가져가도록 하게.$B$B저주스러운 셀그라 다크쏜이 그곳 책임자지. 그 악랄한 주술사는 아마 자네에게 임무를 맡기기 전에 혼을 쏙 빼놓을 거야. 스랄께서는 그녀에게 뭔가 특별한 것이 있다고 믿고 있네만, 글쎄... 난 잘 모르겠어.$B$B뭐, 판단은 자네 몫이니까...",o="카르갈의 전초 기지로부터 서쪽 길을 따라가십시오. T자형 갈림길에서 왼쪽 길을 따라 남쪽으로 가십시오. 크로스로드의 교차로에서 셀그라 다크쏜을 찾아야 합니다."}
+t[8420]={d="Maybe this sounds strange coming from an imp, but I'd like a pet of my own.  I really would.  It's just not fair that Niby gets me and I get nothing!$b$bIn fact, it doesn't even need to be a living pet.  I'd need something to start making it with, like some felcloth.  The satyrs here in Felwood sometimes have felcloth, so you'd just have to kill enough of them until you find some.  That doesn't sound so bad, does it?",o="악령의 숲에 있는 임프시에게 지옥 옷감을 한 장 가져가야 합니다."}
+t[8421]={d="이제 지옥 옷감이 있으니 *나만의* 인형을 만들 수 있게 되었어요.$B$B그런데 눈을 만들려면 다른 재료가 필요해요. 예쁜 눈을 만들 수 있게 강철나무를 가져다 주세요. 북쪽에 있는 강철나무 숲으로 가세요.$B$B참, 그리고 악마의 기운을 심어야 하니까 피멍울 정수도 있어야 돼요. 부패한 수액괴물이 그 정수를 가지고 있는데 보시다시피 저랑 나이비가 있는 바로 이곳 근처에서 찾을 수 있지요.",o="악령의 숲에 있는 임프시에게 썩은 나무 10개와 피멍울 정수 4개를 가져가야 합니다."}
+t[84211]={o="나머지 재료를 회수한 후, 눈망루 마을에 있는 나미에게 가야 합니다."}
+t[84212]={o="유르겐스가 찾는 책을 심탐액기연 실험실로 가져가야 합니다."}
+t[84213]={o="티리스팔 숲 또는 서부 몰락지대에서 원거리 통신 장치를 사용해 유르겐스에게 신호를 보내야 합니다. 그런 다음 유르겐스를 도와 전자 송신기의 기능을 시연해야 합니다."}
+t[8422]={d="인형이 거의 완성됐어요. 이제 속을 채울 재료만 있으면 돼요.$B$B가라앉은 사원에 있는 트롤들에게 나오는 부두 깃털이 제일로 좋지요. 게이셔, 마이잔, 졸로, 후쿠, 줄로, 로로라는 트롤들을 모두 해치워 주세요.$B$B쉬운 일은 아닐 줄은 저도 아니까 그 답례로 나이비의 소장품 중에서 하나를 드리겠어요. 나이비에게는 더 이상 필요 없을 거예요.",o="가라앉은 사원에 있는 트롤의 부두 깃털 6개를 가져가야 합니다."}
+t[8423]={d="<위아래로 훑어보는 호드 영웅>$B$B당신은 $c|1이;가; 확실하군. 당신에게 명예로운 일을 맡기려 하오. 그러나 당신의 실력을 확인해 봐야 하오.$B$B렉사르가 단 한칼의 재빠른 공격으로 지옥멧돼지를 죽여서 그의 검술의 날카로움을 확인했다고 하더군. 이제 지옷멧돼지를 죽여 당신의 실력을 확인해 보고자 하니 지옥멧돼지를 죽이고 돌아오시오.",o="저주받은 땅에 있는 지옥멧돼지 7마리를 처치하고 호드 영웅의 넋에게 돌아가야 합니다."}
+t[8424]={d="저주받은 땅에 연속된 어둠의혈맹의 출현은 나에게 큰 고통을 안겨 주고 있소. 그들의 어둠의 의식과 마법이 살아생전 내가 느꼈던 그 어떤 것과도 다른 고통이 되고 있소이다.$b$b난 당신을 통해 고통의 메시지를 전할 수 있으리라 생각하오. 녀석들에게 가서 내 분노를 그대로 전하시오.",o="저주받은 땅에서 어둠의혈맹 숙련사제, 이교도, 암살단원을 각 20명씩 해치우고 호드 영웅의 넋에게 돌아가야 합니다."}
+t[8425]={d="당신 덕분에 안식을 취할 수 있게 되었소. 당신은 보상을 받아야 할 자격이 충분하오.$B$B살아생전 내가 사용하던 무기와 갑옷은 최고라고 자부하오. 나에게는 더 이상 쓸모가 없으니 당신이 사용하는 것이 좋겠소.$B$B슬픔의 늪에 있는 가라앉은 사원으로 가서 트롤 수호자인 게이셔, 마이잔, 졸로, 후쿠, 줄로, 로로를 해치우시오. 그들이 가지고 있는 마법의 깃털을 사용하면 잠시 동안 내 육체를 만들어 내 무기와 갑옷을 당신에게 건넬 수 있는 시간을 벌 수 있소.",o="호드 영웅의 넋에게 가라앉은 사원에 있는 트롤들에게서 황색 부두 깃털, 청색 부두 깃털, 녹색 부두 깃털을 빼앗아 각 2개씩 가져가야 합니다."}
+t[8426]={d="전쟁노래 협곡에서 벌어지는 은빛날개 파수대와의 전투는 대단히 중요하오. 얼라이언스는 자기들 소유도 아닌 숲을 보호한다는 구실로 우리 호드 최대의 목재 공급원을 빼앗고 오히려 본래 주인인 우리를 쫓아내려 하고 있소.$B$B절대로 내버려둬서는 안 되오! 당신이 위대한 호드의 용사라는 증거를 가지고 내게 돌아오시오!",o="전장 밖에 있는 호드 전쟁인도자에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[8427]={d="전쟁노래 협곡에서 벌어지는 은빛날개 파수대와의 전투는 대단히 중요하오. 얼라이언스는 자기들 소유도 아닌 숲을 보호한다는 구실로 우리 호드 최대의 목재 공급원을 빼앗고 오히려 본래 주인인 우리를 쫓아내려 하고 있소.$B$B절대로 내버려둬서는 안 되오! 당신이 위대한 호드의 용사라는 증거를 가지고 내게 돌아오시오!",o="전장 밖에 있는 호드 전쟁인도자에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[8428]={d="전쟁노래 협곡에서 벌어지는 은빛날개 파수대와의 전투는 대단히 중요하오. 얼라이언스는 자기들 소유도 아닌 숲을 보호한다는 구실로 우리 호드 최대의 목재 공급원을 빼앗고 오히려 본래 주인인 우리를 쫓아내려 하고 있소.$B$B절대로 내버려둬서는 안 되오! 당신이 위대한 호드의 용사라는 증거를 가지고 내게 돌아오시오!",o="전장 밖에 있는 호드 전쟁인도자에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[8429]={d="전쟁노래 협곡에서 벌어지는 은빛날개 파수대와의 전투는 대단히 중요하오. 얼라이언스는 자기들 소유도 아닌 숲을 보호한다는 구실로 우리 호드 최대의 목재 공급원을 빼앗고 오히려 본래 주인인 우리를 쫓아내려 하고 있소.$B$B절대로 내버려둬서는 안 되오! 당신이 위대한 호드의 용사라는 증거를 가지고 내게 돌아오시오!",o="전장 밖에 있는 호드 돌격대장에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[843]={d="난 지금 슬픔에 빠져 홀로 이 길을 걷고 있네.$B$B바엘 모단의 드워프들이 우리의 땅을 망치고 있어. 기계들이 굉음을 내며 언덕을 갈라 버리고 끔찍한 폭발 소리와 함께 깊은 구멍이 곳곳에 나고 있지. 이 땅은 우리 부족의 옛 고향이자 다양한 자원의 산지였는데 이제 저 드워프들의 파괴에 의해 엉망이 되고 있네.$B$B외교적인 노력도 실패하고 말았으니 이제 단호한 행동을 취할 때야.$B$B바엘 모단 발굴지에서 드워프 놈들을 몰아내고 그들의 우두머리인 발굴조사단장 카즈고름의 보고서를 가져다주게.",o="갠 스톤스파이어가 바엘던 발굴인부 15명과 바엘던 현장감독 5명을 처치해 달라고 부탁했습니다. 그리고 카즈고름의 보고서를 갠 스톤스파이어에게 가져가야 합니다."}
+t[8430]={d="전쟁노래 협곡에서 벌어지는 은빛날개 파수대와의 전투는 대단히 중요하오. 얼라이언스는 자기들 소유도 아닌 숲을 보호한다는 구실로 우리 호드 최대의 목재 공급원을 빼앗고 오히려 본래 주인인 우리를 쫓아내려 하고 있소.$B$B절대로 내버려둬서는 안 되오! 당신이 위대한 호드의 용사라는 증거를 가지고 내게 돌아오시오!",o="전장 밖에 있는 호드 전쟁인도자에게 전쟁노래 협곡 명예 훈장 3개를 가져가야 합니다."}
+t[8431]={d="전쟁노래 협곡에서 은빛날개 센티넬과의 전투는 매우 중요합니다.  얼라이언스는 자기 소유가 아닌 숲을 보호한다는 구실로 가장 큰 목재 공급원 중 하나인 호드를 거부하려 합니다.$B$B이런 일이 일어나지 않도록 하십시오, $N!  호드를 합당하게 섬겼다는 증거를 가지고 내게 돌아오십시오!",o="전쟁노래 명예 훈장 3개를 전장 밖에 있는 호드 전쟁인도자에게 가져가십시오."}
+t[84318]={o="코린의 교차로에서 잃어버린 오르타스의 망치를 찾아야 합니다."}
+t[84319]={o="오르타스의 요청에 따라 역병의 숲 어딘가에 있는 누더기골렘 시체에서 잃어버린 방어구를 찾아야 합니다."}
+t[8432]={d="전쟁노래 협곡에서 은빛날개 센티넬과의 전투는 매우 중요합니다.  얼라이언스는 자기 소유가 아닌 숲을 보호한다는 구실로 가장 큰 목재 공급원 중 하나인 호드를 거부하려 합니다.$B$B이런 일이 일어나지 않도록 하십시오, $N!  호드를 합당하게 섬겼다는 증거를 가지고 내게 돌아오십시오!",o="전쟁노래 명예 훈장 3개를 전장 밖에 있는 호드 전쟁인도자에게 가져가십시오."}
+t[8433]={d="전쟁노래 협곡에서 은빛날개 센티넬과의 전투는 매우 중요합니다.  얼라이언스는 자기 소유가 아닌 숲을 보호한다는 구실로 가장 큰 목재 공급원 중 하나인 호드를 거부하려 합니다.$B$B이런 일이 일어나지 않도록 하십시오, $N!  호드를 합당하게 섬겼다는 증거를 가지고 내게 돌아오십시오!",o="전쟁노래 명예 훈장 3개를 전장 밖에 있는 호드 전쟁인도자에게 가져가십시오."}
+t[84330]={o="스트라솔름의 냉혈한 말레키에게서 죽음의 룬석을 입수한 후 동부 역병지대 남서쪽 지하 납골당 근처에서 썩어가는 드워프 시체를 찾아야 합니다."}
+t[8434]={d="전쟁노래 협곡에서 은빛날개 센티넬과의 전투는 매우 중요합니다.  얼라이언스는 자기 소유가 아닌 숲을 보호한다는 구실로 가장 큰 목재 공급원 중 하나인 호드를 거부하려 합니다.$B$B이런 일이 일어나지 않도록 하십시오, $N!  호드를 합당하게 섬겼다는 증거를 가지고 내게 돌아오십시오!",o="전쟁노래 명예 훈장 3개를 전장 밖에 있는 호드 전쟁인도자에게 가져가십시오."}
+t[8435]={d="전쟁노래 협곡에서 은빛날개 센티넬과의 전투는 매우 중요합니다.  얼라이언스는 자기 소유가 아닌 숲을 보호한다는 구실로 가장 큰 목재 공급원 중 하나인 호드를 거부하려 합니다.$B$B이런 일이 일어나지 않도록 하십시오, $N!  호드를 합당하게 섬겼다는 증거를 가지고 내게 돌아오십시오!",o="전쟁노래 명예 훈장 3개를 전장 밖에 있는 호드 전쟁인도자에게 가져가십시오."}
+t[8436]={d="얼라이언스와의 충돌이 이제 전면전으로 발전했소. 어느 쪽도 더는 거짓 구실을 대서 전쟁을 도발하거나 상대편에서 싸움을 걸어오기만을 기다릴 필요는 없지.$B$B아라시 분지 전투의 목적은 단순하고 분명하오. 바로 자원 쟁탈전이지! 얼라이언스 놈들이 자원을 차지해서 우리를 공격하는 데 쓰기 전에 우리가 먼저 자원을 전쟁 물자로 공급해야 하오. 자원을 원활하게 보급할 수 있도록 우리 포세이큰 파멸단에 힘을 보태주시오!",o="전장 밖에 있는 호드 전쟁인도자에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8437]={d="Our conflict with the Alliance has escalated to a true war.  No longer are false pretenses to enter into battle used or expected by either side at this point.$B$BThe battle for the Arathi Basin is one of resources, plain and simple.  Either the Alliance gets the resources and uses them against us or we get them and use them to keep our war efforts going.  Help the Defilers maintain the flow of resources we need, $N!",o="전장 밖에 있는 호드 전쟁인도자에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[84377]={o="렌드 블랙핸드의 머리카락을 스톰윈드에 있는 단장 마티아스 쇼에게 가져가야 합니다."}
+t[8438]={d="얼라이언스와의 충돌이 이제 전면전으로 발전했소. 어느 쪽도 더는 거짓 구실을 대서 전쟁을 도발하거나 상대편에서 싸움을 걸어오기만을 기다릴 필요는 없지.$B$B아라시 분지 전투의 목적은 단순하고 분명하오. 바로 자원 쟁탈전이지! 얼라이언스 놈들이 자원을 차지해서 우리를 공격하는 데 쓰기 전에 우리가 먼저 자원을 전쟁 물자로 공급해야 하오. 자원을 원활하게 보급할 수 있도록 우리 포세이큰 파멸단에 힘을 보태주시오!",o="전장 밖에 있는 호드 돌격대장에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8439]={d="Our conflict with the Alliance has escalated to a true war.  No longer are false pretenses to enter into battle used or expected by either side at this point.$B$BThe battle for the Arathi Basin is one of resources, plain and simple.  Either the Alliance gets the resources and uses them against us or we get them and use them to keep our war efforts going.  Help the Defilers maintain the flow of resources we need, $N!",o="전장 밖에 있는 호드 전쟁인도자에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[844]={d="당신의 첫번째 희생양이 될 상대는 아마 손쉬운 놈들일 거야.$B$B동쪽에서 초원타조가 우리의 보급 식량을 계속 훔쳐 먹고 있어 골칫거리가 되고 있지.$B$B초원타조를 처치하고 그 부리를 가져와 줘.",o="초원타조 부리 7개를 모은 후 크로스로드에 있는 셀그라 다크쏜에게 돌아가십시오."}
+t[8440]={o="전장 밖에 있는 호드 전쟁인도자에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8441]={o="전장 밖에 있는 호드 전쟁인도자에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8442]={o="전장 밖에 있는 호드 전쟁인도자에게 아라시 분지 명예 훈장 3개를 가져가야 합니다."}
+t[8443]={o="얼라이언스 놈들과 전쟁을 치르려면 자원이 필요하오! 전투가 한창일 때 보급품 물량이 바닥나서는 절대 안 되오. 적에게 아라시 분지가 넘어가지 않도록 만전을 기하시오!"}
+t[8444]={d="x",o="x"}
+t[8445]={d="x",o="x"}
+t[8446]={d="이 물건 때문에 세상이 오염되는 것입니다.$B$B이 물건과 에메랄드의 꿈에서 나타난 4마리 용 사이에 어떤 관련이 있는 것 같습니다. 이 물건의 숨겨진 용도를 알 수 있는 인물을 찾아야만 합니다. 달숲이나 세나리온 요새에 있는 드루이드가 도움을 줄 수 있을 것입니다.",o="악몽이 깃든 물건에 숨겨진 의미를 해석할 수 있는 이를 찾아야 합니다. 강력한 힘을 가진 드루이드가 도움을 줄 수 있을 것입니다."}
+t[8447]={d="엘룬아라 호수의 물이 이 물체를 뒤덮고 있는 악몽을 녹일 것입니다.  정화할 시간을 주세요, $N.",o="달의 숲에 있는 수호자 레물로스가 악몽이 깃든 물건을 정화할 때까지 기다려야 합니다."}
+t[845]={d="얼룩말들은 불모의 땅에서 그렇게 사나운 짐승은 아닐지 몰라도 초원타조보다는 까다로운 골치거리들이지. 겨우 얼룩말이라니 실망했나? 걱정마, 다음엔 충분히 강한 놈들을 상대하도록 해줄 테니 우선 이놈들부터 처리해줘.$B$B북쪽이나 남쪽으로 가서 얼룩말들을 해치우고 발굽을 가져와. 그 다음에는 좀 더 강한 놈들을 붙여주지.",o="굶주린 얼룩말이나 사나운 얼룩말을 처치하여 얼룩말 발굽 4개를 모아 크로스로드에 있는 셀그라 다크쏜에게 가져다주어야 합니다."}
+t[8458]={d="I believe I can find this demon lord given the proper reagents.$B$BIf he is indeed as powerful as I suspect, I will need items gathered from deadly creatures. But you act in the Warchief's name, so I am sure you will accept my task.$B$BFirst, I will have to break any wards he has against scrying. For this, I will need the scalp from a satyr--but not any satyr. The scalp must come from a Hatefury shadowstalker.$B$BSearch for them among the ancient ruins in the northeast of Desolace.",o="Bring a Shadowstalker Scalp to Maurin Bonesplitter in Desolace."}
+t[8459]={d="Description",o="Log"}
+t[846]={d="지금도 저들이 폭약과 시끄러운 기계를 이용해 땅을 파헤치고 있다는 것은 명백한 사실입니다. 곧 새로 부임할 현장감독이 잔인한 파괴를 계속하겠지...$B$B저는 저 괘씸한 드워프 놈들에게도 폭발의 맛을 제대로 한번 보여주고 싶군요. 그러려면 니트로글리세린과 나무 펄프, 질산나트륨을 혼합하여 폭발물을 만들어야 하지요. 요새에 있는 소총병, 병사, 그리고 장교들에게 이 재료가 있다는군요.$B$B이 물건들을 모아 제게 가져오십시오. 그러면 드워프들에게 잊지 못할 선물을 안겨 주겠습니다!",o="갠 스톤스파이어가 니트로글리세린 6병, 나무 펄프 6묶음, 질산나트륨 표본 6개를 가져다 달라고 부탁했습니다."}
+t[8460]={d="나무구렁일족은 유일하게 타락을 피해 간 펄볼그 부족이오. 하지만 많은 종족들은 적인지 친구인지 알아보려 하지도 않고 맹목적으로 펄볼그를 죽이고 있소. 상황이 이러하니 나무구렁일족은 남을 잘 믿지 않소.$B$B당신이 우리의 친구임을 증명하고 싶다면 악령의 숲에서 타락한 마른가지일족을 몰아내 주시오. 그러면 언젠가 당신을 동료로 인정하겠소. 서쪽으로 가면 마른가지일족의 전사, 길잡이, 정원사를 찾을 수 있을 거요.",o="그라즐이 자기 일족의 친구임을 입증하려면 마른가지일족 전사, 길잡이, 정원사를 각각 6마리씩 처치해달라고 부탁했습니다. 임무를 마치면 악령의 숲 남쪽, 에메랄드 성소 근처에 있는 그라즐에게 돌아가십시오."}
+t[8461]={d="여기서 곧장 남서쪽으로 가면 마른가지일족 펄볼그들의 야영지가 있소. 지금 사악한 기운이 야영지까지 침투했는데, 문제가 되기 전에 그들을 끝장내 버리고 싶소.$B$B마른가지일족이 사악하긴 해도 악마의 영향을 받아 영혼이 타락한 것뿐이오. 본성이 사나운 것은 아니지만 나도 이제 어찌할 도리가 없소. 동족과 싸워야 한다는 사실이 너무나 슬프기만 하지만...$B$B부디 이 일을 맡아주시오, $N. 그리고 돌아오면 자세한 얘기는 들려주지 않아도 되오. 내 가슴만 무너질 테니까...",o="나피엔이 마른가지일족 보초, 복수자, 주술사를 각각 6마리씩 처치해 달라고 부탁했습니다. 일을 마치면 악령의 숲 북쪽, 나무구렁 요새 입구 근처에 있는 나피엔에게 돌아가십시오."}
+t[8462]={d="당신이라면 우리 나무구렁일족을 위협하는 더욱 큰 문제도 충분히 처리할 수 있을 것이라 믿소. 그만한 능력이 있다는 것을 여기서 충분히 증명해 보였으니 말이오.$B$B이 길을 따라 북쪽으로 쭉 가면 나무구렁 요새 입구가 나오는데, 그곳에 나피엔이라고 하는 우리 일족 한 명이 보초를 서고 있소. 그의 모습이 다소 야만적이고 흉포한 짐승처럼 보이겠지만 겁낼 필요는 없소. 그는 우리 마을을 위협하는 악의 무리에 맞서 싸울 조력자를 찾고 있는 것뿐이니까.",o="악령의 숲에 있는 큰 길을 따라 북쪽으로 가서 나피엔이라는 펄볼그와 대화하십시오. 나피엔은 나무구렁 요새 입구에서 보초를 서고 있습니다."}
+t[8464]={d="우리 나무구렁일족은 보통 남의 일에 잘 간섭하지 않소. 우리에게 신임을 얻은 자들은 무사 통과시켜 주고 다른 펄볼그 부족과의 마찰도 가능한 한 피하려 한다오.$B$B그런데, 최근 눈사태일족이 부쩍 공격적으로 변했소이다. 자신들이 이해하지 못하는 어떤 것에 대한 공포와 증오에 휩싸여 완전히 광분한 상태인 것 같소.$B$B당신이 그들의 수를 줄일 수 있다면 우리에겐 큰 도움이 될 거요. 여기서 동쪽으로 멀리 있는 눈사태일족 마을로 가서 그들을 찾아보시오.",o="살파가 눈사태일족 주술사 8마리, 눈사태일족 보초 8마리, 눈사태일족 펄볼그 8마리를 처치해달라고 부탁했습니다. 살파는 여명의 설원에 있는 나무구렁 요새의 입구 바로 밖에 있습니다."}
+t[8465]={d="The threat of corruption comes not only from the Deadwood furbolgs to the south, but also from the east and the Winterfall furbolgs of Winterspring.  If you wish to further aid us, speak with Salfa on the other side of the Hold, by the Winterspring entrance.  Follow the path to the left to reach it.$B$BBe warned - if my kind inside considers you hostile or hated, they will attack.  Travel as quick as you can, avoiding conflict.  To kill a Timbermaw - even in self defense - will only alienate you further.",o="나무구렁 요새를 통과하여 여명의 설원으로 가서 나무구렁 요새 입구를 지키고 서 있는 살파와 대화하십시오."}
+t[847]={d="이... 이 힘은... 이게 토건이 내게 보여 주고 싶어했던 주술사의 힘인가? 정말... 정말 흥미롭군. 토건에게 가서 내가 크게 감동했다고 전해 주게. 물론 지금 당장 이야기일 뿐이지만. 그가 무슨 이야기를 하는지 들어 보겠네.",o="토건과 대화해야 합니다."}
+t[8470]={d="당신이 발견한 것은 마른가지일족 펄볼그들이 사용하는 의식의 토템 중 하나입니다. 겉으론 특별할 것이 없어 보이지만 내부에서 뿜어져 나오는 절망감을 생생하게 느낄 수 있습니다. 마른가지일족 펄볼그가 겪고 있는 타락을 가장 잘 설명해 줄 수 있는 것이 있다면 틀림없이 바로 이 물건일 것입니다.$B$B나무구렁 요새 안에 있는 펄볼그 중 하나가 이 토템의 용도에 대해 알아낼 수 있을 것 같기는 한데... 그들이 당신과의 대화에 응할지는 그들의 신뢰를 얼마나 얻어내는가에 달렸습니다.",o="나무구렁 요새 안으로 마른가지일족 의식의 토템을 가지고 가서 그 용도를 알아낼 수 있는 펄볼그를 찾아야 합니다. 중립적 이상의 평판을 받아야만 나무구렁일족과 대화할 수 있습니다."}
+t[8471]={d="당신이 발견한 물건은 눈사태일족 의식의 토템 중 하나입니다. 겉보기에는 특별한 점이 없는 것 같지만 공포와 절망을 뿜어내고 있는 것이 생생하게 느껴집니다. 많은 눈사태일족 펄볼그들이 이런 물건을 지니고 다닌다는 사실은 그들의 상황을 파악하는 데 큰 도움이 될 것이 분명합니다.$B$B나무구렁 요새 안에 있는 펄볼그 중 하나가 이 토템의 용도에 대해 알 텐데... 당신과의 대화에 응할지는 그들의 신뢰를 얼마나 얻어내는가에 달렸습니다.",o="나무구렁 요새 안으로 가서 눈사태일족 의식의 토템의 용도를 알아낼 수 있는 펄볼그를 찾아야 합니다. 중립적 이상의 평판을 받아야만 나무구렁일족과 대화할 수 있습니다."}
+t[848]={d="불모의 땅에 있는 오아시스엔 신비한 비밀이 숨겨져 있네. 물속에서 생명의 힘이 흘러 나와 이 물을 마시면서 사는 식물과 짐승들에게 생기를 불어넣어 주고 있지.$B$B뿐만 아니라 종 자체를 변화시키는 경우도 있네.$B$B이 신비의 오아시스 근처에서 자라는 버섯이 있는데, 우리 로데론의 연금술사들은 이 버섯 포자에 매우 유용한 성분이 들어 있는 것으로 보고 있지.$B$B내게 이 포자를 가져다주면 정말로 고맙겠네.",o="크로스로드에 있는 연금술사 헬브림에게 버섯 포자 4개를 가져다주어야 합니다."}
+t[8481]={d="$N, thanks to you we have devised a way to summon forth the root of all evil for the Winterfall tribe - the corrupting demon that dominates them!$B$BTake this torch to the mouth of High Chief Winterfall's personal cave and plant it there.  Doing so will force the demon to reveal itself and investigate.  This is when you and your allies must strike it down!  Only the essence of the fallen demon will begin the lengthy healing process of the Winterfall tribe... and the salvation of Timbermaw Hold.",o="눈사태일족 펄볼그 마을에 있는 대족장 눈사태의 동굴 입구에 악마 소환의 횃불을 꽂은 후 악마를 해치우고 나무구렁 요새에 있는 외눈 고른에게 잔디비어스의 정수를 가져가야 합니다."}
+t[8484]={d="당신의 행동은 단순한 영웅 $N의 이야기를 뛰어넘습니다.  당신이 당신의 백성을 대표한다면, 당신의 백성은 우리가 평화를 이루기 위해 노력할 사람들입니다.$B$B부탁합니다. 이 제물을 철산에 거주하는 드워프 왕에게 가져가십시오.  당신이 이 도시를 아이언포지라고 부르시리라 믿습니다.  과거에 그는 동맹을 대신하여 우리와 접촉을 시도했습니다.  이제 평화를 중개하려는 동맹의 노력에서 당신을 핵심으로 인정하는 것이 적절합니다.",o="아이언포지에 있는 국왕 마그니 브론즈비어드에게 평화의 나무구렁일족 공물을 가져가야 합니다."}
+t[8485]={d="당신의 행동은 단순한 영웅 $N의 이야기를 뛰어넘습니다.  당신이 당신의 종족을 대표한다면 당신의 종족은 우리가 평화를 이루기 위해 노력할 사람들입니다.$B$B부탁합니다. 이 제물을 듀로타 땅에 거주하는 오크 대족장에게 가져가십시오.  이 도시를 오그리마라고 부르시리라 믿습니다.  과거에 그는 자신의 호드를 대신하여 우리와 접촉을 시도했습니다.  이제 평화를 중개하려는 호드의 노력에서 당신을 핵심으로 인정하는 것이 적절합니다.",o="오그리마의 스랄에게 평화의 나무구렁일족 공물을 가져가야 합니다."}
+t[849]={d="카즈고름의 보고서를 보니, 폭발을 일으키는 건 별로 어렵지 않겠어.$B$B흠... 이제 완성됐네.$B$B그대에게 특별한 임무를 맡기겠네. 이 폭탄을 가지고 가서 바엘 모단에 있는 비행기를 폭파시켜 버리게.$B$B그 비행기는 그곳 기반 시설의 핵심일 뿐 아니라 전쟁 무기로도 사용되고 있네. 하지만 더욱 중요한 것은 그것이 드워프들의 힘의 상징이자 우리 타우렌의 명예를 더럽힌 기계라는 점이지.$B$B이 명예로운 임무를 완수해 준다면 그대에게 충분히 보답하겠네.",o="바엘 모단에 있는 비행기를 파괴하고 갠 스톤스파이어에게 돌아가십시오."}
+t[8492]={d="안녕하십니까, $c|1이여;여;, 보아하니 군수 물자를 확보하는 일에 딱 맞을 것 같군요! 우리는 지금 안퀴라즈 전쟁에 필요한 자원을 확보하기 위해 도움이 절실한 상황이며 당신에게 운이 좋은 날이로군요.$B$B난 구리 주괴 20개씩을 모으고 있습니다. 매우 의미 있는 일이 될 텐데... 어떻습니까, 얼라이언스 연합을 도와주겠습니까?",o="아이언포지의 군사 지구에 있는 하사관 스톤브로우에게 구리 주괴 20개를 가져가야 합니다."}
+t[8493]={d="다시 돌아왔군요? 좋습니다! 안퀴라즈 전쟁에 필요한 물자를 확보하려면 구리 주괴가 더 필요합니다. 우리를 도와주겠습니까?",o="아이언포지의 군사 지구에 있는 하사관 스톤브로우에게 구리 주괴 20개를 가져가야 합니다."}
+t[8494]={d="이봐... 거기 멋쟁이 친구, 정말 반갑소. 당신이 모험을 떠나 있는 동안 소식을 못 들을 경우에 대비해 얼라이언스 연합에서는 안퀴라즈에서 벌어질 전쟁을 준비를 해왔소이다. 현재 철 주괴가 많이 필요한 상태인데 내게 철 주괴 20개를 가져다주시오. 당신만 믿겠소. 그래도 되겠지?",o="아이언포지의 군사 지구에 있는 하사관 칸스에게 철 주괴 20개를 가져가야 합니다."}
+t[8495]={d="너무 빨리 돌아왔어?  당신 $c에 대한 내 낮은 평가를 다시 평가하게 만들지 마세요.  따라서 알다시피 우리는 여전히 모든 무기, 갑옷, 스팀 탱크 및 버그 사냥을 위해 필요한 모든 것을 위한 철 막대가 충분하지 않습니다.  줄구룹으로의 모든 여행 사이에 또 ​​다른 20개의 철괴 더미를 다시 가져올 수 있다고 생각하십니까?",o="아이언포지의 군사 지구에 있는 하사관 칸스에게 철 주괴 20개를 가져가야 합니다."}
+t[8496]={d="최근 발생한 부상자로 인해 전장에서 붕대가 많이 부족하다고 합니다. 응급 치료에 쓰는 붕대를 구해 세나리온 요새에 있는 바람소환사 프라우드혼에게 전달해 주십시오.",o="실리더스 세나리온 요새에 있는 바람소환사 프라우드혼에게 두꺼운 룬매듭 붕대, 두꺼운 마법 붕대, 두꺼운 비단 붕대를 각각 30개씩 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 X도 함께 가져가야 합니다."}
+t[8497]={d="세나리온 요새에 지금 신병들이 도착했는데 과연 사막에서 살아남을 수 있느냐가 문제입니다. 경험이 부족한 신병들에게는 맹독을 가진 다양한 생물뿐 아니라 탈수증도 심각한 위협이 될 수 있습니다. 사막 긴급구호 물자가 쓸만한 물건들을 모아서 세나리온 요새에 있는 캘랜드라스에게 가져가십시오.",o="실리더스의 세나리온 요새 여관에 있는 캘랜드라스에게 물의 보주, 강력한 해독제, 훈제 사막 경단을 각각 4개씩 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 I도 함께 가져가야 합니다."}
+t[8498]={d="우리 정찰병들의 보고에 의하면 황혼의망치단 지휘관들이 새로운 전투명령서를 하달했다고 합니다. 황혼의 예언자들이 이 명령서를 배포하고 있는데 경비가 철통 같답니다. 황혼의 전투명령서를 가로채서 지휘관 마랄리스에게 전해 주십시오.",o="황혼의 전투명령서를 찾아서 실리더스의 세나리온 요새에 있는 지휘관 마랄리스에게 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 전술 임무 지령 X도 함께 가져가야 합니다."}
+t[8499]={d="얼라이언스 연합에 필요한 게 무엇인지를 물어봐 주시다니 정말 친절한 분이시군요. 현재 다른 물자들도 모두 부족해 열심히 모으고 있는 중이지만, 특히 토륨 주괴가 많이 필요한 실정입니다. 제가 맡은 임무도 바로 그것이죠. 토륨은 전쟁에 필요한 여러 가지를 만드는 데 사용되지만, 현재 가장 시급한 것은 증기 전차를 만들어 완성되는 즉시 실리더스로 공수해야 하는 일입니다. 우리를 도와주시겠습니까?",o="아이언포지의 군사 지구에 있는 남작부인 트윈브레이드에게 토륨 주괴 20개를 가져가야 합니다."}
+t[85]={d="얼마 전 목걸이를 잃어 버렸는데, 아무래도 내 생각엔 빌리 맥클루어라는 꼬마가 가져간 것 같아요. 그 꼬마는 주로 동쪽에 있는 맥클루어 포도밭에서 놀곤 한답니다.$B$B내 목걸이를 좀 되찾아 주세요. 제발 이 나이 든 과부의 소원을 들어주세요.",o="빌리 맥클루어와 대화하십시오."}
+t[850]={d="켄타우로스는 수년간 타우렌들을 괴롭혀 왔어. 최근에는 불모의 땅에 위협이 느껴질 정도로 콜카르 켄타우로스의 수가 늘어났지. 예전에는 오합지졸처럼 돌아다녔는데 지금은 이들을 하나로 통합한 지도자가 생긴 것 같아.$B$B이곳에 있는 우리 세력을 지키기 위해서는 켄타우로스 지도자를 없애야 하네.$B$B북쪽의 잊혀진 웅덩이 근처로 가서 바라크 코도베인을 처치하고 지도자의 상징인 머리띠를 가져오게.",o="바라크 코도베인을 처치하고 그 증거로 그의 머리띠를 크로스로드 서쪽에 있는 렉타르 데스게이트에게 가져가야 합니다."}
+t[8500]={d="다시 만나서 반갑습니다 $N.  그동안 잘 지내셨길 바랍니다.  우리에게 여전히 토륨 막대가 필요한 것은 사실입니다.  여유가 있다면 안퀴라즈 전쟁을 위해 수집하겠습니다.",o="아이언포지의 군사 지구에 있는 남작부인 트윈브레이드에게 토륨 주괴 20개를 가져가야 합니다."}
+t[8501]={d="전쟁을 위한 준비가 한창인 지금, 실리더스 지역에 나타나는 실리시드의 존재는 우리 일에 커다란 위협으로 떠오르고 있습니다. 당신은 하이브아쉬 공격을 위한 지원군으로 선택되었습니다. 주요 목표는 날아다니는 독침 하이브아쉬입니다.$B$B임무를 마치면 지휘관 마랄리스에게 돌아가서 보고하십시오.",o="독침 하이브아쉬 30마리를 처치한 후 실리더스 세나리온 요새에 있는 지휘관 마랄리스에게 보고하십시오. 이 임무를 완료하려면 전투 임무 지령 XII를 가져가야 합니다."}
+t[8502]={d="전쟁 준비가 한창인 지금, 실리더스 지역에 출몰하는 실리시드 무리의 존재는 우리 일에 점점 더 커다란 위협으로 떠오르고 있습니다. 당신은 하이브아쉬 공격을 위한 지원군으로 선택되었습니다. 주요 목표는 일꾼 하이브아쉬입니다.$B$B임무를 마치면 지휘관 마랄리스에게 돌아가서 보고하십시오.",o="일꾼 하이브아쉬 30마리를 처치해야 한 다음 실리더스 세나리온 요새에 있는 지휘관 마랄리스에게 보고하십시오. 또한, 이 퀘스트를 완료하려면 전투 임무 지령 III도 함께 가져가야 합니다."}
+t[8503]={d="갈래물풀이 얼마나 유용하게 쓰이는지 이미 말씀드리지 않았던가요? 아닌가요? 오, 이런... 어쨌든 우리는 갈래물풀이 많이 필요해요. 제가 많이라는 표현을 사용할 때는 정말 많이 필요하단 소리여요! 마아아않이요! 우리를 도와주실 수 있겠어요? 물론 갈래물풀을 우리에게 넘기시면 그것으로 만들 수 있는 멋진 물건들은 가질 수 없게 되겠지만 대신 좋은 일을 하시게 되는 겁니다!",o="아이언포지의 군사 지구에 있는 병사 드랙슬게이지에게 갈래물풀 20개를 가져가야 합니다."}
+t[8504]={d="다시 오셨군요... 무슨 일로 오셨죠? 아, 갈래물풀이 더 필요한지 알아보러 오셨군요! 운이 좋으시네요. 아주 중요한 이 질문에 답을 하자면... 예, 아주 절실히 필요해요! 갈래물풀 20개를 더 모아 주실 수 있으시죠?",o="아이언포지의 군사 지구에 있는 병사 드랙슬게이지에게 갈래물풀 20개를 가져가야 합니다."}
+t[8505]={d="보라 연꽃은 쓸모가 많은 꽃입니다. 난 보라 연꽃 전문가로서 얼라이언스 연합의 부탁으로 여기에서 일하고 있답니다. 채집한 약초를 잘 보관하고, 작전에 필요한 보라 연꽃을 충분히 확보하는 것이 내가 맡은 일입니다.$B$B아제로스 곳곳에 다니면서 보라 연꽃을 찾으면 내게 가져다주시기 바랍니다. 그래 주시겠습니까?",o="아이언포지의 군사 지구에 있는 수석 연금술사 나이트송에게 보라 연꽃 20개를 가져가야 합니다."}
+t[8506]={d="어서 오십시오, $c|1이여;여;. 보라 연꽃이 조금씩 모이고 있기는 하지만 좀 더 많이 필요합니다. 보라 연꽃을 좀 더 모으실 수 있다면, 부탁이니 꼭 내게 가져와 주십시오.",o="아이언포지의 군사 지구에 있는 수석 연금술사 나이트송에게 보라 연꽃 20개를 가져가야 합니다."}
+t[8507]={d="반갑소, $N. 전쟁에서 중요한 역할을 맡으려면 우선 그대 몫의 야전 임무를 완수해야 하오.$B$B하이브조라 외곽으로 가면 블랙앤빌 연대장이 이끄는 아이언포지 여단이 있을 거요.$B$B연대장이나 부관인 자넬라 스타우트해머에게 보고한 후 돌아오시오. 더욱 중요한 임무를 준비해 놓고 기다리겠소.$B$B아, 한 가지 당부할 것은 오그리마 군단에 절대 가까이 가지 마시오. 양진영의 군대는 뿌리 깊은 적개심 때문에 적당히 떨어져 있을 수밖에 없는 상황이외다.",o="하이브조라 외곽에 있는 아이언포지 여단의 주둔지로 가십시오. 서명되지 않은 야전 임무 보고서를 연대장 블랙앤빌에게 제출하고 서명된 야전 임무 보고서를 받아야 합니다. 그런 다음 실리더스 세나리온 요새에 있는 바람소환사 칼돈에게 돌아가십시오. 주의: 아이언포지 여단의 일원을 치유하거나 이로운 마법을 걸면 전투 상태가 됩니다."}
+t[8509]={d="요점만 간단히 말하겠습니다, $c|1이여;여;. 안퀴라즈 전쟁을 대비해 얼라이언스에 필요한 것은 아서스의 눈물입니다. 그것도 아주 많이 필요합니다. 전 명령에 따를 뿐이니 이유는 묻지 마십시오. 저도 별로 알고 싶지 않으니까요... 어쨌든 아서스의 눈물을 최대한 많이 모은 후 제게 가져다주시면 됩니다. 이 일을 맡으시겠습니까?",o="아이언포지의 군사 지구에 있는 선임하사 저메인에게 아서스의 눈물 20개를 가져가야 합니다."}
+t[851]={d="광신자 베로그, 그는 불모의 땅 전역을 돌아다니지. 그래서 그를 찾아내기란 쉬운 일이 아니야. 하지만 그의 본거지라 할 수 있는 남동쪽의 죽은 오아시스 부근 지휘 천막에서 그를 유인해내는 건 가능할지도 모르네.$B$B남동쪽의 죽은 오아시스로 가서 지휘 천막 주변의 켄타우로스들을 공격하게. 매우 위험한 일이긴 하지만 켄타우로스를 상당수 처치하면 분명히 경계 태세로 접어들 거야. 그러면 베로그가 몸소 공격하러 나오겠지.$B$B그의 머리띠를 가지고 오면 바라크 코도베인의 머리띠와 나란히 두도록 하지.",o="베로그를 처치하고 그 증거로 그의 머리띠를 크로스로드 서쪽에 있는 렉타르 데스게이트에게 가져가야 합니다."}
+t[8510]={d="네, 아직 아서스의 눈물이 더 필요한 것 같습니다.  나는 당신이 저번에 저를 위해 그것들을 모아둔 일반적인 위치에서 그것들을 찾을 수 있을 것이라고 상상할 것입니다.  이것을 빨리 얻을수록 안퀴라즈에 있는 군대에 대한 공세를 더 빨리 시작할 수 있습니다.$B$B우리를 다시 도와주시겠습니까 $c?",o="던 모로 비행장에 있는 선임하사 저메인에게 아서스의 눈물 20개를 가져가야 합니다."}
+t[8511]={d="우리 스톤플레이어 가문은 아주 오래전부터 무두질을 가업으로 해 왔어요. 얼라이언스 연합에서 내 가족에게 안퀴라즈 전쟁에 필요한 얇은 가죽을 모으는 일을 도와 달라고 부탁한 것도 그러한 연유에서지요. 내가 여기서 하는 일은 가죽이 용도에 맞게 제대로 무두질 되었는지를 확인하는 것이랍니다. 하지만 당신의 도움이 필요합니다.$B$B나는 일 때문에 이곳을 떠날 수 없으니 당신이 대신 가서 가죽을 모아다 주면 좋겠는데... 어때요? 한번 해 보겠어요?",o="아이언포지의 군사 지구에 있는 보니 스톤플레이어에게 얇은 가죽 10개를 가져가야 합니다."}
+t[8512]={d="다시 만나 반가워요. 여러 가지 군수 물자를 만들려면 아무래도 얇은 가죽이 더 필요할 것 같군요. 10개만 더 가져다 주면 충분할 것 같은데...",o="아이언포지의 군사 지구에 있는 보니 스톤플레이어에게 얇은 가죽 10개를 가져가야 합니다."}
+t[8513]={d="예, 그렇습니다. 저는 군수 물자에 필요한 일반 가죽을 찾아 수집하는 일을 담당하고 있습니다. 어떻게 구했는지는 상관없으니 일반 가죽을 구해서 제게 가져다주십시오. 바쁘지 않으시다면 도움의 손길을 보내주시면 정말 감사하겠습니다.",o="아이언포지의 군사 지구에 있는 병사 포터에게 일반 가죽 10개를 가져가야 합니다."}
+t[8514]={d="네, 지금까지 모은 일반 가죽은 모두 $2063w개입니다. 너무 많은 부탁을 드리는 것 같아 죄송합니다만, 괜찮으시다면 제게 할당된 몫을 마저 채울 수 있도록 도와주셨으면 합니다.",o="던 모로 비행장에 있는 병사 포터에게 일반 가죽 10개를 가져가야 합니다."}
+t[8515]={d="오, 마침 잘 왔어요, $C님. 여기도 할 일이 아주 많을 거예요! 안퀴라즈 전쟁 준비가 절정에 이르렀는데 저는 여기로 들어오는 두꺼운 가죽의 모든 기록을 관리해야 해요. 두꺼운 가죽으로는 아주 다양한 것들을 만들 수 있죠. 하지만 그러려면 우선 많은 양을 확보해야 한답니다. 제 말 이해하겠죠? 그게 바로 당신이 여기서 할 일이란 말이에요.$B$B어때요, 가서 질 좋은 두꺼운 가죽을 구해올 수 있겠어요? 네? 할 수 있겠죠?",o="아이언포지의 군사 지구에 있는 마사 파인스핀들에게 두꺼운 가죽 10개를 가져가야 합니다."}
+t[8516]={d="그래요, 이 정도로는 아직 충분하지 않아요. 우리 목표는 $2071w개예요. 그것으로 우리가 만들 수 있는 것들을 상상해 보세요! 온갖 종류의 갑옷과 무기, 증기 전차 안에 필요한 물건들, 거기에 라이플 조준경까지! 그리고 기계공학으로 고글도 만들 수 있어요. 만약 우리가 쓰고 남을 정도로 많은 양의 두꺼운 가죽을 모은다면 남는 것을 호드에게 제공해 비행선을 만드는 데 사용하도록 할 수도 있을 거예요!$B$B그러니 두꺼운 가죽을 좀 더 가져다주실래요?",o="아이언포지의 군사 지구에 있는 마사 파인스핀들에게 두꺼운 가죽 10개를 가져가야 합니다."}
+t[8517]={d="안퀴라즈에서 벌어질 전쟁은 매우 치열하고 오래갈 것으로 예상됩니다. 따라서 얼라이언스가 무턱대고 전쟁을 시작하기보다는 사전에 그대와 같은 분들의 도움을 받아 필요한 물자를 확보해 두는 일이 매우 현명한 처사입니다.$B$B저는 전쟁에 필요한 리넨 붕대를 모으는 일을 맡아 달라는 부탁을 받았는데, 그대가 저를 도와 우리에게 필요한 리넨 붕대를 최대한 많이 모아주셨으면 합니다. 간단한 일은 아니지만 그래도 리넨 붕대를 구하는 일이 제일 쉬울 겁니다. 우리를 도와주시겠습니까?",o="아이언포지의 군사 지구에 있는 파수꾼 실버스카이에게 리넨 붕대 20개를 가져가야 합니다."}
+t[8518]={d="희생 정신이 정말 투철하신 분이군요! 여기에서 제 임무를 완수하려면 아직 리넨 붕대가 많이 모자랍니다. 리넨 붕대 모으는 일을 다시 한 번 도와주시겠습니까?",o="아이언포지의 군사 지구에 있는 파수꾼 실버스카이에게 리넨 붕대 20개를 가져가야 합니다."}
+t[8519]={d="냉정을 되찾고 집중하니 수정 안에서 뭔가 꿈틀거리는 것을 느낄 수 있습니다. 그리곤 좀 더 자세히 들여다보니 지나간 과거를 보고 있다는 사실을 깨닫게 됩니다... 바로 잊혀진... 오랜 기억을.",o="잊혀진 오랜 기억에 대해 가능한 모든 것을 확인한 후 타나리스의 시간의 동굴에 있는 아나크로노스와 대화하십시오."}
+t[852]={d="헤즈룰 블러드마크는 불모의 땅에 있는 콜카르 켄타우로스의 최고 지도자일세. 사납고 잔인하고 아주 교활하기 이를데 없는 녀석으로 알려져있지. 그를 처치하면 콜카르족을 혼란에 빠뜨려 분열시킬 수 있을 테고, 그러면 우리에 대한 녀석들의 위협도 크게 줄어들 거야.$B$B그래서 말인데, 녀석을 좀 처치해줄 수 있겠나?! 바라크나 베로그와 마찬가지로 헤즈룰의 머리띠를 내게 가져다주게.$B$B녀석은 여기서 남쪽에 있는 푸른 오아시스에서 일족을 거느리고 있네.",o="헤즈룰을 처치하고 그 증거로 그의 머리띠를 크로스로드 서쪽에 있는 렉타르 데스게이트에게 가져가야 합니다."}
+t[8520]={d="안퀴라즈 전쟁이 임박함에 따라 우리 병사들에게 필요한 물자가 부족하지 않도록 모든 조치를 취해야 합니다. 우리는 여기서 바로 그런 일을 하고 있지요. 그 중에서 저는 비단 붕대를 모으는 일을 맡고 있습니다.$B$B저를 좀 도와주시겠어요?",o="아이언포지의 군사 지구에 있는 간호사 스톤필드에게 비단 붕대 20개를 가져가야 합니다."}
+t[8521]={d="또다시 도움을 주시겠다니 정말 친절한 $c님이시군요. 지금까지 모은 비단 붕대가 $2082w개니까 아직 조금 더 필요한 상황이에요.",o="아이언포지의 군사 지구에 있는 간호사 스톤필드에게 비단 붕대 20개를 가져가야 합니다."}
+t[8522]={d="이 전쟁의 득실을 따져 보겠다면 그렇게 하시오, $c|1이여;여;. 하지만 전쟁은 이미 시작되었소. 주위의 가족과 친구들을 둘러보시오. 그리고 피할 수 없는 전쟁이라면 그들이 전쟁에서 살아남을 수 있도록 그대가 도울 수 있는 최선의 길이 무엇인지 잘 생각해 보시기 바라오.$B$B난 그러기 위해 이곳에서 수단과 방법을 가리지 않고 룬매듭 붕대를 모으고 있소이다. 어떻소, 그대도 룬매듭 붕대를 기부해 주시겠소?",o="아이언포지의 군사 지구에 있는 수호자 문셰이드에게 룬매듭 붕대 20개를 가져가야 합니다."}
+t[8523]={d="그래서 우리는 또 다시 시급한 문제를 논의하기 위해 왔습니다. $c.  이전의 노력에 다시 한 번 감사드립니다.  그렇게 이타적으로 베푸는 사람은 모두가 아닙니다.  하지만 아직 할 일이 더 남아 있습니다.$B$B$N, 다시 한 번 룬무늬 붕대를 모아서 여기로 돌려주시겠습니까?",o="아이언포지의 군사 지구에 있는 수호자 문셰이드에게 룬매듭 붕대 20개를 가져가야 합니다."}
+t[8524]={d="안녕하세요? 제가 만약 '병사들이라고 해서 먹지 않고 살 수 있을까요?'라고 묻는다면 물론 아니라고 대답하시겠죠? 네, 저도 110% 동의합니다! 그럼 우리는 의견이 같다고 할 수 있겠군요. 제가 부탁 드리고 싶은 것은 밖으로 나가 싱싱한 무지개날개다랑어를 낚은 다음 맛있게 요리를 해서 여기로 가져다 달라는 것입니다. 흠, 벌써 군침이 도는군요.",o="아이언포지의 군사 지구에 있는 슬리키 개스트로놈에게 무지개날개다랑어 구이 20마리를 가져가야 합니다."}
+t[8525]={d="What! You again? Well I'll be a monkey's uncle... except that I'm a gnome. Slicky Gastronome to be precise! So you're back to help out again eh? Well, I can't say as I blame you. Don't you just love the smell of all of that food? <drool>$B$BEnough loitering! Get out there and bring me back more rainbow fin albacore!",o="아이언포지의 군사 지구에 있는 슬리키 개스트로놈에게 무지개날개다랑어 구이 20마리를 가져가야 합니다."}
+t[8526]={d="잘 지내시나요, $c님? 곧 벌어질 안퀴라즈 전쟁에 필요한 식량을 모으는 일에 관심이 있으실 걸로 아는데요... 제 아버지께서는 이곳을 돕는 일에 자원 봉사하는 것이 제게 아주 좋은 경험이 될 거라고 생각하셨답니다. 크게 실수하신 거죠. 저는 육식을 좋아하지 않거든요.$B$B어쨌든 괜찮으시다면 랩터 숯불구이를 많이 가져다주시면 좋겠어요. 틀림없이 모든 병사들이 좋아할 테니까요.",o="아이언포지의 군사 지구에 있는 사라 새드휘슬에게 랩터 숯불구이 20개를 가져가야 합니다."}
+t[8527]={d="다시 만나서 반갑네요, $c님. 이 일이 무척 재미있으신가 봐요. 그래서 드리는 말씀인데 랩터 숯불구이 20개를 더 가져다주실 수 있죠? 좋아요, 잘됐군요. 돌아오시면 그때 뵙기로 해요.",o="아이언포지의 군사 지구에 있는 사라 새드휘슬에게 랩터 숯불구이 20개를 가져가야 합니다."}
+t[8528]={d="생선 요리를 모으는 일이 대단치 않게 보일 수도 있겠지만, 유비무환이라고 준비의 중요성을 무시하면 안됩니다, 젊은 $c님. 병사들도 남들처럼 먹어야 살 수 있으니까... 여기서 우리가 하는 일도 일단 안퀴라즈에서 전쟁이 발발했을 때 병사들에게 필요한 물자를 충분히 공급하기 위해 준비하는 거죠.$B$B그래서 저는 보관하기 쉽고 여러 가지 요리를 만들어 먹을 수 있는 점박이놀래기를 비축하고 있습니다. 점박이놀래기는 다른 바닷고기에서 나는 이상한 냄새도 나지 않죠. 어때요, 점박이놀래기 모으는 일을 도와주시겠어요?",o="아이언포지의 군사 지구에 있는 여사냥꾼 스위프트리버에게 점박이놀래기 20마리를 가져가야 합니다."}
+t[8529]={d="그래도 괜찮으시다면 당신을 다시 보내어 점박이 방어, $N을 더 가져오도록 하고 싶습니다.  나는 당신이 처음으로 얻은 전문 지식으로 이 캐치가 훨씬 빠르고 쉬워야 한다고 상상합니다.  당신은 게임입니까?",o="아이언포지의 군사 지구에 있는 여사냥꾼 스위프트리버에게 점박이놀래기 20마리를 가져가야 합니다."}
+t[853]={d="자네가 준 포자를 유액으로 정제했네. 이제 이걸 우리의 동료인 연금술사 자마에게 보내야 해. 가져다주면 가지고 있는 연금술 물품 중에서 무언가를 줄 거야.$B$B자마는 썬더 블러프의 주술사들이 모여 있는 곳의 아래 쪽에 있는 예언의 웅덩이라는 동굴에 있네. 이 동굴은 깊숙이 숨겨져 있지만 정기의 봉우리로 올라가는 길에서는 쉽게 찾을 수 있을 걸세.$B$B그런데 이 유액은 효력이 오래 지속되지 않아. 반드시 그 전에 봉인을 풀어 처리해야 하네. 그러니 발길을 재촉해야 할거야.",o="제한 시간 내에 썬더 블러프에 있는 연금술사 자마에게 정제된 포자를 가져가야 합니다."}
+t[8530]={d="$C, I need your help. In the Molten Core there are these stones, singed Corestones to be precise, that we need to harvest for the Ahn'Qiraj war effort. I'm told that our blacksmiths and engineers can put them to good use, so that's where you come in. I need you to go into the Molten Core and gather up as many of these corestones as you can. Of course, you'll want to talk thirty-nine of your closest friends along with you.",o="Bring 50 singed corestones to Commander Stronghammer at the airfield in Dun Morogh."}
+t[8532]={d="여기 일을 돕겠다니 정말 기쁘기 그지없소. 당신 같은 자는 흔치 않은데... 우선 필요한 게 무엇인지부터 말하겠소. 바로 구리 주괴요! 구리 광석과는 다른 것이지... 직접 제련할 시간도 인력도 부족해서 부탁하는 거요. 우리를 도와주면 당신의 노고가 널리 알려질 거요. 그런데 $c 당신, 이 일을 처리할 능력은 있는 거요?",o="오그리마 정기의 골짜기에 있는 광부 크롬웰에게 구리 주괴 20개를 가져가야 합니다."}
+t[8533]={d="이렇게 빨리 돌아올 줄이야! $c 당신, 그러다 진짜 광부가 되는 거 아니오? 방법은 알고 있겠지... 그렇소, 구리 광석을 캐서 주괴로 제련한 다음 내게 가져 오면 되는 거요. 당신에겐 충분한 능력이 있다는 걸 알고 있소이다. 어떻소, 또 한 번 자원해 보겠소?",o="듀로타에 있는 광부 크롬웰에게 구리 주괴 20개를 가져가야 합니다."}
+t[8534]={d="우리는 최고의 정찰병들을 실리시드 곤충 집으로 침투시켰습니다. 그중 정찰병 아제넬이 지금까지 며칠 동안 하이브조라에서 실리시드의 동태를 감시해 왔습니다. 그녀를 찾아 그동안의 경과를 기록해 놓은 보고서를 입수해 오십시오. 우린 그 정보를 바탕으로 최대한 신속하게 행동을 취해야 합니다.",o="하이브조라 안에 있는 세나리온 정찰병 아제넬과 접선한 다음 세나리온 요새에 있는 바람소환사 프라우드혼에게 하이브조라 정찰 보고서를 가지고 돌아가십시오. 또한, 이 퀘스트를 완료하려면 전술 임무 지령 VI를 함께 가져가야 합니다."}
+t[8535]={d="황혼의망치단과 이들이 숭배하는 고위 정령들이 실리더스에서 수행 중인 우리 작전에 큰 위협이 되고 있습니다. 우리는 안퀴라즈 내부의 새로운 적과 대치 중인 상황이기 때문에 외부의 적에게 병력을 돌릴 여력이 없습니다.$B$B백색 기사단을 소환하여 이들을 해치운 후 보르 와일드메인에게 보고하십시오.",o="백색 기사단을 소환하여 해치운 후 세나리온 요새에 있는 보르 와일드메인에게 보고하십시오. 또한, 이 퀘스트를 완료하려면 전술 임무 지령 IV도 함께 가져가야 합니다."}
+t[8536]={d="황혼의망치단과 이들이 숭배하는 고위 정령들이 실리더스에서 수행 중인 우리의 작전에 큰 위협이 되고 있습니다. 현재 안퀴라즈 내부의 새로운 적과 대치 중인 상황이기 때문에 외부의 적에게 병력을 돌릴 여력이 없습니다.$B$B황색 기사단을 소환하여 이들을 해치운 후 보르 와일드메인에게 보고하십시오.",o="황색 기사단을 소환하여 해치운 후 세나리온 요새에 있는 보르 와일드메인에게 보고하십시오. 또한, 이 퀘스트를 완료하려면 전술 임무 지령 III도 함께 가져가야 합니다."}
+t[8537]={d="황혼의망치단과 이들이 숭배하는 고위 정령들이 실리더스에서 수행 중인 우리 작전에 큰 위협이 되고 있습니다. 우리는 안퀴라즈 내부의 새로운 적과 대치 중인 상황이기 때문에 외부의 적에게 병력을 돌릴 여력이 없습니다.$B$B진홍 기사단을 소환하여 이들을 해치운 후 보르 와일드메인에게 보고하십시오.",o="진홍 기사단을 소환하여 해치운 후 세나리온 요새에 있는 보르 와일드메인에게 보고하십시오. 또한, 이 퀘스트를 완료하려면 전술 임무 지령 II도 함께 가져가야 합니다."}
+t[8538]={d="황혼의망치단과 심연의 의회를 연결해주는 매개자가 우리의 예상보다 훨씬 중요한 인물이라는 사실이 밝혀졌습니다.$B$B심연의 군주라는 고위 정령들이 황혼의망치단 이교도들을 조종하는 강력한 배후 세력으로 추정됩니다. 심연의 군주 네 명을 우리 세계로 유인할 방법을 모색하여 해치워야 합니다!$B$B과거에 당신이 보여준 헌신적인 노력과 용기로 이 특별한 임무의 적임자로 선택되었습니다. 이번 도전도 충분히 성공할 수 있으리라고 믿습니다.",o="불꽃의 군주, 나락의 군주, 서풍의 군주, 그리고 파편의 군주를 소환할 방법을 찾아 처치한 다음 세나리온 요새에 있는 지휘관 마랄리스에게 보고하십시오. 또한, 이 퀘스트를 완료하려면 전술 임무 지령 V도 함께 가져가야 합니다."}
+t[8539]={d="하이브조라를 공격하기 위한 지원군 요청이 있었습니다. 당신은 어미 하이브조라를 맡아주십시오. 임무를 마치면 지휘관 마랄리스에게 돌아가 보고하면 됩니다.",o="어미 하이브조라 30마리를 해치운 다음 실리더스 세나리온 요새에 있는 지휘관 마랄리스에게 돌아가서 보고하십시오. 또한, 이 퀘스트를 완료하려면 전투 임무 지령 V도 함께 가져가야 합니다."}
+t[854]={d="I have foreseen your arrival, young $c. Though perhaps you are not so young anymore.$B$BI think that it is time for you to move deeper into this land. I can sense that you are destined for great things.$B$BIt is the Crossroads that you must seek out, for our lives with the orcs have become intertwined and they need assistance. Continue down this road towards the east and follow it north to the Crossroads. Find Thork within its walls, he has the Earthmother's blessing.",o="불모의 땅에 있는 톨크과 대화해야 합니다."}
+t[8540]={d="세나리온 요새를 수호하는 기병대에 화려한 미스릴 장화가 부족하다고 합니다. 화려한 미스릴 장화를 구하는 즉시 세나리온 요새의 경비대장 비쉬 코주스에게 전달해 주십시오.",o="실리더스의 세나리온 요새에 있는 경비대장 비쉬 코주스에게 화려한 미스릴 장화 3개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 II도 함께 가져가야 합니다."}
+t[8541]={d="세나리온 요새 경비대에 연마석이 부족하다고 합니다. 연마석을 구하는 즉시 세나리온 요새의 경비대장 비쉬 코주스에게 전달해 주십시오.",o="실리더스의 세나리온 요새에 있는 경비대장 비쉬 코주스에게 강도 높은 연마석, 견고한 연마석, 단단한 연마석을 각각 10개씩 모아서 가져가야 합니다. 이 임무를 완료하려면 병참 임무 지령 III도 함께 가져가야 합니다."}
+t[8542]={d="록타르! $r. 당신도 알다시피 호드는 곧 안퀴라즈 전쟁에 참전해 벌레들과 싸우게 될 거요. 대족장님께서는 '준비'라는 것을 먼저 해야한다고 하셨지. 자랑스럽게도 난 여기서 주석 주괴 모으는 일에 뽑혔소. 사실 무기를 연마하고 망치로 방어구 모양을 잡는 일이 더 좋긴 하지만... 그런데 당신 도움이 없으면 제대로 이 일을 해낼 수 없을 것 같군.$B$B그러니까 내 말은 당신이 가서 주석 주괴를 모아 여기로 가지고 오란 말이오. 내가 셀 수 있을 만큼보다 더 많이 필요할 것 같소.",o="오그리마, 정기의 골짜기에 있는 그런트 마우그에게 주석 주괴 20개를 가져가야 합니다."}
+t[8543]={d="좋소. 이제야 심각성을 깨달은 것 같군. 사실 난 전쟁이 시작되기를 기다리느라 좀 날카로워진 상태요. 그러니까, 좀 더 서두르지 않으면 성질을 부릴 수도 있다는 말이오. 연습 삼아 당신에게 화를 내 볼 수도 있겠지.$B$B하하하! 설마 진짜 그럴 리가 있겠소. 그러면 누가 주석 주괴를 조달하려 하겠소?",o="듀로타에 있는 그런트 마우그에게 주석 주괴 20개를 가져가야 합니다."}
+t[8544]={d="필멸의 종족들이 착용하고 있는 화려한 어깨갑옷이 용의 날개를 본뜨려고 한 시도에서 유래했다는 소문이 돌더군요.$B$B퀴라지 최고 지휘관들이 차고 있는 팔보호구를 가지고 오세요. 그럼 네파리안의 날개보다도 무시무시한 어깨갑옷으로 만들어 드릴게요!",o="노즈도르무 혈족에게 중립적 평판을 얻고, 안퀴라즈에 있는 안도르고스에게 지휘의 퀴라지 팔보호구, 밤의 우상 2개, 돌 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8545]={d="$C|1이여;여;, 전쟁이 곧 시작될 텐데 우리가 할 수 있는 일은 준비뿐입니다. 그게 당신과 제가 서로 도울 수 있는 일이기도 하고요. 아시다시피 전 미스릴 주괴를 모아야 합니다. 호드에 필요한 전쟁 물자를 모두 만들 수 있을 만큼이 필요한데 아직 다 모으지 못했어요!$B$B그래서 말인데 당신이 좀 도와주셨으면 해요. 미스릴 광석을 구해 주괴로 제련하면 된답니다. 호드를 위해 그 정도 일은 해 줄 수 있겠지요?",o="오그리마의 정기의 골짜기에 있는 정예수호병 티키라에게 미스릴 주괴 20개를 가져가야 합니다."}
+t[8546]={d="네, 당신이 여기 있어서 기뻐요.  당신은 이전에 저를 도와주셨고 지금은 다시 당신의 도움이 필요합니다.  우리는 여전히 전쟁 노력을 위해 더 많은 미스릴 주괴를 가져와야 합니다.  갑옷과 무기를 만들고 안퀴라즈에서 벌레를 박살낼 물건을 만들 거예요.$B$B그래서 당신이 진정한 친구라면 미스릴 ​​주괴를 더 많이 가져다주겠죠.  할당량에 도달할 때까지 당신이 가진 모든 것을 가져가겠습니다.  당신은 지금 나에게 몇 가지가 있습니까?",o="이렇게 다시 만나 반갑습니다. 예전 일도 고맙지만 절 또 한 번 도와주셔야겠습니다. 전쟁에 쓸 미스릴 주괴가 더 필요해요. 그래야 안퀴라즈에서 해충을 박멸하는 데 사용할 갑옷이며 무기 등을 충분히 만들 수 있을 테니까요.$B$B당신이 우리의 진정한 친구라면 미스릴 주괴를 좀 더 가져다주세요. 목표량을 채울 때까지는 얼마든지 더 받겠어요. 그런데 지금 가지고 있는 건 없나요?"}
+t[8548]={d="$N, 그대가 세나리온 요새를 대신하여 전투, 병참, 전술 임무를 수행하고 받는 휘장은 단순한 장식용이 아닙니다.$B$B그 휘장을 계속 모으는 것이 좋을 겁니다. 그대가 휘장을 가져와 우리에 대한 충성심을 보인다면 세나리온 의회의 굳건한 동맹을 위해 아껴 두었던 전투 장비를 드리지요.",o="실리더스의 세나리온 요새에 있는 바르구스에게 세나리온 전투 휘장 5개, 세나리온 병참 휘장 3개, 세나리온 전술 휘장 7개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에 대한 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[8549]={d="모든 세대는 꼭 한 번씩은 큰 시련을 겪게 되어 있다는 말이 있습니다. 안퀴라즈 전쟁이 우리 세대의 용기를 시험하는 혹독한 시련이 될까 두렵답니다. 그러니 우리는 전쟁에 대비를 해야죠. 그리고 그런 과정 속에서 자신의 진정한 가치를 발견해야 합니다.$B$B전 호드가 전쟁에 쓸 물약을 만들 수 있도록 평온초 꽃잎을 최대한 많이 모으는 일을 하고 있습니다. 그대가 여기 온 이유가 절 돕기 위한 것이기를... 만약 그렇다면 평온초 꽃잎을 되도록 많이 가져다주십시오. 고귀한 $c|1이여;여;, 절 도와주시겠습니까?",o="오그리마의 정기의 골짜기에 있는 약초채집사 프라우드페더에게 평온초 꽃잎 20개를 가져가야 합니다."}
+t[855]={d="불모의 땅에 있는 켄타우로스들은 항상 호드를 위협하는 골칫거리라네. 반드시 그 무리의 수를 줄여야 해. 그래서 현상금이 걸린 임무를 자네에게 맡기려 하네.$B$B콜카르 지역으로 들어가서 켄타우로스의 팔보호구를 모아오게. 팔보호구를 충분히 구해온다면 그에 합당한 보상을 해 주겠네.",o="크로스로드 서쪽에 있는 렉타르 데스게이트에게 켄타우로스의 팔보호구 15개를 가져가야 합니다."}
+t[8550]={d="안녕하세요, 어비스멀입니다.  평화 꽃에 대한 끝없는 필요성에 대해 다시 한 번 저에게 말씀해 주셔서 기쁩니다.  전쟁 노력은 계속되고 있으며, 앞으로 다가올 전투에 도움이 될 물약과 비약의 생산도 계속되고 있습니다.  우리를 다시 도와주시겠습니까, $C?  전과 같은 양의 평화꽃이 필요한데, 모아서 여기로 돌려주시면 정말 감사하겠습니다.  물론, 이미 가지고 계시다면 지금 기꺼이 받아드리겠습니다.",o="오그리마 영혼의 계곡에 있는 약초학자 프라우드페더에게 평화꽃 20개를 가져가십시오."}
+t[8551]={d="난 여기에서 칼림도어의 톱니항까지 배로 항해하곤 했다네. 그래도 꽤 유명한 선장이었다고. 그런데...$B$B저주받은 바다 거인들이 내 인생을 망쳐 놓고 말았어! 거인들이 내 배를 박살내고 부하들을 모두 죽였지. 난 겨우 구명정에 몸을 맡기고 이 무법항까지 흘러 왔다네. 그 거인들 중 고를라쉬라는 놈이 내 상자를 훔쳐 가면서 그걸 코담뱃갑으로 쓸 거라더군. 뻔뻔한 놈 같으니!$B$B들리는 소문에 의하면 고를라쉬는 이곳에서 동쪽에 있는 해안을 어슬렁거린다고 하네. 놈을 찾아서 내 상자를 되찾아 주게! 그렇게 해 준다면 정말 고맙겠군그래.",o="무법항에 있는 허클베리 스모츠에게 스모츠의 상자를 가져가야 합니다."}
+t[8552]={d="이 멋진 머리띠에는 가장자리를 따라 \"HS\" 라는 머리글자가 수놓아져 있습니다.",o="이니셜이 새겨진 머리띠를 주인에게 돌려줘야 합니다."}
+t[8553]={d="그 거인들에게 내 첫 번째 배를 잃은 후, 난 다른 배를 샀고 스모츠의 복수라는 이름을 붙였지. 그리고 선원을 모으고 식량을 싣고는 그 악당 놈들을 찾아 떠났다네. 결국 놈들을 찾긴 했지만 또다시 당하고 말았지. 놈은 스모츠의 복수호를 박살내고 내 두 번째 선원들을 모두 죽였다네. 그리고 난 또다시 구명정에 의지하는 신세가 되었지.$B$B이번에는 네골라쉬라는 거인 놈이 내 커틀라스를 훔쳐가 버렸네. 네골라쉬를 찾아 내 커틀라스를 되찾아 주게나.$B$B스프로거와 얘기해 보게. 저 친구는 스모츠의 복수호의 요리사였는데 마지막 공격에서 살아남았으니까 그가 거인 찾는 걸 도와줄 것이야.",o="스프로거와 대화해야 합니다."}
+t[8554]={d="네골라쉬는 늘 굶주려 있는 거인이에요.$B$B그 거인들이 우리 배를 파괴했을 때, 네골라쉬는 곧장 제 주방으로 쳐들어 왔었죠. 녀석은 다른 거인처럼 선원들로 배를 채우려 하지 않았어요. 네골라쉬는 와인과... 내가 만든 바베큐를 원하고 있었어요. 그건 제 특별 요리인 데다 재료를 구하려면 황야의 땅까지 가야 하는데 말이죠!$B$B그 거인을 유인하려면 와인과 대머리수리 날개가 많이 필요할 거예요. 여기에서 해안을 따라 남동쪽에 있는 낡은 구명정에 음식을 실어 놓으세요. 네골라쉬가 그 음식 냄새를 맡으면 반드시 나타날 거예요!",o="선장 스모츠의 구명정에 대머리수리 날개 구이 10개와 밀림덩굴 포도주 5병을 가져가야 합니다. 네골라쉬를 처치하고 가시덤불 골짜기에 있는 선장 스모츠에게 스모츠의 커틀라스를 가져가십시오."}
+t[8556]={d="퀴라지 부관들이 끼고 있는 반지가 그들에게 가공할 능력을 준다는 소문이 있어요. 이론상 그들이 끼고 있는 오염된 보석을 보다 순수한 재료로 바꾸면 오염되지 않은 반지를 만들 수 있을 겁니다.$B$B질이 좋아야 하니까, 음... 퀴라지 우상을 장식하고 있는 보석이 가장 적당할 것 같아요.$B$B제게 반지와 우상을 가져다주시면 그대에게 강력한 반지를 만들어 드리도록 하지요.",o="실리더스에 있는 바람소환사 예센드라에게 권위의 퀴라지 반지 1개, 미명석 우상 2개, 청동 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에 우호적 평판을 얻어야 합니다."}
+t[8557]={d="우리의 안퀴라즈 공격을 도와주고 있다니 정말 기쁘오. 당신에게 적의 공격을 방어하는 데 도움이 될 만한 물건을 주고 싶소.$B$B퀴라지 망토가 필요하오. 물론 당신에게 맞게 크기를 조절해 주리다. 그리고 그에 어울리는 걸쇠를 만드는 데 사용할 우상과 스카라베도 있어야 하오.$B$B절대 실망시키지 않겠다고 약속하겠소.",o="실리더스에 있는 케일 스위프트클로에게 전쟁의 퀴라지 망토 1개, 마노 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 매우 우호적 이상의 평판도 얻어야 합니다."}
+t[8558]={d="퀴라지와 그들의 부하들은 매우 희귀하고 가장 우수한 재료들로 만든 무기를 사용합니다. 그 재료란 거대한 고대 생물의 뼈, 땅속 깊은 곳에서 채취한 보석, 순수하고 강한 금속이죠.$B$B퀴라지의 유물은 보기만 해도 그 부서지고 용해된 잔해들을 이용해 제 솜씨를 마음껏 발휘하고 싶은 충동이 느껴집니다. 세나리온 의회에 대한 당신의 충성을 증명해 보인다면 최고의 퀴라지 재료들로 강력한 무기를 만들어 드리겠습니다.",o="실리더스에 있는 감시자 하로에게 못박힌 퀴라지 자루 1개, 설화석 우상 2개, 수정 스카라베 5개, 돌 스카라베 5개를 가져가야 합니다. 또한 이 퀘스트를 완료하려면 세나리온 의회에서 확고한 동맹의 평판도 얻어야 합니다."}
+t[8559]={d="퀴라지 마법은 고대로부터 전해오는 강력한 마법입니다. 그러한 마법이 걸린 퀴라지 무기 중에는 용조차 놀라게 할 만큼 강력한 것도 있지요.$B$B저에게 지휘의 퀴라지 팔보호구와 몇 가지 다른 재료를 가져다주시면 강력한 장화 한 켤레를 만들어 드리겠습니다.$B$B적과 싸울 때 아주 유용할 것입니다.",o="안퀴라즈에 있는 칸드로스트라즈에게 지휘의 퀴라지 팔보호구, 전쟁의 우상 2개, 상아 스카라베 5개, 황금 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판도 얻어야 합니다."}
+t[856]={d="Though you have reached the Barrens, your journey is not complete. You must continue on to the Crossroads, where you are needed most.$B$BFollow the road as you were, and turn left where the path gives you the choice. Follow it North until you see the walls of the Crossroads.$B$BJust before you enter, you should see the Ancestral Sage, he will have words of wisdom for you.",o="Continue down the road from Camp Taurajo.$B$BTurn left at the T intersection and continue North.$B$BFollow the path to the Ancestral Sage outside the Crossroads."}
+t[8560]={d="필멸의 존재여, 우리 혈족에게 당신의 가치를 증명해 보이고 싶습니까? 좋습니다. 우리는 서로 도움이 될 수도 있을 것 같군요.$B$B아우로라고 하는 고대의 미늘벌레는 전설적인 힘을 가진 존재입니다. 생명을 조롱하기 위해 고대 신이 직접 만든 존재라는 소문도 있습니다.$B$B아우로의 가죽은 정말 불가사의합니다... 거의 무적이라 할 만큼 두껍지만 유연하기도 해서 아주 작은 생물처럼 민첩하고 우아하게 움직일 수 있게 해주죠.$B$B제게 아우로의 가죽과 다른 재료 몇 가지를 가져다주시면 강력한 다리보호구를 만들어 드리겠습니다.",o="안퀴라즈 안에 있는 칸드로스트라즈에게 온전한 아우로의 가죽, 죽음의 우상 2개, 청동 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 임무를 완수하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[8561]={d="쌍둥이 제왕... 그들의 끝없는 속삭임이 저의 정신을 천천히 갉아먹고 있어요. 그들은 날 조롱하고 있죠. 자신들의 영역에 다가갈 수조차 없어 아리고스 오빠를 구해내지 못하는 비참한 날...$B$B제 눈에는 강력한 왕관을 쓰고 소름끼치는 웃음을 띤 그들의 얼굴이 보입니다. 반드시 복수하고 말 거예요... 전 퀴라지의 힘을 상징하는 물건들을 우리가 쓸 수 있도록 바꾸려고 합니다.$B$B제가 부탁하는 재료들을 가져다주세요. 그 무엇과도 비교할 수 없는 강력한 힘을 지닌 관으로 만들어 드리겠어요.",o="안퀴라즈에 있는 안도르고스에게 베크닐라쉬의 관, 태양의 우상 2개, 돌 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판도 얻어야 합니다."}
+t[8562]={d="안퀴라즈 지하에는 입에 담기조차 두려운 고대 신이 잠들어 있어요. 지금 그가 서서히 깨어나고 있습니다. 이제 아제로스를 기다리는 끔찍한 운명이 찾아올 겁니다. 며칠이 됐든 몇 년이 됐든 고대의 힘을 지닌 존재들에게 그 시간은 아무런 의미가 없습니다.$B$B별들의 항로가 고대 신의 운명과 함께하는 날, 그는 살아 있는 모든 존재를 향해 무시무시한 분노를 터뜨릴 겁니다. 그날이 오기 전에 그를 제거할 방법을 모색해야 합니다.$B$B고대 신을 없애고 그 껍질 한 조각을 제게 가져다주세요. 지금까지 그 어떤 필멸의 존재도 입어 보지 못한... 신을 처단한 이에게 걸맞은 그런 갑옷을 드리겠어요!",o="안퀴라즈 안에 있는 베스세라에게 고대신의 껍질, 전쟁의 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 이 퀘스트를 완료하려면 노즈도르무 혈족에게 우호적 평판을 얻어야 합니다."}
+t[857]={d="그 힘은 내 것이었어! 바로 내 손 안에 들어와 있어야 한단 말이지. 그걸 되찾아야 해. 되찾아야 한다고!$B$B저 더러운 굴착자들이 그걸 발견했지... 얼마나 아름다웠는지 몰라. 달의 눈물은 바엘 모단에서 우리가 처음으로 이루어낸 위대한 발견이지.$B$B그건 내 것이었어야 했어. 내 것이어야 했다고!$B$B트윈브레이드 장군은 달의 눈물이 지닌 힘을 탐내어 요새 깊숙한 곳에 숨겨 버렸어. 그 저주 받을 자가 그랬다고! 바보 같은!$B$B괘씸한 트윈브레이드가 나를 쫓아내 버렸어. 다른 자들도 그걸 노리고 있어. 그들 역시 막아야 해!$B$B이제 그걸 되찾아야 해. 되찾아야 한다고!",o="추방자 피글리가 달의 눈물을 되찾아 달라고 부탁했습니다."}
+t[8572]={d="$N, 당신이 세나리온 요새를 대신하여 전투, 병참, 전술 임무를 수행하고 받는 휘장은 단순한 장식용이 아닙니다.$B$B그 휘장을 계속 모으는 것이 좋을 겁니다. 휘장을 가져와 우리에 대한 충성심을 보인다면 세나리온 의회의 굳건한 동맹을 위해 아껴 두었던 전투 장비를 드리겠습니다.",o="실리더스의 세나리온 요새에 있는 바르구스에게 세나리온 전투 휘장 7개, 세나리온 병참 휘장 4개, 세나리온 전술 휘장 4개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에 대한 우호적 이상의 평판을 얻어야 합니다."}
+t[8573]={d="당신이 세나리온 요새를 대신하여 전투, 병참, 전술 임무를 수행하고 받는 휘장은 그냥 장식품이 아니오.$B$B그 휘장을 계속 모으는 것이 좋을 거요. 당신이 휘장을 가져와 우리에 대한 충성심을 보인다면 세나리온 의회의 충실한 동맹을 위해 아껴 두었던 전투 장비를 내어 드리겠소이다.",o="실리더스의 세나리온 요새에 있는 바르구스에게 세나리온 전투 휘장 15개, 세나리온 병참 휘장 20개, 세나리온 전술 휘장 20개와 세나리우스의 문장 1개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회로부터 확고한 동맹 이상의 평판을 얻어야 합니다."}
+t[8574]={d="그대가 세나리온 요새를 대신하여 전투, 병참, 전술 임무를 수행하고 받는 휘장은 단순한 장식용이 아닙니다.$B$B그 휘장을 계속 모으는 것이 좋을 겁니다. 그대가 휘장을 가져와 우리에 대한 충성심을 보인다면 세나리온 의회의 굳건한 동맹을 위해 아껴 두었던 전투 장비를 드리겠습니다.",o="실리더스의 세나리온 요새에 있는 바르구스에게 세나리온 전투 휘장 15개, 세나리온 병참 휘장 20개, 세나리온 전술 휘장 17개와 레물로스의 문장 1개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회로부터 매우 우호적 이상의 평판을 얻어야 합니다."}
+t[8575]={d="이 원장의 한 단어를 이해할 수 없습니다. 당신은 어떤 언어가 쓰여지는지조차 모릅니다!",o="타나리스에 있는 나라인 수스팬시에게 아주어고스의 마법 장부를 전달해야 합니다."}
+t[8577]={d="나는 뭘 해석하려면 내 수정점 고글이 있어야 해요. 근데 유감스럽게도 꽤 오래전에 가장 절친했던 옛 친구 스튜불이 그 고글을 훔쳐갔어요. 그는 내 심장을 다섯 갈래로 찢은 후 나를 망쳐놓았어요.$B$B내 믿음직한 수정구로 살펴본 결과, 그는 은빛소나무 숲의 그레이메인 성벽 아니면 현재 불타는 군단에게 침략당하고 있는 아웃랜드에 있는 차원의 문 세계로 보이는 곳에 있는 게 분명해요. 그를 추적해서 내 고글을 되찾아 주세요!",o="나라인 수스팬시가 그의 가장 절친했던 옛 친구 스튜불을 찾아 자신에게서 훔쳐간 수정점 고글을 되찾아 달라고 부탁했습니다."}
+t[8578]={d="<You hear a sigh of relief escape the crate.>$B$BYou just want his scrying goggles? Great! That will be no problem... Just give me a minute to... Hey! Where the... Dagnabbit!$B$BWell, there's some bad news and some worse news. The bad news is that I lost the goggles. The worse news is that I lost them when I was nosing around in the Molten Core last month. Yep, the Molten Core... I guess that concludes our business! Bye!",o="나라인의 수정점 고글을 찾은 후, 타나리스에 있는 나라인 수스팬시에게 돌아가야 합니다."}
+t[858]={d="설마 스퍼터밸브가 보낸 건가? 난 이 안에 꼼짝없이 갇히게 됐네. 처음엔 이 벌목기를 타고선 좋아라 했지... 시동축을 풀려면 열쇠가 필요하다는 것도 모르고 말이야. 다른 벌목기 조종사가 내게 무슨 문제가 있냐고 물어 봤는데, 그만 당황해서... 그냥 기계에 이상이 좀 있는 것 같다고 말했지 뭐야. 그 때 열쇠를 잃어버렸다고 했어야 하는데...$B$B빨리 여길 벗어나야 해! 관제탑 꼭대기 층의 관제실에 있는 관리자가 이 벌목기의 열쇠를 가지고 있을 거야.$B$B여기서 도망갈 수 있게 나 좀 도와 달라고!",o="위즐크랭크에게 시동 열쇠를 가져다주어야 합니다."}
+t[8580]={d="이봐, $c! 이번 안퀴라즈 전쟁에서 호드에 필요한 게 뭔지 아나? 바로 화염초 꽃잎이라네. 꽝하고 터지는 멋진 물건에 사용하려는 걸까, 아니면 증기 전차 연료로 쓰라고 얼라이언스에게 주려는 걸까? 누가 알겠나? 이 펠레케이키도 모르지!$B$B내가 알고 있는 건... 자네가 펠레케이키를 도와 화염초 꽃잎을 아주 많이 가져다줄 거라는 거지. 어때, 맞지?",o="오그리마의 정기의 골짜기에 있는 박쥐기수 펠레케이키에게 화염초 꽃잎 20개를 가져가야 합니다."}
+t[8581]={o="오그리마 영혼의 계곡에 있는 박쥐기수 펠레케이키에게 화염꽃 20개를 가져가야 합니다."}
+t[8582]={d="$c|1이여;여;, 보라 연꽃은 물약과 비약, 오일 그리고 안퀴라즈 전쟁에서 호드에게 필요한 여러 가지 물건을 만드는 데 쓰이는 귀한 재료라네. 특히 전투에 사용할 물약을 아주 많이 만들어야 해. 그리고 보라 연꽃을 다른 용도로도 사용할 수 있을지 실험해볼 생각이라네. 그러려면 엄청난 양이 필요하겠지.$B$B그게 바로 자네가 할 일이라네. 가서 보라 연꽃을 가능한 한 많이 모아 오게. 이 정도 일은 충분히 할 수 있지 않은가?",o="오그리마의 정기의 골짜기에 있는 연금술사 제젤에게 보라 연꽃 20개를 가져가야 합니다."}
+t[8583]={o="오그리마 영혼의 계곡에 있는 연금술사 제젤에게 보라색 연꽃 20개를 가져가야 합니다."}
+t[8584]={d="If there is one thing that you should know about me, it is this: NEVER ask me about my business! I work with things you simply cannot understand. Like for example: Do you know what a psychotronic muzzledorf is? Of course you don't! And that's why we leave the planning to me and the fetching to you.$B$BAs I said earlier, if this is going to work, we're going to need a 500 pound chicken.$B$BHead to Gadgetzan and speak with Dirge Quikcleave - he'll get you started on finding a suitable specimen.",o="Tanaris에 있는 Narain Soothfancy가 Gadgetzan에 있는 Dirge Quikcleave와 대화해 달라고 했습니다."}
+t[8585]={d="전설에 의하면 페랄라스의 공포의 섬에는 육질이 풍부하고 부드러운 키메로크가 살고 있다고 하네! 이 키메로크들에게는 아버지가 있는데 그 녀석이라면 500파운드 정도 되지 않을까 싶네.$B$B공포의 섬으로 가서 지배자 라크마에란을 해치우고 녀석의 신선한 고기를 내게 가지고 오게. 그 정도면 노움을 만족시킬 수 있을 걸세. 그리고 날 만족시키려면 키메로크의 연한 살코기도 가져와야 하네.$B$B이 일을 마치면 250Kg짜리 닭과 다른 덤도 손에 넣게 될 것이야.",o="라크마에란의 시체를 손에 넣고 키메로크 안심 20개를 구해서 타나리스에 있는 더지 퀵클레이브에게 돌아가야 합니다."}
+t[8586]={d="내 레시피가 완성되었습니다!  지금 당신에게 필요한 것은 로켓 연료와 암염입니다.  향신료는 내가 처리하고 당신이 가져온 고기는 나머지를 덮을 것입니다.$B$B내가 요청한 것을 가져오면 치킨을 나라인에게 가져갈 준비가 될 것입니다.",o="가젯잔에 있는 더지 퀵클레이브에게 고블린 로켓 연료와 깊은바다 소금을 각각 20개씩 가져가야 합니다."}
+t[8587]={d="나는 내 말의 도깨비야, 꼬마야.  여기 당신의 500파운드 치킨이 있습니다.$B$B그놈이 500파운드 치킨으로 무엇을 원하는지, 나는 결코 알 수 없습니다...$B$B<더지가 이해할 수 없는 무언가를 투덜거립니다.>$B$B아마도 그 안에서 잠을 잘 것 같습니다... 더럽습니다.  놈들...",o="타나리스에 있는 나라인 수스팬시에게 250Kg짜리 닭을 가져가야 합니다."}
+t[8588]={d="지금 전쟁 준비를 위해서는 필요한 물자를 모두 확보하는 일이 무엇보다 중요하다고 생각하는데, 당신 생각은 어떠십니까? 우리가 생산하고 있는 주요 전쟁 물자 중 한 가지는 바로 질긴 가죽입니다. 질긴 가죽은 방어구와 낡은 방수 용품을 보강하는 등 거의 모든 곳에 쓰이지요.$B$B하지만, 우선 질긴 가죽을 더 많이 모아야 합니다. 그게 바로 당신이 할 일이지요. 손칼을 잘 갈고 가서 질긴 가죽을 구해다 주십시오. 그런 후 더 많은 얘기를 나누도록 하지요.",o="오그리마의 정기의 골짜기에 있는 무두장이 자마니에게 질긴 가죽 10개를 가져가야 합니다."}
+t[8589]={o="오그리마 영혼의 계곡에 있는 스키너 자마니에게 질긴 가죽 10개를 가져가야 합니다."}
+t[8590]={d="이 문제에 대해 대화를 나누고 싶다니 기쁘군. 호드는 다가올 안퀴라즈 전쟁 대비에 총력을 기울이고 있는 것 같아. 자네와 나도 맡은 소임을 다해야 하지 않겠나?$B$B나는 전쟁 물자로 사용할 엄청난 양의 두꺼운 가죽을 모으라는 명령을 받았네. 자네가 나 대신 가서 두꺼운 가죽을 좀 모아다 주었으면 하네. 이 일을 돕는다면 호드 전체의 감사와 호의가 자네와 함께할 걸세. 어때, 우릴 돕겠나?",o="오그리마의 정기의 골짜기에 있는 하사관 우말라에게 두꺼운 가죽 10개를 가져가야 합니다."}
+t[8591]={d="드루이드, 보시다시피 아직 더 두꺼운 가죽을 모아야 합니다.  다시 한 번 이 작업에 도움을 요청하며, 완료하면 노력을 인정받을 것을 약속드립니다.$B$B시간이 가장 중요합니다!  우리가 준비를 마치고 전쟁에 나갈 수 있도록 두꺼운 가죽을 가지고 내게 돌아오시오, 영웅이여!",o="오그리마 영혼의 계곡에 있는 병장 우말라에게 두꺼운 가죽 10개를 가져가야 합니다."}
+t[8592]={d="쌍둥이 제왕... 그들의 끝없는 속삭임이 저의 정신을 천천히 갉아먹고 있어요. 언제나 날 조롱하지요. 자신들의 영역에 다가갈 수 없어 아리고스 오빠를 구해주지 못하는 이 비참한 날...$B$B강력한 마력의 왕관을 쓰고 소름끼치는 웃음을 띤 그들의 얼굴이 보입니다. 반드시 복수하고 말 거예요... 전 퀴라지의 힘을 상징하는 물건들을 우리가 쓸 수 있는 것으로 바꾸려고 합니다.$B$B제가 부탁하는 재료들을 가져다주세요. 당신의 머리에 그 무엇과도 비교할 수 없는 강력한 힘을 실어 드리겠어요.",o="안퀴라즈에 있는 안도르고스에게 베크닐라쉬의 관, 현자의 우상 2개, 은스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 평판도 얻어야 합니다."}
+t[8593]={d="필멸의 존재여, 우리 혈족에게 당신의 가치를 증명해 보이기를 원하십니까? 잘 됐군요. 우리는 서로에게 도움이 될 수 있을 것 같군요.$B$B고대의 미늘벌레 아우로는 전설적인 힘을 가진 존재입니다. 고대 신이 생명을 조롱하기 위해 직접 아우로를 만들었다는 소문도 있습니다.$B$B아우로의 가죽은 정말 불가사의합니다... 거의 무적이라 할 만큼 두껍지만 유연하기도 해서 아주 작은 생물처럼 민첩하고 우아하게 움직일 수 있죠.$B$B저에게 거대한 미늘벌레의 가죽과 몇 가지 다른 재료를 가져다주시면 강력한 다리보호구로 만들어 드리겠습니다.",o="안퀴라즈 안에 있는 칸드로스트라즈에게 온전한 아우로의 가죽, 생명의 우상 2개, 황금 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판도 얻어야 합니다."}
+t[8594]={d="필멸의 종족들이 착용하는 화려한 어깨갑옷이 용의 날개를 본뜨려고 한 시도에서 유래했다는 소문이 있더군요.$B$B퀴라지 최고 지휘관들이 차고 있는 팔보호구를 가지고 오세요. 그럼 네파리안의 날개보다도 무시무시한 견갑으로 만들어 드릴게요!",o="안퀴라즈에 있는 안도르고스에게 지휘의 퀴라지 팔보호구, 환생의 우상 2개, 은 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8596]={d="퀴라지 마법은 고대로부터 전해오는 강력한 마법입니다. 그러한 마법이 걸린 퀴라지 무기 중에는 용조차 놀라게 할 만큼 강력한 것도 있지요.$B$B저에게 지휘의 퀴라지 팔보호구와 몇 가지 다른 재료를 가져다주시면 강력한 장화 한 켤레를 만들어 드리겠습니다.$B$B적과 싸울 때 아주 유용할 것입니다.",o="안퀴라즈에 있는 칸드로스트라즈에게 지휘의 퀴라지 팔보호구, 죽음의 우상 2개, 청동 스카라베 5개, 황금 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판도 얻어야 합니다."}
+t[8597]={d="나는 그 책이 언젠가 도움이 될 것이라는 것을 알고 있었다!  고맙게도 안전한 곳에 보관할 수 있는 재치와 선견지명이 있었습니다.$B$B걱정하지 마세요. 아무도 찾을 수 없는 곳에 있습니다!  처음으로 거기에 가려면 자이로콥터가 필요했습니다.  불행히도 나는 돌아오는 길에 해변에서 그것을 추락시켰다.  그 사고를 통해 내가 이 초노움 사이킥 능력을 얻었습니다!$B$B랜드즈엔드 해변 어딘가에서 추락한 내 자이로콥터를 찾아 그곳에서 남쪽으로 헤엄쳐 가세요!  당신이 그것을 볼 때 당신은 장소를 알 수 있습니다!",o="남쪽 바다의 한 섬에 묻혀 있는 나라인 수스팬시의 책을 찾아야 합니다."}
+t[8598]={d="<이 쪽지의 텍스트는 양피지 표면에 붙인 다양한 서체로 구성되어 있습니다.>$B$B당신의 소중한 책이 있습니다, 그놈.  다시 보고 싶으시면 저희가 요청하는 대로 하시면 됩니다.$B$B<자세한 지침이 3페이지에 걸쳐 나열되어 있습니다.>$B$BB돈을 가지고 혼자 오세요!",o="타나리스에 있는 나라인 수스팬시에게 협박장을 전달해야 합니다."}
+t[8599]={d="It isn't often that I get visitors. As a matter of fact, the last time I had a visitor was when I rescued that dear, sweet gnome from the wreckage of the crashed flying machine.$B$B<Meridith gazes into nothingness, lost in a memory.>$B$BDo you know him? Narain? Narain Soothfancy? Oh it would mean so much to me if somebody would deliver a message to him for me. I must tell him how I feel! I know it's love! I just know it!$B$BCould you possibly deliver a message to Narain? I would be forever indebted to you!",o="타나리스에 있는 나라인 수스팬시에게 메리디스의 연애 편지를 전해 주어야 합니다."}
+t[86]={d="파이를 하나 가져다주시면 누가 목걸이를 가지고 있는지 알려 드릴 수 있을 거 같은데... 알고 계신지 모르겠지만 저쪽 농장에 있는 버니스 아줌마가 기막힌 돼지 삼겹살 파이를 만들거든요.$B$B우리 농장 주위에 돌아다니는 멧돼지를 잡아서 멧돼지 고기를 몇 개 가져다주시고 파이가 왜 필요한지 얘기하시면 분명히 하나 만들어 주실 거예요.",o="스톤필드 농장에 있는 보모 버니스 스톤필드에게 멧돼지 고기 4개를 가져가야 합니다."}
+t[860]={d="사냥꾼의 길을 가기 원한다면 그 여정은 불모의 땅으로 이어질 것이오. 그곳에 사는 야수들은 집념이 강하고 아주 사납지. 그곳에서 사냥을 하면 많은 것을 배우게 될 것이고 그대의 영혼이 성장하게 될 거요.$B$B불모의 땅에서의 첫 번째 안내자가 될 셀그라 다크쏜과 얘기해 보시오.$B$B셀그라는 크로스로드에 있소이다. 그녀에게 가려면 블러드후프 마을에서 동쪽으로 가서 불모의 땅에 들어서면 길이 갈라지는 곳에서 북쪽으로 가시오. 불모의 땅은 준비가 되지 않았거나 부주의한 이들에게는 아주 위험한 곳이니까 가는 길에 조심하도록 하시오.",o="크로스로드에 있는 셀그라 다크쏜과 대화해야 합니다."}
+t[8600]={d="난 자네가 들고 있는 손칼이 손에 얼마나 잘 맞느냐가 칼끝이 얼마나 날카로운가 보다 더 중요하다고 생각해. 아무리 무딘 칼이라도 적절한 압력을 주면 가죽 베기에는 충분하지. $c|1이여;여;, 자네 생각은 어떤가? 자네나 나나 칼날 걱정을 하고 있을 필요는 없지 않은가? 문제가 될 거 같다고?$B$B음, 문제없을 걸세. 참, 자네에게 맡길 일이 하나 있네. 호드를 위해 봉사하고 안퀴라즈 전쟁에 대비해 자네의 역할을 다하는 일이지. 튼튼한 가죽을 좀 구해다 주게. 이 정도 일은 해 줄 수 있지 않은가? 안 그래?",o="오그리마의 정기의 골짜기에 있는 의사 세라투스에게 튼튼한 가죽 10장을 가져가야 합니다."}
+t[8601]={d="임박한 안퀴라즈 전쟁 준비가 진행 중입니다, $C.  그러나 우리가 뒤처지지 않도록, 적어도 내가 뒤처지지 않도록 튼튼한 가죽 한 뭉치를 더 가져오시기 바랍니다.  이 문제에 대한 귀하의 신속한 관심에 감사드립니다, $N.",o="오그리마 영혼의 계곡에 있는 의사 세라투스에게 튼튼한 가죽 10개를 가져가야 합니다."}
+t[8602]={d="필멸의 종족들이 착용하는 화려한 어깨갑옷이 용의 날개를 본뜨려고 한 시도에서 유래했다는 소문이 있더군요.$B$B퀴라지 최고 지휘관들이 차고 있는 팔보호구를 가지고 오세요. 그럼 네파리안의 날개보다도 무시무시한 견갑으로 만들어 드릴게요!",o="안퀴라즈에 있는 안도르고스에게 지배의 퀴라지 팔보호구, 생명의 우상 2개, 황금 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8603]={d="안퀴라즈 지하에는 입에 담기조차 두려운 고대 신이 잠들어 있어요. 지금 그가 서서히 깨어나고 있습니다. 이제 아제로스를 기다리는 끔찍한 운명이 찾아올 겁니다. 며칠이 됐든 몇 년이 됐든 고대의 힘을 지닌 존재들에게 그 시간은 아무런 의미가 없습니다.$B$B별들의 항로가 고대 신의 운명과 함께하는 날, 그는 살아 있는 모든 존재를 향해 무시무시한 분노를 터뜨릴 겁니다. 그날이 오기 전에 그를 제거할 방법을 모색해야 합니다.$B$B고대 신을 없애고 그 허물 한 조각을 제게 가져다주세요. 지금까지 그 어떤 필멸의 존재도 입어 보지 못한... 신을 처단한 이에게 걸맞은 그런 갑옷을 드리겠어요!",o="안퀴라즈 안에 있는 베스세라에게 고대신의 허물, 죽음의 우상 2개, 돌 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 이 퀘스트를 완료하려면 노즈도르무 혈족에게 우호적 평판을 얻어야 합니다."}
+t[8604]={d="$c|1이여;여;, 반갑네. 나는 호드를 도와 안퀴라즈 전쟁을 준비하기 위해 여기에서 양모 붕대를 모으고 있다네. 치열한 전쟁터에서 우리 병사들의 생명을 사제들에게만 맡겨 둘 수는 없는 일이지. 이건 내가 실전에서 얻은 교훈이라네. 그래서 우리는 응급치료 물품을 모으고 있는 중일세.$B$B자네도 시간이 된다면 양모 붕대를 많이 모아다 주게나. 그 보답은 꼭 해주겠네.",o="오그리마의 정기의 골짜기에 있는 치료사 롱러너에게 양모 붕대 20개를 가져가야 합니다."}
+t[8605]={d="다시 만나 반가워요, $C.  우리는 여전히 이곳에서 전쟁을 위한 준비 작업을 하고 있으며, 저는 여전히 양모 붕대를 모으는 데 당신이 줄 수 있는 모든 도움을 사용할 수 있습니다.  어떤 도움이라도 대단히 감사하겠습니다.  우리의 노력이 충분히 잘 되기를 바랄 뿐입니다.  나는 어제의 전장에서 너무 많은 고귀한 영혼을 잃어버렸고, 다시는 그런 일이 일어나지 않도록 하기 위해 내 힘으로 할 수 있는 모든 것을 하지 않았습니다.",o="오그리마 영혼의 계곡에 있는 치료사 롱러너에게 양모 붕대 20개를 가져가야 합니다."}
+t[8606]={d="좋은 생각이 있어요! 이렇게 하면 되겠어요. 내가 가방을 돌로 가득 채울 테니 당신이 전달하는 거예요. 아, 아... 나 혼자 오라고 한 거야 알죠. 그리고 대충 그런 식으로 할 거예요.$B$B<위아래로 훑어보는 나라인>$B$B좋아요, 당신이라면 충분히 할 수 있을 거예요. 여기 터번, 로브 그리고 돌이 담긴 가방을 가지고 여명의 설원에 있는 접선 장소로 가세요.$B$B이 특수 장비에 당신에게 필요한 모든 걸 넣어 뒀어요. 놈들이 가방을 가지러 나타나면 모두 해치워 버리세요! 나라인을 괴롭힌 대가가 어떤 건지 가르쳐 주는 거예요!",o="타나리스에 있는 나라인 수스팬시가 여명의 설원으로 가서 책을 훔쳐 간 자들이 적어 놓은 접선 장소에 돈자루를 갖다 놓아 달라고 부탁했습니다."}
+t[8607]={d="절 돕기 위해 제게 말을 거신 거라고 믿겠어요. 좋아요! 무슨 수를 쓰든지... 충분한 양의 마법 붕대를 모아다 주셨으면 해요. 새것이라면 좋겠지만 꼭 아니라도 상관없어요. 마법 붕대를 모아서 제게 돌아오시면 꼭 보답해 드릴게요.",o="오그리마의 정기의 골짜기에 있는 귀부인 칼로에게 마법 붕대 20개를 가져가야 합니다."}
+t[8608]={d="돌아왔어?  흥미로운.  보시다시피 저는 여전히 안퀴라즈 '전쟁 노력'을 위해 수집하고 있습니다.  다시 한 번 나가서 나를 위해 마법 붕대 더미를 모아야 한다는 뜻입니다.  당신의 복귀를 기대합니다, $C.",o="오그리마 영혼의 계곡에 있는 여군주 캘로우에게 마법 붕대 20개를 가져가야 합니다."}
+t[8609]={d="호드와 얼라이언스 모두 안퀴라즈 전쟁을 피할 방법은 없을듯합니다. 놀랍게도, 안퀴라즈 전쟁은 호드와 얼라이언스 간의 싸움이 아니라 실리시드와 그들을 조종하는 세력을 상대로 벌이는 전쟁입니다. 또 한 가지 흥미로운 사실은 호드와 얼라이언스가 모두 함께 전쟁 물자를 모으고 있다는 것입니다.$B$B저는 병사들에게 배급할 룬매듭 붕대를 모으고 있습니다. 당신의 도움 없이는 힘들 것 같군요. $c|1이여;여;, 저를 좀 도와주시지 않겠습니까?",o="오그리마의 정기의 골짜기에 있는 투사 클레이후프에게 룬매듭 붕대 20개를 가져가야 합니다."}
+t[861]={d="자네는 모험에 굶주려 있는 것 같군. 내 한 눈에 알 수 있지. 예전에 나도 젊은이처럼 모험을 즐기던 때가 있었네.$B$B수색과 사냥... 우리 타우렌에게 사냥은 최고의 영예라네.$B$B정말 사냥꾼의 길을 가고 싶다면 멜로르 스톤후프를 만나 보게나. 그가 사냥꾼의 길에 대해 알려줄 걸세. 그는 썬더 블러프의 수렵의 봉우리에 있다네.$B$B그에게 젊은이의 능력과 결의를 보여주려면 멀고어에 있는 굶주린 평원퓨마 발톱을 가져가길 권하네. 그 짐승은 사납고 교활한데, 사냥꾼의 길을 가려는 젊은 $c에게는 더 없이 좋은 사냥감이지.",o="썬더 블러프에 있는 멜로르 스톤후프에게 굶주린 평원퓨마 발톱 4개를 가져가야 합니다."}
+t[8610]={d="사제 안퀴라즈의 대화재 속으로 정면으로 뛰어들 때가 점점 가까워지고 있습니다.  하지만 먼저 힘을 모아 곤충과 그 주인의 맹공격에서 살아남을 수 있도록 준비해야 합니다.$B$B다시 이곳에 온다면 룬무늬 붕대로 또 다른 전쟁 노력에 기여하고 싶습니까?  가능한 한 빨리 그렇게 하시고 다시 한 번 저에게 돌아오십시오.",o="진정한 희생정신이란 무엇인지 몸소 보여주시는 분이로군요. $n, 당신 같은 분들 덕분에 안퀴라즈에서 많은 용사의 생명을 구할 수 있을 것입니다. 참으로 감사합니다. 모든 호드가 당신의 도움에 감사하고 있다는 사실을 알아주십시오. 룬매듭 붕대를 더 구하거나 직접 만들거든 제게 가져다주시기 바랍니다."}
+t[8611]={d="이봐! $c, 내가 일광욕하면서 시간이나 때우려고 여기 서 있는 줄 아나? 우리는 전쟁을 앞에 두고 있다는 말이다. 안퀴라즈에서 벌레들을 쓸어버리려면 준비가 필요하다. 거기에는 식량도 포함되지!$B$B나는 다가올 전쟁에서 쓸 늑대 살코기 스테이크를 모아 소금에 절이는 임무를 맡았다. 난 여기 남아서 이 모든 일을 관리해야 하니 자네가 가서 늑대 몇 마리를 잡은 후 늑대 살코기 스테이크로 조리해서 가지고 오도록. 알아들었나?",o="오그리마의 정기의 골짜기에 있는 혈투사 로타르에게 늑대 살코기 스테이크 20개를 가져가야 합니다."}
+t[8612]={d="보시다시피 $C, 우리는 여전히 병사들을 위해 더 많은 식량을 챙겨야 합니다.  이전에 전쟁을 해본 적이 있는지는 모르겠지만 전장의 초기 충격을 지나고 나면 꽤 배가 고파질 수 있습니다.  당신은 지난번에 일을 잘했으므로, 조금 더 빨리는 아니더라도 저 살코기 늑대 스테이크를 또 한 무더기 가져다주실 것입니다.",o="오그리마 영혼의 계곡에 있는 블러드가드 로타르에게 야윈 늑대 스테이크 20개를 가져가야 합니다."}
+t[8613]={d="낚시하기에 딱 좋은 날씨로군. 그렇지 않은가요? 잘 오셨습니다. 마침 생선 구이가 필요하던 참이었거든요. 호드에서는 제게 점박이놀래기 구이를 아주 많이 모아달라고 했습니다. 안퀴라즈에서 벌어질 전쟁에 대비하여 전투 식량으로 필요하다나요?! 전 최선을 다하겠다고 했지요. 이 일에 당신 도움을 좀 받았으면 합니다. $c|1이여;여;, 절 도와주시렵니까?",o="오그리마 정기의 골짜기에 있는 낚시꾼 린도에게 점박이놀래기 구이 20개를 가져가야 합니다."}
+t[8614]={d="보시다시피 여전히 많은 물고기가 필요합니다.  다가오는 안퀴라즈 전쟁의 전투원들은 먹을 것이 많이 필요할 테니 가능한 한 점박이 방어를 모두 구해야 합니다.  당신이 그들을 잡고, 요리하고, 여기 나에게 다시 가져오면, 나는 당신과 호드의 감사를 전할 것입니다.",o="오그리마 영혼의 계곡에 있는 낚시꾼 린도에게 점박이 방어 20개를 가져가야 합니다."}
+t[8615]={d="안퀴라즈 전쟁 물자 준비는 어마어마한 일이요. 이곳에서는 온갖 자원을 수집하고 있소이다. 그것이 금속이든 식량이든 어느 하나 중요하지 않은 것이 없소. 그대도 며칠을 굶으면 도끼 하나 들 힘조차 남아 있지 않게 될 거요.$B$B그래서 우린 다양한 식량을 가능한 한 많이 모으고 있소. 난 특히 그중에서도 영양이 풍부하고 보관하기 편해서 전투 식량으로 적당한 훈제 연어를 모으고 있지... $c|1이여;여;, 이 일을 도와줄 수 있겠소?",o="오그리마 정기의 골짜기에 있는 족장 샤프클로에게 훈제 연어 20개를 가져가야 합니다."}
+t[8616]={d="당신이 전쟁 지원을 위해 기증한 구운 연어의 마지막 배치는 매우 맛있어 보였습니다, $C.  나는 나 자신을 위해 몇 가지를 취하고 싶은 유혹을 받았다는 것을 인정해야 합니다.  보시다시피 아직 할당량에 도달하지 않았습니다.  나는 당신이 구운 연어 한 무더기를 가지고 있기 때문에 당신이 돌아왔기를 바랍니다.",o="오그리마 영혼의 계곡에 있는 족장 샤프클로에게 구운 연어 20개를 가져가야 합니다."}
+t[8617]={d="The time has come for you to contribute to the Ahn'Qiraj war effort, $c. Gone are the halcyon days of whiling away your time in leisure. Now it is time to serve me and the Horde, and I assure you that I am not as forgiving as the Warchief.$B$BYou will gather your forces, a guild if you have one, and invade the Molten Core. Inside you will find that the denizens of the place have singed corestones. Bring these back to me in large quantities.",o="Bring 50 singed corestones to General Zog in Durotar."}
+t[862]={d="당신 같은 $C|1은;는; 이곳 불모의 땅에서 배고픔으로 고생하는 경우가 많지. 나? 나도 하루종일 배가 고프다오.$b$b당신이 좋아할 만한 얘기를 하나 들려줄까? 내 당신을 위해 맛있는 스튜를 만들어 주겠소. 들쥐 몇 마리만 있으면 되지.$b$b그런데 아, 글쎄, 바엘 모단의 그 추악한 드워프 놈들이 모두의 일용할 양식인 들쥐를 죄다 먹어치우고 있는 모양이오. 자, 남쪽의 바엘 모단으로 가서 들쥐를 잡아 그 고기를 가져다주시오.$b$b들쥐 사냥을 해보지 않은 자는 호드의 노련한 $C|1이라고;라고 할 수 없지! 암!",o="크로스로드 동쪽에 있는 그럽에게 들쥐 고기 8개를 가져가야 합니다."}
+t[8620]={d="I should have known. My arch-enemy, Doctor Weavil, up to his old tricks! And now, thanks to your failure in Winterspring, Doctor Weavil has destroyed my book! How are you going to save the world now, hero?$B$BThe note I received stated that the only known copy of \"Draconic for Dummies: Volume II\" was ripped into 8 parts and scattered to the wind! If you somehow manage to find those missing chapters, use this magical binding to put them back together and return to me.",o="사라진 왕초보를 위한 용언 완전정복의 여덟 장을 모두 찾아서 마법의 제본 매듭으로 붙인 후, 타나리스에 있는 나라인 수스팬시에게 완성된 왕초보를 위한 용언 완전정복: 제 2권을 가져가야 합니다."}
+t[8621]={d="고대 퀴라지 마법의 힘이 깃든 퀴라지 무기 중에는 용조차 놀라게 할 만큼 강력한 것들도 있지요.$B$B지배의 퀴라지 팔보호구와 몇 가지 다른 재료를 가져다주시면 강력한 신발 한 켤레를 만들어 드리겠습니다.$B$B일단 그걸 받아 신으면 적과 싸울 때 아주 유용하다는 사실을 알 겁니다.",o="안퀴라즈에 있는 칸드로스트라즈에게 지배의 퀴라지 팔보호구, 현자의 우상 2개, 청동 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8622]={d="안퀴라즈 지하에는 입에 담기조차 두려운 고대 신이 하나 잠들어 있어요. 지금 그가 서서히 깨어나고 있습니다. 이제 아제로스를 기다리는 끔찍한 운명이 찾아올 겁니다. 며칠이 됐든 몇 년이 됐든 고대의 힘을 지닌 존재들에게 시간은 아무 의미가 없습니다.$B$B별들의 항로가 고대 신의 운명과 함께하는 날, 그는 이 세계의 살아 있는 모든 존재를 향해 무시무시한 분노를 터뜨릴 겁니다. 그날이 오기 전에 그를 제거할 방법을 찾아야 합니다.$B$B고대 신을 없애고 그 껍질 한 조각을 제게 가져다주세요. 지금까지 그 어떤 필멸의 존재도 입어보지 못한... 신을 처단한 이에게 걸맞은 그런 갑옷으로 만들어 드리겠습니다!",o="안퀴라즈 안에 있는 베스세라에게 고대신의 껍질, 현자의 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 우호적 이상의 평판을 얻어야 합니다."}
+t[8623]={d="쌍둥이 제왕... 그들의 끝없는 속삭임이 저의 정신을 천천히 갉아먹고 있어요. 언제나 날 조롱하지요. 자신들의 영역에 다가갈 수 없어 아리고스 오빠를 구해주지 못하는 이 비참한 날...$B$B강력한 마력의 왕관을 쓰고 소름끼치는 웃음을 띤 그들의 얼굴이 보입니다. 반드시 복수하고 말 거예요... 전 퀴라지의 힘을 상징하는 물건들을 우리가 쓸 수 있는 것으로 바꾸려고 합니다.$B$B제가 부탁하는 재료들을 가져다주세요. 당신의 머리에 그 무엇과도 비교할 수 없는 강력한 힘을 실어 드리겠어요.",o="안퀴라즈에 있는 안도르고스에게 베클로어의 관, 환생의 우상 2개, 돌 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[8624]={d="필멸의 존재여, 우리 혈족에게 당신의 가치를 증명해 보이기를 원하십니까? 잘 됐군요. 우리는 서로에게 도움이 될 수 있을 것 같군요.$B$B고대의 미늘벌레 아우로는 전설적인 힘을 가진 존재입니다. 고대 신이 생명을 조롱하기 위해 직접 아우로를 만들었다는 소문도 있습니다.$B$B아우로의 가죽은 정말 불가사의합니다... 거의 무적이라 할 만큼 두껍지만 유연하기도 해서 아주 작은 생물처럼 민첩하고 우아하게 움직일 수 있죠.$B$B저에게 거대한 미늘벌레의 가죽과 몇 가지 다른 재료를 가져다주시면 강력한 다리보호구로 만들어 드리겠습니다.",o="안퀴라즈 안에 있는 칸드로스트라즈에게 거대한 미늘벌레의 가죽, 투쟁의 우상 2개, 상아 스카라베 5개, 청동 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[8625]={d="필멸의 종족들이 착용하고 있는 화려한 어깨갑옷이 용의 날개를 본뜨려 한 시도에서 유래했다는 소문이 돌더군요.$B$B퀴라지 최고 지휘관들이 차고 있는 팔보호구를 가지고 오세요. 그럼 네파리안의 날개보다도 무시무시한 어깨보호대로 만들어 드리겠습니다!",o="안퀴라즈 안에 있는 안도로고스에게 지배의 퀴라지 팔보호구, 죽음의 우상 2개, 은 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족에 대한 중립적 이상의 평판을 얻어야 합니다."}
+t[8626]={d="퀴라지 마법은 고대로부터 전해오는 강력한 마법입니다. 그러한 마법이 걸린 퀴라지 무기 중에는 용조차 놀라게 할 만큼 강력한 것도 있지요.$B$B저에게 지휘의 퀴라지 팔보호구와 몇 가지 다른 재료를 가져다주시면 강력한 장화 한 켤레를 만들어 드리겠습니다.$B$B적과 싸울 때 아주 유용할 것입니다.",o="안퀴라즈에 있는 칸드로스트라즈에게 지휘의 퀴라지 팔보호구, 생명의 우상 2개, 돌 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8627]={d="안퀴라즈 지하에는 입에 담기조차 두려운 고대 신이 하나 잠들어 있어요. 지금 그가 서서히 깨어나고 있습니다. 이제 아제로스를 기다리는 끔찍한 운명이 찾아올 겁니다. 며칠이 됐든 몇 년이 됐든 고대의 힘을 지닌 존재들에게 시간은 아무 의미가 없습니다.$B$B별들의 항로가 고대 신의 운명과 함께하는 날, 그는 이 세계의 살아 있는 모든 존재를 향해 무시무시한 분노를 터뜨릴 겁니다. 그날이 오기 전에 그를 제거할 방법을 찾아야 합니다.$B$B고대 신을 없애고 그 껍질 한 조각을 제게 가져다주세요. 지금까지 그 어떤 필멸의 존재도 입어보지 못한... 신을 처단한 이에게 걸맞은 그런 갑옷으로 만들어 드리겠습니다!",o="안퀴라즈 안에 있는 베스세라에게 고대신의 껍질, 현자의 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 우호적 이상의 평판을 얻어야 합니다."}
+t[8628]={d="쌍둥이 제왕... 그들의 끝없는 속삭임이 저의 정신을 천천히 갉아먹고 있어요. 언제나 날 조롱하지요. 자신들의 영역에 다가갈 수 없어 아리고스 오빠를 구해주지 못하는 이 비참한 날...$B$B강력한 마력의 왕관을 쓰고 소름끼치는 웃음을 띤 그들의 얼굴이 보입니다. 반드시 복수하고 말 거예요... 전 퀴라지의 힘을 상징하는 물건들을 우리가 쓸 수 있는 것으로 바꾸려고 합니다.$B$B제가 부탁하는 재료들을 가져다주세요. 당신의 머리에 그 무엇과도 비교할 수 없는 강력한 힘을 실어 드리겠어요.",o="안퀴라즈에 있는 안도르고스에게 베클로어의 관, 환생의 우상 2개, 돌 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[8629]={d="필멸의 존재여, 우리 혈족에게 당신의 가치를 증명해 보이기를 원하십니까? 잘 됐군요. 우리는 서로에게 도움이 될 수 있을 것 같군요.$B$B고대의 미늘벌레 아우로는 전설적인 힘을 가진 존재입니다. 고대 신이 생명을 조롱하기 위해 직접 아우로를 만들었다는 소문도 있습니다.$B$B아우로의 가죽은 정말 불가사의합니다... 거의 무적이라 할 만큼 두껍지만 유연하기도 해서 아주 작은 생물처럼 민첩하고 우아하게 움직일 수 있죠.$B$B저에게 거대한 미늘벌레의 가죽과 몇 가지 다른 재료를 가져다주시면 강력한 다리보호구로 만들어 드리겠습니다.",o="안퀴라즈 안에 있는 칸드로스트라즈에게 거대한 미늘벌레의 가죽, 투쟁의 우상 2개, 상아 스카라베 5개, 청동 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[863]={d="톱니항으로 가는 동안 죄다 알아낼 수 있을 거야... 뭐, 그리 어렵진 않을 것 같은데... 여기에 단추 몇 개랑 레버 한두 개를... 흠, 떠날 준비는 다 되었나?",o="위즐크랭크와 그가 훔쳐 낸 고블린 벌목기를 톱니항에 있는 스퍼터밸브에게로 호위해 가야 합니다."}
+t[8630]={d="필멸의 종족들이 착용하는 화려한 어깨갑옷이 용의 날개를 본뜨려고 한 시도에서 유래했다는 소문이 있더군요.$B$B퀴라지 최고 지휘관들이 차고 있는 팔보호구를 가지고 오세요. 그럼 네파리안의 날개보다도 무시무시한 견갑으로 만들어 드릴게요!",o="안퀴라즈에 있는 안도르고스에게 지배의 퀴라지 팔보호구, 생명의 우상 2개, 황금 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8631]={d="필멸의 존재여, 우리 혈족에게 당신의 가치를 증명해 보이기를 원하십니까? 잘 됐군요. 우리는 서로에게 도움이 될 수 있을 겁니다.$B$B고대의 미늘벌레 아우로는 전설적인 힘을 가진 존재입니다. 고대 신이 직접 생명을 조롱하기 위해 만들었다는 소문도 있습니다.$B$B아우로의 가죽은 정말 불가사의합니다... 거의 무적이라 할 만큼 두껍지만 유연하기도 해서 아주 작은 생물처럼 민첩하고 우아하게 움직일 수 있죠.$B$B제게 아우로의 가죽과 몇 가지 다른 재료를 가져다주시면 강력한 다리보호구를 만들어 드리겠습니다.",o="안퀴라즈 안에 있는 칸드로스트라즈에게 온전한 아우로의 가죽, 현자의 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[8632]={d="쌍둥이 제왕... 그들의 끝없는 속삭임이 제 정신을 천천히 갉아먹고 있어요. 언제나 날 조롱하지요. 자신들의 영역에 다가갈 수 없어 아리고스 오빠를 구해주지 못하는 이 비참한 날...$B$B강력한 마력의 왕관을 쓰고 소름끼치는 웃음을 띤 그들의 얼굴이 보입니다. 반드시 복수하고 말 거예요... 전 퀴라지의 힘을 상징하는 물건들을 우리가 쓸 수 있는 것으로 바꾸려고 합니다.$B$B제가 부탁하는 재료들을 가져다주세요. 당신의 머리에 그 무엇과도 비교할 수 없는 강력한 힘을 실어 드리겠어요.",o="안퀴라즈에 있는 안도르고스에게 베크닐라쉬의 관, 밤의 우상 2개, 청동 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완수하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[8633]={d="안퀴라즈 지하에는 입에 담기조차 두려운 고대 신 하나가 잠들어 있습니다. 그가 지금 서서히 잠에서 깨어나고 있어요. 이제 아제로스를 기다리는 끔찍한 운명이 찾아올 겁니다. 며칠이 됐든 몇 년이 됐든 고대의 힘을 지닌 존재들에게 시간은 아무 의미가 없습니다.$B$B별들의 항로가 고대 신의 운명과 함께하는 날, 그는 이 세계의 살아 있는 모든 존재를 향해 무시무시한 분노를 터뜨릴 겁니다. 그날이 오기 전에 그를 처치할 방법을 모색해야 합니다.$B$B고대 신을 없애고 그의 허물 한 조각을 제게 가져다주세요. 지금까지 그 어떤 필멸의 존재도 입어 보지 못한... 신을 처치한 이에게 걸맞은 그런 로브를 드리겠어요!",o="안퀴라즈 안에 있는 베스세라에게 고대신의 허물 1개, 태양의 우상 2개, 황금 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 우호적 이상의 평판을 얻어야 합니다."}
+t[8634]={d="고대 퀴라지 마법의 힘이 깃든 무기 중에는 용조차 놀라게할 만큼 강력한 것들도 있지요.$B$B저에게 지배의 퀴라지 팔보호구와 몇 가지 다른 재료를 가져다주시면 강력한 장화 한 켤레를 만들어 드리겠습니다.$B$B일단 그걸 받아 신으면 적과 싸울 때 아주 유용하다는 사실을 알게 될 겁니다.",o="안퀴라즈에 있는 칸드로스트라즈에게 지배의 퀴라지 팔보호구 1개, 태양의 우상 2개, 은 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완수하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8637]={d="퀴라지 마법은 고대로부터 전해오는 강력한 마법입니다. 그러한 마법이 걸린 퀴라지 무기 중에는 용조차 놀라게 할 만큼 강력한 것도 있지요.$B$B저에게 지휘의 퀴라지 팔보호구와 몇 가지 다른 재료를 가져다주시면 강력한 장화 한 켤레를 만들어 드리겠습니다.$B$B적과 싸울 때 아주 유용할 것입니다.",o="안퀴라즈에 있는 칸드로스트라즈에게 지휘의 퀴라지 팔보호구 1개, 투쟁의 우상 2개, 수정 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8638]={d="안퀴라즈 지하에는 입에 담기조차 두려운 고대 신이 하나 잠들어 있어요. 지금 그가 서서히 깨어나고 있습니다. 이제 아제로스를 기다리는 끔찍한 운명이 찾아올 겁니다. 며칠이 됐든 몇 년이 됐든 고대의 힘을 지닌 존재들에게 시간은 아무 의미가 없습니다.$B$B별들의 항로가 고대 신의 운명과 함께하는 날, 그는 이 세계의 살아 있는 모든 존재를 향해 무시무시한 분노를 터뜨릴 겁니다. 그날이 오기 전에 그를 제거할 방법을 찾아야 합니다.$B$B고대 신을 없애고 그 껍질 한 조각을 제게 가져다주세요. 지금까지 그 어떤 필멸의 존재도 입어보지 못한... 신을 처단한 이에게 걸맞은 그런 갑옷으로 만들어 드리겠습니다!",o="안퀴라즈 안에 있는 베스세라에게 고대신의 껍질, 투쟁의 우상 2개, 청동 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 우호적 이상의 평판을 얻어야 합니다."}
+t[8639]={d="쌍둥이 제왕... 그들의 끝없는 속삭임이 저의 정신을 천천히 갉아먹고 있어요. 언제나 날 조롱하지요. 자신들의 영역에 다가갈 수 없어 아리고스 오빠를 구해주지 못하는 이 비참한 날...$B$B강력한 마력의 왕관을 쓰고 소름끼치는 웃음을 띤 그들의 얼굴이 보입니다. 반드시 복수하고 말 거예요... 전 퀴라지의 힘을 상징하는 물건들을 우리가 쓸 수 있는 것으로 바꾸려고 합니다.$B$B제가 부탁하는 재료들을 가져다주세요. 당신의 머리에 그 무엇과도 비교할 수 없는 강력한 힘을 실어 드리겠어요.",o="안퀴라즈에 있는 안도르고스에게 베클로어의 관, 전쟁의 우상 2개, 찰흙 스카라베 5개, 황금 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판도 얻어야 합니다."}
+t[864]={d="\"자, 됐소. 동력원은 안전하게 제거됐고 안에 든 자료는 그대로 남아 있소. 그럼, 잘 가라고. 그 사악한 과학 실험이 잘 풀렸다면 좋겠군.\"$B$B빌지위즐이 등을 돌리고 가젯잔 수자원개발회사의 일에 집중합니다. 봉인된 분석 도구를 잘 챙겨서 언더시티로 되돌아갈 준비를 합니다. 그곳에서 연금술사 진게가 당신이 봉인된 분석 도구를 가져오기를 기다리고 있습니다.",o="언더시티에 있는 연금술사 진게에게 봉인된 분석 도구를 가져가야 합니다."}
+t[8640]={d="필멸의 존재여, 우리 혈족에게 당신의 가치를 증명해 보이기를 원하십니까? 잘 됐군요. 우리는 서로에게 도움이 될 수 있을 것 같군요.$B$B고대의 미늘벌레 아우로는 전설적인 힘을 가진 존재입니다. 고대 신이 생명을 조롱하기 위해 직접 아우로를 만들었다는 소문도 있습니다.$B$B아우로의 가죽은 정말 불가사의합니다... 거의 무적이라 할 만큼 두껍지만 유연하기도 해서 아주 작은 생물처럼 민첩하고 우아하게 움직일 수 있죠.$B$B저에게 거대한 미늘벌레의 가죽과 몇 가지 다른 재료를 가져다주시면 강력한 다리보호구로 만들어 드리겠습니다.",o="안퀴라즈 안에 있는 칸드로스트라즈에게 온전한 아우로의 가죽, 밤의 우상 2개, 돌 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[8641]={d="필멸의 종족들이 착용하는 화려한 어깨갑옷이 용의 날개를 본뜨려고 한 시도에서 유래했다는 소문이 있더군요.$B$B퀴라지 최고 지휘관들이 차고 있는 팔보호구를 가지고 오세요. 그럼 네파리안의 날개보다도 무시무시한 견갑으로 만들어 드릴게요!",o="안퀴라즈에 있는 안도르고스에게 지휘의 퀴라지 팔보호구, 태양의 우상 2개, 은 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[865]={d="이곳 불모의 땅 랩터들은 다른 곳에 사는 랩터보다 특출나게 영리하지. 놈들의 명석함은 전부 그 뿔에서 나오는 게 틀림없다고. 그렇다면, 놈들의 뿔을 갈아 가루로 내서 포도주에 타면 영리해지는 음료를 만들 수 있을지 몰라. 그걸 팔면 큰돈을 벌 수 있을 테고 말이지!$B$B좀 도와줘. 갈퀴발톱 열대초원랩터들을 처치해 온전한 랩터 뿔을 구해다 주게. 놈들은 불모의 땅 남쪽 지역과 잿빛 골짜기 숲 가장자리 부근, 불모의 땅 북쪽 지역을 돌아다니고 있어!",o="온전한 랩터 뿔 5개를 모아 톱니항에 있는 메보크 미지릭스에게 가져가야 합니다."}
+t[8655]={d="고대 퀴라지 마법의 힘이 깃든 퀴라지 무기 중에는 용조차 놀라게 할 만큼 강력한 것들도 있지요.$B$B지배의 퀴라지 팔보호구와 몇 가지 다른 재료를 가져다주시면 강력한 신발 한 켤레를 만들어 드리겠습니다.$B$B일단 그걸 받아 신으면 적과 싸울 때 아주 유용하다는 사실을 알 겁니다.",o="안퀴라즈에 있는 칸드로스트라즈에게 지배의 퀴라지 팔보호구 1개, 현자의 우상 2개, 청동 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8656]={d="안퀴라즈 지하에는 입에 담기조차 두려운 고대 신이 하나 잠들어 있어요. 지금 그가 서서히 깨어나고 있습니다. 이제 아제로스를 기다리는 끔찍한 운명이 찾아올 겁니다. 며칠이 됐든 몇 년이 됐든 고대의 힘을 지닌 존재들에게 시간은 아무 의미가 없습니다.$B$B별들의 항로가 고대 신의 운명과 함께하는 날, 그는 이 세계의 살아 있는 모든 존재를 향해 무시무시한 분노를 터뜨릴 겁니다. 그날이 오기 전에 그를 제거할 방법을 찾아야 합니다.$B$B고대 신을 없애고 그 껍질 한 조각을 제게 가져다주세요. 지금까지 그 어떤 필멸의 존재도 입어보지 못한... 신을 처단한 이에게 걸맞은 그런 갑옷으로 만들어 드리겠습니다!",o="안퀴라즈 안에 있는 베스세라에게 고대신의 껍질, 생명의 우상 2개, 황금 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 우호적 이상의 평판을 얻어야 합니다."}
+t[8657]={d="쌍둥이 제왕... 그들의 끝없는 속삭임이 저의 정신을 천천히 갉아먹고 있어요. 그들은 날 조롱하고 있죠. 자신들의 영역에 다가갈 수조차 없어 아리고스 오빠를 구해내지 못하는 비참한 날...$B$B제 눈에는 강력한 마력의 왕관을 쓰고 소름끼치는 웃음을 띤 그들의 얼굴이 보입니다. 반드시 복수하고 말 거예요... 전 퀴라지의 힘을 상징하는 물건들을 우리가 쓸 수 있도록 바꾸려고 합니다.$B$B제가 부탁하는 재료들을 가져다주세요. 그 무엇과도 비교할 수 없는 강력한 힘을 지닌 머리관으로 만들어 드리겠어요.",o="안퀴라즈에 있는 안도르고스에게 베클로어의 관, 투쟁의 우상 2개, 청동 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[86574]={o="사자날개 와이번에게서 돌발톱 보급품 6개를 입수해 여관주인 파랄리아에게 전달해야 합니다."}
+t[86576]={o="반짝이는 태양석 15개를 모로갈에게 가져가야 합니다."}
+t[86577]={o="부패한 곰 장기 8개와 부패한 늑대 장기 10개를 켈레크 스카이키퍼에게 가져가야 합니다."}
+t[8658]={d="필멸의 존재여, 우리 혈족에게 당신의 가치를 증명해 보이기를 원하십니까? 잘 됐군요. 우리는 서로에게 도움이 될 수 있을 것 같군요.$B$B고대의 미늘벌레 아우로는 전설적인 힘을 가진 존재입니다. 고대 신이 생명을 조롱하기 위해 직접 아우로를 만들었다는 소문도 있습니다.$B$B아우로의 가죽은 정말 불가사의합니다... 거의 무적이라 할 만큼 두껍지만 유연하기도 해서 아주 작은 생물처럼 민첩하고 우아하게 움직일 수 있죠.$B$B저에게 거대한 미늘벌레의 가죽과 몇 가지 다른 재료를 가져다주시면 강력한 다리보호구로 만들어 드리겠습니다.",o="안퀴라즈 안에 있는 칸드로스트라즈에게 거대한 미늘벌레의 가죽, 태양의 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[86585]={o="아이언포지 깃발을 꽂아 트로그 두개골분리자를 끌어내 처치한 뒤, 경비대장 루겔퍼스에게 보고해야 합니다."}
+t[8659]={d="필멸의 종족들이 착용하는 화려한 어깨갑옷이 용의 날개를 본뜨려고 한 시도에서 유래했다는 소문이 있더군요.$B$B퀴라지 최고 지휘관들이 차고 있는 팔보호구를 가지고 오세요. 그럼 네파리안의 날개보다도 무시무시한 견갑으로 만들어 드릴게요!",o="안퀴라즈에 있는 안도르고스에게 지휘의 퀴라지 팔보호구, 전쟁의 우상 2개, 수정 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[866]={d="이곳 불모의 땅의 향초는 다른 땅에 것과는 달리 좀 독특하지. 대부분의 특성이 비슷하긴 하지만... 이곳에서 자라는 향초는 조금 달라. 오아시스의 물이 이곳 식물들을 약간 변질시켜서 그런 것 같아. 아주 약간이긴 하지만...$B$B만약 그 내용물을 추출할 수 있다면 그 차이에 대해 연구해 보고 싶은데.$B$B약초 채집에 자신이 있다면 불모의 땅에서 발견되는 향초의 뿌리 표본을 좀 모아 줘. 표본을 가져다주면 다른 지역에서 나는 향초와 비교해 볼 수 있을 테니까.",o="톱니항에 있는 메보크 미지릭스에게 뿌리 표본 8개를 가져가야 합니다."}
+t[8660]={d="고대 퀴라지 마법의 힘이 깃든 퀴라지 무기 중에는 용조차 놀라게할 만큼 강력한 것들도 있지요.$B$B저에게 지배의 퀴라지 팔보호구와 몇 가지 다른 재료를 가져다주시면 강력한 신발 한 켤레를 만들어 드리겠습니다.$B$B일단 그걸 받아 신으면 적과 싸울 때 아주 유용하다는 사실을 아실 겁니다.",o="안퀴라즈에 있는 칸드로스트라즈에게 지배의 퀴라지 팔보호구 1개, 밤의 우상 2개, 찰흙 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8661]={d="안퀴라즈 지하에는 입에 담기조차 두려운 고대 신이 하나 잠들어 있어요. 지금 그가 서서히 깨어나고 있습니다. 이제 아제로스를 기다리는 끔찍한 운명이 찾아올 겁니다. 며칠이 됐든 몇 년이 됐든 고대의 힘을 지닌 존재들에게 시간은 아무 의미가 없습니다.$B$B별들의 항로가 고대 신의 운명과 함께하는 날, 그는 이 세계의 살아 있는 모든 존재를 향해 무시무시한 분노를 터뜨릴 겁니다. 그날이 오기 전에 그를 제거할 방법을 찾아야 합니다.$B$B고대 신을 없애고 그 껍질 한 조각을 제게 가져다주세요. 지금까지 그 어떤 필멸의 존재도 입어보지 못한... 신을 처단한 이에게 걸맞은 그런 갑옷으로 만들어 드리겠습니다!",o="안퀴라즈 안에 있는 베스세라에게 고대신의 허물, 밤의 우상 2개, 수정 스카라베 5개, 돌 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 우호적 이상의 평판을 얻어야 합니다."}
+t[86611]={o="사슴 군주의 장신구를 갈퀴가지 숲에서 물건을 알아볼 만한 사람에게 가져가야 합니다."}
+t[86612]={o="사슴 군주의 장신구를 피멍울 초소에서 물건을 알아볼 만한 사람에게 가져가야 합니다."}
+t[86613]={o="마그마 펠휴에게 발굴 도구 6개를 가져가야 합니다."}
+t[86614]={o="머리글자를 새긴 은 머리핀을 주인에게 돌려주어야 합니다."}
+t[86615]={o="와일드해머 요새에서 대사 레드스톤이 잃어버린 외교관의 주머니를 찾아야 합니다."}
+t[86616]={o="썩은가지 토템 12개를 마렛 파이어텐드에게 가져가야 합니다."}
+t[8662]={d="쌍둥이 제왕... 그들의 끝없는 속삭임이 저의 정신을 천천히 갉아먹고 있어요. 언제나 날 조롱하지요. 자신들의 영역에 다가갈 수 없어 아리고스 오빠를 구해주지 못하는 이 비참한 날...$B$B강력한 마력의 왕관을 쓰고 소름끼치는 웃음을 띤 그들의 얼굴이 보입니다. 반드시 복수하고 말 거예요... 전 퀴라지의 힘을 상징하는 물건들을 우리가 쓸 수 있는 것으로 바꾸려고 합니다.$B$B제가 부탁하는 재료들을 가져다주세요. 당신의 머리에 그 무엇과도 비교할 수 없는 강력한 힘을 실어 드리겠어요.",o="안퀴라즈에 있는 안도르고스에게 베크닐라쉬의 관, 죽음의 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[86620]={o="그리핀 조련사 탈론액스에게 줄 잃어버린 그리핀 알 6개를 모아야 합니다."}
+t[8663]={d="필멸의 존재여, 우리 혈족에게 당신의 가치를 증명해 보이기를 원하십니까? 잘 됐군요. 우리는 서로에게 도움이 될 수 있을 것 같군요.$B$B고대의 미늘벌레 아우로는 전설적인 힘을 가진 존재입니다. 고대 신이 생명을 조롱하기 위해 직접 아우로를 만들었다는 소문도 있습니다.$B$B아우로의 가죽은 정말 불가사의합니다... 거의 무적이라 할 만큼 두껍지만 유연하기도 해서 아주 작은 생물처럼 민첩하고 우아하게 움직일 수 있죠.$B$B저에게 거대한 미늘벌레의 가죽과 몇 가지 다른 재료를 가져다주시면 강력한 다리보호구로 만들어 드리겠습니다.",o="안퀴라즈 안에 있는 칸드로스트라즈에게 거대한 미늘벌레의 가죽, 환생의 우상 2개, 황금 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[8664]={d="필멸의 종족들이 착용하는 화려한 어깨갑옷이 용의 날개를 본뜨려고 한 시도에서 유래했다는 소문이 있더군요.$B$B퀴라지 최고 지휘관들이 차고 있는 팔보호구를 가지고 오세요. 그럼 네파리안의 날개보다도 무시무시한 견갑으로 만들어 드릴게요!",o="안퀴라즈에 있는 안도르고스에게 지배의 퀴라지 팔보호구, 현자의 우상 2개, 청동 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8665]={d="고대 퀴라지 마법의 힘이 깃든 퀴라지 무기 중에는 용조차 놀라게할 만큼 강력한 것들도 있지요.$B$B저에게 지배의 퀴라지 팔보호구와 몇 가지 다른 재료를 가져다주시면 강력한 신발 한 켤레를 만들어 드리겠습니다.$B$B일단 그걸 받아 신으면 적과 싸울 때 아주 유용하다는 사실을 아실 겁니다.",o="안퀴라즈에 있는 칸드로스트라즈에게 지배의 퀴라지 팔보호구 1개, 환생의 우상 2개, 돌 스카라베 5개, 은 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[8666]={d="안퀴라즈 지하에는 입에 담기조차 두려운 고대 신이 하나 잠들어 있어요. 지금 그가 서서히 깨어나고 있습니다. 이제 아제로스를 기다리는 끔찍한 운명이 찾아올 겁니다. 며칠이 됐든 몇 년이 됐든 고대의 힘을 지닌 존재들에게 시간은 아무 의미가 없습니다.$B$B별들의 항로가 고대 신의 운명과 함께하는 날, 그는 이 세계의 살아 있는 모든 존재를 향해 무시무시한 분노를 터뜨릴 겁니다. 그날이 오기 전에 그를 제거할 방법을 찾아야 합니다.$B$B고대 신을 없애고 그 껍질 한 조각을 제게 가져다주세요. 지금까지 그 어떤 필멸의 존재도 입어보지 못한... 신을 처단한 이에게 걸맞은 그런 갑옷으로 만들어 드리겠습니다!",o="안퀴라즈 안에 있는 베스세라에게 고대신의 허물, 환생의 우상 2개, 청동 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 우호적 이상의 평판을 얻어야 합니다."}
+t[86667]={o="눈을 담은 단지를 대호수 북서쪽 가의 집에 있는 노릭 록세인에게 전달해야 합니다."}
+t[8667]={d="쌍둥이 제왕... 그들의 끝없는 속삭임이 저의 정신을 천천히 갉아먹고 있어요. 언제나 날 조롱하지요. 자신들의 영역에 다가갈 수 없어 아리고스 오빠를 구해주지 못하는 이 비참한 날...$B$B강력한 마력의 왕관을 쓰고 소름끼치는 웃음을 띤 그들의 얼굴이 보입니다. 반드시 복수하고 말 거예요... 전 퀴라지의 힘을 상징하는 물건들을 우리가 쓸 수 있는 것으로 바꾸려고 합니다.$B$B제가 부탁하는 재료들을 가져다주세요. 당신의 머리에 그 무엇과도 비교할 수 없는 강력한 힘을 실어 드리겠어요.",o="안퀴라즈에 있는 안도르고스에게 베클로어의 관, 생명의 우상 2개, 황금 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판도 얻어야 합니다."}
+t[8668]={d="필멸의 존재여, 우리 혈족에게 당신의 가치를 증명해 보이기를 원하십니까? 잘 됐군요. 우리는 서로에게 도움이 될 수 있을 것 같군요.$B$B고대의 미늘벌레 아우로는 전설적인 힘을 가진 존재입니다. 고대 신이 생명을 조롱하기 위해 직접 아우로를 만들었다는 소문도 있습니다.$B$B아우로의 가죽은 정말 불가사의합니다... 거의 무적이라 할 만큼 두껍지만 유연하기도 해서 아주 작은 생물처럼 민첩하고 우아하게 움직일 수 있죠.$B$B저에게 거대한 미늘벌레의 가죽과 몇 가지 다른 재료를 가져다주시면 강력한 다리보호구로 만들어 드리겠습니다.",o="안퀴라즈 안에 있는 칸드로스트라즈에게 거대한 미늘벌레의 가죽, 전쟁의 우상 2개, 돌 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 약간 우호적 이상의 평판을 얻어야 합니다."}
+t[8669]={d="필멸의 종족들이 착용하는 화려한 어깨갑옷이 용의 날개를 본뜨려고 한 시도에서 유래했다는 소문이 있더군요.$B$B퀴라지 최고 지휘관들이 차고 있는 팔보호구를 가지고 오세요. 그럼 네파리안의 날개보다도 무시무시한 견갑으로 만들어 드릴게요!",o="안퀴라즈에 있는 안도르고스에게 지배의 퀴라지 팔보호구, 투쟁의 우상 2개, 황금 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 노즈도르무 혈족으로부터 중립적 이상의 평판을 얻어야 합니다."}
+t[867]={d="하피가 우리의 짐마차 보급품을 습격해 온 것은 아주 오래전부터지. 이제 그 마녀 같은 것들의 숨통을 조여야 할 때야.$B$B그동안 하피 소굴을 조사하면서 지휘관이 누구인지 알아냈지. 일단 하급 지휘관들을 먼저 처치해 놓은 후에 상급 지휘관들을 해치우도록 해.$B$B너무 서두를 필요는 없어. 일단 북서쪽에 있는 칼날바람하피와 칼날바람일족 약탈자를 사냥해서 칼날바람하피의 갈퀴발톱을 8개 가져오도록 해. 그 정도면 우리 일의 시작치곤 괜찮을 거야.",o="칼날바람하피의 갈퀴발톱을 8개 모아야 합니다. 크로스로드에 있는 달소크 스위프트대거에게 돌아가십시오."}
+t[86746]={o="엘다라스 폐허에서 에칼을 위해 레가쉬 사티로스 5명, 레가쉬 도적 5명, 레가쉬 지옥소환사 5명을 처치해야 합니다."}
+t[86752]={o="우르솔란에서 문지기 레이지로어와 대화해야 합니다."}
+t[86757]={o="삐죽빼죽한 오크 검 6개와 휘어진 오크 단검 4개를 샨드리나에게 가져가야 합니다."}
+t[86758]={o="악어 단도엄니를 찾아 처치하고 마렉의 비수를 가져가야 합니다."}
+t[86776]={o="청동 주괴 10개를 모한 카퍼텅에게 가져가야 합니다."}
+t[86777]={o="군주 피어드레드를 처치하고 그의 아뮬렛을 코르사에게 가져가야 합니다."}
+t[86784]={o="마른 가지 6개를 모아 엘리노어 섀클턴에게 가져가야 합니다."}
+t[86791]={o="우르솔란 동쪽 레가쉬 야영지 근처에서 검은아귀 정찰대를 찾아야 합니다."}
+t[86792]={o="레가쉬 요새 바깥에서 코르사를 위해 레가쉬 지옥소환사 6명과 레가쉬 영혼강탈자 4명, 레가쉬 검은경비병 2명을 처치해야 합니다."}
+t[86796]={o="그랄이 레가쉬 요새에서 탈출하도록 도운 후, 레가쉬 요새 밖에 있는 코르사에게 알려야 합니다."}
+t[86797]={o="우르솔란에 있는 문지기 레이지로어에게 가야 합니다."}
+t[86798]={o="나무구렁 요새에서 외눈 고른과 대화해 지원군을 요청해야 합니다."}
+t[86799]={o="장로 브램블스냅을 찾아가 퍼즈의 병에 관해 얘기해야 합니다."}
+t[868]={d="난 이 땅에서 일어나고 있는 일을 조사해서 상사들에게 보고해야 하는 임무를 띠고 오그리마에서 이곳 크로스로드로 파견되었소.$B$B그 임무 중 하나는 거인의 들판에 출몰하는 곤충 같이 생긴 어떤 생물을 조사하는 것이오. 그런데 정보가 거의 없단 말이지... 그 어떤 생물보다도 높은 지능을 지닌 듯 하다는 것밖에... 앞으로 더 자세히 조사해봐야 하오.$B$B이 갈퀴발톱 장갑을 가지고 놈들이 살고 있는 언덕에서 알을 좀 모아 주시오. 놈들에게 발각되면 공격을 받을 수 있으니 들키지 않도록 조심하시오.",o="크로스로드에 있는 코란에게 실리시드의 알 12개와 갈퀴발톱 장갑을 가져가야 합니다."}
+t[86804]={o="레가쉬 야영지에서 레가쉬 화주를 구할 방법을 알아내야 합니다."}
+t[86812]={o="덩치 큰 이끼발굽순록 또는 갈퀴발톱 천둥뿔 히포그리프 3마리를 약화시킨 후 사티로스풀 물약을 사용해야 합니다."}
+t[86813]={o="브램블스냅의 만병통치약을 퍼즈에게 투여해야 합니다."}
+t[86814]={o="아즈샤라의 레가쉬 요새에 나무구렁일족 전쟁 깃발을 꽂아야 합니다. 공작 할라녹스를 처치하고 우르솔란에 있는 문지기 레이지로어에게 승리를 알려야 합니다."}
+t[8687]={d="하이브조라를 공격하기 위해 증원군을 요청했습니다. 당신은 땅꾼 하이브조라를 맡아 주십시오. 임무를 마치면 지휘관 마랄리스에게 돌아가서 보고하시면 됩니다.",o="땅꾼 하이브조라 30마리를 해치운 다음 실리더스 세나리온 요새에 있는 지휘관 마랄리스에게 돌아가 보고하십시오. 또한, 이 퀘스트를 완료하려면 전투 임무 지령 VII도 함께 가져가야 합니다."}
+t[8689]={d="우리의 안퀴라즈 공격을 도와주고 있다니 정말 기쁘오. 당신에게 적의 공격을 방어하는 데 도움이 될 만한 물건을 주고 싶소.$B$B퀴라지 망토가 필요하오. 물론 당신에게 맞게 크기를 조절해 주리다. 그리고 그에 어울리는 걸쇠를 만드는 데 사용할 우상과 스카라베도 있어야 하오.$B$B절대 실망시키지 않겠다고 약속하겠소.",o="실리더스에 있는 케일 스위프트클로에게 전쟁의 퀴라지 망토 1개, 벽옥 우상 2개, 황금 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 매우 우호적 평판도 얻어야 합니다."}
+t[869]={d="Not long ago, a shipment of silver was stolen from our guard tower.  It was meant as payroll to the Crossroads' guards, and we want that silver back.$B$BThe strange thing is... we caught one of the thieves on the night of the theft.  And... it was a raptor!  Unbelievable!$B$BI don't know what raptors would want with silver.  But I don't care -- I want the raptors dead so they won't steal from us again!$B$BHunt raptors in the Barrens.  Collect for me their heads!",o="크로스로드에 있는 가즈록에게 랩터 머리 12개를 가져가야 합니다."}
+t[8690]={d="우리의 안퀴라즈 공격을 도와주고 있다니 정말 기쁘오. 당신에게 적의 공격을 방어하는 데 도움이 될 만한 물건을 주고 싶소.$B$B퀴라지 망토가 필요하오. 물론 당신에게 맞게 크기를 조절해 주리다. 그리고 그에 어울리는 걸쇠를 만드는 데 사용할 우상과 스카라베도 있어야 하오.$B$B절대 실망시키지 않겠다고 약속하겠소.",o="실리더스에 있는 케일 스위프트클로에게 제왕의 퀴라지 망토 1개, 흑요석 우상 2개, 찰흙 스카라베 5개, 황금 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 매우 우호적 평판도 얻어야 합니다."}
+t[8691]={d="우리의 안퀴라즈 공격을 도와주고 있다니 정말 기쁘오. 당신에게 적의 공격을 방어하는 데 도움이 될 만한 물건을 주고 싶소.$B$B퀴라지 망토가 필요하오. 물론 당신에게 맞게 크기를 조절해 주리다. 그리고 그에 어울리는 걸쇠를 만드는 데 사용할 우상과 스카라베도 있어야 하오.$B$B절대 실망시키지 않겠다고 약속하겠소.",o="실리더스에 있는 케일 스위프트클로에게 전쟁의 퀴라지 망토 1개, 설화석 우상 2개, 돌 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 매우 우호적 평판도 얻어야 합니다."}
+t[8692]={d="우리의 안퀴라즈 공격을 도와주고 있다니 정말 기쁘오. 당신에게 적의 공격을 방어하는 데 도움이 될 만한 물건을 주고 싶소.$B$B퀴라지 망토가 필요하오. 물론 당신에게 맞게 크기를 조절해 주리다. 그리고 그에 어울리는 걸쇠를 만드는 데 사용할 우상과 스카라베도 있어야 하오.$B$B절대 실망시키지 않겠다고 약속하겠소.",o="실리더스에 있는 케일 스위프트클로에게 제왕의 퀴라지 망토 1개, 단사 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 매우 우호적 평판도 얻어야 합니다."}
+t[86925]={o="레가쉬 야영지에 있는 사티로스에게서 레가쉬 화주 조제법을 입수해야 합니다."}
+t[86926]={o="사티로스풀 5개와 지옥 티끌을 레가쉬 야영지에 있는 레가쉬 가마솥으로 가져가야 합니다."}
+t[86927]={o="레가쉬 화주를 우르솔란에 있는 장로 브램블스냅에게 가져가야 합니다."}
+t[8693]={d="우리의 안퀴라즈 공격을 도와주고 있다니 정말 기쁘오. 당신에게 적의 공격을 방어하는 데 도움이 될 만한 물건을 주고 싶소.$B$B퀴라지 망토가 필요하오. 물론 당신에게 맞게 크기를 조절해 주리다. 그리고 그에 어울리는 걸쇠를 만드는 데 사용할 우상과 스카라베도 있어야 하오.$B$B절대 실망시키지 않겠다고 약속하겠소.",o="실리더스에 있는 케일 스위프트클로에게 전쟁의 퀴라지 망토 1개, 청금석 우상 2개, 청동 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 매우 우호적 평판도 얻어야 합니다."}
+t[8694]={d="우리의 안퀴라즈 공격을 도와주고 있다니 정말 기쁘오. 당신에게 적의 공격을 방어하는 데 도움이 될 만한 물건을 주고 싶소.$B$B퀴라지 망토가 필요하오. 물론 당신에게 맞게 크기를 조절해 주리다. 그리고 그에 어울리는 걸쇠를 만드는 데 사용할 우상과 스카라베도 있어야 하오.$B$B절대 실망시키지 않겠다고 약속하겠소.",o="실리더스에 있는 케일 스위프트클로에게 제왕의 퀴라지 망토 1개, 호박석 우상 2개, 상아 스카라베 5개, 청동 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 매우 우호적 평판도 얻어야 합니다."}
+t[8695]={d="우리의 안퀴라즈 공격을 도와주고 있다니 정말 기쁘오. 당신에게 적의 공격을 방어하는 데 도움이 될 만한 물건을 주고 싶소.$B$B퀴라지 망토가 필요하오. 물론 당신에게 맞게 크기를 조절해 주리다. 그리고 그에 어울리는 걸쇠를 만드는 데 사용할 우상과 스카라베도 있어야 하오.$B$B절대 실망시키지 않겠다고 약속하겠소.",o="실리더스에 있는 케일 스위프트클로에게 제왕의 퀴라지 망토 1개, 흑요석 우상 2개, 황금 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 매우 우호적 평판도 얻어야 합니다."}
+t[8696]={d="우리의 안퀴라즈 공격을 도와주고 있다니 정말 기쁘오. 당신에게 적의 공격을 방어하는 데 도움이 될 만한 물건을 주고 싶소.$B$B퀴라지 망토가 필요하오. 물론 당신에게 맞게 크기를 조절해 주리다. 그리고 그에 어울리는 걸쇠를 만드는 데 사용할 우상과 스카라베도 있어야 하오.$B$B절대 실망시키지 않겠다고 약속하겠소.",o="실리더스에 있는 케일 스위프트클로에게 제왕의 퀴라지 망토 1개, 미명석 우상 2개, 돌 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 매우 우호적 평판도 얻어야 합니다."}
+t[8697]={d="퀴라지 부관들이 끼고 있는 반지가 그들에게 가공할 능력을 준다는 소문이 있어요. 이론상 그들이 끼고 있는 오염된 보석을 보다 순수한 재료로 바꾸면 오염되지 않은 반지를 만들 수 있을 겁니다.$B$B질이 좋아야 하니까, 음... 퀴라지 우상을 장식하고 있는 보석이 가장 적당할 것 같아요.$B$B제게 반지와 우상을 가져다주시면 그대에게 강력한 반지를 만들어 드리도록 하지요.",o="실리더스에 있는 바람소환사 예센드라에게 의식의 퀴라지 반지 1개, 흑요석 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에 우호적 평판을 얻어야 합니다."}
+t[8698]={d="퀴라지 부관들이 끼고 있는 반지가 그들에게 가공할 능력을 준다는 소문이 있어요. 이론상 그들이 끼고 있는 오염된 보석을 보다 순수한 재료로 바꾸면 오염되지 않은 반지를 만들 수 있을 겁니다.$B$B질이 좋아야 하니까, 음... 퀴라지 우상을 장식하고 있는 보석이 가장 적당할 것 같아요.$B$B제게 반지와 우상을 가져다주시면 그대에게 강력한 반지를 만들어 드리도록 하지요.",o="실리더스에 있는 바람소환사 예센드라에게 권위의 퀴라지 반지 1개, 단사 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에 우호적 평판을 얻어야 합니다."}
+t[8699]={d="퀴라지 부관들이 끼고 있는 반지가 그들에게 가공할 능력을 준다는 소문이 있어요. 이론상 그들이 끼고 있는 오염된 보석을 보다 순수한 재료로 바꾸면 오염되지 않은 반지를 만들 수 있을 겁니다.$B$B질이 좋아야 하니까, 음... 퀴라지 우상을 장식하고 있는 보석이 가장 적당할 것 같아요.$B$B제게 반지와 우상을 가져다주시면 그대에게 강력한 반지를 만들어 드리도록 하지요.",o="실리더스에 있는 바람소환사 예센드라에게 권위의 퀴라지 반지 1개, 청금석 우상 2개, 황금 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에 우호적 평판을 얻어야 합니다."}
+t[87]={d="개미굴 광산 근처에서 놀다가 아줌마의 목걸이를 떨어뜨린 것 같아요. 아...아니, 그러니까 아줌마의 목걸이를 봤어요. 목걸이가 왜 거기 있는지는 묻지 마세요. 제가 가져간 게 아니에요!$B$B어쨌든 마지막으로 몸집이 큰 황금니 코볼트가 목걸이를 주워서 광산 안으로 도망치는 걸 봤어요. 그 코볼트를 찾으면 목걸이도 찾을 수 있을 거예요. 진짜예요, 맹세할게요!",o="버니스의 목걸이를 스톤필드 농장에 있는 보모 버니스 스톤필드에게 가져가야 합니다."}
+t[870]={d="먼 옛날 이곳 불모의 땅은 수풀이 우거지고 생명의 활기가 넘치는 지역이었지. 하지만 전쟁의 대혼란이 휩쓸고 가면서 초토화되어 이제는 메마른 대지만 남았을 뿐이야. 슬프기 짝이 없지만 세상 이치가 그러한 걸 어쩌겠나?$B$B그런데 몇 년 전부터 이 땅에 새로운 오아시스가 생겨나 활기를 되찾기 시작했어. 우리 드루이드들은 어떠한 힘이 대지로부터 솟아나오고 있는 것을 어렴풋이 느낄 수 있었지.$B$B그 근원을 찾아내야 하네. 크로스로드의 북서쪽에 있는 잊혀진 웅덩이로 가게. 그곳 물속에서 힘의 근원을 찾아낸 후 돌아오게나.",o="통가 룬토템에게 발견한 내용을 보고해야 합니다."}
+t[8700]={d="퀴라지 부관들이 끼고 있는 반지가 그들에게 가공할 능력을 준다는 소문이 있어요. 이론상 그들이 끼고 있는 오염된 보석을 보다 순수한 재료로 바꾸면 오염되지 않은 반지를 만들 수 있을 겁니다.$B$B질이 좋아야 하니까, 음... 퀴라지 우상을 장식하고 있는 보석이 가장 적당할 것 같아요.$B$B제게 반지와 우상을 가져다주시면 그대에게 강력한 반지를 만들어 드리도록 하지요.",o="실리더스에 있는 바람소환사 예센드라에게 권위의 퀴라지 반지 1개, 설화석 우상 2개, 청동 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회로부터 우호적 이상의 평판을 얻어야 합니다."}
+t[8701]={d="퀴라지 부관들이 끼고 있는 반지가 그들에게 가공할 능력을 준다는 소문이 있어요. 이론상 그들이 끼고 있는 오염된 보석을 보다 순수한 재료로 바꾸면 오염되지 않은 반지를 만들 수 있을 겁니다.$B$B질이 좋아야 하니까, 음... 퀴라지 우상을 장식하고 있는 보석이 가장 적당할 것 같아요.$B$B제게 반지와 우상을 가져다주시면 그대에게 강력한 반지를 만들어 드리도록 하지요.",o="실리더스에 있는 바람소환사 예센드라에게 의식의 퀴라지 반지 1개, 마노 우상 2개, 돌 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에 우호적 평판을 얻어야 합니다."}
+t[8702]={d="퀴라지 부관들이 끼고 있는 반지가 그들에게 가공할 능력을 준다는 소문이 있어요. 이론상 그들이 끼고 있는 오염된 보석을 보다 순수한 재료로 바꾸면 오염되지 않은 반지를 만들 수 있을 겁니다.$B$B질이 좋아야 하니까, 음... 퀴라지 우상을 장식하고 있는 보석이 가장 적당할 것 같아요.$B$B제게 반지와 우상을 가져다주시면 그대에게 강력한 반지를 만들어 드리도록 하지요.",o="실리더스에 있는 바람소환사 예센드라에게 의식의 퀴라지 반지 1개, 벽옥 우상 2개, 돌 스카라베 5개, 수정 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에 우호적 평판을 얻어야 합니다."}
+t[8703]={d="퀴라지 부관들이 끼고 있는 반지가 그들에게 가공할 능력을 준다는 소문이 있어요. 이론상 그들이 끼고 있는 오염된 보석을 보다 순수한 재료로 바꾸면 오염되지 않은 반지를 만들 수 있을 겁니다.$B$B질이 좋아야 하니까, 음... 퀴라지 우상을 장식하고 있는 보석이 가장 적당할 것 같아요.$B$B제게 반지와 우상을 가져다주시면 그대에게 강력한 반지를 만들어 드리도록 하지요.",o="실리더스에 있는 바람소환사 예센드라에게 권위의 퀴라지 반지 1개, 단사 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회로부터 우호적 이상의 평판을 얻어야 합니다."}
+t[8704]={d="퀴라지 부관들의 반지가 가공할 능력을 준다는 소문이 있어요. 이론상 그들이 끼고 있는 오염된 보석을 더욱 순수한 재료로 바꾸면 오염되지 않은 반지를 만들 수 있을 겁니다.$B$B질이 좋아야 하니까, 음... 퀴라지 우상을 장식하고 있는 보석이 가장 적당할 것 같아요.$B$B제게 반지와 우상을 가져다주시면 그대에게 강력한 반지를 만들어 드리도록 하지요.",o="실리더스에 있는 바람소환사 예센드라에게 의식의 퀴라지 반지 1개, 호박석 우상 2개, 황금 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에 우호적 이상의 평판을 얻어야 합니다."}
+t[8705]={d="퀴라지와 그들의 부하들은 매우 희귀하고 가장 우수한 재료들로 만든 무기를 사용합니다. 그 재료란 거대한 고대 생물의 뼈, 땅속 깊은 곳에서 채취한 보석, 순수하고 강한 금속이죠.$B$B퀴라지의 유물은 보기만 해도 그 부서지고 용해된 잔해들을 이용해 제 솜씨를 마음껏 발휘하고 싶은 충동이 느껴집니다. 세나리온 의회에 대한 당신의 충성을 증명해 보인다면 최고의 퀴라지 재료들로 강력한 무기를 만들어 드리겠습니다.",o="실리더스에 있는 감시자 하로에게 화려한 퀴라지 자루 1개, 미명석 우상 2개, 청동 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회로부터 확고한 동맹의 평판을 얻어야 합니다."}
+t[8706]={d="퀴라지와 그들의 부하들은 매우 희귀하고 가장 우수한 재료들로 만든 무기를 사용합니다. 그 재료란 거대한 고대 생물의 뼈, 땅속 깊은 곳에서 채취한 보석, 순수하고 강한 금속이죠.$B$B퀴라지의 유물은 보기만 해도 그 부서지고 용해된 잔해들을 이용해 제 솜씨를 마음껏 발휘하고 싶은 충동이 느껴집니다. 세나리온 의회에 대한 당신의 충성을 증명해 보인다면 최고의 퀴라지 재료들로 강력한 무기를 만들어 드리겠습니다.",o="실리더스에 있는 감시자 하로에게 못박힌 퀴라지 자루 1개, 호박석 우상 2개, 상아 스카라베 5개, 청동 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 확고한 동맹의 평판을 얻어야 합니다."}
+t[8707]={d="퀴라지와 그들의 부하들은 매우 희귀하고 가장 우수한 재료들로 만든 무기를 사용합니다. 그 재료란 거대한 고대 생물의 뼈, 땅속 깊은 곳에서 채취한 보석, 순수하고 강한 금속이죠.$B$B퀴라지의 유물은 보기만 해도 그 부서지고 용해된 잔해들로 제 솜씨를 마음껏 발휘하고 싶은 충동이 느껴집니다. 세나리온 의회에 대한 당신의 충성을 증명해 보인다면 최고의 퀴라지 재료들로 강력한 무기를 만들어 드리겠습니다.",o="실리더스에 있는 감시자 하로에게 화려한 퀴라지 자루 1개, 흑요석 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 확고한 동맹의 평판을 얻어야 합니다."}
+t[8708]={d="퀴라지와 그들의 부하들은 매우 희귀하고 가장 우수한 재료들로 만든 무기를 사용합니다. 그 재료란 거대한 고대 생물의 뼈, 땅속 깊은 곳에서 채취한 보석, 순수하고 강한 금속이죠.$B$B퀴라지의 유물은 보기만 해도 그 부서지고 용해된 잔해들을 이용해 제 솜씨를 마음껏 발휘하고 싶은 충동이 느껴집니다. 세나리온 의회에 대한 당신의 충성을 증명해 보인다면 최고의 퀴라지 재료들로 강력한 무기를 만들어 드리겠습니다.",o="실리더스에 있는 감시자 하로에게 화려한 퀴라지 자루 1개, 벽옥 우상 2개, 수정 스카라베 5개, 돌 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 확고한 동맹의 평판을 얻어야 합니다."}
+t[8709]={d="퀴라지와 그들의 부하들은 매우 희귀하고 가장 우수한 재료들로 만든 무기를 사용합니다. 그 재료란 거대한 고대 생물의 뼈, 땅속 깊은 곳에서 채취한 보석, 순수하고 강한 금속이죠.$B$B퀴라지의 유물은 보기만 해도 그 부서지고 용해된 잔해들을 이용해 제 솜씨를 마음껏 발휘하고 싶은 충동이 느껴집니다. 세나리온 의회에 대한 당신의 충성을 증명해 보인다면 최고의 퀴라지 재료들로 강력한 무기를 만들어 드리겠습니다.",o="실리더스에 있는 감시자 하로에게 못박힌 퀴라지 자루 1개, 단사 우상 2개, 황금 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 확고한 동맹의 평판을 얻어야 합니다."}
+t[871]={d="모든 가시멧돼지는 우리의 적이야. 특히 그중 몇 녀석이 큰 골칫거리가 되고 있지.$B$B요즘 서슬갈기일족이 듀로타로부터 이어지는 우리 보급로를 계속 공격하고 있네. 정찰병을 보내 놈들의 지휘관이 누구인지 조사하고 있는 중인데, 그동안 당신이 이 성가신 멧돼지 놈들을 손봐준다면 우리에게 도움이 될 거야.$B$B먼저 북동쪽 듀로타 방향으로 가면서 놈들을 찾아보게. 놈들의 소굴은 땅속에서 올라온 아주 큰 덩굴들로 이루어져 있어서 쉽게 알아볼 수 있을 거야. 놈들을 찾아 처치해 주기 바라네.",o="서슬갈기일족 풍수사 8마리, 서슬갈기일족 가시마술사 8마리 및 서슬갈기일족 사냥꾼 3마리를 처치한 후에 크로스로드에 있는 톨크에게 돌아가십시오."}
+t[8710]={d="퀴라지와 그들의 부하들은 매우 희귀하고 가장 우수한 재료들로 만든 무기를 사용합니다. 그 재료란 거대한 고대 생물의 뼈, 땅속 깊은 곳에서 채취한 보석, 순수하고 강한 금속이죠.$B$B퀴라지의 유물은 보기만 해도 그 부서지고 용해된 잔해들로 제 솜씨를 마음껏 발휘하고 싶은 충동이 느껴집니다. 세나리온 의회에 대한 당신의 충성을 증명해 보인다면 최고의 퀴라지 재료들로 강력한 무기를 만들어 드리겠습니다.",o="실리더스에 있는 감시자 하로에게 화려한 퀴라지 자루 1개, 마노 우상 2개, 황금 스카라베 5개, 찰흙 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 확고한 동맹의 평판을 얻어야 합니다."}
+t[8711]={d="퀴라지와 그들의 부하들은 매우 희귀하고 가장 우수한 재료들로 만든 무기를 사용합니다. 그 재료란 거대한 고대 생물의 뼈, 땅속 깊은 곳에서 채취한 보석, 순수하고 강한 금속이죠.$B$B퀴라지의 유물은 보기만 해도 그 부서지고 용해된 잔해들을 이용해 제 솜씨를 마음껏 발휘하고 싶은 충동이 느껴집니다. 세나리온 의회에 대한 당신의 충성을 증명해 보인다면 최고의 퀴라지 재료들로 강력한 무기를 만들어 드리겠습니다.",o="실리더스에 있는 감시자 하로에게 못박힌 퀴라지 자루 1개, 호박석 우상 2개, 청동 스카라베 5개, 상아 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 확고한 동맹 평판도 얻어야 합니다."}
+t[8712]={d="퀴라지와 그들의 부하들은 매우 희귀하고 가장 우수한 재료들로 만든 무기를 사용합니다. 그 재료란 거대한 고대 생물의 뼈, 땅속 깊은 곳에서 채취한 보석, 순수하고 강한 금속이죠.$B$B퀴라지의 유물은 보기만 해도 그 부서지고 용해된 잔해들로 제 솜씨를 마음껏 발휘하고 싶은 충동이 느껴집니다. 세나리온 의회에 대한 당신의 충성을 증명해 보인다면 최고의 퀴라지 재료들로 강력한 무기를 만들어 드리겠습니다.",o="실리더스에 있는 감시자 하로에게 못박힌 퀴라지 자루 1개, 청금석 우상 2개, 은 스카라베 5개, 뼈 스카라베 5개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 세나리온 의회에서 확고한 동맹의 평판을 얻어야 합니다."}
+t[872]={d="One of my scouts witnessed an attack on a caravan from Durotar, $N. The culprits are indeed the Razormane tribe of quilboars. One of the quilboars in particular is leading the raids: Kreenig Snarlsnout. He was seen northeast of here, just south of the road from Durotar. If the threat is to be ended, then Kreenig must die.$B$BTo be sure the attacks cease, though, I say we add insult to their injury. Kill Kreenig along with more of their tribe, and return to me when you have his tusk.",o="서슬갈기일족 흙점쟁이 8명과 서슬갈기일족 파수병 8명, 크리니그 스날스나웃을 처치해야 합니다. 그런 다음 크로스로드에 있는 톨크에게 크리니그 스날스나웃의 어금니를 가져가야 합니다."}
+t[8728]={d="Well that took a little longer than expected. Now let me see what this ledger says.$B$B<Narain silently reads the ledger, periodically mumbling under his breath.>$B$B The good news is that I am 99% certain that I am capable of creating an arcanite buoy that will function to your specifications. This is, of course, wholly dependant on the bad news.$B$BThe bad news is that I'm going to need a lot of arcanite, elementium ore, and rare gemstones.$B$BBring me what I need and I will craft the buoy.",o="타나리스에 있는 나라인 수스팬시가 아케이나이트 주괴 20개, 엘레멘티움 광석 10개, 아제로스 다이아몬드 10개, 푸른 사파이어 10개를 가져다 달라고 부탁했습니다."}
+t[87288]={o="부드러운 흑호 모피 6개를 알드리아에게 가져가야 합니다."}
+t[8729]={d="Did I mention the bad news yet? Its name is Maws: 100 feet of death and destruction. I guess I may have forgotten that little tidbit.$B$BAccording to my superior psycho-psionic clairvoyance, you'll find that the best spot to cast this buoy is off the coast of Azshara, in the Bay of Storms.$B$BLook for a swirling maelstrom, most likely cluttered with wreckage.$B$BBy the by, I hope you have friends.$B$BNow if you somehow miraculously succeed, take the scepter shard to Anachronos.",o="아즈샤라의 폭풍의 만에 있는 회오리치는 소용돌이에서 아케이나이트 부표를 사용해야 합니다."}
+t[87295]={o="붉은바위 바실리스크 비늘 10개를 베르니 하이스텐에게 가져가야 합니다."}
+t[873]={d="이 해안의 지배자인 거대한 이샤 아와크는 자존심이 강하고 엄청난 힘을 자랑하지요. 그동안 놈은 해변에 살고 있는 많은 인간들을 해쳤기 때문에 모두 두려워하고 있죠.$B$B하지만 난 놈이 두렵지 않아요. 오히려 놈이 이곳에 있다는 사실에 감사하고 있죠. 도전할 만한 가치가 있는 훌륭한 사냥감이니까요.$B$B자, 준비가 됐다면 저 바다를 헤엄쳐 가서 이샤 아와크를 찾도록 하세요.$B$B놈의 영혼이 담긴 심장이 뛰는 소리를 들으면 당신의 운명을 알 수 있을 거예요.",o="마렌 스카이시어에게 이샤 아와크의 심장을 가져가야 합니다."}
+t[8730]={d="Champion, is it you? A thousand years it has been since I was entrusted the shard and it is at my darkest hour that one should rise to relieve me of it... But what would tragedy be without cruelty?$B$B<Vaelastrasz coughs weakly.>$B$BNe... Nefarius now holds the scepter shard.$B$BTime is of the essence. Nefarius plans to destroy the shard. You must hurry!",o="네파리안을 해치우고 붉은색 홀 파편을 되찾아 타나리스의 시간의 동굴에 있는 아나크로노스에게 돌아가십시오. 5시간 내에 임무를 완수해야 합니다."}
+t[8731]={d="Greetings, $N.  Before I assign you to more involved tasks in the war, you'll need to do your share of field duty.  $B$BYou will find Captain Skullsplit's Orgrimmar Legion outside Hive'Regal.$B$BReport to him and come back to me with proof of your field service.  I shall have a more advanced assignment ready for you.$B$BOh, please do your best to stay away from the Ironforge Brigade.  Tensions are high among our Alliance and Horde volunteers.",o="하이브레갈 앞에 있는 오그리마 군단 주둔지로 가십시오. 서명되지 않은 야전 임무 보고서를 크루그 스컬스플릿에게 제출한 후 서명된 야전 임무 보고서를 받아야 합니다. 그런 다음 세나리온 요새에 있는 바람소환사 칼돈에게 돌아가십시오. 주의: 오그리마 군단의 일원을 치유하거나 이로운 마법을 걸면 전투 상태가 됩니다."}
+t[8733]={d="This is a journey of redemption, hero. Would it be that I was slain today, I would have died for a just and righteous cause. You must recover the green scepter shard. You must cleanse Eranikus of the taint placed upon him by the Old Gods.$B$BTravel to Darnassus. Just outside the city walls you will find one of my agents. This agent will set things in motion for us and inform Tyrande of our plans without alerting Staghelm.$B$B<Malfurion sighs.>$B$BA fall from grace a thousand years in the making...",o="나이트 엘프의 땅 텔드랏실로 가 다르나서스 성벽 밖에서 말퓨리온의 대리인을 찾아야 합니다."}
+t[8734]={d="Tyrande will be notifed, mortal. Shan'do Stormrage has prepared me for this contingency.$B$BNow you must venture to the Moonglade and speak with Remulos. He will have further instruction as to the summoning of Eranikus.$B$BWe all wish you great luck.",o="달의 숲으로 가서 수호자 레물로스와 대화하십시오."}
+t[87346]={o="대족장 블러드모우를 처치하고 그의 철퇴를 나무구렁 요새에 있는 외눈 고른에게 가져가야 합니다."}
+t[8735]={d="아제로스의 꿈의 차원문 4개로 이동해야 합니다.  각각에서 악몽의 부패 조각을 뽑아야 합니다.  이 지역에 거주하는 용혈족은 그러한 파편을 가지고 있을 것입니다.  이 조각들을 모두 모으면 내게 돌아오시오.",o="아제로스에 있는 4개의 에메랄드의 꿈의 차원문으로 간 다음 각 에메랄드의 꿈의 차원문에서 오염된 악몽의 조각을 모은 후, 임무를 완수하면 달숲에 있는 수호자 레물로스에게 돌아가야 합니다."}
+t[8736]={d="We must use restraint against Eranikus. We are to redeem him not destroy him.$B$BTyrande is already en route to assist us in this task. We must weather the dragon's blows and save Nighthaven from certain destruction.$B$BBe on guard! You and your allies are our only hope.",o="에라니쿠스로부터 나이트헤이븐을 지켜야 합니다. 수호자 레물로스가 죽지 않도록 지켜내고 에라니쿠스 또한 죽지 않아야 합니다. 자신을 지키며 티란데를 기다려야 합니다."}
+t[8737]={d="황혼의망치단과 이들이 숭배하는 고위 정령들이 실리더스에서 수행 중인 우리 작전에 큰 위협이 되고 있습니다. 우리는 안퀴라즈 내부의 새로운 적과 대치 중인 상황이기 때문에 외부의 적에게 병력을 돌릴 여력이 없습니다.$B$B청명 기사단을 소환하여 이들을 해치운 후 보르 와일드메인에게 보고하십시오.",o="청명 기사단을 소환하여 해치운 후 세나리온 요새에 있는 보르 와일드메인에게 보고하십시오. 또한, 이 퀘스트를 완료하려면 전술 임무 지령 I도 함께 가져가야 합니다."}
+t[8738]={d="우리는 최고의 정찰병들을 실리시드 곤충 집으로 침투시켰습니다. 그중 정찰병 란디온은 지금까지 며칠 동안 하이브레갈에서 실리시드의 움직임을 감시해 왔습니다. 그를 찾아 그동안의 경과를 기록해 놓은 보고서를 받아오십시오. 그 보고서의 정보를 바탕으로 최대한 신속하게 행동을 취해야 합니다.",o="하이브레갈 안에 있는 세나리온 정찰병 란디온과 접선한 후 세나리온 요새에 있는 바람소환사 프라우드혼에게 하이브레갈 정찰 보고서를 가지고 돌아가십시오. 또한, 이 퀘스트를 완료하려면 전술 임무 지령 VII도 함께 가져가야 합니다."}
+t[8739]={d="우리는 최고의 정찰병들을 실리시드 곤충 집으로 침투시켰습니다. 그중 정찰병 잘리나는 지금까지 며칠 동안 하이브아쉬에서 실리시드의 동태를 감시해 왔습니다. 그녀를 찾아 그동안의 경과를 기록해 놓은 보고서를 입수해 오십시오. 우린 그 정보를 바탕으로 최대한 신속하게 행동을 취해야 합니다.",o="하이브아쉬 안에 있는 세나리온 정찰병 잘리나와 접선한 다음 세나리온 요새에 있는 바람소환사 프라우드혼에게 하이브아쉬 정찰 보고서를 가지고 돌아가십시오. 또한, 이 퀘스트를 완료하려면 전술 임무 지령 VIII도 함께 가져가야 합니다."}
+t[874]={d="지금껏 불모의 땅의 짐승들을 사냥한 것을 보면 자네는 기백이 상당한 친구일세. 하지만 진정한 $r|1은;는; 항상 어떠한 곳에서도 사냥감을 쫓을 수 있는 준비가 되어 있어야 하네. 험한 산이라도, 깊은 늪도 문제가 되어서는 안 돼지. 심지어 바다까지도 쫓아가야 해.$B$B내 누이인 마렌을 찾아 가게. 그녀는 해안을 따라 물에 사는 짐승들을 사냥하고 있지. 누이가 녀석들을 어떻게 사냥하는지 방법을 알려줄 거야.$B$B그런데 누이를 찾아가는 동안 조심해야 할 거야. 불모의 땅의 해안은 인간들이 장악하고 있으니까 말이야.",o="마렌 스카이시어와 대화하십시오."}
+t[8740]={d="말을 탄 황혼의망치단 이교도들이 우리 군대가 주둔하고 있는 세나리온 요새의 외곽 지역에 출몰해 소규모 순찰대와 짐마차를 습격하고 있습니다.$B$B황혼의 약탈자들과 놈들의 우두머리인 모르나라고 하는 무시무시한 전사를 찾아 처치해 주십시오. 일을 마친 후에는 바람소환사 프라우드혼에게 보고하시면 됩니다.",o="황혼의 약탈자 5명과 황혼의 약탈자 모르나를 해치워야 합니다. 임무를 마치면 바람소환사 프라우드혼에게 보고하십시오. 또한, 이 퀘스트를 완료하려면 전술 임무 지령 IX도 함께 가져가야 합니다."}
+t[8741]={d="키퍼가 당신의 귀환을 기다리고 있습니다, $N.  녹색 홀 조각을 시간의 동굴에 있는 아나크로노스에게 가져가십시오.",o="타나리스의 시간의 동굴에 있는 아나크로노스에게 녹색 홀 파편을 가져가야 합니다."}
+t[87451]={o="돌로 조각한 장신구를 슬픔의 늪 스토나드에 있는 파견사령관 루아그에게 가져가야 합니다."}
+t[8746]={d="오, 맙소사! 이런 변이 있나! 우리 순록 멧젠이 납치당했다고!$B$B멧젠은 겨울 할아버지의 여덟 마리 순록 중의 하나이자, 굴뚝나무 목장조합의 귀중한 자산이지. 멧젠을 납치해간 놈들에게서 몸값을 요구하는 편지를 한 장도 아니고 자그마치 두 장이나 받았네. 사실, 겨울맞이 축제 선물을 준비할 시기라 우리에겐 몸값으로 낼 돈이 없어! 자네가 우리 멧젠을 구해 주게!$B$B멧젠의 편지와 쪽지를 읽어보면 그의 행방에 대한 단서를 찾을 수 있을 거야! 그를 찾으면 이 순록 가루를 뿌리게나. 우리 멧젠을 어떤 구속에서라도 풀어줄 걸세!$B$B어서 서두르라고!",o="순록 멧젠을 찾아야 합니다. 편지와 쪽지에서 어디로 잡혀갔는지 단서를 찾으십시오. 멧젠을 발견하면, 순록 가루 주머니에 든 가루를 뿌리십시오. 감금된 멧젠을 풀어줄 수 있을 것입니다. 순록 멧젠을 구출한 후, 오그리마에 있는 케이말드 코퍼핀치에게 순록 가루 주머니를 가져가십시오."}
+t[87491]={o="사로잡힌 불의 정령을 던 모드르 밖까지 호위하여 풀어줘야 합니다."}
+t[87492]={o="손상된 파란색 수정 1개를 토르와 패스파인더에게 가져가야 합니다."}
+t[87494]={o="수정 박힌 비늘을 토르와 패스파인더에게 가져가야 합니다."}
+t[875]={d="하하하, 또...? 좋아, 자세가 아주 마음에 드는군.$B$B이번에는 메마른 언덕에 있는 하피 부대장들을 좀 처치하도록. 칼날바람일족 암살자들만이 부대장이 될 수 있지. 놈들이 끼고 있는 반지가 바로 계급을 알려 주지. 그 추잡한 것들이 그곳에서 조무래기들을 지휘하고 있지. 여섯 마리 정도는 처치해야 놈들의 뿌리를 뒤흔들어 놓을 수 있을 거야.$B$B반드시 죽음의 고통을 선사하여 호드에 대항하는 것이 얼마나 어리석은 짓인지 일깨워 주도록 해.",o="칼날바람일족 암살자들에게서 하피 부대장의 반지 6개를 모아 크로스로드에 있는 달소크 스위프트대거에게 가져가야 합니다."}
+t[876]={d="부대장들과 그 부하들을 잘 처리해 주었으니 이제 마지막으로 한 가지만 더 부탁하지.$B$B붉은깃털 세레나는 오래전 렉사르가 처치한 블러드페더라는 이름의 하피와 자매 사이야. 놈들이 이번에 호드의 짐마차를 공격한 것도 언니의 죽음에 대한 복수라고 하네.$B$B그녀를 처치하고 내게 증거를 가져오도록. 다음번 짐마차에 그 증거를 실어 보내고 싶단 말이야. 부디 저 하피들에게 따끔한 맛을 보여 주도록.",o="붉은깃털 세레나를 처치하고 그 증거로 그녀의 머리카락을 크로스로드에 있는 달소크 스위프트대거에게 가져가야 합니다."}
+t[8762]={d="오, 맙소사! 이런 변이 있나! 우리 순록 멧젠이 납치당했다고!$B$B멧젠은 겨울 할아버지의 여덟 마리 순록 중의 하나이자, 굴뚝나무 목장조합의 귀중한 자산이지. 멧젠을 납치해간 놈들에게서 몸값을 요구하는 편지를 한 장도 아니고 자그마치 두 장이나 받았네. 사실, 겨울맞이 축제 선물을 준비해야 할 시기라 우리에겐 몸값으로 낼 돈이 없어! 자네가 우리 멧젠을 구해 주게!$B$B멧젠의 편지와 쪽지를 읽어보면 그의 행방에 대한 단서를 찾을 수 있을 거야! 그를 찾으면 이 순록 가루를 뿌리게나. 우리 멧젠을 어떤 구속에서라도 풀어줄 걸세!$B$B어서 서두르라고!",o="순록 멧젠을 찾아야 합니다. 편지와 쪽지에서 어디로 잡혀갔는지 단서를 얻을 수 있을 것입니다. 멧젠을 발견하면, 순록 가루 주머니에 든 가루를 뿌리십시오. 멧젠을 감금 상태에서 풀어줄 수 있을 것입니다. 순록 멧젠이 구출한 후, 아이언포지에 있는 훌몰트 징글포켓에게 순록 가루 주머니를 가져가십시오."}
+t[8763]={d="흠, 내가 이런 비밀을 자네에게 밝히리라고는 생각지도 않았는데... 그래도 자네가 오늘의 영웅이니까!$B$B매년 이맘때쯤엔 어디서나 싱싱한 호랑가시나무를 볼 수 있지만 오래가지는 못하지. 굴뚝나무 목장조합에서는 호랑가시나무가 절대 상하지 않도록 보존하는 기계를 이용해서 겨울맞이 축제의 분위기를 살리고 여름내 돈벌이를 하지!$B$B자네가 요리의 대가라면 보존기를 쓸 수 있게 해 주지. 단, 깊은바다 소금이 필요할 거야. 그리고 사용료는 1, 2, 3... 5골드로 하지. 싱싱하게 보존된 호랑가시나무 한 묶음을 얻을 수 있을 걸세.",o="깊은바다 소금 1줌과 5골드를 호랑가시나무 보존기에 넣으면, 보존된 호랑가시나무를 받게 될 것입니다."}
+t[877]={d="잊혀진 웅덩이에서 발견한 것과 같은 틈을 불모의 땅에 있는 다른 오아시스에서도 볼 수 있을 지 모르네. 그렇다면 아마 그 틈이 오아시스 생명의 근원이 맞을거야. 내 그 틈을 한번 실험해 보고 싶군.$B$B자, 이 씨앗을 받게. 말라 비틀어져 이미 죽어버린 씨앗이지... 이걸 남동쪽에 있는 죽은 오아시스로 가지고 가보게. 그곳에도 틈이 있다면 씨앗을 그 안에 심고 어떻게 되는지 지켜보고 다시 와서 알려주게.",o="죽은 오아시스를 조사한 후 크로스로드에 있는 통가에게 돌아가야 합니다."}
+t[8770]={d="전쟁 준비가 진행되면서 이 지역에 존재하는 실리시드가 우리의 작전에 아주 큰 위협이 되고 있습니다. 당신은 하이브아쉬 공격 작전에 선발되었으며 당신의 주요 목표는 병정 하이브아쉬입니다.$B$B임무를 완수하면 지휘관 마랄리스에게 보고하십시오.",o="병정 하이브아쉬 30마리를 처치한 후 실리더스에 있는 지휘관 마랄리스에게 전투 임무 지령 I을 가지고 돌아가야 합니다."}
+t[8771]={d="전쟁 준비가 진행되면서 이 지역에 존재하는 실리시드가 우리의 작전에 아주 큰 위협이 되고 있습니다. 당신은 하이브아쉬 공격 작전에 선발되었으며 당신의 주요 목표는 모래무지 하이브아쉬입니다.$B$B임무를 완수하면 지휘관 마랄리스에게 보고하십시오.",o="모래무지 하이브아쉬 30마리를 처치한 후 실리더스에 있는 지휘관 마랄리스에게 전투 임무 지령 II을 가지고 돌아가야 합니다."}
+t[8772]={d="하이브조라를 공격하기 위해 증원군을 요청했습니다. 당신은 길잡이 하이브조라 공격 작전에 선발되었습니다. 임무를 마치면 지휘관 마랄리스에게 돌아가서 보고하십시오.",o="길잡이 하이브조라 30마리를 처치한 후 실리더스에 있는 지휘관 마랄리스에게 전투 임무 지령 VI를 가지고 돌아가야 합니다."}
+t[8773]={d="하이브조라를 공격하기 위해 증원군을 요청했습니다. 당신은 모래무지 하이브조라 공격 작전에 선발되었습니다. 임무를 마치면 지휘관 마랄리스에게 돌아가서 보고하십시오.",o="모래무지 하이브조라 30마리를 처치한 후 실리더스에 있는 지휘관 마랄리스에게 전투 임무 지령 IV를 가지고 돌아가야 합니다."}
+t[8774]={d="전쟁 준비가 진행되면서 이 지역에 존재하는 실리시드가 우리의 작전에 아주 큰 위협이 되고 있습니다. 당신은 하이브레갈 공격 작전에 선발되었으며 당신의 주요 목표는 모래무지 하이브레갈입니다.$B$B임무를 완수하면 지휘관 마랄리스에게 보고하십시오.",o="모래무지 하이브레갈 30마리를 처치한 후 실리더스에 있는 지휘관 마랄리스에게 전투 임무 지령 VIII을 가지고 돌아가야 합니다."}
+t[8775]={d="전쟁 준비가 진행되면서 이 지역에 존재하는 실리시드가 우리의 작전에 아주 큰 위협이 되고 있습니다. 당신은 하이브레갈 공격 작전에 선발되었으며 당신의 주요 목표는 날아다니는 독침 하이브레갈입니다.$B$B임무를 완수하면 지휘관 마랄리스에게 보고하십시오.",o="독침 하이브레갈 30마리를 처치한 후 실리더스에 있는 지휘관 마랄리스에게 전투 임무 지령 IX를 가지고 돌아가야 합니다."}
+t[8776]={d="전쟁 준비가 진행되면서 이 지역에 존재하는 실리시드가 우리의 작전에 아주 큰 위협이 되고 있습니다. 당신은 하이브레갈 공격 작전에 선발되었으며 당신의 주요 목표는 일꾼인 암컷 하이브레갈입니다.$B$B임무를 완수하면 지휘관 마랄리스에게 보고하십시오.",o="암컷 하이브레갈 30마리를 처치한 후 실리더스에 있는 지휘관 마랄리스에게 전투 임무 지령 X을 가지고 돌아가야 합니다."}
+t[87760]={o="폭풍비늘 야수조련사를 찾아 처치한 후, 심연의 지배 마법막대를 가져와야 합니다."}
+t[8777]={d="전쟁 준비가 진행되면서 이 지역에 존재하는 실리시드가 우리의 작전에 아주 큰 위협이 되고 있습니다. 당신은 하이브레갈 공격 작전에 선발되었으며 당신의 주요 목표는 땅꾼 하이브레갈입니다.$B$B임무를 완수하면 지휘관 마랄리스에게 보고하십시오.",o="땅꾼 하이브레갈 30마리를 처치한 후 실리더스에 있는 지휘관 마랄리스에게 전투 임무 지령 XI을 가지고 돌아가야 합니다."}
+t[8778]={d="아이언포지 여단에서 폭발하기 아주 쉬운 재료를 보내 달라는 별난 요청을 해왔습니다. 재료서 모아서 아이언포지 여단에 있는 노즐스프링 씨에게 가져다주세요.",o="실리더스의 하이브조라 근처에 있는 비전술사 노즐스프링에게 제물의 오일 6개, 고블린 로켓 연료 5개, 강도 높은 화약 10개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 IV도 함께 가져가야 합니다."}
+t[8779]={d="지질학자 락스베인의 연구가 실리더스에서 우리가 수행하는 작전에 엄청난 도움이 된다는 것이 입증되었습니다. 최근에 그녀는 수정점 연구에 사용할 재료를 요청했습니다.$B$B그녀가 연구를 계속할 수 있도록 재료를 모으는 즉시 가져다주십시오.",o="실리더스의 세나리온 요새에 있는 지질학자 락스베인에게 눈부신 큰 결정, 찬란하게 빛나는 큰 결정, 거대한 에메랄드를 각각 1개씩 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 V도 함께 가져가야 합니다."}
+t[878]={d="적을 처치해주게. <킁> 이 뻐드렁니와 서슬갈기일족을 도와 뾰족털일족을 공격해줘. 두 부족 모두 신앙심이 아주 깊어서 땅의 힘을 부릴 수 있지. <킁킁> 땅은 언제나 우리에게 큰 힘을 주지. 특히 전쟁에서!$B$B이 뻐드렁니를 도와 주면 톨크와 <킁> 호드의 고민이 뭔지 알 수 있을걸! 북쪽으로 가서 뾰족털일족의 정신적 지도자들을 처치해. 그때 우리 서슬갈기일족은 이 불모의 땅을 지배할 수 있네.",o="뾰족털일족의 풍수사 6명, 가시마술사 12명, 흙점쟁이 12명을 처치해야 합니다. 임무를 완수한 후 불모의 땅, 타우라조 야영지에 있는 뻐드렁니에게 돌아가십시오."}
+t[8780]={d="전장에 있는 아이언포지 여단의 방어구 키트 보유량이 매우 부족한 상황입니다. 방어구 키트를 구해서 하이브조라 외곽의 아이언포지 여단 주둔지에 있는 자넬라 스타우트해머에게 전달해 주십시오.",o="실리더스의 하이브조라 근처 아이언포지 여단 주둔지에 있는 자넬라 스타우트해머에게 튼튼한 방어구 키트와 고급 방어구 키트를 각각 8개씩 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 VII도 함께 가져가야 합니다."}
+t[8781]={d="아이언포지 여단은 우리의 실리더스 전투에서 든든한 동맹의 역할을 수행해 왔습니다. 그런데 유감스럽게도 아이언포지 여단이 이곳으로 이동하는 도중 보급품의 상당 부분을 분실했습니다. 브로드소드를 구해서 하이브조라 근처에 있는 자넬라 스타우트해머에게 전달해 주십시오.",o="하이브조라 외곽의 아이언포지 여단 주둔지에 있는 자넬라 스타우트해머에게 달의 강철 브로드소드 2개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 VI도 함께 가져가야 합니다."}
+t[8782]={d="최근에 들어온 지원자들에게 지급할 제복이 부족합니다. 제복 재료를 구해서 바람소환사 프라우드혼에게 가져다주십시오.",o="실리더스 세나리온 요새에 있는 바람소환사 프라우드혼에게 달빛 옷감 1개, 룬무늬 두루마리 2개, 그리고 강철그물 거미줄 1개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 VIII도 함께 가져가야 합니다."}
+t[8783]={d="세나리온 요새의 대장장이 바르구스가 우리 군대가 쓸 강력한 무기에 마력을 부여할 재료를 요청했습니다. 세나리온 요새의 군대가 완전 무장할 수 있도록 이 재료들을 구하는 즉시 바르구스에게 가져다주십시오.",o="실리더스의 세나리온 요새에 있는 바르구스에게 마력 깃든 토륨 주괴 2개, 마력 깃든 가죽 2개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 IX도 함께 가져가야 합니다."}
+t[8784]={d="당신이 발견한 것은 고대 퀴라지 유물입니다! 신전의 입구 근처에 있는 용들 중 하나가 이 유물의 사용법을 알고 있을 겁니다.",o="신전 입구 근처에 숨어 있는 용족에게 고대 퀴라지 유물을 가져가야 합니다."}
+t[8785]={d="오그리마 군단에서 몇 가지 특이한 재료를 요청했습니다. 현재 그들이 실리더스에서 수행하는 임무를 고려해 볼 때 최대한 신속하게 요청을 들어주는 것이 좋을 것 같습니다. 재료를 모아서 샤이라는 트롤에게 가져다주십시오.",o="실리더스의 하이브레갈 근처에 있는 어둠의여사제 샤이에게 제물의 오일 8개, 왕모조 물약 6개, 강력한 모조 6개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 IV도 함께 가져가야 합니다."}
+t[8786]={d="오그리마 군단에서 무기를 추가로 공급해 달라고 요청했을 때는 우리가 그럴 수 있는 형편이 아니었습니다. 이제 그들이 요청한 무기를 구하여 하이브레갈 외곽에 있는 메로크 롱스트라이드에게 가져다주십시오.",o="하이브레갈 외곽 오그리마 군단 주둔지에 있는 메로크 롱스트라이드에게 큰 철제 도끼 3개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 VI도 함께 가져가야 합니다."}
+t[8787]={d="오그리마 군단의 용감한 지원자들이 우리를 도와 대업을 달성하기 위해 실리더스에 도착했습니다. 그런데 여행 중에 그만 방어구 키트를 분실했다고 합니다. 방어구 키트를 모아 오그리마 군단 주둔지에 있는 메로크 롱스트라이드에게 가져다주십시오.",o="하이브레갈 부근에 있는 메로크 롱스트라이드에게 튼튼한 방어구 키트와 고급 방어구 키트를 각각 8개씩 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 VII도 함께 가져가야 합니다."}
+t[8789]={d="우리가 천 년 동안 놀고만 있었던 건 아니라네.$B$B우린 이 짐승들은 쓸모가 없다면 자신의 종족까지 잡아먹는다는 것을 목격했다네. 또한 우리는 그들이 이 세계를 파괴하려는 음모를 꾸미는 것을 들었지. 그리고 그들의 내부에 배신이 있었다는 것도 알아냈다네.$B$B그들에게 무슨 약점이 있으며 그 약점을 우리에게 유리한 방향으로 이용하는 방법을 알고 있단 말일세.$B$B그들이 의식에 사용하는 도구를 가지고 오게. 그 도구를 그들이 섬기는 신이 벌인 전쟁으로 인해 만들어진 물질과 합친다면 그들을 심판하는 강력한 무기가 될 것이야.",o="안퀴라즈 사원에 있는 아리고스에게 제국의 퀴라지 무기와 엘레멘티움 광석 3개를 가지고 가면 엘레멘티움을 주입한 무기를 만들어 줄 것입니다."}
+t[879]={d="일족 세 명이 감옥에서 탈출해 약탈을 일삼고 있어. <킁킁> 잔인하고 교활하기 짝이 없는 녀석들... 처치할 수만 있다면 크로스로드 뿐만 아니라 불모의 땅 전체가 평화로워질 거야... <킁> 최소한 우리 서슬갈기일족이라도 말이지. <킁킁>$B$B자네가 처리해야 할 놈들은 나크와 쿠즈, 로크 일행이야. 불모의 땅에서 남쪽으로 멀리 떨어진 곳에서 찾을 수 있을 거야. 한 놈은 마법사이고 다른 놈은 사냥꾼, 그리고 우두머리 로크는, <킁킁> 전사야. $r, 그들에게 쓴맛을 보여주게. 마지막 눈을 감으며 우리 일족에게 저지른 끔찍한 짓을 후회하도록...",o="나크와 쿠즈, 로크를 처단하여 그들의 해골을 불모의 땅의 타우라조 야영지에 있는 뻐드렁니에게 가져가야 합니다."}
+t[8790]={d="아리고스는 고대 신과 그들의 부하들 간에 벌어진 충돌에서 발생한 물질이 그들 자신에게도 매우 치명적일 것이라는 이론을 세웠습니다. 제가 말하는 것은 바로 엘레멘티움입니다, 필멸의 존재여.$B$B제국의 퀴라지 표장과 엘레멘티움을 찾아서 가져오십시오. 내 강력한 힘을 가진 무기를 만들어 주도록 하겠습니다.",o="안퀴라즈 사원에 있는 꿈의 메리스라에게 제국의 퀴라지 표장과 엘레멘티움 광석 3개를 가지고 가면 엘레멘티움을 주입한 무기를 만들어 줄 것입니다."}
+t[8791]={d="지독하게 위험했고 잔인했던 오시리안이 패하고 그의 영혼은 안식을 찾았습니다.$B$B칼림도어의 모든 이들이 이 승리의 소식을 듣는다면 안도의 한숨을 쉬게 될 것입니다. 세나리온 요새의 지휘관 마랄리스에게 오시리안의 머리를 가지고 가십시오.",o="실리더스의 세나리온 요새에 있는 지휘관 마랄리스에게 무적의 오시리안의 머리를 가지고 가야 합니다."}
+t[8792]={d="안녕하십니까. 제 부탁을 들어주시겠다니 고맙군요. 호드에서는 안퀴라즈 전쟁을 준비하기 위해 단 한 명의 도움이라도 절실한 상황입니다. 그러니까 당신의 도움이 꼭 필요하다는 말입니다! 우리가 대화를 나누고 있는 지금 이 순간에도 공식적으로 수집 임무를 맡은 이들이 다가올 전쟁에 필요한 물자를 모으고 있답니다. 그러나 $N, 당신의 도움이 없으면 우리는 목표를 달성할 수 없습니다!$B$B전쟁 물자 수집을 책임지고 있는 장군 고르척에게 가서 얘기를 나눠보십시오. 자, 어떻습니까? 호드의 생사가 걸린 전쟁 준비를 돕겠습니까?",o="오그리마, 정기의 골짜기에 있는 장군 고르척과 대화하십시오."}
+t[8793]={d="안녕하신가. 내 말에 귀를 기울여 주겠다니 고맙군. 호드는 안퀴라즈 전쟁을 준비하기 위해 단 한 명의 도움이라도 절실한 상황이네. 그러니까 자네가 꼭 필요하다는 거야! 우리가 대화를 나누고 있는 지금 이 순간에도 공식적으로 수집 임무를 맡은 이들이 다가올 전쟁에 필요한 물자를 모으고 있네. 그러나 $N, 자네가 도와주지 않으면 우린 목표를 달성할 수 없어!$B$B전쟁 물자 수집을 책임지고 있는 장군 고르척에게 가서 얘기를 나눠보게. 자, $c|1이여;여;, 어떻게 하겠나? 설마 호드의 생사가 걸린 전쟁 준비를 모른 척하지는 않겠지?",o="오그리마, 정기의 골짜기에 있는 장군 고르척과 대화하십시오."}
+t[8794]={d="안녕하십니까. 제 부탁을 들어주시겠다니 고맙군요. 호드에서는 안퀴라즈 전쟁을 준비하기 위해 단 한 명의 도움이라도 절실한 상황입니다. 그러니까 당신의 도움이 꼭 필요하다는 말입니다! 우리가 대화를 나누고 있는 지금 이 순간에도 공식적으로 수집 임무를 맡은 이들이 다가올 전쟁에 필요한 물자를 모으고 있답니다. 그러나 $N, 당신의 도움이 없으면 우리는 목표를 달성할 수 없습니다!$B$B전쟁 물자 수집을 책임지고 있는 장군 고르척에게 가서 얘기를 나눠보십시오. 자, 어떻습니까? 호드의 생사가 걸린 전쟁 준비를 도와주시겠습니까?",o="오그리마, 정기의 골짜기에 있는 장군 고르척과 대화하십시오."}
+t[8795]={d="안녕하십니까. 제 부탁을 들어주시겠다니 고맙습니다. 얼라이언스 연합에서는 안퀴라즈 전쟁을 준비하기 위해 단 한 명의 도움이라도 절실한 상황입니다. 그러니까 당신의 도움이 필요하다는 말입니다! 우리가 대화를 나누고 있는 지금 이 순간에도 정식으로 임무를 맡은 이들이 코앞에 닥친 전쟁에 필요한 물자를 모으고 있습니다. 그러나 당신의 도움이 없으면 우리의 목표를 달성할 수 없습니다!$B$B물자 보급을 책임지고 있는 야전사령관 스노우폴과 얘기해 보십시오. 어떻게 하시겠습니까? 아제로스의 모든 생명체의 생사가 걸린 전쟁 준비를 도와주시겠습니까?",o="아이언포지의 군사 지구에 있는 야전사령관 스노우폴과 대화하십시오."}
+t[8796]={d="안녕하십니까. 제 부탁을 들어주시겠다니 고맙습니다. 얼라이언스 연합에서는 안퀴라즈 전쟁을 준비하기 위해 단 한 명의 도움이라도 절실한 상황입니다. 그러니까 당신의 도움이 필요하다는 말입니다! 우리가 대화를 나누고 있는 지금 이 순간에도 정식으로 임무를 맡은 이들이 코앞에 닥친 전쟁에 필요한 물자를 모으고 있습니다. 그러나 당신의 도움이 없으면 우리의 목표를 달성할 수 없습니다!$B$B물자 보급을 책임지고 있는 야전사령관 스노우폴과 얘기해 보십시오. 어떻게 하시겠습니까? 아제로스의 모든 생명체의 생사가 걸린 전쟁 준비를 도와주시겠습니까?",o="아이언포지의 군사 지구에 있는 야전사령관 스노우폴과 대화하십시오."}
+t[8797]={d="안녕하십니까. 제 부탁을 들어주시겠다니 고맙습니다. 얼라이언스 연합에서는 안퀴라즈 전쟁을 준비하기 위해 단 한 명의 도움이라도 절실한 상황입니다. 그러니까 그대의 도움이 필요하다는 말입니다! 우리가 대화를 나누고 있는 지금 이 순간에도 정식으로 임무를 맡은 이들이 코앞에 닥친 전쟁에 필요한 물자를 모으고 있습니다. 그러나 그대의 도움이 없으면 우리의 목표를 달성할 수 없습니다!$B$B물자 보급을 책임지고 있는 야전사령관 스노우폴과 얘기해 보십시오. 어떻게 하시겠습니까? 아제로스의 모든 생명체의 생사가 걸린 전쟁 준비를 도와주시겠습니까?",o="아이언포지의 군사 지구에 있는 야전사령관 스노우폴과 대화하십시오."}
+t[8799]={d="흠, 내가 이런 비밀을 자네에게 밝히리라고는 생각지도 않았는데... 그래도 자네가 오늘의 영웅이니까!$B$B매년 이맘때쯤엔 어디서나 싱싱한 호랑가시나무를 볼 수 있지만 오래가지는 못하지. 굴뚝나무 목장조합에서는 호랑가시나무가 절대 상하지 않도록 보존하는 기계를 이용해서 겨울맞이 축제의 분위기를 살리고 여름내 돈벌이를 하지!$B$B자네가 요리의 대가라면 보존기를 쓸 수 있게 해 주지. 단, 깊은바위 소금이 필요할 거야. 그리고 사용료는 1, 2, 3... 5골드로 하지. 싱싱하게 보존된 호랑가시나무 한 묶음을 얻을 수 있을 걸세.",o="호랑가시나무 보존기에 깊은바다 소금 한 줌과 5골드를 넣으면 보존된 호랑가시나무를 받게 될 것입니다."}
+t[88]={d="브랙웰 집안에는 마을 가축 대회에서 입상한 공주라는 이름의 돼지가 있는데, 몸집도 거대한 이 암퇘지가 이곳으로 와 내 채소를 먹어 버리니 얼마나 속상한 지 모른답니다!$B$B그래서 말인데 그 암퇘지가 우리 땅에 오기 전에 공주를 없애야 합니다! 공주를 없애고 증거물로 암퇘지의 목걸이를 가지고 오면 내 사례를 하겠습니다.$B$B공주는 주로 맥클루어 농장 너머 동쪽에 있는 브랙웰 호박밭에 있습니다. 그 암퇘지가 배가 고파져서 다시 이곳으로 오기 전에 해치워 주세요!",o="공주를 해치운 후 스톤필드 농장에 있는 스톤필드 부인에게 놋쇠 목걸이를 가져가야 합니다."}
+t[880]={d="자네가 발견한 것은 정말 놀라운 사실이야. 이 오아시스에는 외부의 어떠한 근원으로부터 오는 뭔가가 있는 것 같아. 아니, 어쩌면 내부 세계의 것일 수도 있고...$B$B그 틈이 오아시스 물을 마시는 짐승에게 어떤 영향을 미치는지 알고 싶네.$B$B푸른 오아시스와 죽은 오아시스의 물속에 사는 무쇠턱거북을 사냥해서 등껍질을 몇 개 가지고 오게.",o="크로스로드에 있는 통가 룬토템에게 변형된 무쇠턱거북 등껍질 8개를 가져다주어야 합니다."}
+t[8800]={d="전쟁 중에 그대에게 부여되는 임무를 완수하다 보면 대장장이 바르구스를 만나야 할 때가 올 것이오. 그때 임무를 완수하고 받은 휘장을 그에게 보여주시오. 이번 전쟁에 기여한 정도에 따라 그대에게 전투장비를 지급할 거요.",o="실리더스의 세나리온 요새에 있는 바르구스와 대화하십시오."}
+t[8801]={d="안퀴라즈의 성벽이 흔들리고 있습니다. 이 세계가 생겨나기 전, 태초부터 존재했던 악의 세력이 축출되었습니다.$B$B저주 받을 악마가 남기고 간 흔적을 본다면 당신의 심장은 거의 얼어붙을 것이며, 쑨이 남긴 악의 기운은 죽어서도 느낄 수 있을 것입니다.$B$B당신은 불가능이라고 생각했던 일을 해냈으며, 악마의 눈이 담긴 자루를 잡아채 안전하게 가방에 넣었습니다.$B$B이제 옆 방에 있는 용족에게 그 쑨의 눈을 가지고 가십시오.",o="안퀴라즈 사원에 있는 캘레스트라즈에게 쑨의 눈을 가져가야 합니다."}
+t[8802]={d="시간의 동굴로 가라, 영웅이여. 아나크로노스가 그대가 돌아오기를 기다리고 있다. 틀림없이 자신의 주인에게 쑨의 눈을 바치고 싶어할 테니 그에게 쑨의 눈을 건네주도록 하라.",o="시간의 동굴에 있는 아나크로노스에게 쑨의 눈을 가져가야 합니다."}
+t[8804]={d="세나리온 요새에 지금 신병들이 도착했는데 과연 사막에서 살아남을 수 있느냐가 문제입니다. 경험이 부족한 신병들에게는 맹독을 가진 다양한 생물뿐 아니라 탈수증도 심각한 위협이 될 수 있습니다. 사막 긴급구호 물자로 쓸만한 물건들을 모아서 세나리온 요새에 있는 캘랜드라스에게 가져가십시오.",o="실리더스의 세나리온 요새 여관에 있는 캘랜드라스에게 물의 보주, 강력한 해독제, 훈제 사막 경단을 각각 4개씩 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 I도 함께 가져가야 합니다."}
+t[8805]={d="세나리온 요새를 수호하는 기병대에 화려한 미스릴 장화가 부족하다고 합니다. 화려한 미스릴 장화를 구하는 즉시 세나리온 요새의 경비대장 비쉬 코주스에게 전달해 주십시오.",o="실리더스의 세나리온 요새에 있는 경비대장 비쉬 코주스에게 화려한 미스릴 장화 3개와 병참 임무 지령 II를 가져가야 합니다."}
+t[8806]={d="세나리온 요새 경비대에 연마석이 부족하다고 합니다. 연마석을 구하는 즉시 세나리온 요새의 경비대장 비쉬 코주스에게 전달해 주십시오.",o="실리더스의 세나리온 요새에 있는 경비대장 비쉬 코주스에게 강도 높은 연마석, 견고한 연마석, 단단한 연마석을 각각 10개씩 모아서 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 III도 함께 가져가야 합니다."}
+t[8807]={d="지질학자 락스베인의 연구가 실리더스에서 우리가 수행하는 작전에 엄청난 도움이 된다는 것이 입증되었습니다. 최근에 그녀가 수정점 연구에 사용할 재료를 요청했습니다.$B$B$B",o="실리더스의 세나리온 요새에 있는 지질학자 락스베인에게 눈부신 큰 결정, 찬란하게 빛나는 큰 결정, 거대한 에메랄드를 각각 1개씩 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 V도 함께 가져가야 합니다."}
+t[8808]={d="최근에 들어온 지원자들에게 지급할 제복이 부족합니다. 제복을 만들 재료를 구해서 바람소환사 프라우드혼에게 가져다주십시오.",o="바람소환사 프라우드혼에게 달빛 옷감 1개, 룬무늬 두루마리 2개, 강철그물 거미줄 1개를 가져가야 합니다. 또한, 이 임무를 완료하려면 병참 임무 지령 VIII도 함께 가져가야 합니다."}
+t[8809]={d="세나리온 요새의 대장장이 바르구스가 우리 군대가 쓸 강력한 무기에 마력을 부여할 재료를 요청했습니다. 세나리온 요새의 군대가 완전히 무장할 수 있도록 이 재료들을 구하는 즉시 바르구스에게 가져다주십시오.",o="실리더스의 세나리온 요새에 있는 바르구스에게 마력 깃든 토륨 주괴 2개, 마력 깃든 가죽 2개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 IX도 함께 가져가야 합니다."}
+t[881]={d="사바나 사자 무리의 왕은 에체야키라는 놈인데 타우렌어로 하얀안개라는 뜻이지. 몰래 먹잇감에 접근해 사냥하는 모습이 마치 대지 위에 옅게 깔린 하얀안개와도 같아서 그런 이름이 붙었어. 녀석은 먹잇감이 두려움이나 고통을 느낄 새도 없이 빠른 속도로 달려와 처치해 버리지.$B$B이곳 타우렌들은 녀석이 곧 자비이자 죽음 그 자체라고 하지. 당신도 에체야키를 상대하다보면 그 말의 의미를 알게 될 거야. 녀석의 소굴은 크로스로드의 북동쪽에 있는 커다란 코도의 뼈 근처에 있어.$B$B어서 떠나도록 해. 그 소굴에 가까이 가서 이 뿔피리를 불면 녀석이 나타날 거야.",o="크로스로드에 있는 셀그라 다크쏜에게 에체야키의 통가죽을 가져가야 합니다."}
+t[8810]={d="전장에서 최근 발생한 부상자로 인해 붕대가 많이 부족하다고 합니다. 응급 치료에 쓰는 붕대를 구해 세나리온 요새에 있는 바람소환사 프라우드혼에게 전달해 주십시오.",o="실리더스 세나리온 요새에 있는 바람소환사 프라우드혼에게 두꺼운 룬매듭 붕대, 두꺼운 마법 붕대, 두꺼운 비단 붕대를 각각 30개씩 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 X도 함께 가져가야 합니다."}
+t[882]={d="강철이빨 이샤무헤일은 불모의 땅에서 가장 사나운 열대초원 랩터일세. 놈이 사냥을 하는 이유는 먹기 위한 것도 재미를 위해서도 아니지. 순수한 사냥에 대한 열정 때문이야. 그것이 놈의 본성이기 때문에 다른 생물들을 죽이는 거야.$B$B이샤무헤일을 쫓다 보면 자네도 놈의 본성을 알게 될 걸세.$B$B어서 사냥을 떠나게. 그가 가장 좋아하는 먹이인 얼룩말을 처치하고, 그 시체를 톱니항 북서쪽에 있는 고목으로 가져가게. 이샤무헤일은 시체의 냄새를 맡고 나타날 거야.$B$B그가 나타나면 마음의 준비를 하도록 하게.",o="타우라조 야영지에 있는 조른 스카이시어에게 이샤무헤일의 송곳니를 가져가야 합니다."}
+t[8827]={d="I hear Greatfather Winter - with the generous support of Smokeywood Pastures - has put presents for everyone under the tree in Ironforge. I wish I could go, but I've got to look after the PX-238 Winter Wondervolt.$b$bBut you should definitely check it out. I'm sure Greatfather Winter has some presents with your name on them.",o="겨울 할아버지와 대화하십시오. 아이언포지의 굴뚝나무 목장조합 상인 근처로 가면 만날 수 있을 것입니다."}
+t[8828]={d="겨울 할아버지가 우리 도시에 오셨네! 우리 모두를 위해 굴뚝나무 목장조합에서 공들여 만든 선물을 오그리마의 커다란 나무 아래 놓아두었다는군. 나도 어서 가보고 싶지만 PX-238 겨울 원더볼트를 돌봐야 해.$b$b하지만, 자넨 어서 가봐야지! 겨울 할아버지의 선물 중에는 분명 자네 이름이 적혀 있는 것도 있을 거야!",o="겨울 할아버지와 대화하십시오. 오그리마의 굴뚝나무 목장조합 상인 근처로 가면 만날 수 있을 것입니다."}
+t[8829]={d="황혼의망치단은 수많은 비밀과 속임수를 통해 작전을 수행하고 있습니다. 그들은 우리 세계에서 활동하고 있지만 한편으로는 우리 손이 아직 미치지 못하는 곳에서 모종의 계획을 꾸미고 있습니다.$B$B우리는 황혼의망치단이 자신들의 우두머리를 소환하는 돌을 이용하면 양방향 이동이 가능하다고 믿고 있습니다. 하지만, 그 돌을 사용하려면 먼저 황혼의망치단 밀사의 로브를 세세한 부분까지 완벽하게 복제해야 합니다.$B$B$N, 필요한 재료를 모아서 오렐 골드리프에게 가져다주십시오.",o="실리더스의 세나리온 요새에 있는 오렐 골드리프에게 어둠의 허물 1개, 닳아해진 누더기골렘 조각 3개, 황혼의 신도 로브 1개를 가져가야 합니다. 또한, 이 퀘스트를 완료하려면 병참 임무 지령 XI도 함께 가져가야 합니다."}
+t[883]={d="라코타마니의 발굽은 위대한 코도의 힘을 상징합니다.",o="타우라조 야영지에 있는 조른 스카이시어에게 라코타마니의 발굽을 가져가야 합니다."}
+t[884]={d="오와탄카의 꼬리가시에 손을 대자 불꽃이 일어납니다.",o="타우라조 야영지에 있는 조른 스카이시어에게 오와탄카의 꼬리가시를 가져가야 합니다."}
+t[8846]={o="그럼 해결되었습니다."}
+t[8847]={o="그럼 해결되었습니다."}
+t[8849]={o="그럼 해결되었습니다."}
+t[885]={d="워시트 포우니의 깃털에 손을 대자 고통이 느껴집니다.",o="타우라조 야영지에 있는 조른 스카이시어에게 워시트 포우니의 깃털을 가져가야 합니다."}
+t[8850]={o="아, 자네에게 필요한 전쟁 물자를 추가로 얻기 위해 여기 온 것이로군? 글쎄, 물자가 더 필요하다는 점은 나도 충분히 이해하네만... 일단, 직접 확인해야 할 게 있다면 죽 한번 둘러보게.$B$B자네에게 약간의 물자를 추가로 내주지. 하지만 내게 적당한 개수의 무공 훈장을 가져와 교환해야 할 것이네. 이런 방식으로 훈장을 전쟁 물자와 교환하면 공로 인정은 전혀 받지 못할 걸세. 하지만 본격적인 전투가 시작됐을 때 자네 목숨을 구할 수 있는 유용한 물건을 지닐 수는 있다네."}
+t[8851]={o="그럼 해결되었습니다."}
+t[8852]={o="그럼 해결되었습니다."}
+t[8854]={o="그럼 해결되었습니다."}
+t[8855]={o="그럼 해결되었습니다."}
+t[8856]={d="With the arrival of fresh recruits to Cenarion Hold comes the problem of keeping them alive in the desert.  Dehydration as well as numerous poisonous creatures present a serious threat to inexperienced volunteers.  Gather the supplies necessary for a desert survival kit and bring them to Calandrath in Cenarion Hold.",o="실리더스의 세나리온 요새 여관에 있는 캘랜드라스에게 물의 보주, 강력한 해독제, 훈제 연어를 각각 4개씩 가져가야 합니다."}
+t[8857]={d="저는 아쉬 거대괴수의 시체에서 채취한 신선한 껍질 표본을 무법항에 있는 오글소프에게 가져다줄 의지와 능력을 갖춘 전투에 강한 모험가들을 찾고 있습니다. 아니, 아니, 당신보고 그 시체에서 표본을 채취하라는 것이 아닙니다. 당신은 제 표본 중에 하나를 가지고 가시면 됩니다. 이것들이 썩어 버리면 소용없어지니까요!",o="무법항에 있는 오글소프 오브노티쿠스에게 아쉬 거대괴수의 껍질을 가져가야 합니다."}
+t[8858]={d="오일피스트에게 이 벌레 껍질을 꼭 전달해야 합니다. 그것 말고는 더 바랄 게 없는데 말입니다. 저는 여기 있으면서 성장한 벌레의 표본을 수집해야 해서 직접 갈 수가 없습니다. 벌레가 그 정도로 성장하려면 이른 아침까지 여기서 기다려야 하거든요.$B$B제 대신 이 표본을 오일피스트에게 속히 전해 주시면 그가 큰 보상을 해 줄 것입니다!$B$B네, 맞습니다. 오일피스트는 이글거리는 협곡 안의 토륨 조합 거점에 있을 겁니다.",o="이글거리는 협곡에 있는 감독관 오일피스트에게 레갈 거대괴수의 껍질을 가져가야 합니다."}
+t[8859]={d="제 부하들이 이 표본을 구하느라 거의 죽을 뻔했습니다. 맥스웰 티로서스 경이 신선한 껍질 표본을 눈이 빠져라 기다리고 있으니 서둘러야 합니다! 그는 이 거대괴수의 비밀이 스컬지와의 전쟁에서 도움이 될 거라 믿고 있습니다!$B$B아직도 안 가고 뭐 하십니까!? 희망의 빛 예배당으로 가십시오! 예, 이 일만 잘해 주시면 후한 보상이 있을 겁니다...",o="동부 역병지대의 희망의 빛 예배당에 있는 맥스웰 티로서스 경에게 조라 거대괴수의 껍질을 가져가야 합니다."}
+t[886]={d="썬더 블러프의 드루이드들이 멀고어 동쪽, 불모의 땅으로 흘러 들어오는 이상한 기운을 느끼고 있네.$B$B그 힘의 근원을 찾기 위해 통가 룬토템을 보냈지만 그에게 도움이 필요한 것 같네.$B$B불모의 땅에 있는 통가를 찾아가게. 그는 아마 크로스로드에 있을 걸세. 그곳으로 가려면 블러드후프 마을에서 바깥으로 이어지는 동쪽 길을 따라가다가, 불모의 땅에 들어선 후 갈림길이 나오면 북쪽 길로 계속 가게. 그러다 보면 크로스로드에 다다르게 될 거네.$B$B불모의 땅은 험난한 지역이니 길을 벗어나지 않도록 조심해야 하네.",o="크로스로드에 있는 통가 룬토템과 대화해야 합니다."}
+t[8860]={d="스톰윈드에서 신년맞이 축하행사가 열리고 있다네! 하루종일 공짜 술을 얻을 수 있고, 밤에는 불꽃놀이가 벌어질 거야! 무척 멋질거라고. 또 무법항에서는 오늘 잔치가 열릴 텐데... 정말 굉장할 거야. 내 장담하지!$B$B어쨋거나, 여기 스톰윈드 여관주인 앨리슨이 보급품을 필요로 하고 있어. 굴뚝나무 목장조합에서 벌이는 행사에 오는 모든 친구들을 대접하려고 말일세. 그걸 좀 배달해 주겠나?$B$B고맙다고, $c 친구! 참, 앨리슨은 스톰윈드의 상업 지구에 있는 황금장미 여관에 있네.",o="스톰윈드에 있는 여관주인 앨리슨에게 굴뚝나무 보급품을 가져가야 합니다."}
+t[8861]={d="썬더 블러프에서 신년맞이 축하행사가 열리고 있다네! 하루종일 공짜 술을 얻을 수 있고, 밤에는 불꽃놀이가 벌어질 거야!$B$B무척 멋질거라고. 또 무법항에서는 오늘 잔치가 열릴 텐데... 정말 굉장할 거야. 내 장담하지!$B$B어쨋거나, 썬더 블러프의 여관주인 팔라가 보급품을 필요로 하고 있어. 굴뚝나무 목장조합에서 벌이는 행사에 모든 친구들을 초대하여 대접하려고 말일세. 그걸 좀 배달해 주겠나?$B$B고맙네, $C 친구! 참, 팔라는 썬더 블러프 수렵의 봉우리로 가는 구름다리 밑 여관에 있을 걸세.",o="썬더 블러프에 있는 여관주인 팔라에게 굴뚝나무 보급품을 가져가야 합니다."}
+t[8867]={d="달의 숲에 사는 드루이드들은 우리 도시가 고대의 악마를 상대로 거둔 위대한 승리를 기념하는 축제를 매년 열고 있어요.$B$B우리는 선조들의 지혜를 찬양하고 멋진 만찬을 즐기죠. 그리고... 불꽃놀이도 한답니다!$B$B다채로운 폭죽을 상인에게 구입해서 이곳 주위에 있는 폭죽 발사대에서 사용해 보세요.",o="축제 폭죽 8개, 연발탄 폭죽 2개를 발사한 후 수도에 있는 달의 축제 사절에게 돌아가십시오."}
+t[8868]={d="야수인 오멘은 한 때 이 세계의 영웅이었습니다. 대단한 힘과 행운을 지닌 늑대인 오멘은 악마의 마법에 굴복당하기 전까지 고대 전쟁의 영웅들의 곁에서 싸웠답니다. 악마의 마법에 의해 타락한 오멘은 그의 동지들에게 대항하게 되고, 아제로스에 대한 분노로 가득 차 죽음과 공포를 불러왔습니다.$B$B마침내 이곳 달의 숲에서 패배한 오멘은 지금 엘룬아라 호수 바닥에 잠들어 있습니다. 그러나 매 새해 축제 기간이 되면 그가 움직인답니다...$B$B동료들을 모아 야수 오멘을 소환하여 처치하십시오. 여신이신 엘룬님의 축복을 얻으십시오!",o="오멘을 소환한 후 그를 처치하여 엘룬의 축복을 얻고 나이트헤이븐에 있는 발라다르 스타송에게 돌아가야 합니다."}
+t[8869]={d="Within the confines of the Scarlet Bastion lies sweet Serenity. The Crimson Hammersmith guards the recipe with his life. Defeat him and bring me his apron. For that, I shall train you to become a hammersmith.$B$BUnderstand this: Once you have chosen the path of the hammersmith, the paths of the swordsmith and axesmith will no longer be available.",o="스트라솔름으로 가서 진홍십자군 대장장이를 처치하고 진홍십자군 대장장이의 작업복을 가지고 릴리스에게 돌아가야 합니다."}
+t[887]={d="바다에 있는 우리 교역선들을 생각하면 늘 마음이 놓이지 않아. 그레즐릭 부제독님이 좀 더 안전하게 지켜줬으면 하지만... 우리 교역선에 교역 군주들이 실은 그 수많은 금을 생각하면, 해적들이 막무가내로 날뛰며 내 배에서 물건을 훔쳐가지 않을까 정말 걱정이 된단 말이지!$b$b남쪽바다 해적단이 이곳의 바로 남쪽에 기지를 건설했다는 얘기를 들었는데, 이 녀석들 때문에 항상 불안해 죽겠단 말이야. 만약 그레즐릭님께서 처리해 주지 않겠다면... 자네가 대신 좀 도와줄 수는 없겠나?",o="톱니항에 있는 가즈로를 위해 남쪽바다 해적단 약탈자 12명과 남쪽바다 해적단 포병 6명을 처치해야 합니다."}
+t[8870]={d="한 해의 시작을 맞이하는 날이 돌아왔습니다! 세나리온 의회에서는 아제로스의 모든 친구들을 달의 축제에 초대한답니다. 그대는 이 도시 안에 달빛의 축복을 받은 원이 그려진 곳에서 달의 축제 사절을 만나게 될 겁니다. 그녀가 축제에 대해서 더 말해줄 수 있을 겁니다.",o="아이언포지의 마법 지구에 있는 달의 축제 사절과 대화해야 합니다. 또한 다른 대도시에 있는 달의 축제 사절과 대화해도 무방합니다."}
+t[8871]={d="한 해의 시작을 맞이하는 날이 돌아왔습니다! 세나리온 의회에서는 아제로스의 모든 친구들을 달의 축제에 초대한답니다. 그대는 이 도시 안에 달빛의 축복을 받은 원이 그려진 곳에서 달의 축제 사절을 만나게 될 겁니다. 그녀가 축제에 대해서 더 말해줄 수 있을 겁니다.",o="스톰윈드의 공원에 있는 달의 축제 사절과 대화해야 합니다. 또한 다른 대도시에 있는 달의 축제 사절과 대화해도 무방합니다."}
+t[8872]={d="한 해의 시작을 맞이하는 날이 돌아왔습니다! 세나리온 의회에서는 아제로스의 모든 친구들을 달의 축제에 초대한답니다. 그대는 이 도시 안에 달빛의 축복을 받은 원이 그려진 곳에서 달의 축제 사절을 만나게 될 겁니다. 그녀가 축제에 대해서 더 말해줄 수 있을 겁니다.",o="다르나서스의 세나리온 자치령에 있는 달의 축제 사절과 대화해야 합니다. 또한 다른 대도시에 있는 달의 축제 사절과 대화해도 무방합니다."}
+t[8873]={d="한 해의 시작을 맞이하는 날이 돌아왔습니다! 세나리온 의회에서는 아제로스의 모든 친구들을 달의 축제에 초대한답니다. 그대는 이 도시 안에 달빛의 축복을 받은 원이 그려진 곳에서 달의 축제 사절을 만나게 될 겁니다. 그녀가 축제에 대해서 더 말해줄 수 있을 겁니다.",o="오그리마의 지혜의 골짜기에 있는 달의 축제 사절과 대화해야 합니다. 또한 다른 대도시에 있는 달의 축제 사절과 대화해도 무방합니다."}
+t[8874]={d="한 해의 시작을 맞이하는 날이 돌아왔습니다! 세나리온 의회에서는 아제로스의 모든 친구들을 달의 축제에 초대한답니다. 그대는 이 도시 안에 달빛의 축복을 받은 원이 그려진 곳에서 달의 축제 사절을 만나게 될 겁니다. 그녀가 축제에 대해서 더 말해줄 수 있을 겁니다.",o="언더시티의 입구에 있는 달의 축제 사절과 대화해야 합니다. 또한 다른 대도시에 있는 달의 축제 사절과 대화해도 무방합니다."}
+t[8875]={d="한 해의 시작을 맞이하는 날이 돌아왔습니다! 세나리온 의회에서는 아제로스의 모든 친구를 달의 축제에 초대합니다. 그대는 이 도시 안에 달빛의 축복을 받은 원이 그려진 곳에서 달의 축제 사절을 만나게 될 겁니다. 그녀가 축제에 대해서 더 자세히 말해줄 수 있을 겁니다.",o="썬더 블러프 장로의 봉우리에 있는 달의 축제 사절과 대화해야 합니다. 또한, 다른 대도시에 있는 달의 축제 사절과 대화해도 무방합니다."}
+t[88756]={o="검은무쇠 드워프 야영지에서 도난당한 폭발물 3개를 회수해야 합니다."}
+t[888]={d="내 물건을 모두 다 되찾고 싶지만 불가능하다는 걸 잘 알고 있네. 그래도 몇 가지 물건은 반드시 찾아야만 해!$b$b보다시피 내 관측소는 이제 가동할 준비가 거의 다 되었는데, 작은 렌즈 두 개가 더 필요하네. 하나는 듀로타에서 온 짐마차에 실려 도착했지만 다른 하나는 배에 실려 오기로 했는데 도착할 때가 훨씬 지났지. 그리고 무법항의 드리즐릭이 보낸 장화가 든 뱃짐도 아직 못 받았어.$b$b해적 야영지로 가서 내 물건들을 좀 찾아봐 주게.",o="톱니항에 있는 가즈로를 위해 장화가 든 뱃짐과 망원경 렌즈를 찾아 와야 합니다."}
+t[88807]={o="아즈샤라에서 사령관 트루송을 위해 원한의꼬리일족 전사 8명과 원한의꼬리일족 비명술사 8명을 처치해야 합니다."}
+t[88809]={o="아즈샤라에서 사령관 트루송을 위해 원한의꼬리일족 수호병과 원한의꼬리일족 세이렌, 원한의꼬리일족 미르미돈에게서 엘다라스 유물 12개와 군주 사르시스의 머리카락을 입수해야 합니다."}
+t[88812]={o="아즈샤라에서 사령관 트루송을 위해 원한의꼬리일족 전투대장 5명과 원한의꼬리일족 마법부여사 5명을 처치하고, 레이븐크레스트 기념비 근처에 있는 나가 마법석 3개를 무력화해야 합니다."}
+t[88813]={o="장군 크렐리안의 머리카락을 아즈샤라에 있는 사령관 트루송에게 가져가야 합니다."}
+t[88821]={o="조각난 해안에서 마지막으로 목격된 칼도레이 여성을 찾아야 합니다."}
+t[8883]={d="달의 축제 초대장도 받으셨으니 이제 달의 숲으로 여행을 떠나셔야죠! 거기서 축제를 즐기러 온 구경꾼들이나 다른 모험가 친구들도 만나고 특히 나이트헤이븐 마을로 가면 발라다르 스타송과 그의 누이 파리엘 스타송이 여러분을 진심으로 반길 겁니다.$B$B눈부시도록 환한 달빛의 인도를 받아서 어서 달의 숲으로 날아가세요. 발라다르 스타송을 만나 이번 달의 축제 기간에 어떤 상품을 받을 수 있나 한번 알아보시고요!",o="달빛 안에서 달의 축제 초대장을 사용하여 달의 숲으로 이동하십시오. 도착하면 나이트헤이븐에 있는 발라다르 스타송과 대화하십시오."}
+t[88857]={o="켈다라 선블레이드가 할다르 야영지에서 탈출하도록 도운 후, 탈렌디스 초소의 사령관 트루송과 대화해야 합니다."}
+t[88884]={o="남녘마루 해안 폐허에서 명가 서판 3개를 찾은 다음, 아즈샤라에 있는 사리아 페어문에게 가져가야 합니다."}
+t[88917]={o="엘다라스 폐허에서 대마법사 셀윈의 지팡이를 찾은 다음, 아즈샤라에 있는 사리아 페어문에게 가져가야 합니다."}
+t[8897]={d="저는 항상 이곳을 지켜야 하는데, 제 애인 콜라라 때문에 늘 불안합니다. 그녀를 볼 수 있는 시간은 고작 몇 시간도 안 된답니다. 그것도 운이 좋으면 말이죠. 보시다시피 월급은 쥐꼬리만 하고 언제 최전선에 불려갈지 모르는 처지입니다.$B$B그녀가 절 잊으면 어쩌죠? 도시에는 돈 많은 남자들이 수두룩할 텐데...$B$B여하튼 뭘 좀 적은 게 있는데....별 건 아니고, 이걸 그녀에게 전해 주실 수 있습니까?",o="부관 조크린 헬드릭의 정성들여 쓴 쪽지를 스톰윈드 은행 밖에 있는 콜라라 딘에게 전해줘야 합니다."}
+t[8898]={d="지난번 은행 업무 차 스톰윈드에 들렀다가 한 아가씨를 만났죠. 전 그녀에게 마음을 빼앗겨 버렸어요. 이젠 그녀 생각을 멈출 수가 없어요! 그녀에게 이 편지를 전해 주고 싶어요. 열두 번도 더 고친 정성들인 편지랍니다! 이젠 쓸 자리조차 없어요.$B$B그녀가 이 편지를 꼭 받아야 할 텐데, 그쪽으로 가는 길이면 절 좀 도와주시겠어요?",o="스톰윈드 은행 밖에 있는 콜라라 딘에게 반으로 접힌 편지를 전달해야 합니다."}
+t[8899]={d="그녀의 아름다움을 어찌 말로 형용할 수 있으리오? 세상의 말로는 도무지 표현할 수가 없소.$B$B내 마음을 온통 뒤흔드는 그녀 앞에서 나는 말 더듬는 바보가 되어 버린다오.$B$B내 가슴속에 이 말들을 너무 오래 간직하고 있었소. 이보다 더 좋은 표현을 짜낼 수가 없소이다. 더 이상은 안 되겠소. 이제는 그녀에게 내 마음을 전해야 하오. 아니면 다른 누군가가 먼저 그녀의 마음을 가로챌지도 모르오. 날 좀 도와주시겠소?",o="스톰윈드 은행 밖에 있는 콜라라 딘에게 깔끔한 장식의 편지를 전해야 합니다."}
+t[89]={d="마지막으로 오크의 침략이 있었을 때 우리는 모든 철을 녹여 총알, 검, 갑옷을 만들어야만 했네. 스톰윈드에 자재를 새로 보내 달라는 전갈을 보냈지만 붉은마루일족 놀 무리가 중간에 운반차를 가로채 레이크샤이어 뒤쪽의 언덕으로 도망쳐 버렸지.$b$b그래서 이제는 다리를 재건할 수 있는 자재가 부족하네. 내게 철제 파이크 5개와 철제 리벳 5개를 가져다준다면 확실히 보상해 주도록 하지.$b$b자, 어서 출발하게나!",o="레이크샤이어에 있는 현장감독 오슬로우에게 철제 파이크 5개와 철제 리벳 5개를 가져가야 합니다."}
+t[890]={d="무법항에서 보낸 마지막 뱃짐을 목이 빠져라 기다리고 있는데 아직도 안 왔어! 해적이 중간에서 가로챈 것이 분명해. 하지만 혹시 내가 모르니, 부두로 내려가 물건이 창고로 들어간 건 아닌지 디지위그에게 물어봐 주게.$B$B여기 내 장부를 줄 테니, 디지위그에게 보여주고 내 재고 기록과 그의 기록표를 대조해 보라고 전해 줘.",o="부두주임 디지위그에게 가즈로의 장부를 가져가야 합니다."}
+t[8900]={d="그녀의 눈망울은 정말 슬퍼 보였소. 그녀의 과거를 알았을 때 아픔이 있으리란 사실을 느낄 수 있었지...$b$b그녀와 이야기를 나누어 보니 우리에겐 뭔가 통하는 것이 있었소. 아무도 나를 이해하지 못할 거라 생각했는데 그녀는 달랐거든.$b$b다른 이들은 날 보고 비웃더군. 그래서 그녀와 다시 이야기를 나누지 못했소. 하지만, 그녀가 그리워... 이 편지를 좀 전해 주시겠소? 그녀의 가녀린 두 손에 꼭 쥐여주면 좋겠소이다.",o="언더시티의 은행 근처에 있는 엘레니아 헤이돈에게 살짝 접힌 쪽지를 전해야 합니다."}
+t[89001]={o="이끼발굽 가죽 5개를 아즈샤라 탈렌디스 초소에 있는 버던 클리프브루에게 가져가야 합니다."}
+t[8901]={d="젊은 친구여, 사랑을 해본 적 있습니까? 엘레니아라는 언더시티의 한 소녀를 만나기 전까지 제게도 사랑은 낯선 말이었죠. 우리 같은 종족이 다른 종족에게 그런 감정을 느낀다는 것은 사실 굉장히 드문 일입니다. 포세이큰이라면 말할 것도 없고...$b$b하지만, 지금 제 머릿속은 밤이고 낮이고 온통 그녀 생각으로 가득 차있답니다.$b$b괜찮다면 이 편지를 그녀에게 전해 주시겠습니까? 그녀를 이곳 멀고어로 데려오고 싶거든요. 제발 이 애끓는 진심을 알아주기만을 바랄 뿐입니다.",o="언더시티의 은행 근처에 있는 엘레니아 헤이돈에게 정성들여 쓴 편지를 전해야 합니다."}
+t[89013]={o="버던의 공기총을 사용해 말벌 둥지에서 야생 꿀 5개를 채취해야 합니다."}
+t[89015]={o="매머드 상어 스테이크를 아즈샤라 탈렌디스 초소에 있는 버던 클리프브루에게 가져가야 합니다."}
+t[8902]={d="아주 오래전, 난 어릴 적부터 사랑했던 엘레니아와 약혼했지. 수년간 그녀를 잊지 않고 있었지만, 최근 들어 부쩍 그녀 생각이 자주 떠올라.$b$b숱하게 많은 일이 있었지만, 우리 사랑은 결코 지워지지 않을 숙명인듯 하네.$b$b그녀도 나처럼 많이 변했을 테지... 자네가 나를 위해 이 편지를 좀 전해주겠나? 너무 떨려서 내가 직접 가지는 못하겠어.",o="언더시티의 은행 근처에 있는 엘레니아 헤이돈에게 사랑이 담긴 편지를 전해야 합니다."}
+t[8903]={d="이 전염병과 같은 사랑에는 정상적이지 않은 무엇이 있습니다. 바람직하지 않고, 나쁘게 말해서 눈에 거슬리며, 얼라이언스 연합 그 자체의 안전에 위협이 될 수 있습니다.$b$b생각해 보십시오. 경비병들이 이 요사스런 고통에 시달리게 되면 어떻게 되겠습니까? 뭔가 반드시 해야합니다.$b$b스톰윈드에 있는 경비병 중 한 친구를 만나서 그들이 이 어리석은 사랑에 걸려들진 않았는지 알아봐 주시기 바랍니다.",o="스톰윈드 경비병의 카드를 스톰윈드에 있는 아리스탄 모탈에게 가져가야 합니다."}
+t[89037]={o="엘다라의 탑 근처 서슬아가미에게서 기억 수정을 획득한 후, 아즈샤라에 있는 사리아 페어문에게 가져가야 합니다."}
+t[89038]={o="레이븐크레스트 기념비 폐허에서 여왕의 징표를 찾아 아즈샤라에 있는 사리아 페어문에게 가져가야 합니다."}
+t[8904]={d="지금 유행처럼 번지고 있는 사랑이란 병에 대한 나의 견해는 매우 부정적일세. 사실 아주 구역질이 나. 방어선을 취약하게 할 뿐만 아니라 우리 모두에게 위협이 될 수 있네.$b$b그 악영향이 너무 커서 많은 이들이 이상한 짓에 빠진 모양일세. 특히 그런 것에 무너지면 안 될 우리 경비대까지 말이야.$b$b자네에게 중요한 임무를 하나 맡기겠네. 우리 경비대 중에 그런 어리석은 감정에 빠진 녀석을 적발해주게나.",o="언더시티 수호병의 곰팡이 슨 카드를 구해서 언더시티의 펜스타드 아가일에게 가져가야 합니다."}
+t[8905]={d="만나서 반가워요, $C님. 당신이 관심을 가질 만한 일이 있어요.$B$B저에게는 당신 같은 직업을 가진 전문가들이 입는 갑옷 한 세트가 있답니다. 물론 품질은 훨씬 더 좋지요. 작은 부탁 하나만 들어주시면 당신이 가진 평범한 팔보호구를 제가 가지고 있는 팔보호구와 교환해 드리겠어요.$B$B여명의 설원에 살고 있는 눈호랑이와 곰의 혈액에는 제가 지금 필요로 하는 성분이 들어 있어요. 혈액 견본을 많이 구해서 팔보호구와 약간의 돈과 함께 가지고 오시면 그에 합당한 보상을 드리도록 하지요..",o="여명의 설원 혈액 견본 15개와 20골드, 자연의정수 팔보호구를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[89053]={o="사리아가 보여주고 싶다는 게 무엇인지 알아봐야 합니다."}
+t[8906]={d="만나서 반가워요, $C님. 당신이 관심을 가질 만한 일이 있어요.$B$B저에게는 당신 같은 직업을 가진 전문가들이 입는 갑옷 한 세트가 있답니다. 물론 품질은 훨씬 더 좋지요. 작은 부탁 하나만 들어주시면 당신이 가진 평범한 팔보호구를 제가 가지고 있는 팔보호구와 교환해 드리겠어요.$B$B여명의 설원에 살고 있는 눈호랑이와 곰의 혈액에는 제가 지금 필요로 하는 성분이 들어 있어요. 혈액 견본을 많이 구해서 팔보호구와 약간의 돈과 함께 가지고 오시면 그에 합당한 보상을 드리도록 하지요..",o="여명의 설원 혈액 견본 15개와 20골드, 야수추적자 손목띠를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[8907]={d="만나서 반가워요, $c님. 당신이 관심을 가질 만한 일이 있어요.$B$B저에게는 당신 같은 직업을 가진 전문가들이 입는 갑옷 한 세트가 있답니다. 물론 품질은 훨씬 더 좋지요. 작은 부탁 하나만 들어주시면 당신이 가진 평범한 팔보호구를 제가 가지고 있는 팔보호구와 교환해 드리겠어요.$B$B여명의 설원에 살고 있는 겨울빙호와 곰의 혈액에는 제가 지금 필요로 하는 성분이 들어 있어요. 혈액 견본을 많이 구해서 팔보호구와 약간의 돈과 함께 가지고 오시면 그에 합당한 보상을 드리도록 하지요..",o="여명의 설원 혈액 견본 15개와 20골드, 원소술사 손목띠를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[8908]={d="만나서 반가워요, $C님. 당신이 관심을 가질 만한 일이 있어요.$B$B저에게는 당신 같은 직업을 가진 전문가들이 입는 갑옷 한 세트가 있답니다. 물론 품질은 훨씬 더 좋지요. 작은 부탁 하나만 들어주시면 당신이 가진 평범한 팔보호구를 제가 가지고 있는 팔보호구와 교환해 드리겠어요.$B$B여명의 설원에 살고 있는 눈호랑이와 곰의 혈액에는 제가 지금 필요로 하는 성분이 들어 있어요. 혈액 견본을 많이 구해서 팔보호구와 약간의 돈과 함께 가지고 오시면 그에 합당한 보상을 드리도록 하지요..",o="여명의 설원 혈액 견본 15개와 20골드, 성전사 팔보호구를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[8909]={d="만나서 반가워요, $C님. 당신이 관심을 가질 만한 일이 있어요.$B$B저에게는 당신 같은 직업을 가진 전문가들이 입는 갑옷 한 세트가 있답니다. 물론 품질은 훨씬 더 좋지요. 작은 부탁 하나만 들어주시면 당신이 가진 평범한 팔보호구를 제가 가지고 있는 팔보호구와 교환해 드리겠어요.$B$B여명의 설원에 살고 있는 눈호랑이와 곰의 혈액에는 제가 지금 필요로 하는 성분이 들어 있어요. 혈액 견본을 많이 구해서 팔보호구와 약간의 돈과 함께 가지고 오시면 그에 합당한 보상을 드리도록 하지요..",o="여명의 설원 혈액 견본 15개와 20골드, 기원의 팔보호구를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[891]={d="지금 우리 함대의 또 다른 배 한 척이 북부 전초기지의 저 미치광이 인간들에게 나포되었네.$b$b저 괘씸한 놈들에게 반드시 본때를 보여 줘야 해. 놈들은 헛된 망상에 완전히 빠져 미쳐 날뛰고 있어. 시야에 들어오는 건 무조건 다 쏴버리고 있단 말일세.$b$b우리 함대를 위해 무역 해안을 따라 남쪽에 있는 전초기지로 가서 놈들을 포위해 공격하고 놈들의 휘장을 가지고 오게. 또 경비대장 페어마운트와 그녀의 미치광이 포병들을 처치해주게!",o="톱니항에 있는 선장 탈로타스 브라이트썬이 테라모어 휘장 10개를 모으고 경비대장 페어마운트, 포병 훼산, 포병 스미스를 처치해 달라고 부탁했습니다."}
+t[8910]={d="만나서 반가워요, $C님. 당신이 관심을 가질 만한 일이 있어요.$B$B저에게는 당신 같은 직업을 가진 전문가들이 입는 갑옷 한 세트가 있답니다. 물론 품질은 훨씬 더 좋지요. 작은 부탁 하나만 들어주시면 당신이 가진 평범한 팔보호구를 제가 가지고 있는 팔보호구와 교환해 드리겠어요.$B$B여명의 설원에 살고 있는 눈호랑이와 곰의 혈액에는 제가 지금 필요로 하는 성분이 들어 있어요. 혈액 견본을 많이 구해서 팔보호구와 약간의 돈과 함께 가지고 오시면 그에 합당한 보상을 드리도록 하지요..",o="여명의 설원 혈액 견본 15개와 20골드, 어둠추적자 팔보호구를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[8911]={d="만나서 반가워요, $C님. 당신이 관심을 가질 만한 일이 있어요.$B$B저에게는 당신 같은 직업을 가진 전문가들이 입는 갑옷 한 세트가 있답니다. 물론 품질은 훨씬 더 좋지요. 작은 부탁 하나만 들어주시면 당신이 가진 평범한 팔보호구를 제가 가지고 있는 팔보호구와 교환해 드리겠어요.$B$B여명의 설원에 살고 있는 눈호랑이와 곰의 혈액에는 제가 지금 필요로 하는 성분이 들어 있어요. 혈액 견본을 많이 구해서 팔보호구와 약간의 돈과 함께 가지고 오시면 그에 합당한 보상을 드리도록 하지요..",o="여명의 설원 혈액 견본 15개와 20골드, 공포의안개 팔보호구를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[8912]={d="만나서 반가워요, $C님. 당신이 관심을 가질 만한 일이 있어요.$B$B저에게는 당신 같은 직업을 가진 전문가들이 입는 갑옷 한 세트가 있답니다. 물론 품질은 훨씬 더 좋지요. 작은 부탁 하나만 들어주시면 당신이 가진 평범한 팔보호구를 제가 가지고 있는 팔보호구와 교환해 드리겠어요.$B$B여명의 설원에 살고 있는 눈호랑이와 곰의 혈액에는 제가 지금 필요로 하는 성분이 들어 있어요. 혈액 견본을 많이 구해서 팔보호구와 약간의 돈과 함께 가지고 오시면 그에 합당한 보상을 드리도록 하지요..",o="여명의 설원 혈액 견본 15개와 20골드, 용맹의 팔보호구를 가지고 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[8913]={d="Hail, $c!  I can tell by your demeanor that you've seen and done much in this world.  Yet I'm willing to wager you haven't seen a piece of armor like this.$B$BPerform a small favor for me and I'll be willing to trade it to you for an ordinary set of bracers.$B$BI'm in need of a sizeable sample of venom drawn from the spiders and scorpions that inhabit Silithus.  Bring this to me along with a few gold coins and I'll perform the exchange.",o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 자연의정수 팔보호구 1개와 함께 가져가야 합니다."}
+t[8914]={d="Hail, $c!  I can tell by your demeanor that you've seen and done much in this world.  Yet I'm willing to wager you haven't seen a piece of armor like this.$B$BPerform a small favor for me and I'll be willing to trade it to you for an ordinary set of bracers.$B$BI'm in need of a sizeable sample of venom drawn from the spiders and scorpions that inhabit Silithus.  Bring this to me along with a few gold coins and I'll perform the exchange.",o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 야수추적자 손목띠 1개와 함께 가져가야 합니다."}
+t[8915]={d="Hail, $c!  I can tell by your demeanor that you've seen and done much in this world.  Yet I'm willing to wager you haven't seen a piece of armor like this.$B$BPerform a small favor for me and I'll be willing to trade it to you for an ordinary set of bracers.$B$BI'm in need of a sizeable sample of venom drawn from the spiders and scorpions that inhabit Silithus.  Bring this to me along with a few gold coins and I'll perform the exchange.",o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 원소술사 손목띠 1개와 함께 가져가야 합니다."}
+t[8916]={d="Hail, $c!  I can tell by your demeanor that you've seen and done much in this world.  Yet I'm willing to wager you haven't seen a piece of armor like this.$B$BPerform a small favor for me and I'll be willing to trade it to you for an ordinary set of bracers.$B$BI'm in need of a sizeable sample of venom drawn from the spiders and scorpions that inhabit Silithus.  Bring this to me along with a few gold coins and I'll perform the exchange.",o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 기원의 팔보호구 1개와 함께 가져가야 합니다."}
+t[8917]={d="안녕하시오! 척 보아하니 세상 경험이 많은 $c|1이라는;라는; 걸 알겠군. 하지만, 당신도 이런 방어구를 본 적은 없을 거요.$B$B날 위해 작은 부탁 하나만 들어주면 기꺼이 이중에서 팔보호구를 내어주겠소이다.$B$B난 실리더스에 서식하고 있는 거미와 전갈에게서 채취한 실리시드 독 견본이 많이 필요하오. 독 견본과 약간의 돈을 내면 더 좋은 팔보호구와 바꾸어 주겠소.",o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 어둠추적자 팔보호구 1개와 함께 가져가야 합니다."}
+t[8918]={d="Hail, $c!  I can tell by your demeanor that you've seen and done much in this world.  Yet I'm willing to wager you haven't seen a piece of armor like this.$B$BPerform a small favor for me and I'll be willing to trade it to you for an ordinary set of bracers.$B$BI'm in need of a sizeable sample of venom drawn from the spiders and scorpions that inhabit Silithus.  Bring this to me along with a few gold coins and I'll perform the exchange.",o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 정령의 손목띠 1개와 함께 가져가야 합니다."}
+t[8919]={d="Hail, $c!  I can tell by your demeanor that you've seen and done much in this world.  Yet I'm willing to wager you haven't seen a piece of armor like this.$B$BPerform a small favor for me and I'll be willing to trade it to you for an ordinary set of bracers.$B$BI'm in need of a sizeable sample of venom drawn from the spiders and scorpions that inhabit Silithus.  Bring this to me along with a few gold coins and I'll perform the exchange.",o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 공포의안개 팔보호구 1개와 함께 가져가야 합니다."}
+t[892]={d="내 기록표를 꼼꼼히 확인해 봤는데 실수로 다른 곳에 보낸 짐은 없네. 모두 정확해! 가즈로에게 가서 안됐지만 물건이 중간에 사라진 것 같다고 전하게. 해적들이 물건을 가로채는 일이 종종 있거든.$B$B나도 더 이상 어떻게 해 줄 수가 없군. 참... 지하광산에서 그 앞으로 온 물건이 있으니까 짬이 날 때 여기로 와서 가져가라고 전해 줘.",o="톱니항에 있는 가즈로에게 가즈로의 장부를 돌려주어야 합니다."}
+t[8920]={d="Hail, $c!  I can tell by your demeanor that you've seen and done much in this world.  Yet I'm willing to wager you haven't seen a piece of armor like this.$B$BPerform a small favor for me and I'll be willing to trade it to you for an ordinary set of bracers.$B$BI'm in need of a sizeable sample of venom drawn from the spiders and scorpions that inhabit Silithus.  Bring this to me along with a few gold coins and I'll perform the exchange.",o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 용맹의 팔보호구 1개와 함께 가져가야 합니다."}
+t[8921]={d="아, 자네에겐 내가 최근 연구하고 있는... 4차원 유령 탐색기가 필요하겠군! 그런데 유감스럽게도 지금 일손은 달리고 자금은 바닥났다네.$B$B날 돕겠다고? 좋아! 우리가 맨 먼저 할 일은 바로 죽은 자들로부터 원소를 수집하는 장치를 만드는 거야! $N, 심령체 추출기 만드는 게 사실 그리 간단한 일이 아니라네.$B$B정교한 아케이나이트 변환기 하나와 상급 영원의 정수 약간, 그리고 돌비늘 오일이 필요해. 그리고 여과 장치를 만들 화산재도 필요하니 불타는 평원의 용암 지대로 가서 구해 오도록!",o="정교한 아케이나이트 변환기 1개, 상급 영원의 정수 4개, 돌비늘 오일 10개, 화산재 25개와 40골드를 가지고 가젯잔에 있는 먹스 마나스크램블러에게 돌아가십시오."}
+t[8922]={d="안시온 하몬... 아니 좀더 정확하게 말해서 그의 영혼과 대화할 수 있는 방법을 찾아야만 합니다!$B$B제가 초자연적 현상에 별난 흥미를 가지고 있는 기술자를 한 명 알고 있습니다. 그는 죽은 자와 얘기할 수 있는 기계를 만들 수 있다고 주장하고 있습니다!$B$B당신이 모은 피는 그에게 가져다 주기 위한 것이랍니다. 가젯잔으로 가서 그의 도움을 받는 대가로 그 피를 건네주십시오!",o="봉인된 혈액 용기를 타나<name> 사막의 가젯잔에 있는 먹스 마나스크램블러에게 가져가야 합니다."}
+t[89228]={o="아즈샤라 탈렌디스 초소에 있는 버던 클리프브루에게 줄 겨울오징어 10마리를 낚아야 합니다."}
+t[8923]={d="그런 일에도 개의치 않는다니 정말 용감한 자로군. 그게 아니라면 내가 준 방어구가 당신의 호기심을 자극한 건가? 날 계속 도와준다면 그 방어구 세트의 나머지 물건들도 줄 생각이오.$B$B당신이 모아온 독 견본은 내가 아는 기술자 먹스 마나스크램블러를 위한 것이었소. 그는 초자연적 현상에 관심이 많지. 최근에는 죽은 자와 대화할 수 있는 장치를 만들고 있더군. 내 마지막 바람은 안시온과 접촉하여 현재 나의 상황에 대한 정보를 얻는 것이오.",o="가젯잔에 있는 먹스 마나스크램블러에게 봉인된 독액 용기를 가져가야 합니다."}
+t[8924]={d="예술이야! 내가 봐도 정말 잘 만들었단 말이야. 그런데 미안하지만 우리가 필요한 언데드 유령들을 찾으려면 자네가 고생 좀 해야 할 것 같네.$B$B자네도 알다시피 기후가 다르면 죽은 자들의 영적인 성분도 달라지지. 실리더스의 고통받는 나이트 엘프, 여명의 설원의 명가의 원혼, 동부 역병지대의 유령과 밴시들이 각각 서로 다른 종류의 심령체를 제공할 것이네. 단, 이것들을 수집하려면 근처에 추출기를 설치하고 싸워야 한다는 걸 명심하도록!",o="언데드 가까이에 심령체 추출기를 설치하여 실리더스에서 불타버린 심령체를, 여명의 설원에서 얼어붙은 심령체를, 동부 역병지대에서 안정적인 심령체를 각각 12개씩 수집해야 합니다. 심령체 추출기와 함께 가지고 가젯잔에 있는 먹스 마나스크램블러에게 돌아가십시오."}
+t[8925]={d="다음 단계로 심령체를 늘 활성 상태로 유지하려면 안정적이고 휴대할 수 있는 에너지원을 찾아야 하네. 용암 군주 보크라는 막강한 정령이 하나 있는데 이 정령의 심장에는 끊임없이 열을 내뿜는 강력한 용암 핵이 들어있다는 소문이 있어!$B$B검은바위 산 남쪽에 있는 불타는 평원에서 그 정령을 찾을 수 있다고 하네. 용암 핵을 가지고 오게. 그러면 4차원 유령 탐색기를 작동시킬 충분한 에너지를 얻을 수 있을 걸세!",o="불타는 평원에서 용암 군주 보크를 찾아서 용암 핵을 구한 후 가젯잔에 있는 먹스 마나스크램블러에게 가져가야 합니다."}
+t[8926]={d="You kept your word and brought the device built by Mux.  I believe a reward is in order if I'm to keep you interested in saving my skin.  Bring me the belt and set of gloves that you wish to upgrade.  I promise the ones I give you in return will be far superior.",o="아이언포지에 있는 델리아나에게 자연의정수 허리띠 1개와 자연의정수 장갑 1개를 가져가야 합니다."}
+t[8927]={d="당신은 매우 신뢰할 수 있는 사람임을 입증했습니다, $N.  당신이 이 곤경에서 나를 도와주리라고 믿는 만큼 당신의 성과에 따라 당신에게 보상하는 것이 현명할 것입니다.$B$B이제 당신의 벨트와 장갑을 교환하겠습니다.  우리 둘 다 이것을 통해 본다면 나머지 조각을 당신이 사용할 수 있도록하겠습니다.",o="오그리마에 있는 모크바르에게 자연의정수 허리띠 하나와 자연의정수 장갑 한 짝을 가져가야 합니다."}
+t[8928]={d="그 용암 핵은 우리 장치에 충분한 에너지를 공급할 거야. 자, 이제 뜨거운 열기에 녹지 않고 그 힘을 전달할 수 있는 제어봉이 필요해!$B$B여명의 설원에서 온갖 별난 재료를 다 파는 임프를 만난 적이 있네. 방금 생각났는데 그 임프에게 우리 일에 딱 맞는 제어봉이 있었지. 어리석게도 그걸 안 사두었지 뭔가.$B$B그는 검은속삭임 협곡으로 가는 입구 옆 동굴 속에서 살고 있어. 살짝 들어가서 찾아보게!$B$B더도 덜도 말고 꼭 40골드에 사오도록. 전에 내게 제시했던 가격이니까.",o="여명의 설원 남부 검은속삭임 협곡 입구 옆에 있는 동굴 속에서 임프를 찾아야 합니다. 그에게서 악령의 제어봉을 구입한 후 가젯잔에 있는 먹스 마나스크램블러에게 돌아가십시오."}
+t[8929]={d="우리가 할 수 있는 일이라고는 고블린의 발명품을 시험하는 것밖에 없습니다. 안시온이 스트라솔름의 문을 통과하려 했다는 이유로 스트라솔름의 언데드 군대에 의해 살해되었다고 합니다.$B$B거기 있는 장치를 사용해서 안시온이 무엇을 알고 있었는지 조사해 봐 주시겠습니까?",o="스트라솔름 입구에서 4차원 유령 탐색기를 사용하여 안시온 하몬의 유령과 대화해야 합니다."}
+t[893]={d="거인의 들판 너머 남쪽 지역에 사는 서슬갈기일족 가시멧돼지 중에는 솜씨 좋은 대장장이가 없는 것으로 아는데, 최근 들어 꽤 괜찮은 무기들을 생산하기 시작했단 말이야. 가능하다면 그들의 무기를 몇 가지 살펴보고 그 기술을 배웠으면 좋겠소.$B$B호드에 충성을 바치고 싶다면 그들의 무기를 몇 개 구하여 내게 가져오시오. 서슬갈기일족 정찰꾼에게서 단검을, 점쟁이로부터 마법봉을, 그리고 광전사에게서는 방패를 구해오시오. 뭐, 그 정도면 충분할 것 같소!",o="불모의 땅, 타우라조 야영지에 있는 테터낵 스틸포지에게 서슬갈기일족의 기습용 단검, 불타는 마법봉, 그리고 전투용 방패를 가져가야 합니다."}
+t[8930]={d="좋아요, $N.  남은 것은 고블린의 발명품을 시험하는 것뿐입니다.  소문에 따르면 안시온은 스트라솔름의 성문으로 들어가려다 언데드 군단에게 살해당했습니다.$B$B 그곳에서 장치를 사용하여 죽은 자와 대화할 수 있는지 확인해보세요!",o="스트<name>름 입구에서 4차원 유령 탐색기를 사용하여 안시온 하몬의 유령과 대화하십시오."}
+t[8931]={d="약속한 대로 먹스가 만든 장치를 가지고 오셨군요. 당신이 저의 안전을 지키는 일에 계속 관심을 갖게 하려면 보상을 하는 것이 마땅하겠죠? 강화하고 싶은 허리띠와 장갑 1세트를 제게 가지고 오십시오.",o="아이언포지에 있는 델리아나에게 야수추적자 허리띠 1개와 야수추적자 장갑 1개를 가져가야 합니다."}
+t[8932]={d="You kept your word and brought the device built by Mux.  I believe a reward is in order if I'm to keep you interested in saving my skin.  Bring me an ordinary belt and a set of gloves that you wish to upgrade.",o="아이언포지에 있는 델리아나에게 원소술사 허리띠 1개와 원소술사 장갑 1개를 가져가야 합니다."}
+t[8933]={d="You kept your word and brought the device built by Mux.  I believe a reward is in order if I'm to keep you interested in saving my skin.  Bring me the belt and set of gauntlets that you wish to upgrade.  I promise the ones I give you in return will be far superior.",o="아이언포지에 있는 델리아나에게 성전사 허리띠 1개와 성전사 건틀릿 1개를 가져가야 합니다."}
+t[8934]={d="You kept your word and brought the device built by Mux.  I believe a reward is in order if I'm to keep you interested in saving my skin.  Bring me the belt and set of gloves that you wish to upgrade.  I promise the ones I give you in return will be far superior.",o="아이언포지에 있는 델리아나에게 기원의 허리띠 1개와 기원의 장갑 1개를 가져가야 합니다."}
+t[8935]={d="약속한 대로 먹스가 만든 장치를 가지고 오셨군요. 당신이 저의 안전을 지키는 일에 계속 관심을 갖게 하려면 보상을 하는 것이 마땅하겠죠? 강화하고 싶은 허리띠와 장갑 1세트를 제게 가지고 오십시오. 그러면 더 상위의 방어구로 바꿔 드리겠습니다.",o="아이언포지에 있는 델리아나에게 어둠추적자 허리띠 1개와 어둠추적자 장갑 1개를 가져가야 합니다."}
+t[8936]={d="약속한 대로 먹스가 만든 장치를 가지고 오셨군요. 당신이 저의 안전을 지키는 일에 계속 관심을 갖게 하려면 보상을 하는 것이 마땅하겠죠? 강화하고 싶은 허리띠와 장갑 1세트를 제게 가지고 오십시오. 그러면 더 상위의 방어구로 바꿔 드리겠습니다.",o="아이언포지에 있는 델리아나에게 공포의안개 허리띠 1개와 공포의안개 장갑 1개를 가져가야 합니다."}
+t[8937]={d="You kept your word and brought the device built by Mux.  I believe a reward is in order if I'm to keep you interested in saving my skin.  Bring me the belt and set of gauntlets that you wish to upgrade.  I promise the ones I give you in return will be far superior.",o="아이언포지에 있는 델리아나에게 용맹의 허리띠 1개와 용맹의 건틀릿 1개를 가져가야 합니다."}
+t[8938]={d="당신은 매우 신뢰할 수 있는 사람임을 입증했습니다, $N.  당신이 이 곤경에서 나를 도와주리라고 믿는 만큼 당신의 성과에 따라 당신에게 보상하는 것이 현명할 것입니다.$B$B이제 당신의 벨트와 장갑을 교환하겠습니다.  우리 둘 다 이것을 통해 본다면 나머지 조각을 당신이 사용할 수 있도록하겠습니다.",o="오그리마에 있는 모크바르에게 야수추적자 허리띠와 야수추적자 장갑을 가져가야 합니다."}
+t[8939]={d="당신은 매우 신뢰할 수 있는 사람임을 입증했습니다, $N.  당신이 이 곤경에서 나를 도와주리라고 믿는 만큼 당신의 성과에 따라 당신에게 보상하는 것이 현명할 것입니다.$B$B이제 당신의 벨트와 장갑을 교환하겠습니다.  우리 둘 다 이것을 통해 본다면 나머지 조각을 당신이 사용할 수 있도록하겠습니다.",o="오그리마에 있는 모크바르에게 원소술사 허리띠와 원소술사 장갑을 가져가야 합니다."}
+t[894]={d="투자개발회사가 여기서 북쪽 멀리, 그러니까 진흙늪에 있는 기름 발굴 현장의 남서쪽에 작은 연구 시설을 건설했어. 정확히 어떤 일을 하고 있는지는 잘 모르겠지만 '사모플랜지'라는 걸 가지고 실험을 하고 있다는 것만 알아냈지.$b$b그런데 대체 사모플랜지라는 게 뭔지 모르겠단 말이야. 누군가 구해다 주기만 해준다면 한번 조사해 보고 싶은데...$b$b제어장치 조작설명서를 한 부 구했으니까 사모플랜지를 어떻게 분리해내야 하는지 알 수 있을 거야.",o="투자개발회사 연구 시설의 제어장치로 접근해야 합니다."}
+t[8940]={d="당신은 매우 신뢰할 수 있는 사람임을 입증했습니다, $N.  당신이 이 곤경에서 나를 도와주리라고 믿는 만큼 당신의 성과에 따라 당신에게 보상하는 것이 현명할 것입니다.$B$B이제 당신의 벨트와 장갑을 교환하겠습니다.  우리 둘 다 이것을 통해 본다면 나머지 조각을 당신이 사용할 수 있도록하겠습니다.",o="오그리마에 있는 모크바르에게 기원의 허리띠와 기원의 장갑을 가져가야 합니다."}
+t[8941]={d="당신은 매우 신뢰할 수 있는 사람임을 입증했습니다, $N.  당신이 이 곤경에서 나를 도와주리라고 믿는 만큼 당신의 성과에 따라 당신에게 보상하는 것이 현명할 것입니다.$B$B이제 당신의 벨트와 장갑을 교환하겠습니다.  우리 둘 다 이것을 통해 본다면 나머지 조각을 당신이 사용할 수 있도록하겠습니다.",o="오그리마에 있는 모크바르에게 어둠추적자 허리띠와 어둠추적자 장갑을 가져가야 합니다."}
+t[8942]={d="당신은 매우 신뢰할 수 있는 사람임을 입증했습니다, $N.  당신이 이 곤경에서 나를 도와주리라고 믿는 만큼, 당신의 성과에 따라 당신에게 보상하는 것이 현명할 것입니다.$B$B이제 당신의 벨트와 건틀릿을 교환하겠습니다.  우리 둘 다 이것을 통해 본다면 나머지 조각을 당신이 사용할 수 있도록하겠습니다.",o="오그리마에 있는 모크바르에게 정령의 장식끈과 정령의 건틀릿을 가져가야 합니다."}
+t[8943]={d="당신은 매우 신뢰할 수 있는 사람임을 입증했습니다, $N.  당신이 이 곤경에서 나를 도와주리라고 믿는 만큼 당신의 성과에 따라 당신에게 보상하는 것이 현명할 것입니다.$B$B이제 당신의 벨트와 장갑을 교환하겠습니다.  우리 둘 다 이것을 통해 본다면 나머지 조각을 당신이 사용할 수 있도록하겠습니다.",o="오그리마에 있는 모크바르에게 공포의안개 허리띠와 공포의안개 장갑을 가져가야 합니다."}
+t[8944]={d="당신은 매우 신뢰할 수 있는 사람임을 입증했습니다, $N.  당신이 이 곤경에서 나를 도와주리라고 믿는 만큼, 당신의 성과에 따라 당신에게 보상하는 것이 현명할 것입니다.$B$B이제 당신의 벨트와 건틀릿을 교환하겠습니다.  우리 둘 다 이것을 통해 본다면 나머지 조각을 당신이 사용할 수 있도록하겠습니다.",o="오그리마에 있는 모크바르에게 용맹의 허리띠와 용맹의 건틀릿을 가져가야 합니다."}
+t[8945]={d="당신이 원하는 정보를 알려주겠소만 더 급한 문제가 있소이다.$B$B사랑하는 내 아내가 리븐데어의 언데드 놈들에게 잡혀갔소.$B$B난 내 아내가 은빛 여명회의 멍청한 십자군에 들어가는 것을 강력하게 반대했었소. 이제 와서 말해봤자 아무 소용 없는 얘기겠지만... 내가 하려던 일을 당신이 마무리해 주시기 바라오. 남작의 손아귀에서 이시다를 구해 주시오!",o="스트<name>름으로 가서 남작 리븐데어로부터 이시다 하몬을 구해야 합니다."}
+t[8946]={d="사랑하는 사람이 나를 구하려다가 죽은 것은 가장 잔인한 운명이다.  그러나 당신은 그와 대화할 수 있는 능력이 있다고 주장합니다.$B$B내가 건강하다는 증거로 이 로켓을 그에게 가져다주세요.  그는 이 세상에 머물지 말아야 합니다.  내 마음은 견딜 수 없을 것입니다.$B$B안녕히 가세요, $N.  나는 항상 당신에게 빚을 지고 있을 것입니다.",o="동부 역병지대에 있는 안시온 하몬에게 이시다의 펜던트를 가져가야 합니다."}
+t[8947]={d="We didn't realize the importance of Valthalak's medallion, so it was divided along with the rest of the spoils.  The first piece was taken by a dwarf named Theldren.  I tried to retrieve it from him and he beat me within an inch of my life.  You shall have to take the fragment by force.$B$BLast I heard of him, he'd become a gladiator for the Dark Iron dwarves.  Getting him to fight you is going to present a bit of a challenge, though.$B$BGather the following materials for me.  You're going to need them.",o="동부 역병지대에 있는 안시온 하몬에게 검은무쇠 주괴 3개, 마력 깃든 가죽 20개, 달빛 옷감 3개, 거친 경화 가죽 4개를 가져가야 합니다."}
+t[89470]={o="사리아의 자루를 탈렌디스 초소에 있는 사령관 트루송에게 가져가야 합니다."}
+t[8948]={d="Theldren is not one to willingly participate in a fair fight.  I've shaped this banner to display his family colors.$B$BWith some additional sorcery, this banner shall provoke him in a way he won't be able to resist.$B$BAn old acquaintance of mine named Falrin knows the exact procedure required.  He has a particular way of... aggravating people.  You shall find him at the library in Dire Maul.",o="혈투의 전장의 도서관에 있는 팔린 트리셰이퍼에게 미완성된 도전의 깃발을 가져가야 합니다."}
+t[8949]={d="네, 사실입니다. 난 그대가 원하는 그 마법에 능숙하답니다, $c|1이여;여;. 그러나 비록 내 오랜 친구가 그대를 보냈다고는 해도 난 아무에게나 호의를 베풀지 않습니다.$B$B우리와 이웃한 미개한 오우거들에 대해 내가 가지고 있는 감정은 증오와 멸시뿐입니다. 또한 그들뿐만 아니라 오모크의 추종자들을 왕 고르독의 추종자들만큼이나 증오합니다.$B$B그러니 그대가 그들을 해치워 주었으면 좋겠습니다. 최대한 많이! 놈들을 해치웠다는 증거로 그들이 목에 걸고 다니는 구슬을 내게 가져다주십시오. 이 일을 마치면 그대의 부탁에 대해 얘기를 시작할 수 있을 겁니다.",o="혈투의 전장이나 검은바위 첨탑의 오우거로부터 오우거 전투 목걸이 25개를 모은 후 도서관 안에 있는 팔린 트리셰이퍼에게 돌아가야 합니다."}
+t[895]={d="현상수배!$b$b히드리스호의 선장, 롱쇼어 남작$b$b남쪽바다 해적단의 함대를 이끌고 있는 길니아스 왕국의 롱쇼어 선장을 해적질 혐의로 현상수배하는 바이다. 신원 확인이 가능한 증거가 있어야 한다!$b$b-가즈로",o="롱쇼어 남작을 처치하고 그 증거로 그의 머리카락을 톱니항에 있는 가즈로에게 가져다주어야 합니다."}
+t[8950]={d="I can place the enchantment you require on the banner quite easily, $N.  Unfortunately I don't have the materials I need as it is very rarely that someone asks for this sort of charm.$B$BI will require the essence of one of the Eldreth ghosts that haunt these halls, a handful of Scholomance dark runes and some large brilliant shards.  Bring me these reagents and I shall perform this task for you.",o="혈투의 전장 안 도서관에 있는 팔린 트리셰이퍼에게 다음 재료를 가져가야 합니다: 도깨비 정수 1개, 암흑의 룬 4개, 눈부<name> 큰 결정 8개"}
+t[8951]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the medallion back together.  Return to Deliana and tell her that Bodley is her only hope for finding the remaining pieces.  Speak to her about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="자연의정수 장화, 자연의정수 킬트, 자연의정수 어깨갑옷을 가지고 아이언포지에 있는 델리아나에게 돌아가야 합니다."}
+t[8952]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the medallion back together.  Return to Deliana and tell her that Bodley is her only hope for finding the remaining pieces.  Speak to her about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="야수추적자 장화, 야수추적자 바지, 야수추적자 어깨보호대를 가지고 아이언포지에 있는 델리아나에게 돌아가야 합니다."}
+t[8953]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the medallion back together.  Return to Deliana and tell her that Bodley is her only hope for finding the remaining pieces.  Speak to her about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="원소술사 장화, 원소술사 다리보호구, 원소술사 어깨보호대를 가지고 아이언포지에 있는 델리아나에게 돌아가야 합니다."}
+t[8954]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the medallion back together.  Return to Deliana and tell her that Bodley is her only hope for finding the remaining pieces.  Speak to her about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="성전사 장화, 성전사 다리갑옷, 성전사 어깨갑옷을 가지고 아이언포지에 있는 델리아나에게 돌아가야 합니다."}
+t[8955]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the medallion back together.  Return to Deliana and tell her that Bodley is her only hope for finding the remaining pieces.  Speak to her about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="경건한 샌들, 경건한 치마, 경건한 맨틀 세트를 가지고 아이언포지에 있는 델리아나에게 돌아가십시오."}
+t[8956]={d="이 아뮬렛에는 군주 발타라크의 영혼이 담겨 있었소. 탐욕에 눈이 먼 우리는 어리석게도 우리를 기다리고 있는 저주에 대해 전혀 알지 못한 채 이 아뮬렛을 세 조각으로 나누었지.$B$B발타라크의 저주를 막을 수 있는 유일한 방법은 아뮬렛을 하나로 다시 합치는 것이오. 델리아나에게 돌아가서 보들리만이 나머지 조각을 찾을 수 있는 유일한 희망이라고 전하시오. 그리고 당신에게 필요한 보상이 있으면 그것도 함께 얘기하도록 하시오.$B$B아, 이제는 평화롭게 잠들 수 있었으면... 당신에게 행운이 끊이지 않기를 바라오. 아마도 운이 많이 따라야 할 것이오!",o="어둠추적자 장화, 어둠추적자 바지, 어둠추적자 어깨갑옷을 가지고 아이언포지에 있는 델리아나에게 돌아가야 합니다."}
+t[8957]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the amulet back together.  Return to Mokvar and tell him that Bodley is his only hope for finding the remaining pieces.  Speak to him about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="정령의 장화, 정령의 킬트, 정령의 어깨갑옷을 가지고 오그리마에 있는 모크바르에게 돌아가십시오."}
+t[8958]={d="이 아뮬렛에는 군주 발타라크의 영혼이 담겨 있었소. 탐욕에 눈이 먼 우리는 어리석게도 우리를 기다리고 있는 저주에 대해 전혀 알지 못한 채 이 아뮬렛을 세 조각으로 나누었지.$B$B발타라크의 저주를 막을 수 있는 유일한 방법은 아뮬렛을 하나로 다시 합치는 것이오. 델리아나에게 돌아가서 보들리만이 나머지 조각을 찾을 수 있는 유일한 희망이라고 전하시오. 그리고 당신에게 필요한 보상이 있으면 그것도 함께 얘기하도록 하시오.$B$B아, 이제는 평화롭게 잠들 수 있었으면... 당신에게 행운이 끊이지 않기를 바라오. 아마도 운이 많이 따라야 할 것이오!",o="공포의안개 신발, 공포의안개 다리보호구, 공포의안개 어깨보호대를 가지고 아이언포지에 있는 델리아나에게 돌아가야 합니다."}
+t[8959]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the medallion back together.  Return to Deliana and tell her that Bodley is her only hope for finding the remaining pieces.  Speak to her about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="용맹의 장화, 용맹의 다리갑옷, 용맹의 어깨갑옷을 가지고 아이언포지에 있는 델리아나에게 돌아가야 합니다."}
+t[896]={d="톱니항처럼 분주한 항구의 부두주임을 맡다 보니 항상 난 정보의 흐름을 죄다 파악하고 있지. 나는 이곳과 무법항 간의 모든 상품 거래와 돈의 흐름에 정통하다네.$b$b최근 수집한 정보에 의하면 진흙늪 북동쪽에 있는 투자개발회사의 돌무더기 광산에서 한 광부가 자네의 주먹 크기만한 에메랄드를 발견했다더군. 내가 그런 물건에 관심을 보일 만한 구매자를 좀 알고 있는데... 자네가 그 에메랄드를 찾아오면 그걸 팔아 이익을 50 대 50으로 나누어 가지는게 어떻겠나?",o="톱니항에 있는 부두주임 디지위그가 투자개발회사 감독이나 투자개발회사 집행자로부터 고양이눈 에메랄드를 가져다 달라고 부탁했습니다."}
+t[8960]={d="So we need to recover the rest of the medallion?  Finding Bodley's going to be a bit of a headache.  He went back to Blackrock Mountain to attempt to re-enter Blackrock Spire and never came back.$B$BI'd suggest taking the goblin's ghost revealing device with you, as I fear the worst might have happened.",o="검은바위 산으로 가 검은바위 첨탑 근처에서 4차원 유령 탐색기를 사용하여 보들리를 찾아야 합니다."}
+t[8961]={d="In order to summon Lord Valthalak we're first going to need to gather the other two-thirds of the amulet. To do that we need to get a brazier and some special coals to burn in it.$B$BThere are three nobles of fire, Lord Incedius in Blackrock Depths, Pyroguard Emberseer in Blackrock Spire and The Duke of Cynders in Silithus, with what we need. Collect from each a piece of their remains, and then return to me with a Hallowed Brazier, which can be purchased from the Argent Dawn if you are honored by them.",o="인센디우스의 발연석, 불꽃 군주의 불꽃, 엠버시어의 불씨를 얻은 후, 성스러운 화로를 함께 가지고 검은바위 산 안에 있는 보들리에게 돌아가야 합니다."}
+t[8962]={d="$C, 잘 들어.  화로와 화로에 불을 붙일 수 있는 수단이 있으므로 화로를 채울 다른 구성 요소가 여전히 필요합니다.  죽은 내 전 동료의 정신을 유인할 수 있을 만큼 강력한 초점을 제공할 무언가.$B$B또는 우리의 가장 뛰어난 드루이드인 그레이후프는 세나리온 의회에 친한 친구가 많았으며 그중 일부는 실리시드에게 넘어갔습니다.  실리더스 남동쪽에 있는 하이브레갈 주변에 서식하는 실리시드에게서 드루이드 유물을 회수해 주셔야 합니다.",o="드루이드의 유골을 구한 후 검은바위 산에 있는 보들리에게 가져가야 합니다."}
+t[8963]={d="$C, listen closely. Now that we have the brazier, and the means to light it, we still need another component to suffuse it with; something that will provide a focus strong enough to entice the spirit of my deceased, former comrade.$B$BIsalien, our priestess, grew up in Winterspring at Starbreeze Village. I need you to gather a Starbreeze Village Relic from the Frostmaul giants of Frostwhisper Gorge in southern Winterspring, who are known for raiding to the north from time to time.",o="별바람 마을 유물을 구해서 검은바위 산에 있는 보들리에게 돌아가야 합니다."}
+t[8964]={d="$C, listen closely. Now that we have the brazier, and the means to light it, we still need another component to suffuse it with; something that will provide a focus strong enough to summon the remains of my deceased, former comrades.$B$BThe siblings, Jarien and Sothos, were believers in the way of the Scarlet Crusade. They aspired to knighthood within that vile organization. Go to Tyr's Hand in Eastern Plaguelands and retrieve a Brilliant Sword of Zealotry from the praetorians there.",o="번쩍이는 열광의 검을 얻은 후 검은바위 산에 있는 보들리에게 돌아가야 합니다."}
+t[8965]={d="$C, listen closely. Now that we have the brazier, and the means to light it, we still need another component to suffuse it with; something that will provide a focus strong enough to entice the spirit of my deceased, former comrade.$B$BAn ogre necromancer that traveled with us, Kormok, delighted in summoning forth the souls of the banished dead of Purgation Isle, off the south coast of the Hillsbrad Foothills. Go there and retrieve some Soul Ashes of the Banished from their remains.",o="추방된 자의 영혼재를 구한 후 검은바위 산에 있는 보들리에게 돌아가야 합니다."}
+t[8966]={d="My friend, Mor Grayhoof, was the first to fall victim to possession of a piece of Lord Valthalak's amulet, and the corrupting spirit fragment that it contains. After stealing Valthalak's spellbook and amulet, we fled for our lives from the upper portion of Blackrock Spire. Along the way, Mor fell into the lower portion of the spire.$B$BLater, we discovered that he survived the fall, only to be captured and tortured by War Master Voone. A few spectral assassins snuck in and slew him right in front of Voone.",o="부름의 화로를 사용하여 모르 그레이후프의 영혼을 소환한 후 처치하십시오. 군주 발타라크의 아뮬렛 왼쪽 조각과 부름의 화로를 가지고 검은바위 산 안에 있는 보들리에게 돌아가야 합니다."}
+t[8967]={d="It became known to us in later days, as we were doing what we could ourselves to survive, that Isalien, a night elf priestess of our company, had gone to the night elvic ancestral city, now known as Dire Maul. From what we gathered, she went there both for personal reasons and also to unlock the secrets of the piece of the amulet that she had in her possession.$B$BShe didn't quite make it, though. Word got back to us that she was ambushed at the Shrine of Eldretharr by Alzzin the Wildshaper and his forces.",o="부름의 화로를 사용하여 이살리엔의 영혼을 소환한 후 처치하십시오. 군주 발타라크의 아뮬렛 왼쪽 조각과 부름의 화로를 가지고 검은바위 산 안에 있는 보들리에게 돌아가야 합니다."}
+t[8968]={d="The siblings, Jarien and Sothos, decided to join the Scarlet Crusade upon the disbanding of our mercenary company. They took the Left Piece of Lord Valthalak's Amulet with them. Good riddance, I say, but we need that piece back.$B$BFrom what we could gather, they were actually slain by Grand Crusader Dathrohan himself for failing the initiation rites inside his chamber in the Scarlet Bastion.$B$BIn any case, we... meaning you, are still going to need to retrieve that piece of the amulet.",o="부름의 화로를 사용하여 자리엔과 소노스의 영혼을 소환한 후 처치하십시오. 군주 발타라크의 아뮬렛 왼쪽 조각과 부름의 화로를 가지고 검은바위 산 안에 있는 보들리에게 돌아가야 합니다."}
+t[8969]={d="Now we have what we need, so it's time to discuss who it is that you'll be summoning.$B$BKormok was ok for an ogre, right up until he turned to necromancy. After that, things got creepy for just about everyone in the outfit. It was no surprise then when he took his piece of the amulet and returned to his new home, Scholomance.$B$BBut even there, or perhaps especially there, he was not safe from the spectral assassins. They slew him right in front of his master, Ras Frostwhisper.",o="부름의 화로를 사용하여 코르모크의 영혼을 소환한 후 처치하십시오. 군주 발타라크의 아뮬렛 왼쪽 조각과 부름의 화로를 가지고 검은바위 산 안에 있는 보들리에게 돌아가야 합니다."}
+t[897]={d="벌레같이 생긴 이 이상한 생명체는 자연계의 생물이 아닌 것으로 보이며 불모의 땅의 생태계에 속하지 않습니다.",o="조른 스카이시어에게 여왕 실리시드의 머리를 가져다주어야 합니다."}
+t[8970]={d="내가 말했듯이, $c, 살아 있는 동안 나는 점술가가 되는 것에 시시덕거렸습니다.  그러나 실제로는 상상만큼 많은 이익이 없었습니다. 대부분 위험하고 시약이 희귀하고 비싸기 때문입니다.  하지만 부적의 마지막 조각과 함께 전 동료의 영혼을 정확히 찾아낼 수 있을 만큼 충분히 알고 있습니다.$B$B여기가 당신이 들어오는 곳입니다, $N.  먼지진흙 습지대 해안에 있는 알카즈 섬으로 가서 그곳에 사는 스트라샤즈 나가에게서 블러드켈프를 모아오세요.",o="붉은물풀 20개를 모은 후 검은바위 산에 있는 보들리에게 돌아가야 합니다."}
+t[8977]={d="자네와 함께할 수 있어서 정말 좋았다고, $c 친구. 자, 여기 완성된 물건일세.$B$B자네가 하려는 일에 도움이 됐으면 좋겠군. 그리고 괜찮다면 소문을 좀 내줄 수 있을까? 손님이 더 많이 와서 이곳이 시끌벅적한 것이 좋을 거 같거든!",o="아이언포지에 있는 델리아나에게 4차원 유령 탐색기를 가져가야 합니다."}
+t[8978]={d="It's been great working with you, $N.  Here is the finished product.$B$BI hope it helps you in your current endeavors.  And hey, if you don't mind, help spread the word.  I wouldn't mind having more customers!",o="4차원 유령 탐색기를 가지고 오그리마에 있는 모크바르에게 돌아가십시오."}
+t[8979]={d="이런 사태가 벌어진 원인을 알 것 같아. 자네도 최근 바람에 실려 흐르는 새로운 향기를 맡아봤겠지. 혹시 용수로의 악취일까? 아니면 새로운 향수라도 유행하는 건가?$B$B그도 아니면 더러운 연금술로 우리의 사고력이 흐려지는 건 아닐까 하는 생각이 드는군.$B$B확실히 알 수 있는 방법은 하나뿐일세. 내 친구 연금술사 진게에게 은은한 향수와 매혹적인 향수를 한 병씩 가져가게. 왕립 연금술 학회에서 진실을 밝혀줄 거야.$B$B돌아오면 향수 구입 비용은 갚아주겠어.",o="언더시티 연금술 실험실에 있는 연금술사 진게에게 은은한 향수와 매혹적인 향수를 한 병씩 가져가야 합니다."}
+t[898]={d="아! 드디어 날 구하러 왔군!$B$B저 수많은 경비병들을 따돌릴 수 있는 자는 없을 줄 알았소. 테라모어에서 온 저 광신도들은 정말 미치광이들이오. 우리 배를 침몰시키고 유일한 생존자인 나를 이곳에 가뒀지. 나를 얼라이언스를 위협하는 적으로 취급하면서 말이오.$B$B톱니항과 무법항 간에 밀주를 실어 나르는 배의 선원일 뿐인 내가 얼라이언스에 위협이 된다고? 말도 안 되는 소리...$B$B쓸데 없는 말을 너무 많이 한 것 같군. 톱니항으로 돌아가도록 도와주시오. 준비가 되면 함께 빠져나갑시다.",o="길사레즈 파이어바우를 톱니항에 있는 브라이트썬 선장에게 데려가야 합니다."}
+t[8980]={d="This is unexpected. It looks like Fenstad might be on to something after all. I found traces of substances used in mind control potions.$b$bIt isn't unheard of for perfumes to have some of this, but a few of the ingredients I detected... This is serious alchemy, along the abilities of a member of the Royal Apothecary Society.",o="언더시티 은행 밖에 있는 펜스타드 아가일에게 돌아가십시오."}
+t[8982]={d="어떤 자가 그런 물건을 공급하는지 찾아내야 해. 전에 연금술사 카트리나가 가방에 향수병을 감추는 걸 보았네. 그녀에게 물어보니 여관주인 노먼에게서 샀다더군.",o="언더시티의 여관주인 노먼과 대화하십시오."}
+t[8983]={d="Something's wrong with my product? Well, I've never seen so many people wanting something so badly.$b$bI bought my supply from a merchant named Mara Rennick. She's new in town.$b$bShe mentioned she had some goods she had to deliver to the tailor in the Mage Quarter.",o="언더시티 마법 지구에 있는 재봉 용품점으로 가서 마라 레닉과 대화해야 합니다."}
+t[8984]={d="Look, the actions of a rogue apothecary are not my concern. If he's undermining our efforts, then let me be the first to point you in the right direction$b$bIf he's innocent, then he's got nothing to hide, right?$b$bI purchased the goods from Apothecary Staffron Lerent. He's working in a secluded area past Ravenholdt Manor in the hills over Hillsbrad. To be honest with you, I thought he was a little odd.",o="라벤홀트 장원을 지나 힐스브래드 산기슭에 있는 스태프론 리런트를 찾아가야 합니다."}
+t[8985]={d="$C, listen closely. Now that we have the location of the last amulet piece, we still need another component to suffuse the brazier with; something that will provide a focus strong enough to entice the spirit of my deceased, former comrade.$B$BIsalien, our priestess, grew up in Winterspring at Starbreeze Village. I need you to gather a Starbreeze Village Relic from the Frostmaul giants of Frostwhisper Gorge in southern Winterspring, who are known for raiding to the north from time to time.",o="별바람 마을 유물을 구한 후 검은바위 산에 있는 보들리에게 가져가야 합니다."}
+t[8986]={d="$C, 잘 들어.  이제 마지막 부적 조각의 위치를 ​​찾았으므로 화로를 채울 다른 구성 요소가 여전히 필요합니다.  죽은 내 전 동료의 정신을 유인할 수 있을 만큼 강력한 초점을 제공할 무언가.$B$B또는 우리의 가장 뛰어난 드루이드인 그레이후프는 세나리온 의회에 친한 친구가 많았으며 그중 일부는 실리시드에게 넘어갔습니다.  실리더스 남동쪽에 있는 하이브레갈 주변에 서식하는 실리시드에게서 드루이드 유물을 회수해 주셔야 합니다.",o="드루이드의 유골을 구한 후 검은바위 산에 있는 보들리에게 가져가야 합니다."}
+t[8987]={d="$C, listen closely. Now that we have the location of the last amulet piece, we still need another component to suffuse the brazier with; something that will provide a focus strong enough to summon the remains of my deceased, former comrades.$B$BThe siblings, Jarien and Sothos, were believers in the way of the Scarlet Crusade. They aspired to knighthood within that vile organization. Go to Tyr's Hand in Eastern Plaguelands and retrieve a Brilliant Sword of Zealotry from the praetorians there.",o="번쩍이는 열광의 검을 구해 검은바위 산에 있는 보들리에게 가져가야 합니다."}
+t[8988]={d="$C, listen closely. Now that we have the location of the last amulet piece, we still need another component to suffuse the brazier with; something that will provide a focus strong enough to entice the spirit of my deceased, former comrade.$B$BAn ogre necromancer that traveled with us, Kormok, delighted in summoning forth the souls of the banished dead of Purgation Isle, off the south coast of the Hillsbrad Foothills. Go there and retrieve some Soul Ashes of the Banished from their remains.",o="추방된 자의 영혼재를 구한 후 검은바위 산에 있는 보들리에게 돌아가야 합니다."}
+t[8989]={d="My friend, Mor Grayhoof, was the first to fall victim to possession of a piece of Lord Valthalak's amulet, and the corrupting spirit fragment that it contains. After stealing Valthalak's spellbook and amulet, we fled for our lives from the upper portion of Blackrock Spire. Along the way, Mor fell into the lower portion of the spire.$B$BLater, we discovered that he survived the fall, only to be captured and tortured by War Master Voone. A few spectral assassins snuck in and slew him right in front of Voone.",o="부름의 화로를 사용하여 모그 그레이후프의 영혼을 소환한 후 처치하십시오. 완성된 군주 발타라크의 아뮬렛과 부름의 화로를 가지고 검은바위 산에 있는 보들리에게 돌아가야 합니다."}
+t[899]={d="당신이 이 고통스러운 마음을 이해할지 모르겠지만, 이건 알아두시오. 난 매일 이곳에서 해가 뜰 때부터 질 때까지 야수들을 찾아 헤매고 있소.$B$B지금까지 가시멧돼지들을 만나는 족족 처치했지만 그래도 성이 차지 않는구려. 차라리 크로스로드로 오지 말고 타우라조로 가야 했는데 후회 막심이오.$B$B당신이 나를 좀 도와주시오. 놈들을 가능한 많이 처치해 주시오. 그리고 그 어금니를 가지고 와 용맹스러운 사냥을 함께 축하했으면 하오.",o="크로스로드에 있는 만크릭에게 뾰족털 가시멧돼지 어금니 60개를 가져가야 합니다."}
+t[8990]={d="It became known to us in later days, as we were doing what we could ourselves to survive, that Isalien, a night elf priestess of our company, had gone to the night elvic ancestral city, now known as Dire Maul. From what we gathered, she went there both for personal reasons and also to unlock the secrets of the piece of the amulet that she had in her possession.$B$BShe didn't quite make it, though. Word got back to us that she was ambushed at the Shrine of Eldretharr by Alzzin the Wildshaper and his forces.",o="부름의 화로를 사용하여 이살리엔의 영혼을 소환한 후 처치하십시오. 완성된 군주 발타라크의 아뮬렛과 부름의 화로를 가지고 검은바위 산에 있는 보들리에게 돌아가야 합니다."}
+t[8991]={d="The siblings, Jarien and Sothos, decided to join the Scarlet Crusade upon the disbanding of our mercenary company. They took the Right Piece of Lord Valthalak's Amulet with them. Good riddance, I say, but we need that piece back.$B$BFrom what we could gather, they were actually slain by Grand Crusader Dathrohan himself for failing the initiation rites inside his chamber in the Scarlet Bastion.$B$BIn any case, we... meaning you, are still going to need to retrieve that piece of the amulet.",o="부름의 화로를 사용하여 자리엔과 소노스의 영혼을 소환한 후 처치하십시오. 완성된 군주 발타라크의 아뮬렛과 부름의 화로를 가지고 검은바위 산 안에 있는 보들리에게 돌아가야 합니다."}
+t[8992]={d="Now we have what we need, so it's time to discuss who it is that you'll be summoning next.$B$BKormok was ok for an ogre, right up until he turned to necromancy. After that, things got creepy for just about everyone in the outfit. It was no surprise then when he took his piece of the amulet and returned to his new home, Scholomance.$B$BBut even there, or perhaps especially there, he was not safe from the spectral assassins. They slew him right in front of his master, Ras Frostwhisper.",o="부름의 화로를 사용하여 코르모크의 영혼을 소환한 후 처치하십시오. 완성된 군주 발타라크의 아뮬렛과 부름의 화로를 가지고 검은바위 산 안에 있는 보들리에게 돌아가야 합니다."}
+t[8994]={d="거의 다 왔습니다, $c.  이제 화로를 조정하고 발타라크 경을 부르도록 손짓할 수 있도록 몇 가지 부품을 더 회수하는 일만 남았습니다.$B$B먼저 검은바위 첨탑으로 가서 그 안의 오크를 처치해 달라고 부탁해야 합니다.  그들은 내가 필요로 하는 미량 금속이 포함된 팔 보호구를 착용하고 있기 때문에 적절한 양을 추출하려면 몇 개 이상이 필요할 것입니다.  그런 다음 주입 과정을 완료하려면 최고의 힘의 영약을 가져와야 합니다.$B$B행운을 빌어요, $N!",o="검은바위 팔보호구 40개와 강력한 마력의 영약을 구한 후, 검은바위 산에 있는 보들리에게 돌아가야 합니다."}
+t[8995]={d="All is now ready, $N.$B$BWhen alive, Lord Valthalak used to inhabit what is now The Beast's chamber. Go there and use the Brazier of Beckoning to summon forth Lord Valthalak. It will reincorporate him, so he'll have to be killed again. I'd take care of The Beast first, and be sure take enough friends along to survive the upper portion of Blackrock Spire.$B$BOnce you've dispatched Valthalak, use the amulet on his corpse. With his spirit reunified, he'll likely want his amulet back, as well.$B$BGood luck!",o="부름의 화로를 사용하여 군주 발타라크를 소환하십시오. 군주 발타라크를 해치우고 그의 시체에 군주 발타라크의 아뮬렛을 사용한 후, 군주 발타라크의 영혼에게 군주 발타라크의 아뮬렛을 돌려줘야 합니다."}
+t[8996]={d="이번에는 당신의 무례함을 무시하겠습니다, $c, 당신은 오늘 고귀한 일을 했습니다.  나머지 훔친 영혼을 나에게 돌려준다.  $r, 당신의 명백히 나약한 본성에도 불구하고, 당신은 나에게서 훔친 자들이 하지 않았고 아마도 결코 할 수 없었던 일에 용기를 보여주었습니다!$B$B내가 마음을 바꾸고 당신이 서 있는 곳에서 당신을 죽이기 전에 그들에게 돌아가십시오.  돌아가서 그들이 안전하다고 전해주세요... 당분간은요.",o="검은바위 산 안에 있는 보들리에게 돌아가서 부름의 화로를 돌려줘야 합니다."}
+t[8997]={d="I suppose that this is goodbye then, my friend. But, I'll always be here if you want to come back and talk with me from time to time. Probably while you're loitering around waiting for your buddies to join you for a raid on Blackrock Spire.$B$BGo, before I start to cry. Go back to Deliana in Ironforge and tell her what's happened.",o="아이언포지의 왕좌에 있는 델리아나와 대화해야 합니다."}
+t[8998]={d="그럼 이만 안녕인 것 같군, 친구.  하지만 가끔 돌아와서 이야기를 나누고 싶다면 항상 여기 있을게요.  검은바위 첨탑 습격에 동료들이 합류하기를 기다리며 어슬렁거리고 있을 겁니다.$B$B내가 울기 전에 가세요.  오그리마에 있는 모크바르에게 돌아가 무슨 일이 일어났는지 말하십시오.",o="오그리마 지혜의 골짜기의 그롬마쉬 요새로 가서 모크바르와 대화하십시오."}
+t[8999]={d="That's an amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved. Now maybe I'll be able to sleep at night with both eyes shut.$B$BAs to your reward, I believe I have a few things that you'll really enjoy.",o="델리아나에게 자연의정수 두건과 자연의정수 조끼를 주십시오."}
+t[9]={d="여기 이 꼴을 한번 보세요! 이 땅은 선량한 농사꾼들이 살던 곳이었는데 그 빌어먹을 도적 놈들이 농사꾼들을 모두 쫓아 버렸어요. 그러나 저까지 내쫓진 못했죠! 그런데 저기 허수아비골렘 보초들이 내 밭을 차지해 버린 것 같아요.$b$b괜찮으시면 당신이 가서 놈들을 20마리만 처치해 주지 않으시겠어요? 놈들을 처치하고 돌아오시면 대가를 지급해 드리겠습니다. 우선 제 밭에 있는 놈들부터 처치한 후에 다른 밭에 있는 놈들을 처치하시면 될 겁니다.",o="농부 살딘이 허수아비골렘 보초 20마리를 처치해 달라고 부탁했습니다."}
+t[90]={d="늑대 양념 케밥은 이곳에서 가장 인기 있는 요리 중 하나지요! 손님께서 원하시면 요리해 드릴 수도 있지만 우선 재료가 있어야겠지요? 늑대 살코기 10점과 스톰윈드 향초를 구해 오셨으면 합니다. 이 마을의 숲엔 늑대가 많이 살고 있으니 살코기는 쉽게 구할 수 있을 겁니다. 아, 향초는 스톰윈드 대운하 향기로운 화원에 있는 펠리시아 검프를 찾아가 보세요.",o="늑대 살코기 10점을 모아 다크샤이어의 주방장 그루얼에게 가야 합니다."}
+t[900]={d="현재 세 개의 제어 밸브가 열려 있습니다. 제어판의 눈금을 살펴본 결과 제어 밸브를 모두 잠가야 제어장치를 끌 수 있을 것 같습니다.",o="연료 제어 밸브, 압력 조절 밸브, 주제어 밸브를 잠근 다음 제어장치로 돌아가십시오."}
+t[9000]={d="That's an amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved. Now maybe I'll be able to sleep at night with both eyes shut.$B$BAs to your reward, I believe I have a few things that you'll really enjoy.",o="델리아나에게 야수추적자 모자와 야수추적자 튜닉을 주십시오."}
+t[9001]={d="That's an amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved. Now maybe I'll be able to sleep at night with both eyes shut.$B$BAs to your reward, I believe I have a few things that you'll really enjoy.",o="델리아나에게 원소술사 관과 원소술사 로브를 주십시오."}
+t[9002]={d="That's an amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved. Now maybe I'll be able to sleep at night with both eyes shut.$B$BAs to your reward, I believe I have a few things that you'll really enjoy.",o="델리아나에게 성전사 투구와 성전사 흉갑을 주십시오."}
+t[9003]={d="That's an amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved. Now maybe I'll be able to sleep at night with both eyes shut.$B$BAs to your reward, I believe I have a few things that you'll really enjoy.",o="델리아나에게 기원의 관과 기원의 로브를 주십시오."}
+t[9004]={d="That's an amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved. Now maybe I'll be able to sleep at night with both eyes shut.$B$BAs to your reward, I believe I have a few things that you'll really enjoy.",o="델리아나에게 어둠추적자 모자와 어둠추적자 튜닉을 주십시오."}
+t[9005]={d="That's an amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved. Now maybe I'll be able to sleep at night with both eyes shut.$B$BAs to your reward, I believe I have a few things that you'll really enjoy.",o="델리아나에게 공포의안개 복면과 공포의안개 로브를 주십시오."}
+t[9006]={d="That's an amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved. Now maybe I'll be able to sleep at night with both eyes shut.$B$BAs to your reward, I believe I have a few things that you'll really enjoy.",o="델리아나에게 용맹의 투구와 용맹의 흉갑을 주십시오."}
+t[9007]={d="A truly amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved, I can assure you. Through your efforts we are delivered from the mistakes of our past.$B$BAs to your reward, I believe I have a few things that you have definitely earned and will truly enjoy.",o="모크바르에게 자연의정수 두건과 자연의정수 조끼를 주어야 합니다."}
+t[9008]={d="A truly amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved, I can assure you. Through your efforts we are delivered from the mistakes of our past.$B$BAs to your reward, I believe I have a few things that you have definitely earned and will truly enjoy.",o="모크바르에게 야수추적자 모자와 야수추적자 튜닉을 주어야 합니다."}
+t[9009]={d="A truly amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved, I can assure you. Through your efforts we are delivered from the mistakes of our past.$B$BAs to your reward, I believe I have a few things that you have definitely earned and will truly enjoy.",o="모크바르에게 기원의 관과 기원의 로브를 주어야 합니다."}
+t[901]={d="제어장치가 완전히 꺼졌으므로 제어판을 연 다음 사모플랜지를 꺼낼 수 있습니다. 이제 다른 것은 필요 없고 열쇠만 구하면 됩니다.",o="땜장이 스니글즈에게서 제어장치 열쇠를 구해야 합니다."}
+t[9010]={d="A truly amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved, I can assure you. Through your efforts we are delivered from the mistakes of our past.$B$BAs to your reward, I believe I have a few things that you have definitely earned and will truly enjoy.",o="모크바르에게 어둠추적자 모자와 어둠추적자 튜닉을 주어야 합니다."}
+t[9011]={d="A truly amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved, I can assure you. Through your efforts we are delivered from the mistakes of our past.$B$BAs to your reward, I believe I have a few things that you have definitely earned and will truly enjoy.",o="모크바르에게 정령의 코이프와 정령의 조끼를 주어야 합니다."}
+t[9012]={d="A truly amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved, I can assure you. Through your efforts we are delivered from the mistakes of our past.$B$BAs to your reward, I believe I have a few things that you have definitely earned and will truly enjoy.",o="모크바르에게 공포의안개 복면과 공포의안개 로브를 주어야 합니다."}
+t[9013]={d="A truly amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved, I can assure you. Through your efforts we are delivered from the mistakes of our past.$B$BAs to your reward, I believe I have a few things that you have definitely earned and will truly enjoy.",o="모크바르에게 용맹의 투구와 용맹의 흉갑을 주어야 합니다."}
+t[9014]={d="A truly amazing story, $N! You have my thanks, and the heartfelt gratitude of all who were involved, I can assure you. Through your efforts we are delivered from the mistakes of our past.$B$BAs to your reward, I believe I have a few things that you have definitely earned and will truly enjoy.",o="모크바르에게 원소술사 관과 원소술사 로브를 주어야 합니다."}
+t[9015]={d="자, 잘 들으세요. 깃발이 제대로 기능을 발휘하게 하려면 검은바위 나락의 법의 심판장에 들어가야 합니다. 대법관 그림스톤이 그대에게 선고를 내리도록 하고 깃발을 도전의 표시로 땅에 단단히 고정하십시오.$B$B그대의 희생자가 될 대상은 자신을 억제하지 못하고 그대와 싸우고 싶은 욕망으로 가득 차 싸움에 뛰어들 것입니다. 원하는 목적을 이룬 후에는 안시온에게 돌아가도록 하십시오. 그럼 엘룬의 축복이 함께하기를.",o="검은바위 나락의 법의 심판장으로 가서 대법관 그림스톤에 의해 선고받은대로 한가운데에 도전의 깃발을 설치해야 합니다. 텔드렌<name> 그의 검투사들을 해치운 후 군주 발타라크의 첫 번째 아뮬렛 조각을 가지고 동부 역병지대에 있는 안시온 하몬에게 돌아가야 합니다."}
+t[9016]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the amulet back together.  Return to Mokvar and tell him that Bodley is his only hope for finding the remaining pieces.  Speak to him about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="자연의정수 장화, 자연의정수 킬트, 자연의정수 어깨갑옷을 하나씩 가지고 오그리마에 있는 모크바르에게 돌아가십시오."}
+t[9017]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the amulet back together.  Return to Mokvar and tell him that Bodley is his only hope for finding the remaining pieces.  Speak to him about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="Beaststalker's Boots, Beaststalker's Pants, Beaststalker's Mantle 세트를 가지고 Orgimmar에 있는 Mokvar에게 돌아가십시오."}
+t[9018]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the amulet back together.  Return to Mokvar and tell him that Bodley is his only hope for finding the remaining pieces.  Speak to him about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="원소술사 장화, 원소술사 다리보호구, 원소술사 어깨보호대를 하나씩 가지고 오그리마에 있는 모크바르에게 돌아가십시오."}
+t[9019]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the amulet back together.  Return to Mokvar and tell him that Bodley is his only hope for finding the remaining pieces.  Speak to him about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="기원의 덧신, 기원의 스커트, 기원의 어깨보호대를 하나씩 가지고 오그리마에 있는 모크바르에게 돌아가십시오."}
+t[902]={d="제어장치의 덮개를 열자 전선과 이상한 관, 기타 기계 부품들이 복잡하게 얽혀 있습니다. 하지만 대부분이 실제로는 별다른 용도가 없는 것 같습니다. 부품들을 헤집고 제어장치의 안으로 팔을 깊숙이 넣자 사모플랜지가 있습니다. 그것을 잡아 당겨 장치에서 빼냅니다.",o="톱니항에 있는 스퍼터밸브에게 사모플랜지를 가져가야 합니다."}
+t[9020]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the amulet back together.  Return to Mokvar and tell him that Bodley is his only hope for finding the remaining pieces.  Speak to him about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="어둠추적자 장화, 어둠추적자 바지, 어둠추적자 어깨갑옷을 가지고 오그리마에 있는 모크바르에게 돌아가십시오."}
+t[9021]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the amulet back together.  Return to Mokvar and tell him that Bodley is his only hope for finding the remaining pieces.  Speak to him about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="공포의안개 신발, 공포의안개 다리보호구, 공포의안개 어깨보호대를 하나씩 가지고 오그리마에 있는 모크바르에게 돌아가십시오."}
+t[9022]={d="Valthalak's soul was stored in this amulet.  In our greed we foolishly split it into three parts, not knowing the curse that would await us.$B$BThe only way to stop Valthalak's spell is to put the amulet back together.  Return to Mokvar and tell him that Bodley is his only hope for finding the remaining pieces.  Speak to him about any rewards you've arranged for.$B$BI, for once, shall rest in peace.  I wish you the best of luck; you shall need every bit of it!",o="용맹의 장화, 용맹의 다리갑옷, 용맹의 어깨갑옷을 하나씩 가지고 오그리마에 있는 모크바르에게 돌아가십시오."}
+t[9023]={d="우리 형제는 라벤홀트 장원에서 독을 다루는 일을 맡고 있지요.$B$B라벤홀트 경께서 저에게 새로운 독성 화합물을 찾으라는 지시를 하나 내리셨습니다. 줄구룹과 안퀴라즈 폐허에 사는 생명체에게서 추출한 독주머니로 만들 수 있지요.$B$B저주 받은 그곳의 두 짐승이 우리가 찾는 특별한 독을 지니고 있습니다. 쿠린낙스와 베녹시스의 독주머니를 가져다주시면 그 은혜 평생 잊지 않겠습니다.",o="세나리온 요새에 있는 더크 썬더우드가 베녹시스의 독주머니와 쿠린낙스의 독주머니를 가져다달라고 부탁했습니다."}
+t[9024]={d="오, 알았습니다! 바람에 실려온 새 향수의 향기를 느껴본 적이 있지요? 요즘 유행하고 있는 새로운 은은한 향과 매혹적인 향수의 향기 말입니다. 우리 경비병들이 그리 쉽사리 그들의 임무를 등한시하진 않을 겁니다.$B$B그들의 생각이 어떤 바보 같은 연금술사에 의해 흐려지지 않는다면 말입니다.$B$B확실히 할 수 있는 한 가지 방법이 있긴 합니다. 모건 페슬에게 은은한 향수와 매혹적인 향수를 각 한 병을 가져가시면 그가 내 의심이 맞는지 확인해 줄 겁니다. 다시 돌아오시면 병을 구매하신데 사용된 돈을 변상해 드리도록 하겠습니다.",o="스톰윈드 상업 지구에 있는 모건 페슬에게 은은한 향수과 매혹적인 향수을 각 한 병씩 가져가야 합니다."}
+t[9025]={d="자, 이제 확인해 보도록 하죠. 흠, 아리스탄이 뭔가 알아채고 있는 것 같군요. 사랑의 묘약에 사용된 물질과 모르는 사이에 심리적으로 행동을 변화시키는 약간의 약품의 자취를 미량 발견했습니다.$B$B향수에 그런 성분이 포함된다는 것은 들어본 적이 없는 일이지만 이번에 발견한 약간의 재료들엔 들어있군요. 흠, 냄새가 기묘합니다.",o="스톰윈드의 상업 지구의 은행 밖에 있는 아리스탄 모탈에게 돌아가야 합니다."}
+t[9026]={d="우린 그 향수에 쓰인 원료를 찾아야 합니다. 요즘 들어 경비병들을 포함해서 평소보다 더 많은 사람들이 황금장미 여관을 드나드는 것을 보았습니다. 그녀가 그 향수를 팔고 있는지 여관주인인 알리슨과 얘기해 보십시오. 그녀가 그 향수를 어디서 들여왔는지 얘기해 줄 수 있을 겁니다.",o="스톰윈드의 상업 지구에 있는 황금장미 여관의 주인인 알리슨과 대화해야 합니다."}
+t[9027]={d="은은한 향기에 대해 뭔가 기묘한 것이요? 있을 수 없어요. 향수를 사 가신 손님 중에서 기묘한 모습을 보인 분은 많이 보지 못했거든요.$B$B보세요, 향수에 뭔가 잘못된 것이 있다면 저도 알고 싶어요. 이 향수 재고품을 에버트 소리삼이라고 마을에 새로운 상인에게 구입했답니다.$B$B그는 최고급 실타래로 향수 재고를 배달하러 갈 거라고 했었어요.",o="스톰윈드 운하 지구 근처에 최고급 실타래 상점에 있는 에버트 소리삼과 대화해야 합니다."}
+t[9028]={d="뭐라고요? 배신이라고요? 무슨 말씀이십니까, 아닙니다요. 제 의도는 진정 순수한 마음에서였습니다.$B$B쓰라린 구애의 의식에서 오는 아픔을 달래고자 하는 자들을 도운 것이 그리도 잘못된 건가요? 왜 이러십니까... 그건 범죄가 아닙니다.$B$B그리고 제가 말한 해가 되지 않는다는 것을 증명하기 위해 향수를 들여온 근원지에 대해 말씀드리겠습니다.$B$B그들이 연금술사의 일을 하고 있는 스태프론 리런트에게서 나에게 배송해주었습니다. 전 그와 얘기해 보지 못했습니다요, 손님.$B$B우리와 고블린 친구들을 중계하는 자의 말에 의하면 스태프론이 수수께끼의 라벤홀트 장원을 지나 힐스브래드 건너 산기슭의 구릉에서 일했다고 합니다. 산길이라 찾기 쉽지 않을테지만 그를 찾는 데 행운이 따르길 바랍니다.",o="라벤홀트 장원을 지나 힐스브래드 산기슭에서 연금술사 스태프론 리런트를 찾아야 합니다."}
+t[903]={d="이제 진짜 센 놈들을 상대할 때가 된 것 같군. 불모의 땅을 어슬링거리는 굶주린 사자들이 좋겠어. 강하면서도 교활하고 날카로운 놈들이지. 크로스로드 남서쪽으로 가면 많이 있을 거야. 넓은 풀숲 근처를 주로 돌아다고 있지.$B$B자칫 방심하다간 사냥하러 나갔다가 먹이가 될 수도 있으니까 놈들을 상대할 땐 조심하도록 해.",o="불모의 땅의 굶주린 사바나 사자에게서 굶주린 사자의 발톱 7개를 모아 크로스로드에 있는 셀그라 다크쏜에게 돌아가십시오."}
+t[9032]={d="The medallion contained Valthalak's soul?  It's no surprise it was guarded by such a powerful curse.$B$BLocating Bodley presents a bit of a problem.  Last time I heard of him, he was preparing to venture back into Blackrock Spire.  He was never heard of again.$B$BSeek him out in Blackrock Mountain, though I'm afraid to say he's probably dead by now.  I suggest taking the goblin's device with you, friend.",o="검은바위 산으로 가십시오. 검은바위 첨탑 근처에서 4차원 유령 탐색기를 사용해 보들리를 찾아야 합니다."}
+t[9033]={d="마지막 전쟁을 치른 후로 5년이 지났구려...$B$B수만 명이 목숨을 잃었소만 도대체 무엇을 위해 죽었어야 한 것이지? 위협은 결코 완전히 사라지지 않았소이다.$B$B리치 왕이 다시 움직이기 시작했소... 그의 충실한 종인 켈투자드가 다시 한 번 우리들의 땅을 침략하기 위해 군대를 모으고 있소.$B$B결코 이를 용납해서는 안 될 것이오! 당신의 충성심을 증명해 보이시오. 목숨을 잃거나 불구가 될지라도 그들의 광기를 막을 각오가 되어 있다는 것을 증명해 보이시오. 그러면 은빛 여명회와 붉은 십자군은 힘을 모아 당신을 지원하고 당신의 요청에 응하겠소이다.$B$B낙스라마스로 가서 그곳에 있는 스컬지를 해치우시오...",o="동부 역병지대의 희망의 빛 예배당에 있는 사령관 엘리고르 돈브링어가 살아 움직이는 괴물 5마리, 돌가죽 가고일 5마리, 죽음의 기사단 대장 8명, 맹독 늑대거미 3마리를 처치해 달라고 했습니다."}
+t[9034]={d="낙스라마스에서 스컬지와 전투를 벌이는 동안 더럽혀진 흉벽과 사마귀 판금 조각을 발견하면 제게 가져오십시오. 그러면 제가 당신을 위해 영웅들이 입는 갑옷을 만들어 드리겠습니다.",o="동부 역병지대의 희망의 빛 예배당에 있는 코팩스에게 더럽혀진 흉갑 1개, 닳아해진 판금 조각 25개, 아케이나이트 주괴 4개, 마력의 결정체 2개를 가져가면 무쌍의 흉갑을 만들어 줄 것입니다."}
+t[9036]={d="낙스라마스에서 스컬지와 전투를 치르는 동안 더럽혀진 전투장비와 닳아해진 판금 조각을 발견하게 되거든 내게 가져오시오. 그러면 당신에게 영웅들이 입던 갑옷을 만들어 주겠소.",o="동부 역병지대의 희망의 빛 예배당에 있는 코팩스에게 더럽혀진 다리갑옷 1개, 닳아해진 판금 조각 20개, 아케이나이트 주괴 4개, 거친 경화 가죽 3개를 가져가면 무쌍의 다리갑옷을 만들어 줄 것입니다."}
+t[9037]={d="낙스라마스에서 스컬지와 전투를 치르는 동안 더럽혀진 전투장비와 닳아해진 판금 조각을 발견하게 되거든 내게 가져오시오. 그러면 당신에게 영웅들이 입던 갑옷을 만들어 주겠소.",o="동부 역병지대의 희망의 빛 예배당에 있는 코팩스에게 더럽혀진 투구 1개, 닳아해진 판금 조각 15개, 아케이나이트 주괴 5개, 마력의 결정체 1개를 가져가면 무쌍의 투구를 만들어 줄 것입니다."}
+t[9038]={d="낙스라마스에서 스컬지와 전투를 치르는 동안 더럽혀진 전투장비와 닳아해진 판금 조각을 발견하게 되거든 내게 가져오시오. 그러면 당신에게 영웅들이 입던 갑옷을 만들어 주겠소.",o="동부 역병지대의 희망의 빛 예배당에 있는 코팩스에게 더럽혀진 어깨갑옷 1개, 닳아해진 판금 조각 12개, 아케이나이트 주괴 2개, 거친 경화 가죽 3개를 가져가면 무쌍의 어깨갑옷을 만들어 줄 것입니다."}
+t[9039]={d="낙스라마스에서 스컬지와 전투를 치르는 동안 더럽혀진 전투장비와 닳아해진 판금 조각을 발견하게 되거든 내게 가져오시오. 그러면 당신에게 영웅들이 입던 갑옷을 만들어 주겠소.",o="동부 역병지대의 희망의 빛 예배당에 있는 코팩스에게 더럽혀진 발덮개 1개, 닳아해진 판금 조각 12개, 아케이나이트 주괴 2개, 거친 경화 가죽 3개를 가져가면 무쌍의 발덮개를 만들어 줄 것입니다."}
+t[9040]={d="낙스라마스에서 스컬지와 전투를 치르는 동안 더럽혀진 전투장비와 닳아해진 판금 조각을 발견하게 되거든 내게 가져오시오. 그러면 당신에게 영웅들이 입던 갑옷을 만들어 주겠소.",o="동부 역병지대의 희망의 빛 예배당에 있는 코팩스에게 더럽혀진 건틀릿 1개, 닳아해진 판금 조각 8개, 아케이나이트 주괴 1개, 거친 경화 가죽 5개를 가져가면 무쌍의 건틀릿을 만들어 줄 것입니다."}
+t[9041]={d="낙스라마스에서 스컬지와 전투를 치르는 동안 더럽혀진 전투장비와 닳아해진 판금 조각을 발견하게 되거든 내게 가져오시오. 그러면 당신에게 영웅들이 입던 갑옷을 만들어 주겠소.",o="동부 역병지대의 희망의 빛 예배당에 있는 코팩스에게 더럽혀진 허리보호대 1개, 닳아해진 판금 조각 8개, 아케이나이트 주괴 1개, 거친 경화 가죽 5개를 가져가면 무쌍의 허리보호대를 만들어 줄 것입니다."}
+t[9042]={d="낙스라마스에서 스컬지와 전투를 치르는 동안 더럽혀진 전투장비와 닳아해진 판금 조각을 발견하게 되거든 내게 가져오시오. 그러면 당신에게 영웅들이 입던 갑옷을 만들어 주겠소.",o="동부 역병지대의 희망의 빛 예배당에 있는 코팩스에게 더럽혀진 팔보호구 1개, 닳아해진 판금 조각 6개, 아케이나이트 주괴 1개, 마력의 결정체 1개를 가져가면 무쌍의 팔보호구를 만들어 줄 것입니다."}
+t[9043]={d="낙스라마스 군주의 시체에서 쓰러진 우리 영웅들의 잔해를 찾을 수 있을 것입니다.  저주받은 갑옷을 소생시킬 수 있는 사마귀 판 조각과 제작 재료와 함께 그 더럽혀진 유품들을 나에게 가져오면 내가 당신을 위해 훌륭한 갑옷을 만들어 줄게.",o="동부 역병지대의 희망의 빛 예배당에 있는 사령관 엘리고르 돈브링어에게 더럽혀진 튜닉 1개, 닳아해진 판금 조각 25개, 아케이나이트 주괴 4개, 거친 경화 가죽 3개를 가져가면 구원의 튜닉을 만들어 줄 것입니다."}
+t[9044]={d="낙스라마스 군주의 시체에서 쓰러진 우리 영웅들의 잔해를 찾을 수 있을 것입니다.  저주받은 갑옷을 소생시킬 수 있는 사마귀 판 조각과 제작 재료와 함께 그 더럽혀진 유품들을 나에게 가져오면 내가 당신을 위해 훌륭한 갑옷을 만들어 줄게.",o="동부 역병지대의 희망의 빛 예배당에 있는 사령관 엘리고르 돈브링어에게 더럽혀진 다리보호대 1개, 닳아해진 판금 조각 20개, 아케이나이트 주괴 4개, 거친 경화 가죽 2개를 가져가면 구원의 다리보호대를 만들어 줄 것입니다."}
+t[9045]={d="낙스라마스 군주의 시체에서 쓰러진 우리 영웅들의 잔해를 찾을 수 있을 것입니다.  저주받은 갑옷을 소생시킬 수 있는 사마귀 판 조각과 제작 재료와 함께 그 더럽혀진 유품들을 나에게 가져오면 내가 당신을 위해 훌륭한 갑옷을 만들어 줄게.",o="동부 역병지대의 희망의 빛 예배당에 있는 사령관 엘리고르 돈브링어에게 더럽혀진 면갑 1개, 닳아해진 판금 조각 15개, 아케이나이트 주괴 5개, 거친 경화 가죽 2개를 가져가면 구원의 투구를 만들어 줄 것입니다."}
+t[9046]={d="낙스라마스 군주의 시체에서 쓰러진 우리 영웅들의 잔해를 찾을 수 있을 것입니다.  저주받은 갑옷을 소생시킬 수 있는 사마귀 판 조각과 제작 재료와 함께 그 더럽혀진 유품들을 나에게 가져오면 내가 당신을 위해 훌륭한 갑옷을 만들어 줄게.",o="동부 역병지대의 희망의 빛 예배당에 있는 사령관 엘리고르 돈브링어에게 더럽혀진 어깨보호대 1개, 닳아해진 판금 조각 12개, 아케이나이트 주괴 2개, 마력의 결정체 2개를 가져가면 구원의 어깨갑옷을 만들어 줄 것입니다."}
+t[9047]={d="낙스라마스 군주의 시체에서 쓰러진 우리 영웅들의 잔해를 찾을 수 있을 것입니다.  저주받은 갑옷을 소생시킬 수 있는 사마귀 판 조각과 제작 재료와 함께 그 더럽혀진 유품들을 나에게 가져오면 내가 당신을 위해 훌륭한 갑옷을 만들어 줄게.",o="동부 역병지대의 희망의 빛 예배당에 있는 사령관 엘리고르 돈브링어에게 더럽혀진 장화 1개, 닳아해진 판금 조각 12개, 아케이나이트 주괴 2개, 거친 경화 가죽 3개를 가져가면 구원의 장화를 만들어 줄 것입니다."}
+t[9048]={d="낙스라마스 군주의 시체에서 쓰러진 우리 영웅들의 잔해를 찾을 수 있을 것입니다.  저주받은 갑옷을 소생시킬 수 있는 사마귀 판 조각과 제작 재료와 함께 그 더럽혀진 유품들을 나에게 가져오면 내가 당신을 위해 훌륭한 갑옷을 만들어 줄게.",o="동부 역병지대의 희망의 빛 예배당에 있는 사령관 엘리고르 돈브링어에게 더럽혀진 손보호구 1개, 닳아해진 판금 조각 8개, 아케이나이트 주괴 1개, 거친 경화 가죽 5개를 가져가면 구원의 장갑을 만들어 줄 것입니다."}
+t[90487]={o="은둔자의 동굴에서 서쪽으로 이동한 후, 하이잘 산 하부에서 고대정령과 드리아드가 모인 전초기지를 찾아야 합니다."}
+t[9049]={d="낙스라마스 군주의 시체에서 쓰러진 우리 영웅들의 잔해를 찾을 수 있을 것입니다.  저주받은 갑옷을 소생시킬 수 있는 사마귀 판 조각과 제작 재료와 함께 그 더럽혀진 유품들을 나에게 가져오면 내가 당신을 위해 훌륭한 갑옷을 만들어 줄게.",o="동부 역병지대의 희망의 빛 예배당에 있는 사령관 엘리고르 돈브링어에게 더럽혀진 벨트 1개, 닳아해진 판금 조각 8개, 아케이나이트 주괴 1개, 마력의 결정체 3개를 가져가면 구원의 벨트를 만들어 줄 것입니다."}
+t[905]={d="사냥이 점점 흥미로워지고 있군. 이번엔 사냥감들을 물리쳐야 할 뿐만 아니라 놈들의 소굴까지 들어가야 해.$B$B남쪽으로 가서 열대초원랩터들을 처치하고 그들의 깃털을 벗기도록 해. 그런 다음 그 깃털들을 죽은 오아시스 근처에 있는 열대초원랩터 둥지에 올려놓도록. 랩터 무리에게 당신이 그들을 무서워하지 않는다는 걸 보여줘.",o="열대초원랩터를 처치하고 그들의 깃털을 모아야 합니다. 이 깃털을 열대초원랩터 둥지 3개에 사용한 다음 크로스로드에 있는 셀그라 다크쏜에게 돌아가십시오."}
+t[9050]={d="낙스라마스 군주의 시체에서 쓰러진 우리 영웅들의 잔해를 찾을 수 있을 것입니다.  저주받은 갑옷을 소생시킬 수 있는 사마귀 판 조각과 제작 재료와 함께 그 더럽혀진 유품들을 나에게 가져오면 내가 당신을 위해 훌륭한 갑옷을 만들어 줄게.",o="동부 역병지대의 희망의 빛 예배당에 있는 사령관 엘리고르 돈브링어에게 더럽혀진 손목보호대 1개, 닳아해진 판금 조각 6개, 아케이나이트 주괴 1개, 거친 경화 가죽 2개를 가져가면 구원의 손목보호구를 만들어 줄 것입니다."}
+t[9051]={d="내가 만드는 데 도움을 준 독소는 특별한 목적을 위한 것입니다.  분화구의 거대한 데빌사우루스는 사냥을 위험하게 만들고 내가 생존하기 어렵게 만듭니다.  내가 필요한 힘을 가지고 있더라도 데빌사우루스를 죽이면 다른 데빌사우루스가 그 영역으로 이동하게 될 뿐입니다.$b$b이 독이 묻은 가시를 가지고 살아있는 데빌사우루스를 깊숙이 찌르십시오.  독소가 생물을 진정시켜야 하지만 얼마나 빨리 될지는 모르겠지만...",o="데빌사우루스 가시로 데빌사우루스를 찔러야 합니다. 임무를 완수하면 운고로 분화구에 있는 토르와 패스파인더에게 돌아가야 합니다."}
+t[9052]={d="I would ask you to help me create a toxin of sorts, to pacify a great creature living here in the crater.  It is not deadly, and only the keen eyes of a $c can hope to collect the ingredients.$b$bYou can find the bloodcap mushrooms growing within the bloodpetal sprouts all across the crater.  Gorishi stings are from the giant flying wasps inside and around the Slithering Scar, located in the southern part of the crater.",o="붉은갓버섯 8개와 고리쉬 독침 8개를 모아서 운고로 분화구에 있는 토르와 패스파인더에게 돌아가십시오."}
+t[9053]={d="우려했던 대로 그 맹수에게 사용하기에는 독성이 너무 약했군.$b$b효과가 더 확실한 독이 필요하오. 아탈학카르 신전의 하층부로 가시오. 제단의 비밀을 푼 후 그곳을 지키는 수호병으로부터 썩은 덩굴을 찾아야 하오. 위험한 곳이니 동료들과 함께 가는 게 좋을 거요.$b$b일을 마치면 돌아오시오.",o="가라앉은 사원 하층부의 수호병으로부터 썩은 덩굴을 찾은 후 토르와 패스파인더에게 돌아가십시오."}
+t[9054]={d="크립트 마귀의 갑각을 사용하는 방법을 발견했습니다.  나는 낙스라마스에서 잃어버린 더럽혀진 마법 갑옷과 파편을 결합하여 매우 가볍고 매우 치명적인 갑옷 세트를 만들 수 있습니다.$B$B필요한 아이템을 가져오면 당신을 위해 갑옷을 만들어 드리겠습니다.  우리 세상에서 본 적이 없는 것입니다!",o="동부 역병지대의 희망의 빛 예배당에 있는 사냥꾼 레오폴드에게 더럽혀진 튜닉 1개, 닳아해진 사슬 조각 25개, 아케이나이트 주괴 4개, 거친 경화 가죽 3개를 가져가면 지하추적자 튜닉을 만들어 줄 것입니다."}
+t[9055]={d="크립트 마귀의 갑각을 사용하는 방법을 발견했습니다.  나는 낙스라마스에서 잃어버린 더럽혀진 마법 갑옷과 파편을 결합하여 매우 가볍고 매우 치명적인 갑옷 세트를 만들 수 있습니다.$B$B필요한 아이템을 가져오면 당신을 위해 갑옷을 만들어 드리겠습니다.  우리 세상에서 본 적이 없는 것입니다!",o="동부 역병지대의 희망의 빛 예배당에 있는 사냥꾼 레오폴드에게 더럽혀진 다리보호대 1개, 닳아해진 사슬 조각 20개, 아케이나이트 주괴 3개, 거친 경화 가죽 5개를 가져가면 지하추적자 다리보호대를 만들어 줄 것입니다."}
+t[9056]={d="전 지하마귀의 껍질과 다양한 신체 부위를 활용할 방법을 발견했습니다. 지하마귀의 껍질을 낙스라마스에서 사라진 더럽혀진 마법의 방어구에 결합하면 아주 가벼우면서도 엄청난 힘을 지닌 갑옷 세트를 만들 수 있단 말입니다.$B$B필요한 재료를 가지고 오시면 아제로스 대륙에서 전혀 볼 수 없었던 갑옷을 만들어 드리겠습니다!",o="동부 역병지대의 희망의 빛 예배당에 있는 사냥꾼 레오폴드에게 더럽혀진 면갑 1개, 닳아해진 사슬 조각 15개, 아케이나이트 주괴 4개, 마력의 결정체 2개를 가져가면 지하추적자 투구를 만들어 줄 것입니다."}
+t[9057]={d="크립트 마귀의 갑각을 사용하는 방법을 발견했습니다.  나는 낙스라마스에서 잃어버린 더럽혀진 마법 갑옷과 파편을 결합하여 매우 가볍고 매우 치명적인 갑옷 세트를 만들 수 있습니다.$B$B필요한 아이템을 가져오면 당신을 위해 갑옷을 만들어 드리겠습니다.  우리 세상에서 본 적이 없는 것입니다!",o="동부 역병지대의 희망의 빛 예배당에 있는 사냥꾼 레오폴드에게 더럽혀진 어깨보호대 1개, 닳아해진 사슬 조각 12개, 아케이나이트 주괴 2개, 거친 경화 가죽 3개를 가져가면 지하추적자 어깨보호대를 만들어 줄 것입니다."}
+t[9058]={d="전 지하마귀의 껍질과 다양한 신체 부위를 활용할 방법을 발견했습니다. 지하마귀의 껍질을 낙스라마스에서 사라진 더럽혀진 마법의 방어구에 결합하면 아주 가벼우면서도 엄청난 힘을 지닌 갑옷 세트를 만들 수 있단 말입니다.$B$B필요한 재료를 가지고 오시면 아제로스 대륙에서 전혀 볼 수 없었던 갑옷을 만들어 드리겠습니다!",o="동부 역병지대의 희망의 빛 예배당에 있는 사냥꾼 레오폴드에게 더럽혀진 장화 1개, 닳아해진 사슬 조각 12개, 아케이나이트 주괴 1개, 마력의 결정체 3개를 가져가면 지하추적자 장화를 만들어 줄 것입니다."}
+t[9059]={d="크립트 마귀의 갑각을 사용하는 방법을 발견했습니다.  나는 낙스라마스에서 잃어버린 더럽혀진 마법 갑옷과 파편을 결합하여 매우 가볍고 매우 치명적인 갑옷 세트를 만들 수 있습니다.$B$B필요한 아이템을 가져오면 당신을 위해 갑옷을 만들어 드리겠습니다.  우리 세상에서 본 적이 없는 것입니다!",o="동부 역병지대의 희망의 빛 예배당에 있는 사냥꾼 레오폴드에게 더럽혀진 손보호구 1개, 닳아해진 사슬 조각 8개, 아케이나이트 주괴 1개, 거친 경화 가죽 5개를 가져가면 지하추적자 장갑을 만들어 줄 것입니다."}
+t[906]={d="$r, 로크의 해골을 크로스로드에 있는 톨크에게 가지고 가게. <킁킁> 그러면 아무 말 안 해도, 우리 일족에게 어떤 일이 일어났는지 대강 알아차릴 거야. 뻐드렁니가 이런 일을 했다는 건 믿지 않겠지만... <킁> 자네가 이렇게 큰 일을 도운 걸 알면 보답을 할 거야. <킁킁>$B$B뻐드렁니가 이 안에서 살아 있는 한 아감마간님께서 자네에게 능력을 주시길 기도하겠네. 다시 만날 때까지 안녕...",o="불모의 땅, 크로스로드에 있는 톨크에게 로크의 해골을 가져가야 합니다."}
+t[9060]={d="전 지하마귀의 껍질과 다양한 신체 부위를 활용할 방법을 발견했습니다. 지하마귀의 껍질을 낙스라마스에서 사라진 더럽혀진 마법의 방어구에 결합하면 아주 가벼우면서도 엄청난 힘을 지닌 갑옷 세트를 만들 수 있단 말입니다.$B$B필요한 재료를 가지고 오시면 아제로스 대륙에서 전혀 볼 수 없었던 갑옷을 만들어 드리겠습니다!",o="동부 역병지대의 희망의 빛 예배당에 있는 사냥꾼 레오폴드에게 더럽혀진 벨트 1개, 닳아해진 사슬 조각 8개, 아케이나이트 주괴 1개, 마력의 결정체 3개를 가져가면 지하추적자 벨트를 만들어 줄 것입니다."}
+t[9061]={d="크립트 마귀의 갑각을 사용하는 방법을 발견했습니다.  나는 낙스라마스에서 잃어버린 더럽혀진 마법 갑옷과 파편을 결합하여 매우 가볍고 매우 치명적인 갑옷 세트를 만들 수 있습니다.$B$B필요한 아이템을 가져오면 당신을 위해 갑옷을 만들어 드리겠습니다.  우리 세상에서 본 적이 없는 것입니다!",o="동부 역병지대의 희망의 빛 예배당에 있는 사냥꾼 레오폴드에게 더럽혀진 손목보호대 1개, 닳아해진 사슬 조각 6개, 아케이나이트 주괴 1개, 거친 경화 가죽 2개를 가져가면 지하추적자 손목보호대를 만들어 줄 것입니다."}
+t[9063]={d="A hunter by the name of Torwa Pathfinder has requested the help of a druid.  He said only we would possess the necessary skills and respect for nature to help him.$b$bThere is a road that connects the Un'Goro Crater and the desert of Tanaris.  As that road enters the crater, you will find Torwa close by.",o="운고로 분화구에 있는 토르와 패스파인더와 대화하십시오."}
+t[90647]={o="산의 지팡이를 영원의 정상에 있는 티알라 화이트메인에게 가져가야 합니다."}
+t[9065]={d="$Tpunk;!  Kill Kobold Vermin, 2 of em.",o="Kill Kobold Vermin, 2 of em."}
+t[9068]={d="이 땅을 지키다 쓰러진 자들의 갑옷을 돌려주어 나를 영광스럽게 해 주시겠습니까?$B$B그 갑옷은 더럽혀졌고 틀림없이 악에 사용되고 있습니다.  그러나 낡은 갑옷 조각으로 더럽혀진 갑옷을 다시 한 번 전투에 착용할 수 있습니다.$B$B정화 재료와 함께 쓰러진 자의 잔재를 내게 가져다 주면 대지분쇄는 당신의 것이 될 것입니다.$B$B낙스라마스를 수색하십시오.",o="동부 역병지대의 희망의 빛 예배당에 있는 림블랫 어스쉐터에게 더럽혀진 튜닉 1개, 닳아해진 사슬 조각 25개, 아케이나이트 주괴 4개, 거친 경화 가죽 3개를 가져가면 지축이동의 튜닉을 만들어 줄 것입니다."}
+t[9069]={d="이 땅을 지키다 쓰러진 자들의 갑옷을 돌려주어 나를 영광스럽게 해 주시겠습니까?$B$B그 갑옷은 더럽혀졌고 틀림없이 악에 사용되고 있습니다.  그러나 낡은 갑옷 조각으로 더럽혀진 갑옷을 다시 한 번 전투에 착용할 수 있습니다.$B$B정화 재료와 함께 쓰러진 자의 잔재를 내게 가져다 주면 대지분쇄는 당신의 것이 될 것입니다.$B$B낙스라마스를 수색하십시오.",o="동부 역병지대의 희망의 빛 예배당에 있는 림블랫 어스쉐터에게 더럽혀진 다리보호대 1개, 닳아해진 사슬 조각 20개, 아케이나이트 주괴 3개, 거친 경화 가죽 5개를 가져가면 지축이동의 다리갑옷을 만들어 줄 것입니다."}
+t[907]={d="자, 이젠 천둥도마뱀을 상대할 차례야. 몸집이 하도 커서 놈들이 평원을 한발한발 걸을 때면 지축이 흔들리는 소리가 나곤 하지. 놈들을 상대할 땐 조심해야 하네. 한 발짝이라도 잘못 디뎠다간 밟혀버리는 수가 있거든.$B$B천둥도마뱀들은 불모의 땅 남쪽에 있다네. 천둥뿔도마뱀, 폭풍도마뱀, 그리고 천둥꼬리도마뱀들이 모두 천둥도마뱀과라고 알려져 있네. 놈들을 처치하고 내게 돌아오게.",o="천둥도마뱀 피 3개를 모아 타우라조 야영지에 있는 조른 스카이시어에게 가져다주어야 합니다."}
+t[9070]={d="이 땅을 지키다 쓰러진 자들의 갑옷을 돌려주어 나를 영광스럽게 해 주시겠습니까?$B$B그 갑옷은 더럽혀졌고 틀림없이 악에 사용되고 있습니다.  그러나 낡은 갑옷 조각으로 더럽혀진 갑옷을 다시 한 번 전투에 착용할 수 있습니다.$B$B정화 재료와 함께 쓰러진 자의 잔재를 내게 가져다 주면 대지분쇄는 당신의 것이 될 것입니다.$B$B낙스라마스를 수색하십시오.",o="동부 역병지대의 희망의 빛 예배당에 있는 림블랫 어스쉐터에게 더럽혀진 면갑 1개, 닳아해진 사슬 조각 15개, 아케이나이트 주괴 4개, 마력의 결정체 2개를 가져가면 지축이동의 투구를 만들어 줄 것입니다."}
+t[90702]={o="주변에서 사라진 무덤 내용물을 찾아야 합니다."}
+t[9071]={d="이 땅을 지키다 쓰러진 자들의 갑옷을 돌려주어 나를 영광스럽게 해 주시겠습니까?$B$B그 갑옷은 더럽혀졌고 틀림없이 악에 사용되고 있습니다.  그러나 낡은 갑옷 조각으로 더럽혀진 갑옷을 다시 한 번 전투에 착용할 수 있습니다.$B$B정화 재료와 함께 쓰러진 자의 잔재를 내게 가져다 주면 대지분쇄는 당신의 것이 될 것입니다.$B$B낙스라마스를 수색하십시오.",o="동부 역병지대의 희망의 빛 예배당에 있는 림블랫 어스쉐터에게 더럽혀진 어깨보호대 1개, 닳아해진 사슬 조각 12개, 아케이나이트 주괴 2개, 달빛 옷감 2개를 가져가면 지축이동의 어깨갑옷을 만들어 줄 것입니다."}
+t[9072]={d="이 땅을 지키다 쓰러진 자들의 갑옷을 돌려주어 나를 영광스럽게 해 주시겠습니까?$B$B그 갑옷은 더럽혀졌고 틀림없이 악에 사용되고 있습니다.  그러나 낡은 갑옷 조각으로 더럽혀진 갑옷을 다시 한 번 전투에 착용할 수 있습니다.$B$B정화 재료와 함께 쓰러진 자의 잔재를 내게 가져다 주면 대지분쇄는 당신의 것이 될 것입니다.$B$B낙스라마스를 수색하십시오.",o="동부 역병지대의 희망의 빛 예배당에 있는 림블랫 어스쉐터에게 더럽혀진 장화 1개, 닳아해진 사슬 조각 12개, 아케이나이트 주괴 1개, 마력의 결정체 3개를 가져가면 지축이동의 장화를 만들어 줄 것입니다."}
+t[9073]={d="이 땅을 지키다 쓰러진 자들의 갑옷을 돌려주어 나를 영광스럽게 해 주시겠습니까?$B$B그 갑옷은 더럽혀졌고 틀림없이 악에 사용되고 있습니다.  그러나 낡은 갑옷 조각으로 더럽혀진 갑옷을 다시 한 번 전투에 착용할 수 있습니다.$B$B정화 재료와 함께 쓰러진 자의 잔재를 내게 가져다 주면 대지분쇄는 당신의 것이 될 것입니다.$B$B낙스라마스를 수색하십시오.",o="동부 역병지대의 희망의 빛 예배당에 있는 림블랫 어스쉐터에게 더럽혀진 손보호구 1개, 닳아해진 사슬 조각 8개, 아케이나이트 주괴 1개, 거친 경화 가죽 5개를 가져가면 지축이동의 장갑을 만들어 줄 것입니다."}
+t[9074]={d="이 땅을 지키다 쓰러진 자들의 갑옷을 돌려주어 나를 영광스럽게 해 주시겠습니까?$B$B그 갑옷은 더럽혀졌고 틀림없이 악에 사용되고 있습니다.  그러나 낡은 갑옷 조각으로 더럽혀진 갑옷을 다시 한 번 전투에 착용할 수 있습니다.$B$B정화 재료와 함께 쓰러진 자의 잔재를 내게 가져다 주면 대지분쇄는 당신의 것이 될 것입니다.$B$B낙스라마스를 수색하십시오.",o="동부 역병지대의 희망의 빛 예배당에 있는 림블랫 어스쉐터에게 더럽혀진 벨트 1개, 닳아해진 사슬 조각 8개, 아케이나이트 주괴 1개, 마력의 결정체 3개를 가져가면 지축이동의 벨트을 만들어 줄 것입니다."}
+t[9075]={d="이 땅을 지키다 쓰러진 자들의 갑옷을 돌려주어 나를 영광스럽게 해 주시겠습니까?$B$B그 갑옷은 더럽혀졌고 틀림없이 악에 사용되고 있습니다.  그러나 낡은 갑옷 조각으로 더럽혀진 갑옷을 다시 한 번 전투에 착용할 수 있습니다.$B$B정화 재료와 함께 쓰러진 자의 잔재를 내게 가져다 주면 대지분쇄는 당신의 것이 될 것입니다.$B$B낙스라마스를 수색하십시오.",o="동부 역병지대의 희망의 빛 예배당에 있는 림블랫 어스쉐터에게 더럽혀진 손목보호대 1개, 닳아해진 사슬 조각 6개, 아케이나이트 주괴 1개, 거친 경화 가죽 2개를 가져가면 지축이동의 손목보호구를 만들어 줄 것입니다."}
+t[90750]={o="농부를 찾아가 일을 끝냈다고 알려야 합니다."}
+t[9077]={d="If you want Bonescythe made, you're going to have to supply the materials.$B$BEnter Naxxramas, the big floating city of death in the sky up there, and find desecrated armor and wartorn armor scraps. Bring those back along with the materials to put everything together and you'll have your Bonescythe. Oh, and you'll need to pay me for my troubles... I'll supply the bones.",o="동부 역병지대의 희망의 빛 예배당에 있는 암살자 로한에게 더럽혀진 흉갑 1개, 닳아해진 가죽 조각 25개, 아케이나이트 주괴 2개, 거친 경화 가죽 6개를 가져가면 해골사신의 흉갑을 만들어 줄 것입니다."}
+t[9078]={d="If you want Bonescythe made, you're going to have to supply the materials.$B$BEnter Naxxramas, the big floating city of death in the sky up there, and find desecrated armor and wartorn armor scraps. Bring those back along with the materials to put everything together and you'll have your Bonescythe. Oh, and you'll need to pay me for my troubles... I'll supply the bones.",o="동부 역병지대의 희망의 빛 예배당에 있는 암살자 로한에게 더럽혀진 다리갑옷 1개, 닳아해진 가죽 조각 20개, 아케이나이트 주괴 1개, 거친 경화 가죽 8개, 100골드를 가져가면 해골사신의 다리갑옷을 만들어 줄 것입니다."}
+t[90789]={o="프리즘 껍질을 되찾아 아즈샤라 절벽 위 탑에 살고 있는 대마법사 실렘에게 돌려주어야 합니다."}
+t[9079]={d="If you want Bonescythe made, you're going to have to supply the materials.$B$BEnter Naxxramas, the big floating city of death in the sky up there, and find desecrated armor and wartorn armor scraps. Bring those back along with the materials to put everything together and you'll have your Bonescythe. Oh, and you'll need to pay me for my troubles... I'll supply the bones.",o="동부 역병지대의 희망의 빛 예배당에 있는 암살자 로한에게 더럽혀진 투구 1개, 닳아해진 가죽 조각 15개, 거진 경화 가죽 8개, 마력의 결정체 1개, 75골드를 가져가면 해골사신의 투구를 만들어 줄 것입니다."}
+t[9080]={d="If you want Bonescythe made, you're going to have to supply the materials.$B$BEnter Naxxramas, the big floating city of death in the sky up there, and find desecrated armor and wartorn armor scraps. Bring those back along with the materials to put everything together and you'll have your Bonescythe. Oh, and you'll need to pay me for my troubles... I'll supply the bones.",o="동부 역병지대의 희망의 빛 예배당에 있는 암살자 로한에게 더럽혀진 어깨갑옷 1개, 닳아해진 가죽 조각 12개, 거진 경화 가죽 5개, 마력의 결정체 1개, 50골드를 가져가면 해골사신의 어깨갑옷을 만들어 줄 것입니다."}
+t[9081]={d="If you want Bonescythe made, you're going to have to supply the materials.$B$BEnter Naxxramas, the big floating city of death in the sky up there, and find desecrated armor and wartorn armor scraps. Bring those back along with the materials to put everything together and you'll have your Bonescythe. Oh, and you'll need to pay me for my troubles... I'll supply the bones.",o="동부 역병지대의 희망의 빛 예배당에 있는 암살자 로한에게 더럽혀진 발덮개 1개, 닳아해진 가죽 조각 12개, 거진 경화 가죽 3개, 마력의 결정체 2개, 25골드를 가져가면 해골사신의 발덮개를 만들어 줄 것입니다."}
+t[90813]={o="거대한 수정을 감정할 사람을 찾아야 합니다."}
+t[9082]={d="If you want Bonescythe made, you're going to have to supply the materials.$B$BEnter Naxxramas, the big floating city of death in the sky up there, and find desecrated armor and wartorn armor scraps. Bring those back along with the materials to put everything together and you'll have your Bonescythe. Oh, and you'll need to pay me for my troubles... I'll supply the bones.",o="동부 역병지대의 희망의 빛 예배당에 있는 암살자 로한에게 더럽혀진 건틀릿 1개, 닳아해진 가죽 조각 8개, 아케이나이트 주괴 1개, 거친 경화 가죽 5개를 가져가면 해골사신의 건틀릿을 만들어 줄 것입니다."}
+t[9083]={d="If you want Bonescythe made, you're going to have to supply the materials.$B$BEnter Naxxramas, the big floating city of death in the sky up there, and find desecrated armor and wartorn armor scraps. Bring those back along with the materials to put everything together and you'll have your Bonescythe. Oh, and you'll need to pay me for my troubles... I'll supply the bones.",o="동부 역병지대의 희망의 빛 예배당에 있는 암살자 로한에게 더럽혀진 허리보호대 1개, 닳아해진 가죽 조각 8개, 거진 경화 가죽 5개, 마력의 결정체 1개, 15골드를 가져가면 해골사신의 허리보호대를 만들어 줄 것입니다."}
+t[9084]={d="If you want Bonescythe made, you're going to have to supply the materials.$B$BEnter Naxxramas, the big floating city of death in the sky up there, and find desecrated armor and wartorn armor scraps. Bring those back along with the materials to put everything together and you'll have your Bonescythe. Oh, and you'll need to pay me for my troubles... I'll supply the bones.",o="동부 역병지대의 희망의 빛 예배당에 있는 암살자 로한에게 더럽혀진 팔보호구 1개, 닳아해진 가죽 조각 6개, 아케이나이트 주괴 1개, 거친 경화 가죽 2개, 10골드를 가져가면 해골사신의 팔보호구를 만들어 줄 것입니다."}
+t[9085]={d="적 침략 지역에 출몰한 스컬지 소환 마법진의 방어선만 뚫는다면 놈들을 지키고 있는 죽음의 요새 수행사제를 상대할 수 있을 거요.$B$B사실 녀석들은 인간이 아니라 말 그대로 그림자지. 녀석들은 리치 왕의 휘하에 있는 가장 끔찍한 존재들이라 할 수 있소이다. 녀석들이 지니고 있는 죽음의 돌을 사용하여 녀석들을 찾아낸 후에 마법이나 무력을 사용하여 처치하도록 하시오.",o="소환 마법진으로 가서 파멸의 망령을 처치한 다음 동부 역병지대의 희망의 빛 예배당에 있는 사령관 토마스 헬러랜에게 돌아가야 합니다."}
+t[90854]={o="튼튼한 방어구 키트 2개와 거친 경화 가죽 1개를 하이잘 산 세월숲에 있는 제트간에게 가져가야 합니다."}
+t[9086]={d="지난 전쟁에서 많은 영웅들이 쓰러졌고 오늘날까지도 많은 영웅들이 스컬지의 손에 죽임을 당하고 있습니다.  죽은 자의 시체에서 갑옷을 벗기고 알 수 없는 용도로 사용하기 위해 낙스라마스로 가져갑니다.$B$B더럽혀진 갑옷과 사마귀 갑옷 스크랩을 회수하고 필요한 다른 재료 구성 요소를 제공하면 드림워커 갑옷을 제작하겠습니다. .",o="동부 역병지대의 희망의 빛 예배당에 있는 레이네에게 더럽혀진 튜닉 1개, 닳아해진 가죽 조각 25개, 거친 경화 가죽 6개, 마력의 결정체 2개를 가져가면 꿈의감시자 튜닉을 만들어 줄 것입니다."}
+t[90865]={o="엘루네스를 위해 감시자의 눈 8개를 회수해야 합니다."}
+t[9087]={d="지난 전쟁에서 많은 영웅들이 쓰러졌고 오늘날까지도 많은 영웅들이 스컬지의 손에 죽임을 당하고 있습니다.  죽은 자의 시체에서 갑옷을 벗기고 알 수 없는 용도로 사용하기 위해 낙스라마스로 가져갑니다.$B$B더럽혀진 갑옷과 사마귀 갑옷 스크랩을 회수하고 필요한 다른 재료 구성 요소를 제공하면 드림워커 갑옷을 제작하겠습니다. .",o="동부 역병지대의 희망의 빛 예배당에 있는 레이네에게 더럽혀진 다리보호대 1개, 닳아해진 가죽 조각 20개, 거친 경화 가죽 8개, 마력의 결정체 1개를 가져가면 꿈의감시자 다리갑옷을 만들어 줄 것입니다."}
+t[9088]={d="지난 전쟁에서 많은 영웅들이 쓰러졌고 오늘날까지도 많은 영웅들이 스컬지의 손에 죽임을 당하고 있습니다.  죽은 자의 시체에서 갑옷을 벗기고 알 수 없는 용도로 사용하기 위해 낙스라마스로 가져갑니다.$B$B더럽혀진 갑옷과 사마귀 갑옷 스크랩을 회수하고 필요한 다른 재료 구성 요소를 제공하면 드림워커 갑옷을 제작하겠습니다. .",o="동부 역병지대의 희망의 빛 예배당에 있는 레이네에게 더럽혀진 면갑 1개, 닳아해진 가죽 조각 15개, 거친 경화 가죽 6개, 마력의 결정체 2개를 가져가면 꿈의감시자 투구를 만들어 줄 것입니다."}
+t[9089]={d="지난 전쟁에서 많은 영웅들이 쓰러졌고 오늘날까지도 많은 영웅들이 스컬지의 손에 죽임을 당하고 있습니다.  죽은 자의 시체에서 갑옷을 벗기고 알 수 없는 용도로 사용하기 위해 낙스라마스로 가져갑니다.$B$B더럽혀진 갑옷과 사마귀 갑옷 스크랩을 회수하고 필요한 다른 재료 구성 요소를 제공하면 드림워커 갑옷을 제작하겠습니다. .",o="동부 역병지대의 희망의 빛 예배당에 있는 레이네에게 더럽혀진 어깨보호대 1개, 닳아해진 가죽 조각 12개, 거친 경화 가죽 5개, 마력의 결정체 1개를 가져가면 꿈의감시자 어깨갑옷을 만들어 줄 것입니다."}
+t[9090]={d="지난 전쟁에서 많은 영웅들이 쓰러졌고 오늘날까지도 많은 영웅들이 스컬지의 손에 죽임을 당하고 있습니다.  죽은 자의 시체에서 갑옷을 벗기고 알 수 없는 용도로 사용하기 위해 낙스라마스로 가져갑니다.$B$B더럽혀진 갑옷과 사마귀 갑옷 스크랩을 회수하고 필요한 다른 재료 구성 요소를 제공하면 드림워커 갑옷을 제작하겠습니다. .",o="동부 역병지대의 희망의 빛 예배당에 있는 레이네에게 더럽혀진 장화 1개, 닳아해진 가죽 조각 12개, 달빛 옷감 3개, 거친 경화 가죽 2개를 가져가면 꿈의감시자 장화를 만들어 줄 것입니다."}
+t[90902]={o="성스러운 빛 능력으로 상처 입은 죽음경비병 5명을 치유해야 합니다."}
+t[9091]={d="지난 전쟁에서 많은 영웅들이 쓰러졌고 오늘날까지도 많은 영웅들이 스컬지의 손에 죽임을 당하고 있습니다.  죽은 자의 시체에서 갑옷을 벗기고 알 수 없는 용도로 사용하기 위해 낙스라마스로 가져갑니다.$B$B더럽혀진 갑옷과 사마귀 갑옷 스크랩을 회수하고 필요한 다른 재료 구성 요소를 제공하면 드림워커 갑옷을 제작하겠습니다. .",o="동부 역병지대의 희망의 빛 예배당에 있는 레이네에게 더럽혀진 손보호구 1개, 닳아해진 가죽 조각 8개, 거친 경화 가죽 5개, 마력의 결정체 1개를 가져가면 꿈의감시자 장갑을 만들어 줄 것입니다."}
+t[9092]={d="지난 전쟁에서 많은 영웅들이 쓰러졌고 오늘날까지도 많은 영웅들이 스컬지의 손에 죽임을 당하고 있습니다.  죽은 자의 시체에서 갑옷을 벗기고 알 수 없는 용도로 사용하기 위해 낙스라마스로 가져갑니다.$B$B더럽혀진 갑옷과 사마귀 갑옷 스크랩을 회수하고 필요한 다른 재료 구성 요소를 제공하면 드림워커 갑옷을 제작하겠습니다. .",o="동부 역병지대의 희망의 빛 예배당에 있는 레이네에게 더럽혀진 벨트 1개, 닳아해진 가죽 조각 8개, 달빛 옷감 3개, 거친 경화 가죽 2개를 가져가면 꿈의감시자 벨트를 만들어 줄 것입니다."}
+t[9093]={d="지난 전쟁에서 많은 영웅들이 쓰러졌고 오늘날까지도 많은 영웅들이 스컬지의 손에 죽임을 당하고 있습니다.  죽은 자의 시체에서 갑옷을 벗기고 알 수 없는 용도로 사용하기 위해 낙스라마스로 가져갑니다.$B$B더럽혀진 갑옷과 사마귀 갑옷 스크랩을 회수하고 필요한 다른 재료 구성 요소를 제공하면 드림워커 갑옷을 제작하겠습니다. .",o="동부 역병지대의 희망의 빛 예배당에 있는 레이네에게 더럽혀진 손목보호대 1개, 닳아해진 가죽 조각 6개, 신비한 수정 1개, 거친 경화 가죽 2개를 가져가면 꿈의감시자 손목보호구를 만들어 줄 것입니다."}
+t[9095]={d="As a Watcher, I was allowed access to many of Medivh's personal effects. Among those items, I found the tomes most enlightening. While the majority of the books were filled with - to put it bluntly - tripe, there were some gems. One of those tomes documented the creation of a set of armor fit for an archmage: Frostfire.$B$B<Angela points to her head.>$B$BIt's all in here and I am willing to share the fruits of that knowledge with you as long as you are able to provide me with the necessary materials.",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스에게 더럽혀진 로브 1개, 닳아해진 천 조각 25개, 달빛 옷감 4개, 마력의 결정체 2개를 가져가면 얼음불꽃 로브를 만들어 줄 것입니다."}
+t[9096]={d="As a Watcher, I was allowed access to many of Medivh's personal effects. Among those items, I found the tomes most enlightening. While the majority of the books were filled with - to put it bluntly - tripe, there were some gems. One of those tomes documented the creation of a set of armor fit for an archmage: Frostfire.$B$B<Angela points to her head.>$B$BIt's all in here and I am willing to share the fruits of that knowledge with you as long as you are able to provide me with the necessary materials.",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스에게 더럽혀진 다리보호구 1개, 닳아해진 천 조각 20개, 달빛 옷감 4개, 마력의 결정체 2개를 가져가면 얼음불꽃 다리보호구를 만들어 줄 것입니다."}
+t[9097]={d="As a Watcher, I was allowed access to many of Medivh's personal effects. Among those items, I found the tomes most enlightening. While the majority of the books were filled with - to put it bluntly - tripe, there were some gems. One of those tomes documented the creation of a set of armor fit for an archmage: Frostfire.$B$B<Angela points to her head.>$B$BIt's all in here and I am willing to share the fruits of that knowledge with you as long as you are able to provide me with the necessary materials.",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스에게 더럽혀진 모자1개, 닳아해진 천 조각 15개, 달빛 옷감 3개, 마력의 결정체 3개를 가져가면 얼음불꽃 관을 만들어 줄 것입니다."}
+t[9098]={d="As a Watcher, I was allowed access to many of Medivh's personal effects. Among those items, I found the tomes most enlightening. While the majority of the books were filled with - to put it bluntly - tripe, there were some gems. One of those tomes documented the creation of a set of armor fit for an archmage: Frostfire.$B$B<Angela points to her head.>$B$BIt's all in here and I am willing to share the fruits of that knowledge with you as long as you are able to provide me with the necessary materials.",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스에게 더럽혀진 어깨보호구 1개, 닳아해진 천 조각 12개, 달빛 옷감 2개, 거친 경화 가죽 3개를 가져가면 얼음불꽃 어깨보호대를 만들어 줄 것입니다."}
+t[9099]={d="저는 감시자로서 메디브의 개인 물품에 접근할 수 있었는데 그 중에서 매우 중요한 내용의 책을 몇 권 발견했답니다. 핵심만 얘기하자면 책의 대부분은 쓸데없는 내용이었지만 일부는 아주 중요한 내용이었어요. 그 중 한 권에 대마법사가 입는 얼음불꽃 의복 만드는 방법이 설명되어 있었죠.$B$B<자신의 머리를 가리키는 안젤라>$B$B그 내용은 모두 제 머릿속에 들어 있어요. 필요한 재료를 가지고 오시면 당신에게도 그 지식의 열매를 나누어 드리도록 하지요.",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스에게 더럽혀진 덧신 1개, 닳아해진 천 조각 12개, 달빛 옷감 2개, 거친 경화 가죽 3개를 가져가면 얼음불꽃 덧신을 만들어 줄 것입니다."}
+t[91]={d="이곳 붉은마루 산맥 동쪽 언덕엔 스톰윈드의 적이 우글거리고 있습니다. 한 사악한 녀석이 비전 마술을 사용하여 마을 사람들을 불안과 공포에 떨게하고 있습니다. 이 사악한 일을 벌이고 있는 장본인은 바로 모건스라는 자입니다.$b$b현재 모건스는 잿빛가죽놀을 다스리며 자신의 명령을 따르게 하고 있습니다. 레이크샤이어의 법에 따르면 왕국의 죄인을 돕게 되면 사형에 처하도록 되어 있습니다.$b$b이 사악한 놀들에게 레이크샤이어의 이름으로 처벌을 내려야만 합니다!$b$b그들을 처치하고 잿빛가죽일족 펜던트 10개를 가져다주시면 보상해 드리도록 하겠습니다.",o="레이크샤이어 마을 회관에 있는 집행관 코나처에게 잿빛가죽일족 펜던트 10개를 가져가야 합니다."}
+t[910]={d="I have heard tales of the mighty ships that sail between Ratchet and Booty Bay!  That would be so cool to sail on the ocean and fight in many great sea battles.  Maybe I will be a mighty Horde sailor when I grow up!  Yeah!$B$BWould you take me to see the Ratchet docks, please?  I promise I won't get into the water or cause any trouble - I just want to see the big boats and smell the salty sea water!  Yeah!",o="돌보고 있는 고아를 불모의 땅에 있는 톱니항까지 데려다 주어야 합니다."}
+t[9100]={d="As a Watcher, I was allowed access to many of Medivh's personal effects. Among those items, I found the tomes most enlightening. While the majority of the books were filled with - to put it bluntly - tripe, there were some gems. One of those tomes documented the creation of a set of armor fit for an archmage: Frostfire.$B$B<Angela points to her head.>$B$BIt's all in here and I am willing to share the fruits of that knowledge with you as long as you are able to provide me with the necessary materials.",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스에게 더럽혀진 장갑 1개, 닳아해진 천 조각 8개, 달빛 옷감 4개를 가져가면 얼음불꽃 장갑을 만들어 줄 것입니다."}
+t[9101]={d="As a Watcher, I was allowed access to many of Medivh's personal effects. Among those items, I found the tomes most enlightening. While the majority of the books were filled with - to put it bluntly - tripe, there were some gems. One of those tomes documented the creation of a set of armor fit for an archmage: Frostfire.$B$B<Angela points to her head.>$B$BIt's all in here and I am willing to share the fruits of that knowledge with you as long as you are able to provide me with the necessary materials.",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스에게 더럽혀진 허리띠 1개, 닳아해진 천 조각 8개, 신비한 수정 2개, 달빛 옷감 2개를 가져가면 얼음불꽃 허리띠를 만들어 줄 것입니다."}
+t[9102]={d="저는 감시자로서 메디브의 개인 물품에 접근할 수 있었는데 그 중에서 매우 중요한 내용의 책을 몇 권 발견했답니다. 핵심만 얘기하자면 책의 대부분은 쓸데없는 내용이었지만 일부는 아주 중요한 내용이었어요. 그 중 한 권에 대마법사가 입는 얼음불꽃 의복 만드는 방법이 설명되어 있었죠.$B$B<자신의 머리를 가리키는 안젤라>$B$B그 내용은 모두 제 머릿속에 들어 있어요. 필요한 재료를 가지고 오시면 당신에게도 그 지식의 열매를 나누어 드리도록 하지요.",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스에게 더럽혀진 손목보호구 1개, 닳아해진 천 조각 6개, 신비한 수정 1개, 마력의 결정체 1개를 가져가면 얼음불꽃 팔보호구를 만들어 줄 것입니다."}
+t[9103]={d="나는 허세 따위는 부리지 않는다, 애송아. 암흑의 역병의심장 의복을 지니고 있으면 우리 둘을 해치우는 것쯤은 일도 아니다. 가격이 아주 비싼 것도 바로 이 때문이지. 만약 내가 죽는다면 이 갑옷이 있는 사람은 부자가 될 게야.$B$B내가 시키는 대로 하지 않는다면 네놈이 죽건 말건 전혀 신경 쓰지 않을 것이다. 내가 말하는 재료를 가지고 와라. 그럼 우리 모두 이득을 보게 될 것이다. 아니면 죽든지. 이건 벌써 설명했군...",o="동부 역병지대의 희망의 빛 예배당에 있는 분노의 마타우스에게 더럽혀진 로브 1개, 닳아해진 천 조각 25개, 달빛 옷감 4개, 마력의 결정체 2개를 가져가면 역병의심장 로브를 만들어 줄 것입니다."}
+t[9104]={d="나는 허세 따위는 부리지 않는다, 애송아. 암흑의 역병의심장 의복을 지니고 있으면 우리 둘을 해치우는 것쯤은 일도 아니다. 가격이 아주 비싼 것도 바로 이 때문이지. 만약 내가 죽는다면 이 갑옷이 있는 사람은 부자가 될 게야.$B$B내가 시키는 대로 하지 않는다면 네놈이 죽건 말건 전혀 신경 쓰지 않을 것이다. 내가 말하는 재료를 가지고 와라. 그럼 우리 모두 이득을 보게 될 것이다. 아니면 죽든지. 이건 벌써 설명했군...",o="동부 역병지대의 희망의 빛 예배당에 있는 분노의 마타우스에게 더럽혀진 다리보호구 1개, 닳아해진 천 조각 20개, 달빛 옷감 4개, 마력의 결정체 2개를 가져가면 역병의심장 다리보호구를 만들어 줄 것입니다."}
+t[9105]={d="나는 허세 따위는 부리지 않는다, 애송아. 암흑의 역병의심장 의복을 지니고 있으면 우리 둘을 해치우는 것쯤은 일도 아니다. 가격이 아주 비싼 것도 바로 이 때문이지. 만약 내가 죽는다면 이 갑옷이 있는 사람은 부자가 될 게야.$B$B내가 시키는 대로 하지 않는다면 네놈이 죽건 말건 전혀 신경 쓰지 않을 것이다. 내가 말하는 재료를 가지고 와라. 그럼 우리 모두 이득을 보게 될 것이다. 아니면 죽든지. 이건 벌써 설명했군...",o="동부 역병지대의 희망의 빛 예배당에 있는 분노의 마타우스에게 더럽혀진 모자 1개, 닳아해진 천 조각 15개, 달빛 옷감 3개, 마력의 결정체 3개를 가져가면 역병의심장 관을 만들어 줄 것입니다."}
+t[9106]={d="나는 허세 따위는 부리지 않는다, 애송아. 암흑의 역병의심장 의복을 지니고 있으면 우리 둘을 해치우는 것쯤은 일도 아니다. 가격이 아주 비싼 것도 바로 이 때문이지. 만약 내가 죽는다면 이 갑옷이 있는 사람은 부자가 될 게야.$B$B내가 시키는 대로 하지 않는다면 네놈이 죽건 말건 전혀 신경 쓰지 않을 것이다. 내가 말하는 재료를 가지고 와라. 그럼 우리 모두 이득을 보게 될 것이다. 아니면 죽든지. 이건 벌써 설명했군...",o="동부 역병지대의 희망의 빛 예배당에 있는 분노의 마타우스에게 더럽혀진 어깨보호구 1개, 닳아해진 천 조각 12개, 달빛 옷감 2개, 거친 경화 가죽 3개를 가져가면 역병의심장 어깨보호대를 만들어 줄 것입니다."}
+t[9107]={d="나는 허세 따위는 부리지 않는다, 애송아. 암흑의 역병의심장 의복을 지니고 있으면 우리 둘을 해치우는 것쯤은 일도 아니다. 가격이 아주 비싼 것도 바로 이 때문이지. 만약 내가 죽는다면 이 갑옷이 있는 사람은 부자가 될 게야.$B$B내가 시키는 대로 하지 않는다면 네놈이 죽건 말건 전혀 신경 쓰지 않을 것이다. 내가 말하는 재료를 가지고 와라. 그럼 우리 모두 이득을 보게 될 것이다. 아니면 죽든지. 이건 벌써 설명했군...",o="동부 역병지대의 희망의 빛 예배당에 있는 분노의 마타우스에게 더럽혀진 덧신 1개, 닳아해진 천 조각 12개, 달빛 옷감 2개, 거친 경화 가죽 3개를 가져가면 역병의심장 덧신을 만들어 줄 것입니다."}
+t[9108]={d="나는 허세 따위는 부리지 않는다, 애송아. 암흑의 역병의심장 의복을 지니고 있으면 우리 둘을 해치우는 것쯤은 일도 아니다. 가격이 아주 비싼 것도 바로 이 때문이지. 만약 내가 죽는다면 이 갑옷이 있는 사람은 부자가 될 게야.$B$B내가 시키는 대로 하지 않는다면 네놈이 죽건 말건 전혀 신경 쓰지 않을 것이다. 내가 말하는 재료를 가지고 와라. 그럼 우리 모두 이득을 보게 될 것이다. 아니면 죽든지. 이건 벌써 설명했군...",o="동부 역병지대의 희망의 빛 예배당에 있는 분노의 마타우스에게 더럽혀진 장갑 1개, 닳아해진 천 조각 8개, 달빛 옷감 4개를 가져가면 역병의심장 장갑을 만들어 줄 것입니다."}
+t[9109]={d="나는 허세 따위는 부리지 않는다, 애송아. 암흑의 역병의심장 의복을 지니고 있으면 우리 둘을 해치우는 것쯤은 일도 아니다. 가격이 아주 비싼 것도 바로 이 때문이지. 만약 내가 죽는다면 이 갑옷이 있는 사람은 부자가 될 게야.$B$B내가 시키는 대로 하지 않는다면 네놈이 죽건 말건 전혀 신경 쓰지 않을 것이다. 내가 말하는 재료를 가지고 와라. 그럼 우리 모두 이득을 보게 될 것이다. 아니면 죽든지. 이건 벌써 설명했군...",o="동부 역병지대의 희망의 빛 예배당에 있는 분노의 마타우스에게 더럽혀진 허리띠 1개, 닳아해진 천 조각 8개, 신비한 수정 2개, 달빛 옷감 2개를 가져가면 역병의심장 허리띠를 만들어 줄 것입니다."}
+t[911]={d="그들은 잿빛 골짜기가 새로운 개척지이며 불모의 땅에 있는 모르샨 성루가 그곳으로 가는 관문이라고 합니다.  길들여지지 않은 야생에서 필요한 모든 것을 개척하는 개척자가 되는 것은 정말 멋질 것입니다!  이곳이 앞으로 호드와 얼라이언스가 가장 많이 충돌할 곳이라고 하던데, 저도 거기에 있고 싶습니다. $N!$B$B저를 모르샨 성벽으로 데려다 주시면 국경이 어떻게 생겼는지 볼 수 있습니다.  제발?  호드가 냄새 나는 나이트 엘프를 몰아내고 있는 곳을 보고 싶어요!",o="불모의 땅 북부에서 잿빛 골짜기로 들어가기 직전에 있는 몰샨의 망루까지 돌보고 있는 고아를 데려다 주어야 합니다."}
+t[9110]={d="나는 허세 따위는 부리지 않는다, 애송아. 암흑의 역병의심장 의복을 지니고 있으면 우리 둘을 해치우는 것쯤은 일도 아니다. 가격이 아주 비싼 것도 바로 이 때문이지. 만약 내가 죽는다면 이 갑옷이 있는 사람은 부자가 될 게야.$B$B내가 시키는 대로 하지 않는다면 네놈이 죽건 말건 전혀 신경 쓰지 않을 것이다. 내가 말하는 재료를 가지고 와라. 그럼 우리 모두 이득을 보게 될 것이다. 아니면 죽든지. 이건 벌써 설명했군...",o="동부 역병지대의 희망의 빛 예배당에 있는 분노의 마타우스에게 더럽혀진 손목보호구 1개, 닳아해진 천 조각 6개, 신비한 수정 1개, 마력의 결정체 1개를 가져가면 역병의심장 팔보호구를 만들어 줄 것입니다."}
+t[9111]={d="<Father Montoy makes some strange gestures in the air in front of you.>$B$BBlessed $g boy:girl;, have you found the vestments of the fallen? The poor souls whose last breaths were taken on the field of battle - stripped of everything including their dignity.$B$BBring me the desecrated remnants of the departed along with reagents of purification and you shall know faith.",o="동부 역병지대의 희망의 빛 예배당에 있는 신부 이니고 몬토이에게 더럽혀진 로브 1개, 닳아해진 천 조각 25개, 달빛 옷감 4개, 마력의 결정체 2개를 가져가면 신념의 로브를 만들어 줄 것입니다."}
+t[9112]={d="<Father Montoy makes some strange gestures in the air in front of you.>$B$BBlessed $g boy:girl;, have you found the vestments of the fallen? The poor souls whose last breaths were taken on the field of battle - stripped of everything including their dignity.$B$BBring me the desecrated remnants of the departed along with reagents of purification and you shall know faith.",o="동부 역병지대의 희망의 빛 예배당에 있는 신부 이니고 몬토이에게 더럽혀진 다리보호구 1개, 닳아해진 천 조각 20개, 달빛 옷감 4개, 마력의 결정체 2개를 가져가면 신념의 다리보호구를 만들어 줄 것입니다."}
+t[9113]={d="<Father Montoy makes some strange gestures in the air in front of you.>$B$BBlessed $g boy:girl;, have you found the vestments of the fallen? The poor souls whose last breaths were taken on the field of battle - stripped of everything including their dignity.$B$BBring me the desecrated remnants of the departed along with reagents of purification and you shall know faith.",o="동부 역병지대의 희망의 빛 예배당에 있는 신부 이니고 몬토이에게 더럽혀진 모자 1개, 닳아해진 천 조각 15개, 달빛 옷감 3개, 마력의 결정체 3개를 가져가면 신념의 관을 만들어 줄 것입니다."}
+t[9114]={d="<Father Montoy makes some strange gestures in the air in front of you.>$B$BBlessed $g boy:girl;, have you found the vestments of the fallen? The poor souls whose last breaths were taken on the field of battle - stripped of everything including their dignity.$B$BBring me the desecrated remnants of the departed along with reagents of purification and you shall know faith.",o="동부 역병지대의 희망의 빛 예배당에 있는 신부 이니고 몬토이에게 더럽혀진 어깨보호구 1개, 닳아해진 천 조각 12개, 달빛 옷감 2개, 거친 경화 가죽 3개를 가져가면 신념의 어깨보호대를 만들어 줄 것입니다."}
+t[9115]={d="<Father Montoy makes some strange gestures in the air in front of you.>$B$BBlessed $g boy:girl;, have you found the vestments of the fallen? The poor souls whose last breaths were taken on the field of battle - stripped of everything including their dignity.$B$BBring me the desecrated remnants of the departed along with reagents of purification and you shall know faith.",o="동부 역병지대의 희망의 빛 예배당에 있는 신부 이니고 몬토이에게 더럽혀진 덧신 1개, 닳아해진 천 조각 12개, 달빛 옷감 2개, 거친 경화 가죽 3개를 가져가면 신념의 덧신을 만들어 줄 것입니다."}
+t[9116]={d="<Father Montoy makes some strange gestures in the air in front of you.>$B$BBlessed $g boy:girl;, have you found the vestments of the fallen? The poor souls whose last breaths were taken on the field of battle - stripped of everything including their dignity.$B$BBring me the desecrated remnants of the departed along with reagents of purification and you shall know faith.",o="동부 역병지대의 희망의 빛 예배당에 있는 신부 이니고 몬토이에게 더럽혀진 장갑 1개, 닳아해진 천 조각 8개, 달빛 옷감 4개를 가져가면 신념의 장갑을 만들어 줄 것입니다."}
+t[9117]={d="<Father Montoy makes some strange gestures in the air in front of you.>$B$BBlessed $g boy:girl;, have you found the vestments of the fallen? The poor souls whose last breaths were taken on the field of battle - stripped of everything including their dignity.$B$BBring me the desecrated remnants of the departed along with reagents of purification and you shall know faith.",o="동부 역병지대의 희망의 빛 예배당에 있는 신부 이니고 몬토이에게 더럽혀진 허리띠 1개, 닳아해진 천 조각 8개, 신비한 수정 2개, 달빛 옷감 2개를 가져가면 신념의 허리띠를 만들어 줄 것입니다."}
+t[9118]={d="<Father Montoy makes some strange gestures in the air in front of you.>$B$BBlessed $g boy:girl;, have you found the vestments of the fallen? The poor souls whose last breaths were taken on the field of battle - stripped of everything including their dignity.$B$BBring me the desecrated remnants of the departed along with reagents of purification and you shall know faith.",o="동부 역병지대의 희망의 빛 예배당에 있는 신부 이니고 몬토이에게 더럽혀진 손목보호구 1개, 닳아해진 천 조각 6개, 신비한 수정 1개, 마력의 결정체 1개를 가져가면 신념의 팔보호구를 만들어 줄 것입니다."}
+t[9119]={o="영원노래 숲에 있는 맥지기 벨라니아와 대화해야 합니다."}
+t[9120]={d="이 성물함은 낙스라마스의 주인이 남긴 유일한 물건입니다. 이 성물함을 파괴해서 리치가 다시는 부활하지 못하도록 막는 것이 더 현명한 판단이라고 생각됩니다. 감사하게도 당신은 마음속을 울리는 그 이유에 대해 반문하지 않습니다.$B$B희망의 빛 예배당에 있는 누군가가 이 성물함을 가져다주는 대가로 크게 보답할 것입니다. 켈투자드가 모든 힘을 되찾아 부활한다고 해도 누가 신경이나 쓰겠습니까?",o="동부 역병지대에 있는 희망의 빛 예배당에 켈투자드의 성물함을 가져가야 합니다."}
+t[91208]={o="데스넬에서 겁에 질린 성기사를 찾아야 합니다."}
+t[91209]={o="데스넬을 벗어나는 동쪽 길을 따라 이동해 브릴 마을을 찾아야 합니다. 그런 다음 샤리 스틸웰에게 보고해 훈련을 이어 나가야 합니다."}
+t[9121]={d="두껍게 펼쳐진 역병의 숲 속에 공포의 요새 낙스라마스로 가는 입구가 있어요. 지금까지 낙스라마스로 들어가려는 시도가 수차례 있었지만 룬 차원문에 설치된 마법 수호물 때문에 모두 실패하고 말았었죠. 지금까진 말이예요.$B$B지금은 비전 마법을 통한 은신술로 낙스라마스로 들어갈 수 있어요. 제가 키린 토의 고대 주문을 약간 수정하여 고안해 낸 것이죠. 하지만 은빛 여명회를 위한 당신의 헌신이 다소 부족한 것 같군요. 이 방법은 돈이 상당히 많이 들어갑니다. 이번 제안을 거절하고 은빛 여명회로부터 매우 우호적 또는 확고한 동맹의 평판을 얻으신 후에 다시 오셔도 괜찮아요. 그러면 비용이 좀 줄어들 거예요.",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스가 신비한 수정 5개, 마력의 결정체 2개, 정의의 보주 1개, 60골드를 가져다달라고 부탁했습니다. 또한 은빛 여명회의 평판이 우호적이어야 합니다."}
+t[9122]={d="두껍게 펼쳐진 역병의 숲 속에 공포의 요새 낙스라마스로 가는 입구가 있어요. 지금까지 낙스라마스로 들어가려는 시도가 수차례 있었지만, 룬 차원문에 설치된 마법 수호물 때문에 모두 실패하고 말았었죠. 지금까진 말이예요.$B$B지금은 비전 마법을 통한 은신술로 낙스라마스로 들어갈 수 있어요. 제가 키린 토의 고대 주문을 약간 수정하여 고안해 낸 것이죠. 키린 토의 고대 주문을 제가 약간 수정하는 것이랍니다. 이 방법은 돈이 상당히 많이 들어갑니다. 하지만 은빛 여명회를 위해 당신이 헌신한 바가 적지 않으니 우리가 그 비용의 일부를 부담하겠어요.",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스가 신비한 수정 2개, 마력의 결정체 1개, 30골드를 가져다 달라고 부탁했습니다. 또한 은빛 여명회의 평판이 매우 우호적이어야 합니다."}
+t[9123]={d="두껍게 펼쳐진 역병의 숲 속에 공포의 요새 낙스라마스로 가는 입구가 있어요. 지금까지 낙스라마스로 들어가려는 시도가 수차례 있었지만 룬 차원문에 설치된 마법 수호물 때문에 모두 실패하고 말았었죠. 지금까진 말이예요.$B$B지금은 비전 마법을 통한 은신술로 낙스라마스로 들어갈 수 있어요. 제가 키린 토의 고대 주문을 약간 수정하여 고안해 낸 것이죠. 키린 토의 고대 주문을 제가 약간 수정하는 것이랍니다. 이 방법은 돈이 상당히 많이 들어갑니다. 하지만 은빛 여명회를 위해 헌신하고자 하는 당신의 마음이 확고하니 이번 일에 필요한 비용을 일체 받지 않겠습니다!",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스가 비전 은신 마법으로 낙스라마스로 들어갈 수 있도록 해 줄 것입니다. 은빛 여명회의 평판이 확고한 동맹이어야 합니다."}
+t[9124]={d="이 빛나는 휘장이 갖고 싶지 않습니까?$B$B<십자군 휘장을 집어 드는 레오폴드>$B$B사소한 문제가 하나 있는데 당신이 도와줄 수 있을 겁니다. $N, 보시다시피 저는 낙스라마스로 들어가는 정신 나간 이들에게 지하추적자 갑옷을 제공하고 있습니다. 꼭 필요한 재료를 받고 만들어 주고 있기는 하지만 지하마귀 발톱이 늘 모자란답니다. 그 발톱을 가져다 주시면 병참장교를 만났을 때 유용하게 사용할 수 있는 휘장을 드리겠습니다.",o="동부 역병지대, 희망의 빛 예배당에 있는 사냥꾼 레오폴드가 지하마귀 발톱 30개를 가져다 달라고 부탁했습니다."}
+t[9126]={d="돈 훌리오의 해골사신의 갑옷을 만들려면 해골 조각이 필요하오. 그것도 아주 많이... 낙스라마스로 들어가는 정신 나간 이들이 방어구에 꼭 필요한 재료를 제공하기는 하지만 늘 스컬지 해골 조각이 부족하다오.$B$B어떻게 생각하시오? 손을 좀 더럽히겠지만 스컬지를 해치우는 일에 관심이 있소? 누이 좋고 매부 좋은 일 말이오.",o="동부 역병지대, 희망의 빛 예배당에 있는 암살자 로한이 해골 조각 30개를 가져다 달라고 부탁했습니다."}
+t[9127]={o="나를 돕는 자가 해골 조각을 아무리 많이 가지고 와도 얼마든지 받아줄 수 있소. 남는 해골 조각이 있으면 가지고 오시오. 보상으로 또 다른 휘장을 줄 테니까!"}
+t[9128]={d="여행자님, 만나서 반가워요! 일이 하나 있는데 혹시 관심이 있으실지 모르겠네요. 저는 고용한 사람들에게 대가로 휘장을 드리고 있어요. 병참장교에게 가져가면 귀한 물건을 살 수 있을 겁니다.$B$B당신이 할 일은 정령의 정수를 최대한 많이 가지고 오는 거예요. 많을수록 좋답니다!$B$B전 세계의 다양한 정령들에게서 정령의 정수를 찾을 수 있을 겁니다.",o="동부 역병지대, 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스가 정령의 정수 30개를 가져다 달라고 합니다."}
+t[91282]={o="반다리온 성채를 찾아 브레튼 새뮤얼스에게 보고해야 합니다."}
+t[91285]={o="썩은지느러미 공격자 8마리와 썩은지느러미 선견자 8마리를 처치하고 브레튼 새뮤얼스에게 보고해야 합니다."}
+t[9129]={o="사실은 정령의 정수로 얼음불꽃 의복을 만들어요. 낙스라마스에서 싸우는 마법사들이 입는 물건이죠. 당신 같은 분들이 없다면 우리는 이번 전쟁에서 분명 패배하고 말 거예요. 그러니 정령의 정수를 되도록 많이 가져다주세요. 그 답례로 휘장을 더 드리겠어요."}
+t[91294]={o="반다리온 성채 주민들과 대화해야 합니다."}
+t[913]={d="천둥매 $N은 사나운 야수입니다.  당신이 그들을 대면할 때입니다.  그것이 돌아다니는 곳을 찾아 사냥에 성공한 증거로 그 날개를 내게 가져오라.$B$B이렇게 하면 나와 함께 있는 시간이 거의 끝나갈 것이다.",o="천둥매를 찾아 처치하고 천둥매 날개를 타우라조 야영지에 있는 조른 스카이시어에게 가져가야 합니다."}
+t[9131]={d="무쌍의 전투장비를 본 적 있소? 물론 없을 거요. 당신은 아직 젖먹이 $c에 불과하니까. 내가 설명해줄 테니 영광으로 아시오.$B$B지금 속으로 그게 나랑 무슨 상관이냐고 생각하고 있을 거요. 그렇지 않소? 풋내기 양반, 잘 들으시오! 검은무쇠 조각이 최대한 많이 필요하오. 물론 도움에 대한 답례는 꼭 할 것이오.$B$B우리 용사들에게 입힐 무쌍의 전투장비를 엮는 데 꼭 필요한 검은무쇠 조각을 가져다주시오. 보상은 반드시 하겠소.",o="동부 역병지대, 희망의 빛 예배당에 있는 코팩스가 검은무쇠 조각 30개를 가져다 달라고 부탁했습니다."}
+t[91316]={o="티리스팔 숲의 어둠골짜기에서 튼튼한 목재 12개를 수집해야 합니다."}
+t[91317]={o="티리스팔 숲에서 빛바랜 허드레꾼 8명, 빛바랜 광신자 6명을 처치하고 사령관 루돌프 겔하트의 머리카락을 입수해야 합니다."}
+t[9132]={o="검은무쇠 조각을 한아름 가지고 올 때마다 휘장을 하나씩 주겠소. 많으면 많을수록 좋지. 자, 이 도끼 맛을 보고 싶지 않거든 썩 눈앞에서 사라지시오!"}
+t[9136]={d="저는 낙스라마스에 들어가는 용감한 영웅들에게 꿈의감시자 의복이라는 특별한 방어구를 만들어 주고 있어요. 그들에게 필요한 재료를 거의 다 받고 있기는 하지만 야생 잎사귀가 늘 부족해요. 그래서 이 세계의 식물로부터 야생 잎사귀를 찾아서 가져다줄 사람을 찾고 있지요.$B$B그대의 품위를 떨어뜨리는 일이라고 생각하실지도 모르지만 야생 잎사귀가 없으면 방어구를 만들 수가 없답니다.$B$B그리고 은빛 여명회와 붉은십자군 모두 저에게 자금을 대주고 있기 때문에 저만이 그대에게 원하는 휘장을 드릴 수 있습니다.",o="동부 역병지대, 희망의 빛 예배당에 있는 레이네가 야생 잎사귀 30개를 가져다 달라고 부탁했습니다."}
+t[914]={d="통곡의 동굴에 있는 송곳니의 드루이드들은 미쳐버렸습니다. 처음에는 불모의 땅을 치유하려던 드루이드 귀족이었지만, 지금은 자신들의 비뚤어진 야망을 채우기 위해 이 땅의 판을 새로 짜려하고 있습니다.$B$B송곳니의 드루이드들은 4명의 지도자가 이끌고 있으며, 각기 꿈의 보석을 지니고 있습니다. 꿈에서 본 그들의 얼굴이 지금도 생생합니다! 그들을 처치하고 꿈의 보석을 제게 가져오면 불모의 땅에 다시금 평화를 가져올 수 있을 겁니다.$B$B통곡의 동굴 깊은 곳으로 가세요. 그들을 발견할 수 있을 겁니다. 어서 떠나세요.",o="코브란, 아나콘드라, 피타스, 서펜티스의 보석을 모아 썬더 블러프에 있는 나라 와일드메인에게 돌아가야 합니다."}
+t[9141]={d="뭐야? 계약서를 달라고? 불쑥 나타나서는 경쟁이 치열한 작업 주문 계약서를 달라고 하면 내가 순순히 내어줄 거라 생각했소? 그럴 수는 없지, 애송이 양반! 세계 각지에서 몰려든 장인들이 이곳 최전선에서 일을 달라고 애원하고 있소.$B$B작업 주문을 받고 싶다면 이 세계를 위해 헌신할 준비가 됐다는 것을 증명해 보여야 하오. 명예 휘장을 가지고 오시오. 그런 후에 다시 얘기하도록 하지!$B$B참, 이 계약은 계속 유효한 거요. 당신이 죽을 때까지...",o="동부 역병지대의 희망의 빛 예배당에 있는 파견사령관 메츠가 은빛 여명회 명예 휘장을 가져다 달라고 부탁했습니다."}
+t[9142]={d="당신은 훈련을 알고, 꼬마 야.  용맹 토큰 1개로 장인의 영장을 받을 수 있습니다.",o="애송이 양반, 아까 해봤지 않소? 명예 휘장 하나당 장인의 계약서 한 장이오."}
+t[91488]={o="이끼발굽 가죽 5개를 아즈샤라 발로르모크에 있는 쿠를에게 가져가야 합니다."}
+t[91497]={o="감시관의 인장과 전사의 인장, 순찰자의 인장을 신도레이 소환의 고서로 가져가야 합니다."}
+t[915]={d="ICE CREAM!  Oh please please please could you get me some ice cream?!  Strawberry is my favorite flavor, and there's no better strawberry ice cream in the world than Tigule and Foror's Strawberry Ice Cream!  It's my favorite ice cream in the whole wide world!$B$BI had it once a long time ago when I was at the Shimmering Flats race track, but I heard that they might be selling them in town now!  Please?  Pretty please?  With Tigule and Foror's Strawberry Ice Cream on top??!?!",o="돌보고 있는 고아에게 딸기 아이스크림을 사다 주어야 합니다. 티굴의 딸기 아이스크림을 아주 좋아하는 것 같습니다."}
+t[91500]={o="신도레이의 인장을 파괴한 후, 학자 림토리의 머리카락을 발로르모크에 있는 아그토르 블러드피스트에게 가져가야 합니다."}
+t[9153]={d="하늘을 떠다니는 스컬지의 죽음의 요새가 호드와 얼라이언스의 땅에 역병을 퍼뜨리고 있소. 타나리스, 저주받은 땅, 여명의 설원 그리고 불타는 평원이 하늘을 떠다니는 요새의 그림자로 뒤덮여 있단 말이오.$B$B우리의 힘을 하나로 모아야만 놈들을 쫓아낼 수 있소.$B$B죽음의 요새는 침공 지역 곳곳에 설치한 마법진으로부터 동력을 공급받고 있소. 이 마법진 주위를 둘러싸고 있는 멍청한 놈들을 해치우면 죽음의 요새의 방어선을 무너뜨릴 수 있을 거요.",o="지도를 확인하여 스컬지가 침공한 지역을 찾아야 합니다. 그곳에서 요새 아래 모인 스컬지를 무찔러 죽음의 요새를 공격해야 합니다. 죽음의 룬 10개를 모아서 동부 역병지대, 희망의 빛 예배당에 있는 사령관 토마스 헬러랜에게 돌아가십시오."}
+t[91531]={o="학자 림토리의 머리카락을 오그리마에 있는 벨그롬 록마울에게 가져가야 합니다."}
+t[91538]={o="신도레이 소환의 고서를 발로르모크에 있는 제디가에게 가져가야 합니다."}
+t[9154]={d="우리가 전에 본 것보다 더 많은 수의 스컬지가 돌아왔습니다. 은빛 여명회에서는 이 땅을 지킬 의지와 능력이 있는 모든 남녀를 모집하고 있습니다.$b$b우리와 뜻을 같이한다면 동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 이 문서를 가지고 가십시오.",o="동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 징병 통지서를 가져가야 합니다."}
+t[91547]={o="신도레이 소환의 고서를 오그리마에 있는 제브로스트에게 가져가야 합니다."}
+t[91548]={o="저주받은 땅 폭풍의 제단에서 신도레이 소환의 고서를 사용해 벡졸을 소환해야 합니다. 그런 다음 벡졸의 심장을 오그리마에 있는 제브로스트에게 가져가야 합니다."}
+t[91564]={o="미스릴 형틀 2개와 기계 수리 장비 1개를 흐나즈 블런더플레임에게 가져가야 합니다."}
+t[91568]={o="보물 모종삽 3000으로 명가 보물 조각 10개를 파낸 다음, 발로르모크에 있는 이즈비 글리드피즈에게 가져가야 합니다."}
+t[91569]={o="마나흡수 마법봉을 발로르모크에 있는 이즈비 길드피즈에게 가져가야 합니다."}
+t[916]={d="난 그늘 거미굴에 서식하는 나무그물거미를 관찰하기 위해 그늘 협곡에 왔소. 거미류 중에서도 아주 큰 종이지. 난 세계수가 놈들에게 뭔가 큰 영향을 미쳤다고 생각하오. 표본을 채취해 내 가설이 맞는지 확인하고 싶소.$B$B그러자면 먼저 나무그물거미의 독이 좀 필요하지. 북쪽에 있는 그늘 거미굴 주변과 내부에 있는 거미들에게서 나무그물거미의 독주머니를 모아 주시오. 그러면 그들의 사촌 뻘 되는 작은 종의 거미들과 비교할 수 있을 거요.",o="알드랏실에 있는 길스할란 윈드워커에게 나무그물거미의 독주머니 10개를 가져가야 합니다."}
+t[91607]={o="거대한 수정을 감정할 사람을 찾아야 합니다."}
+t[91608]={o="쿠를의 공기총을 사용해 말벌 둥지에서 야생 꿀 5개를 채취해야 합니다."}
+t[91610]={o="발로르모크에 있는 쿠를에게 줄 겨울오징어 10마리를 낚아야 합니다."}
+t[91611]={o="매머드 상어 스테이크를 발로르모크에 있는 쿠를에게 가져가야 합니다."}
+t[9165]={d="모험가의 도움 없이는 전 무사히 보급품을 수송할 수 없을 거예요! 난데없이 나타난 스컬지 때문에 여기까지 못올 뻔 했어요.$B$B<이마의 땀을 훔쳐내는 경비병 디디어>$B$B저희는 야전사령관 챔버스가 도착할 때까지 여기서 기다려야 합니다. 챔버스가 무사통과 확인서에 서명을 해주면 희망의 빛 예배당에 있는 파견사령관 메츠에게 가져가십시오.$B$B그리고 $N, 챔버스 근처에 있을 때는 말 조심하십시오. 귀를 물어뜯거나 숨통을 끊어버릴지도 모르니까요. 충분히 그러고도 남을 인물입니다...",o="동부 역병지대, 희망의 빛 예배당에 있는 파견사령관 메츠에게 무사통과 확인서를 가져가서 서명을 받아야 합니다."}
+t[91685]={o="멘나르 호수에 있는 지맥 균열에 마나흡수 마법봉을 사용한 후, 멘나르의 눈물을 이즈비 길드피즈에게 가져가야 합니다."}
+t[91688]={o="영원의 정상으로 이동해 드루이드를 만나 생존자 마을에 관해 이야기해야 합니다."}
+t[91696]={o="나무껍질 어미를 마른가지일족 소굴 밖으로 호위한 후 나무껍질 땅굴로 돌아가야 합니다."}
+t[91697]={o="나무껍질 땅굴에서 장로 미스트포와 장로 파인스피커를 찾아 대화해야 합니다."}
+t[91698]={o="마른가지일족 감시관에게서 마른가지일족 열쇠를 회수한 후 나무 껍질 우리로 가야 합니다."}
+t[917]={d="거미의 독도 구했으니 이제 살아 있는 표본이 필요하오. 거대한 거미를 산 채로 잡아다 달라는 무리한 부탁을 하지는 않겠소이다. 젊은 $c, 그렇다고 늙은 내가 직접 그 거대한 놈을 상대할 수도 없는 노릇이니...$B$B하지만 아직 부화하지 않은 거미 알을 찾을 수 있다면 훨씬 쉽게 표본을 손에 넣을 수 있을 거요. 부화하지 않은 거미라면 안전하게 가둘 수도 있을 것이고...$B$B그늘 거미굴로 깊숙이 들어 가면 그들의 둥지가 있을 거요. 둥지에서 알을 찾아 내게 가져다주시오.",o="알드랏실에 있는 길스할란에게 나무그물거미알을 가져가야 합니다."}
+t[91723]={o="석영 광산에서 코볼트 흙점쟁이 8마리를 처치한 후, 아조라의 탑에 있는 해미시 버그워트에게 가야 합니다."}
+t[91724]={o="돌무덤 호수에서 데피아즈단 견습마술사 8명을 처치한 후, 아조라의 탑에 있는 해미시 버그워트에게 가야 합니다."}
+t[91725]={o="돌무덤 호수 주변 놀 야영지에서 도난당한 마법부여용품 5개를 모아 아조라의 탑 근처 블릭시 피츠윙크에게 반환해야 합니다."}
+t[91732]={o="석영 광산에서 채광 도구 4개를 입수한 후, 동부 벌목지에 있는 하가르 로우에게 가야 합니다."}
+t[91733]={o="동부 벌목지에서 떠밀려 내려온 흠뻑 젖은 도끼와 물에 젖은 톱, 물에 젖은 도구상자를 찾아 오르민 펠포드에게 반환해야 합니다."}
+t[91734]={o="아즈샤라에서 제디가와 대화해야 합니다."}
+t[91735]={o="아즈샤라에서 제디가와 대화해야 합니다."}
+t[91737]={o="아즈샤라에서 제디가와 대화해야 합니다."}
+t[91740]={o="크로아키의 머리카락을 마루목 감시탑에 있는 메렐 로스에게 가져가야 합니다."}
+t[91741]={o="책을 수사 팩스턴에게 반환해야 합니다."}
+t[91743]={o="노스샤이어 계곡에 있는 코볼트에게서 도난당한 책 8권을 되찾아 수사 팩스턴에게 반환해야 합니다."}
+t[91745]={o="노스샤이어 계곡의 메아리 광산 밖에서 켈시 파고와 대화해야 합니다."}
+t[91746]={o="엘름포의 머리카락을 골드샤이어 근처에 있는 헬렌 펠트스키너에게 전달해야 합니다."}
+t[91751]={o="엘윈 숲에서 늑대를 무두질해 질긴 늑대 모피 7장을 입수한 후, 골드샤이어 근처에 있는 헬렌 펠트스키너에게 전달해야 합니다."}
+t[91752]={o="반짝이추적자 나르프에게서 \"그림책\" 자루를 되찾은 후, 노스샤이어 수도원에 있는 치안대장 맥브라이드에게 가져가야 합니다."}
+t[91753]={o="아조라의 탑에 있는 키타 파이어윈드가 희미하게 빛나는 잔류물 3개를 모아오라고 했습니다. 희미하게 빛나는 잔류물은 코볼트 흙점쟁이에게서 조잡한 밀랍 입상을 입수한 후 마력을 추출하여 획득할 수 있습니다."}
+t[91754]={o="하이잘 산 기슭에서 오염되지 않은 흙 표본 6개를 채취해야 합니다."}
+t[91755]={o="하이잘 산기슭에 있는 오염된 관목에서 푸른 잎 12개를 채집해야 합니다."}
+t[91758]={o="노스샤이어 수도원 뒤편 마구간 근처에 있는 토르드린 스턴블레이드와 대화해야 합니다."}
+t[91770]={o="프락시누스에게 찜질약을 발라야 합니다."}
+t[91772]={o="코볼트 발자취를 따라간 후, 조사 결과와 코볼트 추적 도구를 골드샤이어의 치안대장 더그한에게 전해야 합니다."}
+t[91775]={o="잃어버린 책 6권과 \"정령과 놀기\"를 찾아 치안대장 더그한에게 반환해야 합니다."}
+t[91777]={o="\"호기심 많은 꼬마 마법사를 위한 풍수지리\"와 \"비전 해설서: 쉬운 말로 배우는 마법 물체\"를 회수해 노스샤이어 수도원에 있는 수사 팩스턴에게 반납해야 합니다."}
+t[9178]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order BS-091:$B$B120 Dense Weightstones.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루에게 강도 높은 무게추 120개와 장인의 계약서: 강도 높은 무게추를 가져가야 합니다."}
+t[9179]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order BS-428:$B$B3 Imperial Plate Chests.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 황제의 판금 흉갑 3개와 장인의 계약서: 황제의 판금 흉갑을 가져가야 합니다."}
+t[91794]={o="호드 깃발 1개와 호드 문장 조각 3개를 세월숲에 있는 칼틴잔에게 가져가야 합니다."}
+t[918]={d="텔드랏실의 나무괴물들은 자연의 정령이오. 어떤 면에서 이 나무괴물은 우리 생태계의 동식물에 대한 자연의 질서를 반영하고 있소. 그러니 이러한 나무괴물들이 사나워졌다는 것은 우려할 만한 일이 아닐 수 없소.$B$B난 토양에 무언가 문제가 있다고 믿고 있소. 그래서 여러 가지 방법으로 식물을 재배해 보고 그 결과를 나무괴물 씨앗에도 적용해 보고 싶소. 그러니 그대가 알아메스 호수 주위의 나무괴물들에게서 씨앗을 모아서 내게 좀 가져다주시겠소?",o="알아메스 호수에 있는데날란에게 나무괴물 씨앗 8개를 가져가야 합니다."}
+t[9181]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order BS-697:$B$B3 Volcanic Hammers.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 화산 망치 3개와 장인의 계약서: 화산 망치를 가져가야 합니다."}
+t[9182]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order BS-6020:$B$B3 Huge Thorium Battleaxes.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 거대한 토륨 전투도끼 3개와 장인의 계약서: 거대한 토륨 전투도끼를 가져가야 합니다."}
+t[9183]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order BS-80:$B$B3 Radiant Circlets.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 찬란하게 빛나는 머리장식 3개와 장인의 계약서: 찬란하게 빛나는 머리장식을 가져가야 합니다."}
+t[9184]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order LW-971:$B$B10 Wicked Leather Headbands.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 악의의 가죽 머리띠 10개와 장인의 계약서: 악의의 가죽 머리띠를 가져가야 합니다."}
+t[9185]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order LW-448:$B$B25 Rugged Armor Kits.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 튼튼한 방어구 키트 25개와 장인의 계약서: 튼튼한 방어구 키트를 가져가야 합니다."}
+t[91858]={o="은빛소나무 숲의 공동묘지로 이동한 후 트레반 롤을 찾아가 실종된 대지 고리회 여행자에 관해 얘기해야 합니다."}
+t[91859]={o="죽음경비병 발드렌을 찾아가 최근 공동묘지를 지나간 정체불명의 대지 고리회 여행자들에 관해 얘기해야 합니다."}
+t[9186]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order LW-736:$B$B9 Wicked Leather Belts.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 악의의 가죽 허리띠 9개와 장인의 계약서: 악의의 가죽 허리띠를 가져가야 합니다."}
+t[91860]={o="동쪽의 펜리스 섬을 조사한 후, 대지 고리회 일행의 운명을 알아내야 합니다."}
+t[91861]={o="북쪽의 펜리스 요새를 조사하고 실종된 대지 고리회 일행을 찾아야 합니다."}
+t[91862]={o="썩은가죽 놀에게서 펜리스 섬 열쇠를 회수한 후, 열쇠를 사용해 루미나 윈드싱어를 구출해야 합니다."}
+t[9187]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order LW-8485:$B$B4 Runic Leather Pants.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 룬문자 가죽 바지 4개와 장인의 계약서: 룬문자 가죽 바지를 가져가야 합니다."}
+t[91877]={o="하이잘 산에서 마에리온 텔레마케스를 찾아야 합니다."}
+t[9188]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order TR-95:$B$B6 Brightcloth Pants.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 빛매듭 바지 6개와 장인의 계약서: 빛매듭 바지를 가져가야 합니다."}
+t[91881]={o="전초기지에서 세피라 에버브라이트를 만나야 합니다."}
+t[91882]={o="하이잘 산에서 대연합군의 흔적을 찾아야 합니다."}
+t[91883]={o="벌레날개 자라트를 처치하고 옴누론의 창을 반환해야 합니다."}
+t[919]={d="작은 나무괴물들이 알아메스 호수 주변에 자라고 있소. 이 씨눈들이 우리가 손쓸 수 없을 정도로 오염된 것 같아 걱정스럽소. 문제의 소지가 되기 전에 그 땅에서 씨눈들을 제거해야 하오.$B$B호숫가를 지나다가 나무괴물 씨눈을 발견하면 모두 가져다주시오. 우리의 영토가 깨끗하게 유지될 수 있도록 도와주시오!",o="알아메스 호수에 있는 데날란에게 나무괴물 씨눈 12개를 가져가야 합니다."}
+t[9190]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order TR-635:$B$B8 Runecloth Boots.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 룬매듭 장화 8개와 장인의 계약서: 룬매듭 장화를 가져가야 합니다."}
+t[9191]={d="이 계약서를 가져가는 자는 아래 작업을 완수하는 조건으로 원하는 휘장을 보상으로 받을 수 있다.$B$B작업 주문 번호 TR-9999:$B$B룬매듭 가방 8개$B$B완성된 물건은 모두 동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 전달해야 한다.$B$B물건이 변형되거나 파손된 경우 이 계약은 무효로 처리된다.$B$B-은빛 여명회 파견사령관 메츠",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 룬매듭 가방 8개와 장인의 계약서: 룬매듭 가방을 가져가야 합니다."}
+t[91920]={o="멀록 눈 3개를 모아 공동묘지에 있는 연금술사 렌퍼럴에게 가져가야 합니다."}
+t[91921]={o="공동묘지 북쪽의 이바르 호박밭에 있는 쿠인 요릭에게 쿠인의 물약을 가져가야 합니다."}
+t[91923]={o="씁쓸한 셀라스트루스를 찾아 처치한 후, 부서진 잎사귀를 갖고 사일렌에게 가야 합니다."}
+t[9194]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order TR-7229:$B$B8 Runecloth Robes.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 룬매듭 로브 8개와 장인의 계약서: 룬매듭 로브를 가져가야 합니다."}
+t[9195]={d="이 계약서를 가져가는 자는 아래 작업을 완수하는 조건으로 원하는 휘장을 보상으로 받을 수 있다.$B$B작업 주문 번호 EN-11:$B$B고블린 공병 폭탄 20개$B$B완성된 물건은 모두 동부 역병지대, 희망의 빛 예배당에 있는 짐노새 주인 스톤브루저에게 전달해야 한다.$B$B물건이 변형되거나 파손된 경우 이 계약은 무효로 처리된다.$B$B-은빛 여명회 파견사령관 메츠",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 고블린 공병 폭탄 20개와 장인의 계약서: 고블린 공병 폭탄을 가져가야 합니다."}
+t[91952]={o="하이잘 산에서 은둔자 케타라스를 찾아야 합니다."}
+t[9196]={d="이 영장의 소지자는 계약된 작업 주문 완료 시 선택한 휘장의 형태로 지불을 받을 자격이 있습니다.$B$B작업 명령 EN-7:$B$B20 토륨 수류탄.$B$B모든 주문은  동부 역병지대에 있는 Light's Hope Chapel의 Packmaster Stonebruiser에게 전달되었습니다.$B$B계약이 변경되거나 손상되면 무효화됩니다.$B$B-파견 사령관 Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 토륨 수류탄 20개와 장인의 계약서: 토륨 수류탄을 가져가야 합니다."}
+t[9197]={d="이 영장의 소지자는 계약된 작업 지시를 완료하면 선택한 휘장의 형태로 지불받을 자격이 있습니다.$B$BWork Order EN-0:$B$B4 Gnomish Battle Chickens.$B$B채워진 모든 주문은  동부 역병지대에 있는 희망의 빛 예배당에 있는 짐꾼 Stonebruiser에게 전달하십시오.$B$B계약은 변조되거나 손상될 경우 무효입니다.$B$B-파견 사령관 메츠, 은빛 여명회",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 노움 쌈닭 4개와 장인의 계약서: 노움 쌈닭을 가져가야 합니다."}
+t[9198]={d="이 영장의 소지자는 계약된 작업 주문 완료 시 선택한 휘장의 형태로 지불을 받을 자격이 있습니다.$B$B작업 주문 EN-558:$B$B14 토륨 튜브.$B$B모든 주문은  동부 역병지대에 있는 Light's Hope Chapel의 Packmaster Stonebruiser에게 전달되었습니다.$B$B계약이 변경되거나 손상되면 무효화됩니다.$B$B-파견 사령관 Metz, The Argent Dawn",o="동부 역병지대의 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 토륨관 14개와 장인의 계약서: 토륨관을 가져가야 합니다."}
+t[92]={d="손님께서 주문하신 붉은마루산 굴라시 스튜를 요리해 드릴 수 있다면 좋겠지만 문제가 좀 있어요. 최근에 오크들이 날뛰는 동안 스톰윈드 전체 부대에 식량을 공급하느라 재료 창고가 바닥이 났답니다. 혹시 재료를 구해다 주신다면 정성껏 요리해 드리도록 하죠.$B$B질긴 독수리 고기 5개, 큰 뿔엄니멧돼지 주둥이 5개, 파삭파삭한 거미 고기 5개를 가져다주세요.",o="레이크샤이어의 주방장 브리나가 질긴 독수리 고기 5개, 큰 뿔엄니멧돼지 주둥이 5개, 파삭파삭한 거미 고기 5개를 가져다 달라고 부탁했습니다."}
+t[920]={d="그대 이름이 $n 맞소? 테나론이 찾고 있다고 들었소. 알드랏실 꼭대기, 가장 높은 곳에 있는 방으로 가면 그를 만날 수 있을 거요.$b$b비록 우리의 수명이 길긴 하지만 그를 너무 오래 기다리게 하지 않는 것이 좋을 거요.",o="그늘 협곡, 알드랏실 꼭대기에 있는 테나론 스톰그립과 대화하십시오."}
+t[9200]={d="이 영장의 소지자는 계약된 작업 주문 완료 시 선택한 휘장의 형태로 지불을 받을 자격이 있습니다.$B$B작업 주문 AL-473:$B$B10 주요 마나 물약.$B$B모든 주문은  동부 역병지대에 있는 희망의 빛 예배당에 있는 짐꾼 Stonebruiser에게 전달하십시오.$B$B계약은 변조되거나 손상될 경우 무효입니다.$B$B-파견 사령관 메츠, 은빛 여명회",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 일급 마나 물약 10개와 장인의 계약서: 일급 마나 물약을 가져가야 합니다."}
+t[92008]={o="눈망루 마을에 있는 나미에게서 케이레나 스프링볼트의 부품 주문서를 입수해야 합니다."}
+t[92009]={o="부품과 각종 용품이 든 상자를 조심스럽게 하이잘 산에 있는 케이레나 스프링위스퍼에게 전달해야 합니다."}
+t[9201]={d="이 계약서를 가져는 자는 아래 작업을 완수하는 조건으로 원하는 휘장을 보상으로 받을 수 있다.$B$B작업 주문 번호 AL-1420:$B$B상급 비전 보호 물약 15개$B$B완성된 물건은 모두 동부 역병지대, 희망의 빛 예배당에 있는 짐노새 주인 스톤브루저에게 전달해야 한다.$B$B물건이 변형되거나 파손된 경우 이 계약은 무효로 처리된다.$B$B-은빛 여명회 파견사령관 메츠",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 상급 비전 보호 물약 15개와 장인의 계약서: 상급 비전 보호 물약을 가져가야 합니다."}
+t[92011]={o="호드 기지 잔해를 살펴 닳아 해진 전선 5개, 금속 조각 5개, 석화된 배설물 5개를 케이레나에게 가져가야 합니다."}
+t[92014]={o="녹슨잎 여우 꼬리 9개를 하이잘에 있는 \"철권\" 조훈 딜라스에게 반납해야 합니다."}
+t[92015]={o="조훈의 장비 주변에 있는 스컹크를 처치하지 않고 떠나게 만들어야 합니다."}
+t[92016]={o="영원의 샘에 들어가 놀드랏실의 뿌리를 살펴봐야 합니다."}
+t[92017]={o="웅장한 히포그리프 깃털 5개와 기름 묻은 키메라 털 3개를 모아야 합니다."}
+t[9202]={d="이 영장의 소지자는 계약된 작업 지시 완료 시 선택한 휘장의 형태로 지불을 받을 자격이 있습니다.$B$B작업 지시 AL-169110:$B$B20 주요 치유 물약.$B$B모든 주문은  동부 역병지대에 있는 희망의 빛 예배당에 있는 짐꾼 Stonebruiser에게 전달하십시오.$B$B계약은 변조되거나 손상될 경우 무효입니다.$B$B-파견 사령관 메츠, 은빛 여명회",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 일급 치유 물약 20개와 장인의 계약서: 일급 치유 물약을 가져가야 합니다."}
+t[92020]={o="홀라니에의 커다란 도마뱀 도감을 하이잘 산 정상에 있는 드루이드에게 가져가야 합니다."}
+t[9203]={d="이 영장의 소지자는 계약된 작업 주문 완료 시 선택한 휘장의 형태로 지불을 받을 자격이 있습니다.$B$B작업 주문 AL-90:$B$B1 석화 플라스크.$B$B모든 주문은  동부 역병지대에 있는 희망의 빛 예배당에 있는 짐꾼 Stonebruiser에게 전달하십시오.$B$B계약은 변조되거나 손상될 경우 무효입니다.$B$B-파견 사령관 메츠, 은빛 여명회",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 석화의 영약 1개와 장인의 계약서: 석화의 영약을 가져가야 합니다."}
+t[9204]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order FS-5:$B$B40 Stonescale Eel.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 돌비늘뱀장어 40개와 장인의 계약서: 돌비늘뱀장어를 가져가야 합니다."}
+t[9205]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order FS-12:$B$B30 Plated Armorfish.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 무쇠비늘 철갑어 30개와 장인의 계약서: 무쇠비늘 철갑어를 가져가야 합니다."}
+t[9206]={d="The bearer of this writ is entitled to payment in the form of an insignia of their choice upon completion of the contracted work order.$B$BWork Order FS-9:$B$B30 Lightning Eel.$B$BAll filled orders should be delivered to Packmaster Stonebruiser at Light's Hope Chapel in the Eastern Plaguelands.$B$BContract is null and void if tampered with or damaged.$B$B-Dispatch Commander Metz, The Argent Dawn",o="동부 역병지대, 희망의 빛 예배당에 있는 짐말주인 스톤브루저에게 번개뱀장어 30개와 장인의 계약서: 번개뱀장어를 가져가야 합니다."}
+t[92064]={o="나뭇가지를 부숴 펜윅 토글스프링을 풀어줘야 합니다."}
+t[92065]={o="바록스 블릭후프의 머리카락을 우르솔란에 있는 문지기 레이지로어에게 가져가야 합니다."}
+t[92066]={o="검은아귀 요새에서 우르속의 토템과 우르솔의 토템을 찾아야 합니다. 그런 다음 우르솔란에 있는 현자 노크에게 반환해야 합니다."}
+t[92069]={o="위대한 곰의 발톱과 굽히지 않는 자의 엄니를 아즈샤라에 있는 오그틴크에게 가져가야 합니다."}
+t[92070]={o="깃털 장식 부적 목걸이의 주인을 찾아야 합니다."}
+t[9208]={d="이 잔자는 적당한 재료만 있으면 다양한 고대 트롤의 마법 물품을 만들 수 있소! 야생의 수호에 대해 들어본 적 있소? 물론 없겠지. 당신 마음속은 조잡한 엘프의 마법으로 가득할 테니까.$B$B내가 그 생각을 고쳐줄 테니 엘프가 만든 영석을 가져오시오. 이 부탁을 들어주면 야생의 수호는 당신 것이오.",o="줄구룹에 있는 잠들지 않는 잔자가 보호의 영석을 가져다 달라고 했습니다."}
+t[9209]={d="이 잔자는 적당한 재료만 있으면 다양한 고대 트롤의 마법 물품을 만들 수 있소! 야생의 수호에 대해 들어본 적 있소? 물론 없겠지. 당신 마음속은 조잡한 엘프의 마법으로 가득할 테니까.$B$B내가 그 생각을 고쳐줄 테니 엘프가 만든 영석을 가져오시오. 이 부탁을 들어주면 야생의 수호는 당신 것이오.",o="줄구룹에 있는 잠들지 않는 잔자가 신속의 영석을 가져다 달라고 했습니다."}
+t[921]={d="$n, 이제 그대도 자신의 운명을 찾아 나설 때가 되었소. 하지만 축복받은 우리의 숲을 넘어 미지의 세계로 떠나기 전에 최근의 역사에 대해 알아 두어야 할 것이 많이 있소.$b$b하이잘 산에서의 전투 이후로 우리에겐 많은 변화가 있었소. 놀드랏실은 예전처럼 그 어스레한 그림자를 드리우고 있고, 그 힘은 아키몬드를 물리치고 불타는 군단을 몰아내는데 사용되고 있다오.$b$b우선 그대에게 맡길 임무가 하나 있소. 알드랏실 북쪽에 있는 달샘으로 가서 물을 한 병 담아 와 주시오.",o="수정 약병에 물을 채워서 알드랏실 꼭대기에 있는 테나론 스톰그립에게 돌아오십시오."}
+t[9210]={d="이 잔자는 적당한 재료만 있으면 다양한 고대 트롤의 마법 물품을 만들 수 있소! 야생의 수호에 대해 들어본 적 있소? 물론 없겠지. 당신 마음속은 조잡한 엘프의 마법으로 가득할 테니까.$B$B내가 그 생각을 고쳐줄 테니 엘프가 만든 영석을 가져오시오. 이 부탁을 들어주면 야생의 수호는 당신 것이오.",o="줄구룹에 있는 잠들지 않는 잔자가 집중의 영석을 가져다 달라고 했습니다."}
+t[92100]={o="세월숲 근처에서 3차 대전쟁의 역전용사의 칼집을 찾아야 합니다."}
+t[92101]={o="구름 승강장에서 3차 대전쟁의 역전용사가 남긴 중요한 흔적을 찾아야 합니다."}
+t[92102]={o="하이잘 산 애도의 안식처에 있는 부서진 대포 근처에서 수놓은 칼집을 사용해 3차 대전쟁의 역전용사를 만나야 합니다."}
+t[92109]={o="서부 몰락지대 문브룩의 헛간에 있는 젊은 연금술사 지망생에게 빈 약병 5개, 은엽수잎 5개, 평온초 5개를 가져가야 합니다."}
+t[9211]={d="오, 얼음의 수호! 그것은 특정 부위의 방어구를 보호의 마법으로 덮어주지. 투명할 정도로 아주 얇게 말이야. 얼음의 수호를 받으면 냉기를 내뿜는 적과 싸울 때 몸을 보호할 수 있을 거야.$B$B내가 만드는 모든 물건에는 정가가 있다. 아무리 울고불고 애원해도 단 한 푼도 깎아줄 수 없지. 어때, 물건에 관심 있나?",o="동부 역병지대, 희망의 빛 예배당에 있는 분노의 마타우스가 십자군 휘장 10개와 30골드를 달라고 합니다."}
+t[92110]={o="서부 몰락지대 문브룩의 헛간에 있는 젊은 연금술사 지망생에게 멀록 눈알 3개를 가져가야 합니다."}
+t[92111]={o="나무껍질 땅굴에 들어가 오시라는 이름을 가진 펄볼그를 찾아야 합니다."}
+t[92124]={o="도서관에서 수사 팩스턴의 조수 다니엘과 대화해야 합니다."}
+t[9213]={d="천재의 작품이지! 암흑의 수호도 특정 방어구를 투명한 마법의 보호막으로 덮어주지. 얼음의 수호와 아주 비슷하지 않나? 마찬가지로 암흑의 수호를 받으려면 돈이 꽤 많이 들지.$B$B<손바닥을 마주 비비는 마타우스>$B$B어때, 관심 있나?",o="동부 역병지대, 희망의 빛 예배당에 있는 분노의 마타우스가 십자군 휘장 10개와 30골드를 달라고 합니다."}
+t[92147]={o="하이잘 산에서 벌레날개 하피 18마리를 처치하고 깃털을 피비 하이페더에게 가져가야 합니다."}
+t[92169]={o="산의 지팡이를 영원의 정상에 있는 검은가시 서약단원 10명에게 사용하여 그들의 수호 마법을 제거하고 처치해야 합니다."}
+t[92171]={o="하이잘 산의 아비아나의 제단으로 이동해 하늘군주 옴누론을 찾아 지원을 요청해야 합니다."}
+t[92189]={o="강도 높은 숫돌 2개와 강도 높은 연마석 2개를 하이잘 산 세월숲에 있는 트리그 아이언핸드에게 가져가야 합니다."}
+t[922]={d="그대가 가져온 이 씨앗 중 하나를 레엘리안 그린스파이어라는 내 친구에게 좀 전해 줄 수 있겠소? 그는 다르나서스에 살고 있는 드루이드인데, 지난번 그 친구와 얘기를 나누었을 때 나무괴물에 대한 내 연구에 관심을 보였소. 그도 나름대로 아이디어가 있을 테니 연구에 필요한 씨앗 표본을 갖다준다면 기뻐할 거요.$B$B고맙소. 그대는 지금까지 내게 큰 도움이 되었소. 언젠가 그대도 내 연구의 결실을 보게 되길 바라오.$B$B레엘리안은 다르나서스에 있는 세나리온 자치령 오솔길로 가면 찾을 수 있을 것이오.",o="다르나서스에 있는 레엘리안 그린스파이어에게 나무괴물 씨앗을 가져가야 합니다."}
+t[9221]={d="Greetings, friend. Have you insignias of the Dawn or the Crusade that you would like to redeem for items of power?$B$BI must warn you; purchases made at a friendly reputation with the Dawn come with a hefty surcharge. I would advise that you gain a better reputation with the Dawn before moving forward with your plans.",o="여명회 휘장과 십자군 휘장을 각각 30개씩 내면 은빛 여명회의 보물 창고에서 꺼내온 물건을 하나 선택할 수 있습니다."}
+t[9222]={d="Greetings, friend. Have you insignias of the Dawn or the Crusade that you would like to redeem for items of great power?$B$BI must warn you; purchases made at a friendly reputation with the Dawn come with an extremely hefty surcharge. I would advise that you gain a better reputation with the Dawn before moving forward with your plans.",o="여명회 휘장과 십자군 휘장을 각각 110개씩 내면 은빛 여명회의 보물 창고에서 꺼내온 물건을 하나 선택할 수 있습니다."}
+t[9223]={d="Greetings, friend. Have you insignias of the Dawn or the Crusade that you would like to redeem for items of power?$B$BI must warn you; purchases made at honored reputation with the Dawn come with a fairly prohibitive surcharge. I would advise that you gain a better reputation with the Dawn before moving forward with your plans.",o="여명회 휘장과 십자군 휘장을 각각 20개씩 내면 은빛 여명회의 보물 창고에서 꺼내온 물건을 하나 선택할 수 있습니다."}
+t[9224]={d="Greetings, friend. Have you insignias of the Dawn or the Crusade that you would like to redeem for items of great power?$B$BI must warn you; purchases made at honored reputation with the Dawn come with an extremely hefty surcharge. I would advise that you gain a better reputation with the Dawn before moving forward with your plans.",o="여명회 휘장과 십자군 휘장을 각각 75개씩 내면 은빛 여명회의 보물 창고에서 꺼내온 물건을 하나 선택할 수 있습니다."}
+t[9225]={d="Greetings, friend. Have you insignias of the Dawn or the Crusade that you would like to redeem for items of great power?$B$BI must warn you; epic purchases made at revered reputation with the Dawn are still quite expensive. I would advise that you gain a better reputation with the Dawn before moving forward with your plans.",o="여명회 휘장과 십자군 휘장을 각각 45개씩 내면 은빛 여명회의 보물 창고에서 꺼내온 물건을 하나 선택할 수 있습니다."}
+t[9226]={d="안녕하세요! 강력한 물건과 바꿀 여명회 휘장이나 십자군 휘장이 있나요?$B$B은빛 여명회로부터 매우 우호적 평판을 얻은 분에게는 아주 합리적인 가격에 물건을 드리고 있어요. 꼭 교환하시라고 권하고 싶네요!",o="여명회 휘장과 십자군 휘장을 각각 7개씩 내면 은빛 여명회의 보물 창고에서 꺼내온 물건을 하나 선택할 수 있습니다."}
+t[9227]={d="안녕, 친구.  여명이나 십자군 휘장으로 교환하고 싶은 힘의 아이템이 있습니까? $B$B 여명 사이에서 고귀한 자들에게 제공되는 아이템은 할인됩니다.  구매를 권장합니다!",o="여명회 휘장과 십자군 휘장을 각각 6개씩 내면 은빛 여명회의 보물 창고에서 꺼내온 물건을 하나 선택할 수 있습니다."}
+t[9228]={d="안녕, 친구.  큰 힘을 지닌 아이템으로 교환하고 싶은 여명 또는 십자군 휘장을 가지고 있습니까?$B$B여명의 고귀한 자들이 우리의 최대 할인을 받습니다!  구매를 하시길 권합니다.",o="여명회 휘장과 십자군 휘장을 각각 27개씩 내면 은빛 여명회의 보물 창고에서 꺼내온 물건을 하나 선택할 수 있습니다."}
+t[9229]={d="라말라드니는 빛의 결사단의 전사였으며 은빛 여명회가 생기기도 전에 대영주 모그레인의 제자였소! 그는 모그레인이 죽었다는 소식을 전해 듣고는 증오와 분노에 휩싸였소.$B$B분노와 복수심에 지배당하는 사람은 더 이상 사람이라고 할 수 없다는 점을 이해해야 하오. 증오의 감정으로 가득 차 인격이 남아있을 자리는 없기 때문이지. 그렇게 해서 복수의 화신이 된 라말라드니는 보복을 위해 낙스라마스로 들어갔고... 다시는 돌아오지 않고 있소.$B$B낙스라마스로 가서 라말라드니에게 무슨 일이 벌어졌는지 조사해 주시오.",o="낙스라마스로 가서 라말라드니의 생사를 확인해야 합니다."}
+t[923]={d="나무괴물에서 사악한 악의 기운이 자라나고 있소. 나는 지금 그 근원을 조사하는 중이오. 이것이 밝혀질 때까지 텔드랏실의 안전을 위해 오염된 나무괴물들을 처치해야 하오. 텔드랏실 북부 지역에 있는 생명의 호수 주위를 어슬렁거리는 놈들이 가장 심하게 오염된 것 같은데 우선 그놈들을 제거하는 것이 좋을 것 같소.$B$B그 지역에서 발견되는 나무괴물들을 처치하고 놈들에게서 자라고 있는 이끼 낀 종양을 모아 오도록 하시오. 내게 가져오면 태워버리도록 하겠소.",o="다르나서스에 있는 레엘리안 그린스파이어에게 이끼 낀 종양 5개를 가져가야 합니다."}
+t[9230]={d="이 반지를 고치는 일은 결코 쉽지 않을 것이오. 보다시피 반지는 낙스라마스 같은 스컬지 건물의 내부를 구성하고 있는 바로 그 룬으로 만들어졌소. 다른 재료들도 있어야 하지만 당신이 가장 신경을 써야 하는 부분은 얼어붙은 룬을 모으는 것이라오. 필요한 재료를 가지고 오면 반지를 원래 상태로 복원하도록 하지.",o="동부 역병지대의 희망의 빛 예배당에 있는 코팩스가 얼어붙은 룬 1개, 푸른 사파이어 1개, 아케이나이트 주괴 1개를 가져다 달라고 부탁했습니다."}
+t[92317]={o="하이잘 산 폐허에 있는 스컬지에게서 빼앗긴 생명의 방울을 입수한 후, 케타라스에게 가야 합니다."}
+t[9232]={d="You fancy yourself a hero of the Dawn, eh? I've seen our greatest soldiers get rolled over by Kel'Thuzad's plebes! How well could someone so clueless possibly fare in Naxxramas?$B$B<Wilhelm sighs.>$B$BBah, what choice do I got? You're the best I can do; I may as well help you.$B$BOmarion left me with one recipe. It's the only song I know... I can make a few variations of these pants; you just gotta supply the materials.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 2개, 물의 정수 2개, 푸른 사파이어 2개, 그리고 30골드를 요청했습니다."}
+t[92328]={o="2개의 톱니바퀴를 돌리고 케이레나의 수리검 투척기 양쪽에 있는 전지 단자를 연결해야 합니다."}
+t[92329]={o="케이레나의 작업장 남쪽의 능선으로 이동해야 합니다. 그런 다음 시끄러운 소리를 내 키메라 간수로크를 공격할 수 있는 사정거리 안으로 유인해야 합니다."}
+t[9233]={d="빌헬름,$B$B자네가 이 글을 읽을 때면 나는 이미 이 세상 사람이 아닐 걸세. 내가 죽어 가면서도 자네의 부족한 기술에 대해 걱정했다는 점을 알아줬으면 하네. 유감스럽게도 이 안내서를 전해줄 자는 자네보다 기술이 훨씬 떨어질 걸세.$B$B이 책에는 내 비법의 나머지 부분이 적혀 있네. 이 책을 전하는 자에게 원하는 것을 만들어 주게. 자네는 분명 그 대가로 많은 것을 요구하겠지. 왜냐하면, 넌 정말 나쁜 놈이니까.$B$B자네를 경멸하는 오마리온으로부터...",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름에게 오마리온의 안내서를 가져가야 합니다."}
+t[92335]={o="하이잘 산 데이건 폐허에서 아즈갈로의 재 한 줌을 찾아야 합니다."}
+t[9234]={d="Thanks to you and Omarion, may he rest in peace, I am now able to create Icebane gauntlets. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 5개, 토륨 주괴 12개, 아케이나이트 주괴 2개, 물의 정수 2개와 200골드를 내라고 했습니다."}
+t[92343]={o="검은아귀 요새에서 놀드랏실 뿌리 버섯 10개를 채집해 썬더 블러프에 있는 나라 와일드메인에게 전달해야 합니다."}
+t[92344]={o="검은아귀 요새에서 놀드랏실 뿌리 버섯 10개를 채집해 다르나서스에 있는 마스렌길 베어워커에게 전달해야 합니다."}
+t[92345]={o="다르나서스의 세나리온 자치령에 있는 마스렌길 베어워커와 대화해야 합니다."}
+t[92346]={o="썬더 블러프 장로의 봉우리에서 나라 와일드메인과 대화해야 합니다."}
+t[9235]={d="Thanks to you and Omarion (May he rest in peace), I am now able to create Icebane bracers. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 4개, 토륨 주괴 12개, 아케이나이트 주괴 2개, 물의 정수 2개와 200골드를 내라고 했습니다."}
+t[9236]={d="Thanks to you and Omarion (May he rest in peace), I am now able to create an Icebane breastplate. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 8개, 토륨 주괴 16개, 아케이나이트 주괴 2개, 물의 정수 4개와 300골드를 내라고 했습니다. 또한, 은빛 여명회로부터 확고한 동맹의 평판을 얻은 상태여야 합니다."}
+t[9237]={d="Thanks to you and Omarion, may he rest in peace, I am now able to create a Glacial cloak. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 5개, 룬무늬 두루마리 4개, 물의 정수 2개, 강철그물 거미줄 4개와 200골드를 내라고 했습니다. 또한, 은빛 여명회로부터 확고한 동맹의 평판을 얻어야 합니다."}
+t[9238]={d="Thanks to you and Omarion, may he rest in peace, I am now able to create Glacial wrists. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 4개, 룬무늬 두루마리 2개, 물의 정수 2개, 강철그물 거미줄 2개와 200골드를 내라고 했습니다."}
+t[9239]={d="Thanks to you and Omarion, may he rest in peace, I am now able to create Glacial gloves. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 5개, 룬무늬 두루마리 4개, 물의 정수 4개, 강철그물 거미줄 2개와 200골드를 내라고 했습니다."}
+t[924]={d="악마의 씨앗은 불타는 군단이 사용하는 강력한 도구요. 그 씨앗은 공포의 안개봉우리의 동굴에 있는 악마의 불제단 위에 놓여 있소.$B$B이 앞 탁자 위에 내가 준비해 놓은 마법석을 가지고 가야 하오. 악마의 씨앗 근처에 가져다 놓으면 불타는 군단과의 연결이 끊어지면서 파괴될 거요.$B$B자, 공포의 안개봉우리에 있는 불의 제단으로 가시오. 서쪽으로 가다가 길이 갈라지는 곳에서 북쪽으로 가면 되오. 그러면 왼쪽에 공포의 안개봉우리가 보일 것이오. 가장 안전한 북쪽 면을 타고 꼭대기까지 올라가도록 하시오.$B$B시간이 지날수록 마법석의 힘이 점점 약해지니 서두르는 게 좋을거요.",o="우선 혼란의 마법석을 손에 넣으십시오. 마법석의 힘이 다하기 전에 불의 제단에 가져다 놓은 후 아크젤로스에게 돌아가십시오."}
+t[9240]={d="Thanks to you and Omarion, may he rest in peace, I am now able to create a Glacial vest. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 8개, 룬무늬 두루마리 8개, 물의 정수 6개, 강철그물 거미줄 4개와 300골드를 내라고 했습니다. 또한, 은빛 여명회로부터 확고한 동맹의 평판을 얻은 상태여야 합니다."}
+t[92401]={o="로데론의 폐허에서 에드워드 하트위버의 실종에 관해 조사해야 합니다."}
+t[9241]={d="Thanks to you and Omarion (May he rest in peace), I am now able to create Polar bracers. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 4개, 마력 깃든 가죽 12개, 물의 정수 3개, 거친 경화 가죽 3개와 200골드를 내라고 했습니다."}
+t[92415]={o="피로 얼룩진 편지를 스톰윈드에 있는 보육원 원장님 나이팅게일에게 가져가야 합니다."}
+t[9242]={d="Thanks to you and Omarion (May he rest in peace), I am now able to create Polar gloves. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 5개, 마력 깃든 가죽 12개, 물의 정수 3개, 거친 경화 가죽 3개와 200골드를 내라고 했습니다."}
+t[92421]={o="언더시티에 있는 모빈 라이트베인을 위해 로데론의 폐허에서 온전한 사지 25개를 수집해야 합니다."}
+t[92422]={o="브릴의 죽음경비병 크리스토프를 위해 로데론의 폐허에 있는 라스마엘을 처치해야 합니다."}
+t[9243]={d="Thanks to you and Omarion, may he rest in peace, I am now able to create a Polar tunic. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 8개, 마력 깃든 가죽 16개, 물의 정수 5개, 거친 경화 가죽 5개와 300골드를 내라고 했습니다. 또한, 은빛 여명회로부터 확고한 동맹의 평판을 얻은 상태여야 합니다."}
+t[92432]={o="달라란 근처에 있는 대마법사 모데라의 환영에게 보고해야 합니다."}
+t[92433]={o="맛 좋은 수사슴 슬라이더 6개를 세월숲에 있는 흐나즈 블런더플레임에게 전달해야 합니다."}
+t[92434]={o="로다미어 호수에서 달라란에 들어갈 길을 찾아야 합니다."}
+t[9244]={d="Thanks to you and Omarion, may he rest in peace, I am now able to create Icy Scale bracers. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 4개, 두꺼운 전갈 딱지 16개, 물의 정수 5개, 거친 경화 가죽 3개와 200골드를 내라고 했습니다."}
+t[92446]={o="토끼 사체를 남쪽 숲으로 가져간 후, 머리 갉작이를 유인해 처치하고 발톱을 제트간에게 가져가야 합니다."}
+t[92449]={o="잊혀진 병사 3명과 살점분리 약탈자 12명을 처치해야 합니다."}
+t[9245]={d="Thanks to you and Omarion (May he rest in peace), I am now able to create Icy Scale gauntlets. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 5개, 두꺼운 전갈 딱지 16개, 물의 정수 5개, 거친 경화 가죽 3개와 200골드를 내라고 했습니다."}
+t[92456]={o="스톰윈드에 있는 샤이라미르를 위해 달라란에서 지옥 마력이 주입된 꽃을 채집해야 합니다."}
+t[92457]={o="달라란 바깥에 있는 대마법사 모데라를 위해 달라란 내부에서 추적하는 잔재 8마리와 포화된 잔재 8마리, 마나 메아리 8마리를 처치해야 합니다."}
+t[92458]={o="달라란 근처에 있는 대마법사 모데라의 환영을 위해 비전 티끌을 모아야 합니다."}
+t[92459]={o="달라란에서 대마법사 셀린드라와 대화해야 합니다."}
+t[9246]={d="Thanks to you and Omarion (May he rest in peace), I am now able to create an Icy Scale breastplate. All you need to do is bring me the materials and pay a small crafting fee.",o="동부 역병지대, 희망의 빛 예배당에 있는 기능공 빌헬름이 얼어붙은 룬 8개, 두꺼운 전갈 딱지 24개, 물의 정수 7개, 거친 경화 가죽 5개와 300골드를 내라고 했습니다. 또한, 은빛 여명회로부터 확고한 동맹의 평판을 얻은 상태여야 합니다."}
+t[92460]={o="센달 숲에서 낮의 탐구자 로리안과 대화해야 합니다."}
+t[92461]={o="센달 숲에서 어린 벌드렌 8마리를 처치해야 합니다."}
+t[92462]={o="센달 숲에서 성가신 구름벌레 8마리를 처치해야 합니다."}
+t[92463]={o="센달 숲에서 구름벌레 여왕을 처치해야 합니다."}
+t[92464]={o="센달 숲에서 얄라 윈드워처와 대화해야 합니다."}
+t[92465]={o="센달 숲에서 휘몰아치는 바람 6마리와 알아케스 전향자 7명을 처치해야 합니다."}
+t[92466]={o="아키르의 인장을 바람구체자 보로에게 가져가야 합니다."}
+t[92467]={o="정령의 오르막을 찾아 대지의 정기를 마셔야 합니다."}
+t[92468]={o="천연 석영을 센달 숲에 있는 바람구체자 보로에게 가져가야 합니다."}
+t[92469]={o="알아케스의 소식을 센달 숲에 있는 낮의 탐구자 로리안에게 전해야 합니다."}
+t[9247]={d="당신은 한때 은빛 여명회를 위해 봉사했으며 언제나 최선을 다했습니다. 지금 이 세계는 또 다시 우리를 간절히 부르고 있습니다.$B$B다시 한 번 우리를 도와주실 생각이 있다면 동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 이 편지를 가져가시기 바랍니다.",o="동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 기록 보관원의 편지를 가져가야 합니다."}
+t[92470]={o="센달 숲에서 우르세라 청소부 8마리를 처치하고 소굴 어미 우르사나의 머리를 입수해야 합니다."}
+t[92471]={o="센달 숲에서 강풍의 아이신과 대화해야 합니다."}
+t[92472]={o="셴다르 마을에 있는 순경 아온다에게 보고해야 합니다."}
+t[92473]={o="센달 숲의 깡마른 우르세라에게서 마른 우르세라 발톱 6개를 입수해야 합니다."}
+t[92474]={o="센달 숲 감시탑 꼭대기에서 뛰어내린 후 공중 걷기 능력을 사용해 낙하 속도를 늦춰야 합니다."}
+t[92479]={o="휘갈겨 쓴 편지를 읽고 노스샤이어 수도원에 있는 토드린 스템블레이드와 대화해야 합니다."}
+t[9248]={d="이쉬누 알라. 심연의 군주가 죽었다는 증거를 보여 주십시오. 그러면 보상으로 퀴라지와 전투를 치를 때 도움이 될 만한 물건을 드리겠습니다.",o="실리더스의 세나리온 요새에 있는 오렐 골드리프가 심연의 홀 1개를 가져다 달라고 했습니다. 또한 세나리온 의회로부터 우호적 평판을 얻어야 합니다."}
+t[92481]={o="빛나는 회고의 수정을 살펴본 후, 센달 숲에서 도리 브라이트위스퍼와 대화해야 합니다."}
+t[92482]={o="휘갈겨 쓴 쪽지를 읽은 다음, 센달 숲에서 타이리 파사이트와 대화해야 합니다."}
+t[92483]={o="간결한 쪽지를 읽은 다음, 센달 숲 감시탑에서 아케리 더스크블레이드와 대화해야 합니다."}
+t[92484]={o="웅웅거리는 회고의 수정을 살펴본 후, 센달 숲에서 바람구체자 보로와 대화해야 합니다."}
+t[92485]={o="접힌 양피지를 읽은 다음, 센달 숲에서 자이톤 실버윈드와 대화해야 합니다."}
+t[92489]={o="스톰윈드에 있는 고위마술사 안드로매스를 위해 달라란에서 마나 정령을 처치해야 합니다."}
+t[925]={d="케른 블러드후프는 호드 역사상 가장 위대한 영웅 중 한 명이라고 합니다.  나도 크면 호드의 영웅이 되고 싶어!$B$B케른, $N 알지?  부탁 좀 들어줄래?  저를 위해 그의 발굽 자국을 얻을 수 있습니까?  그에게 어떻게 물어봐야 할지 모르겠고, 나 같은 사람에게는 너무 바쁠 텐데... 하지만 당신!  당신은 그와 같은 모험가입니다!  그가 당신에게 그의 발굽 자국을 쉽게 줄 것이라고 장담합니다!$B$B제발?",o="돌보고 있는 고아를 위해 썬더 블러프로 가서 케른 블러드후프의 발굽도장을 받아야 합니다."}
+t[9250]={d="몸체가 구성됐으니 아티쉬는 거의 완성된 것입니다. 이제 지팡이의 윗부분과 아랫부분만 있으면 됩니다. 그리고 지팡이가 살게라스의 악마를 불러내는 통로 역할을 한다는 사소한 문제가 있습니다.$B$B지팡이의 나머지 두 부분을 찾고 지팡이의 악마를 퇴치하도록 도와줄 조력자를 찾아야 합니다.",o="지팡이의 나머지 두 부분을 되찾고 지팡이의 악마를 퇴치하도록 도와줄 자를 찾아야 합니다."}
+t[92500]={o="하이잘 산 벌레날개 하피 둥지에서 지평선의 보석을 찾아 케타라스에게 가져가야 합니다."}
+t[9251]={d="그대가 왜 아직도 살아 있는지 궁금할 것이다. 그대가 마침내 손에 넣게 된 것은 지독하게도 사악한 물건이다. 명확하게 대답할 수는 없다. 나는 내 할 일을 할 뿐...$B$B켈투자드는 낙스라마스에 있는 자신의 왕좌에 앉아 음모를 계획하고 있다... 그는 그대가 지니고 있는 것을 찾고 있으며, 그대가 찾고 있는 것을 지니고 있는 장본인이다.$B$B지팡이의 아랫부분은 브란 브론즈비어드라고 하는 드워프가 안퀴라즈로 들어갈 때 지니고 있었느니라. 그는 안퀴라즈를 떠났지만 아티쉬의 나머지 조각들은 그곳에 남아 있다.$B$B아티쉬의 아랫부분을 찾으면 내게 돌아오너라.",o="타나리스의 시간의 동굴에 있는 아나크로노스가 아티쉬의 지팡이 머리와 아티쉬의 밑동을 가져다 달라고 했습니다."}
+t[92514]={o="셴다르 마을에서 일라야 엠버윈드, 코리엘라 캄브리즈와 대화해야 합니다."}
+t[92515]={o="셴다르 고원의 무리발톱에게서 무리발톱 모피 10개를 모아야 합니다."}
+t[92516]={o="셴다르 고원에서 어린 히포그리프 8마리, 히포그리프 수호자 6마리, 히포그리프 어미를 처치해야 합니다."}
+t[92517]={o="셴다르 고원에서 고원 좀도둑 10명과 집단의 우두머리인 \"사악한 바람\" 베닉을 처치해야 합니다."}
+t[92519]={o="고셰크 농장 조렐의 실험실에서 포장된 강장제 보관함을 획득한 후, 해머폴에 있는 의사 그레고리 빅터에게 반환해야 합니다."}
+t[92528]={o="팔라스 마을에서 교단이 셴다르 고원에서 무슨 꿍꿍이를 꾸미고 있는지 수소문해야 합니다."}
+t[92529]={o="팔라스 마을 입구 근처에 있는 선교사 자산에게 보고해야 합니다. 아키르의 징표 효과가 사라졌다면 셴다르 마을에 있는 사니아 실버스트림과 대화하여 효과를 다시 받을 수 있습니다."}
+t[92532]={o="전달받은 구겨진 쪽지를 읽은 다음, 센달 마을 감시탑에서 검귀 렌을 찾아가야 합니다."}
+t[92533]={o="검은가시 이교도에게서 사악한 의식술사의 크리스와 요동치는 옹이껍질 지팡이를 회수해야 합니다."}
+t[92544]={o="센달 숲에서 알아케스 투사 6명, 알아케스 수련사 4명, 말두코 클라우드크러시를 처치해야 합니다."}
+t[92550]={o="팔라스 마을 폐허로 이동해 알아케스 폭풍소환사 6명과 살아 있는 번개 4마리를 처치한 후, 사령관 사이클라스의 머리카락을 입수해야 합니다."}
+t[92551]={o="셴다르 고원 팔라스 마을에서 도난당한 셴다르 보급품 10개를 모아야 합니다."}
+t[92553]={o="셴다르 고원 전역의 생명체에게서 작은 알 3개와 타조 고기 8개를 획득해야 합니다."}
+t[9257]={d="이 마지막 작업은 가장 어려울 것입니다, $N.  당신은 고대 신과 리치 왕의 장군을 모두 상대하고 패배시켰지만, 이제 살게라스의 손에 맞서야 합니다.$B$B지팡이를 스트라솔름으로 가져가십시오.  그곳에서 당신은 로데론의 가장 위대한 기사들이 살해된 봉헌된 땅을 발견하게 될 것입니다.  더럽혀진 지팡이를 신성한 땅에 놓고 내부에서 엄청난 힘을 가진 존재가 부서질 준비를 하십시오... 지팡이를 조종하는 악마를 물리치고 나에게 돌아오십시오.",o="타나리스의 시간의 동굴에 있는 아나크로노스가 수호자의 지팡이인 아티쉬를 스트라솔름으로 가지고 간 다음, 정화된 땅에서 사용해 달라고 부탁했습니다. 지팡이에서 쫓겨 나온 존재를 해치운 후 아나크로노스에게 돌아가십시오."}
+t[92579]={o="아온다의 서면 보고서를 발라나르에 있는 발레니아 스톰피스트에게 전달해야 합니다."}
+t[92591]={o="생존자의 횃불을 뼈 무더기에 사용한 후, 되살리는 자의 아뮬렛을 획득해야 합니다."}
+t[92592]={o="생존자의 횃불을 뼈 무더기에 사용한 후, 되살리는 자의 아뮬렛을 획득해야 합니다."}
+t[92593]={o="데이건에 들어가 고지대 지점을 찾아낸 후, 조훈에게 세부 사항을 보고해야 합니다."}
+t[92594]={o="오염된 기슭 작업장에 있는 케이레나 스프링위스퍼를 위해 오염된 관목 15개를 파괴해야 합니다."}
+t[92595]={o="일라야 엠버윈드의 이야기를 들어야 합니다."}
+t[92596]={o="자리에 앉아 라시릴 선랜스와 대화해야 합니다."}
+t[92597]={o="센달 숲에 있는 지맥에서 지맥 읽기 종족 능력을 사용해야 합니다."}
+t[92598]={o="센달 숲에 있는 정기의 합일점에서 창공안 종족 능력을 사용해야 합니다."}
+t[9260]={d="스컬지가 바로 스톰윈드 지척에 요새를 설치했소. 절대로 그냥 둬서는 안 될 것이오! 이 저주받을 침략자들로부터 스톰윈드를 지키기 위해 당신이 기꺼이 나서 줄 것이라 믿고 있소.$B$B스톰윈드 외곽으로 나가면 이상한 룬문자 마법진이 있는데 언데드와 죽음의 요새를 둘러싼 힘과 같은 미묘한 기운으로 빛나고 있소이다. 그 룬문자 마법진이 중요한 것임이 틀림없으니 마법진이 어떤 역할을 하는 건지 좀 알아봐 줘야겠소. 조사하는 김에 그 미친 언데드 녀석들도 좀 처리하고 돌아오도록 하시오. 조사 결과와 함께 녀석들을 처치했다는 증거를 가져오면 보상하도록 하겠소이다. 자, 어서 가시오!",o="스톰윈드 외곽에 있는 스컬지를 처치하여 희미하게 빛나는 죽음의 돌 3개를 모으고, 스컬지 요새 근처에서 빛나는 룬문자 마법진을 조사해야 합니다."}
+t[92609]={o="제트간을 위해 하이잘 올빼미 깃털 9개를 모아야 합니다."}
+t[9261]={d="스컬지가 바로 아이언포지 지척에 요새를 설치했습니다. 절대로 그냥 둬서는 안 될 것입니다! 이 저주받을 침략자들로부터 아이언포지를 지키기 위해 당신이 기꺼이 나서 줄 것이라 믿고 있습니다.$B$B아이언포지 외곽으로 나가면 이상한 룬문자 마법진이 있는데 언데드와 죽음의 요새를 둘러싼 힘과 같은 미묘한 기운으로 빛나고 있습니다. 그 룬문자 마법진이 중요한 것임이 틀림없으니 당신이 마법진이 어떤 역할을 하는 건지 좀 알아봐 주시기 바랍니다. 조사하는 김에 그 미친 언데드 녀석들도 좀 처리하고 돌아오도록 하십시오. 조사 결과와 함께 녀석들을 처치했다는 증거를 가져오면 보상하도록 하겠습니다. 자, 어서 가십시오!",o="아이언포지 밖에 있는 스컬지를 처치하여 희미하게 빛나는 죽음의 돌 3개를 모으고, 스컬지 요새 근처에서 빛나는 룬문자 마법진을 조사해야 합니다"}
+t[92612]={o="달의 숲 나이트헤이븐으로 이동한 뒤 케타라스를 대신해 덴드리트 스타블레이즈에게 지원을 요청해야 합니다."}
+t[9262]={d="스컬지가 바로 다르나서스 지척에 요새를 설치했네. 절대로 그냥 둬서는 안 될 것이야! 이 저주받을 침략자들로부터 다르나서스를 지키기 위해 자네가 기꺼이 나서 줄 것이라 믿고 있네.$B$B다르나서스 외곽으로 나가면 이상한 룬문자 마법진이 있는데 언데드와 죽음의 요새를 둘러싼 힘과 같은 미묘한 기운으로 빛나고 있다네. 그 룬문자 마법진이 중요한 것임이 틀림없으니 자네가 마법진이 어떤 역할을 하는 건지 좀 알아봐 줘야겠군. 조사하는 김에 그 미친 언데드 녀석들도 좀 처리하고 돌아오도록 하게. 조사 결과와 함께 녀석들을 처치했다는 증거를 가져오면 보상하도록 하지. 자, 어서 가게나!",o="다르나서스 외곽에 있는 스컬지를 처치하여 희미하게 빛나는 죽음의 돌 3개를 모으고, 스컬지 야영지 근처에서 빛나는 룬문자 마법진을 조사해야 합니다."}
+t[9263]={d="스컬지가 바로 우리 코앞에 요새를 세웠습니다. 절대로 그냥 둬서는 안 됩니다! 이 저주받을 침략자로부터 오그리마를 지키기 위해 기꺼이 나서 줄 것이라 믿습니다, $N!$b$b바깥으로 나가면 이상한 마법진이 있을 겁니다. 그 마법진은 공중에 떠있는 요새와 스컬지들을 둘러싼 것과 같은 빛으로 반짝이고 있지요. 굉장히 중요한 것이 틀림없습니다. 어떤 역할을 하는지 좀 알아봐 주십시오. 그리고 이왕 가는 김에 그 미친놈들도 좀 처리해 주시고요. 조사 결과와 함께 놈들을 죽였다는 증거를 가져오면 보상을 해드리겠습니다. 자, 출발하십시오!",o="오그리마 바깥의 스컬지 요새 근처에서 빛나는 마법진을 조사해야 합니다. 그리고 스컬지를 처치하여 희미하게 빛나는 죽음의 돌 3개를 모아가야 합니다."}
+t[9264]={d="스컬지가 바로 우리 코앞에 요새를 세웠어요. 절대로 그냥 둬서는 안 됩니다! 이 저주받을 침략자로부터 썬더 블러프를 지키기 위해 기꺼이 나서 줄 것이라 믿어요, $N!$b$b좀 더 바깥으로 나가면 이상한 마법진이 있을 겁니다. 공중에 있는 죽음의 요새와 스컬지를 둘러싼 힘과 같은 빛으로 반짝이고 있지요. 굉장히 중요한 것이 틀림없습니다. 어떤 역할을 하는지 좀 알아봐 주세요. 그리고 이왕 가는 김에 그 미친놈들도 좀 처리해 주시고요. 조사 결과와 함께 놈들을 죽였다는 증거를 가져오면 보상을 해드리겠습니다. 자, 출발하세요!",o="썬더 블러프 바깥의 스컬지 요새 근처에서 빛나는 마법진을 조사해야 합니다. 그리고 스컬지를 처치하여 희미하게 빛나는 죽음의 돌 3개를 모아가야 합니다."}
+t[92640]={o="발라나르에서 발레니아 스톰피스트와 대화한 후 지시를 따라야 합니다."}
+t[92642]={o="강풍딸기 저지대에서 알아케스 치유사 4명과 알아케스 싸움꾼 8명을 처치해야 합니다."}
+t[92643]={o="발라나르 북서쪽 고원에 있는 집에서 이교도 변절자를 찾아야 합니다."}
+t[92644]={o="빛나는 수정을 발라나르에 있는 탈라니스 섀도송에게 전달해야 합니다."}
+t[92645]={o="강풍딸기 저지대에서 사령관 벨길로스를 처치해야 합니다."}
+t[92646]={o="위쪽 로하시 첨탑으로 통하는 차원문을 사용한 후, 엘라드린 에벤게일과 아에사 돈싱어에게 합류해 대여사제 로르투나를 대면해야 합니다."}
+t[9265]={d="스컬지가 바로 우리 코앞에 요새를 세웠네. 절대로 그냥 둬서는 안 돼! 이 저주받을 침략자로부터 언더시티를 지키기 위해 자네가 기꺼이 나서 줄 것이라 믿네, $N!$b$b바깥으로 나가면 이상한 마법진이 있을 거야. 그 마법진은 공중에 떠있는 요새와 스컬지를 둘러싼 것과 같은 빛으로 반짝이고 있지. 굉장히 중요한 것이 틀림없어. 어떤 역할을 하는지 좀 알아봐 주게나. 그리고 이왕 가는 김에 그 미친놈들도 좀 처리해 주고. 조사 결과와 함께 놈들을 죽였다는 증거를 가져오면 보상을 주지. 자, 출발!",o="언더시티 바깥의 스컬지 요새 근처에서 빛나는 마법진을 조사해야 합니다. 그리고 스컬지를 처치하여 희미하게 빛나는 죽음의 돌 3개를 모아가야 합니다."}
+t[92679]={o="알바리온 윈드필드의 이야기를 듣고 윈드필드 과수원에서 아멜리아 윈드필드를 찾아야 합니다."}
+t[92682]={o="윈드필드 과수원에서 잘 익은 폭풍사과 10개를 모으고 굶주린 좀도둑 5명을 처치해야 합니다."}
+t[92683]={o="강풍딸기 저지대의 펄럭날개에게서 펄럭날개 가루 5개를 모아야 합니다."}
+t[92684]={o="강풍딸기 저지대 전역에서 찾아볼 수 있는 심술궂은 돌풍타조에게서 저지대 돌풍타조 안심 7개를 채취해야 합니다."}
+t[92685]={o="강풍딸기 저지대에 있는 노상강도 좀도둑에게서 피로 얼룩진 도적 복면 7개를 획득해야 합니다."}
+t[9269]={d="이 마지막 작업은 가장 어려울 것입니다, $N.  당신은 고대 신과 리치 왕의 장군을 모두 상대하고 패배시켰지만, 이제 살게라스의 손에 맞서야 합니다.$B$B지팡이를 스트라솔름으로 가져가십시오.  그곳에서 당신은 로데론의 가장 위대한 기사들이 살해된 봉헌된 땅을 발견하게 될 것입니다.  더럽혀진 지팡이를 신성한 땅에 놓고 내부에서 엄청난 힘을 가진 존재가 부서질 준비를 하십시오... 지팡이를 조종하는 악마를 물리치고 나에게 돌아오십시오.",o="타나리스의 시간의 동굴에 있는 아나크로노스가 수호자의 대지팡이 아티쉬를 스트라솔름으로 데려가 신성한 대지에서 사용해 달라고 부탁했습니다."}
+t[92693]={o="강도 우두머리를 대면할 준비가 되면 아멜리아 윈드필드와 대화해야 합니다."}
+t[92698]={o="아멜리아 윈드필드를 찾아가 고장 난 회오리 피조물에 관해 대화해야 합니다."}
+t[92699]={o="발라나르에서 엘라드린 에벤게일을 찾아야 합니다."}
+t[927]={d="악취나는 검은이끼괴물의 심장은 검은 색의 끈적한 이끼에 묻혀 있습니다. 느리지만 일정한 박동이 느껴지는 것으로 보아 이것이 심장이라는 것을 알 수 있을 뿐입니다. 심장의 박동은 지금까지도 멎지 않고 있습니다.$B$B데날란이 이 심장을 보고 싶어할이지도 모릅니다.",o="이끼로 덮인 심장을 알아메스 호수에 있는 데날란에게 가져가야 합니다."}
+t[9270]={d="이 마지막 작업은 가장 어려울 것입니다, $N.  당신은 고대 신과 리치 왕의 장군을 모두 상대하고 패배시켰지만, 이제 살게라스의 손에 맞서야 합니다.$B$B지팡이를 스트라솔름으로 가져가십시오.  그곳에서 당신은 로데론의 가장 위대한 기사들이 살해된 봉헌된 땅을 발견하게 될 것입니다.  더럽혀진 지팡이를 신성한 땅에 놓고 내부에서 엄청난 힘을 가진 존재가 부서질 준비를 하십시오... 지팡이를 조종하는 악마를 물리치고 나에게 돌아오십시오.",o="타나리스의 시간의 동굴에 있는 아나크로노스가 수호자의 대지팡이 아티쉬를 스트라솔름으로 데려가 신성한 대지에서 사용해 달라고 부탁했습니다."}
+t[92700]={o="발라나르에서 아에사 돈싱어를 찾아야 합니다."}
+t[92701]={o="아온다의 서면 보고서를 발라나르에 있는 발레니아 스톰피스트에게 전달해야 합니다."}
+t[92702]={o="펜윅 토글스프링에게 닿을 만큼 튼튼한 가지를 찾아야 합니다."}
+t[92703]={o="발라나르에서 알바리온 윈드필드와 대화해야 합니다."}
+t[92706]={o="브루즈의 등지느러미를 톱니항에 있는 가즈로에게 가져가야 합니다."}
+t[92707]={o="거수의 손목보호구를 해머폴에 있는 드럼 펠에게 가져가야 합니다."}
+t[92708]={o="아에사 돈싱어의 이야기를 들어야 합니다."}
+t[92709]={o="발라나르에서 엘라드린 에벤게일의 이야기를 들어야 합니다."}
+t[9271]={d="이 마지막 작업은 가장 어려울 것입니다, $N.  당신은 고대 신과 리치 왕의 장군을 모두 상대하고 패배시켰지만, 이제 살게라스의 손에 맞서야 합니다.$B$B지팡이를 스트라솔름으로 가져가십시오.  그곳에서 당신은 로데론의 가장 위대한 기사들이 살해된 봉헌된 땅을 발견하게 될 것입니다.  더럽혀진 지팡이를 신성한 땅에 놓고 내부에서 엄청난 힘을 가진 존재가 부서질 준비를 하십시오... 지팡이를 조종하는 악마를 물리치고 나에게 돌아오십시오.",o="타나리스의 시간의 동굴에 있는 아나크로노스가 수호자의 대지팡이 아티쉬를 스트라솔름으로 데려가 신성한 대지에서 사용해 달라고 부탁했습니다."}
+t[92727]={o="필리온 플레임브리즈가 어떻게 됐는지 알아내야 합니다."}
+t[92741]={o="그늘돌풍 숲으로 이동해 발라나르의 이아다리아 비터윈드에게 줄 괴성조 갈퀴발톱 8개를 모아야 합니다."}
+t[92742]={o="얀센 농장과 몰센 농장 우물에서 우물물 표본 채취 도구를 사용해 표본을 채취해야 합니다."}
+t[92743]={o="마그람과 우호적인 평판을 유지하면서, 황야의 땅에서 정복자의 왕관을 입수해 마그람 마을에 있는 와루그에게 가져가야 합니다."}
+t[92744]={o="서부 몰락지대 해안선에서 기나긴 해안 멀록 아가미 7개를 입수해 알바 페어문에게 전달해야 합니다."}
+t[92745]={o="장고로드 광산에서 코볼트 채굴꾼 4마리를, 황금해안 채석장에서 갈퀴발 광부 6마리를 처치해야 합니다."}
+t[92747]={o="문브룩에서 수상한 공업용 보급품 8개를 수집해야 합니다."}
+t[92748]={o="스톰윈드 드워프 지구로 이동한 후 도움을 줄 수 있는 기술자를 찾아야 합니다."}
+t[92749]={o="제작이나 거래, 경매장을 통해 천연 다이너마이트 10개를 입수한 후, 스톰윈드 드워프 지구에 있는 스프라이트 점프스프로켓에게 가야 합니다."}
+t[92750]={o="스톰윈드 첩보부 구성원을 찾아가 원격 기폭장치에 관해 얘기해야 합니다."}
+t[92751]={o="원격 기폭장치 도구를 스톰윈드 드워프 지구에 있는 스프라이트 점프스프로켓에게 가져가야 합니다."}
+t[92752]={o="서부 몰락지대에 있는 알바 페어문에게 가야 합니다."}
+t[92753]={o="죽음의 폐광에서 숨겨진 가열로를 찾아 주변에 강력 파괴 폭발물을 설치해야 합니다. 그런 다음 죽음의 폐광 출구에서 알바 페어문을 만나야 합니다."}
+t[92754]={o="마그람과 우호적인 평판을 유지하면서, 상급 암흑 보호 물약 3개를 잊혀진 땅 마그람 마을에 있는 미르다에게 가져가야 합니다."}
+t[92755]={o="겔키스와 우호적인 평판을 유지하면서, 상급 신비의 정수 3개를 잊혀진 땅 겔키스 마을에 있는 할레아에게 가져가야 합니다."}
+t[928]={d="달샘과 텔드랏실에 대해 들려 줄 이야기가 더 있긴 하지만, 이제 그대를 보내야 하오. 코리드라스 문레이지가 그대를 기다리고 있을 거요. 그대가 채워온 약병에 든 물을 이 유리병에 옮겨 담아놓았소.$b$b돌라나르에 있는 달샘 근처에서 코리드라스를 찾도록 하시오. 그늘 협곡 외곽에 있는 이곳 알드랏실에서 남쪽으로 이어진 조약돌 길을 따라가다가 길이 서쪽으로 향해도 계속해서 숲길을 따라 남쪽으로 가면 돌라나르에 도착할 거요.$b$b길을 잘 따라가야 하오. 근래 들어 숲에 위험한 짐승들이 자주 출몰하고 있소이다.",o="돌라나르에 있는 코리드라스 문레이지에게 반쯤 찬 유리병을 가져가십시오."}
+t[92814]={o="겔키스와 우호적인 평판을 유지하면서, 잊혀진 땅 겔키스 마을에 있는 몰카르에게 하얀 산적 복면을 가져가야 합니다."}
+t[92817]={o="겔키스와 우호적인 평판을 유지하면서, 잊혀진 땅 겔키스 마을에 있는 탈라에게 야만전사의 멜빵을 가져가야 합니다."}
+t[92818]={o="마그람과 우호적인 평판을 유지하면서, 잊혀진 땅 마그람 마을에 있는 그롤카르에게 큰 철제 도끼 2개를 가져가야 합니다."}
+t[92819]={o="기폭장치를 사용해야 합니다."}
+t[92833]={o="산의 지팡이를 사용하여 갈퀴손아귀 베한에게서 훔쳐낸 힘을 제거한 후 그를 처치해야 합니다."}
+t[92834]={o="강풍딸기 지대에 있는 발라나르 북쪽 혹은 아키르 사당의 알아케스 이교도에게서 알아케스 바람석 부적 10개를 입수해야 합니다."}
+t[92840]={o="색인 에소테리아를 셴다르 고원의 전망대 입석으로 가져가 주변의 바람석 결정체에 사용해 자료를 수집해야 합니다."}
+t[92841]={o="마그람과 우호적인 평판을 유지하면서, 마그람 마을 남쪽 뼈의 골짜기 근처에 있는 오르그룰을 찾아야 합니다."}
+t[92842]={o="하이잘 산에서 사라진 사촌을 찾아야 합니다."}
+t[92844]={o="마그람과 우호적인 평판을 유지하면서, 잊혀진 땅 마그람 마을 남쪽에 있는 오르그룰에게 가벼운 저주를 받은 뼈 426개를 가져가야 합니다."}
+t[92846]={o="마그람과 우호적인 평판을 유지하면서, 뼈의 골짜기에서 추방된 강령술사를 처치해야 합니다."}
+t[92847]={o="마그람과 우호적인 평판을 유지하면서, 돌껍질 3개와 마력 깃든 눈물 3개를 오르그룰에게 돌려줘야 합니다."}
+t[92849]={o="계속 필리온 플레임브리즈를 찾아야 합니다."}
+t[92850]={o="괴성조 소굴에서 괴성조 어미를 처치하고 그 머리를 발라나르에 있는 필리온 플레임브리즈에게 가져가야 합니다."}
+t[92858]={o="오크지의 지팡이를 페더문 요새에 있는 라트로니쿠스 문스피어에게 가져가야 합니다."}
+t[92859]={o="여명의 설원 키메라 털가죽 5개와 여명의 설원 올빼미 깃털 5개를 에비 휠브루에게 가져가야 합니다."}
+t[92860]={o="발레니아 스톰피스트를 찾아가 고등 마법원이 알아케스와의 싸움에 동참할 것이라고 알려야 합니다."}
+t[92867]={o="스트롬가드 요새에 침입한 돌주먹 일족, 비밀결사대, 마른나무껍질 부족을 처치하고 관리인 로마르에게 가야 합니다."}
+t[92871]={o="발레니아 스톰피스트를 찾아가 바람구체자가 알아케스와의 싸움에 동참할 것이라고 알려야 합니다."}
+t[92872]={o="무덤 가루 주머니를 대해에 던진 후, 스트롬가드 요새 납골당에 있는 관리인 알라리크에게 가야 합니다."}
+t[92873]={o="마그람일족과 우호적인 평판을 유지하면서, 의식에 성공해서 얻은 잘 저주받은 뼈 426개를 오르그룰에게 돌려줘야 합니다."}
+t[92878]={o="나미다 그림토템의 최후를 증명할 물건을 모자케 야영지의 블라이즈 몽고메리에게 가져가야 합니다."}
+t[92880]={o="요르나의 보고를 발라나르에 있는 발레니아 스톰피스트에게 가져가야 합니다."}
+t[92881]={o="발라나르에서 탈라니스 섀도송과 대화해야 합니다."}
+t[92893]={o="마그람 부족과 우호적인 평판을 유지하면서, 뼈의 골짜기 전역에 흩어진 겔키스일족 포로 5명을 처치해야 합니다. 임무를 완료한 후에는 오르그룰에게 가야 합니다."}
+t[92894]={o="마그람 부족과 우호적인 평판을 유지하면서, 뼈의 골짜기 곳곳에서 부활에 어려움을 겪는 언데드를 강화된 강령술 지팡이를 사용해 완전히 부활시켜야 합니다. 마그람 군대의 세력을 키운 뒤에 오르그룰에게 가야 합니다."}
+t[929]={d="그대가 우선적으로 완수해야 할 임무에 대해 말씀드리리다. 다르나서스의 드루이드들은 텔드랏실에 있는 달샘의 물을 사용하고 있소. 그 달샘은 때때로 보충해 주어야 하오. 특별히 제작된 이 약병을 사용하면 달샘의 물을 모을 수 있소.$b$b이 병을 가지고 동쪽의 별바람 마을 외곽에 있는 달샘으로 가서 물을 채운 다음 내게 가져오면 되오. 이 임무를 완수하면 테나론이 그대에게 미처 해주지 못한 얘기를 계속 해드리겠소.",o="비취 약병을 채운 다음 돌라나르에 있는 코리드라스 문레이지에게 가져가야 합니다."}
+t[92909]={o="살딘 농장의 오즈윈 아이언스프로킷에게 골렘 등가용수철 14개와 허수아비골렘 회전안정기 5개를 가져가야 합니다."}
+t[92910]={o="전진식 자동인지 조립체를 살딘 농장에 있는 오즈윈 아이언스프로킷에게 가져가야 합니다."}
+t[92911]={o="살딘 농장의 오즈윈 아이언스프로킷에게 골렘 등가용수철 8개, 구리 변조기 4개, 조잡한 조준경을 가져가야 합니다."}
+t[92914]={o="셴드랄라스를 탐사하며 전에 발견한 것과 같은 수정탑을 더 찾아야 합니다."}
+t[9292]={d="혐오스러운 언데드의 시체에서 죽음의 기운을 희미하게 발산하는 수정을 발견했습니다.",o="스톰윈드 성문 외곽에 있는 부관 오린에게 부서진 죽음의 수정을 가져가야 합니다."}
+t[92947]={o="알아케스 수호자 7명, 알아케스 영혼소환사 7명, 알아케스 검귀 7명을 처치한 후 아키르 사당에 있는 휴사 퀵브리즈에게 보고해야 합니다."}
+t[9295]={d="수많은 스컬지 앞잡이들의 시체 중 하나에서 편지를 발견했습니다. 편지의 상태나 냄새로 보아 언데드가 꽤 오랫동안 지니고 있었던 것 같습니다. 희망의 빛 예배당에는 이 편지를 좀 더 조사하려는 사람이 있을 것입니다.",o="동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 찢어진 편지를 가져가야 합니다."}
+t[92959]={o="타락한 고대정령 분열껍질을 추적해 처치한 뒤, 분열껍질의 잔재에 씨앗을 심어야 합니다."}
+t[9296]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
+t[92960]={o="엘라에나 문위스퍼에게 줄 덧없는 정수 6개를 회수해야 합니다."}
+t[9297]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
+t[9298]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
+t[9299]={d="수많은 스컬지 앞잡이들의 시체 중 하나에서 편지를 발견했습니다. 편지의 상태나 냄새로 보아 언데드가 꽤 오랫동안 지니고 있었던 것 같습니다. 희망의 빛 예배당에는 이 편지를 좀 더 조사하려는 사람이 있을 것입니다.",o="동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 근심 가득한 쪽지를 가져가야 합니다."}
+t[93]={d="작은 비밀을 하나 알려 드릴까요? 갈색 게살 케이크는 사실 거미 다리로 만든 거랍니다! 좀 메스껍다는 건 알지만 톡 쏘는 맛이 훌륭하고 씹는 맛도 일품이거든요! 끈끈한 거미 다리를 가져다주시면 케이크를 몇 개 구워 드리도록 하죠.$B$B북쪽에 있는 언덕과 강 사이에 서식하는 그물독거미가 최고의 재료라고 합니다.",o="끈끈한 거미 다리 6개를 모아 다크샤이어에 있는 주방장 그루얼에게 가져가야 합니다."}
+t[930]={d="이 빛나는 식물의 널찍한 잎 아래 크고 둥근 과일이 달려 있습니다.$B$B데날란이 이 과일을 연구하고 싶어할 것이 분명합니다.",o="알아메스 호수에 있는 데날란에게 빛나는 과일을 가져가야 합니다."}
+t[9300]={d="수많은 스컬지 앞잡이들의 시체 중 하나에서 편지를 발견했습니다. 편지의 상태나 냄새로 보아 언데드가 꽤 오랫동안 지니고 있었던 것 같습니다. 희망의 빛 예배당에는 이 편지를 좀 더 조사하려는 사람이 있을 것입니다.",o="동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 찢어진 페이지를 가져가야 합니다."}
+t[9301]={d="수많은 스컬지 앞잡이들의 시체 중 하나에서 편지를 발견했습니다. 편지의 상태나 냄새로 보아 언데드가 꽤 오랫동안 지니고 있었던 것 같습니다. 희망의 빛 예배당에는 이 편지를 좀 더 조사하려는 사람이 있을 것입니다.",o="동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 피로 물든 봉투를 가져가야 합니다."}
+t[93016]={o="셴드랄라스에 있는 모덴트 이븐셰이드와 대화해 복구한 수정에 관한 정보를 얻어야 합니다."}
+t[9302]={d="수많은 스컬지 앞잡이들의 시체 중 하나에서 편지를 발견했습니다. 편지의 상태나 냄새로 보아 언데드가 꽤 오랫동안 지니고 있었던 것 같습니다. 희망의 빛 예배당에는 이 편지를 좀 더 조사하려는 사람이 있을 것입니다.",o="동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 구겨진 서한을 가져가야 합니다."}
+t[93030]={o="애도의 기사와 대화하여 그가 마치지 못한 임무에 대해 알아봐야 합니다."}
+t[93034]={o="겔키스에 대한 평판을 올리는 한편, 겔키스 마을 동쪽 멀리 있는 뼈의 골짜기 근처에서 네를로크를 찾아야 합니다."}
+t[93035]={o="겔키스와 우호적인 평판을 유지하면서 언데드 약탈자 6명을 처치하고, 그런 다음 뼈의 골짜기 남쪽 입구에 있는 네를로크에게 가야 합니다."}
+t[93036]={o="셴다르 마을에서 사니아 실버스트림과 대화해야 합니다."}
+t[93037]={o="겔키스와 우호적인 평판을 유지하면서, 뼈의 골짜기 입구에 있는 네를로크에게 강령술사의 의복 1개를 가져가야 합니다."}
+t[9304]={d="수많은 스컬지 앞잡이들의 시체 중 하나에서 편지를 발견했습니다. 편지의 상태나 냄새로 보아 언데드가 꽤 오랫동안 지니고 있었던 것 같습니다. 희망의 빛 예배당에는 이 편지를 좀 더 조사하려는 사람이 있을 것입니다.",o="동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 흐릿해진 문서를 가져가야 합니다."}
+t[93041]={o="겔키스와 우호적인 평판을 유지하면서, 겔키스 마을에 있는 현자 우텍에게 저주받은 해골과 겔키스일족 강령술사의 의복을 가져가야 합니다."}
+t[93044]={o="겔키스와 우호적인 평판을 유지하면서, 겔키스 마을에 있는 현자 우텍에게 테라드라스의 눈물을 가져가야 합니다."}
+t[93045]={o="겔키스와 우호적인 평판을 유지하면서, 저주받은 해골에 있는 강령술 저주를 해제해야 합니다. 성공한 후에는 뼈의 골짜기 근처에 있는 네를로크에게 보고해야 합니다."}
+t[93058]={o="겔키스와 우호적인 평판을 유지하면서, 뼈의 골짜기에 있는 겔키스일족 포로 5명을 구출해야 합니다. 임무를 완료한 후, 입구 근처에 있는 네를로크에게 가야 합니다."}
+t[93062]={o="겔키스와 우호적인 평판을 유지하면서, 뼈의 골짜기 곳곳에 있는 실패한 소환수 8마리의 저주를 해제해야 합니다."}
+t[93065]={o="강풍딸기 저지대에서 발레니아 스톰피스트와 대화해야 합니다."}
+t[93066]={o="마그람과 우호적인 평판을 유지하면서, 뾰족털일족 은거지에 있는 가시멧돼지를 처치해야 합니다. 그런 다음 잊혀진 땅 뼈의 골짜기 반대편 마그람 전선에 있는 하기아크에게 보고해야 합니다."}
+t[93072]={o="마그람 부족과 우호적인 평판을 유지하면서, 추방자 정찰병 2명, 추방자 약탈자 6명, 추방된 강령술사 8명을 처치하고 마그람 전선에 있는 하기아크에게 가야 합니다."}
+t[93089]={o="제프라스 섬을 떠날 준비를 마치고 엘라드린 에벤게일과 대화해야 합니다."}
+t[93090]={o="제프라스 섬을 떠날 준비를 마치고 아에사 돈싱어와 대화해야 합니다."}
+t[931]={d="이 식물의 잎은 숲 속의 빛을 받아 희미하게 빛나며 고동치는 듯한 기운을 발합니다.$B$B데날란이 이 식물의 표본을 원할 것입니다.",o="알아메스 호수에 있는 데날란에게 희미하게 빛나는 잎을 가져가야 합니다."}
+t[9310]={d="쓰러진 자의 몸에서 죽음의 기운을 희미하게 발산하는 수정을 발견했습니다.",o="언더시티의 안마당에 있는 부관 루카그에게 희미한 죽음의 수정을 가져가야 합니다."}
+t[93122]={o="겔키스와 우호적인 평판을 유지하면서, 셴드랄라스 내부에 있는 켄타우로스 관심 지점을 조사해야 합니다. 그런 다음 뼈의 골짜기 입구에 있는 네를로크에게 알아낸 사항을 보고해야 합니다."}
+t[93125]={o="겔키스와 우호적인 평판을 유지하면서, 로크렌을 추방자 은신처 밖으로 호위해야 합니다. 그런 다음 뼈의 골짜기 근처에 있는 네를로크에게 무슨 일이 있었는지 알려야 합니다."}
+t[93127]={o="검은가시 서약단 이교도 근처 북쪽, 서쪽, 남쪽에서 파수꾼의 돌을 재활성화해야 합니다."}
+t[93128]={o="겔키스와 우호적인 평판을 유지하면서, 마그람 마을에 있는 칸 젠을 처치해야 합니다. 임무를 완수한 후에는 잊혀진 땅 겔키스 마을에 있는 현자 우텍에게 보고해야 합니다."}
+t[93129]={o="마그람과 우호적인 평판을 유지하면서, 도난당한 보급품 6개를 마그람 전선에 있는 하기아크에게 돌려줘야 합니다."}
+t[93159]={o="그늘돌풍 숲에서 수상한 은둔자와 대화해 어떤 사람인지 자세히 알아봐야 합니다."}
+t[93160]={o="그늘돌풍 숲에서 그늘돌풍 도토리 8개를 채집해야 합니다."}
+t[93165]={o="그늘돌풍 숲, 아키르 사당 혹은 강풍딸기 저지대에 있는 알아케스 이교도에게서 알아케스 이교도의 귀 5개를 입수해야 합니다."}
+t[93172]={o="그늘돌풍 숲에서 바람의 유령 10명을 처치해야 합니다."}
+t[93176]={o="초보 곤충학자의 도구에 든 물품을 사용해 수목 타란툴라와 건초 바구미 표본, 살점 야금이를 찾아 잡아야 합니다."}
+t[93188]={o="마그람과 우호적인 평판을 유지하면서, 뼈의 골짜기 북쪽 입구 근처에 있는 오르그룰에게 보고해야 합니다."}
+t[9319]={d="우리만 이 축제를 여는 것은 아니랍니다. 모든 생명체와 모든 문화가 불꽃에 영향을 받고 있습니다. 아무리 어두운 곳에서도 불은 밝게 타오르는 법이지요.$B$B직접 보고 싶으시다면 깊은 곳으로 가십시오. 스칼로맨스, 스트라솔름, 혈투의 전장의 오우거들의 본거지 중 한 곳, 검은바위 첨탑에서 타오르고 있는 화톳불을 찾아보시기 바랍니다. 당신이 돌아올 때까지 전 불꽃을 지키며 이 자리에서 기다리겠습니다.",o="검은바위 첨탑, 혈투의 전장, 스칼로맨스, 스트라솔름에 있는 화톳불을 찾아서 만져 본 후, 한여름 축제 불꽃지기에게 돌아가야 합니다."}
+t[93196]={o="마그람과 우호적인 평판을 유지하면서, 강령술 의식을 거행해 칸 젠을 부활시켜야 합니다. 의식 지점은 마그람 마을 중앙 호수의 천막에 있습니다."}
+t[93197]={o="하이잘 산 정상 야영지에 있는 세벨리아에게서 소포를 받아 눈망루 마을 여관주인 비지에게 전달해야 합니다."}
+t[932]={d="그대에게 알려줘야 할 것이 있소, 이 문제는 우리 둘만의 비밀로 해야 하오. 사티로스들은 이미 우리에겐 상당한 골칫거리지만 이번 건은 특히 문제요.$B$B제왕 멜레나스라는 사티로스가 있는데 그는 상당수의 그렐족 병사들을 모아서 악마 바위굴 근처에서 지내고 있소. 그의 사악함은 칠흑 같은 저 어둠에도 비할 바가 아니며 가장 음흉하고 더러운 음모만 획책하는 자요.$B$B북쪽에 있는 동굴에서 놈을 찾아 처치한 다음 녀석의 머리띠를 가져다주시오.",o="제왕 멜레나스를 처치한 다음 돌라나르에 있는 탈론카이 스위프트루트에게 멜레나스의 머리띠를 가져가야 합니다."}
+t[9322]={d="아제로스 전역에 한여름 불꽃축제가 한창입니다. 칼림도어의 여러 지역도 예외는 아니죠. 당신은 여행자 같군요. 이번 여행은 순조로울 것입니다.$b$b이 축제의 진정한 의미는 당신처럼 두발로 세계를 여행하는 분들이 곳곳에서 맹렬히 타오르는 푸른 불꽃을 두 눈으로 확인하는 데 있답니다. 쌀쌀한 여명의 설원 서부, 아즈샤라 북동부, 실리더스 황무지의 용사의 안식처 근처, 그리고 수풀이 무성한 운고로 입구까지 축제를 축하하는 이들이 환하게 불을 밝혔답니다. 그곳을 방문하십시오. 여행이 끝나면 다시 뵙도록 하죠.",o="아즈샤라, 실리더스, 운고로 분화구 및 여명의 설원에 있는 한여름 불꽃 축제 야영지를 방문하고 한여름 축제 불꽃지기에게 돌아오십시오."}
+t[93224]={o="잊혀진 땅 전역의 켄타우로스를 처치해 조각한 켄타우로스 토템을 5개 입수한 후, 입수한 토템을 나이젤의 야영지에 있는 대령 펜리가스트에게 제출해야 합니다."}
+t[93225]={o="잊혀진 땅 전역의 켄타우로스를 처치해 조각한 켄타우로스 토템을 5개 입수한 후, 입수한 토템을 침묵의 초소에 있는 구르다 와일드메인에게 제출해야 합니다."}
+t[93226]={o="토템 가방을 잊혀진 땅 마그람 마을에 있는 마그람 병참장교에게 가져가 마그람 부족에 대한 평판을 크게 높여야 합니다. 켄타우로스 - 마그람일족과의 평판이 중립적 이상이어야 합니다."}
+t[93227]={o="토템 가방을 잊혀진 땅 겔키스 마을에 있는 겔키스 병참장교에게 가져가 겔키스 부족에 대한 평판을 크게 높여야 합니다. 켄타우로스 - 겔키스일족과의 평판이 중립적 이상이어야 합니다."}
+t[9323]={d="우리 불꽃 축제가 세계 각지로 퍼져 나가고 있습니다. 축제의 뜨거운 열기가 미치지 않은 곳이 없답니다. $c|1이여;여;, 자고로 가장 뜨거운 불꽃은 새파랗게 타오르는 법이지요. 한번 찾아내 보십시오.$b$b검은바위 첨탑의 바로 북쪽에 하나 있을 것이고, 나머지는 동부 역병지대 깊숙한 곳의 오래된 마을 근처, 동부 내륙지 절벽으로 이어지는 길, 그리고 저주받은 땅의 어둠의 문으로 가는 길에 있을 것입니다.$b$b여행이 끝나면 제게 돌아오십시오.",o="저주받은 땅, 동부 역병지대, 동부 내륙지, 이글거리는 협곡에 있는 불꽃 축제 야영지를 방문한 다음 한여름 축제 불꽃지기에게 돌아오십시오."}
+t[9324]={d="오그리마의 심장부에서 훔쳐낸 이 불꽃은 무한한 따뜻함을 줍니다. 당신에게는 이 자연의 힘이 낯설겠지만 한여름 축제 현자라면 이 불꽃에 대해 뭔가 알고 있을 겁니다.",o="한여름 축제 현자에게 오그리마의 불꽃을 돌려줘야 합니다."}
+t[9325]={d="썬더 블러프 주술사에게서 훔친 이 불꽃은 무한한 따뜻함을 줍니다. 당신에게는 이 자연의 힘이 낯설겠지만 한여름 축제 현자라면 이 불꽃에 대해 뭔가 알고 있을 겁니다.",o="한여름 축제 현자에게 썬더 블러프의 불꽃을 가져가야 합니다."}
+t[9326]={d="언더시티 너머의 폐허에서 훔친 이 불꽃은 무한한 따뜻함을 줍니다. 당신에게는 이 자연의 힘이 낯설겠지만 한여름 축제 현자라면 이 불꽃에 대해 뭔가 알고 있을 겁니다.",o="한여름 축제 현자에게 언더시티의 불꽃을 가져가야 합니다."}
+t[93269]={o="눈망루 마을에서 우편을 받아 하이잘 산 정상에 있는 여관주인 세벨리아에게 전달해야 합니다."}
+t[933]={d="다르나서스 입구 남동쪽의 아리스리엔 연못 근처에 또 다른 달샘이 있소. 센티널에서는 나무옹이일족 펄볼그들의 공격과 횡포로 이 지역 정찰에 어려움을 느끼고 있소.$b$b달샘을 찾는 동안 항상 무기를 사용할 태세를 갖추도록 해야 할 것이오.",o="전기석 약병을 채운 다음 돌라나르에 있는 코리드라스 문레이지에게 가져가야 합니다."}
+t[9330]={d="스톰윈드 심장부에서 훔쳐낸 이 불꽃은 끝없는 따뜻함을 줍니다. 이 자연의 힘이 당신에게는 낯설겠지만 한여름 축제 이야기꾼이라면 이 불꽃에 대해 뭔가 알고 있을 것입니다.",o="한여름 축제 이야기꾼에게 스톰윈드의 불꽃을 가져가십시오."}
+t[9331]={d="아이언포지 심장부에서 훔쳐낸 이 불꽃은 끝없는 따뜻함을 줍니다. 이 자연의 힘이 당신에게는 낯설겠지만 한여름 축제 이야기꾼이라면 이 불꽃에 대해 뭔가 알고 있을 것입니다.",o="한여름 축제 이야기꾼에게 아이언포지의 불꽃을 가지고 가십시오."}
+t[93317]={o="바람노래 집게발 고기 6개를 모아야 합니다."}
+t[93318]={o="셴다르 고원에서 탐욕의 불가라를 처치하고 머리카락을 다나리 벨로베일에게 가져가야 합니다."}
+t[93319]={o="셴다르 고원의 고원 좀도둑에게서 훔친 바람석 10개를 모아야 합니다."}
+t[9332]={d="텔드랏실의 해안에서 훔쳐낸 이 불꽃에서 나오는 온기로 가슴이 뜨거워집니다. 이 자연의 힘이 당신에게는 낯설겠지만 한여름 축제 이야기꾼이라면 이 불꽃에 대해 뭔가 알고 있을 겁니다.",o="한여름 축제 이야기꾼에게 다르나서스의 불꽃을 돌려주십시오."}
+t[93320]={o="강풍딸기 저지대 동쪽 감시탑에 있는 요라나 윈디리드에게 보고해야 합니다."}
+t[93341]={o="셴드랄라스 근처의 버려진 정원을 조사한 후 인근 사원에 있는 미세라에게 가야 합니다."}
+t[93362]={o="버려진 정원의 식물을 솎아 낸 후 셴드랄라스에 있는 미세라에게 가야 합니다."}
+t[93383]={o="개인용 생존 꾸러미를 안전하게 열 수 있을 때까지 기다려야 합니다."}
+t[93394]={o="셴드랄라스의 사원에서 마법학자 키란디스를 찾아야 합니다."}
+t[934]={d="하지만 텔드랏실은 모든 면에서 문제가 많았소. 세계수에 대한 스태그헬름 님의 신중한 계획은 그분이 바라는 대로 실행됐지만 작은 문제가 있었소. 그리고 그 문제로 인해 텔드랏실에 또 다른 문제들이 꼬리를 물고 발생하게 된 것이오.$B$B지금은 다른 문제들은 제쳐 두겠소. 우선 그대는 북서쪽 신탁의 숲에 위치한 마지막 달샘으로 가도록 하시오. 신탁의 나무 가지 아래 우리의 최초의 달샘이자 가장 강력한 샘이 하나 있소. 그 물을 이 약병에 담아 내게 가져오시오.",o="자수정 약병을 채운 다음 돌라나르에 있는 코리드라스 문레이지에게 가져가야 합니다."}
+t[93404]={o="마라우돈으로 이동해 대지의 노래 물병을 회수한 후, 잊혀진 땅 버려진 정원에 있는 우드와이어드에게 제출해야 합니다."}
+t[93406]={o="눈망루 마을 북쪽 언덕에서 사라진 우편 4개를 찾아 여관주인 비지에게 전달해야 합니다."}
+t[93407]={o="하이잘 산 정상의 숲에서 가시 씨앗을 찾아 티알라 화이트메인에게 전달해야 합니다."}
+t[93422]={o="검은가시 급사를 처치하고 전갈을 빼앗아야 합니다."}
+t[93429]={o="드레노어 성역에 있는 잃어버린 드레나이 10명을 처치해야 합니다."}
+t[93430]={o="펠루크의 미끼를 훔친 잃어버린 드레나이 난민 낚시꾼을 찾아 미끼를 되찾아야 합니다."}
+t[93443]={o="잃어버린 화물 상자를 강물터 화약심지 항구에 있는 프리즈 프래즐스파크에게 전달해야 합니다."}
+t[93444]={o="밤호랑이 수호자를 처치한 후, 밤호랑이 수호자 허벅지 고기를 정상 북쪽 능선에 놓아 간수로크를 유인해 처치해야 합니다. 키메라의 심장을 가지고 돌아가야 합니다."}
+t[93450]={o="빈다엘의 미완성 검을 가져가 영혼계로 인도할 방법을 알아낸 후, 환영의 칼날을 셴드랄라스에 있는 빈다엘에게 돌려줘야 합니다."}
+t[93461]={o="셴다르 마을에서 라시릴 선랜스, 코리엘라 캄브리즈와 대화해야 합니다."}
+t[93464]={o="잊혀진 땅에서 드레니시스트의 힘에 관해 아는 마법사를 찾아야 합니다."}
+t[93465]={o="드레니시스트에 관한 기마쉬의 기록을 수집한 후, 아조레 알다모트에게 가져가야 합니다."}
+t[935]={d="생명의 어머니 알렉스트라자와 시간의 지배자 노즈도르무의 축복을 받지 못한 텔드랏실은 불안정한 상태로 성장할 수밖에 없었소. 나무 뿌리 밑으로부터 기괴한 짐승들이 올라오고 미쳐버린 펄볼그들은 이곳을 지나가는 여행자들을 공격하고 있소.$B$B나로서는 이곳에서 대드루이드님이 찾고 계신 해결책이 빨리 나타나기를 바라는 수밖에 없지만... 그대가 가져온 달샘의 물을 다르나서스로 가져갈 수 있도록 모두 이 병에 옮겨 담겠소.$B$B이걸 드루이드 숲에 계시는 판드랄 스테그헬름께 가져가도록 하시오.",o="다르나서스에 있는 대드루이드 판드랄 스테그헬름에게 가득 찬 유리병을 가져가야 합니다."}
+t[93510]={o="영원의 호수에서 역전용사의 어린 시절 기억에 남아 있는 닻을 찾아야 합니다."}
+t[93521]={o="베한의 연구 일지를 티알라 화이트메인에게 가져가야 합니다."}
+t[93546]={o="셴드랄라스 일대에서 망령무쇠 광맥을 찾아 망령무쇠 광석 10개를 모아야 합니다. 충분히 모으면 셴드랄라스에 있는 빈다엘에게 가야 합니다."}
+t[93547]={o="충성주의자 드루이드 야영지에서 여관과 저장 탑, 근처 나무 무리 근처에 가시 씨앗을 심어야 합니다."}
+t[93551]={o="하이잘 산 애도의 안식처에 있는 부서진 대포 근처에서 수놓은 칼집을 사용해 3차 대전쟁의 역전용사를 만나야 합니다."}
+t[93552]={o="센달 숲에 있는 바람석 원석에서 바람석 덩어리 15개를 입수해야 합니다."}
+t[93567]={o="애도의 안식처에 있는 부서진 대포 옆에서 3차 대전쟁의 역전용사가 전하는 이야기를 들어야 합니다."}
+t[93568]={o="반쯤 소화된 목줄을 알아볼 만한 사람에게 돌려줘야 합니다. 잊혀진 땅의 셴드랄라스 안이나 근처에서 찾을 수 있을 것입니다."}
+t[93574]={o="시체먹보의 갑각에 관심을 보일 만한 사람을 찾아야 합니다."}
+t[93584]={o="검은가시 숙련병 10명과 야생낙인 이교도 10명을 처치해야 합니다."}
+t[93585]={o="신부 투틀을 피난처까지 호위해야 합니다."}
+t[93594]={o="잊혀진 땅 셴드랄라스에 있는 버려진 정원에서 우드와이어드를 찾아야 합니다."}
+t[936]={d="손님, 괜찮으시다면 잠시만 시간을 내주시겠습니까?$B$B썬더 블러프의 세나리온 의회에서는 아주 중요한 조사 작업 때문에 당신처럼 노련한 모험가들을 찾고 있다고 합니다. 자세한 내용은 모르지만 이 연구 조사를 다름 아닌 하뮬 룬토템님께서 직접 지휘하고 있다는 것만은 자신 있게 말씀드릴 수 있습니다.$B$B혹시 관심이 있으시다면 썬더 블러프에 있는 장로의 봉우리에서 그분과 직접 얘기를 나눠 보십시오.",o="썬더 블러프에 있는 대드루이드 하뮬 룬토템과 대화해야 합니다."}
+t[93601]={o="뾰족털일족 은거지에서 지위가 높은 가시멧돼지를 찾아야 합니다."}
+t[93604]={o="가시덩굴 구릉으로 이동해 아감마간의 악성 핏덩이를 입수한 후, 잊혀진 땅 뾰족털일족 은거지에 있는 용감한 코그투그에게 제출해야 합니다. 코그투그의 말에 따르면 가시덩굴 우리에 있는 아감마간의 핏덩이로는 부족하다고 합니다."}
+t[93606]={o="자비로운 꽃다발과 아감마간의 악성 핏덩이를 퀄가에게 가져가 가시멧돼지의 다툼을 잠재워야 합니다. 꽃다발에 필요한 꽃은 잊혀진 땅의 셴드랄라스 근처에 있는 버려진 정원에서 구할 수 있습니다."}
+t[93609]={o="쓸쓸한 목걸이를 잊혀진 땅의 셴드랄라스 사원에 있는 미세라에게 가져가야 합니다."}
+t[93615]={o="하이잘 산 야생에서 샬라칼의 새끼 고양이를 찾아야 합니다."}
+t[93617]={o="포식자처럼 구는 수사슴을 설득해야 합니다."}
+t[9362]={d="시간이 없네, $n! 난 수정점 마법으로 강력한 마력의 원천을 밝혀냈네. 나는 이 탑을 떠날 수 없으니 자네가 가서 그 유물을 가지고 있는 사악한 놈을 해치워주게나.$B$B그 불쌍한 바보는 크렐리안 장군이라고 하는데 진말로의 신전에서 경비병의 보호를 받고 있다네. 놈을 잿더미로 만들어 버린 후에 놈이 그토록 탐내던 프리즘 껍질을 가져오게.",o="프리즘 껍질을 되찾아 아즈샤라 절벽 위 탑에 살고 있는 대마법사 실렘에게 돌려주어야 합니다."}
+t[9364]={d="지금까지 연구로 프리즘 껍질의 독특한 용도를 밝혀냈네.$B$B자, 이 껍질을 들고 아즈샤라의 원한의꼬리일족에게 변이 마법을 걸게. 조금 기다리면 프리즘 껍질안에 깃든 혼돈의 기운으로 인해 잠시 동안 작은 복제생물로 분열될 것일세. 그때 최대한 빨리 분열된 복제생물을 해치우게. 그러면 프리즘 껍질이 놈들의 정수를 빨아들일 거야.$B$B프리즘 껍질이 가득 차면 내게 가져오게.",o="아즈샤라의 원한의꼬리일족을 변이시키고 몇 초 후 나타나는 변이된 복제생물 50마리를 해치워야 합니다. 모두 처치하고 나서 아즈샤라의 대마법사 실렘에게 가져다주십시오."}
+t[93644]={o="글의 내용을 단서로 셴드랄라스 어딘가에 있는 일지의 저자를 찾아야 합니다."}
+t[93663]={o="실종된 배달부를 찾은 후, 다르의 화물을 피난처로 전달해야 합니다."}
+t[9367]={d="한여름 축제가 다시 우리를 찾아왔어요!$b$b우리는 매년 관습에 따라 우리 수도의 화톳불을 지킬 불꽃지기를 선정한답니다. 아제로스 전역에서 불꽃이 타오르고 있지만 축제에 대한 예를 제대로 표하기 위해서는 우리의 불꽃이 가장 뜨겁고 가장 밝게 타올라야 한답니다.$b$b괜찮다면 당신에게 맡길 일이 하나 있습니다. 아직 얼라이언스 연합의 모든 수도에서 불꽃이 제대로 타고 있는지 소식을 듣지 못했어요. 직접 그곳으로 가서 불을 쬐고 충분히 뜨거운지 확인해 주시겠어요?",o="스톰윈드, 아이언포지, 다르나서스에 있는 화톳불을 만져보고 대도시 안에 있는 한여름 축제 현자에게 돌아가십시오."}
+t[93678]={o="아조레의 옮겨 쓴 기록을 슬픔의 늪 피난처에 있는 막투르에게 가져가야 합니다."}
+t[93679]={o="막투르와 함께 온쿠의 환영을 봐야 합니다."}
+t[9368]={d="한여름 불꽃축제가 돌아왔습니다!$b$b우리는 관습에 따라 매년 수도의 화톳불을 지킬 불꽃지기를 선정하지요. 아제로스 전역을 환하게 밝히고 있는 불꽃축제를 제대로 축하하려면 우리 불꽃이 가장 뜨겁고 밝게 타오르도록 정성을 다해야 해요.$b$b괜찮다면 당신에게 맡길 일이 하나 있습니다. 아직 얼라이언스 연합의 모든 수도에서 불꽃이 잘 타고 있는지 소식을 듣지 못했어요. 그곳으로 가서 직접 불을 쬐고 충분히 뜨거운지 확인해 주시겠어요?",o="오그리마, 썬더 블러프, 언더시티에 화톳불을 만져보고 해당 대도시의 한여름 축제 현자에게 가십시오."}
+t[93680]={o="타렌 밀농장에 있는 학자 워딘 보이드글레어를 위해 달라란 하수도 열쇠를 입수해야 합니다."}
+t[93684]={o="저주받은 땅에서 드레니시스트를 물색 중인 드레나이를 찾아야 합니다."}
+t[93685]={o="저주받은 땅에서 완전무결한 드레니시스트 구슬을 찾아 수집가 굼이샤에게 가져가야 합니다. 이 보석은 아제로스를 통틀어 가장 희귀한 수정 중 하나입니다. 해당 지역 생명체 중 누가 완전무결한 드레니시스트 구슬을 갖고 있을지 모릅니다."}
+t[937]={d="전 곳곳에 둥지를 튼 하피들로부터 신탁의 나무를 지키기 위해 소수의 센티널 대원들과 함께 이곳으로 파견되었습니다. 우리는 조금씩이나마 그들을 몰아내고 있는 중입니다.$b$b그런데 다르나서스로 보고서를 전달하러 떠난 전령이 그만 하피 무리에게 습격을 받아 죽임을 당했습니다.$b$b가능하면 그대가 하피 둥지로 가서 그들을 처치한 다음 증거물로 그들의 허리띠를 가져다주십시오.",o="붉은깃털일족 허리띠 6개를 구해 신탁의 숲에 있는 파수꾼 아리니아 클라우드브레이크에게 가져가야 합니다."}
+t[93735]={o="발라나르 서쪽에서 리아니 나이트윈드를 찾아야 합니다."}
+t[93736]={o="그늘돌풍 숲에 있는 바람의 유령에게서 바람의 유령 정수 10개를 모아야 합니다."}
+t[93737]={o="리아니 나이트윈드를 찾아가 무슨 이야기를 하는지 들어봐야 합니다."}
+t[93738]={o="발라나르에 있는 아에사 돈싱어에게 보고해야 합니다."}
+t[93739]={o="그롬마쉬 요새에 있는 나즈그렐과 대화하여 추가적인 지시를 받아야 합니다. 받은 지시서에 따라 볼진, 케른 블러드후프, 여군주 실바나스 윈드러너를 찾아 대화해야 합니다."}
+t[93740]={o="강풍딸기 저지대에 있는 알아케스 이교도의 시체에서 알아케스 바람석 부적 10개를 입수해야 합니다."}
+t[93746]={o="아키르 사당으로 가는 길에서 벨라탄 브라이트위시를 대면해야 합니다."}
+t[93747]={o="망가진 쇠뇌와 망가진 투석기, 망가진 비행기 주변에 마력 깃든 씨앗을 심어야 합니다."}
+t[93759]={o="은둔자의 스튜에 넣을 오염되지 않은 하이잘 수사슴에게서 하이잘 사슴고기 조각 2개를, 붉은 독침 덩이줄기 6개를 채집해야 합니다."}
+t[93773]={o="하이잘 산에 있는 케타라스에게 돌아가야 합니다."}
+t[9378]={d="두껍게 펼쳐진 역병숲 속에 공포의 요새 낙스라마스로 가는 입구가 있어요. 지금까지 낙스라마스로 들어가려는 시도가 수차례 있었지만 룬 차원문에 설치된 마법 수호물 때문에 모두 실패하고 말았었죠. 지금까진 말이에요.$B$B지금은 비전 마법을 통한 은신술로 낙스라마스로 들어갈 수 있어요. 제가 키린 토의 고대 주문을 약간 수정하여 고안해 낸 것이죠. 키린 토의 고대 주문을 제가 약간 수정하는 것이랍니다. 이 방법은 돈이 상당히 많이 들어갑니다. 하지만 은빛 여명회를 위해 헌신하고자 하는 당신의 마음이 확고하니 이번 일에 필요한 비용을 일체 받지 않겠습니다!",o="동부 역병지대의 희망의 빛 예배당에 있는 대마법사 안젤라 도산토스가 비전 은신 마법으로 낙스라마스로 들어갈 수 있도록 해 줄 것입니다. 은빛 여명회의 평판이 확고한 동맹이어야 합니다."}
+t[93786]={o="풀잎개울에서 풀잎개울 농장 일꾼 12명을 처치하고 크롬로쉬에게 성공 소식을 전해야 합니다."}
+t[93787]={o="풀잎개울 얼라이언스 농장에서 먹이 자루 6개를 훔쳐 크롬로쉬에게 가야 합니다."}
+t[93788]={o="터너의 벌목지에 있는 벌목꾼에게서 로그마의 크레자 다크쏜에게 줄 목공의 도끼 10개를 회수해야 합니다."}
+t[93791]={o="발라나르에서 벨란 윈드우드와 대화해야 합니다."}
+t[93797]={o="바람 깃든 나뭇가지를 발라나르에 있는 벨란 윈드우드에게 가져가야 합니다."}
+t[938]={d="이 퓨마의 털은 특이한 회색을 띠고 있어서 주변 숲과 구별해내기가 어렵습니다. 등과 배 전체에 깊이 찢긴 심한 상처를 입은 것이 보입니다.$b$b머리를 들어 당신을 바라보고 있는 푸른 눈이 밝고 빛나서 매우 총명해 보입니다. 당신과 함께 어디론가 가고 싶어하는 것 같습니다.",o="신탁의 나무 근처의 달샘에 있는 파수꾼 아리니아 클라우드브레이크에게 미스트를 데려가야 합니다."}
+t[93825]={o="달빛장막 이끼 12개를 모아 수마 모스메인에게 가야 합니다."}
+t[93826]={o="마른가지일족 토템술사 8명과 마른가지일족 지옥지기 8명을 처치하고 장로 파인스피커에게 가야 합니다."}
+t[93827]={o="마력 깃든 하피 아뮬렛 16개를 수집해 토본 새프클로에게 가야 합니다."}
+t[93828]={o="나무껍질 땅굴에서 늘어뜨린 말린 약초 10개를 모아 펜나르 모스메인에게 반납해야 합니다."}
+t[93830]={o="펜나르 모스메인에게 받은 물부대를 마른가지일족 펄볼그 소굴 바깥 연못에서 채워야 합니다."}
+t[93831]={o="하이잘에서 곰 열매 30개를 채집해 오시 미스트포에게 가야 합니다."}
+t[93832]={o="하이잘 상부의 파괴된 얼라이언스 기지에서 영원의 보초병 가고일 6개를 파괴하고 장로 미스트포에게 가야 합니다."}
+t[93833]={o="올빼미 사체 5개를 하이잘의 나무껍질 땅굴에 있는 장로 파인스피커에게 가져가야 합니다."}
+t[93834]={o="달라 페어모에게 줄 땅굴 딱정벌레 조각 10개를 모아야 합니다."}
+t[93835]={o="위쪽 로하시 첨탑으로 통하는 차원문을 사용한 후, 엘라드린 에벤게일과 아에사 돈싱어에게 합류해 대여사제 로르투나를 대면해야 합니다."}
+t[93836]={o="발라나르에서 탈라니스 섀도송과 대화해야 합니다."}
+t[93848]={o="케타라스에게 돌아가서 영원의 정상에서 무슨 일이 있었는지 전해야 합니다."}
+t[9386]={d="당신은 열망 하나, 그렇지?  한 번 더 깊은 곳으로 들어가고자 한다면 기꺼이 보답하겠습니다.$b$b스트라솔름, 스칼로맨스, 혈투의 전장, 그리고 검은바위 첨탑의 전당에서 타오르는 화톳불을 찾아보세요.  당신의 귀환을 기대합니다, $n.",o="검은바위 첨탑, 혈투의 전장, 스칼로맨스, 스트라솔름에 있는 화톳불을 찾아서 만져 본 후, 한여름 축제 불꽃지기에게 돌아가야 합니다."}
+t[9388]={d="지금 세계 곳곳에 많은 불꽃이 타오르고 있지만, 약한 불꽃은 녹색으로 타는 경향이 있지. 누군가 돌봐주지 않으면 오래가지 않아 꺼질 거야. 우리 불꽃지기를 위해 그 에메랄드빛 불꽃들이 칼림도어에서 계속 타오르는지 좀 봐주게.$b$b불모의 땅 톱니항 부근과 어둠의 해안에 있는 지배자의 무덤 근처, 잿빛 골짜기 숲속 은빛날개 전초기지 근처의 다리 옆, 그리고 돌발톱 산맥의 대로를 따라 있는 칼바람 바위산 길목에서 찾을 수 있을 걸세.",o="잿빛 골짜기, 불모의 땅, 어둠의 해안, 돌발톱 산맥에 불꽃이 있는 장소를 방문한 다음 한여름 축제 불꽃지기를 찾아가 대화하십시오."}
+t[9389]={d="한여름 불꽃축제는 무수한 화톳불로 대지를 밝히는 것이 전통이지. 특유의 빛깔을 지니고 불꽃을 유지하기가 가장 어려운 만큼 축제를 위해서는 녹색 불꽃이 한층 좋다는 언쟁들이 좀 있다네.$B$B그래서 말인데 우리 축제의 불꽃지기를 위해 동부 왕국에 불꽃이 아직 타고 있는지 확인해 주게나. 그들은 저습지의 던 모드르 근처와 은빛소나무 숲 안에 장작나무 마을, 서부 몰락지대에 있는 등대자리가 내려다보이는 절벽 근처와 힐스브래드 구릉지에 폐허가 된 탑 근처에 자리 잡고 있네.",o="힐스브래드 구릉지와 은빛소나무 숲, 서부 몰락지대와 저습지 내에 있는 화톳불을 찾은 후, 한여름 축제 불꽃지기와 대화해야 합니다."}
+t[939]={d="사바릭을 퇴치한 후 얻은 단순한 모양의 나무 플룻을 관찰합니다.$B$B단단해 보이는 구조로 단면에 그려진 문양들이 돌아가는 것처럼 보이고, 뒤집어 보니 움직이고 있었습니다. 갑자기 오한이 느껴지며 몸이 떨립니다...$B$B기분 탓이라는 생각에 고개를 흔듭니다. $B$B사티로스라면 당신이 느낀 이상한 현상에 대해서 알고 있을 것 같습니다. 악령의 숲 남쪽에 살고 있는 드루이드, 에리단 블루윈드에게 당신이 찾은 것들을 가져가십시오.",o="사바릭의 플룻과 악의 비취불꽃 매듭 5개를 악령의 숲 남쪽의 에리단 블루윈드에게 가져가야 합니다."}
+t[93926]={o="서쪽 감시탑에서 평화감시자 바니엘을 찾아야 합니다."}
+t[93927]={o="평화감시자 시체 주위에서 쪽지를 입수하고, 쪽지를 확인해 다음 계획을 세워야 합니다."}
+t[93948]={o="섀도송 가문 인장을 발라나르에 있는 탈라니스 섀도송에게 전달해야 합니다."}
+t[93949]={o="마력 깃든 하늘폴짝이 8마리를 처치할 때까지 발라나르에서 하늘폴짝이를 처치해야 합니다."}
+t[93951]={o="셴다르 고원에서 히포그리프 잔깃털 8개를 모아야 합니다."}
+t[93952]={o="마른가지일족 소굴 수호자 9명을 처치하고 브레루파에게 가야 합니다."}
+t[93958]={o="아키르 사당의 내부 성소에서 발레니아 스톰피스트와 대화해야 합니다."}
+t[93963]={o="스톰윈드 왕궁에 있는 랜들 에머슨과 대화하여 추가적인 지시를 받아야 합니다. 받은 지시서에 따라 국왕 마그니 브론즈비어드, 땜장이왕 멕카토크, 티란데 위스퍼윈드를 찾아 대화해야 합니다."}
+t[93971]={o="보고서를 로그마에 있는 크롬로쉬에게 전달해야 합니다."}
+t[93976]={o="검을 로그마 동쪽 부두에 있는 크레자 다크쏜의 지인에게 전달해야 합니다."}
+t[94]={d="내 경쟁자인 모건스라는 강력한 악의 마법사가 붉은마루 산맥의 일갈라의 탑에 살고 있다네. 난 아조라의 눈으로 그자를 몰래 감시할 수 있는 방법을 찾아내어 이제 멀리서도 그를 볼 수가 있게 되었네.$B$B그러나 그의 생각을 연구하려면... 도움이 좀 더 필요하다네.$B$B나를 도와 줄 생각이 있다면 내 아조라의 조각상을 일갈라의 탑으로 가져가 탑 근처의 오래된 사자상 위에 올려놓아 주게나.$B$B그게 끝나면 아조라의 힘은 모건스의 차후 계획을 예견해 줄 수 있을 걸세.",o="아조라의 조각상을 붉은마루 산맥에 있는 일가라의 탑 근처의 오래된 사자상으로 가져가야 합니다."}
+t[940]={d="숲에서 그대의 용감한 업적을 숭배하는 속삭임이 바람을 통해 들려오는군요. 하피들이 둥지에서 쫓겨나면서 숲에 조용한 평화가 찾아오고 생물들이 안정을 되찾고 있는 게 느껴집니다. 대드루이드께 또 전갈을 보내기가 두려웠는데, 이제 마음 놓고 보낼 수 있겠습니다.$B$B이걸 그분께 전하도록 하세요. 바위의 숲에 다다를 때까지 숲의 정령들이 그대를 안전하게 지켜줄 겁니다.",o="다르나서스에 있는 대드루이드 판드랄 스태그헬름에게 글씨가 새겨진 나무껍질을 전달해야 합니다."}
+t[94003]={o="아키르 사당의 자알 스톰실드에게서 하늘파괴자 보루 방패를 회수해야 합니다."}
+t[94004]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94006]={o="발라나르 북동쪽 폭포 주위에서 우르센드리스와 대화해야 합니다."}
+t[94007]={o="발라나르에 있는 퀠라나 퀵게일에게 보고해야 합니다."}
+t[94013]={o="강풍딸기 저지대에서 조련용 막대를 사용해 벌드렌 우두머리를 길들여야 합니다. 기술을 연습한 후 발라나르에 있는 퀠라나 퀵게일에게 조련용 막대를 돌려주어야 합니다."}
+t[94050]={o="발라나르에서 퀠도라 퀵게일과 대화해야 합니다."}
+t[941]={d="심장에서 해로운 이끼를 제거하긴 했지만 아직도 오염된 채로 남아 있소.$B$B심장을 내 화분에 넣어 주시오. 화분에는 이 심장을 정화하고 치유할 수 있는 영양분이 풍부한 흙으로 채워져 있소.",o="데날란의 화분에 오염된 심장을 심어야 합니다."}
+t[9415]={d="블루월 치안대장의 신병입니까? 물론 그렇겠죠.$b$b뭘 기다리죠? 훌륭한 병사들이 사막에서 죽어 가고 있습니다. 그들과 함께 싸울 생각을 하니 흥분되지 않습니까?$b$b가는 도중에 탈수증에 걸리지 않도록 조심하고 이제 치안대장에게로 가보십시오.",o="하이브조라 근처의 얼라이언스 야영지에 있는 치안대장 블루월과 대화해야 합니다."}
+t[9416]={d="사령관 키리카의 신병 중 하나가 틀림없군. 이맘때쯤 도착할 것이라고 생각했소. 사막에서는 시체가 금방 사라지지.$b$b드워프 지원군은 나날이 불어가는 상황에서 실리더스 자원 쟁탈전의 기반을 잃어버려서는 안 되오.$b$b사령관을 만나 지시사항을 알려달라고 하시오. 당신을 만나는 것으로 내 임무는 끝났소. 훈련은 딴 데 가서 받으시오.",o="하이브레갈 근처의 호드 야영지에 있는 사령관 키리카와 대화해야 합니다."}
+t[9419]={d="최근 호드 때문에 실리더스 사막의 자원이 고갈되고 있다는 사실을 발견했지만 크게 신경 쓰지는 않았습니다. 이 무더운 사막에 대규모 병력을 배치하는 것은 옳지 않다고 생각했거든요.$b$b하지만, 자원의 중요성이 강조되면서 우리는 호드를 따라잡기 위해 애쓰고 있습니다.$b$b저를 돕겠다면 사막으로 가서 실리시스트를 찾아오세요.",o="실리시스트를 찾아서 실리시스트 추출기로 가져간 후, 하이브조라 근처 얼라이언스 주둔지에 있는 치안대장 블루월과 대화해야 합니다."}
+t[942]={d="이 화석은 내가 전에 아이언포지에서 봤던 것과 상당히 유사하군그래. 플라곤구트라는 고고학자가 탐험가 연맹 연례 총회에 가지고 나온 것이었소. 그는 그 화석이 봉인을 해제할 수 있는 힘을 지니고 있다고 믿었소.$B$B플라곤구트에 대해 마지막으로 들은 소문에 따르면 웰가르의 발굴 현장까지 자신을 호위해 줄 이를 기다리며 메네실 항구의 깊은바다 선술집에 숨어 지낸다고 하오. 당신이 그를 찾아 렘트레블의 화석을 보여 주시오. 아마 그가 과거의 비밀을 밝혀줄 수도 있을 거요.$B$B메네실로 향하는 배는 아우버다인에서 출발하오.",o="메네실 항구에 있는 고고학자 플라곤구트에게 신비로운 화석을 가져가야 합니다."}
+t[94212]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94213]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94214]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94215]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94216]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94217]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94218]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94219]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[9422]={d="우린 요즘 실리더스의 사막에서 수정 자원을 추출하고 있다네. 이 지역을 서식지로 삼아 버린 곤충들이나 숨막힐 듯한 더위와 먼지, 모래만 해도 충분히 위험한 상황이었네.$B$B그런데 이젠 얼라이언스 녀석들마저 우리가 이곳 실리더스에서 발견한 것들을 훔쳐가고 있는 것 같군그래. 이제 이곳의 천연자원은 누가 먼저 차지하고 지켜내느냐의 문제가 되었네. 그야말로 전쟁이지.$b$b가능한 모든 도움이 필요하니 자네가 나서줬으면 좋겠네.",o="실리시스트를 찾아서 실리시스트 추출기로 운반한 후, 하이브레갈 근처의 호드 야영지에 있는 사령관 키리카와 대화해야 합니다."}
+t[94220]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94221]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94222]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94223]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94224]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94225]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94226]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94227]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94228]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94229]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94230]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94231]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94232]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94233]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94234]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94235]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94236]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94237]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94238]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94239]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94240]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94241]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94242]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94243]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94244]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94245]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94246]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94247]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94248]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94249]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94250]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94251]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94252]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94253]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94254]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94255]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94256]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94257]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94258]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94259]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94260]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94261]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94262]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94263]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94264]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94265]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94266]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94267]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94268]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94269]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94270]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94271]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94272]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 <name>가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94273]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94274]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94275]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94276]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94277]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94278]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94279]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94280]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94281]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94282]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94283]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94284]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94285]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94286]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94287]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94288]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94289]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94290]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94291]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94292]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94293]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94294]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94295]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94296]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94297]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94298]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94299]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[943]={d="원본 화석은 지금 발굴조사단장 웰가르가 저습지에 있는 그의 발굴 현장에 보관하고 있소. 그의 발견 이후 나는 화석의 신비를 밝혀낼 열쇠로 추정되는 렐루의 돌을 모단 호수에서 찾아냈소.$b$b그런데 웰가르를 만나러 가는 도중 줄무늬랩터의 공격을 받아 그 유물을 잃고 말았다오.$b$b그 얼룩덜룩한 짐승들 중에 어느 녀석이 돌을 삼켜 버렸는지는 모르지만, 당신이 그걸 찾아 온다면 화석의 힘을 끌어낼 수 있을 거요.$B$B내게 렐루의 돌과 웰가르가 갖고 있는 원본 화석을 가져다주시오.",o="메네실 항구에 있는 고고학자 플라곤구트가 렐루의 돌과 플라곤구트의 화석을 가져다 달라고 부탁했습니다."}
+t[94300]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94301]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94302]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94303]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94304]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94305]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94306]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94307]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94308]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94309]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94310]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94311]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94312]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94313]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94314]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94315]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94316]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94317]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94318]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94319]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94320]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94321]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94322]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94324]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94325]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94328]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94331]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94333]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94335]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94336]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94340]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94341]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94342]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94343]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94344]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소<name> 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 <name>무리할 수 있습니다."}
+t[94346]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94347]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94348]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94350]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94351]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94352]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94353]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94354]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94355]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94356]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94357]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94358]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94359]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94360]={o="고객이 요청한 물품을 입수한 후, 지도에 표시된 장소로 전달해야 합니다. 이 계약서가 수중에 있어야 거래를 마무리할 수 있습니다."}
+t[94369]={o="발라나르에서 탈라니스 섀도송과 대화해야 합니다."}
+t[94373]={o="서리갈기 곰 펜던트 2개를 앤빌마에 있는 테오 해머스톰에게 가져가야 합니다."}
+t[94374]={o="영혼의 돌을 찾아 대지의 정기를 마셔야 합니다."}
+t[94375]={o="천연 석영을 앤빌마에 있는 테오 해머스톰에게 가져가야 합니다."}
+t[94399]={o="디메트로돈 고기 5점과 테러닥스 고기 5점을 운고로 분화구에 있는 모르벡에게 전달해야 합니다."}
+t[944]={d="이곳 어둠의 해안에 나가가 나타났다는 건 이상한 일이 아닐 수 없군. 그런데 더 이상한 건 바로 황혼의망치단이야. 그 이교도들은 이 땅의 고대 신을 섬기고 있지. 아주 예전에 죽은 지배자를 말이야.$B$B남쪽에 있는 지배자의 무덤은 그 지배자가 전투에서 패배한 장소야. 그곳으로 가서 황혼의망치단 이교도들이 더 있는지 찾아 봐. 참, 이 수정점의 유리병을 가져가야 해. 지배자의 무덤을 찾은 후 이걸 사용하면 수정점 그릇을 만들 수 있을 거야. 그 그릇을 사용하면 나와 말을 할 수 있지.",o="정보를 수집한 다음 수정점의 유리병을 사용하여 수정점 그릇을 만드십시오. 만들어진 그릇을 사용하여 오누와 대화하십시오."}
+t[94411]={o="셴다르 고원에서 고등 마법원 수습생 6명을 처치해야 합니다."}
+t[94413]={o="셴다르 고원에서 바람구체자 수습 선견자 6명을 처치해야 합니다."}
+t[94414]={o="매의 눈 할란과 대화하여 그의 재능을 빌려 멀리 떨어진 고정 수정탑을 봐야 합니다."}
+t[94427]={o="언더시티에서 타니스 알더우드와 대화해야 합니다."}
+t[94434]={o="리넨 옷감 10개를 언더시티에 있는 타니스 알더우드에게 가져가야 합니다."}
+t[94435]={o="반다리온 성채에 있는 다니타 모르에게 가야 합니다."}
+t[94436]={o="반다리온 성채에 있는 죽음경비병 빌머스와 대화해야 합니다. 생명의 징표를 잃어버렸다면 다니타 모르에게 가서 새 징표를 받아야 합니다."}
+t[94438]={o="생명의 징표를 가져가 독그물 골짜기에 있는 죽음경비병 팔간을 부활시켜야 합니다. 생명의 징표를 잃어버렸다면 다니타 모르에게 가서 새 징표를 받아야 합니다."}
+t[94440]={o="독그물 골짜기에 있는 붉은십자군에게서 붉은십자군 공격 계획서를 입수한 후, 반다리온 성채에 있는 죽음경비병 빌머스에게 가야 합니다."}
+t[94441]={o="반다리온 성채의 성 안에 있는 다니타 모르와 대화해야 합니다."}
+t[94449]={o="던 모로에서 브루그스 킨들본을 찾아야 합니다."}
+t[94465]={o="희미한 불씨의 횃불을 모단 호수에 있는 브랄디르 애시맨틀에게 가져가야 합니다."}
+t[94466]={o="불붙인 타르 1개와 시약 주머니 1개를 모단 호수에 있는 브랄디르 애시맨틀에게 가져가야 합니다."}
+t[94467]={o="하급 불의 현신을 물리친 다음 희미한 불꽃의 화로에 타오르는 불꽃을 넣어야 합니다."}
+t[94468]={o="영원한 불꽃의 횃불을 던 모로에 있는 브루그스 킨들본에게 가져가야 합니다."}
+t[94479]={o="오염된 기슭에서 금속 물체에 관심을 보일 만한 사람을 찾아야 합니다."}
+t[94480]={o="훔친 먹이를 로그마에 있는 그로그에게 전달해야 합니다."}
+t[94481]={o="훈련장에서 로그마 훈련생 8명에게 음식을 줘야 합니다."}
+t[94483]={o="강 남쪽에서 파홀드 사제 8명과 파홀드 정찰병 12명을 처치해야 합니다."}
+t[94484]={o="그늘돌풍 숲 북동쪽에서 엘레게일 쏜포우를 찾아 대화해야 합니다."}
+t[94485]={o="여신의 눈물 이끼 8개를 모아야 합니다."}
+t[94486]={o="그늘돌풍 숲의 그늘돌풍 괴성조에게서 깃털 20개를 입수해야 합니다."}
+t[94487]={o="그늘돌풍 숲에 있는 알아케스 보병과 알아케스 폭풍추격자에게서 피 묻은 가보 10개를 획득해야 합니다."}
+t[94488]={o="사령관 할리엔을 처치하고 머리를 그늘돌풍 숲에 있는 엘레게일 쏜포우에게 가져가야 합니다."}
+t[94489]={o="밤송곳니 소굴에 들어가 드루이드 7명을 치유하고 그늘돌풍 숲에서 조렐 윈드싱어를 찾아야 합니다."}
+t[94490]={o="찢어진 서신을 그늘돌풍 숲에 있는 엘레게일 쏜포우에게 가져가야 합니다."}
+t[94491]={o="발라나르에 있는 로셀룸에게 서신을 전달하고 무슨 일이 있었는지 알려야 합니다."}
+t[94494]={o="모단 호수에서 노릭 록세인을 찾아야 합니다."}
+t[94495]={o="저습지에서 헤르브다나 새그룬드를 찾아야 합니다."}
+t[94497]={o="헤르브다나의 동굴 아래 폭포 밑에서 빈 갈색 물주머니를 채운 후, 저습지에 있는 헤르브다나에게 가져가야 합니다."}
+t[94499]={o="멀록 기습꾼 주변 함락된 돌망루 요새에서 빈 빨간색 물주머니를 채운 후, 저습지에 있는 헤르브다나 새그룬드에게 가야 합니다."}
+t[945]={d="도와주세요!$B$B저는 지배자의 무덤 근처를 산책하고 있었는데 더러운 이교도들에게 포위당하고 말았어요. 그나마 내가 숨는 데 능숙해서 다행이었죠.$B$B이곳을 탈출하도록 도와줄 수 있나요? 그리고 우리 언니 테리실에게 내가 무사하다고 알려야 해요. 그녀는 남쪽의 잿빛 골짜기에 있는 아에시나의 제단에 있어요.",o="테리루네의 탈출을 도운 다음 아에시나의 제단에 있는 테리실에게 그녀가 무사하다는 사실을 알려야 합니다."}
+t[94500]={o="잿빛 골짜기의 아스트라나르 물가에서 빈 파란색 물주머니를 채운 후, 저습지에 있는 헤르브다나 새그룬드에게 가야 합니다."}
+t[94501]={o="가득 찬 순수한 물을 모단 호수에 있는 노릭 록세인에게 가져가야 합니다."}
+t[94502]={o="서부 몰락지대에 있는 스텐들의 연못에서 물의 정기를 마시고 타락을 정화해야 합니다. 끝난 후에는 모단 호수에 있는 노릭에게 돌아가면 됩니다."}
+t[94503]={o="서부 몰락지대에서 하급 물의 현신과 대화해야 합니다."}
+t[94504]={o="나무껍질 땅굴에 대한 평판을 중립적까지 올려야 합니다."}
+t[94505]={o="물의 결정을 모단 호수에 있는 노릭 록세인에게 가져가야 합니다."}
+t[94532]={o="로그마의 핏빛코 네자가 부탁한 대로 붉은마루일족 비술사 8명과 붉은마루일족 덫사냥꾼 8명, 붉은마루일족 투사 6명을 처치해야 합니다."}
+t[94533]={o="뾰족털 언덕에서 스나글을 찾아 처치한 뒤, 핏빛코 네자에게 줄 스나글의 주둥이를 회수해야 합니다."}
+t[94535]={o="뾰족털 언덕에 있는 놀에게서 도둑맞은 광물 40개를 모아 크레자 다크쏜에게 전달해야 합니다."}
+t[94556]={o="좀좀을 볼데로크에 있는 뭉치주먹에게로 호위해야 합니다."}
+t[94568]={o="탈라니스 섀도송을 찾아가 대화를 관찰해야 합니다."}
+t[94613]={o="휠러의 농가로 이동해 사라진 말에 관해 수소문해야 합니다."}
+t[94614]={o="휠러의 농가 근처 강가에서 진흙아가미 예언자 8마리와 진흙아가미 전사 8마리를 처치해야 합니다."}
+t[94615]={o="휠러의 농가 마구간 근처에서 사라진 말의 행방에 관한 단서를 찾아야 합니다."}
+t[94617]={o="검댕모피라는 코요테를 찾아 그 모피를 벤지 휠러에게 가져가야 합니다."}
+t[94618]={o="코요테의 습격 이후 휠러의 농가에서 달아난 말을 찾아 먹이를 줘야 합니다."}
+t[94638]={o="셴다르 고원에서 우렌드라를 찾아 처치해야 합니다."}
+t[94668]={o="피의 지배자의 투기장에 있는 제자프에게 가야 합니다."}
+t[94669]={o="피의 지배자의 투기장에 참여할 보증금을 내야 합니다."}
+t[94670]={o="피의 지배자의 투기장에서 윙부리를 처치해야 합니다."}
+t[94672]={o="로그마의 트란굴을 위해 황혼의 약탈병 8명과 황혼의 수련사 8명을 처치해야 합니다."}
+t[94678]={o="남부 감시터의 세드릭 달튼이 부탁한 대로 붉은마루일족 비술사 8명과 붉은마루일족 덫사냥꾼 8명, 붉은마루일족 투사 6명을 처치해야 합니다."}
+t[94679]={o="뾰족털 언덕에서 스나글을 찾아 처치한 뒤, 그 주둥이를 남부 감시터에 있는 세드릭 달튼에게 가져가야 합니다."}
+t[94680]={o="햇살숲에 있는 황혼의 망치단 흑마술사에게서 황혼의 서신 3개를 회수해 로그마에 있는 트란굴에게 반납해야 합니다."}
+t[947]={d="내가 연구 중인 물약에는 특정한 동굴에서만 자라는 희귀한 버섯이 필요하오. 그 동굴은 여기서 동쪽으로 가면 나오는 산맥의 약간 북쪽에 위치한 절벽 폭포 뒤에 있소.$B$B그곳에 직접 가보려 했지만 고대정령의 숲이 그곳에 가까이 가지 말라고 충고하더군. 우리의 오랜 친구인 그들은 느꼈나 보오. 그 동굴이 어둠의 해안에 새로이 생겨난 악의 세력이 숨어 있는 은신처라는 걸 ...$B$B부디 날 위해 버섯을 좀 모아 주시오. 그리고 동굴을 정찰하여 고대정령이 우려하는 바가 사실인지 확인해주기 바라오.",o="아우버다인에 있는 바리스라스 문셰이드에게 껄껄이그물버섯 5개와 알광대버섯 1개를 가져가야 합니다."}
+t[94727]={o="햇살숲의 황혼의 망치단 광부를 설득해 비밀을 실토하게 해야 합니다."}
+t[94733]={o="볼데로크에서 고밤을 찾아야 합니다."}
+t[94734]={o="고밤에게 줄 달콤열매 8개와 강물풀 12개를 채집해야 합니다."}
+t[94737]={o="물품 꾸러미를 볼데로크에 있는 제자프 징글스프로킷에게 전달해야 합니다."}
+t[94739]={o="피의 지배자의 투기장에서 크롱크를 처치해야 합니다."}
+t[94744]={o="로그마 서쪽 언덕에서 다그로쉬를 찾아야 합니다."}
+t[94745]={o="다그로쉬를 위해 황혼의 장막에서 황혼의 광신자 8명과 황혼의 타락자 8명, 황혼의 용사 8명을 처치해야 합니다."}
+t[94748]={o="다그로쉬를 위해 황혼의 장막에서 로그마 정찰병 5명을 구출해야 합니다."}
+t[94768]={o="황혼의 장막에서 대군주 킬가르를 처치하고 머리카락을 다그로쉬에게 전달해야 합니다."}
+t[94774]={o="스톰윈드에 있는 대여사제 로레나와 대화해야 합니다."}
+t[94782]={o="전초기지에서 제트간을 만나야 합니다."}
+t[94789]={o="아라시 고원에서 베이릭 썬더헤임을 찾아야 합니다."}
+t[94792]={o="조련용 막대를 사용해 돌가죽멧돼지를 길들여야 합니다. 기술을 연습한 후 조세핀 카슨에게 조련용 막대를 돌려주어야 합니다."}
+t[94793]={o="골드샤이어에 있는 아이작 챈과 대화해야 합니다."}
+t[948]={d="고대정령의 숲에 사는 지식의 고대정령 오누가 절벽 폭포에서의 모험에 대해 듣고 당신과 얘기를 나누길 원하고 있소. 고대정령의 숲은 남쪽 산맥 근처에 있소.$B$B고대정령들은 원래 지혜롭고 인내심이 많기로 유명한데, 오누가 당신을 불러 절벽 폭포에서 본 것을 묻고자 한다면 뭔가 급한 일일지도 모르겠소.",o="고대정령의 숲에서 오누와 대화하십시오."}
+t[94819]={o="아이언포지에 있는 고위 여사제 밈스와 대화해야 합니다."}
+t[94820]={o="아이언포지에 있는 고위 여사제 밈스와 대화해야 합니다."}
+t[94822]={o="아이언포지에 있는 고위 여사제 밈스와 대화해야 합니다."}
+t[94823]={o="아이언포지에 있는 고위 여<name> 밈스와 대화해야 합니다."}
+t[94824]={o="아이언포지에 있는 고위 여사제 밈스와 대화해야 합니다."}
+t[94829]={o="황혼의 약탈병에게서 농부의 기념품 5개를 입수해 엘브림의 농장 서쪽 무덤에 놓아야 합니다."}
+t[94832]={o="반지를 데이소르 브렐란에게 보여줘야 합니다."}
+t[94841]={o="잃어버린 화물 상자를 강물터 화약심지 항구에 있는 프리즈 프래즐스파크에게 전달해야 합니다."}
+t[94842]={o="거대한 가재 껍데기 4개, 신선한 거름 4개, 진흙지느러미 멀록 머리 8개를 모아 핼리건 터너에게 전달해야 합니다."}
+t[94843]={o="핼리건 터너의 나무 발아 도구를 사용해 제재소 주위에 묘목 5개를 심어야 합니다."}
+t[94857]={o="터너의 벌목지로 가 도와줄 사람을 구해야 합니다."}
+t[94858]={o="주변 헛간에서 농부 엘브림의 가문 소지품을 찾아 엘브림에게 돌려줘야 합니다."}
+t[94861]={o="헐리와 함께 컬리를 구하러 가야 합니다."}
+t[94863]={o="조련용 막대를 사용해 회색 숲늑대를 길들여야 합니다. 기술을 연습한 후 조세핀 카슨에게 조련용 막대를 돌려주어야 합니다."}
+t[94864]={o="조련용 막대를 사용해 새끼 숲곰을 길들여야 합니다. 기술을 연습한 후 조세핀 카슨에게 조련용 막대를 돌려주어야 합니다."}
+t[94872]={o="토템 가방을 잊혀진 땅 마그람 마을에 있는 마그람 병참장교에게 가져가 마그람 부족에 대한 평판을 크게 높여야 합니다. 켄타우로스 - 마그람일족과의 평판이 중립적 이상이어야 합니다."}
+t[94873]={o="토템 가방을 잊혀진 땅 겔키스 마을에 있는 겔키스 병참장교에게 가져가 겔키스 부족에 대한 평판을 크게 높여야 합니다. 켄타우로스 - 겔키스일족과의 평판이 중립적 이상이어야 합니다."}
+t[94877]={o="디마르 브랜트를 위해 햇살숲에서 황혼의 약탈병 8명, 황혼의 망치단 흑마술사 8명, 황혼의 수련사 8명을 처치해야 합니다."}
+t[94879]={o="파홀드 성채의 애시 앰버홀을 위해 햇살숲에서 황혼의 책장 5장을 모아야 합니다."}
+t[94881]={o="햇살숲에 있는 황혼의 망치단 흑마술사와 황혼의 수련사에게서 황혼의 부적 25개를 회수해 파홀드 성채에 있는 애시 앰버홀에게 반납해야 합니다."}
+t[94884]={o="채워진 수정 촉매를 파홀드 성채에 있는 애시 앰버홀에게 전달해야 합니다."}
+t[94885]={o="야전사령관의 기록을 파홀드 성채에 있는 디마르 브랜트에게 전달해야 합니다."}
+t[94886]={o="서쪽 황혼의 장막 근처에서 하사관 리프탄을 찾아야 합니다."}
+t[94887]={o="황혼의 장막에서 치안대장 라이언을 찾아야 합니다."}
+t[94888]={o="하사관 리프탄을 위해 황혼의 장막에서 파홀드 정찰병 5명을 구출해야 합니다."}
+t[94889]={o="하사관 리프탄을 위해 황혼의 장막에서 황혼의 광신자 8명과 황혼의 타락자 8명, 황혼의 용사 8명을 처치해야 합니다."}
+t[94890]={o="황혼의 장막에서 대군주 킬가르를 처치하고 머리카락을 하사관 리프탄에게 전달해야 합니다."}
+t[94891]={o="파홀드 성채에 있는 애시 앰버홀에게 가야 합니다."}
+t[94892]={o="치안대장 라이언의 문장을 파홀드 성채에 있는 기사대장 디마르 브랜트에게 반환해야 합니다."}
+t[94893]={o="치안대장 라이언의 문장을 스톰윈드 대성당 광장에 있는 애비게일 로슨에게 전달해야 합니다."}
+t[94894]={o="킬가르의 머리카락을 스톰윈드의 스톰윈드 왕궁에 있는 볼바르 폴드라곤에게 전달해야 합니다."}
+t[94895]={o="잃어버린 화물 상자를 강물터 화약심지 항구에 있는 프리즈 프래즐스파크에게 전달해야 합니다."}
+t[94896]={o="반아이탈 폐허에서 버려진 소지품 8개를 모아야 합니다."}
+t[94897]={o="반아이탈 폐허에서 레산을 찾아야 합니다."}
+t[949]={d="지배자의 무덤에서 황혼의망치단이 무엇을 하려는지는 아직 알 수 없군. 하지만 분명 좋은 일은 아니겠지.$B$B그곳에 있는 야영지를 수색해서 황혼의망치단의 의도를 짐작할 만한 단서를 찾아야 해. 그들이 계획을 실행에 옮기기 전에 그 의도를 알아내야만 해.",o="지배자의 무덤에 있는 황혼의망치단 야영지에서 단서를 찾아야 합니다."}
+t[94907]={o="황혼의 장막에 있는 도관에서 황혼의 노예를 소환한 뒤, 앰버홀의 영혼석으로 사로잡아야 합니다."}
+t[94911]={o="썬더 블러프에서 투락 룬토템과 대화해야 합니다."}
+t[94912]={o="스톰윈드에서 셸드라스 문트리와 대화해야 합니다."}
+t[94913]={o="\"순간이동: 달의 숲\" 주문을 이용하여 달의 숲으로 이동해야 합니다. 달의 숲에 도착하면 나이트헤이븐의 덴드리트 스타블레이즈와 대화해야 합니다."}
+t[94914]={o="\"순간이동: 달의 숲\" 주문을 이용하여 달의 숲으로 이동해야 합니다. 달의 숲에 도착하면 나이트헤이븐의 덴드리트 스타블레이즈와 대화해야 합니다."}
+t[94923]={o="강가 어딘가에서 멀록 주위에 있는 로비의 모자를 찾아야 합니다."}
+t[94924]={o="감시자 코넬리우스를 위해 로그마 밀렵꾼 12명을 처치해야 합니다."}
+t[94925]={o="귀한 사자 가죽 8개를 감시자 테랄에게 가져가야 합니다."}
+t[94926]={o="오우거를 해치웠다는 증거로 코무크의 망치를 파홀드 성채로 가져가야 합니다."}
+t[94927]={o="던스턴의 볼데로크 탈출을 도와준 후 감시자 코넬리우스에게 가야 합니다."}
+t[94928]={o="사자 가죽 꾸러미를 화약심지 항구에 있는 프리즈 프래즐스파크에게 전달해야 합니다."}
+t[94929]={o="화물을 강물터 파홀드 성채에 있는 디마르 브랜트에게 가져가야 합니다."}
+t[94930]={o="잃어버린 화물 상자를 강물터 화약심지 항구에 있는 프리즈 프래즐스파크에게 전달해야 합니다."}
+t[94931]={o="뾰족털 언덕의 놀 야영지에서 톱날 8개를 회수한 후, 제재소에 있는 핼리건 터너에게 가져가야 합니다."}
+t[94946]={o="제프라스 섬에서 달라란으로 가는 하늘궤적호를 타야 합니다. 그리고 도착한 후 다나리스 스타게일과 대화해야 합니다."}
+t[94947]={o="스톰윈드로 통하는 스카이본 차원문을 사용해 스톰윈드 왕궁에 있는 볼바르 폴드라곤에게 보고해야 합니다."}
+t[94961]={o="황혼의 손가락뼈 20개를 퍼즐에게 가져가야 합니다."}
+t[94962]={o="피의 지배자의 투기장에서 해골갈갈이를 처치해야 합니다."}
+t[94963]={o="<으르렁거리는 퍼즐>"}
+t[94964]={o="피의 지배자의 투기장에서 모그타르를 처치해야 합니다."}
+t[94965]={o="피의 지배자의 투기장에서 스너플스나우트를 처치해야 합니다."}
+t[94968]={o="크롤도크 보루에 침투한 뒤, 우두머리가 죽었다는 증거를 확보해 크롬로쉬에게 가야 합니다."}
+t[94971]={o="다니타 모르와 대화하여 군마를 소환하는 법을 배워야 합니다."}
+t[94972]={o="크롤도크 보루에서 황혼의 고서를 회수해야 합니다."}
+t[94973]={o="로그마에서 거푸집에 관해 아는 사람을 찾아야 합니다."}
+t[94974]={o="두꺼운 가죽 4개와 철 주괴 12개를 크레자 다크쏜에게 가져가야 합니다."}
+t[94975]={o="크롤도크 보루 내 황혼의 망치단에게서 이교도 귀 15개를 수집해야 합니다."}
+t[94978]={o="물가 근처에서 조련용 막대를 사용해 바람노래 집게발을 길들여야 합니다. 기술을 연습한 후 발라나르에 있는 퀠라나 퀵게일에게 조련용 막대를 돌려주어야 합니다."}
+t[94979]={o="강풍딸기 저지대에서 조련용 막대를 사용해 심술궂은 돌풍타조를 길들여야 합니다. 기술을 연습한 후 발라나르에 있는 퀠라나 퀵게일에게 조련용 막대를 돌려주어야 합니다."}
+t[94980]={o="파홀드 성채에서 거푸집에 관해 아는 사람을 찾아야 합니다."}
+t[94981]={o="두꺼운 가죽 4개와 철 주괴 12개를 알퐁스 뒤마에게 가져가야 합니다."}
+t[94982]={o="크롤도크 보루에 침투한 뒤, 우두머리가 죽었다는 증거를 확보해 사령관 브랜트에게 가야 합니다."}
+t[94983]={o="크롤도크 보루 내 황혼의 망치단에게서 이교도 팔찌 8개를 수집해야 합니다."}
+t[94984]={o="크롤도크 보루에서 나르구르크를 처치하고 귀중한 정보를 확보해야 합니다."}
+t[94992]={o="실종된 말을 휠러의 농가로 데려가야 합니다."}
+t[94997]={o="저주받은 유품 가방을 파홀드 성채에 있는 애시 앰버홀에게 가져가야 합니다."}
+t[94998]={o="유품 가방을 멜라니 세이블에게 가져가야 합니다."}
+t[94999]={o="엘레노어의 구호품을 남부 감시터에 있는 감시자 프레더릭스에게 전달해야 합니다."}
+t[95]={d="난 남동쪽에 농장을 하나 운영했었습니다. 그런데 내가 없는 사이에 죽음의 고개에서 흑기사들이 농장으로 내려와 내 가족을 모조리 학살해 버렸습니다!$B$B집으로 돌아왔을 때 헛간 근처에서 유령 같이 창백한 얼굴을 한 자가 뭔가를 허겁지겁 묻고 있는 걸 봤습니다. 그자는 내가 다가가기 전에 도망쳐 버렸고, 나도 흑기사의 뒤를 추적해야했기에 그자가 무얼 숨긴 건지 아직까지 모르고 있습니다.$B$B그자가 뭘 묻었는지 알아봐 주면 정말 고맙겠습니다. 숨긴 곳의 위치는 내 헛간 근처의 오래된 그루터기 뒤입니다.",o="요르겐 농장으로 가서 오래된 그루터기 뒤에 묻힌 물건을 찾아야 합니다."}
+t[950]={d="황혼의 마법책을 자세히 읽어본다는 건 참으로 어려운 일입니다. 잠시만 보고 있어도 그 내용이 꿈틀대며 움직이고 아름다운 무늬가 기괴한 모양으로 뒤틀려 정신이 혼미해집니다.$B$B정신을 거의 잃어버리게 만드는 이 광기의 양피지 문서에서 겨우 한 장을 찢어낼 수 있었습니다.",o="오누에게 광기의 양피지 문서를 가져가야 합니다."}
+t[95006]={o="준비되면 오로카이와 대화하여 희미하게 빛나는 가지로부터 무엇을 알아냈는지 확인해야 합니다."}
+t[95026]={o="잊혀진 병사 3명과 살점분리 약탈자 12명을 처치해야 합니다."}
+t[95027]={o="계곡 남쪽으로 이동해 올빼미 둥지에서 깃털을 모아야 합니다."}
+t[95033]={o="탄자니의 요청에 따라 페랄라스 모자케 야영지에서 의술사 우제리와 대화해야 합니다."}
+t[95034]={o="공동묘지에서 루미나 윈드싱어와 대화해야 합니다."}
+t[95036]={o="공동묘지에서 트레반 롤과 대화한 후, 그가 필요로 하는 재료를 가져가야 합니다."}
+t[95041]={o="놈리건 전역의 놈리건 보관 자료 카드 7장을 수집한 후, 아이언포지에 있는 젬마 퀵스위치에게 전달해야 합니다."}
+t[95042]={o="코르석을 잿빛 골짜기에 있는 울릭 프로스트베일에게 가져가야 합니다."}
+t[95059]={o="프래즐스파크의 상자를 파홀드 성채에 있는 기사대장 디마르 브랜트에게 전달해야 합니다."}
+t[95062]={o="프래즐스파크의 상자를 로그마에 있는 크롬로쉬에게 전달해야 합니다."}
+t[95063]={o="피의 지배자의 투기장에서 볼데로크의 혈투사 처브초브를 처치한 후, 피의 지배자의 투기장의 새로운 우승자가 됐음을 볼데로크의 뭉치주먹에게 알려야 합니다."}
+t[95064]={o="테랄의 감시터에 있는 감시자 코넬리우스를 위해 로그마 훈련생 12명을 처치해야 합니다."}
+t[95065]={o="반짝이는 장신구 1개와 큰지렁이 3마리를 스톰윈드 항구에 있는 길버트 그레이에게 가져가야 합니다."}
+t[95066]={o="보고서를 파홀드 성채에 있는 디마르 브랜트에게 전달해야 합니다."}
+t[951]={d="자네가 지배자의 무덤에서 발견한 양피지는 고대 문서 중 한 장으로... 엘프들에 의해 작성된 것이지! 그런데 타락한 황혼의망치단에 의해 심하게 저주받고 오염되어 버렸어. 이 이교도 집단은 고대 엘프의 마법을 사용하여 그들의 옛 주인을 이 세상에 다시 불러오려고 하는 것 같아.$B$B북동쪽에 있는 마시스트라의 폐허로 가서 풀과 깨진 돌 사이에서 고대 유물을 찾아봐. 그 유물들을 연구해 보면 황혼의망치단이 엘프의 마법을 어떻게 이용하려는지 알아낼 수 있을 거야.",o="고대정령의 숲에 있는 오누에게 마시스트라 유물 6개를 가져가야 합니다."}
+t[95107]={o="족장 깊은포효를 처치하고 족장의 지팡이를 나무껍질 땅굴의 장로 파인스피커에게 가져가야 합니다."}
+t[95108]={o="마른가지일족 소굴에서 마른가지일족 죽음비술사 2명을 처치하고 마른가지 가마솥 2개를 파괴해야 합니다."}
+t[95111]={o="오트와 대화해 검을 벼려 달라고 부탁해야 합니다."}
+t[95118]={o="샛바람 해안에서 멀록 점쟁이 8마리와 멀록 전사 8마리를 처치해야 합니다."}
+t[95119]={o="화약심지 항구 북쪽의 샛바람 해안에서 동쪽바다 해적단원 10명과 동쪽바다 총병 10명을 처치해야 합니다."}
+t[95120]={o="늙은 부식떡밥 죽음의 증거를 부두장 위즈버즈에게 전달해야 합니다."}
+t[95121]={o="핌보 그리스미츠에게 줄 멀록 눈알 12개와 모래 집게발 고기 6개를 모아야 합니다."}
+t[95122]={o="부두장 위즈버즈를 위해 동쪽바다 약탈병 8명과 동쪽바다 폭격수 8명을 처치해야 합니다."}
+t[95123]={o="동쪽바다 화약통 5개를 훔쳐 부두장 위즈버즈에게 가져가야 합니다."}
+t[95124]={o="제독 라모라를 처치하고 은닉품을 찾은 뒤, 부두장 위즈버즈에게 가져가야 합니다."}
+t[95125]={o="오트가 당신의 검을 벼리는 모습을 지켜봐야 합니다."}
+t[95126]={o="오트의 걸작을 은빛소나무 숲에 있는 트레반 롤에게 가져가야 합니다."}
+t[95140]={o="은빛소나무 숲에서 달빛은 칼날을 사용해 늙은 불꽃눈을 처단해야 합니다."}
+t[95141]={o="강물터 로그마 전초기지에 있는 크롬로쉬에게 보고해야 합니다."}
+t[95143]={o="강물터의 로그마에서 탄자니를 찾아야 합니다."}
+t[95144]={o="피즈그림블의 수수께끼의 상자를 강물터 화약심지 항구에 있는 프리즈 프래즐스파크에게 전달해야 합니다."}
+t[95147]={o="볼레인의 전언을 남부 감시터에 있는 대장 달튼에게 전달해야 합니다."}
+t[95148]={o="남부 감시대 놀 보고서를 파홀드 성채 기사대장에게 전달해야 합니다."}
+t[95156]={o="엠버를 위해 훈련장에서 건초 묶음 3개를 모아야 합니다."}
+t[95161]={o="피로 얼룩진 편지를 그늘숲에 있는 아베트 펠우드에게 전달해야 합니다."}
+t[95162]={o="나조크를 위해 볼데로크 근처에서 멧돼지 고기 10개를 모아야 합니다."}
+t[95163]={o="어린 창백엄니 10마리를 볼데로크 근처 나조크의 농장으로 데려가야 합니다."}
+t[95165]={o="동쪽바다 해적단의 배 3척에 각각 원격 폭발물을 설치해야 합니다."}
+t[95183]={o="좋은 돌멩이 10개를 모아 볼데로크에 있는 하무르에게 전달해야 합니다."}
+t[95184]={o="견고한 숫돌 8개를 파홀드 훈련장에 있는 엠버 블레이드위스퍼에게 가져가야 합니다."}
+t[95189]={o="로데론의 문장을 스톰윈드에 있는 귀부인 디나 케네디에게 반환해야 합니다."}
+t[95194]={o="테라모어 섬에 주둔 중인 SI:7 요원을 찾아야 합니다."}
+t[95195]={o="피투성이 휘장 10개를 모아 스톰윈드에 있는 장군 마커스 조나단에게 가져가야 합니다."}
+t[95196]={o="먼지진흙 습지대에서 설리 맥클리어리를 만나 임무에 관해 자세히 알아봐야 합니다."}
+t[95198]={o="테라모어 마법사 탑에서 SI:7 변장 도구를 사용해 제이나와 측근들의 대화를 엿들어야 합니다."}
+t[952]={d="그대가 신탁의 나무를 위해 전갈을 전할 시간이 있었다면, 어둠의 해안에 있는 고대정령의 숲으로 전갈을 가져가는 임무도 맡아줄 수 있을 거라 생각하네.$b$b히포그리프를 타고 이동하는 중에는 안전에 각별히 유의해야 하네. 하지만 그대라면 잘해낼 거라 믿네. 이걸 지식의 고대정령 오누께 전하게. 내가 신탁의 숲에 대한 소식을 기다린 만큼이나 그분도 내게서 소식이 오기를 기다리고 있다네.",o="어둠의 해안, 고대정령의 숲에 있는 오누에게 판드랄의 전갈을 전해야 합니다."}
+t[95204]={o="로데론의 문장을 언더시티에 있는 오란 스네이크레이드에게 가져가야 합니다."}
+t[95212]={o="온전한 표범 모피 6장을 모아 앰버스틸 목장으로 가져가야 합니다."}
+t[95213]={o="빈 화약통을 골볼라 채석장에 있는 채석장주임 테스텐에게 가져가야 합니다."}
+t[95214]={o="골볼라 채석장 동쪽의 트로그에게서 도난당한 화약 16개를 되찾은 후, 채석장주임 테스텐에게 가야 합니다."}
+t[95216]={o="로데론의 폐허에 있는 쇠퇴송곳니에게서 고독성 변종을 채취해 언더시티에 있는 시어도어 그리프스에게 가져가야 합니다."}
+t[95217]={o="구리 주괴 12개와 질긴 멧돼지 가죽 4장을 모아 프라스트 도크너에게 전달해야 합니다."}
+t[95218]={o="세피라 에버브라이트와 대화해야 합니다."}
+t[95219]={o="화약심지 항구 포도주를 페랄라스 페더문 요새에 있는 말드랙 그린웰에게 전달해야 합니다."}
+t[95248]={o="영원의 정상으로 이동해 드루이드를 만나 생존자 마을에 관해 이야기해야 합니다."}
+t[95250]={o="로데론의 폐허에서 남작의 머리카락을 획득해 대장 트루먼에게 가져가야 합니다."}
+t[95254]={o="덫발톱의 집게발을 핌보 그리스미츠에게 전달해야 합니다."}
+t[95260]={o="화약심지 항구에서 색칠된 가죽을 보고 괴물의 정체를 알아낼 수 있는 사람을 찾아야 합니다."}
+t[95261]={o="아르고 브라인휘슬에게 줄 야수 내장 15개와 부패살점 버섯 8개를 수집해야 합니다."}
+t[95262]={o="알카즈 감옥에 진입해 스톰윈드 국왕이 어떻게 됐는지 알아내야 합니다."}
+t[95263]={o="먼지진흙 습지대에 있는 설리 맥클리어리에게 가야 합니다."}
+t[95264]={o="스톰윈드에 있는 마티아스 쇼에게 소식을 전해야 합니다."}
+t[95267]={o="큼직한 미끼 덩어리를 사용해 바다 괴물을 유인해야 합니다. 그런 다음 머리를 아르고 브라인휘슬에게 전달해야 합니다."}
+t[95273]={o="펜나르 모스메인에게 받은 나무껍질 정화 강장제를 마른가지일족 소굴 바닥의 물에 비워내야 합니다."}
+t[95278]={o="서신을 로그마에 있는 크롬로쉬에게 전달해야 합니다."}
+t[95283]={o="담쟁이 마을에서 나지르 블러드파이크와 대화해야 합니다."}
+t[95284]={o="실종된 코르크론 정예병을 찾아야 합니다."}
+t[95285]={o="하사관 울카와 대화하여 알카즈 섬의 상황을 자세히 알아봐야 합니다."}
+t[95288]={o="화약심지 항구에 있는 프리즈 프래즐스파크를 위해 밀수된 물품 8개를 모아야 합니다."}
+t[95293]={o="프리즈 특제품을 샛바람 해안에 있는 대장 벤트코인에게 전달해야 합니다."}
+t[95294]={o="화약심지 항구에 있는 프리즈 프래즐스파크에게 가야 합니다."}
+t[95295]={o="무법항에서 프리즈의 접선책과 대화해야 합니다."}
+t[95296]={o="타나리스 스팀휘들 항구에서 부두장 스팀피즐과 대화해야 합니다."}
+t[953]={d="여기서 동쪽으로 가면 아메스아란의 폐허가 보일 겁니다. 지금 그곳은 성에 살던 명가의 원혼들이 차지하고 있지만, 한때는 아즈샤라의 부하들이 자유롭게 마법을 익히던 곳이었답니다.$b$b저는 멸망한 아메스아란의 역사가 기록된 커다란 서판 두 개를 찾기 위해 폐허를 수색하는 임무를 띠고 파견되었습니다. 그런데 제가 서판의 룬 문자를 읽고 있는 동안 원혼들이 접근해 오는 바람에 거기서 도망칠 수밖에 없었습니다.$b$b괜찮다면 저 대신 폐허로 가서 서판에 있는 내용을 판독해 주시길 부탁 드립니다.",o="멸망한 아메스아란의 역사가 기록되어 있는 서판의 내용을 알아낸 다음 어둠의 해안에 있는 파수꾼 티샤 문블레이드에게 돌아가십시오."}
+t[95309]={o="알카즈 감옥에 진입해 사령관 폴카르를 찾아야 합니다."}
+t[95312]={o="가젯잔에서 피즈버즈 미스릴과 대화해야 합니다."}
+t[95314]={o="어둠골짜기에서 속삭이는 비약의 병 8개를 모은 후 브릴에 있는 캐롤라이 아니즈에게 가야 합니다."}
+t[95315]={o="부대장 나이얼스의 서신을 강물터 남동쪽 해안에 있는 파홀드 성채의 디마르 브랜트에게 전달해야 합니다."}
+t[95316]={o="솔방울을 사용해 잿빛 통치의 교단 작업대를 파괴해야 합니다."}
+t[95317]={o="지옥 재 실험 기록 12개를 찾아야 합니다."}
+t[95318]={o="잿빛 수행사제 12명을 처치해야 합니다."}
+t[95319]={o="지옥수액 결정 8개와 온전한 지옥수액 결정 1개를 모아야 합니다."}
+t[95320]={o="감금된 악마를 찾아야 합니다."}
+t[95321]={o="타나리스의 스팀휘들 항구에서 타직을 대면해야 합니다."}
+t[95322]={o="가시덤불 골짜기의 무법항 바깥에서 붉은해적단 보관함을 찾아야 합니다."}
+t[95325]={o="가시덤불 골짜기 네즈페리티 호수 근처의 투자개발회사 야영지에서 투자개발회사 장부를 찾아야 합니다."}
+t[95326]={o="투자개발회사 요원을 처치하고 루즈고트의 화물을 되찾아 무법항으로 가져가야 합니다."}
+t[95327]={o="강물터 화약심지 항구에 있는 프리즈 프래즐스파크에게 가야 합니다."}
+t[95328]={o="속삭이는 공포의 잔류물을 언더시티 군사 지구에 있는 신부 랭커스터에게 전달해야 합니다."}
+t[95329]={o="테랄의 감시터로 이동해 감시자 코넬리우스에게 상황 보고를 들어야 합니다."}
+t[95330]={o="카산드라의 잉여 농장 보급품을 터너의 벌목지에 있는 핼리건 터너에게 전달해야 합니다."}
+t[95349]={o="제프라스 섬에서 멀고어로 가는 하늘궤적호를 타야 합니다. 그리고 도착한 후 알라나 스톰워커와 대화해야 합니다."}
+t[95350]={o="오그리마로 이동한 후 지혜의 골짜기에서 스랄과 대화해야 합니다."}
+t[95378]={o="프레즐리 팝위즈와 티에하 다크오스, 다즈카 섀도슬립의 유골을 회수해야 합니다."}
+t[95379]={o="브라샨 그림다크를 처치하고 시체에서 영혼석을 찾아야 합니다."}
+t[95380]={o="지옥수액 진액 8개를 모아야 합니다."}
+t[95383]={o="프리즈의 비밀 은닉품을 스팀휘들 항구에 있는 타직에게 전달해야 합니다."}
+t[95384]={o="일부만 남은 두루마리를 무법항에 있는 더드 피즐스크롤에게 가져가야 합니다."}
+t[95385]={o="일부만 남은 두루마리를 무법항에 있는 더드 피즐스크롤에게 가져가야 합니다."}
+t[954]={d="동쪽에 있는 바샬아란의 폐허가 악마의 앞잡이들에게 점령당하고 말았소. 마귀들과 사티로스들은 그곳을 장악하고 마법 에너지를 흡수해 나날이 강해지고 있소.$b$b그런데 아직 그들이 접근조차 하지 못한 제단이 하나 있다고 하오. 폐허의 서쪽 가장자리에 작은 절벽이 있는데, 그 꼭대기에서 이상한 기운이 뻗어나온다고 하더군. 그곳으로 가면 이 악마들의 저항에 대해 알아낼 수 있을 거요.$b$b그대가 좀 조사해 주시오.",o="바샬아란의 폐허에 감도는 이상한 푸른 기운의 근원을 찾아야 합니다."}
+t[95417]={o="몽둥이발을 위해 햇살숲 지하 동굴에서 실종된 오우거를 찾아야 합니다."}
+t[95418]={o="초그의 머리카락을 로그마에 있는 트란굴에게 전달해야 합니다."}
+t[95420]={o="초그의 머리카락을 북쪽의 오우거 도시로 전달해야 합니다."}
+t[95424]={o="볼데로크의 뭉치주먹을 위해 황혼의 싸움꾼 7명과 황혼의 불꽃소환사 7명을 처치해야 합니다."}
+t[95425]={o="볼데로크에 있는 뭉치주먹을 위해 클렁크에게서 해골분쇄기를 입수해야 합니다."}
+t[95426]={o="로그마 북쪽 훈련 야영지에서 호드 보급품 화물 8개를 회수해야 합니다."}
+t[95427]={o="햇살숲 동굴에서 초그자크를 처치하고 머리카락을 수집해 몽둥이발에게 전달해야 합니다."}
+t[95428]={o="로그마에 있는 크롬로쉬에게 보고해야 합니다."}
+t[95431]={o="주변 동굴에서 볼데로크 오우거를 찾아야 합니다."}
+t[95432]={o="오우거 광부 5명을 영입해야 합니다."}
+t[95433]={o="볼데로크의 뭉치주먹을 위해 황혼의 장막에 있는 집행자 모르그에게서 집행자의 철퇴를 입수해야 합니다."}
+t[95454]={o="알카즈 감옥에서 국왕 바리안 린을 찾아야 합니다."}
+t[95472]={o="타직의 땀에 절은 셔츠를 화약심지 항구에 있는 프리즈 프래즐스파크에게 가져가야 합니다."}
+t[95483]={o="바리안 린의 운명을 오그리마에 있는 스랄에게 알려야 합니다."}
+t[95494]={o="불모의 땅에 있는 우두머리 사바나 암사자와 우두머리 사바나 사자에게서 사바나 사자 가죽 6개를 채취해야 합니다."}
+t[95495]={o="가죽 묶음을 불모의 땅 메마른 언덕이 내려다보이는 산등성이에 있는 은둔자에게 가져가야 합니다."}
+t[955]={d="내가 살아온 얘기를 한다면 아마 그대는 믿지 못할 걸세. 내 삶은 아주 길고 고통스러운 것이었다네. 그리고 이렇게 실체 없는 모습이 되어버린 건 그 중 가장 고통스러운 일이지.$B$B난 마법에 의해 여기에 갇히게 되었다네. 내 얘기가 믿기 어려울지도 모르지만, 그대가 날 구속하고 있는 도구를 찾아 준다면 그 고마움은 말로 다 하지 못할 만큼일 게야. 마귀들과 그렐들을 조사해 보면 날 가두고 있는 이 봉인에 대해 뭔가 단서를 발견할 수 있을 거야.",o="바샬아란에 있는 아스테리온을 위해 그렐족 귀걸이 8개를 구해야 합니다."}
+t[95507]={o="불모의 땅에 놓인 용수철 덫에서 덫에 걸린 사냥감 8마리를 모아야 합니다."}
+t[95508]={o="월튼이 테리 롱드링크와 쿨 티라스 해병을 상대하는 동안 살아남도록 도와야 합니다."}
+t[95511]={o="첫 탈것으로 삼을 호랑이를 살펴봐야 합니다."}
+t[95534]={o="스트란브래드의 수수께끼를 풀고 힐스브래드 마을에서 조사 결과를 보고해야 합니다."}
+t[9556]={d="You've no doubt been fighting long and hard among the towers, $r. We would like to give something back to you in return for your defense of these lands, but first, you must prove to us you understand the weight of the tragedies that took place here.$b$bWalk the streets of Stratholme and find a vial of the holy water. Once you have it, travel to the mage quarter of Stormwind or the Undercity... There, if you are victorious within these lands, you will find my colleague.",o="Collect a bottle of Stratholme Holy Water from within the city of Stratholme and deliver it to the Lordaeron Mage within the Mage Quarter of Stormwind or the Undercity when your side is victorious in the Eastern Plaguelands."}
+t[95561]={o="파홀드 성채의 테사 돈브라이트를 위한 신선한 사과 6개를 모아야 합니다."}
+t[95562]={o="수습생 클레어를 위해 햇살숲 지하 동굴에서 초그자크를 처치하고 머리카락을 회수해야 합니다."}
+t[95568]={o="케타라스를 위해 오염되지 않은 씨앗 10개를 모아야 합니다."}
+t[95569]={o="하이잘 올빼미 알 12개를 구출해 케타라스에게 가져가야 합니다."}
+t[95599]={o="페랄라스 근처에서 열쇠에 맞는 오래된 상자를 찾아야 합니다."}
+t[956]={d="그렐이 날 무한정 구속하고 있는 봉인에 접근한 이유를 알 것도 같군그래. 이제 그들을 이끌고 있는 사티로스가 봉인을 가지고 있는 것이 분명해졌네.$B$B그게 사실이 분명하다는 확신이 드네. 저 사티로스 중 누군가 분명히 봉인을 가지고 있을 걸세. 그대가 그 봉인을 찾아 준다면 난 자유를 찾을 수도 있을 지도 몰라. 내 눈에서 감격의 눈물이 흐를 날이 올지도 모르겠군그래.",o="고대 월장석 봉인을 찾아 바샬아란에 있는 아스테리온에게 가져가야 합니다."}
+t[95601]={o="강화된 투사 5명과 황혼의 의식술사 10명을 처치한 후 햇살숲에 있는 몽둥이발에게 가야 합니다."}
+t[95602]={o="햇살숲 지하 동굴에 설치된 황혼의 의식진 5개를 파괴해야 합니다."}
+t[95603]={o="수녀 롤랜드를 위해 파홀드 예배당에서 둥지 짓는 그늘박쥐 5마리를 처치해야 합니다."}
+t[95611]={o="유해를 케타라스의 사당에 묻어야 합니다."}
+t[95613]={o="신성한 양초 5개를 파홀드 성채 예배당에 있는 수녀 롤랜드에게 가져가야 합니다."}
+t[95615]={o="파홀드 성채의 수녀 롤랜드를 위해 예배당 묘지의 무덤에 기념비 양초 3개를 놓아야 합니다."}
+t[95621]={o="부서진 짐마차로 가서 쿨 티란이 이곳에 온 이유를 자세히 알아봐야 합니다."}
+t[95642]={o="수습생 클레어를 위해 햇살숲 지하 동굴에서 황혼의 망치단 이교도와 황혼의 의식진에서 획득한 표본 25개를 수정 촉매에 흡수시켜야 합니다."}
+t[95643]={o="햇살숲 지하 동굴에서 황혼의 의식술사 5명과 강화된 투사 5명을 처치해야 합니다."}
+t[95646]={o="발굴 현장에서 고원 공포를 처치한 후, 그 뿌리 핵을 저습지에 있는 신록수호자 레시엘에게 가져가야 합니다."}
+t[95647]={o="발굴 현장에서 아딘 그래스맨을 찾아야 합니다."}
+t[95663]={o="저습지로 이동한 후 용아귀 야영지 위쪽 언덕에서 죽음추적자를 만나야 합니다."}
+t[95664]={o="티탄의 유물을 썬더 블러프의 장로의 봉우리로 가져가서 자세한 이야기를 해 줄 만한 사람을 찾아야 합니다."}
+t[95682]={o="발굴 현장 안에 있는 용아귀 군대를 물리친 후, 발견한 것을 가지고 밖에 있는 죽음추적자에게 가야 합니다."}
+t[95697]={o="저습지의 발굴 현장에 진입해 덤불 랩터 고기를 가져와야 합니다."}
+t[957]={d="이 감옥의 봉인을 만든 건 가장 강력한 명가 중 하나의 솜씨였다네. 이곳과 똑같이 생긴 남쪽의 폐허 아메스아란에는 아직까지도 녹색 빛이 나는 고대의 불꽃이 남아 있다더군. 그 불꽃으로 이 봉인을 깰 수 있을 걸세.$B$B폐허에 가게 되면 부디 조심하도록 하게.",o="아메스아란에 있는 고대의 불꽃으로 고대 월장석 봉인을 파괴한 다음 바샬아란에 있는 아스테리온에게 돌아가십시오."}
+t[95737]={o="메네실 항구에서 케이틀린 그라스만과 대화해야 합니다."}
+t[95748]={o="가죽과 목탄을 사용해 트롤의 전설 3부 서판의 탁본을 만들어야 합니다."}
+t[95753]={o="시간이 다 되기 전에 거대한 해골 끝에 있는 다른 특이한 토템에 도달해야 합니다."}
+t[95766]={o="남서쪽 산비탈의 오염된 땅에서 특이한 새를 찾아야 합니다."}
+t[95769]={o="룬무늬 옷감 두루마리 6개를 하이잘 산 세월숲의 메즈단에게 가져가야 합니다."}
+t[95770]={o="썩은내 산호초를 살펴 동굴 입구를 찾아야 합니다."}
+t[95772]={o="웰가르의 발굴 현장에서 도린 송블레이드의 형제 대윈을 찾아야 합니다."}
+t[95773]={o="소금비늘 척후병에게서 소금비늘 삼지창 10개를 입수해야 합니다."}
+t[95774]={o="가시멧돼지를 처치하고 만크릭의 추모비에 바칠 올그라의 장식 4개를 모아야 합니다."}
+t[95775]={o="가죽과 목탄을 사용해 가라앉은 도시에서 발견된 서판의 탁본을 만들어야 합니다."}
+t[95776]={o="가라앉은 도시에서 바르타카를 처치해야 합니다."}
+t[95786]={o="사우스쇼어에서 현자 딥스를 찾아 폭풍 해안 보고서 다발을 전달해야 합니다."}
+t[95787]={o="가죽과 목탄을 사용해 가라앉은 도시에서 발견된 서판의 탁본을 만들어야 합니다."}
+t[95788]={o="가라앉은 도시에 있는 트롤에게서 이랄라이 우상 5개를 수집해야 합니다."}
+t[95789]={o="가라앉은 도시의 소금선견자 해적에게서 부두가 깃든 유물 10개를 수집해야 합니다."}
+t[95790]={o="구체자의 정원에서 반쯤 소화된 일지 한 쪽 15개를 모아야 합니다."}
+t[95791]={o="가라앉은 도시에서 소금선견자 검시관 3명과 대장 드레드라이즈를 처치해야 합니다."}
+t[95792]={o="겔린다 코퍼글림을 위해 잿불비늘 새끼용 8마리와 잿불비늘 전사 4마리를 처치해야 합니다."}
+t[95793]={o="데이건에서 지옥수호병 파수꾼 12명을 처치해야 합니다."}
+t[95795]={o="도린 송블레이드에게 가야 합니다."}
+t[95798]={o="이랄라이 우상을 달라란에 있는 수리수리 마순이에게 가져가야 합니다."}
+t[95799]={o="현자 딥스의 이랄라이 번역본을 아이언포지에 있는 역사가 카르닉에게 전달해야 합니다."}
+t[958]={d="부탁할 일이 하나 있소. 혹시 아메스아란의 폐허를 본 적이 있소? 남쪽으로 가다 보면 나오는 큰 길 동쪽편에 있을 거요.$b$b한 때 그곳은 기세등등한 명가들의 고향이었는데, 지금은 과거 그들이 사소한 이유로 벌인 일에서 비롯된 파멸이 흔적처럼 남아 있소.$b$b센티널에서 들은 바로는 명가의 영혼들이 아직 남아 고대의 마법 도구들을 사용하고 있다 하오. 그 유물들을 압수해 파괴해야 하오.",o="아우버다인에 있는 툰드리스 윈드위버를 위해 명가의 유물 7개를 찾아 와야 합니다."}
+t[95803]={o="루돌프 겔하트의 머리카락을 언더시티에 있는 실바나스 윈드러너에게 가져가야 합니다."}
+t[95805]={o="타들어가는 향이 재만 남기 전에 10분 내로 남동쪽 언덕에 있는 안쉬와 무샤의 제단으로 가져가야 합니다."}
+t[95809]={o="메네실 항구에 있는 케이틀린 그라스만에게 가야 합니다."}
+t[95810]={o="티탄의 유물을 저습지 발굴 현장에 있는 발굴조사단장 웰가르에게 가져가야 합니다."}
+t[95882]={o="정찰대장의 눈을 로그마에 있는 핏빛코 네자에게 가져가야 합니다."}
+t[95883]={o="은빛소나무 숲 베렌의 동굴에 있는 언데드에게서 괴로워하는 영혼을 입수해야 합니다."}
+t[95884]={o="은빛소나무 숲 베렌의 동굴에서 공물석을 찾아야 합니다."}
+t[95885]={o="베렌의 동굴에 있는 공물석에서 괴로워하는 영혼을 사용해 피의 공물을 바쳐야 합니다."}
+t[959]={d="보시다시피 작은 문제가 발생했소. 아침에 무법항에서 막대한 양의 뱃짐이 배달됐소. 정말 엄청난 규모지! 내 생전에 그렇게 많은 상자들은 본 적이 없단 말이야. 난 일을 신속히 처리하려고 평소보다 조금 무리해서 짐을 부리기 시작했소. 바로 그 때 문제가 발생한 거요.$b$b광기의 매글리시라는 악당이 나타나 눈 깜짝할 사이 99년이나 숙성된 포트 와인 병을 들고 달아나고 있었소. 죽기살기로 통곡의 동굴까지 달아나는 그 자를 쫓아갔지. 그런데 그 안으로는 들어갈 수가 없어서 밖에서 발만 동동 굴렀지.$b$b당신이라면 들어갈 만한 용기가 있을 것 같은데 내게 그 와인을 되찾아 주지 않겠소?",o="톱니항에 있는 기중기 기사 비글퍼즈가 통곡의 동굴에 숨어 있는 광기의 매글리시에게서 99년 숙성된 포트 와인을 되찾아 달라고 부탁했습니다."}
+t[95912]={o="검귀의 깃발을 파홀드 성채의 엠버 블레이드위스퍼에게 가져가야 합니다."}
+t[95913]={o="파홀드 성채의 테사 돈브라이트를 위한 코요테 모피 3개를 모아야 합니다."}
+t[95924]={o="구체자의 정원에서 우두머리 라바사우루스 6마리와 무쇠가죽 라바사우루스 9마리, 맹독마루를 처치해야 합니다."}
+t[95925]={o="구체자의 정원에서 흥미로운 장소를 찾아 각 지점에서 탐험가 지도를 채워야 합니다."}
+t[95926]={o="구체자의 정원에 있는 무색 수정 근처에서 무채색의 고갈된 수정 조각을 모아야 합니다."}
+t[95928]={o="구체자의 정원에서 축축한 수정과 충전된 수정, 유독한 수정, 불타는 수정을 입수해 마예나 어스시커에게 가져가야 합니다."}
+t[95934]={o="겔린다 코퍼글림을 위해 큐빅 드라코니아를 찾아야 합니다."}
+t[95935]={o="스칼다론의 머리카락을 남부 감시터에 있는 세드릭 달튼에게 가져가야 합니다."}
+t[95936]={o="스칼다론의 머리카락을 로그마에 있는 크롬로쉬에게 가져가야 합니다."}
+t[95943]={o="현장감독의 상자를 찾아 파홀드 성채에 있는 베르트랑 아이언브로우에게 반납해야 합니다."}
+t[95951]={o="터너의 벌목지에 있는 인부 장작더미에서 목재 묶음을 획득한 후, 급조한 찌르기 창 20개에 사용해야 합니다."}
+t[95955]={o="민물악어 10마리를 꿰뚫은 후 로그마에 있는 탄자니에게 가야 합니다."}
+t[95957]={o="지즈플링크의 거품 이는 잔을 화약심지 항구에 있는 그레이 돈브라이트에게 전달해야 합니다."}
+t[95961]={o="화약심지 항구에서 그레이 돈브라이트를 찾아야 합니다."}
+t[95975]={o="야생화 20송이를 채집해 파홀드 성채의 테사 돈브라이트에게 전달해야 합니다."}
+t[95981]={o="공동묘지에 있는 어둠의 사제 알리스터를 위해 달라란 마술사 8명과 달라란 파수꾼 8명을 처치해야 합니다."}
+t[95982]={o="짭짤한 해산물 스튜 10개를 화약심지 항구에 있는 야스퍼 기어토글에게 전달해야 합니다."}
+end)()
+;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
+t[95983]={o="갉아 먹힌 해골을 테랄의 감시터에 있는 감시자 코넬리우스에게 가져가야 합니다."}
+t[95984]={o="온전한 타조 부리를 테랄의 감시터에 있는 감시자 코넬리우스에게 가져가야 합니다."}
+t[95986]={o="타조의 부름을 사용해 사자 무리의 우두머리를 불러내야 합니다. 야수를 처치한 후 그 가죽을 테랄의 감시터에 있는 감시자 코넬리우스에게 가져가야 합니다."}
+t[95988]={o="포복자 타액 3개, 신선한 미끼, 고블린 탈지제, 기한이 지난 독극물을 모아 화약심지 항구의 여관주인 지즈플링크에게 전달해야 합니다."}
+t[95991]={o="유령아귀 송곳니를 파홀드 성채에 있는 휘틀리에게 가져가야 합니다."}
+t[95992]={o="유령아귀 송곳니를 로그마에 있는 탄자니에게 가져가야 합니다."}
+t[95998]={o="샘의 작은 모닥불 주위에 앉은 다음, \"휴식 강화\" 강화 효과를 받을 때까지 기다려야 합니다."}
+t[95999]={o="소각자 가림의 부서진 지팡이 조각을 레이크샤이어에 있는 집정관 솔로몬에게 전달해야 합니다."}
+t[96]={d="샤드를 가져 가라.  조각을 가지고 생명을 주세요.$B$B생명을 주고 이해하세요.  물이 생명임을 이해하십시오... 부패는 생명을 멈춥니다.$B$B당신은 물의 힘으로 생명을 지키고 보호합니다.",o="불모의 땅에 있는 이슬렌 워터시어에게 물의 결정을 가져가야 합니다."}
+t[96003]={o="베스라젤과 마조고어에게 끝없는 영향력의 눈을 사용해 힘을 착취한 후 결정타를 날려야 합니다."}
+t[96009]={o="터너의 벌목지에서 목재 묶음 10개를 획득해 파홀드 성채에 있는 베르트랑 아이언브로우에게 전달해야 합니다."}
+t[96010]={o="마그람과 겔키스 마을에서 경비병이 지키는 수정탑의 조각과 파편을 회수한 후, 모덴트 이븐셰이드에게 가져가야 합니다."}
+t[96015]={o="하사관 리프탄을 위해 황혼의 장막 근처 동굴에서 오우거 광부 5명과 황혼의 통제자 5명을 처치해야 합니다."}
+t[96016]={o="폭풍우의 눈을 알터랙 산맥에 있는 바람감시자 바스라에게 전달해야 합니다."}
+t[96018]={o="셴드랄라스 사원 안에서 마나 여과기를 입수하여 고대 마나 결정을 수집해야 합니다. 마나를 충분히 모으면 수정탑에 힘을 불어넣은 뒤, 모덴트 이븐셰이드에게 가야 합니다."}
+t[96025]={o="하이잘 정상에서 엘라에나의 친구를 만나야 합니다."}
+t[96026]={o="무거운 무게추 10개를 볼데로크에 있는 하무르에게 전달해야 합니다."}
+t[96031]={o="아이언포지에서 그레타 파인스핀들과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96044]={o="카라노스에서 토그너스 플린트파이어와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96045]={o="아이언포지에서 보수르 브락셀과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96046]={o="카라노스에서 얄 해머스톤과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96047]={o="카라노스에서 탐네르 폴과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96050]={o="던 모로의 얼음 호수 근처에서 팩스턴 간터와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96055]={o="아이언포지에서 레이나 스톤브랜치와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96056]={o="아이언포지에서 발투스 스톤플레이어와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96057]={o="아이언포지에서 우슬라 스렉스와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96058]={o="카라노스에서 브롱크 거즐기어와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96059]={o="아이언포지에서 토니스 필라스톤과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96060]={o="셴드랄라스에서 환영의 칼날을 사용해 야생동물 8마리를 처치한 후 사원에 있는 빈다엘에게 가야 합니다."}
+t[96063]={o="슬리보 피즐스파우트를 위해 늪지 가스 약병 8개를 모아야 합니다."}
+t[96067]={o="슬리보가 작품을 시험할 수 있도록 도와야 합니다."}
+t[96075]={o="검은바위 첨탑의 사령관 드라키사스에게서 네파리온의 위임장을, 검은바위 첨탑의 대군주 웜타라크에게서 감독관의 면허증을, 검은바위 나락의 제왕 타우릿산에게서 브론즈비어드 결혼 계약서를 입수한 뒤 무법항에 있는 픽스 시직스에게 가져가야 합니다."}
+t[96077]={o="반지를 엘윈 숲 사자무리 여관에 있는 미셸 벨르에게 전달해야 합니다."}
+t[96078]={o="서판 탁본을 듀로타 센진 마을에 있는 장로 가드린에게 가져가야 합니다."}
+t[96081]={o="파홀드 성채의 수사 로울리에게 줄 마법 옷감 20개를 모아야 합니다."}
+t[96082]={o="수사 로울리를 위해 부상당한 병사 3명에게 붕대를 감아줘야 합니다."}
+t[96083]={o="파홀드 성채 예배당에서 수녀 롤랜드와 대화해야 합니다."}
+t[96084]={o="파홀드 성채 예배당의 수녀 롤랜드를 위해 평원에서 식수 표본을 채취해야 합니다."}
+t[96085]={o="식수 오염을 일으키는 원흉을 찾아 처치해야 합니다. 그런 다음 파홀드 성채 예배당에 있는 수녀 롤랜드에게 가야 합니다."}
+t[96088]={o="가라앉은 사원의 에라니쿠스의 사령에게서 이세라의 눈물을, 검은아귀 요새의 바록스 블릭후프에게서 자비우스의 징표를, 구체자의 정원의 나나야에게서 프레이야의 인장을 입수한 뒤 무법항에 있는 픽스 시직스에게 가져가야 합니다."}
+t[96101]={o="란의 작은 모닥불 주위에 앉은 다음, \"휴식 강화\" 강화 효과를 받을 때까지 기다려야 합니다."}
+t[96102]={o="오그리마에서 스낭과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[96103]={o="갉아 먹힌 해골을 로그마에 있는 핏빛코 네자에게 가져가야 합니다."}
+t[96104]={o="온전한 타조 부리를 로그마에 있는 핏빛코 네자에게 가져가야 합니다."}
+t[96105]={o="타조의 부름을 사용해 사자 무리의 우두머리를 불러내야 합니다. 야수를 처치한 후 그 가죽을 로그마에 있는 핏빛코 네자에게 가져가야 합니다."}
+t[96107]={o="평원 대머리수리 깃털 6개를 로그마에 있는 핏빛코 네자에게 가져가야 합니다."}
+t[96108]={o="숲살무사 독 표본 4개를 로그마에 있는 핏빛코 네자에게 가져가야 합니다."}
+t[96109]={o="귀한 사자 가죽 6개를 로그마에 있는 핏빛코 네자에게 가져가야 합니다."}
+t[96125]={o="볼데로크의 오우거 사이에서 던스턴 윌리스를 찾아야 합니다."}
+t[96126]={o="도살자 그로노크를 찾아 처치한 후, 족쇄 열쇠를 던스턴에게 가져가야 합니다."}
+t[96130]={o="차쿠야크를 처치한 뒤, 그 가죽을 가져가야 합니다."}
+t[96131]={o="희미하게 빛나는 가지를 케타라스에게 가져가야 합니다."}
+t[96135]={o="뒤틀린 토템을 사용해 가시멧돼지 의식을 막아야 합니다."}
+t[96137]={o="새끼 검은약탈자늑대 10마리와 검은약탈자늑대 7마리를 처치한 후, 다크샤이어에 있는 시라 본인디에게 가 자세한 상황을 파악해야 합니다."}
+t[96138]={o="망치주먹일족 전사 8명과 망치주먹일족 싸움꾼 4명을 처치한 후, 다크샤이어에 있는 시라 본인디에게 가 자세한 상황을 파악해야 합니다."}
+t[96139]={o="까마귀 언덕에서 특이 사항이 있는지 수색한 후, 다크샤이어에 있는 시라 본인디에게 가야 합니다."}
+t[96145]={o="아비아나의 제단에서 피비 하이페더를 찾아야 합니다."}
+t[962]={d="로데론의 위대한 도시 언더시티에 있는 왕립 연금술 학회에서 매우 특별한 임무를 위해 날 이곳으로 보냈소. 아마 당신은 포세이큰의 발전을 위해 노력 중인 나와 어둠의 여왕님을 도와줄 거라고 생각하오.$b$b최근에 나는 불뱀꽃이라는 희귀한 식물의 표본에 대해 연구했소. 이 향초의 잠재력은 아주 크다고 믿소.$b$b하지만 불행하게도 불뱀꽃은 불모의 땅에 있는 위험한 동굴인 통곡의 동굴의 가장 어둡고 깊은 곳에서만 자라오. 통곡의 동굴로 가서 불뱀꽃을 구해다 주시오.",o="썬더 블러프에 있는 연금술사 자마가 불뱀꽃 10개를 모아 달라고 부탁했습니다."}
+t[96204]={o="루미나 윈드싱어와 동행해 펜리스 요새에서 탈출하도록 도와야 합니다."}
+t[96209]={o="달의 숲에서 오로카이를 찾아야 합니다."}
+t[96222]={o="마라우돈 열쇠 파편을 잊혀진 땅에 있는 우마라크에게 가져가야 합니다."}
+t[96241]={o="그늘돋이에서 갉아 먹힌 시체에 독소 추출기를 사용해 그늘돋이 독소 표본 5개를 모아야 합니다."}
+t[96252]={o="벌레날개 하피 둥지에서 빛바랜 높은깃털 팔찌 8개를 모아야 합니다."}
+t[96255]={o="깨어난 지옥 재 수액괴물을 처치해야 합니다."}
+t[96259]={o="그늘돋이 새끼 10마리와 그늘돋이 병사 5마리를 처치해야 합니다."}
+t[96260]={o="그늘돋이 타래꾼에게서 수정 비단 3가닥을 채취해야 합니다."}
+t[96261]={o="그늘돋이에서 무리어미 발락스를 처치해야 합니다."}
+t[96262]={o="건강한 나무 아래에 떨어진 까칠까칠한 솔방울 10개를 모아야 합니다."}
+t[96264]={o="가시덩굴 우리에서 서슬깃 차를가를 처치하고 가시멧돼지의 계획에 관한 정보를 수집해야 합니다."}
+t[96294]={o="무리어미 발락스에게서 회수한 편지를 하늘감시자 고원에 있는 멀른 어스퓨리에게 가져가야 합니다."}
+t[96296]={o="주위 나무에서 타락한 매듭 6개를 찾아 제거해야 합니다."}
+t[963]={d="영원의 샘에서 벌어진 전투로 인해, 아메스아란이 멸망하고 내 사랑 아나야와 그곳 주민들이 모두 죽었다고 들었소.$b$b수천 년이 지난 지금에도 아나야에 대한 기억이 꿈속에서 날 괴롭힐 줄은 생각지도 못했소. 무의식 중에 어둠의 해안의 숲을 거닐다가 나도 모르는 사이에 아메스아란의 폐허에 와 있는 나 자신을 발견하게 되고... 거기서 내가 사랑하는 아나야의 유령을 보곤 한다오.$b$b그녀를 자유롭게 해 주어야 하지만 차마 내가 직접 그렇게 할 용기가 나지 않는다오. 부디 그대가 그녀의 영혼을 자유롭게 해주시오.",o="아나야 돈러너의 영혼을 자유롭게 한 다음 그녀의 펜던트를 아우버다인에 있는 셀렐리안 화이트클로에게 가져가야 합니다."}
+t[96301]={o="영원의 샘에 들어가 맹독이 흐르는 심장의 영향을 관찰해야 합니다."}
+t[96302]={o="마른의 향을 획득해 아키몬드의 유해 주위로 연기를 퍼뜨려야 합니다."}
+t[96303]={o="마력 깃든 가지로 놀드랏실의 위습 5마리를 해방해야 합니다."}
+t[96321]={o="하이잘 산에서 희미하게 빛나는 지팡이에 관심을 보일 만한 이를 찾아야 합니다."}
+t[96322]={o="펠플릭과 대화해야 합니다."}
+t[96332]={o="알카즈 감옥에 진입해 스트라샤즈 병사 15명과 스트라샤즈 요술사 8명을 처치하고 해일여제 카자스의 머리카락을 하사관 울카에게 가져가야 합니다."}
+t[96334]={o="알카즈 감옥에 진입해 인간 경비병에게서 핏빛 붉은 복면 8개를 입수해야 합니다."}
+t[96335]={o="알카즈 감옥의 심문관에게서 알카즈 족쇄 열쇠를 회수해야 합니다."}
+t[96337]={o="메이슨 코너리에게 받은 쪽지를 사용해 숨겨진 보물을 찾아내야 합니다."}
+t[96369]={o="사령관 폴카르에게 보고해야 합니다."}
+t[96381]={o="알카즈 감옥에 진입해 스트라샤즈 병사 15명과 스트라샤즈 요술사 8명을 처치하고 해일여제 카자스의 머리카락을 설리 맥클리어리에게 가져가야 합니다."}
+t[96390]={o="던 모로에서 검은무쇠 비밀요원 10명을 처치해야 합니다."}
+t[96391]={o="검은무쇠 지도를 던 모로에 있는 대지선견자 파르센에게 전달해야 합니다."}
+t[96392]={o="대지선견자 파르센과 대화한 후, 천리안을 빌려 검은무쇠의 위협을 관찰해야 합니다."}
+t[96393]={o="구 아이언포지 지하에 있는 영주의 전당에 진입해 드루겐 더지해머의 머리카락을 확보해야 합니다."}
+t[96394]={o="분노한 원혼 15명과 고통받는 영혼 10명을 처치하고 앤빌마의 영혼을 안식에 들게 해야 합니다."}
+t[96395]={o="영주의 전당에서 팔드림 앤빌마의 영혼에게 안식을 선사한 후 유령 수행원에게 가야 합니다."}
+t[964]={d="스칼로맨스로 가는 열쇠를 해골 열쇠라고 부르지. 해골 열쇠는 물론 해골로 만드는데 가장 단단한 금속을 적당한 거푸집에 넣고 굳혀서 만들지. 사실 해골이 여러 개 필요하다네. 그리고, 스칼로맨스로 가는 차원의 문을 자유로이 드나들 수 있는 존재에게 힘의 인장을 얻어야 열쇠를 완성할 수 있어.$B$B꽤 복잡하지? 우선 생각나는 것부터 시작하세. 우선 열쇠의 재료가 되는 뼈조각이 필요해. 안돌할 안쪽에 있는 해골들에게서 얻을 수 있을 걸세. 하지만 성벽 밖에 있는 해골도 상관은 없어.",o="서부 역병지대의 보루에 있는 연금술사 디더스에게 뼈조각 15개를 가져가야 합니다."}
+t[96403]={o="영주의 전당에서 드워프 가보 8개를 입수해야 합니다."}
+t[96408]={o="골볼라 채석장이 내려다보이는 야영지를 조사해야 합니다."}
+t[96435]={o="흑마법사 유골을 점액 웅덩이 근처 뼈 무더기에 던져야 합니다."}
+t[96438]={o="잊혀진 땅의 만노로크 소굴에서 벌어진 전투를 조사해야 합니다."}
+t[96449]={o="메네실 항구에서 낡은 나룻배를 사용해 아이오나스를 찾아야 합니다."}
+t[96476]={o="악령의 숲 에메랄드 성소에서 명예를 되찾은 자 아이오나스의 흔적을 찾아야 합니다."}
+t[96494]={o="하이잘 정상 입구에서 검은가시 지원군 거점을 찾아야 합니다."}
+t[965]={d="안녕하십니까, 젊은 $r|1이여;여;... 전 엘리자 스타브리즈라고 합니다. 이곳 아우버다인을 안전하게 지키는 게 제 임무입니다.$B$B얼마 전 발툴 섀도스트라이크를 북동쪽 알살락스의 탑으로 보내 그 주변에서 일어나고 있는 심상치 않은 일들을 조사하도록 했답니다.$B$B그가 돌아와야 할 때가 한참이나 지났는데... 숲에서 불의의 사고라도 당한 것이라도 아닌가 걱정이 됩니다. 그대가 그를 찾아 무사히 임무를 수행했는지 확인해 준다면 정말 고맙겠습니다.",o="어둠의 해안에 있는 알살락스의 탑 근처에서 발툴 섀도스트라이크를 찾아야 합니다."}
+t[96529]={o="검은가시 정보를 스톰윈드에 있는 단장 마티아스 쇼에게 가져가야 합니다."}
+t[96550]={o="세월숲에 있는 전망대에서 수놓은 칼집을 사용해 역전용사에게 말을 걸어 이야기를 들어야 합니다."}
+t[96558]={o="하이잘 산에 묻힌 전투 보관함을 회수해야 합니다."}
+t[96559]={o="펜윅 토글스프링의 조종사 생존 도구를 찾아야 합니다."}
+t[96561]={o="평온의 요람에 있는 파괴된 얼라이언스 제재소 근처에서 낚시 연못을 찾아야 합니다."}
+t[966]={d="한 무리의 소환사들이 탑 안팎에 모여 있소. 내가 좀 더 일찍 아우버다인으로 돌아가 엘리자님께 보고했어야 하지만 자리를 비운 사이 뭔가 중요한 것을 놓치게 될 것만 같아 여기를 떠날 수가 없었소.$B$B델그렌님께서는 이자들이 탑으로 모여들 것 같다고 하셨지만 그 이유까지는 모르셨소.$B$B소환사들이 가진 양피지 문서를 약간 손에 넣었지만 의문을 완전히 풀기 위해선 몇 개 더 필요한데 그대가 좀 도와주시겠소? 하지만 탑 안으로는 들어가지 않는 게 좋을 거 같소. 탑 안에 있는 소환사들은 훨씬 더 강력하니까 말이오!",o="알살락스의 탑 근처에 있는 발툴 섀도스트라이크를 위해 낡은 양피지 문서 4개를 모아야 합니다."}
+t[96603]={o="불안정한 마법의 티끌 10개를 달라란의 대마법사 셀린드라에게 가져가야 합니다."}
+t[96604]={o="브라크의 작은 모닥불 주위에 앉은 다음, \"휴식 강화\" 강화 효과를 받을 때까지 기다려야 합니다."}
+t[96605]={o="카가의 작은 모닥불 주위에 앉은 다음, \"휴식 강화\" 강화 효과를 받을 때까지 기다려야 합니다."}
+t[96606]={o="리리나의 작은 모닥불 주위에 앉은 다음, \"휴식 강화\" 강화 효과를 받을 때까지 기다려야 합니다."}
+t[96607]={o="엘레노어의 작은 모닥불 주위에 앉은 다음, \"휴식 강화\" 강화 효과를 받을 때까지 기다려야 합니다."}
+t[96608]={o="에릭의 작은 모닥불 주위에 앉은 다음, \"휴식 강화\" 강화 효과를 받을 때까지 기다려야 합니다."}
+t[96609]={o="실버문 반짝포도주 10병을 달라란의 아릴 아주어게이즈에게 가져가야 합니다."}
+t[96616]={o="하이잘 실피움 12개를 모아야 합니다."}
+t[96622]={o="하이잘 실피움 찜질약을 엔호와 마루케에게 전달해야 합니다."}
+t[96626]={o="골드샤이어에서 토마스와 대화해 요리사가 되는 법을 배워야 합니다."}
+t[96627]={o="골드샤이어 근처에서 샘 사르사파릴라와 대화해야 합니다."}
+t[96628]={o="보급품 묶음을 카라노스 근처에 있는 에릭 브라이트해머에게 전달해야 합니다."}
+t[96629]={o="카라노스에서 그렘록 필스노르와 대화해 요리사가 되는 법을 배워야 합니다."}
+t[96630]={o="일지를 돌라나르 근처에 있는 리리나 더스크블레이드에게 가져가야 합니다."}
+t[96634]={o="돌라나르에서 자린과 대화해 요리사가 되는 방법을 알아봐야 합니다."}
+t[96638]={o="셴다르 마을 근처에서 란 와일드윈드와 대화해야 합니다."}
+t[9664]={d="역병지대에 오신 것을 환영합니다. 알다시피 포세이큰 패거리가 이곳의 서쪽 지역을 점령하고 있습니다. 우리의 최전선인 셈이지요. 얼라이언스 지휘관들은 이곳 동쪽에 요새를 새로 구축하여 적을 옭아매기로 결정했습니다.$b$b로데론이 파괴된 이후로 주인을 잃은 탑들을 우리 손에 넣어서 고쳐야 합니다. 이 위험한 땅을 지키고 있는 우리를 제발 도와주세요.",o="동부 역병지대에 있는 산마루 경비탑, 동부방벽 경비탑, 북부관문 경비탑, 그리고 역병의 숲 경비탑을 점령한 다음 희망의 빛 예배당에 있는 사절 화이트비어드에게 돌아가야 합니다."}
+t[96646]={o="셴다르 마을에서 제릴 소프트브리즈와 대화해 요리사가 되는 방법을 알아봐야 합니다."}
+t[9665]={d="포세이큰 비밀 요원이 이곳 동부 역병지대에 버려진 탑들을 점령해 새로운 요새를 구축하려는 얼라이언스의 계획을 밝혀냈소.$b$b우리 영토 동쪽에 그렇게 심각한 위협이 불거지도록 놔둘 수는 없소. 한시바삐 얼라이언스의 침입을 막아야 하오. 현재 전략은 얼라이언스가 점령하고 있는 탑을 공격해서 적들을 몰아낸 다음 앞으로 공격에 대비하여 방어선을 굳건히 하는 거요.",o="동부 역병지대에 있는 산마루 경비탑, 동부방벽 경비탑, 북부관문 경비탑, 그리고 역병의 숲 경비탑을 점령한 다음 희망의 빛 예배당에 있는 사절 고르목에게 돌아가십시오."}
+t[96652]={o="일지를 칼바위 언덕 근처에 있는 브라크에게 가져가야 합니다."}
+t[96655]={o="칼바위 언덕에서 요리사 토르카와 대화해 요리사가 되는 법을 배워야 합니다."}
+t[96656]={o="브릴 근처에서 엘리노어 섀클턴과 대화해야 합니다."}
+t[96658]={o="브릴에서 윌리엄 픽맨과 대화해 요리사가 되는 법을 배워야 합니다."}
+t[96659]={o="보급품 묶음을 블러드후프 마을 주위에 있는 카가 와일드후프에게 전달해야 합니다."}
+t[96661]={o="블러드후프 마을에서 피알 사일런트스트라이드와 대화해 요리사가 되는 법을 배워야 합니다."}
+t[96666]={o="나무껍질 땅굴에 대한 평판을 약간 우호적까지 올려야 합니다."}
+t[96674]={o="도망친 양 6마리를 잡아 돌려보내야 합니다."}
+t[96676]={o="얼라이언스 장비를 하이잘에 있는 \"철권\" 조훈 딜라스에게 가져가야 합니다."}
+t[967]={d="내 스승이신 수호자 델그렌께서는 숲을 악마와 언데드의 손으로부터 지키기 위해 기꺼이 도움을 주고 계신 성기사이시오. 그분은 내게 성스러운 빛과 전투 기술에 대해 많은 걸 가르쳐 주셨다오. 델그렌이시라면 이 집단이 대체 무엇을 하고 있는 건지 바로 알아내실 것이오.$B$B이곳에서 남쪽으로 멀리 떨어진 잿빛 골짜기 숲의 마에스트라 주둔지로 가면 그분을 만날 수 있을 거요. 아... 암흑이교도의 위협이 시시각각으로 커지고 있는 것 같소. 서두르시오.",o="잿빛 골짜기 숲에 있는 수호자 델그렌에게 발툴의 편지를 전해야 합니다."}
+t[96770]={o="의술사 줌라를 처치하고 줌라의 머리카락을 달라란에 있는 대마법사 랜달록에게 가져가야 합니다."}
+t[96771]={o="크롤도크 보루로 이동해 잘판 문섀도를 처치해야 합니다."}
+t[96772]={o="알카즈 감옥 심층부에서 자를라의 일지를 회수해야 합니다."}
+t[96773]={o="가시덩굴 구릉에서 혹한의 눈을 회수해야 합니다."}
+t[96774]={o="가라앉은 도시에서 고대 구루바시 우상을 회수해야 합니다."}
+t[96775]={o="의술사 줌라를 처치하고 줌라의 머리카락을 멀고어에 있는 마주콘에게 가져가야 합니다."}
+t[96776]={o="마라우돈에서 안쉬의 광휘로 불리는 수정을 회수해야 합니다."}
+t[96779]={o="힐스브래드 구릉지 던홀드 요새에서 군주 토마스를 찾아 처치한 후, 미로코스 사일런트폼에게 가야 합니다."}
+t[96781]={o="바턴을 소매치기하여 바턴의 정찰 보고서를 훔친 후, 라벤홀트 장원의 미로코스 사일런트폼에게 가져가야 합니다."}
+t[96782]={o="알터랙 폐허에서 페레놀드 가문의 검과 페레놀드의 왕실 아이기스를 찾은 후, 미로코스 사일런트폼에게 가져가야 합니다."}
+t[96783]={o="북부습곡 장원에서 비밀결사대 제복을 훔쳐 스트롬가드 요새에 잠입해야 합니다."}
+t[96784]={o="비밀결사대원으로 변장한 상태로 스트롬가드 요새에서 비밀 거래에 대해 아는 인물을 찾아야 합니다."}
+t[96785]={o="스트롬가드 요새에서 비밀 거래의 세부 사항을 밝히도록 아나스타시아를 설득할 만한 물건을 찾아야 합니다."}
+t[96786]={o="비밀 거래를 막고 비밀결사대에 넘기려던 물건을 확보한 후, 라벤홀트 장원의 미로코스 사일런트폼에게 가야 합니다."}
+t[96796]={o="예비 부품을 하이잘 하부에 있다는 땜장이 케이레나에게 가져가야 합니다."}
+t[96797]={o="저주받은 땅의 네더가드 요새로 가서 근위병 단네스를 찾아야 합니다."}
+t[96798]={o="네더가드 요새 남동쪽 뱀의 보금자리 동굴에서 근위병 단네스를 찾아야 합니다."}
+t[96799]={o="네더가드 요새에서 근위병 단네스와 대화해야 합니다."}
+t[968]={d="워낙 낡은데다 심하게 긁히긴 했지만 이 책의 표지에 적힌 제목은 아직 읽을 수 있습니다.$B$B'힘의 저편'$B$B펼쳐보니 어떻게 읽어야 할지 아리송한 이름들과 함께 예언의 제목, 경배 의식의 절차, 희생 제물들의 순위가 적혀 있습니다. 그림을 보니, 희생 제물의 대부분은 인간과 비슷한 형상을 한 살아있는 생명체들입니다.$B$B책 표지 안쪽에는 '아이언포지의 쓸쓸한 뒷골목, 본그립의 룬과 운명 서점, 소유자: 게릭 본그립'이라는 글귀가 찍혀 있습니다.$B$B본그립의 서점에서 이런 종류의 책을 취급한다면 이 책을 다시 사들일지도 모릅니다.",o="아이언포지에 있는 게릭 본그립에게 '힘의 저편'이라는 책을 가져가야 합니다."}
+t[96800]={o="붉은십자군 수도원에서 잃어버린 룬술사의 마법 서적을 회수해야 합니다."}
+t[96811]={o="근위병 단네스를 뱀의 보금자리 동굴 밖으로 호위해 네더가드 요새로 데려가야 합니다."}
+t[96812]={o="달라란에 있는 보육원 원장님 아리아를 찾아가 근위병 단네스가 랜달을 거둘 생각임을 알려야 합니다."}
+t[96821]={o="듀로타 남부에서 능선그늘 거미 6마리와 능선그늘 잠복꾼 6마리를 처치한 후, 칼바위 언덕에 있는 가르톡에게 보고해야 합니다."}
+t[96822]={o="타이라가드 요새 외곽에서 약탈병의 전투도끼, 약탈병의 활, 공격대 방패를 입수한 후, 칼바위 언덕에 있는 투로크에게 가져가야 합니다."}
+t[96825]={o="마을 서쪽의 서슬갈기 영토에서 가시투성이 배 8개를 채집한 후, 칼바위 언덕에 있는 요리사 토르카에게 가져가야 합니다."}
+t[96830]={o="하이잘 산 북서쪽에서 호드의 흔적을 찾아야 합니다."}
+t[96833]={o="산에 있는 다른 이들에게 공격적인 키메라 간수로크에 대한 경고를 전해야 합니다."}
+t[96873]={o="센진 마을에 있는 파줄라가 희미하게 빛나는 잔류물 3개를 모아오라고 했습니다. 희미하게 빛나는 잔류물은 메아리 섬의 트롤에게서 사술 걸린 펜던트를 입수한 후 마력을 추출하여 획득할 수 있습니다."}
+t[96874]={o="오그리마에 있는 오그톡이 천둥 골짜기의 야수에게서 풍파를 겪은 가시 5개와 조잡한 연마석 5개를 모아오라고 했습니다."}
+t[96875]={o="오그리마에 있는 카마리가 천둥 골짜기의 야수에게서 거친 도마뱀 생가죽 5장과 얇은 경화 가죽 2장을 모아오라고 했습니다."}
+t[96876]={o="꾸러미를 듀로타 남부에 있는 우코르에게 돌려줘야 합니다."}
+t[96877]={o="할리코르의 발굽을 오그리마로 가져가야 합니다."}
+t[96895]={o="언더시티 입구 근처에서 은빛 여명회의 일원을 찾아야 합니다."}
+t[96896]={o="다니타 모르와 존경받는 리어니드 바돌로매의 대화를 지켜봐야 합니다."}
+t[96897]={o="티리스팔 숲에서 암흑 수련사 8명과 어둠의 집행자 8명을 처치해야 합니다."}
+t[96898]={o="티리스팔 숲에서 괴저 수정 파편 12개를 모아야 합니다."}
+t[96899]={o="티리스팔 숲 반다리온 성채에서 리어니드 바돌로매를 만나야 합니다."}
+t[969]={d="허어, 자네 눈을 들여다 보기만 해도 뭘 원하는지 알 것 같군. 행운의 부적을 만들어 달라는 게지? 말하지 않아도 이 마우아리는 다 알고 있네!$B$B남쪽으로 가게. 그곳에 가면 얼음으로 만들어진 거인들을 볼 수 있을 게야. 가끔 놈들이 갖고 다니기도 하고, 아니면 자네가 직접 산맥을 뒤져 조각들을 찾아올 수도 있겠지. 이곳에서는 질이 아주 좋은 것들이 나오니까...$B$B서리망치거인조각 10개를 가져오게, 그러면 내 행운의 부적을 자네에게 줌세.",o="눈망루 마을의 의술사 마우아리에게 서리망치거인조각 10개를 가져가야 합니다."}
+t[96912]={o="결투에서 10회 승리해야 합니다."}
+t[96913]={o="전쟁노래 협곡 전투를 3회 완료해야 합니다."}
+t[96914]={o="전쟁노래 협곡에서 상대 진영 플레이어 25명을 처치해야 합니다."}
+t[96915]={o="아라시 분지 전투를 3회 완료해야 합니다."}
+t[96930]={o="호기심 많은 까마귀에게 가야 합니다."}
+t[96931]={o="평온의 요람을 내려다보는 다리에 있는 까마귀 입상에 손을 대서 야생 신 제레만을 불러내야 합니다."}
+t[96939]={o="야생 신 마로시스와 대화해야 합니다."}
+t[96957]={o="햇빛에 표백된 뼈 20개를 모아야 합니다."}
+t[96959]={o="데이건에서 화톳불 2개를 밝힌 뒤 야시로에게 가야 합니다."}
+t[96964]={o="야생 신 레날라드와 대화해야 합니다."}
+t[96971]={o="버려진 보급품 8개를 모아야 합니다."}
+t[96978]={o="야생 신 칼라스와 대화해야 합니다."}
+t[96979]={o="앞의 폭포에서 갈빈쿠암 리프사이어의 조롱박을 채워야 합니다."}
+t[96982]={o="첫 탈것으로 삼을 코도를 살펴봐야 합니다."}
+t[96983]={o="야시로와 함께 데이건을 힘으로 돌파해야 합니다."}
+t[96984]={o="타렌 밀농장에 있는 학자 워딘 보이드글레어를 위해 달라란에서 비전 티끌을 모아야 합니다."}
+t[96986]={o="타렌 밀농장에 있는 멜리사라를 위해 달라란에서 무덤 기사 아트렉시스를 처치해야 합니다."}
+t[96987]={o="하수도 입구 주위에 있는 렉시 코퍼클러치를 위해 달라란에서 달라란 건국사를 입수해야 합니다."}
+t[96988]={o="언더시티에 있는 박사 마틴 펠벤을 위해 달라란에서 금이 간 파수꾼 핵 6개를 모아야 합니다."}
+t[96989]={o="첫 탈것으로 삼을 랩터를 살펴봐야 합니다."}
+t[96991]={o="갈빈쿠암의 소지품을 정상에 있는 마른 유혼에게 전달해야 합니다."}
+t[96992]={o="평온의 요람에서 불탄 건물을 살펴 금속 버팀대 6개와 못 30개를 찾아 하이잘에 있는 \"철권\" 조훈 딜라스에게 가져가야 합니다."}
+t[96994]={o="첫 탈것으로 삼을 늑대를 살펴봐야 합니다."}
+t[96996]={o="첫 탈것으로 삼을 타조를 살펴봐야 합니다."}
+t[96997]={o="첫 탈것으로 삼을 언데드 말을 살펴봐야 합니다."}
+t[96998]={o="전쟁 문양 싸개를 알아볼 만한 사람에게 가져가야 합니다."}
+t[96999]={o="전쟁 문양 싸개를 센진 마을에 있는 사람에게 가져가야 합니다."}
+t[97]={d="필체가 일치한다는 사실을 즉시 이본로크 사령관께 전해 주십시오! 사령관님의 의혹이 사실로 밝혀졌다고요!",o="사령관 이본로크 경에게 필체가 일치한다는 소식을 보고해야 합니다."}
+t[970]={d="발툴의 편지가 매우 긴급한 내용을 담고 있군. 내게 이 암흑이교도는 반드시 없애버려야 할 눈엣가시와 같다네. 일전에 북동쪽에 있는 오르딜아란에서 암흑이교도 녀석 몇 명을 상대한 적이 있다네. 그런데 놈들 중 하나가 가진 영혼의 보석이란 것이 이 이교도가 가진 불가사의한 힘의 비밀을 밝히는 열쇠가 될 거라 생각되네.$b$b그걸 내게 가져다주게. 그러면 내가 그 안에 숨겨진 비밀을 밝혀내도록 하지.",o="빛나는 영혼의 보석을 모아 마에스트라 주둔지에 있는 수호자 델그렌에게 가져가야 합니다."}
+t[97000]={o="하이잘의 파괴된 얼라이언스 야영지에서 애비게일 소우어의 아버지 로렌스의 흔적을 찾아야 합니다."}
+t[97001]={o="소우어 가문 장부를 언더시티 군사 지구의 애비게일 소우어에게 가져가야 합니다."}
+t[97003]={o="촐라루크의 머리를 불모의 땅에 있는 구라크에게 가져가야 합니다."}
+t[97005]={o="촐라루크의 머리카락을 불모의 땅에 있는 베인햄에게 가져가야 합니다."}
+t[97006]={o="소우어 가문 장부를 언더시티 상업 지구의 왕실감독원 바우하우스에게 가져가야 합니다."}
+t[97007]={o="공증받은 소우어 가문 장부를 군사 지구에 있는 애비게일 소우어에게 반환해야 합니다."}
+t[97009]={o="지옥사냥개 가시 12개를 데이건에 있는 마에리온 텔레마케스에게 가져가야 합니다."}
+t[97010]={o="호드 마법사 탑 꼭대기까지 올라가 폭발성 룬파편을 던져 마에리온 텔레마케스에게 악마를 공격하라는 신호를 보내야 합니다."}
+t[97017]={o="첫 탈것으로 삼을 산양을 살펴봐야 합니다."}
+t[97018]={o="울담 아이언혼에게 초급 타기를 배워야 합니다."}
+t[97022]={o="반다리온 성채에 있는 다니타 모르와 대화해야 합니다."}
+t[97045]={o="첫 탈것으로 삼을 말을 살펴봐야 합니다."}
+t[97046]={o="첫 탈것으로 삼을 기계타조를 살펴봐야 합니다."}
+t[97047]={o="쿠르젠 주둔지에서 웬델의 우리 열쇠와 그가 몰래 빠져나갈 때 쓸 변장 도구를 찾아야 합니다."}
+t[97048]={o="무법항에서 선장 아란사스와 대화해야 합니다."}
+t[97049]={o="구체자의 정원에서 스며 나오는 수액괴물 정수 8개를 모아야 합니다."}
+t[97074]={o="잘트삼에게 초급 타기를 배워야 합니다."}
+t[971]={d="이미 알고 있을지 모르겠지만, 난 고대 지식이나 강력한 힘을 지닌 정보, 새로운 차원의 문을 여는 지식, 그리고 잠든 자들을 깨우는 지식을 모은다네.$B$B소문에 의하면 잿빛 골짜기에 있는 검은심연의 나락 깊숙한 곳에 로르갈리스 초본이라는 오래된 지식서가 있다고 하던데... 그곳은 이미 오래전에 죽은 엘프들이 점령해 거처로 삼고 있지. 도시가 파멸되기 전에는 위대한 지식을 가졌던 귀족들이라네.$B$B검은심연의 나락에서 그 초본을 찾아오면 은혜는 잊지 않겠네. 이 세상을 떠나더라도... 잊지 않을 거야.",o="아이언포지, 쓸쓸한 뒷골목에 있는 게릭 본그립에게 로르갈리스 초본을 가져가야 합니다."}
+t[97119]={o="맛 좋은 수사슴 슬라이더 6개를 세월숲에 있는 오르탁 롬고크에게 전달해야 합니다."}
+t[97130]={o="가라앉은 도시에서 고대 구루바시 우상을 회수해야 합니다."}
+t[97168]={o="아이언포지에 있는 엘드룬 스톰브레이커의 일을 도우려면 그에게 아제로스 다이아몬드와 온전한 검은 다이아몬드를 가져가야 합니다."}
+t[97170]={o="랜들 헌터에게 초급 타기를 배워야 합니다."}
+t[97171]={o="첫 탈것으로 삼을 말을 살펴봐야 합니다."}
+t[97173]={o="검은아귀 요새에서 검은아귀 의식 토템을 회수해야 합니다."}
+t[97174]={o="티리스팔 숲 반다리온 성채에 있는 다니타 모르와 대화해야 합니다."}
+t[97175]={o="오그리마에 가서 대사제 제이우스의 퇴마 향로를 가져와야 합니다. 퇴마 향로를 얻으려면 150골드를 기부해야 합니다."}
+t[97176]={o="퇴마 향로를 사용하여 테러데일에 있는 고통받는 영혼을 몰아내야 합니다. 테러데일 영혼 25명을 해치운 다음, 티리스팔 숲 반다리온 성채에 있는 다니타 모르에게 가야 합니다."}
+t[97177]={o="퇴마 향로를 티리스팔 숲 반다리온 성채에 있는 다니타 모르에게 반환해야 합니다."}
+t[97178]={o="힐스브래드 구릉지의 타렌 밀농장 마을에서 오트와 대화해야 합니다."}
+t[97179]={o="힐스브래드 구릉지에 있는 오트에게 룬무늬 옷감 40개와 아케이나이트 주괴 6개, 아서스의 눈물 10개, 스트라솔름 성수 물병 5개, 150골드를 가져가야 합니다."}
+t[97180]={o="아케이나이트 마갑을 반다리온 성채에 있는 다니타 모르에게 가져가 검사를 받아야 합니다."}
+t[97182]={o="말의 영혼에게 먹일 특별한 말 먹이를 얻어야 합니다. 동부 역병지대에 있는 나타노스 블라이트콜러에게 받을 수 있을지도 모릅니다. 페랄라스에 있는 혈투의 전장으로 가서 굽이나무 텐드리스를 무찔러야 합니다. 굽이나무 텐드리스를 무찌르고 고대 준마의 영혼이 풀려나면 특별한 말 먹이를 먹여 달래야 합니다. 마지막으로 고대 준마의 영혼에게 아케이나이트 마갑을 주고 축복을 내려주길 기도해야 합니다."}
+t[97183]={o="축복받은 아케이나이트 마갑을 티리스팔 숲 반다리온 성채에 있는 다니타 모르에게 가져가야 합니다."}
+t[97184]={o="아제로스 다이아몬드와 온전한 검은 다이아몬드를 티리스팔 숲 반다리온 성채에 있는 다니타 모르에게 가져가야 합니다."}
+t[97185]={o="스칼로맨스에 있는 대형 납골당 지하의 중심부로 가서 예언의 탐지기를 사용해야 합니다. 그러면 심판해야 할 영혼들이 나타납니다. 이 영혼들을 처치하면 죽음의 기사 다크리버가 나타날 것입니다. 다크리버를 물리치고 쓰러진 군마의 잃어버린 영혼을 되찾아야 합니다. 응보의 영혼과 축복받은 아케이나이트 마갑을 다크리버 군마의 영혼에게 전달해야 합니다."}
+t[97186]={o="동부 역병지대에 있는 나타노스 블라이트콜러를 위해 맛 좋은 만나빵 20개를 회수해야 합니다. 이 만나빵은 은빛 여명회가 유일한 공급원으로 알려져 있습니다. 또, 블라이트콜러에게 수고비로 50골드를 지급해야 합니다."}
+t[97188]={o="빈지 페더휘슬에게 초급 타기를 배워야 합니다."}
+t[97194]={o="킬다르에게 초급 타기를 배워야 합니다."}
+t[97196]={o="가시덩굴 구릉에서 혹한의 눈을 회수해야 합니다."}
+t[97197]={o="검은바위 나락에서 불의 땅의 파편을 회수해 멀고어에 있는 알라나 스톰워커에게 전달해야 합니다."}
+t[97198]={o="검은아귀 요새에서 검은아귀 의식 토템을 회수해야 합니다."}
+t[97200]={o="살티에게 초급 타기를 배워야 합니다."}
+t[97203]={o="벨마 워넘에게 초급 타기를 배워야 합니다."}
+t[97204]={o="카르 스톰싱어에게 초급 타기를 배워야 합니다."}
+t[97205]={o="겐 페어웨더를 통해 초급 타기를 배워야 합니다."}
+t[97220]={o="경비소 화물을 상업 지구 트리아스 치즈 상점에 있는 창고 입구로 가져가야 합니다."}
+t[97222]={o="경비소 화물을 트리아스의 상점 위층으로 옮긴 뒤, 문 바깥에 둬야 합니다."}
+t[97223]={o="붉은발톱랩터 어미의 알을 센진 마을에 있는 살티에게 가져가야 합니다."}
+t[97225]={o="메아리 섬에서 잊힌 로아 우상 8개를 모아 센진 마을에 있는 장로 가드린에게 가져가야 합니다."}
+t[97234]={o="포장된 읽을거리를 스톰윈드 도서관으로 가져가야 합니다."}
+t[97236]={o="기시이스의 송곳니를 알드랏실에서 거미 연구에 관심을 보일 만한 사람에게 가져가야 합니다."}
+t[97237]={o="도서관 어딘가에 있는 각 읽을거리를 찾은 뒤, 스톰윈드 공원에 있는 로이 르웰스에게 가야 합니다."}
+t[97242]={o="명예의 골짜기 물가에 자라는 부들과 창풀의 꺾꽂이를 채취한 후, 옐마크의 연금술용품점에 있는 코르겔드에게 가야 합니다."}
+t[97243]={o="희미한 불씨의 횃불을 강풍딸기 저지대 불꽃의 제단에 있는 올라리안 스위프트번에게 가져가야 합니다."}
+t[97244]={o="강풍딸기 저지대에서 하늘사제 팔라디엘을 처치하고 팔라디엘의 심장을 획득해야 합니다."}
+t[97245]={o="셴다르 고원에서 쿠라마의 거처를 찾은 후, 쿠라마의 영혼과 싸워 쓰러뜨려야 합니다. 승리한 후 쿠라마의 가면을 강풍딸기 저지대에 있는 올라리안 스위프트번에게 전달해야 합니다."}
+t[97246]={o="보르스탄의 아궁이로 가서 타토그가 미기의 도시락을 미기에게 직접 전해 달라고 했다고 보르스탄에게 말해야 합니다."}
+t[97249]={o="미기의 도시락을 그롬마쉬 요새 뒤편에 있는 미기에게 가져가야 합니다."}
+t[97250]={o="먼지진흙 습지대와 맞닿은 불모의 땅 국경을 침범한 얼라이언스 병사들을 처치한 후, 타우라조 야영지에 있는 그런트 로그마르에게 가야 합니다."}
+t[97253]={o="톱니항 남부의 해적 야영지 상부에서 복잡한 부품 한 줌 5개를 모은 후 톱니항에 있는 비운의 레닉스에게 가야 합니다."}
+t[97257]={o="올라리안이 공물의 화로에서 의식을 시작할 때까지 기다린 후, 올라리안의 지시를 따라야 합니다. 제한 시간이 만료되기 전에 영원의 불꽃을 발라나르로 전달해야 합니다."}
+t[97263]={o="잘못 놓인 엘드룬의 소포를 전달해야 합니다."}
+t[97264]={o="주위 지역에서 덩치 큰 톱니이빨곰 12마리를 제거한 후, 사르나 브라운혼에게 돌아가야 합니다."}
+t[97265]={o="잊혀진 땅의 살게론에서 여러 종류의 서릿발분노의 사티로스를 처치한 후, 그늘수렵 마을에 있는 아카라이에게 가야 합니다."}
+t[97275]={o="옐마크의 물약을 우트에게 건네야 합니다."}
+t[97277]={o="북서쪽 언덕에서 그룬드와 고즈윈의 야영지를 찾아야 합니다. 고즈윈의 정비사 일지를 회수하고 눈표범 배회자를 처치해야 합니다."}
+t[97279]={o="버려진 훈련용 무기 6개를 모은 후, 동굴 막사에 있는 크잔 손슬래시에게 가야 합니다."}
+t[97281]={o="희미한 폭풍 보주를 모래바람 협곡 근처에 있는 레즐락에게 가져가야 합니다."}
+t[97282]={o="충만한 천둥도마뱀 장기 5개를 모래바람 협곡 근처에 있는 레즐락에게 가져가야 합니다."}
+t[97284]={o="잊혀진 땅의 천둥도끼 요새에서 불타는 칼날단 오크를 처치한 후, 나이젤의 야영지에 있는 발라리엘 데몬슬레이어에게 가야 합니다."}
+t[97287]={o="달라란 근처에 있는 대마법사 모데라의 환영과 대화해야 합니다."}
+t[97288]={o="흉측한 머리를 언더시티에 있는 수석 연금술사 파라넬에게 전달해야 합니다."}
+t[97289]={o="남작의 머리카락을 언더시티에 있는 오스마르의 몸으로 가져가야 합니다."}
+t[97290]={o="알아낸 정보를 언더시티에 있는 수석 연금술사 파라넬에게 보고해야 합니다."}
+t[97291]={o="언더시티의 수석 연금술사 파라넬을 위해 상업 지구에 있는 타우니 그리제트에게서 유독한 해골갓을, 전문 약초채집사 근처에서 물집풀을, 도적 지구 독 상인에게서 괴로움의 정수를 입수해야 합니다."}
+t[97292]={o="수석 연금술사 파라넬이 말한 대로 오스마르의 몸 위 장치에 쉭쉭거리는 혈청을 주입해야 합니다."}
+t[973]={d="일크루드 마그스룰... 이 자에 대해서는 좀 알고 있지. 그는 잿빛 골짜기 남서부 지역에 있는 거대한 악의 장소인 불타버린 신전에 살고 있는 강력한 오크족 흑마법사라네.$b$b지금까지는 조금 성가신 존재에 지나지 않아서 별다른 조치를 취하지 않았는데, 이제 놈을 상대해야 할 시간이 온 것 같군.",o="마에스트라 주둔지에 있는 수호자 델그렌에게 일크루드 마그스룰의 마법책을 가져가야 합니다."}
+t[97319]={o="하이잘 산에서 사라진 사촌을 찾아야 합니다."}
+t[97326]={o="그롬마쉬 요새 뒤편에 있는 트라에게 매끈한 바위 8개를 가져가야 합니다."}
+t[97327]={o="아즈샤라 엘다라스 폐허에 있는 에칼을 위해 검은아귀 요새에 진입해 검은아귀 주머니 5개를 회수해야 합니다."}
+t[97328]={o="가시덤불 골짜기 줄쿤다의 폐허에서 도난당한 화물 8개를 회수한 후, 무법항에 있는 누군가에게 반환해야 합니다."}
+t[97329]={o="가시덤불 골짜기 줄쿤다의 폐허에 있는 트롤에게서 원시 열쇠를 입수한 뒤 지믹스 스퍼터스파크에게 가져가야 합니다."}
+t[97331]={o="지믹스 스퍼터스파크를 줄쿤다의 폐허 밖으로 호위한 뒤, 무법항에 있는 부두주임 로즈길에게 구출 성공 소식을 전해야 합니다."}
+t[97332]={o="두 번 재주문된 소포를 강물터 화약심지 항구에 있는 부두장 위즈버즈에게 가져가야 합니다."}
+t[97378]={o="거울비늘의 날개를 썬더 블러프에 있는 멜로르 스톤후프에게 가져가야 합니다."}
+t[97386]={o="그롬골 주둔지의 사령관 아그로고쉬를 위해 모쉬오그 오우거 소굴의 오우거를 처치해야 합니다."}
+t[974]={d="이곳의 온천은 참 수수께끼야. 도대체 열이 어디서 나오는 걸까?$B$B불기둥 마루에 가깝다는 점으로 미루어 보아 화산과 어떤 관련이 있는 게 아닐까... 화산의 온도를 잴 수 있는 온도계측장치를 만들었으니 당신이 가서 가장 뜨거운 곳을 찾게나. 온도는 섭씨도, 화씨도 아니라 크래클씨로 표시되지!$B$B자, 받게나. 불기둥 마루에서 뜨거운 열점을 찾을 때마다 온도를 재 주게.",o="운고로 분화구에 있는 크래클이 불기둥 마루에서 가장 뜨거운 자리를 찾도록 요청했습니다. 뜨거운 열점을 찾을 때마다 온도계측장치를 오른쪽 클릭해 온도를 재십시오. 가장 뜨거운 열점을 찾을 때까지 계속 재야 합니다."}
+t[97403]={o="여명의 설원 북부에서 갈퀴발톱 서리바람 키메라 15마리를 처치한 후, 릴란 하워드에게 가야 합니다."}
+t[97404]={o="늙은 톱니이빨곰 어미인 쿠로마와 카무로를 처치한 후, 둘의 머리를 사르나 브라운혼에게 가져가야 합니다."}
+t[97405]={o="크나즈 블런더플레임의 요청에 따라 모쉬오그 오우거 소굴에서 모쉬오그 마법사 3명, 모쉬오그 전사 3명, 모쉬오그 싸움꾼 3명, 모쉬오그 주술사 3명을 처치해야 합니다."}
+t[97411]={o="오그리마에 있는 모크바르에게 실리시드 독 견본 15개와 20골드를 성전사 팔보호구 1개와 함께 가져가야 합니다."}
+t[97420]={o="나즈페리티 호수에 있는 투자개발회사 작업장에서 석유 드럼통 4개를 입수한 후, 가시덤불 골짜기에 있는 크나즈 블런더플레임에게 가야 합니다."}
+t[97447]={o="여명의 설원 혈액 견본 15개와 20골드, 정령의 손목띠를 아이언포지에 있는 델리아나에게 가져가야 합니다."}
+t[97448]={o="아이언포지에 있는 델리아나에게 정령의 장식끈과 정령의 건틀릿을 가져가야 합니다."}
+t[97453]={o="그롬골 남쪽에서 식충 잡초 6마리를 처치하고 젬밀의 어머니에게 알려야 합니다."}
+t[97485]={o="약초채집사 니다에게서 약초 묶음을, 마법부여용품 상인 나타에게서 삼나무 가지 묶음을, 가죽세공용품 상인 마후에게서 힘줄 실타래를, 요리용품 상인 나알에게서 의식용 부싯돌과 불쏘시개를 구매해야 합니다. 재료를 조합한 후 수렵의 봉우리 가장자리에서 향을 흩뿌려야 합니다."}
+t[97490]={o="여명의 설원 남쪽 구릉지에서 거인 우박원한을 찾아낸 뒤, 그 몸에 자란 서리이끼를 채취해야 합니다."}
+t[975]={d="이 부적을 지금 자네에게 주기 전에 사용 방법을 먼저 알려 줘야겠지?$B$B이 부적을 가지고 다니면 자네의 사냥감들은 특별한 물건들을 떨어뜨릴 걸세. 부적이 없다면 상상도 못할 얘기지만 말이야.$B$B그 물건들의 이름은 에코라고 한다네. 만약 찾게 되면 이 마우아리를 찾아오게. 내 도와 줄 터이니...$B$B여기서 좀 기다리게. 내 부적을 만들어 주지.",o="행운의 부적을 얻기 위해 다시 한번 의술사 마우아리에게 말을 걸어야 합니다."}
+t[97530]={o="타나리스 스팀휘들 항구의 보안과장 빌지위즐을 위해 모래망치 오우거 주둔지 근처에서 잃어버린 유난히 반짝이는 팔찌를 회수해야 합니다."}
+t[97534]={o="사막 잔해 7개를 회수한 후, 가젯잔에 있는 쿠인에게 가야 합니다."}
+t[97536]={o="타나리스 사막에서 가젯잔과 다른 폐기물로부터 충분히 떨어진 지점에 방사성 폐기물 상자를 버린 후, 조르디 랩포지에게 가야 합니다."}
+t[97538]={o="땅거미 호수에서 땅거미풀 깍지 30개를 구해 썬더 블러프에 있는 타흐 윈터후프에게 가져가야 합니다."}
+t[97539]={o="아라시 고원 해머폴에 있는 의사 그레고리 빅터에게 외과용 거미줄 12개를 가져가야 합니다."}
+t[97540]={o="갈증을 해소한 투가를 아내 토르타에게 데려다줘야 합니다."}
+t[97558]={o="셸렌 로바트에게 그늘박쥐 날개막 8개, 암흑사냥개 가죽 6개, 썩은지느러미 멀록 가죽 3개를 가져가야 합니다."}
+t[97583]={o="영양가 높은 수액괴물 오물을 구입해 친구가 된 민감한 수액괴물에게 가져가야 합니다. 수액괴물이 지친 것 같으면 다시 춤을 춰 주의를 끌어야 합니다."}
+t[976]={d="Delgren has asked me to deliver messages and supplies to Sentinel Starbreeze in Auberdine, but I am loathe to leave on my own. Dangerous foes operate in the forest, and I do not wish to risk letting these supplies and information fall into the wrong hands.$b$bIf you and others could act as my guards, I could leave now. With your protection, I have no doubt that we can see these goods safely to Auberdine.",o="피로가 안전하게 잿빛 골짜기를 통과하도록 경호한 뒤 마에스트라 주둔지에 있는 수호자 델그렌과 대화하십시오."}
+t[97617]={o="연구되지 않은 유물 8개와 탐험가 연맹 채굴용 안전모, 온전한 곡괭이를 찾아서 모단 호수와 황야의 땅 경계에 있는 도르가론에게 가져가야 합니다."}
+t[97663]={o="먼지받이에 있는 오우거를 처치해 무스할레의 도난당한 보급품을 되찾고, 이를 사용해 주변 돌 각인의 탁본을 뜬 후 카르가스에 있는 무스할레에게 가야 합니다."}
+t[977]={d="움직이는 기계설인의 부품을 덮을 것들이 모두 있는데, 단 한 가지만 없지 뭐예요... 사실은 두 개요. 뿔 두 개!$B$B얼음엉겅퀴 설인은 암컷, 수컷 가릴 것 없이 큰 뿔을 갖고 있어요. 그놈들의 뿔이면 되겠는데... 여기서 남동쪽에 있는 동굴에서 살고 있으니 한번 가보세요. 엄청나게 많이 있으니까 그리 힘들지는 않을 거예요.$B$B제일 좋은 뿔을 가져다주세요. 부러지거나 망가진 뿔은 절대로 싫다고요!",o="눈망루 마을에 있는 우미 럼플스니커에게 온전한 설인 뿔 2개를 가져가야 합니다."}
+t[978]={d="동부 내륙지에 사는 올빼미야수의 깃털에는 마법의 흔적들이 엿보입니다. 올빼미야수는 선천적으로 마력을 타고난 것 같아요. 그러니까... 태어날 때부터 그러한 성질을 지니고 나왔다는 얘기예요.$B$B풍문에 의하면 여명의 설원에도 올빼미야수들이 많이 서식하고 있다는데, 거기 사는 놈들도 그런 힘이 있을지 궁금하네요. 그 해답을 찾도록 도와 주실 수 없을까요, $n? 여명의 설원으로 가서 땅에 떨어진 깃털을 모아 제게 가져다주세요.",o="여명의 설원에서 달빛 깃든 깃털을 10개 모아서 루테란 마을의 에릴라스 엠버스카이에게 가져와야 합니다."}
+t[97821]={o="황야의 땅에서 이 발견에 관심을 보일 만한 사람을 찾아야 합니다."}
+t[97883]={o="렌드 블랙핸드의 머리카락을 스톰윈드에 있는 상사 매팅리에게 가져가야 합니다."}
+t[97884]={o="강물터의 햇살숲으로 이동해 트레메인 가문의 대장기술 비법서를 회수해야 합니다."}
+t[97891]={o="제한 시간 안에 불안정한 물약을 연금술 실험실의 박사 마틴 펠벤에게 가져가야 합니다."}
+t[97894]={o="어둠의 해안 아우버다인에 있는 골볼트 스틸핸드를 찾아가야 합니다. 보르구스의 말에 따르면 스톰윈드 항구 최남단 부두에 아우버다인까지 데려다줄 배가 있다고 합니다."}
+t[97899]={o="오그리마에서 우트와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[979]={d="그래, 그래! 이전에 봤던 것처럼 이 깃털에는 어떤 마법이 걸려있는 듯하오... 그게 무엇인지는 잘 모르겠지만 당신이 계속해서 도와준다면 해답을 찾을 수 있을 거요.$B$B최근에 내 동료 하나가 올빼미야수 서식지를 관찰하러 여명의 설원으로 갔소이다. 그 친구를 찾아 뭘 알아냈는지 한번 알아보지 않겠소?",o="여명의 설원 동부에 있는 란샬라를 찾아야 합니다."}
+t[97900]={o="칼바위 언덕에서 드우크와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97901]={o="오그리마에서 자그와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97903]={o="칼바위 언덕에서 로울크와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97904]={o="센진 마을 근처에서 라우티키와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97905]={o="오그리마에서 잔디와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97906]={o="오그리마에서 카롤렉과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97907]={o="칼바위 언덕에서 크룬과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97908]={o="오그리마에서 투워드와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97914]={o="툰드리스의 편지를 스톰윈드에 있는 바로스 알렉스턴에게 전달해야 합니다. 툰드리스 말에 따르면 아우버다인에서 배를 타고 갈 수 있다고 합니다."}
+t[97915]={o="스톰윈드 근처 엘윈 숲에서 연금술사 말로리와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97916]={o="골드샤이어에서 대장장이 아르거스와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97917]={o="스톰윈드에서 베티 퀸과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97918]={o="스톰윈드에서 스프라이트 점프스프로켓과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97919]={o="골드샤이어에서 미셸 벨르와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97920]={o="골드샤이어 근처에서 리 브라운과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97921]={o="엘윈 숲에서 약초상 포메로이와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97922]={o="골드샤이어에서 아델레 필더와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97923]={o="스톰윈드에서 겔만 스톤핸드와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97924]={o="골드샤이어에서 헬렌 펠트스키너와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97925]={o="엘윈 숲의 동부 벌목지에서 엘드린과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97926]={o="알렉스턴의 답장을 어둠의 해안 아우버다인에 있는 툰드리스 윈드위버에게 전달해야 합니다."}
+t[97927]={o="썬더 블러프에서 크레이와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97928]={o="썬더 블러프에서 트라그 스톤후프와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97931]={o="블러드후프 마을에서 비라 영후프와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97932]={o="블러드후프 마을에서 우탄 스틸워터와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97933]={o="썬더 블러프에서 코민 윈터후프와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97934]={o="블러드후프 마을에서 초우 스트롱하이드와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97935]={o="썬더 블러프에서 브렉 스톤후프와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97936]={o="블러드후프 마을에서 욘 디프컷과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97938]={o="돌라나르에서 신드라 카인드위스퍼와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97939]={o="어둠의 해안의 아우버다인에서 엘리사 스틸핸드와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97940]={o="텔드랏실 신탁의 숲에 있는 알란나 레이븐아이와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97942]={o="돌라나르에서 비얀시와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97943]={o="다르나서스에서 아스타이아와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97944]={o="돌라나르에서 말로른 블레이드리프와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97946]={o="돌라나르에서 다르나서스로 가는 길에 있는 나디야 메인위버와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97948]={o="아우버다인에서 쿠르트람 스톤해머와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97949]={o="돌라나르에서 다르나서스로 가는 길에 있는 래드날 메인위버와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97950]={o="다르나서스에서 트리안나와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97951]={o="브릴에서 캐롤라이 아니즈와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97952]={o="언더시티에서 바실 프라이와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97953]={o="브릴에서 밴스 언더글룸과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97954]={o="언더시티에서 그레이엄 반 탈렌과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97955]={o="브릴에서 간호사 닐라와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97956]={o="브릴에서 클리데 켈렌과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97957]={o="브릴에서 파루자와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97958]={o="브릴에서 언더시티로 가는 길에 있는 셸렌 로바트와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97959]={o="언더시티에서 브롬 킬리안과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97960]={o="브릴에서 언더시티로 가는 길에 있는 랜드 로바트와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97961]={o="데스넬에서 브릴로 가는 길에 있는 보웬 브리스부아즈와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97963]={o="셴다르 마을에서 니아사 스위프트드래프트와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97964]={o="셴다르 마을에서 에디 스라이스포지드와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97965]={o="셴다르 마을에서 날레이아 태터멘드와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97967]={o="셴다르 마을에서 펜 페어웨더와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97968]={o="발라나르에서 시리엘 나이트레인과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97969]={o="셴다르 마을에서 인다리 썬심과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97970]={o="셴다르 마을에서 메사나 크레스트윈드와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97971]={o="셴다르 마을에서 멘달라스 태터멘드와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97972]={o="셴다르 마을에서 탈린 시머스레드와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97973]={o="셴다르 마을에서 탈린 시머스레드와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[97977]={o="나무옹이일족 토템 4개를 모아 타린드렐라에게 가져가야 합니다."}
+t[97979]={o="엘룬의 빛과 그림자 숨기를 시전해야 합니다."}
+t[97985]={o="버섯구름 봉우리에서 폭풍심장을 처치하고 그 심장을 입수해야 합니다."}
+t[97986]={o="동부 역병지대의 검은나무 호수 북서쪽에 있는 다른 은빛 여명회 야영지에 있는 의무병과 대화해야 합니다."}
+t[97987]={o="스톰윈드 공원에서 세라 위러웨이와 대화해야 합니다."}
+t[97988]={o="오그리마 지혜의 골짜기에서 코스윈 아세릴과 대화해야 합니다."}
+t[98]={d="스탈반 미스트맨틀은 타락한 삶을 살았소. 그자의 손에 선량한 사람들이 희생됐고, 그자가 수없이 많은 범죄를 저질렀다는 건 의심의 여지도 없지. 지금 이 미치광이가 다크샤이어를 위협하고 있지만 또 어떤 추악한 계획을 세우고 있는지는 아무도 모르오. $c. 마을 바로 북쪽에 있는 그의 오두막으로 가서 스탈반을 없애버리도록 하시오!$b$b그리고 임무를 완수한 후에는 에바 부인에게 가서 미스트맨틀 가문의 반지를 보여 주도록 하시오. 결국 그녀의 예지력 덕분에 이런 소름끼치는 사실을 밝혀낼 수 있었던 거니까 말이오. 그리고 그녀 덕분에 다크샤이어도 더 안전해졌소.",o="스탈반 미스트맨틀을 처치하고 에바 부인에게 미스트맨틀 가문의 반지를 보여 줘야 합니다."}
+t[980]={d="여기서 북쪽 멀리 여명의 설원이라는 곳에도 온천이 있다고 들었는데, 한가지 이상한 점은 그 근처 어디에도 화산이 없다는 거지. 꽤 재미있지 않나?$B$B더 자세히 알고 싶으면 여명의 설원으로 가서 내 친구와 얘기해 보게나. 도노바 스노우덴이라는 이름의 여자인데, 지금 그 온천 옆에서 지내고 있네.$B$B참, 온도를 재는 걸 도와줘서 고마웠수! 그럼, 또 보세!",o="여명의 설원으로 가서 도노바 스노우덴과 대화하십시오."}
+t[98013]={o="고대정령의 숲에 있는 아르발을 위해 폭풍비늘일족 미르미돈 12명과 폭풍비늘일족 여마법사 8명, 폭풍비늘일족 전사 6명을 처치해야 합니다."}
+t[98021]={o="서부 몰락지대 감시의 언덕에 있는 그라이언 스타우트맨틀에게 보고해야 합니다."}
+t[98024]={o="불모의 땅 크로스로드에 있는 톨크에게 보고해야 합니다."}
+t[98025]={o="올빼미 자이바넬을 찾아 처치하고 깃털을 획득해야 합니다. 이 검은 올빼미는 산기슭 근처 아메스아란 폐허 북쪽에서 마지막으로 목격됐습니다. 자이바넬을 처치한 후에는 아우버다인에 있는 파수꾼 글린다 날셰에게 보고해야 합니다."}
+t[98027]={o="초승달 목걸이를 아스트라나르에 있는 말리인에게 전달해야 합니다."}
+t[98028]={o="탁한 물구슬을 어둠의 해안 고대정령의 숲에 있는 오누에게 가져가야 합니다."}
+t[98042]={o="어둠의 해안 지배자의 무덤에서 황혼의망치단 신도나 황혼의망치단 암살단원에게서 유일무이한 눈을 입수한 후, 이를 받아 줄 사람을 아우버다인에서 찾아야 합니다."}
+t[98046]={o="소진된 그릇을 다르나서스 달의 신전에 있는 라리아에게 가져가야 합니다."}
+t[98059]={o="봉인된 중대 요청서를 힐스브래드 마을 회관 내부의 회계 책상에 놓아야 합니다."}
+t[98065]={o="달샘 잔해를 다르나서스 달의 신전에 있는 티란데 위스퍼윈드에게 가져가야 합니다."}
+t[98067]={o="다르나서스 달의 신전에 있는 파수꾼 달리아 선블레이드를 위해 세나리온 요새 지하 입구와 다르나서스 은행, 장인의 정원 여관, 도시 관문에 파수꾼 올빼미를 배치해야 합니다."}
+t[98069]={o="도난당한 높새바람 보급품 8개를 높새바람 봉우리에 있는 잔디아에게 가져가야 합니다."}
+t[98070]={o="회오리 하피 5명과 회오리일족 약탈자 하피 5명, 회오리일족 바람마녀 하피 5명을 처치해야 합니다."}
+t[98071]={o="폴루크 품종주 병을 힐스브래드 구릉지 남동쪽의 던 가록으로 전달하고, 수제 맥주 홉 자루를 가져와야 합니다."}
+t[98072]={o="온전한 진홍빛 비늘 8개를 모아 메네실 항구의 제임스 할로란에게 가져가야 합니다."}
+t[98093]={o="불모의 땅 남부에 있는 술하사가 안전하게 나무에서 내려올 수 있도록 주위에 있는 폭풍도마뱀 7마리와 긴발톱 빗송곳니하이에나 7마리를 처치해야 합니다."}
+t[98094]={o="고위집행관 다살리아의 최신 명령서를 타렌 밀농장 남쪽, 던 가록 바깥에 있는 죽음추적자 마소즈에게 전달해야 합니다."}
+t[98095]={o="죽음추적자 마소즈를 위해 힐스브래드 구릉지 곳곳의 산봉우리에 연금술사 약병 3개를 놓은 후, 죽음추적자 마소즈에게 가야 합니다."}
+t[98096]={o="켈다라 선블레이드의 행방에 관한 정보를 얻으려면 아즈샤라 탈렌디스 초소에 있는 사령관 트루송을 찾아가야 합니다."}
+t[981]={d="그대가 행한 모든 일을 칭송하건대 그대는 충분한 보상을 받아 마땅하오. 델그렌님께 돌아가 애스리쿠스 나라신을 그대 손으로 잠재운 것과 암흑이교도들이 공격을 받아 뿔뿔이 흩어진 사실을 전해주시기 바라오.",o="마에스트라 주둔지에 있는 수호자 델그렌과 대화하십시오."}
+t[98109]={o="노스데일 폐허 북서쪽, 쿠엘탈라스로 통하는 길에 있는 하이 엘프 아돈과 대화해야 합니다."}
+t[98155]={o="온전한 점박이하이에나 모피 5장을 크리스티 그랜트에게 가져가야 합니다."}
+t[98156]={o="온전한 모피 꾸러미를 킴블리 그랜트에게 가져가야 합니다."}
+t[98189]={o="메네실 조각상을 메네실 요새에 있는 경비대장 스타우트피스트에게 가져가야 합니다."}
+t[98190]={o="메네실 조각상을 스톰윈드 왕궁에 있는 대영주 볼바르 폴드라곤에게 가져가야 합니다."}
+t[98191]={o="메네실 조각상을 빛의 대성당에 있는 그레이슨 섀도브레이커 경에게 가져가야 합니다."}
+t[98192]={o="온전한 랩터 통가죽 8장을 담쟁이 마을에 있는 크라크에게 가져가야 합니다."}
+t[98197]={o="메네실 항구에서 카즈 모단 목재 6개와 카즈 모단 철 30개를 회수해 발스탁 아이언조에게 가져가야 합니다."}
+t[982]={d="여기서 북쪽으로, 어둠의 해안 근처에 난파선이 두 척 있소. 은빛 새벽호와 안개 장막호... 모두 얼마 전 아우버다인으로 들어가는 대해 위에서 몹쓸 멀록 녀석들과 충돌하였다오. 이제는 악마들의 전리품이 되어 바다 밑바닥에 가라앉았지.$B$B그날 밤, 두 배의 선장들은 모두 살아 나오지 못했소. 항해일지와 선장들의 소지품들도 금고에 든 채 가라앉아 있소. 당신이 가서 가져와 준다면... 아직 잔해 부근에 머무르고 있는 선원들에게 큰 위안이 될 거요.",o="아우버다인에 있는 골볼트 스틸핸드에게 은빛 새벽호의 금고와 안개 장막호의 금고를 가져가야 합니다. 모두 마을의 북쪽에 있는 난파선에서 찾을 수 있을 것입니다."}
+t[98203]={o="히리와타 서쪽 동굴에서 마른나무껍질 의술사 티이크를 처치하고 그 머리카락을 가져가야 합니다."}
+t[98205]={o="갓 부화한 화염 새끼용 8마리와 화염 새끼용 8마리를 처치해야 합니다."}
+t[98208]={o="노르델을 회수해 메네실 항구에 있는 사일레사 더스크위스퍼에게 가져가야 합니다."}
+t[98209]={o="노르델을 어둠의 해안 아우버다인에 있는 툰드리스 윈드위버에게 가져가야 합니다. 사일레사의 말에 따르면 메네실 항구에서 아우버다인으로 가는 배를 탈 수 있습니다."}
+t[98215]={o="떨어진 어두운 용비늘 20개를 드라짓 드립밸브에게 가져가야 합니다."}
+t[98216]={o="고아즈 수호병 주위에서 고아즈석을 사용하고 티탄의 쐐기돌을 발굴조사단장 웰가르에게 가져가야 합니다."}
+t[98219]={o="힐스브래드 구릉지 사우스쇼어에 있는 부관 파렌 오리넬과 대화해야 합니다."}
+t[98221]={o="메네실 요새의 경비대장 스타우트피스트를 위해 성난송곳니 야영지에서 공격 계획서 4부를 파괴해야 합니다."}
+t[98223]={o="너덜너덜한 마법책을 메네실 항구에 있는 경비대장 스타우트피스트에게 가져가야 합니다."}
+t[98230]={o="메네실 항구 동쪽 길가에서 호윈 카인드페더를 찾아야 합니다."}
+t[98231]={o="용꼬리 10개를 기직스 그림구르글에게 가져가야 합니다."}
+t[98233]={o="제임슨의 훈련용 검을 되찾아 경비병 제임슨에게 가져가야 합니다."}
+t[98240]={o="진홍빛 상자를 메네실 항구 동쪽 길가에 있는 호윈 카인드페더에게 가져가야 합니다."}
+t[98245]={o="호윈 카인드페더를 위해 칼날아귀 앞니 10개를 모아야 합니다."}
+t[98246]={o="호윈 카인드페더를 위해 온전한 칼날아귀 알 12개를 모아야 합니다."}
+t[98247]={o="화물 송장을 붉은마루 산맥 아제로스 상업 관리국 교역 중심지에 있는 인물에게 전달해야 합니다."}
+t[98248]={o="화물 송장을 불모의 땅 크로스로드 근처에 있는 듀로타 보급 및 병참국 교역 중심지에 있는 인물에게 전달해야 합니다."}
+t[98251]={o="검은뿔순록 6마리와 잿빛 골짜기곰 6마리를 처치한 후, 유성 호수 북서쪽에 있는 바주그 파이어퓨르에게 가야 합니다."}
+t[98252]={o="바주그의 킬로그의 눈을 잿빛 골짜기 대로까지 인도해야 합니다."}
+t[98282]={o="텔겐 바위굴에서 파열되지 않은 추적자 분비선을 입수해 메네실 항구의 케이틀린 그라스만에게 가져가야 합니다."}
+t[98283]={o="살육의 머리를 녹지대의 신록수호자 레시엘에게 가져가야 합니다."}
+t[98285]={o="그늘돌풍 숲에서 수상한 은둔자와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[98286]={o="셴다르 마을에서 나살란나 윈드싱어와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+t[98291]={o="호윈 카인드페더를 위해 용아귀 은거지에서 용아귀부족 재생자 8명, 용아귀부족 영혼술사 5명, 용아귀부족 침투요원 3명을 처치해야 합니다."}
+t[98293]={o="용아귀 은거지에서 용아귀 무장 30개를 모아 메네실 요새의 경비대장 스타우트피스트에게 가져가야 합니다."}
+t[98297]={o="호윈 카인드페더를 위해 용아귀 관문에서 제압된 용혈족을 처치해야 합니다."}
+t[98298]={o="늑대인간 토막 6개를 공동묘지에 있는 달라 돈위버에게 가져가야 합니다."}
+t[98299]={o="공동묘지에 있는 달라 돈위버를 위해 병든 피난민 5명과 초췌한 피난민 5명을 처치해야 합니다."}
+t[983]={d="이봐요! 내가 이번에 발명한 버즈박스라는 기계가 있는데, 그건 멀리 떨어진 이들과 얘기를 할 수 있게 해주는 장치죠. 레버가 달린 상자 같은 건데 혹시 본 적이 있을지도 모르겠군요. 이 장치의 유일한 문제점은 꾸준히 유지 보수를 해줘야 한다는 거예요.$B$B뭐, 세상에 모든 기계에 문제점이 한두 가지씩은 있겠지만 내가 아주 기발한 해결책을 찾았어요. 문제를 해결해 주는 부품을 가진 짐승 서식지 근처에 각 장치들을 설치하는 거였답니다.$B$B그런데 지금 버즈박스 827이 고장났어요. 아우버다인 남쪽, 아주 가까운 곳에 있죠. 그걸 고치려면 집게다리 6개가 필요해요. 내 부탁을 들어준다면 답례를 하죠.",o="집게다리 6개를 모아 버즈박스 827에 넣어야 합니다."}
+t[98300]={o="호윈의 서신을 아이언포지의 국왕 마그니 브론즈비어드에게 전달해야 합니다."}
+t[98310]={o="아도스, 모드르, 골름, 네루 주위에서 고아즈석을 사용한 후, 그렇게 획득한 심장들을 발굴조사단장 웰가르에게 가져가야 합니다."}
+t[98313]={o="웰가르의 유물 꾸러미를 아이언포지의 역사가 카르닉에게 가져가야 합니다."}
+t[98319]={o="산악경비대원 그레첸을 위해 은빛 동굴에서 산악경비대원 코넬리우스를 찾아야 합니다."}
+t[98321]={o="은빛 동굴에서 플린트파이어의 화물 8개를 모아 카라노스에 있는 토그너스 플린트파이어에게 가져가야 합니다."}
+t[98322]={o="카라노스 서쪽에 있는 산악경비대원 그레첸을 찾아가야 합니다."}
+t[98323]={o="산악경비대원 그레첸의 보고서를 카라노스에 있는 세니르 화이트비어드에게 전달해야 합니다."}
+t[98325]={o="카르가스 원정대에서 복무하려면 장군 고어투스와 대화해야 합니다."}
+t[98326]={o="서리울음을 처치하고 생선 자루를 회수해 브루날 마을의 그레타 간터에게 가져가야 합니다."}
+t[98340]={o="달의 숲의 나이트헤이븐에 있는 덴드리트 스타블레이즈와 대화해야 합니다."}
+t[98341]={o="달의 숲 남쪽에서 세일리난의 화신을 찾아 바람살이 표범의 본질에 관한 조언을 들어야 합니다."}
+t[98342]={o="스톰레이지 지하굴에서 송곳니의 성물과 발톱의 성물, 고요한 어둠의 성물을 회수한 후, 거대한 살쾡이의 혼에게 반환해야 합니다."}
+t[98362]={o="썬더 블러프로 돌아가 장로의 봉우리에 있는 투락 룬토템과 대화해야 합니다."}
+t[98386]={o="붉은마루 산맥 앨더의 제재소에서 현장감독 오슬로를 도와 거대한 타란툴라 12마리를 처치하고 타란툴라 알 6개를 파괴해야 합니다."}
+t[98387]={o="레이크샤이어에 있는 치안대장 매리스에게 도난당한 무기 8개와 검은바위 보급품 10개를 가져가야 합니다."}
+t[98389]={o="데스넬의 검은그물 거미굴에서 아라미스 해머핸드를 도와 거미줄에 감긴 희생자 6명을 구출해야 합니다."}
+t[98391]={o="다르나서스에서 수녀 아퀴네와 대화해야 합니다."}
+t[98392]={o="신탁의 숲에 있는 파수꾼 아리니아 클라우즈브레이크를 위해 증오비명의 아뮬렛과 바람의 여군주 게드레스의 아뮬렛, 마녀대모 아리사의 아뮬렛을 입수해야 합니다."}
+t[98393]={o="달의 숲의 나이트헤이븐에 있는 덴드리트 스타블레이즈와 대화해야 합니다."}
+t[98394]={o="달의 숲 남쪽에서 거대한 살쾡이의 혼을 찾아 표범의 본질에 관한 조언을 들어야 합니다."}
+t[98396]={o="스톰레이지 지하굴에서 송곳니의 성물과 발톱의 성물, 고요한 어둠의 성물을 회수한 후, 거대한 살쾡이의 혼에게 반환해야 합니다."}
+t[98397]={o="다르나서스로 돌아가 세나리온 자치령에 있는 마스렌길 베어워커와 대화해야 합니다."}
+t[98398]={o="주변에서 신탁의 나무껍질을 찾아 신탁을 받아야 합니다."}
+t[984]={d="우리 동료 중 일부가 텔드랏실의 오염된 펄볼그에게 잡혀 죽을 뻔 한 적이 있소. 그때부터 난 우리 종족이 더 이상 희생되거나 아니면 그보다 더 끔찍한 일이 발생하기 전에 이 사태를 막겠다고 맹세했소.$B$B이미 어둠의 해안에서 오염의 단서가 될만한 것을 몇 가지 발견했지만, 광범위한 징후는 아직 찾아내지 못했소. 펄볼그들에 대한 조사를 계속하는 게 좋을 것 같소. 놈들의 야영지를 정찰하다가 오염의 징후를 발견하게 되면 내게 좀 알려 주겠소?",o="어둠의 해안에서 오염된 펄볼그 야영지를 찾은 다음 아우버다인에 있는 테렌디스에게 돌아가십시오."}
+t[98403]={o="더럽혀진 나무그물 거미 8마리를 처치하고 사악한 제소르의 다 자란 지옥이끼를 돌라나르에 있는 탈론카이 스위프트루트에게 가져가야 합니다."}
+t[98404]={o="스톰레이지 지하굴에서 송곳니의 성물과 발톱의 성물, 고요한 어둠의 성물을 회수한 후, 세일리난의 화신에게 반환해야 합니다."}
+t[98405]={o="달의 숲 남쪽에서 거대한 살쾡이의 혼을 찾아 표범의 본질에 관한 조언을 들어야 합니다."}
+t[98407]={o="레이크샤이어 근처에 있는 부관 펠던을 위해 붉은마루 약탈자에게서 가시 박힌 목줄 5개를 모아야 합니다."}
+t[98417]={o="숲의 노래 서쪽에 있는 사티르나르 악마들 사이에서 마세라 어텀문의 남편 쿠로델의 흔적을 찾은 후, 마세라에게 가서 보고해야 합니다."}
+t[98418]={o="사비안 도적 5마리, 악마추종자 5마리, 배반자 5마리와 지옥소환사 5마리를 처치해야 합니다. 그 후 숲의 노래에 있는 마세라 어텀문에게 가야 합니다."}
+t[98423]={o="이해의 조약을 아이언포지에 있는 마그니 브론즈비어드에게 전달해야 합니다."}
+t[98424]={o="투자개발회사 광산에서 감독관 피즈스프로켓의 나머지 문서를 모아 블러드후프 마을 근처에 있는 모린 클라우드스토커에게 가져가야 합니다."}
+t[98427]={o="개벌꾼 열쇠를 블러드후프 마을 바깥에 있는 모린 클라우드스토커에게 가져가야 합니다."}
+t[98430]={o="페리스 스톰후프가 회색갈기일족 바위굴에서 탈출할 수 있도록 도운 후, 썬더 블러프로 가 케른 블러드후프에게 무사하다고 보고해야 합니다."}
+t[98435]={o="썬더혼의 보고서를 썬더 블러프의 대드루이드 하뮬 룬토템에게 가져가야 합니다."}
+t[98459]={o="톰의 선물을 저습지 메네실 항구에 있는 바트 타이드워터에게 전달해야 합니다."}
+t[98461]={o="호올리의 쪽지를 저습지 메네실 항구 근처에 있는 타렐 록위버에게 전달해야 합니다."}
+t[98462]={o="서리바람 키메라 털가죽 5개와 여명의 설원 올빼미 깃털 5개를 에비 휠브루에게 가져가야 합니다."}
+t[98463]={o="가시덤불 골짜기 무법항에 있는 뱃사공의 선술집에서 닉스락스 필라머그를 찾아가야 합니다."}
+t[98477]={o="불안정한 마법의 티끌 10개를 누아라 트레머후프에게 가져가야 합니다."}
+t[985]={d="그대의 정찰 실력은 충분히 입증되었소. 그렇다면 이제 적들에 맞서 싸우는 능력을 보여주는 건 어떻소? 정면 공격보다는 잠행과 침투가 더 적성에 맞을 수도 있지...$B$B임무를 맡을 자신이 있다면 현재 우리에게 가장 큰 위협이 되고 있는 아우버다인 남쪽 펄볼그 야영지로 가시오. 그곳에는 검은나무일족들이 있을 것이오. 검은나무일족 길잡이 8마리와 검은나무일족 풍수사 5마리를 처치한 다음 내게 돌아오시오.",o="검은나무일족 길잡이 8마리와 풍수사 5마리를 처치한 다음 아우버다인에 있는 테렌디스에게 돌아가십시오."}
+t[98512]={o="셴다르 고원에서 알아케스 암살자 10명을 처치해야 합니다."}
+t[98545]={o="봉인된 편지를 언더시티에 있는 글릭스 지직스에게 전달해야 합니다."}
+t[98574]={o="성스러운 쪽지를 읽어보고 앤빌마에 있는 브란스토크 칼더와 대화해야 합니다."}
+t[98581]={o="구시대의 룬을 읽고 앤빌마에 있는 테오 해머스톰과 대화해야 합니다."}
+t[986]={d="그대는 이미 내게 큰 도움을 주었소. 미안하지만 한 가지 부탁이 더 있는데... 그림클로와 그의 주인 볼코르를 좀 도와 주시겠소? 그 일을 하려면 그대에게 마법 망토가 필요하오. 볼코르를 찾아다니는 동안 어둠의 해안에 사는 짐승들에게 방해를 받지 않고 다닐 수 있도록...$B$B망토를 만들려면 달표범이나 덩치큰 달표범을 잡아 고급 달표범 모피 5필을 구해와야 하오. 여기서 남쪽에 있는 성난굽이 강 근처로 가거나 아니면 더 멀리 남쪽으로 잿빛 골짜기 근처에 가면 그 맹수들을 찾을 수 있을 거요.",o="고급 달표범 모피 5필을 찾아 아우버다인에 있는 테렌디스에게 가져가야 합니다."}
+t[98601]={o="축성된 두루마리를 읽고 데스넬 예배당에 있는 아라미스 해머핸드와 대화해야 합니다."}
+t[98731]={o="달의 숲 북서쪽에 사는 거대한 곰의 혼을 찾아가 드루이드라면 반드시 알아야 할 곰의 본성에 대해 배워야 합니다. 임무를 완수하면 달의 숲, 나이트헤이븐에 있는 덴드리트 스타블레이즈에게 돌아가십시오."}
+t[98738]={o="달의 숲 북서쪽에 사는 거대한 곰의 혼을 찾아가 드루이드라면 반드시 알아야 할 곰의 본성에 대해 배워야 합니다. 임무를 완수하면 달의 숲, 나이트헤이븐에 있는 덴드리트 스타블레이즈에게 돌아가십시오."}
+t[98739]={o="덴드리트와 대화해야 합니다."}
+t[98815]={o="메네실 항구의 무두장이 제임스 할로란에게 덤불 랩터 가죽 4개를 가져가야 합니다."}
+t[98823]={o="티탄의 유물을 멀고어 북서쪽의 하늘감시자 고원에 있는 멀른 어스퓨리에게 가져가야 합니다."}
+t[98824]={o="티탄의 유물을 아이언포지 탐험가의 전당에 있는 선임탐험가 마겔라스에게 가져가야 합니다."}
+t[98887]={o="전장 밖에 있는 호드 전쟁인도자에게 검은창 군도 명예 훈장 3개를 가져가야 합니다."}
+t[98889]={o="전장 밖에 있는 호드 전쟁인도자에게 검은창 군도 명예 훈장 3개를 가져가야 합니다."}
+t[98891]={o="전장 밖에 있는 호드 전쟁인도자에게 검은창 군도 명예 훈장 3개를 가져가야 합니다."}
+t[98893]={o="전장 밖에 있는 호드 전쟁인도자에게 검은창 군도 명예 훈장 3개를 가져가야 합니다."}
+t[98895]={o="전장 밖에 있는 얼라이언스 준장에게 검은창 군도 명예 훈장 3개를 가져가야 합니다."}
+t[98897]={o="전장 밖에 있는 얼라이언스 준장에게 검은창 군도 명예 훈장 3개를 가져가야 합니다."}
+t[98899]={o="전장 밖에 있는 얼라이언스 준장에게 검은창 군도 명예 훈장 3개를 가져가야 합니다."}
+t[98901]={o="전장 밖에 있는 얼라이언스 준장에게 검은창 군도 명예 훈장 3개를 가져가야 합니다."}
+t[98905]={o="검은창 군도 전장에서 승리하고 북부 전초기지에 있는 브렐린다 맥패리에게 보고해야 합니다."}
+t[98907]={o="검은창 군도 전장에서 승리하고 무역 해안에 있는 니주크 부프에게 보고해야 합니다."}
+t[99]={d="아루갈의 마법에 대한 흑막을 알아갈수록 그 불쌍한 바보가 경멸스럽군. 그자의 치료법이라는 것에 대한 조사가 거의 끝나 가고 있소.$b$b장작나무 마을에서 벌어지고 있는 이상한 일들의 원인이 된 마법만 밝혀내면 모든 걸 알 수 있을 것이오. 그곳 농부들은 낮 동안은 인간의 모습을 하고 있지만 해가 지면 달의분노일족 늑대인간으로 변한다오.$b$b아루갈이 주민들에게 채워 놓은 마법의 족쇄에서 힘을 뽑아내고자 하오. 마법걸린 장작나무 족쇄 6개를 내게 가져오시오.",o="공동묘지에 있는 달라 던위버에게 장작나무 족쇄 6개를 가져가야 합니다."}
+t[990]={d="반갑습니다. 레이네 울프러너님께서 잿빛 골짜기 내의 도시 아스트라나르에서 그대를 기다리고 계십니다. 그곳의 상황이 그대의 도움으로 조금은 나아졌으면 합니다.$B$B남쪽으로 길을 잘 따라가시면 문제없이 아스트라나르를 찾아갈 수 있을 것입니다.",o="잿빛 골짜기에 있는 레이네 울프러너를 찾아가야 합니다."}
+t[99046]={o="신탁의 숲으로 가는 길에서 파수꾼 에랄리야 리프섀도를 찾아봐야 합니다."}
+t[99047]={o="파수꾼 에랄리야 리프섀도를 위해 돌라나르에 있는 비얀시에게 도움을 청해야 합니다."}
+t[99048]={o="타이라가드 요새 북쪽에서 헤글란 셰이드아이를 찾아야 합니다."}
+t[99049]={o="헤글란 셰이드아이를 습격한 자들의 흔적을 찾아야 합니다."}
+t[99050]={o="돌라나르에 있는 비얀시를 위해 이슬 맺힌 덩굴손 잎 6개, 빈 약병, 맑은 샘물을 구해야 합니다."}
+t[99051]={o="나가 가시지느러미 9개를 모아야 합니다."}
+t[99052]={o="듀로타 북쪽 해안의 바다 거인을 처치하고, 이를 증명할 물건을 가져와야 합니다."}
+t[99053]={o="파수꾼 리네사 더스크블로섬이 바네실 지하굴에서 탈출하도록 도와주고, 돌라나르에 있는 파수꾼 키라 스타송에게 그녀가 무사하다고 전해야 합니다."}
+t[99073]={o="덩굴꽃물 연고를 신탁의 나무로 가는 길에 있는 파수꾼 에랄리야 리프섀도에게 가져가야 합니다."}
+t[99079]={o="블러드후프 마을 동쪽, 멀고어 경계 부근에서 성큼걸이 정찰병 말라 롱윈드를 찾아야 합니다."}
+t[99080]={o="갈라크 켄타우로스 6명과 갈라크일족 정찰꾼 4명을 처치하고, 약탈자 헤라크의 머리를 바인 블러드후프에게 가져가야 합니다."}
+t[99081]={o="성큼걸이 정찰병 말라의 보고서를 블러드후프 마을의 용사 와일드러너에게 가져가야 합니다."}
+t[99082]={o="썬더 블러프의 대부족장 케른 블러드후프를 알현해야 합니다."}
+t[991]={d="내 오랜 친구 한 명도 이곳 잿빛 골짜기에서 센티널을 돕고 있습니다. 그런데 그가 며칠째 돌아오지 않고 있답니다.$B$B이곳 주민들을 공격하는 펄볼그를 막을 수 있는 물건이 있는데, 그것은 지금은 죽고 없는 한 사악한 마법사가 만든 마법봉이랍니다. 그는 마법봉을 찾는 일에 앞장섰었답니다.$B$B이곳을 떠나기 전, 그는 마법봉을 사용하는데 꼭 필요한 보석을 찾아야 한다고 말했습니다.$B$B그리고 그 보석이 서쪽 산기슭에 있는 팔라딤 호수의 제단에 숨겨져 있을지도 모른다고 했다는군요. 그곳이 침략당하기 전부터 보석은 거기 있었다는군요.$B$B제발, 내 친구를 좀 찾아 주세요.",o="잿빛 골짜기에서 테로니스를 찾아야 합니다."}
+t[99101]={o="성큼걸이 정찰병 말라의 보고서를 바인 블러드후프에게 가져가야 합니다."}
+t[99108]={o="탕 스톤후프가 말한 대로 다른 플레이어와의 결투 또는 풋내기 전사와의 전투에서 3회 승리해야 합니다."}
+t[99123]={o="팔주가 콜카르 바윗골에서 탈출하도록 도운 후 센진 마을에 있는 장로 보르날에게 성공했다는 소식을 전해야 합니다."}
+t[99127]={o="수정 호수의 통발을 확인해야 합니다."}
+t[99128]={o="수정 호수에서 멀록 7마리와 멀록 길잡이 4마리를 죽인 후 제이슨 마더스에게 돌아가야 합니다."}
+t[99129]={o="말더듬이 레미와 제이슨의 멀록 문제에 대해 대화해야 합니다."}
+t[99130]={o="멀록 미끼로 쓸 동물 피의 약병 6개와 어스름풀 꽃잎 18개를 모은 후, 골드샤이어에 있는 말더듬이 레미에게 돌아가야 합니다."}
+t[99131]={o="제이슨 마더스에게 돌아가야 합니다."}
+t[99134]={o="집행관 자이건드를 위해 죽음경비병 5명을 징계해야 합니다."}
+t[99141]={o="집행관 자이건드를 위해 죽음경비병 딜링거, 죽음경비병 크리스토프, 고르도에게 보고서를 받아야 합니다."}
+t[99142]={o="초보연금술사 홀랜드에게 무덤풀 5개를 모아서 가져가야 합니다."}
+t[99143]={o="근처 멀록 야영지에서 반짝이는 잡동사니 6개를 모아야 합니다."}
+t[99144]={o="바레스 던스톤이 십자군 전초기지에서 탈출하도록 도운 후 브릴의 샤리 스틸웰에게 그가 무사하다고 보고해야 합니다."}
+t[99152]={o="파괴자 힐다를 위해 희미하게 빛나는 뼈 6개를 모아야 합니다."}
+t[99153]={o="에프람 바바로를 위해 어둠골짜기 지하에서 숨겨진 수정 조각을 찾아야 합니다."}
+t[99156]={o="죽음경비병 리니아에게 너덜토막의 심장을 가져가야 합니다."}
+t[99158]={o="안개소나무 은거처에 있는 신부 가빈에게 양초 상자를 가져가야 합니다."}
+t[99159]={o="땔감 14개를 모아야 합니다."}
+t[99160]={o="하급 얼음 정령 10마리를 처치해야 합니다."}
+t[99161]={o="아발라를 처치하고 핵을 회수해야 합니다."}
+t[99162]={o="숨진 산악경비대원들의 소총을 회수해야 합니다."}
+t[99187]={o="칼림도어의 검은아귀 요새로 가서 티르의 성물함을 되찾아야 합니다."}
+t[992]={d="가젯잔 수자원개발회사에 임시 후임측량사 자리가 비어 있는데 혹시 관심 있소?$B$B유목민들이 우리 우물을 몽땅 차지하는 바람에 새로운 수원을 찾아야만 살 판이오! 황량한 사막에도 물은 있지만, 머리를 잘 굴려야만 차지할 수 있지.$B$B이 탐사장치를 슬픈모래 감시탑 근처에 있는 물 웅덩이에 갖고 가서 물 견본을 받아 오시오. 아마 그 주변에 가면 트롤들이 있을 거요. 다 끝나거든 추출한 탐사장치를 내게 가져오시오!",o="슬픈모래 감시탑의 물 웅덩이 부근에서 추출 전의 탐사장치를 사용하십시오. 다 채웠으면 가젯잔에 있는 선임측량사 피즐도저에게 추출한 탐사장치를 가져가야 합니다."}
+t[99203]={o="겐 페어웨더에게 수습 타기를 배워야 합니다."}
+t[99206]={o="랜들 헌터에게 수습 타기를 배워야 합니다."}
+t[99207]={o="빈지 페더휘슬에게 수습 타기를 배워야 합니다."}
+t[99208]={o="벨마 워넘에게 수습 타기를 배워야 합니다."}
+t[99209]={o="울담 아이언혼에게 수습 타기를 배워야 합니다."}
+t[99211]={o="멋진 탈것으로 삼을 철갑 언데드 전투마를 살펴봐야 합니다."}
+t[99212]={o="멋진 탈것으로 삼을 개량형 기계타조를 살펴봐야 합니다."}
+t[99213]={o="멋진 탈것으로 삼을 철갑 말을 살펴봐야 합니다."}
+t[99216]={o="멋진 탈것으로 삼을 철갑 타조를 살펴봐야 합니다."}
+t[99257]={o="노쇠한 수정탑 수호자를 처치하고 고갈된 수정 심장을 셴드랄라스 사원 안에 있는 역사가 비락사스에게 가져가야 합니다."}
+t[99258]={o="고갈된 수정 심장을 불안정한 마나 균열에 던진 후, 성공 여부를 입증할 증거를 가지고 셴드랄라스 사원 안에 있는 역사가 비락사스에게 가야 합니다."}
+t[99260]={o="발라나르에 있는 엘라드린 에벤게일과 대화해야 합니다."}
+t[993]={d="망토가 완성됐소. 이제 볼코르를 찾으러 떠날 때가 왔소. 부디 너무 늦지 않았기를 바랄 뿐이라오.$B$B망토의 마법은 5분 정도로 오래가지 않는다오. 그러니 신중하게 사용하도록 하시오. 내 생각엔 그림클로를 찾은 후에 사용하는 게 좋을 것 같소만...$B$B그림클로가 말한 게 사실이라면 여기서 남쪽에 있는 동굴에 가면 볼코르를 찾을 수 있을 거요. 그림클로가 길가에서 그대를 기다리고 있을 거요. 그를 만나면 손을 흔들어 신호를 보내시오. 그러면 볼코르가 있는 방향을 알 수 있을 것이오.",o="어둠의 해안에 있는 볼코르를 찾아서 마법 달표범 망토를 주어야 합니다."}
+t[994]={d="그래요, 그렇게 합시다. 일단 준비가 되는 대로 즉시 이곳을 빠져나간 다음, 적진을 뚫고 그림클로가 기다리고 있는 길까지 가는 거요. 그곳에 이르면 각자 가도록 합시다.$B$B테렌디스님께서 그대의 얘기를 듣고 싶어할 테니 이곳을 빠져나간 다음 아우버다인으로 곧장 가도록 하시오.",o="길에 이를 때까지 볼코르를 보호한 다음 아우버다인에 있는 테렌디스와 대화하십시오."}
+t[99411]={o="멀고어의 블러드후프 마을에 있는 아합 윗후프가 광포한 카일에게 먹이를 주라고 부탁했습니다. 카일에게 연한 타조 고기를 준 후 아합 윗후프에게 돌아가야 합니다."}
+t[99435]={o="레지널드 윈저를 따라 스톰윈드를 통과해 왕궁으로 가야 합니다. 윈저를 보호하십시오! 레지널드 윈저와 다시 연락해야 할 일이 생기면 수습기사 로우와 대화해야 합니다."}
+t[995]={d="좋소, 그럼 여기서 몰래 빠져나갑시다. 준비가 되면 바로 출발합시다.$B$B탈출한 후에는 아우버다인으로 돌아가 테렌디스님을 만나야 한다는 걸 명심하시오. 나는 따로 그곳으로 가겠소. 아마 당신보다는 빨리 도착할 것이오.",o="펄볼그 동굴을 탈출한 다음 아우버다인에 있는 테렌디스를 만나십시오."}
+t[99670]={o="평온의 요람에 있는 제레만에게 돌아가야 합니다."}
+t[997]={d="남쪽으로 가는 길이신가요? 알아메스 호수로요? 그렇다면 그대에게 부탁할 일이 있는데...$B$B우리 동료인 데날란이 그 호수의 동쪽 가장자리 부근에 야영지를 설치하고 텔드랏실의 식물 생태를 연구하고 있어요. 그는 다르나서스에서 가져온 귀한 흙 한 꾸러미를 보내 달라고 요청했는데 물건이 최근에야 이곳 돌라나르에 도착해서 많이 늦어지고 말았죠.$B$B이 꾸러미를 그에게 좀 가져다주시겠어요?",o="알아메스 호수에 있는 데날란에게 귀한 흙을 가져가야 합니다."}
+end)()
+D.loc = D.loc or {}
+if W["koKR"] then D.loc["koKR"] = D.loc["koKR"] or {}; D.loc["koKR"]["quest"] = D.loc["koKR"]["quest"] or {} end
+;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["quest"]
+t[1]="The \"Chow\" Quest (123)aa"
+t[10]="슈섕크 탈출"
+t[100]="물의 부름"
+t[1000]="새로운 미개척지"
+t[1001]="버즈박스 411"
+t[1002]="버즈박스 323"
+t[1003]="버즈박스 525"
+t[1004]="새로운 미개척지"
+t[1005]="What Lurks Beyond"
+t[1006]="What Lies Beyond"
+t[1007]="고대 조각상"
+t[1008]="조람 해안"
+t[1009]="루젤"
+t[101]="시련의 토템"
+t[1010]="배스랜초"
+t[1011]="포세이큰의 역병"
+t[1012]="미쳐버린 드루이드"
+t[1013]="우르의 책"
+t[1014]="아루갈의 최후"
+t[1015]="새로운 미개척지"
+t[1016]="정령의 족쇄"
+t[1017]="물의 정령 배후의 마법사"
+t[1018]="새로운 미개척지"
+t[1019]="새로운 미개척지"
+t[102]="서부 몰락지대 순찰"
+t[1020]="오렌딜의 치료제"
+t[1021]="사악한 사티로스와 위험에 처한 드리아드"
+t[1022]="울부짖는 골짜기"
+t[1023]="레이네의 정화"
+t[1024]="레이네의 정화"
+t[1025]="공격적 방어"
+t[1026]="레이네의 정화"
+t[1027]="레이네의 정화"
+t[1028]="레이네의 정화"
+t[1029]="레이네의 정화"
+t[103]="불꽃을 지키는 자"
+t[1030]="레이네의 정화"
+t[1031]="세나리우스의 가지"
+t[1032]="사티로스 처치"
+t[1033]="엘룬의 눈물"
+t[1034]="별가루의 폐허"
+t[1035]="유성 호수"
+t[1036]="붉은해적단과의 만남"
+t[1037]="벨린데 스타송"
+t[1038]="벨린데의 영향"
+t[1039]="불모의 땅 항구"
+t[104]="해안의 위협"
+t[1040]="무법항으로의 여정"
+t[1041]="행상길"
+t[1042]="카레빈 일가"
+t[1043]="엘룬의 낫"
+t[1044]="해결된 의문"
+t[1045]="레이네의 정화"
+t[1046]="레이네의 정화"
+t[1047]="새로운 미개척지"
+t[1048]="붉은십자군 수도원으로"
+t[1049]="타락의 개요"
+t[105]="리치의 최후"
+t[1050]="티탄 신화"
+t[1051]="보렐의 복수"
+t[1052]="붉은십자군의 길"
+t[1053]="빛의 이름으로!"
+t[1054]="위협 제거"
+t[1055]="레이네의 정화"
+t[1056]="돌발톱 봉우리로의 여정"
+t[1057]="잿더미 계곡 복원"
+t[1058]="진질의 숲의 마법"
+t[1059]="잿더미 계곡 복원"
+t[106]="젊은 연인들"
+t[1060]="진질에게 보내는 편지"
+t[1061]="돌발톱 산맥의 정령"
+t[1062]="고블린 침략자"
+t[1063]="원로 마가타"
+t[1064]="포세이큰의 원조"
+t[1065]="타렌 밀농장으로의 모험"
+t[1066]="순결한 피"
+t[1067]="썬더 블러프로의 귀환"
+t[1068]="벌목기"
+t[1069]="동굴이끼거미알"
+t[107]="윌리엄에게 보내는 쪽지"
+t[1070]="돌발톱 산맥에서의 임무"
+t[1071]="노움의 부탁"
+t[1072]="오랜 동료"
+t[1073]="어리석음 + 화학 물질 = 재미"
+t[1074]="어리석음 + 화학 물질 = 재미"
+t[1075]="마우렌의 두루마리"
+t[1076]="서부 몰락지대의 악령"
+t[1077]="각심을 위한 특별한 선물"
+t[1078]="마우렌 돕기"
+t[1079]="비밀 작전 - 1단계"
+t[108]="<TXT> Mystery Reward"
+t[1080]="비밀 작전 - 2단계"
+t[1081]="티란데의 환대"
+t[1082]="파수꾼 테니실"
+t[1083]="분노한 정령들"
+t[1084]="상처 입은 고대정령"
+t[1085]="돌발톱 산맥에서의 임무"
+t[1086]="비행장"
+t[1087]="세나리우스의 유산"
+t[1088]="오르다누스"
+t[1089]="갈퀴발톱굴"
+t[109]="그라이언 스타우트맨틀에게 보고"
+t[1090]="게렌조의 지시"
+t[1091]="캘라를 위한 새로운 정보"
+t[1092]="게렌조의 지시"
+t[1093]="슈퍼 절단기 6000"
+t[1094]="또 다른 지시 사항"
+t[1095]="추가 지령"
+t[1096]="게렌조 렌치휘슬"
+t[1097]="엘모어의 임무"
+t[1098]="그림자송곳니 성채의 죽음추적자"
+t[1099]="Goblins Win!"
+t[11]="갈퀴발 놀 현상금"
+t[110]="곤충 기관 분석"
+t[1100]="론브로우의 일지"
+t[1101]="가시덩굴 우리의 대모"
+t[1102]="운명의 복수"
+t[1103]="물의 부름"
+t[1104]="소금기 있는 전갈 독"
+t[1105]="단단한 등껍질"
+t[1106]="망명자 마르텍"
+t[1107]="딱딱한 꼬리지느러미"
+t[1108]="인듀리움 광석"
+t[1109]="조분석을 나에게!"
+t[111]="할머니와 대화"
+t[1110]="로켓 자동차 부품"
+t[1111]="부두주임 디지위그"
+t[1112]="크레이블의 부품"
+t[1113]="열정의 증거"
+t[1114]="노움에게 배달"
+t[1115]="소문을 퍼뜨리는 자"
+t[1116]="습지의 꿈가루"
+t[1117]="크레이블을 위한 소문"
+t[1118]="무법항으로의 귀환"
+t[1119]="잔질의 혼합물과 멍텅구리 스타우트 맥주"
+t[112]="해초 수집"
+t[1120]="노움 취하게 하기"
+t[1121]="고블린 취하게 하기"
+t[1122]="피즐버브에게 돌아가기"
+t[1123]="라빈 사투르나"
+t[1124]="황무지"
+t[1125]="마파람의 영혼"
+t[1126]="탑 속 소굴"
+t[1127]="멍텅구리 스타우트 맥주"
+t[113]="곤충 기관 분석"
+t[1130]="멜로르의 전갈"
+t[1131]="무쇠이빨 하이에나"
+t[1132]="피오라 롱이어즈"
+t[1133]="아스트라나르로의 여정"
+t[1134]="돌발톱 산맥의 사자날개"
+t[1135]="마루둥지 와이번의 독"
+t[1136]="서리갈기 설인"
+t[1137]="피즐에게 전할 소식"
+t[1138]="바다의 열매"
+t[1139]="잃어버린 결의의 서판"
+t[114]="탈출"
+t[1140]="알살락스의 탑"
+t[1141]="블럼프가의 낚싯대"
+t[1142]="꺼져가는 생명의 불씨"
+t[1143]="알살락스의 탑"
+t[1144]="수입업자 윌릭스"
+t[1145]="곤충 떼의 위협"
+t[1146]="곤충 떼의 위협"
+t[1147]="곤충 떼의 위협"
+t[1148]="실리시드 등껍질"
+t[1149]="믿음의 시험"
+t[115]="어둠의 마법"
+t[1150]="인내의 시험"
+t[1151]="용기의 시험"
+t[1152]="지혜의 시험"
+t[1153]="새로운 광석 견본"
+t[1154]="지혜의 시험"
+t[1155]="<NYI> <TXT> bug crystal side quest"
+t[1156]="<NYI> <TXT> speak to alchemist pestlezugg"
+t[1157]="<NYI> <TXT> pestlezugg needs items"
+t[1158]="<NYI> <TXT> speak to rabine saturna"
+t[1159]="지혜의 시험"
+t[116]="떨어져 가는 술"
+t[1160]="지혜의 시험"
+t[1161]="<NYI> <TXT> gossip shade of ambermoon"
+t[1162]="<NYI> <TXT> speak to hamuul runetotem"
+t[1163]="<NYI> <TXT> speak to tyrande whisperwind"
+t[1164]="지나비의 복수"
+t[1166]="대군주 모크모로크의 근심"
+t[1167]="알살락스의 탑"
+t[1168]="검은용군단"
+t[1169]="근원 추적"
+t[117]="썬더브루 맥주"
+t[1170]="오닉시아 일당"
+t[1171]="오닉시아 일당"
+t[1172]="오닉시아 일당"
+t[1173]="대군주 모크모로크에게 도전"
+t[1174]="Gnomes Win!"
+t[1175]="경주 중의 충돌"
+t[1176]="하중 줄이기"
+t[1177]="배고픈 오우거"
+t[1178]="고블린 후원"
+t[1179]="브라스볼츠 형제"
+t[118]="편자의 가격"
+t[1180]="고블린 후원"
+t[1181]="고블린 후원"
+t[1182]="고블린 후원"
+t[1183]="고블린 후원"
+t[1184]="실리시드 등껍질"
+t[1185]="껍질 속에 담긴 비밀"
+t[1186]="18번째 조종사"
+t[1187]="래저릭의 호기"
+t[1188]="안전 제일"
+t[1189]="안전 제일"
+t[119]="베르너에게 돌아가기"
+t[1190]="속도 유지"
+t[1191]="자멕의 교란"
+t[1192]="인듀리움 광석"
+t[1193]="부서진 함정"
+t[1194]="리즐의 설계도"
+t[1195]="신성한 불꽃"
+t[1196]="신성한 불꽃"
+t[1197]="신성한 불꽃"
+t[1198]="타엘리드 찾기"
+t[1199]="황혼의망치단의 몰락"
+t[12]="백성의 민병대"
+t[120]="스톰윈드로의 전갈"
+t[1200]="검은심연의 음모"
+t[1201]="테라모어 첩보원"
+t[1202]="테라모어 부두"
+t[1203]="자를의 검"
+t[1204]="진흙바위거북 수프와 벌레"
+t[1205]="붉은눈늪지악어"
+t[1206]="자를의 부탁"
+t[121]="스톰윈드로의 전갈"
+t[1218]="독특한 양념"
+t[1219]="오크 보고서"
+t[122]="얇은 새끼용 비늘"
+t[1220]="사령관 바임스"
+t[1221]="청엽수 줄기"
+t[1222]="말썽꾼의 탈출"
+t[123]="징세관"
+t[1238]="사라진 보고서"
+t[1239]="무서운 가면"
+t[124]="놀의 울음소리"
+t[1240]="트롤 의술사"
+t[1241]="실종된 사신"
+t[1242]="실종된 사신"
+t[1243]="실종된 사신"
+t[1244]="실종된 사신"
+t[1245]="실종된 사신"
+t[1246]="실종된 사신"
+t[1247]="실종된 사신"
+t[1248]="실종된 사신"
+t[1249]="실종된 사신"
+t[125]="잃어버린 연장통"
+t[1250]="실종된 사신"
+t[1251]="검은 방패"
+t[1252]="부관 파발 리테"
+t[1253]="검은 방패"
+t[1258]="... 그리고 벌레"
+t[1259]="부관 파발 리테"
+t[126]="언덕에서 들려 오는 울음소리"
+t[1260]="모건 스턴"
+t[1261]="말하는 마그"
+t[1262]="조르에게 보고하기"
+t[1263]="The Burning Inn <CHANGE TO GOSSIP>"
+t[1264]="실종된 사신"
+t[1265]="실종된 사신"
+t[1266]="실종된 사신"
+t[1267]="실종된 사신"
+t[1268]="수상한 발굽 자국"
+t[1269]="부관 파발 리테"
+t[127]="물고기 매매"
+t[1270]="말썽꾼의 탈출"
+t[1271]="고독한 은둔자 선술집에서의 잔치"
+t[1273]="리테 심문"
+t[1274]="실종된 사신"
+t[1275]="타락에 대한 연구"
+t[1276]="검은 방패"
+t[1277]="<nyi> <TXT> The Centaur Hoofprints"
+t[1278]="<nyi> <TXT> The Grim Totem Clan"
+t[1279]="<nyi> <TXT>The Centaur Hoofprints"
+t[128]="검은바위부족 현상금"
+t[1280]="<nyi> <TXT>The Centaur Hoofprints"
+t[1281]="Jim's Song <CHANGE TO GOSSIP>"
+t[1282]="유쾌한 짐이라 불리는 사나이"
+t[1283]="Fire at the Shady Rest <CHANGE TO GOSSIP>"
+t[1284]="수상한 발굽 자국"
+t[1285]="대린의 부하"
+t[1286]="탈영병"
+t[1287]="탈영병"
+t[1288]="Vimes's Report"
+t[1289]="Vimes's Report"
+t[129]="공짜 점심"
+t[1293]="<nyi> <TXT> Centaur Hoofprints"
+t[1294]="<nyi> <TXT>Centaur Sympathies"
+t[1295]="<nyi> <TXT> Course of Action"
+t[1296]="<nyi> <TXT> Course of Action"
+t[1297]="<nyi> <TXT> Course of Action"
+t[1299]="<nyi> <TXT> Thrall's Dirty Work"
+t[13]="백성의 민병대"
+t[130]="약초채집가 방문"
+t[1300]="<nyi> <TXT> Lorn Grim Totem"
+t[1301]="제임스 하이얄"
+t[1302]="제임스 하이얄"
+t[131]="나팔수선화 배달"
+t[1318]="고르독 일 마무리"
+t[1319]="검은 방패"
+t[132]="데피아즈단"
+t[1320]="검은 방패"
+t[1321]="검은 방패"
+t[1322]="검은 방패"
+t[1323]="검은 방패"
+t[1324]="실종된 사신"
+t[133]="구울 허수아비"
+t[1338]="스톰파이크의 주문서"
+t[1339]="산악경비대 스톰파이크의 임무"
+t[134]="오우거 도적 떼"
+t[135]="데피아즈단"
+t[1358]="헬브림에게 가져갈 견본"
+t[1359]="진게의 소포"
+t[136]="샌더 선장의 숨겨진 보물"
+t[1360]="보물 찾기"
+t[1361]="렉타르 데스게이트"
+t[1362]="잊혀진 땅의 콜카르"
+t[1363]="마젠의 부탁"
+t[1364]="마젠의 부탁"
+t[1365]="칸 데즈헤파"
+t[1366]="켄타우로스 현상금"
+t[1367]="마그람 동맹"
+t[1368]="겔키스 동맹"
+t[1369]="눈물의 파편"
+t[137]="<NYI> <TXT> Stormwind Commendation"
+t[1370]="보급품 훔치기"
+t[1371]="와루그의 물건"
+t[1372]="진실의 물약"
+t[1373]="온게쿠"
+t[1374]="칸 젠"
+t[1375]="칸 샤카"
+t[138]="샌더 선장의 숨겨진 보물"
+t[1380]="칸 흐라사"
+t[1381]="칸 흐라사"
+t[1382]="이상한 동맹"
+t[1383]="진실의 물약"
+t[1384]="콜카르 습격"
+t[1385]="야비한 정책"
+t[1386]="콜카르 공격"
+t[1387]="켄타우로스 현상금"
+t[1388]="진실의 물약"
+t[1389]="드레니시스트 수정"
+t[139]="샌더 선장의 숨겨진 보물"
+t[1390]="Oops, We Killed Them Again."
+t[1391]="진실의 물약"
+t[1392]="곤봉잡이 노보루"
+t[1393]="갈렌 구출"
+t[1394]="최후의 시험"
+t[1395]="네더가드 요새 보급품"
+t[1396]="야생 짐승의 공격"
+t[1398]="유목"
+t[14]="백성의 민병대"
+t[140]="샌더 선장의 숨겨진 보물"
+t[141]="데피아즈단"
+t[1418]="니카 블러드스카"
+t[1419]="도둑 코요테"
+t[142]="데피아즈단"
+t[1420]="헬그럼에게 보고"
+t[1421]="사라진 짐마차"
+t[1422]="바다의 위협"
+t[1423]="잃어버린 보급품"
+t[1424]="눈물의 연못"
+t[1425]="첫 화물 전달"
+t[1426]="바다의 위협"
+t[1427]="바다의 위협"
+t[1428]="계속되는 위협"
+t[1429]="추방된 아탈라이 트롤"
+t[143]="서부 몰락지대로의 전갈"
+t[1430]="신선한 고기"
+t[1431]="동맹 관계"
+t[1432]="동맹 관계"
+t[1433]="동맹 관계"
+t[1434]="사티로스의 출몰"
+t[1435]="불타는 영혼"
+t[1436]="동맹 관계"
+t[1437]="발라리엘의 수색"
+t[1438]="발라리엘의 수색"
+t[1439]="티라니스 수색"
+t[144]="서부 몰락지대로의 전갈"
+t[1440]="발라리엘에게 돌아가기"
+t[1441]="<UNUSED>"
+t[1442]="코르석을 찾아서"
+t[1444]="펠제룰에게 돌아가기"
+t[1445]="아탈학카르 신전"
+t[1446]="예언자 잠말란"
+t[1447]="실종된 사신"
+t[1448]="신전을 찾아서"
+t[1449]="동부 내륙지로"
+t[145]="다크샤이어로의 전갈"
+t[1450]="그리핀 조련사 탈론액스"
+t[1451]="랩소디 신디거"
+t[1452]="랩소디의 칼림도어 칵테일"
+t[1453]="잊혀진 땅에서의 회수 임무"
+t[1454]="카니톨 난파선"
+t[1455]="카니톨 난파선"
+t[1456]="카니톨 난파선"
+t[1457]="카니톨 난파선"
+t[1458]="회수전문회사를 위한 재료"
+t[1459]="회수전문회사를 위한 재료"
+t[146]="다크샤이어로의 전갈"
+t[1460]="<UNUSED>"
+t[1461]="<UNUSED>"
+t[1462]="대지의 정기"
+t[1463]="대지의 정기"
+t[1464]="불의 정기"
+t[1465]="발라리엘의 수색"
+t[1466]="회수전문회사를 위한 재료"
+t[1467]="회수전문회사를 위한 재료"
+t[1468]="어린이 주간"
+t[1469]="랩소디의 이야기"
+t[147]="징세관 수사"
+t[1470]="저 너머의 세계"
+t[1471]="결속"
+t[1472]="영혼에 굶주린 자"
+t[1473]="공허의 피조물"
+t[1474]="결속"
+t[1475]="아탈학카르 신전으로"
+t[1476]="선한 자의 유품"
+t[1477]="중요한 보급품"
+t[1478]="할가르의 부름"
+t[1479]="영원의 줄기"
+t[148]="다크샤이어로부터의 보급품"
+t[1480]="타락자"
+t[1481]="타락자"
+t[1482]="타락자"
+t[1483]="지즈 피직스"
+t[1484]="타락자"
+t[1485]="악마의 하수인"
+t[1486]="돌연변이 통가죽"
+t[1487]="돌연변이 짐승 섬멸"
+t[1488]="타락자"
+t[1489]="하뮬 룬토템"
+t[149]="유령의 머리 가닥"
+t[1490]="나라 와일드메인"
+t[1491]="영리해지는 음료"
+t[1492]="부두주임 디지위그"
+t[1498]="수호자의 길"
+t[1499]="악마의 하수인"
+t[15]="메아리 광산 조사"
+t[150]="침입자 멀록"
+t[1500]="Waking Naralex"
+t[1501]="공허의 존재"
+t[1502]="툰그림 파이어게이즈"
+t[1503]="단조된 강철"
+t[1504]="결속"
+t[1505]="노련한 우제크"
+t[1506]="간룰의 소환"
+t[1507]="영혼을 삼키는 존재"
+t[1508]="눈 먼 카줄"
+t[1509]="도그란의 소식"
+t[151]="늙은말 블랑쉬"
+t[1510]="도그란의 소식"
+t[1511]="켄지글라의 술"
+t[1512]="사랑의 선물"
+t[1513]="결속"
+t[1514]="오염된 바람꽃"
+t[1515]="포로가 된 도그란"
+t[1516]="대지의 부름"
+t[1517]="대지의 부름"
+t[1518]="대지의 부름"
+t[1519]="대지의 부름"
+t[152]="남아 있는 위험"
+t[1520]="대지의 부름"
+t[1521]="대지의 부름"
+t[1522]="불의 부름"
+t[1523]="불의 부름"
+t[1524]="불의 부름"
+t[1525]="불의 부름"
+t[1526]="불의 부름"
+t[1527]="불의 부름"
+t[1528]="물의 부름"
+t[1529]="물의 부름"
+t[153]="붉은 가죽 복면"
+t[1530]="물의 부름"
+t[1531]="바람의 부름"
+t[1532]="바람의 부름"
+t[1534]="물의 부름"
+t[1535]="물의 부름"
+t[1536]="물의 부름"
+t[154]="유령의 빗 돌려주기"
+t[155]="데피아즈단"
+t[1558]="돌다지 댐"
+t[1559]="섬광탄 제조법"
+t[156]="시든 꽃 모으기"
+t[1560]="길 잃은 투가"
+t[157]="머리 가닥 전달"
+t[1578]="전방 보급품 조달"
+t[1579]="개퍼 잭"
+t[158]="좀비 독주"
+t[1580]="전력추진기"
+t[1581]="블레이드리프를 위한 비약"
+t[1582]="달빛 조끼"
+t[159]="좀비 독주 배달"
+t[1598]="도난 당한 책"
+t[1599]="시작"
+t[16]="목마른 제라드"
+t[160]="시장에게 보내는 편지"
+t[161]="어둠의 전조"
+t[1618]="붉은마루산맥 무기 조달"
+t[162]="실리시드의 출현"
+t[163]="까마귀 언덕"
+t[1638]="전사 훈련"
+t[1639]="주정뱅이 바틀비"
+t[164]="스벤에게 보급품 전달"
+t[1640]="바틀비와의 대결"
+t[1641]="신앙의 고서"
+t[1642]="신앙의 고서"
+t[1643]="신앙의 고서"
+t[1644]="신앙의 고서"
+t[1645]="신앙의 고서"
+t[1646]="신앙의 고서"
+t[1647]="신앙의 고서"
+t[1648]="신앙의 고서"
+t[1649]="용맹의 고서"
+t[165]="은둔자"
+t[1650]="용맹의 고서"
+t[1651]="용맹의 고서"
+t[1652]="용맹의 고서"
+t[1653]="정의의 시험"
+t[1654]="정의의 시험"
+t[1655]="조던의 광석 상자"
+t[1656]="완수하지 못한 임무"
+t[1657]="사우스쇼어에 구린내 폭탄 투하"
+t[1658]="밀짚인형 축제 정탐"
+t[1659]="<UNUSED>"
+t[166]="데피아즈단"
+t[1660]="<UNUSED>"
+t[1661]="고결함의 고서"
+t[1665]="바틀비의 술잔"
+t[1666]="치안대장 해거드"
+t[1667]="썩은니 잭"
+t[167]="형제여..."
+t[1678]="베즈렉"
+t[1679]="무렌 스톰파이크"
+t[168]="기억을 더듬어..."
+t[1680]="토르무스 딥포지"
+t[1681]="아이언밴드 야영지"
+t[1682]="움브랄 광석 무기"
+t[1683]="볼루스 바일후프"
+t[1684]="엘라나리아"
+t[1685]="게이킨의 부름"
+t[1686]="엘룰라의 유령"
+t[1687]="무서운 등대"
+t[1688]="슈레나 캘리돈"
+t[1689]="결속"
+t[169]="현상 수배: 가스일조그"
+t[1690]="사막유랑단 처단"
+t[1691]="사막유랑단 추가 처단"
+t[1692]="대장장이 메시엘"
+t[1693]="엘루니트의 무기"
+t[1698]="요루스 발리브루"
+t[1699]="레스밴 도전"
+t[17]="울다만에서 재료 찾기"
+t[170]="새로운 위협"
+t[1700]="그리만트 엘모어"
+t[1701]="불에 달궈 만든 갑옷"
+t[1702]="방패 상인"
+t[1703]="메시엘"
+t[1704]="클락몰트 스패너스판"
+t[1705]="불타는 혈액"
+t[1706]="그리먼트의 갑옷"
+t[1707]="물주머니 현상금"
+t[1708]="철산호"
+t[1709]="클락몰트의 창작품"
+t[171]="얼라이언스 보육원"
+t[1710]="바짝 마른 알껍질"
+t[1711]="메시엘의 방어구"
+t[1712]="사이클로니안"
+t[1713]="소환"
+t[1714]="떠도는 정령의 정수"
+t[1715]="어둠의 희생양"
+t[1716]="영혼에 굶주린 자"
+t[1717]="게이킨의 부름"
+t[1718]="섬 사람"
+t[1719]="격투장"
+t[172]="어린이 주간"
+t[173]="숲 속의 늑대인간"
+t[1738]="사랑나무"
+t[1739]="결속"
+t[174]="별 관측"
+t[1740]="소랜루크 수정구"
+t[175]="별 관측"
+t[1758]="비밀의 고서"
+t[176]="현상 수배: \"들창코\""
+t[177]="별 관측"
+t[1778]="신앙의 고서"
+t[1779]="신앙의 고서"
+t[178]="테오크리투스의 역공"
+t[1780]="신앙의 고서"
+t[1781]="신앙의 고서"
+t[1782]="푸렌의 갑옷"
+t[1783]="신앙의 고서"
+t[1784]="신앙의 고서"
+t[1785]="신앙의 고서"
+t[1786]="신앙의 고서"
+t[1787]="신앙의 고서"
+t[1788]="신앙의 고서"
+t[1789]="생명의 징표"
+t[179]="드워프 장갑"
+t[1790]="생명의 징표"
+t[1791]="바람의감시자"
+t[1792]="소용돌이 무기"
+t[1793]="용맹의 고서"
+t[1794]="용맹의 고서"
+t[1795]="결속"
+t[1796]="흑마법사의 로브"
+t[1798]="스트라드를 찾아서"
+t[1799]="오라힐 보주의 파편"
+t[18]="도둑 떼 소탕"
+t[180]="현상 수배: 부대장 붉은송곳니"
+t[1800]="로데론의 왕실"
+t[1801]="비밀의 고서"
+t[1802]="비밀의 고서"
+t[1803]="비밀의 고서"
+t[1804]="비밀의 고서"
+t[1805]="비밀의 고서"
+t[1806]="정의의 시험"
+t[181]="별 관측"
+t[1818]="딜링거와의 대화"
+t[1819]="학살자 울라그"
+t[182]="트롤 동굴"
+t[1820]="콜만과의 대화"
+t[1821]="아가만드 가문의 가보"
+t[1822]="가보 무기"
+t[1823]="루가와의 대화"
+t[1824]="거인의 들판에서의 시험"
+t[1825]="툰그림과의 대화"
+t[183]="멧돼지 사냥"
+t[1838]="투사의 방어구"
+t[1839]="울라엘레크와 투사 건틀릿"
+t[184]="펄브로우의 땅문서"
+t[1840]="오름 스톤후프와 투사 투구"
+t[1841]="벨로라 나이틀리와 투사 다리보호구"
+t[1842]="사티로스 발굽"
+t[1843]="투사 건틀릿"
+t[1844]="키메라의 뿔"
+t[1845]="투사 투구"
+t[1846]="용아귀부족 다리뼈"
+t[1847]="투사 다리보호구"
+t[1848]="투사 갑옷"
+t[185]="호랑이 사냥법 익히기"
+t[1858]="검은손 도적단"
+t[1859]="테르조크"
+t[186]="호랑이 사냥법 익히기"
+t[1860]="제니아와의 대화"
+t[1861]="거울 호수"
+t[187]="호랑이 사냥법 익히기"
+t[1878]="물주머니 현상금"
+t[1879]="빙크와의 대화"
+t[188]="호랑이 사냥법 익히기"
+t[1880]="마법사의 기억장치"
+t[1881]="아나스타샤와의 대화"
+t[1882]="발니르 농장"
+t[1883]="운투와와의 대화"
+t[1884]="주주 해골"
+t[1885]="메넷 칼카드"
+t[1886]="죽음추적자"
+t[189]="붉은머리부족의 귀"
+t[1898]="죽음추적자"
+t[1899]="죽음추적자"
+t[19]="타릴준"
+t[190]="퓨마 사냥법 익히기"
+t[191]="퓨마 사냥법 익히기"
+t[1918]="타락한 정령"
+t[1919]="제니아에게 보고"
+t[192]="퓨마 사냥법 익히기"
+t[1920]="고독한 은둔자 선술집 조사"
+t[1921]="재료 수집"
+t[193]="퓨마 사냥법 익히기"
+t[1938]="우르의 흑마법 논문"
+t[1939]="고위마술사 안드로매스"
+t[194]="랩터 사냥법 익히기"
+t[1940]="온전한 거미줄"
+t[1941]="마나매듭 로브"
+t[1942]="별매듭 로브"
+t[1943]="다이노와의 대화"
+t[1944]="사비안의 폭포수"
+t[1945]="미소띤 자매"
+t[1946]="황천의 로브"
+t[1947]="습지대로의 여행"
+t[1948]="강력한 물건"
+t[1949]="숨겨진 비밀"
+t[195]="랩터 사냥법 익히기"
+t[1950]="주문 알아오기"
+t[1951]="마력의 의식"
+t[1952]="마법사의 마법봉"
+t[1953]="다시 습지대로"
+t[1954]="지옥의 보주"
+t[1955]="악마 퇴치"
+t[1956]="울다만의 마력원천"
+t[1957]="마력의 폭풍"
+t[1958]="천공의 힘"
+t[1959]="아나스타샤에게 보고"
+t[196]="랩터 사냥법 익히기"
+t[1960]="연금술 상점 조사"
+t[1961]="재료 수집"
+t[1962]="마법불꽃 로브"
+t[1963]="검은손 도적단"
+t[197]="랩터 사냥법 익히기"
+t[1978]="죽음추적자"
+t[198]="병사 토르센을 위한 보급품"
+t[199]="어둠의 전조"
+t[1998]="펜윅 타트로스"
+t[1999]="거래의 도구"
+t[2]="뾰족발톱의 발톱"
+t[20]="검은바위부족의 위협"
+t[200]="사서 헤로드"
+t[201]="야영지 조사"
+t[202]="대령 쿠르젠"
+t[203]="제 2의 반란"
+t[2038]="사라진 빙글스의 물건들"
+t[2039]="빙글스 찾기"
+t[204]="나쁜 약"
+t[2040]="지하 공격"
+t[2041]="쇼니와의 대화"
+t[205]="트롤의 마법"
+t[206]="마이조스"
+t[207]="쿠르젠의 비밀"
+t[2078]="자이로마스트의 복수"
+t[208]="대단한 사냥꾼"
+t[209]="백골가루부족 어금니"
+t[2098]="자이로마스트의 수색"
+t[21]="메아리 광산 전투"
+t[210]="크라젝의 요리 냄비"
+t[211]="리치의 최후"
+t[2118]="역병에 걸린 땅"
+t[212]="식은 음식"
+t[213]="적대적 탈취"
+t[2138]="병든 엉겅퀴곰 처치"
+t[2139]="타나리운의 희망"
+t[214]="붉은 비단 복면"
+t[215]="정글의 비밀"
+t[2158]="평안과 휴식"
+t[2159]="돌라나르로의 배달"
+t[216]="엉겅퀴 마을 침공"
+t[2160]="탄노크에게 보급품 전달"
+t[2161]="일꾼의 짐"
+t[217]="왕국 수호"
+t[2178]="간단한 타조 요리"
+t[218]="도둑맞은 일지"
+t[219]="교전 중 실종"
+t[2198]="부서진 목걸이"
+t[2199]="정보의 대가"
+t[22]="뿔엄니멧돼지 간 파이"
+t[220]="물의 부름"
+t[2200]="울다만으로 돌아가기"
+t[2201]="보석 찾기"
+t[2202]="울다만에서 재료 찾기"
+t[2203]="황야의 땅에서 재료 찾기"
+t[2204]="목걸이 복원"
+t[2205]="SI: 7 찾기"
+t[2206]="선적 일정 입수"
+t[221]="숲 속의 늑대인간"
+t[2218]="구원의 길"
+t[222]="숲 속의 늑대인간"
+t[223]="숲 속의 늑대인간"
+t[2238]="순진한 핑계"
+t[2239]="오닌의 보고서"
+t[224]="왕국 수호"
+t[2240]="비밀 석실"
+t[2241]="짝사랑"
+t[2242]="운명의 부름"
+t[225]="오래된 무덤"
+t[2258]="황야의 땅에서 재료 찾기"
+t[2259]="에리온 셰이드위스퍼"
+t[226]="늑대의 위협"
+t[2260]="에리온의 부탁"
+t[227]="모건 래디모어"
+t[2278]="백금 원반"
+t[2279]="백금 원반"
+t[228]="모르라딤"
+t[2280]="백금 원반"
+t[2281]="붉은마루 집결"
+t[2282]="앨더의 제재소"
+t[2283]="목걸이 회수"
+t[2284]="목걸이 회수 - 2차 시도"
+t[229]="살아 남은 딸"
+t[2298]="왕의 철저한 수색"
+t[2299]="훌프단에게로!"
+t[23]="우르산고우스의 앞발"
+t[230]="스벤의 야영지"
+t[2300]="SI:7"
+t[231]="딸의 사랑"
+t[2318]="일지 번역"
+t[232]="연금술사 진게의 심부름"
+t[233]="눈마루 골짜기 편지 배달"
+t[2338]="일지 번역"
+t[2339]="보석과 마력원천 찾기"
+t[234]="눈마루 골짜기 편지 배달"
+t[2340]="보석 전달"
+t[2341]="목걸이 회수 - 3차 시도"
+t[2342]="보물 되찾기"
+t[235]="잿빛 골짜기 사냥 대회"
+t[2358]="네즈라의 뿔"
+t[2359]="클라벤의 탑"
+t[236]="Awaiting Word"
+t[2360]="마티아스와 데피아즈단"
+t[2361]="목걸이 복원"
+t[237]="왕국 수호"
+t[2378]="검은손 도적단을 찾아서"
+t[2379]="잔도잔"
+t[238]="연금술사 진게의 심부름"
+t[2380]="오그리마로!"
+t[2381]="약탈자 약탈하기"
+t[2382]="톱니항의 레닉스"
+t[2383]="간결한 양피지"
+t[239]="서부 주둔지 지원"
+t[2398]="길 잃은 드워프"
+t[2399]="싹튼 잎"
+t[24]="샤둠브라의 머리"
+t[240]="지터스에게 돌아가기"
+t[241]="<TEST> HEY MISTER WILSON!"
+t[2418]="마법석"
+t[242]="<UNUSED>"
+t[243]="사막으로"
+t[2438]="에메랄드의 꿈 흡입기"
+t[2439]="백금 원반"
+t[244]="놀 침략자"
+t[2440]="백금 원반"
+t[245]="거미의 위협"
+t[2458]="잠입"
+t[2459]="꿈을 먹어치우는 페로시타스"
+t[246]="탐색전"
+t[2460]="검은손 도적단 경례"
+t[247]="사냥 대성공"
+t[2478]="미션 임파서블: 잘하면 가능"
+t[2479]="히노트의 도움"
+t[248]="자세한 조사"
+t[2480]="히노트의 도움"
+t[249]="모건스"
+t[2498]="데날란에게 돌아가기"
+t[2499]="오크나무괴물"
+t[25]="돌발톱 산맥의 정체 해결"
+t[250]="어둠의 전조"
+t[2500]="황야의 땅에서 재료 찾기"
+t[2501]="황야의 땅에서 재료 찾기"
+t[251]="에이버크롬비의 편지 번역"
+t[2518]="달의 눈물"
+t[2519]="달의 신전"
+t[252]="엘로 이본로크 경에게 편지 전달"
+t[2520]="사스라의 제물"
+t[2521]="굼이샤의 지시"
+t[2522]="굼이샤의 노력"
+t[2523]="오염된 노래꽃"
+t[253]="장의사의 신부"
+t[254]="무덤 파기"
+t[2541]="잠자는 드루이드"
+t[255]="용병"
+t[256]="초크술 현상수배"
+t[2561]="발톱의 드루이드"
+t[257]="사냥꾼의 허세"
+t[258]="사냥꾼의 도전"
+t[2581]="칼송곳니하이에나 턱"
+t[2582]="시대의 분노"
+t[2583]="멧돼지의 생명력"
+t[2584]="멧돼지의 혼"
+t[2585]="민첩한 스콜포크"
+t[2586]="스콜포크의 가루약"
+t[259]="<UNUSED>"
+t[26]="귀중한 교훈"
+t[260]="<UNUSED>"
+t[2601]="바실리스크의 내장"
+t[2602]="확고한 신념"
+t[2603]="독수리의 면역력"
+t[2604]="영적 지배"
+t[2605]="목마른 고블린"
+t[2606]="맛의 달인"
+t[2607]="잔질의 손길"
+t[2608]="잔질의 손길"
+t[2609]="잔질의 손길"
+t[261]="붉은십자군의 길"
+t[262]="의문의 남자"
+t[2621]="명예를 잃은 자"
+t[2622]="잃어버린 명령서"
+t[2623]="수다쟁이 늪지멀록"
+t[263]="왕국 수호"
+t[264]="영원한 이별"
+t[2641]="스프링클의 비밀 재료"
+t[265]="계속되는 조사"
+t[266]="여관에서의 조사"
+t[2661]="마린에게 배달"
+t[2662]="노겐포저의 비약"
+t[267]="트로그의 위협"
+t[268]="스벤에게 돌아가기"
+t[2681]="속박의 돌"
+t[269]="지혜의 추구"
+t[27]="꼭 배워야 할 교훈"
+t[270]="저주받은 함대"
+t[2701]="과거의 영웅"
+t[2702]="과거의 영웅"
+t[271]="바이린의 복수"
+t[272]="바다표범의 시험"
+t[2721]="키리스"
+t[273]="물자 공급 재개"
+t[274]="어둠의 전조"
+t[2741]="고성능 자동부화기"
+t[2742]="갇혀 있는 린지"
+t[2743]="어둠의 엄습"
+t[2744]="악마사냥꾼"
+t[2745]="성 잠입"
+t[2746]="변장에 필요한 물건"
+t[2747]="비범한 알"
+t[2748]="좋은 알"
+t[2749]="평범한 알"
+t[275]="대지의 상처"
+t[2750]="상해버린 알"
+t[2751]="야만전사의 갑옷"
+t[2752]="강철 어깨갑옷"
+t[2753]="발 밑의 적"
+t[2754]="광란의 뿔"
+t[2755]="오모쉬의 기쁨"
+t[2756]="과거의 방식"
+t[2757]="무법항으로!"
+t[2758]="대장기술의 근원"
+t[2759]="갈반을 찾아서"
+t[276]="파괴의 손길"
+t[2760]="미스릴 대장조합"
+t[2761]="대장기술과 채광"
+t[2762]="훌륭한 가짜배기 은"
+t[2763]="보석 채취"
+t[2764]="갈반의 수제자"
+t[2765]="고급 대장기술"
+t[2766]="OOX-22/FE 수색"
+t[2767]="OOX-22/FE 구출!"
+t[2768]="자동 탐사막대"
+t[2769]="브라스볼츠 형제"
+t[277]="화재 예방"
+t[2770]="가즈릴라"
+t[2771]="지혜로운 스승"
+t[2772]="화려한 미스릴 장화"
+t[2773]="미스릴 천재"
+t[278]="어둠의 전조"
+t[2781]="현상수배: 칼리프 스콜피드스팅"
+t[2782]="린지의 비밀"
+t[2783]="사소한 말다툼"
+t[2784]="명예 실추"
+t[279]="멀록과 고블러"
+t[28]="엘룬아라 호수의 시험"
+t[280]="어둠의 전조"
+t[2801]="슬픈 이야기"
+t[281]="뱃짐 되찾기"
+t[282]="그렐린의 보고서"
+t[2821]="최고의 품질"
+t[2822]="품질 표시"
+t[283]="어둠의 전조"
+t[284]="계속되는 수색"
+t[2841]="기술 전쟁"
+t[2842]="선임기술자 스쿠티"
+t[2843]="놈리거어어어언!"
+t[2844]="거대한 수호자"
+t[2845]="방황하는 샤이"
+t[2846]="심연의 티아라"
+t[2847]="야생 가죽 방어구"
+t[2848]="야생 가죽 어깨보호구"
+t[2849]="야생 가죽 조끼"
+t[285]="다른 소굴 수색"
+t[2850]="야생 가죽 투구"
+t[2851]="야생 가죽 장화"
+t[2852]="야생 가죽 다리보호구"
+t[2853]="야생 가죽 세공의 대가"
+t[2854]="야생 가죽 방어구"
+t[2855]="야생 가죽 어깨보호구"
+t[2856]="야생 가죽 조끼"
+t[2857]="야생 가죽 투구"
+t[2858]="야생 가죽 장화"
+t[2859]="야생 가죽 다리보호구"
+t[286]="조각상 돌려주기"
+t[2860]="야생 가죽 세공의 대가"
+t[2861]="타베사의 임무"
+t[2862]="덩굴발일족과의 전투"
+t[2863]="우두머리 공격"
+t[2864]="트란렉"
+t[2865]="왕쇠똥구리 껍질"
+t[2866]="솔라살 폐허"
+t[2867]="페더문 요새로 돌아가기"
+t[2868]="<TXT> The Shriveled Heart"
+t[2869]="증오의갈기일족과의 전투"
+t[287]="서리갈기 소굴"
+t[2870]="군주 샬자루와의 전투"
+t[2871]="유물 전달"
+t[2872]="스톨리의 빚"
+t[2873]="스톨리의 뱃짐"
+t[2874]="맥킨리에게 배달"
+t[2875]="현상수배: 앙드레 파이어비어드"
+t[2876]="선적 일정표"
+t[2877]="굼벵이 바위굴 청소"
+t[2878]="오염된 노래꽃"
+t[2879]="에퀴넥스의 지팡이"
+t[288]="제 3함대"
+t[2880]="트롤 목걸이 현상금"
+t[2881]="트롤 목걸이 현상금"
+t[2882]="쿠에르고 골드"
+t[289]="저주받은 선원"
+t[29]="엘룬아라 호수의 시험"
+t[290]="저주 풀기"
+t[2902]="덩굴발일족 조사"
+t[2903]="전투 계획서"
+t[2904]="곤경에 빠진 케르노비"
+t[291]="보고"
+t[292]="팔레스의 눈"
+t[2922]="고장난 첨단로봇 수리"
+t[2923]="수석땜장이 오버스파크"
+t[2924]="필수 인공장치"
+t[2925]="클락몰트에게 꼭 필요한 것"
+t[2926]="폐기물 수집"
+t[2927]="그날 이후"
+t[2928]="회전천공식 발굴기"
+t[2929]="대배반"
+t[293]="팔레스의 눈 정화"
+t[2930]="자료 회수"
+t[2931]="캐스트파이프의 임무"
+t[2932]="준엄한 메시지"
+t[2933]="독병"
+t[2934]="온전한 독주머니"
+t[2935]="가드린 장로와 상의"
+t[2936]="거미 신"
+t[2937]="샤드라 소환"
+t[2938]="언더시티로 독 가져가기"
+t[2939]="지식을 찾아서"
+t[294]="오머의 복수"
+t[2940]="페랄라스의 역사"
+t[2941]="사진기 대여"
+t[2942]="반짝이는 돌"
+t[2943]="트로야스에게 돌아가기"
+t[2944]="슈퍼 찰칵이 FX"
+t[2945]="꼬질꼬질한 반지"
+t[2946]="위험한 시도"
+t[2947]="반지의 귀환"
+t[2948]="노움의 실력 향상"
+t[2949]="반지의 귀환"
+t[295]="오머의 복수"
+t[2950]="노그의 반지 수리"
+t[2951]="삐까뻔쩍세척기 5200!"
+t[2952]="삐까뻔쩍세척기 5200!"
+t[2953]="삐까뻔쩍세척기 재사용"
+t[2954]="바위감시자"
+t[296]="오머의 복수"
+t[2962]="유일한 치료법"
+t[2963]="울둠의 전조"
+t[2964]="미래의 임무"
+t[2965]="울둠의 전조"
+t[2966]="위험한 시도"
+t[2967]="썬더 블러프로의 귀환"
+t[2968]="미래의 임무"
+t[2969]="모든 생명에 자유를"
+t[297]="조각상 모으기"
+t[2970]="정의의 실현"
+t[2971]="<UNUSED>"
+t[2972]="정의의 실현"
+t[2973]="화려한 새 망토"
+t[2974]="불길한 발견"
+t[2975]="페랄라스의 오우거"
+t[2976]="불길한 발견"
+t[2977]="아이언포지로의 귀환"
+t[2978]="골두니 두루마리"
+t[2979]="암흑의 의식"
+t[298]="발굴 상황 보고서"
+t[2980]="페랄라스의 오우거"
+t[2981]="페랄라스의 위협"
+t[2982]="높은벌"
+t[2983]="불의 부름"
+t[2984]="불의 부름"
+t[2985]="물의 부름"
+t[2986]="물의 부름"
+t[2987]="골두니 코발트"
+t[2988]="마른나무껍질부족 우리"
+t[2989]="줄의 제단"
+t[299]="드러난 과거"
+t[2990]="샤디우스 그림섀이드"
+t[2991]="네크룸의 메달"
+t[2992]="점치기"
+t[2993]="동부 내륙지로 돌아가기"
+t[2994]="뾰족부리 구출"
+t[2995]="연락망"
+t[2996]="스트라드를 찾아서"
+t[2997]="신앙의 고서"
+t[2998]="신앙의 고서"
+t[2999]="신앙의 고서"
+t[30]="바다표범의 시험"
+t[3000]="신앙의 고서"
+t[3001]="스트라드를 찾아"
+t[3002]="골두니 수정구"
+t[301]="아이언포지에 보고"
+t[302]="아이언밴드에게 화약 지원"
+t[3022]="취급 주의"
+t[303]="검은무쇠 부족과의 전투"
+t[304]="위험한 임무"
+t[3042]="트롤 경화제"
+t[305]="발굴단을 찾아서"
+t[306]="발굴단을 찾아서"
+t[3062]="검은 심장"
+t[3063]="바람계곡일족에 대한 복수"
+t[3064]="<NYI> <TXT> Pirate Hats"
+t[3065]="간결한 서판"
+t[307]="더러운 손"
+t[308]="맥주를 좋아하는 야벤"
+t[3082]="글이 새겨진 서판"
+t[3083]="암호화된 서판"
+t[3084]="룬으로 새겨진 서판"
+t[3085]="성스러운 서판"
+t[3086]="상형 문자로 된 서판"
+t[3087]="글이 새겨진 양피지"
+t[3088]="암호화된 양피지"
+t[3089]="룬으로 새겨진 양피지"
+t[309]="화약 운반"
+t[3090]="오래된 양피지"
+t[3091]="간결한 쪽지"
+t[3092]="글이 새겨진 쪽지"
+t[3093]="룬으로 새겨진 쪽지"
+t[3094]="푸른 쪽지"
+t[3095]="간결한 두루마리"
+t[3096]="암호화된 두루마리"
+t[3097]="성스러운 두루마리"
+t[3098]="상형 문자로 된 두루마리"
+t[3099]="오래된 두루마리"
+t[31]="수중 동물 변신"
+t[310]="숙명의 경쟁자"
+t[3100]="간결한 편지"
+t[3101]="신성한 편지"
+t[3102]="암호화된 편지"
+t[3103]="성스러운 편지"
+t[3104]="상형 문자로 된 편지"
+t[3105]="오래된 편지"
+t[3106]="간결한 룬"
+t[3107]="신성한 룬"
+t[3108]="글이 새겨진 룬"
+t[3109]="암호화된 룬"
+t[311]="말레스에게 돌아가기"
+t[3110]="성스러운 룬"
+t[3111]="Glyphic Rune"
+t[3112]="간결한 쪽지"
+t[3113]="암호화된 쪽지"
+t[3114]="상형 문자로 된 쪽지"
+t[3115]="오래된 쪽지"
+t[3116]="간결한 도장"
+t[3117]="글이 새겨진 도장"
+t[3118]="암호화된 도장"
+t[3119]="성스러운 도장"
+t[312]="툰드라 맥그란의 고기 상자"
+t[3120]="푸른 도장"
+t[3121]="이상한 부탁"
+t[3122]="의술사 우제리에게 돌아가기"
+t[3123]="단지 실험"
+t[3124]="히포그리프 뮤세크"
+t[3125]="요정용 뮤세크"
+t[3126]="나무정령 뮤세크"
+t[3127]="산악거인 뮤세크"
+t[3128]="천연 재료"
+t[3129]="영혼의 무기"
+t[313]="은빛 동굴"
+t[3130]="증오의갈기일족과의 전투"
+t[314]="가축 보호"
+t[3141]="로라무스"
+t[315]="최고급 스타우트 맥주"
+t[316]="<UNUSED>"
+t[3161]="가즈리디안"
+t[317]="증기 전차 공급품 비축"
+t[318]="에버샤인"
+t[3181]="야수의 뿔"
+t[3182]="무훈의 증서"
+t[319]="에버샤인 얻기"
+t[32]="실리시드의 전조"
+t[320]="벨로우피즈에게 돌아가기"
+t[3201]="이글거리는 협곡의 열쇠"
+t[321]="라이트포지 철"
+t[322]="신성한 무기"
+t[3221]="렌퍼럴과 대화"
+t[323]="영웅의 진가"
+t[324]="사라진 주괴"
+t[3241]="<NYI> <TXT><redux> Dreadmist Peak"
+t[325]="무기 완성"
+t[3261]="조른 스카이시어"
+t[328]="숨겨진 열쇠"
+t[3281]="도둑맞은 은화"
+t[329]="드러나는 첩자의 정체"
+t[33]="변경의 늑대들"
+t[330]="정찰 일정"
+t[3301]="무라 룬토템"
+t[331]="도렌에게 보고하기"
+t[332]="와인 가게 광고"
+t[3321]="잃어버린 물건"
+t[333]="할란의 새 공급품"
+t[334]="투르만의 준비물"
+t[3341]="암네나르 처치"
+t[335]="귀족을 위한 술"
+t[336]="귀족을 위한 술"
+t[3361]="망명자의 곤경"
+t[3362]="덤불나무 골짜기"
+t[3363]="오염된 노래꽃"
+t[3364]="뜨거운 새벽주 배달"
+t[3365]="빈 머그잔 가져가기"
+t[3367]="선타라 비석"
+t[3368]="선타라 비석"
+t[3369]="악몽"
+t[337]="오래된 역사책"
+t[3370]="악몽"
+t[3371]="드워프식 정의"
+t[3372]="해방"
+t[3373]="에라니쿠스의 정수"
+t[3374]="에라니쿠스의 정수"
+t[3375]="수정점의 유리병 다시 받기"
+t[3376]="족장 뾰족어금니 처치!"
+t[3377]="엘룬께 올리는 기도문"
+t[3378]="엘룬께 올리는 기도문"
+t[3379]="그림자매듭"
+t[338]="가시덤불 골짜기의 푸른 언덕"
+t[3380]="가라앉은 사원"
+t[3381]="사나스의 스승"
+t[3382]="위험에 처한 선원"
+t[3383]="<UNUSED>"
+t[3384]="<UNUSED>"
+t[3385]="암거래상단"
+t[339]="제 1 장"
+t[34]="불청객"
+t[340]="제 2 장"
+t[3401]="<UNUSED>"
+t[3402]="암거래상단"
+t[3403]="<UNUSED>"
+t[3404]="<UNUSED>"
+t[3405]="<UNUSED>"
+t[341]="제 3 장"
+t[342]="제 4 장"
+t[3421]="귀환"
+t[3422]="<UNUSED>"
+t[3423]="<UNUSED>"
+t[3424]="<UNUSED>"
+t[3425]="<UNUSED>"
+t[343]="불굴의 의지에 대한 연설"
+t[344]="수사 팩스턴"
+t[3441]="성스러운 복수"
+t[3442]="완전무결한 불꽃"
+t[3443]="횃불 자루 만들기"
+t[3444]="돌무리"
+t[3445]="가라앉은 사원"
+t[3446]="심연의 늪"
+t[3447]="돌무리의 비밀"
+t[3448]="티모르의 협조"
+t[3449]="고대 룬"
+t[345]="잉크 공급"
+t[3450]="간편한 배달 방법"
+t[3451]="배달 신호"
+t[3452]="불꽃의 테두리"
+t[3453]="응보의 횃불"
+t[3454]="응보의 횃불"
+t[346]="수사 크리스포트에게로"
+t[3461]="티모르에게 돌아가기"
+t[3462]="수습기사 몰트레이크"
+t[3463]="불 공격!"
+t[347]="레스밴 광석"
+t[348]="가시덤불 골짜기의 열병"
+t[3481]="만물 상자..."
+t[3482]="[번역 미완성] The Pocked Black Box"
+t[3483]="배달 신호"
+t[349]="가시덤불 골짜기의 열병"
+t[35]="소문의 진상"
+t[350]="오랜 친구 찾기"
+t[3501]="불완전한 드레니시스트 조각"
+t[3502]="어느 드레나이의 잡동사니..."
+t[3503]="사나스의 스승"
+t[3504]="배신"
+t[3505]="배신"
+t[3506]="배신"
+t[3507]="배신"
+t[3508]="보호막 파괴"
+t[3509]="악마의 이름"
+t[351]="OOX-17/TN 수색"
+t[3510]="악마의 이름"
+t[3511]="악마의 이름"
+t[3512]="에라니쿠스의 말"
+t[3513]="룬문자 두루마리"
+t[3514]="호드의 존재"
+t[3515]="<UNUSED>"
+t[3516]="<UNUSED>"
+t[3517]="서판 훔치기"
+t[3518]="마가타 그림토템에게 전달"
+t[3519]="친구의 도움"
+t[352]="<UNUSED>"
+t[3520]="계곡천둥매의 영혼"
+t[3521]="이베론을 위한 해독제"
+t[3522]="이베론을 위한 해독제"
+t[3523]="가시덩굴 구릉의 스컬지"
+t[3524]="해변으로 올라온 바다 생물"
+t[3525]="우상 진화"
+t[3526]="고블린 기계공학"
+t[3527]="모쉬아루의 예언"
+t[3528]="학카르의 화신"
+t[3529]="<UNUSED>"
+t[353]="스톰파이크에게 소포 배달"
+t[354]="가문의 몰살"
+t[3541]="제스리몬에게 전달"
+t[3542]="안드론 건트에게 전달"
+t[355]="세브렌과의 대화"
+t[356]="후방 경비"
+t[3561]="대마법사 실렘에게 전달"
+t[3562]="제디가에 대한 마가타의 답례"
+t[3563]="제디가에 대한 제스리몬의 답례"
+t[3564]="제디가에 대한 안드론 건트의 보답"
+t[3565]="제디가에 대한 실렘의 보답"
+t[3566]="일어나라, 흑요암이여!"
+t[3567]="높은 곳"
+t[3568]="스며드는 타락"
+t[3569]="스며드는 타락"
+t[357]="마술사의 정체"
+t[3570]="스며드는 타락"
+t[358]="묘지 도굴꾼"
+t[3581]="Plainsrunning"
+t[359]="포세이큰의 의무"
+t[36]="서부정통 스튜"
+t[360]="집정관에게 돌아가기"
+t[3601]="킴야엘"
+t[3602]="아즈샤리트"
+t[361]="배달되지 않은 편지"
+t[362]="밀농장의 유령"
+t[3621]="퇴마 무기 제작"
+t[3622]="<UNUSED>"
+t[3625]="마력이 깃든 아즈샤리트 퇴마 무기"
+t[3626]="저주받은 땅으로의 귀환"
+t[3627]="조각난 아뮬렛 재결합"
+t[3628]="악마 라크리크와의 대결"
+t[3629]="고블린 기계공학"
+t[363]="각성의 시간"
+t[3630]="노움 기계공학"
+t[3631]="지옥마 소환"
+t[3632]="노움 기계공학"
+t[3633]="고블린 기계공학"
+t[3634]="노움 기계공학"
+t[3635]="노움 기계공학"
+t[3636]="빛의 힘"
+t[3637]="노움 기계공학"
+t[3638]="비밀유지서약서"
+t[3639]="직접 만든 물건"
+t[364]="넋 나간 좀비"
+t[3640]="비밀유지 서약서"
+t[3641]="직접 만든 물건"
+t[3642]="비밀유지서약서"
+t[3643]="직접 만든 물건"
+t[3644]="회원권 갱신"
+t[3645]="회원권 갱신"
+t[3646]="회원권 갱신"
+t[3647]="회원권 갱신"
+t[365]="오염된 농장"
+t[366]="마법책 반납"
+t[3661]="엘룬의 피조물"
+t[367]="새로운 역병"
+t[368]="새로운 역병"
+t[3681]="신앙의 고서"
+t[369]="새로운 역병"
+t[37]="사라진 경비병 수색"
+t[370]="붉은십자군과의 전쟁"
+t[3701]="불타는 타우릿산의 폐허"
+t[3702]="불타는 타우릿산의 폐허"
+t[371]="붉은십자군과의 전쟁"
+t[372]="붉은십자군과의 전쟁"
+t[3721]="선물로 받은 OOX"
+t[373]="부치지 않은 편지"
+t[374]="죽음의 증거"
+t[3741]="힐러리의 목걸이"
+t[375]="죽음의 한기"
+t[376]="저주받은 존재"
+t[3761]="운고로 토양"
+t[3762]="대드루이드 룬토템 돕기"
+t[3763]="대드루이드 스테그헬름 돕기"
+t[3764]="운고로 토양"
+t[3765]="먼 곳에 퍼진 타락"
+t[377]="죄와 벌"
+t[378]="격노"
+t[3781]="여명초 연구"
+t[3782]="여명초 연구"
+t[3783]="깜짝 기계설인 대작전"
+t[3784]="대드루이드 룬토템 돕기"
+t[3785]="여명초 연구"
+t[3786]="여명초 연구"
+t[3787]="존스피레의 요청"
+t[3788]="존스피레의 요청"
+t[3789]="대드루이드 스테그헬름 돕기"
+t[379]="갈증 해소"
+t[3790]="대드루이드 스테그헬름 돕기"
+t[3791]="여명초의 비밀"
+t[3792]="페더문 요새로 여명초 가져가기"
+t[38]="서부정통 스튜 조리"
+t[380]="검은그물 거미굴"
+t[3801]="검은무쇠 유물"
+t[3802]="검은무쇠 유물"
+t[3803]="다르나서스로 여명초 가져가기"
+t[3804]="썬더 블러프로 여명초 가져가기"
+t[381]="붉은십자군"
+t[382]="붉은십자군 전령"
+t[3821]="우레망치 바위굴"
+t[3822]="크롬그룰"
+t[3823]="불자루 오우거 처치"
+t[3824]="포악한 군주 고르테쉬"
+t[3825]="창에 꽂은 오우거 가면"
+t[383]="중요한 정보"
+t[384]="맥주로 양념한 멧돼지 갈비"
+t[3841]="집을 찾고 있는 고아"
+t[3842]="짧은 부화"
+t[3843]="새로운 가족의 탄생"
+t[3844]="아무도 모르는 비밀"
+t[3845]="아무도 모르는 비밀"
+t[385]="악어 사냥"
+t[386]="사필귀정"
+t[3861]="꼬꼬댁!!!"
+t[387]="폭동 진압"
+t[388]="피의 색"
+t[3881]="원정대 구조"
+t[3882]="뼈 수집"
+t[3883]="외래 생태계"
+t[3884]="윌리덴의 일지"
+t[3885]="<NYI> <TXT> The Gadgetzan Run"
+t[389]="바질 스레드"
+t[39]="토마스의 보고 전달"
+t[390]="<UNUSED>"
+t[3901]="덜그럭거리는 해골 처치"
+t[3902]="데스넬에서의 폐품 수집"
+t[3903]="밀리 오스워드"
+t[3904]="밀리의 수확물"
+t[3905]="포도 수확 목록"
+t[3906]="화염의 부조화"
+t[3907]="불의 부조화"
+t[3908]="아무도 모르는 비밀"
+t[3909]="앞날의 비약"
+t[391]="감옥 폭동"
+t[3912]="무덤에서의 만남"
+t[3913]="무덤의 상태"
+t[3914]="링쿠의 검"
+t[392]="수상한 면회인"
+t[3921]="웨니키 볼트버킷"
+t[3922]="용접용 철괴"
+t[3923]="릴리 그리지가브"
+t[3924]="사모플랜지 설명서"
+t[393]="과거의 그림자"
+t[394]="잔인한 자의 최후"
+t[3941]="노움의 도움"
+t[3942]="링쿠의 기억"
+t[395]="데피아즈단의 종말"
+t[396]="국왕 알현"
+t[3961]="링쿠의 모험"
+t[3962]="혼자서 가기 무서운 곳"
+t[397]="수고의 대가"
+t[398]="현상 수배: 구더기눈"
+t[3981]="사령관 고르샤크"
+t[3982]="사태 파악"
+t[399]="초라한 시작"
+t[40]="멀록의 위협"
+t[400]="스틸그릴이 주문한 공구"
+t[4001]="사태 파악"
+t[4002]="동부 왕국"
+t[4003]="공주 구출"
+t[4004]="구출된 공주?"
+t[4005]="아쿠에멘타스"
+t[401]="시라의 번역 기다리기"
+t[4021]="반격!"
+t[4022]="화염의 맛"
+t[4023]="화염의 맛"
+t[4024]="화염의 맛"
+t[403]="썬더브루 맥주통"
+t[404]="더러운 임무"
+t[4041]="앞날의 비약"
+t[405]="회개한 마술사"
+t[406]="<UNUSED>"
+t[4061]="기계들의 봉기"
+t[4062]="기계들의 봉기"
+t[4063]="기계들의 봉기"
+t[407]="오염된 농장"
+t[408]="아가만드가 납골당"
+t[4081]="죽음의 본보기: 검은무쇠 드워프"
+t[4082]="죽음의 본보기: 검은무쇠 부족 고위 관리"
+t[4083]="유령의 성배"
+t[4084]="은색 심장"
+t[409]="동맹의 증거"
+t[410]="잠든 망령"
+t[4101]="악령의 숲 정화"
+t[4102]="악령의 숲 정화"
+t[4103]="사냥을 통한 고약 확보"
+t[4104]="채광을 통한 고약 확보"
+t[4105]="약초채집을 통한 고약 확보"
+t[4106]="무두질을 통한 고약 확보"
+t[4107]="마력 추출을 통한 고약 확보"
+t[4108]="사냥을 통한 고약 확보"
+t[4109]="채광을 통한 고약 확보"
+t[411]="회개한 마술사의 귀환"
+t[4110]="약초채집을 통한 고약 확보"
+t[4111]="무두질을 통한 고약 확보"
+t[4112]="마력 추출을 통한 고약 확보"
+t[4113]="오염된 노래꽃"
+t[4114]="오염된 노래꽃"
+t[4115]="오염된 바람꽃"
+t[4116]="오염된 노래꽃"
+t[4117]="오염된 채찍뿌리"
+t[4118]="오염된 노래꽃"
+t[4119]="오염된 어둠용풀"
+t[412]="작전명 유전자 재결합"
+t[4120]="타락의 힘"
+t[4121]="곤경"
+t[4122]="그랄크 로크럽"
+t[4123]="산의 정수"
+t[4124]="실종된 안내원"
+t[4125]="실종된 안내원"
+t[4126]="헐레이 블랙브레스"
+t[4127]="난파된 나룻배"
+t[4128]="라그나르 썬더브루"
+t[4129]="드러나는 칼의 비밀"
+t[413]="쉼머 스타우트 맥주"
+t[4130]="심령측정"
+t[4131]="덩굴발일족 놀"
+t[4132]="앵거포지 척살 작전"
+t[4133]="비비안 라그레이브"
+t[4134]="잃어버린 썬더브루 제조법"
+t[4135]="고통의 구덩이"
+t[4136]="리블리 스크류스피곳"
+t[414]="카드렐에게 맥주 배달하기"
+t[4141]="무이긴과 라리온"
+t[4142]="그레간 방문"
+t[4143]="악의 아지랑이"
+t[4144]="붉은꽃잎 씨앗"
+t[4145]="라리온과 무이긴"
+t[4146]="구제장치 연료"
+t[4147]="마본의 작업장"
+t[4148]="붉은꽃잎 구제장치"
+t[415]="레욜트의 새 술"
+t[416]="코볼트 사냥"
+t[4161]="칼도레이 조리법"
+t[417]="조종사의 복수"
+t[418]="텔사마 선지 소시지"
+t[4181]="고블린 기계공학"
+t[4182]="용혈족의 위협"
+t[4183]="진정한 지도자"
+t[4184]="진정한 지도자"
+t[4185]="진정한 지도자"
+t[4186]="진정한 지도자"
+t[419]="실종된 조종사"
+t[420]="그렐린의 보고서"
+t[4201]="사랑의 묘약"
+t[421]="실력 검증"
+t[422]="아루갈의 계략"
+t[4221]="오염된 바람꽃"
+t[4222]="오염된 바람꽃"
+t[4223]="진정한 지도자"
+t[4224]="진정한 지도자"
+t[423]="아루갈의 계략"
+t[424]="아루갈의 계략"
+t[4241]="치안대장 윈저"
+t[4242]="실망"
+t[4243]="에이미 01 추적"
+t[4244]="에이미 01 추적"
+t[4245]="에이미 01 추적"
+t[425]="포악한 이바르"
+t[426]="밀농장 습격"
+t[4261]="고대의 정령"
+t[4262]="멸망의 파이론"
+t[4263]="인센디우스!"
+t[4264]="꼬깃꼬깃한 쪽지"
+t[4265]="고치 탈출"
+t[4266]="영웅 환영"
+t[4267]="실리시드의 출현"
+t[427]="붉은십자군과의 전쟁"
+t[428]="실종된 죽음추적자"
+t[4281]="탈라나르 배달"
+t[4282]="잔존하는 희망"
+t[4283]="50개의 메달"
+t[4284]="마력의 수정"
+t[4285]="북쪽 수정탑"
+t[4286]="좋은 물건"
+t[4287]="동쪽 수정탑"
+t[4288]="서쪽 수정탑"
+t[4289]="운고로의 유인원"
+t[429]="늑대의 심장"
+t[4290]="라르코르위의 먹이"
+t[4291]="라르코르위의 냄새"
+t[4292]="라르코르위를 위한 미끼"
+t[4293]="진흙괴물 견본..."
+t[4294]="... 그리고 한 무리의 수액괴물"
+t[4295]="락노트의 에일 맥주"
+t[4296]="일곱 현자의 서판"
+t[4297]="먹이 찾기"
+t[4298]="부모 되기"
+t[4299]="<NYI> <TXT>The Tomb of the Seven"
+t[430]="쿠인에게 돌아가기"
+t[4300]="발톱으로 만든 무기"
+t[4301]="강대한 우차"
+t[431]="부름의 양초"
+t[432]="저주받을 트로그"
+t[4321]="수정탑 정보 수집"
+t[4322]="탈옥!"
+t[4323]="<NYI> <TXT> Get those Hyenas!!!"
+t[4324]="유카 스크류스피곳"
+t[433]="공무 수행"
+t[434]="공격!"
+t[4341]="카란 마이트해머"
+t[4342]="카란의 이야기"
+t[4343]="오염된 바람꽃"
+t[435]="엘런드 경호"
+t[436]="아이언밴드의 발굴 현장"
+t[4361]="나쁜 소식 전달"
+t[4362]="왕국의 운명"
+t[4363]="브론즈비어드 공주"
+t[437]="죽음의 농장"
+t[438]="오래된 나루터"
+t[4381]="회복의 수정"
+t[4382]="정신력의 수정"
+t[4383]="수호의 수정"
+t[4384]="굴복의 수정"
+t[4385]="발화의 수정"
+t[4386]="돌기의 수정"
+t[439]="썩은가죽일족의 단서"
+t[440]="문자가 새겨진 반지"
+t[4401]="오염된 노래꽃"
+t[4402]="갈가르의 선인장 사과 별미"
+t[4403]="오염된 바람꽃"
+t[441]="랠리와 언더시티"
+t[442]="펜리스 섬 공격"
+t[4421]="비취불꽃의 오염"
+t[443]="썩은가죽일족의 영액"
+t[444]="썩은가죽일족의 기원"
+t[4441]="저주받은 고대 수호자"
+t[4442]="정화"
+t[4443]="오염된 채찍뿌리"
+t[4444]="오염된 채찍뿌리"
+t[4445]="오염된 채찍뿌리"
+t[4446]="오염된 채찍뿌리"
+t[4447]="오염된 어둠용풀"
+t[4448]="오염된 어둠용풀"
+t[4449]="화장실에 갇힌 사람"
+t[445]="은빛소나무 숲으로의 배달"
+t[4450]="타나리스의 장부"
+t[4451]="자유의 열쇠"
+t[446]="까마귀발톱 쑤울"
+t[4461]="오염된 채찍뿌리"
+t[4462]="오염된 어둠용풀"
+t[4463]="숙고의 고서"
+t[4464]="오염된 노래꽃"
+t[4465]="오염된 노래꽃"
+t[4466]="오염된 바람꽃"
+t[4467]="오염된 바람꽃"
+t[447]="죽음의 비법"
+t[448]="하드렉에게 보고"
+t[4481]="골격의 고서"
+t[4482]="불굴의 고서"
+t[4483]="탄력의 고서"
+t[4484]="탐욕의 고서"
+t[4485]="고결함의 고서"
+t[4486]="고결함의 고서"
+t[4487]="지옥마 소환"
+t[4488]="지옥마 소환"
+t[4489]="지옥마 소환"
+t[449]="죽음추적자의 보고"
+t[4490]="지옥마 소환"
+t[4491]="내 친구의 작은 도움"
+t[4492]="링고 찾기"
+t[4493]="실리시드의 행진"
+t[4494]="실리시드의 행진"
+t[4495]="죽마고우"
+t[4496]="밀림 속 생물"
+t[45]="롤프의 생사 확인"
+t[450]="죽음의 비법"
+t[4501]="테러닥스 주의"
+t[4502]="화산 활동"
+t[4503]="쉬즐의 비행선"
+t[4504]="초강력 접착제"
+t[4505]="오염된 달샘"
+t[4506]="오염된 고양이"
+t[4507]="여왕의 뇌"
+t[4508]="폭풍전야"
+t[4509]="폭풍전야"
+t[451]="죽음의 비법"
+t[4510]="폭풍전야"
+t[4511]="폭풍전야"
+t[4512]="수액괴물 견본 수집"
+t[4513]="수액괴물 견본 수집"
+t[452]="장작나무 마을 매복"
+t[4521]="사나운 수호병"
+t[453]="의문의 남자 찾기"
+t[454]="훌다르와 미란"
+t[4542]="높새바람 봉우리"
+t[455]="알가즈의 위기"
+t[456]="자연의 균형"
+t[4561]="불순물 실험 - 운고로 분화구"
+t[457]="자연의 균형"
+t[458]="숲의 수호자"
+t[4581]="케이네스 스틸윈드"
+t[459]="숲의 수호자"
+t[46]="멀록 현상금"
+t[460]="분리된 몸과 머리"
+t[4601]="삐까뻔쩍세척기 5200!"
+t[4602]="삐까뻔쩍세척기 5200!"
+t[4603]="삐까뻔쩍세척기 재사용"
+t[4604]="삐까뻔쩍세척기 재사용"
+t[4605]="삐까뻔쩍세척기 5200!"
+t[4606]="삐까뻔쩍세척기 5200!"
+t[461]="비밀 벽감"
+t[462]="<UNUSED>"
+t[4621]="붉은해적단의 제독"
+t[463]="신록의수호자"
+t[464]="전쟁 깃발"
+t[4641]="할 일 찾기"
+t[4642]="반응의 결합"
+t[465]="용아귀부족 투석기"
+t[466]="발연 광석을 찾아서"
+t[4661]="타락 실험 - 악령의 숲"
+t[467]="스톤기어의 광석"
+t[468]="산악경비대 록가르에게 보고"
+t[4681]="해변으로 올라온 바다 생물"
+t[469]="가죽 배달"
+t[47]="금가루 거래"
+t[470]="가방 찾기"
+t[4701]="검은늑대 위협의 근원 파괴"
+t[471]="수습생의 임무"
+t[472]="던 모드르의 함락"
+t[4721]="사나운 수호병"
+t[4722]="떠내려온 바다거북"
+t[4723]="떠내려온 바다 생물"
+t[4724]="검은늑대 무리의 어미"
+t[4725]="떠내려온 바다거북"
+t[4726]="새끼용의 정수"
+t[4727]="떠내려온 바다거북"
+t[4728]="떠내려온 바다 생물"
+t[4729]="키블러의 진귀한 애완동물"
+t[473]="경비대장 스타우트피스트에게 보고"
+t[4730]="떠내려온 바다 생물"
+t[4731]="떠내려온 바다 거북"
+t[4732]="떠내려온 바다 거북"
+t[4733]="떠내려온 바다 생물"
+t[4734]="알껍질 냉동"
+t[4735]="알 수집"
+t[4736]="미네라 보이드렌더를 찾아서"
+t[4737]="미네라 보이드렌더를 찾아서"
+t[4738]="미네라 보이드렌더를 찾아서"
+t[4739]="미네라 보이드렌더를 찾아서"
+t[474]="네크로쉬 처치"
+t[4740]="현상수배: 먹구렁"
+t[4741]="사나운 수호병"
+t[4742]="승천의 인장"
+t[4743]="승천의 인장"
+t[475]="혼란의 바람"
+t[476]="나무옹이일족의 타락"
+t[4761]="툰드리스 윈드위버"
+t[4762]="폭포수 강"
+t[4763]="타락한 검은나무일족"
+t[4764]="파멸의 기념물"
+t[4765]="리지웰에게 가져가기"
+t[4766]="마야라 브라이트윙"
+t[4767]="와이번 조련사"
+t[4768]="다크스톤 서판"
+t[4769]="비비안 라그레이브와 다크스톤 서판"
+t[477]="마법사의 상자"
+t[4770]="집으로"
+t[4771]="여명의 계략"
+t[478]="지도와 룬문자 펜던트"
+t[4781]="흑마법사의 로브"
+t[4782]="흑마법사의 로브"
+t[4783]="흑마법사의 로브"
+t[4784]="흑마법사의 로브"
+t[4785]="고급 금빛 실타래"
+t[4786]="완성된 로브"
+t[4787]="고대의 알"
+t[4788]="마지막 서판"
+t[479]="앰버밀 조사"
+t[48]="달콤한 황색 맥주"
+t[480]="대마법사의 지팡이"
+t[4801]="눈호랑이의 에코"
+t[4802]="눈사태일족의 에코"
+t[4803]="톱니이빨곰의 에코"
+t[4804]="서리바람 키메라의 에코"
+t[4805]="얼음엉겅퀴설인의 에코"
+t[4806]="서리망치거인의 에코"
+t[4807]="올빼미야수의 에코"
+t[4808]="펠노크 스틸스프링"
+t[4809]="서리바람 키메라의 뿔"
+t[481]="달라의 분석"
+t[4810]="팅키에게 돌아가는 길"
+t[4811]="붉은 수정"
+t[4812]="수정에 물이 흐르면"
+t[4813]="수정 안의 뼈"
+t[482]="달라란의 의도"
+t[4821]="괴상한 알"
+t[4822]="아이스크림, 아이스크림"
+t[483]="깨움의 의식을 위한 재료"
+t[484]="새끼 악어 가죽"
+t[4841]="켄타우로스 처치"
+t[4842]="이상한 근원"
+t[485]="OOX-09/HL 수색"
+t[486]="투사 우르살"
+t[4861]="성난 올빼미야수"
+t[4862]="더러운 거미알"
+t[4863]="성난 올빼미야수"
+t[4864]="성난 올빼미야수"
+t[4865]="뱀의 복수"
+t[4866]="여왕거미의 독"
+t[4867]="우로크 둠하울"
+t[487]="다르나서스에 이르는 길"
+t[488]="젠의 부탁"
+t[4881]="암살 음모"
+t[4882]="수호에 대한 비밀"
+t[4883]="수호에 대한 비밀"
+t[489]="신뢰의 회복"
+t[49]="달콤한 황색 맥주"
+t[490]="현상 수배: 나무옹이일족 펄볼그"
+t[4901]="제단의 수호자"
+t[4902]="엘룬의 올빼미야수"
+t[4903]="장군의 명령"
+t[4904]="마침내 자유를"
+t[4905]="<UNUSED>"
+t[4906]="오염의 확산"
+t[4907]="팅키 스팀보일"
+t[491]="베소르에게 전할 마법봉"
+t[492]="새로운 역병"
+t[4921]="전쟁으로 잃은 아내"
+t[493]="힐스브래드 구릉지로의 여정"
+t[494]="공격 개시"
+t[4941]="아이트리그의 지혜"
+t[495]="의지의 왕관"
+t[496]="괴로움의 비약"
+t[4961]="오라힐 보주의 정화"
+t[4962]="지옥사냥개의 영혼"
+t[4963]="지옥불정령의 영혼"
+t[4964]="완성된 다르오라힐의 보주"
+t[4965]="오라힐 보주의 지혜"
+t[4966]="카나티 그레이클라우드 보호"
+t[4967]="오라힐 보주의 지혜"
+t[4968]="오라힐 보주의 지혜"
+t[4969]="오라힐 보주의 지혜"
+t[497]="<UNUSED>"
+t[4970]="눈호랑이의 먹이"
+t[4971]="시간 문제"
+t[4972]="시간을 거슬러"
+t[4973]="시간을 거슬러"
+t[4974]="호드를 위하여!"
+t[4975]="완성된 노오라힐의 보주"
+t[4976]="정화의 보주 가져가기"
+t[498]="포로 구출"
+t[4981]="요원 비쥬"
+t[4982]="비쥬의 소지품"
+t[4983]="비쥬의 정찰 보고"
+t[4984]="야생 동물들의 고통"
+t[4985]="야생 동물들의 고통"
+t[4986]="문자가 새겨진 떡갈나무 가지"
+t[4987]="문자가 새겨진 떡갈나무 가지"
+t[499]="괴로움의 비약"
+t[5]="굶주린 지터스"
+t[50]="달콤한 황색 맥주"
+t[500]="산사태일족 현상금"
+t[5001]="비쥬의 소지품"
+t[5002]="멕스웰에게의 전보"
+t[501]="고통의 비약"
+t[502]="고통의 비약"
+t[5021]="늦어버린 소포 배달"
+t[5022]="늦어버린 소포 배달"
+t[5023]="늦어버린 소포 배달"
+t[503]="골디르"
+t[504]="산사태일족 전사"
+t[5041]="크로스로드의 보급품"
+t[5042]="아감마간의 힘"
+t[5043]="아감마간의 민첩성"
+t[5044]="아감마간의 지혜"
+t[5045]="정신력 상승"
+t[5046]="서슬가죽"
+t[5047]="핍 퀵윗, 명을 받듭니다!"
+t[5048]="착한 엠마"
+t[5049]="우울한 제레미어"
+t[505]="비밀결사대 암살자"
+t[5050]="행운의 부적"
+t[5051]="두 개의 조각이 하나되어"
+t[5052]="아감마간의 혈석 파편"
+t[5053]="<UNUSED>"
+t[5054]="톱니이빨곰 우르시우스"
+t[5055]="서리바람 브룸랜"
+t[5056]="샤이로탐"
+t[5057]="과거의 업적"
+t[5058]="달슨 부인의 일기"
+t[5059]="잠긴 화장실"
+t[506]="블랙무어의 유산"
+t[5060]="잠긴 장롱"
+t[5061]="수중 동물 변신"
+t[5062]="신성한 불"
+t[5063]="붉은 학자의 모자"
+t[5064]="그림토템부족 염탐"
+t[5065]="모쉬아루의 잃어버린 서판"
+t[5066]="역병지대 징집령!"
+t[5067]="아카나의 다리보호구"
+t[5068]="핏빛갈증의 흉갑"
+t[507]="앨리덴 페레놀드 경"
+t[508]="타레사의 선물"
+t[5081]="맥스웰의 임무"
+t[5082]="눈사태일족의 위협"
+t[5083]="눈사태일족 화주"
+t[5084]="타락에 빠지다"
+t[5085]="신비한 액체"
+t[5086]="맹독 정령"
+t[5087]="눈사태일족 정찰꾼"
+t[5088]="아리카라"
+t[5089]="사령관 드라키사스의 명령서"
+t[509]="죽음의 비약"
+t[5090]="역병지대 징집령!"
+t[5091]="역병지대 징집령!"
+t[5092]="통로 확보"
+t[5093]="역병지대 징집령!"
+t[5094]="역병지대 징집령!"
+t[5095]="역병지대 징집령!"
+t[5096]="붉은십자군의 주의 끌기"
+t[5097]="감시탑 공격 준비"
+t[5098]="감시탑 공격 준비"
+t[51]="달콤한 황색 맥주"
+t[510]="불길한 예감이 드는 계획서"
+t[5101]="Lee's Ultimate Test Quest... of Doom!"
+t[5102]="사령관 드라키사스 처치"
+t[5103]="뜨거운 화형"
+t[511]="암호화된 편지"
+t[512]="지휘부 처치"
+t[5121]="대부족장 눈사태"
+t[5122]="신념의 메달"
+t[5123]="마지막 단서"
+t[5124]="불꽃의 판금 건틀릿"
+t[5125]="아우리우스의 복수"
+t[5126]="로락스의 이야기"
+t[5127]="악마의 룬"
+t[5128]="대부족장의 기록"
+t[513]="죽음의 비약"
+t[514]="스톰파이크에게 보내는 편지"
+t[5141]="용비늘 가죽세공"
+t[5142]="꼬마 파멜라"
+t[5143]="전통 가죽세공"
+t[5144]="원소 가죽세공"
+t[5145]="용비늘 가죽세공"
+t[5146]="원소 가죽세공"
+t[5147]="현상 수배: 아르낙 그림토템"
+t[5148]="전통 가죽세공"
+t[5149]="파멜라의 인형"
+t[515]="죽음의 비약"
+t[5150]="배고픈 다단가!"
+t[5151]="초전도 장치"
+t[5152]="말레네 고모"
+t[5153]="이상한 역사가"
+t[5154]="다로우샤이어 연대기"
+t[5155]="자에데나르의 힘"
+t[5156]="오염 확인"
+t[5157]="부패한 물 채취"
+t[5158]="영혼의 도움을 찾아서"
+t[5159]="악령의 숲으로 정화된 물 가져가기"
+t[516]="베렌의 동굴"
+t[5160]="대섭정"
+t[5161]="푸른용군단의 분노"
+t[5162]="푸른용군단의 분노"
+t[5163]="깜짝 기계설인 대작전"
+t[5164]="무법의 시대 일람"
+t[5165]="방어막 파괴"
+t[5166]="오색용군단 흉갑"
+t[5167]="오색 파멸자의 다리갑옷"
+t[5168]="다로우샤이어의 영웅"
+t[517]="죽음의 비약"
+t[518]="의지의 왕관"
+t[5181]="다로우샤이어의 악당들"
+t[519]="의지의 왕관"
+t[52]="변경 방어"
+t[520]="의지의 왕관"
+t[5201]="눈사태일족의 침략"
+t[5202]="이상한 붉은 열쇠"
+t[5203]="자에데나르 탈출"
+t[5204]="정의의 복수"
+t[5205]="<UNUSED>"
+t[5206]="다로우샤이어의 약탈자들"
+t[5207]="<NYI> <TXT> The True Summoner"
+t[5208]="<NYI> <TXT> The Blessing of Evil"
+t[5209]="<UNUSED>"
+t[521]="의지의 왕관"
+t[5210]="카를린 레드패스"
+t[5211]="다로우샤이어의 병사들"
+t[5212]="거짓말하지 않는 육체"
+t[5213]="활성 역병 인자"
+t[5214]="위대한 에즈라 그림"
+t[5215]="스컬지 가마솥"
+t[5216]="목표: 펠스톤 농장"
+t[5217]="서리바람 야영지로의 귀환"
+t[5218]="펠스톤 농장 가마솥"
+t[5219]="목표: 달슨의 눈물"
+t[522]="청부업자의 계약서"
+t[5220]="서리바람 야영지로의 귀환"
+t[5221]="달슨의 눈물 가마솥"
+t[5222]="목표: 고통의 흉가"
+t[5223]="서리바람 야영지로의 귀환"
+t[5224]="고통의 흉가 가마솥"
+t[5225]="목표: 가론의 흉가"
+t[5226]="서리바람 야영지로의 귀환"
+t[5227]="가론의 흉가 가마솥"
+t[5228]="스컬지 가마솥"
+t[5229]="목표: 펠스톤 농장"
+t[523]="바르두스 남작 심판"
+t[5230]="보루로의 귀환"
+t[5231]="목표: 달슨의 눈물"
+t[5232]="보루로의 귀환"
+t[5233]="목표: 고통의 흉가"
+t[5234]="보루로의 귀환"
+t[5235]="목표: 가론의 흉가"
+t[5236]="보루로의 귀환"
+t[5237]="임무 완료!"
+t[5238]="임무 완료!"
+t[524]="죽음의 비약"
+t[5241]="카를린 삼촌"
+t[5242]="마지막 일격"
+t[5243]="성스러운 집"
+t[5244]="켈테릴의 폐허"
+t[5245]="켈테릴의 고통받는 영혼"
+t[5246]="과거의 조각들"
+t[5247]="과거의 조각"
+t[5248]="인과응보"
+t[5249]="여명의 설원으로!"
+t[525]="깊어지는 의문"
+t[5250]="별똥별 마을"
+t[5251]="기록관"
+t[5252]="한 맺힌 명가의 원혼"
+t[5253]="진말로의 수정"
+t[526]="라이트포지 주괴"
+t[5261]="이건 펠트스키너"
+t[5262]="밝혀지는 진실"
+t[5263]="뛰어난 존재"
+t[5264]="맥스웰 티로서스 경"
+t[5265]="여명회의 궤"
+t[527]="힐스브래드 전투"
+t[528]="힐스브래드 전투"
+t[5281]="잠 못드는 영혼"
+t[5282]="잠 못드는 영혼"
+t[5283]="방어구제작자의 길"
+t[5284]="무기제작자의 길"
+t[529]="힐스브래드 전투"
+t[53]="달콤한 황색 맥주"
+t[530]="랠리의 복수"
+t[5301]="방어구제작자의 길"
+t[5302]="무기제작자의 길"
+t[5305]="진홍십자군 작업복"
+t[5306]="어둠사냥꾼의 뱀돌"
+t[5307]="부패의 검"
+t[531]="바이린의 복수"
+t[532]="힐스브래드 전투"
+t[5321]="잠에서 깨어난 드루이드"
+t[533]="침투"
+t[534]="<UNUSED>"
+t[5341]="바로브 가의 유산"
+t[5342]="최후의 상속자"
+t[5343]="바로브 가의 유산"
+t[5344]="최후의 바로브"
+t[535]="발릭"
+t[536]="해안의 위협"
+t[5361]="형제애"
+t[537]="어둠의 의회"
+t[538]="사우스쇼어"
+t[5381]="이룩소스의 손"
+t[5382]="도살자, 테올렌 크라스티노브"
+t[5384]="사자 키르토노스"
+t[5385]="트레이 라이트포지의 유해"
+t[5386]="낚시하는 날"
+t[539]="힐스브래드 전투"
+t[54]="골드샤이어로의 전갈"
+t[540]="지식 보존"
+t[5401]="은빛 여명회 위임봉"
+t[5402]="앞잡이의 스컬지석"
+t[5403]="침입자의 스컬지석"
+t[5404]="타락자의 스컬지석"
+t[5405]="은빛 여명회 위임봉"
+t[5406]="타락자의 스컬지석"
+t[5407]="침입자의 스컬지석"
+t[5408]="앞잡이의 스컬지석"
+t[541]="힐스브래드 전투"
+t[542]="밀턴에게 돌아가기"
+t[5421]="들통 속의 복어"
+t[543]="페레놀드 티아라"
+t[544]="감옥 습격"
+t[5441]="게으른 일꾼들"
+t[545]="달라란 순찰"
+t[546]="죽음의 전리품"
+t[5461]="라스 프로스트위스퍼"
+t[5462]="망자, 라스 프로스트위스퍼"
+t[5463]="메네실의 선물"
+t[5464]="메네실의 선물"
+t[5465]="영혼이 씌인 유품"
+t[5466]="리치, 라스 프로스트위스퍼"
+t[547]="험버트의 검"
+t[548]="<NYI> <TXT> Bloodstone Pendant"
+t[5481]="고르도의 임무"
+t[5482]="죽음풀"
+t[549]="비밀결사대원 현상수배"
+t[55]="모벤트 펠"
+t[550]="힐스브래드 전투"
+t[5501]="뼈 수집가"
+t[5502]="호드 보육원"
+t[5503]="은빛 여명회 위임봉"
+t[5504]="여명의 장막"
+t[5505]="스칼로맨스로 가는 열쇠"
+t[5506]="<UNUSED>"
+t[5507]="여명의 장막"
+t[5508]="타락자의 스컬지석"
+t[5509]="침입자의 스컬지석"
+t[551]="마법의 양피지"
+t[5510]="앞잡이의 스컬지석"
+t[5511]="스칼로맨스로 가는 열쇠"
+t[5512]="<UNUSED>"
+t[5513]="여명의 장막"
+t[5514]="거푸집과 뼈조각"
+t[5515]="소름끼치는 크라스티노브의 가방"
+t[5516]="<UNUSED>"
+t[5517]="여명의 오색 장막"
+t[5518]="고르독 오우거 위장복"
+t[5519]="고르독 오우거 위장복"
+t[552]="헬쿨라의 복수"
+t[5520]="<UNUSED>"
+t[5521]="여명의 오색 장막"
+t[5522]="리어니드 바돌로매"
+t[5523]="<UNUSED>"
+t[5524]="여명의 오색 장막"
+t[5525]="노트 구출 대작전"
+t[5526]="악령덩굴 조각"
+t[5527]="정화의 성물함"
+t[5528]="고르독 술 맛보기"
+t[5529]="역병 걸린 작은 새끼용"
+t[553]="헬쿨라의 복수"
+t[5530]="<NYI> <TXT> Necklace of the Dawn"
+t[5531]="베티나 비글징크"
+t[5532]="<NYI> <TXT> Ring of the Dawn"
+t[5533]="스칼로맨스"
+t[5534]="킴야엘의 \"잃어버린\" 물건"
+t[5535]="영혼의 동요"
+t[5536]="증오로 가득 찬 땅"
+t[5537]="뼈조각"
+t[5538]="거푸집과 뼈조각"
+t[554]="스톰파이크의 판독"
+t[5541]="럼블샷의 탄환"
+t[5542]="지옥개"
+t[5543]="핏빛 하늘"
+t[5544]="청소부구더기"
+t[5545]="골칫덩어리"
+t[555]="독특한 거북이 비스크"
+t[556]="징표의 돌"
+t[5561]="코도 길들이기"
+t[557]="결속의 팔보호구"
+t[558]="제이나의 사인"
+t[5581]="악마의 차원문"
+t[5582]="생기 있는 용비늘"
+t[559]="파렌의 증거물"
+t[56]="어둠의 순찰대"
+t[560]="파렌의 증거물"
+t[5601]="여동생 파멜라"
+t[561]="파렌의 증거물"
+t[562]="아, 스톰윈드!"
+t[5621]="달빛 로브"
+t[5622]="엘룬의 추종자"
+t[5623]="빛의 추종자"
+t[5624]="성스러운 빛의 로브"
+t[5625]="성스러운 빛의 로브"
+t[5626]="빛의 추종자"
+t[5627]="엘룬이 뿌린 별조각"
+t[5628]="귀향길"
+t[5629]="귀향길"
+t[563]="전출"
+t[5630]="귀향길"
+t[5631]="귀향길"
+t[5632]="귀향길"
+t[5633]="귀향길"
+t[5634]="구원의 기도"
+t[5635]="구원의 기도"
+t[5636]="구원의 기도"
+t[5637]="구원의 기도"
+t[5638]="구원의 기도"
+t[5639]="구원의 기도"
+t[564]="크나큰 위협"
+t[5640]="구원의 기도"
+t[5641]="두려움 없는 용기"
+t[5642]="어둠의 수호"
+t[5643]="어둠의 수호"
+t[5644]="어둠의 희생"
+t[5645]="응징"
+t[5646]="파멸의 역병"
+t[5647]="두려움 없는 용기"
+t[5648]="신비한 주술의 로브"
+t[5649]="숭고한 정신의 추종자"
+t[565]="바르톨로의 설인 모피 망토"
+t[5650]="어둠의 로브"
+t[5651]="어둠의 추종자"
+t[5652]="약화의 주술"
+t[5654]="약화의 사술"
+t[5655]="약화의 주술"
+t[5656]="약화의 주술"
+t[5657]="약화의 주술"
+t[5658]="무력의 손길"
+t[566]="바르두스 남작 현상수배"
+t[5660]="무력의 손길"
+t[5661]="무력의 손길"
+t[5662]="무력의 손길"
+t[5663]="무력의 손길"
+t[567]="위험 인물 수배!"
+t[5672]="엘룬의 은총"
+t[5673]="엘룬의 은총"
+t[5674]="엘룬의 은총"
+t[5675]="엘룬의 은총"
+t[5676]="비전 역순환"
+t[5677]="비전 역순환"
+t[5678]="Arcane Feedback"
+t[5679]="어둠의 희생"
+t[568]="그롬골 방어"
+t[5680]="어둠의 수호"
+t[569]="그롬골 방어"
+t[57]="어둠의 순찰대"
+t[570]="모크타르딘의 마법"
+t[571]="모크타르딘의 마법"
+t[5713]="일격필살"
+t[572]="모크타르딘의 마법"
+t[5721]="다로우샤이어 전투"
+t[5722]="잃어버린 가방 찾기"
+t[5723]="성난불길 협곡의 트로그"
+t[5724]="잃어버린 가방 돌려주기"
+t[5725]="파괴해야 할 힘"
+t[5726]="내부의 배신자"
+t[5727]="내부의 배신자"
+t[5728]="내부의 배신자"
+t[5729]="내부의 배신자"
+t[573]="모크타르딘의 마법"
+t[5730]="내부의 배신자"
+t[574]="특수 부대"
+t[5741]="빛의 홀"
+t[5742]="구원"
+t[575]="민물 악어 가죽"
+t[576]="잃어버린 눈"
+t[5761]="야수 처단"
+t[5762]="헤멧 네싱워리"
+t[5763]="가시덤불 골짜기의 사냥꾼"
+t[577]="무쇠턱 악어 가죽"
+t[578]="해일의 돌"
+t[5781]="잃어버린 기억들"
+t[579]="스톰윈드 도서관"
+t[58]="어둠의 순찰대"
+t[580]="위스키 슬림의 잃어버린 술병"
+t[5801]="불기둥 용광로"
+t[5802]="불기둥 용광로"
+t[5803]="아라즈의 스카라베"
+t[5804]="아라즈의 스카라베"
+t[5805]="환영합니다!"
+t[581]="예니쿠 수색"
+t[582]="인간사냥꾼"
+t[5821]="경호원 고용"
+t[583]="정글 탐험"
+t[584]="붉은머리부족의 머리카락"
+t[5841]="환영합니다!"
+t[5842]="환영합니다!"
+t[5843]="환영합니다!"
+t[5844]="환영합니다!"
+t[5845]="명예의 상징"
+t[5846]="가족과 사랑"
+t[5847]="환영합니다!"
+t[5848]="가족과 사랑"
+t[585]="네즐뤼크와의 대화"
+t[586]="간줄라와의 대화"
+t[5861]="미란다 찾기"
+t[5862]="붉은십자군의 핑계"
+t[5863]="모래망치 주둔지"
+t[587]="코담배를 찾아서"
+t[588]="예니쿠의 생사 확인"
+t[5881]="휴가 통지서"
+t[5882]="사냥을 통한 고약 확보"
+t[5883]="채광을 통한 고약 확보"
+t[5884]="약초채집을 통한 고약 확보"
+t[5885]="무두질을 통한 고약 확보"
+t[5886]="마력 추출을 통한 고약 확보"
+t[5887]="사냥을 통한 고약 확보"
+t[5888]="채광을 통한 고약 확보"
+t[5889]="약초채집을 통한 고약 확보"
+t[589]="고동치는 푸른 수정"
+t[5890]="무두질을 통한 고약 확보"
+t[5891]="마력 추출을 통한 고약 확보"
+t[5892]="깊은무쇠 광산 보급품"
+t[5893]="얼음이빨 광산 보급품"
+t[59]="천 갑옷과 가죽 갑옷"
+t[590]="도적의 거래"
+t[5901]="역병 퍼뜨리기"
+t[5902]="역병 퍼뜨리기"
+t[5903]="역병 퍼뜨리기"
+t[5904]="역병 퍼뜨리기"
+t[591]="마음의 눈"
+t[592]="예니쿠 구출"
+t[5921]="달의 숲"
+t[5922]="달의 숲"
+t[5923]="부름에 응하기"
+t[5924]="부름에 응하기"
+t[5925]="부름에 응하기"
+t[5926]="부름에 응하기"
+t[5927]="부름에 응하기"
+t[5928]="부름에 응하기"
+t[5929]="거대한 곰의 혼"
+t[593]="영혼의 보석 채우기"
+t[5930]="거대한 곰의 혼"
+t[5931]="다르나서스로 돌아가기"
+t[5932]="썬더 블러프로 돌아가기"
+t[594]="쪽지가 든 병"
+t[5941]="크로미에게 돌아가기"
+t[5942]="숨겨진 보물"
+t[5943]="기젤톤 대상단"
+t[5944]="탤런의 꿈"
+t[595]="붉은해적단"
+t[596]="피묻은 뼈목걸이"
+t[5961]="밴시 여왕의 용사"
+t[597]="붉은해적단"
+t[598]="부서진 뼈목걸이"
+t[5981]="광란의 거인"
+t[599]="붉은해적단"
+t[6]="개릭 패드풋 현상금"
+t[60]="코볼트 양초"
+t[600]="투자개발회사 채광"
+t[6000]="Swearing to Gakin"
+t[6001]="육체와 정신"
+t[6002]="육체와 정신"
+t[6004]="끝나지 않은 임무"
+t[601]="물의 정령"
+t[602]="마법 분석"
+t[6021]="추방자 잴다르"
+t[6022]="이유 있는 살육"
+t[6023]="끝나지 않은 임무"
+t[6024]="하메야의 탄원서"
+t[6025]="끝나지 않은 임무"
+t[6026]="여러 가지 부탁"
+t[6027]="고대의 책"
+t[6028]="눈망루 마을 보고서"
+t[6029]="눈망루 마을 보고서"
+t[603]="앤자이럼의 열쇠"
+t[6030]="공작 니콜라스 즈바른호프"
+t[6031]="룬매듭"
+t[6032]="신성한 옷감"
+t[604]="붉은해적단"
+t[6041]="짜증나는 스모키의 노래"
+t[6042]="성가신 녀석들"
+t[605]="노래하는 수정 조각"
+t[606]="겁쟁이"
+t[6061]="야수 길들이기"
+t[6062]="야수 길들이기"
+t[6063]="야수 길들이기"
+t[6064]="야수 길들이기"
+t[6065]="사냥꾼의 길"
+t[6066]="사냥꾼의 길"
+t[6067]="사냥꾼의 길"
+t[6068]="사냥꾼의 길"
+t[6069]="사냥꾼의 길"
+t[607]="맥킨리에게 돌아가기"
+t[6070]="사냥꾼의 길"
+t[6071]="사냥꾼의 길"
+t[6072]="사냥꾼의 길"
+t[6073]="사냥꾼의 길"
+t[6074]="사냥꾼의 길"
+t[6075]="사냥꾼의 길"
+t[6076]="사냥꾼의 길"
+t[608]="붉은해적단"
+t[6081]="야수 길들이기"
+t[6082]="야수 길들이기"
+t[6083]="야수 길들이기"
+t[6084]="야수 길들이기"
+t[6085]="야수 길들이기"
+t[6086]="야수 길들이기"
+t[60860]="누군가의 선물"
+t[6087]="야수 길들이기"
+t[60870]="특별한 선물"
+t[6088]="야수 길들이기"
+t[6089]="야수 길들이기"
+t[609]="빚 돌려받기"
+t[61]="스톰윈드로의 배달"
+t[610]="\"꽃미남\" 던컨"
+t[6101]="야수 길들이기"
+t[6102]="야수 길들이기"
+t[6103]="야수 길들이기"
+t[611]="해일의 저주"
+t[6121]="새로운 가르침"
+t[6122]="오염된 수원"
+t[6123]="약재 모으기"
+t[6124]="병든 사슴 치유"
+t[6125]="독을 다스리는 능력"
+t[6126]="새로운 가르침"
+t[6127]="오염된 수원"
+t[6128]="약재 모으기"
+t[6129]="병든 가젤 치유"
+t[613]="마우리의 의족 열기"
+t[6130]="독을 다스리는 능력"
+t[6132]="멜릿자 브림버즐 구출 작전"
+t[6133]="순찰대장의 명령"
+t[6134]="유령의 플라스마 모으기"
+t[6135]="혐오스런 그늘날개"
+t[6136]="뚱뚱보 괴물"
+t[614]="선장의 상자"
+t[6141]="수사 안톤"
+t[6142]="조개 미끼"
+t[6143]="나가 퇴치"
+t[6144]="지휘 임무"
+t[6145]="진홍십자군 급사"
+t[6146]="나타노스의 책략"
+t[6147]="나타노스에게 돌아가기"
+t[6148]="붉은십자군 예언자, 데메트리아"
+t[615]="선장의 커틀라스"
+t[616]="유령의 섬"
+t[6161]="랙모어의 보물을 찾아라!"
+t[6162]="남편의 마지막 전투"
+t[6163]="람스타인"
+t[6164]="아우구스투스의 회계장부"
+t[6165]="<NYI> <TXT> Archmage Timolain's Remains"
+t[617]="아키리스 묶음"
+t[618]="네골라쉬와의 대적"
+t[6181]="긴급 전갈"
+t[6182]="처음이자 마지막 순찰대장"
+t[6183]="망자에 대한 예의"
+t[6184]="플린트 섀도모어"
+t[6185]="동부 역병지대 정찰"
+t[6186]="블라이트콜러의 정체"
+t[6187]="질서 회복"
+t[619]="네골라쉬 유인"
+t[62]="개미굴 광산"
+t[6201]="<UNUSED> The Legacy of the Ashbringer"
+t[621]="잔질의 비법"
+t[622]="하사관 칼레브에게 돌아가기"
+t[623]="아키리스 묶음"
+t[624]="코르텔로의 수수께끼"
+t[625]="코르텔로의 수수께끼"
+t[626]="코르텔로의 수수께끼"
+t[6261]="덩가 롱드링크"
+t[627]="크라젝의 부탁"
+t[628]="덩치큰 바다악어 가죽"
+t[6281]="스톰윈드로 이동"
+t[6282]="하피의 위협"
+t[6283]="혈폭풍일족의 혈통"
+t[6284]="거미의 공포"
+t[6285]="루이스에게 돌아가기"
+t[629]="썩은내 산호초"
+t[63]="물의 부름"
+t[630]="쪽지가 든 병"
+t[6301]="생태계의 순환"
+t[631]="탄돌 교각"
+t[632]="탄돌 교각"
+t[6321]="공동묘지 장비 조달"
+t[6322]="마이클 가레트"
+t[6323]="언더시티로 이동"
+t[6324]="포드리그에게 돌아가기"
+t[633]="탄돌 교각"
+t[634]="얼라이언스에 지원 요청"
+t[6341]="텔드랏실의 물고기"
+t[6342]="아우버다인으로의 비행"
+t[6343]="네사에게 돌아가기"
+t[6344]="네사 섀도송"
+t[635]="산 속의 수정"
+t[636]="Legends of the Earth <NYI>"
+t[6361]="가죽 묶음"
+t[6362]="썬더 블러프로 날아가기"
+t[6363]="와이번 조련사 탈"
+t[6364]="자안에게 돌아가기"
+t[6365]="오그리마로 고기 배달"
+t[637]="설리 발루의 편지"
+t[638]="트롤베인"
+t[6381]="새로운 생명"
+t[6382]="잿빛 골짜기 사냥 대회"
+t[6383]="잿빛 골짜기 사냥 대회"
+t[6384]="오그리마로 날아가기"
+t[6385]="와이번 조련사 도라스"
+t[6386]="크로스로드로 돌아가기"
+t[6387]="명예의 곡괭이"
+t[6388]="그리스 서든"
+t[6389]="역병 퍼뜨리기"
+t[639]="스트롬의 인장"
+t[6390]="역병 퍼뜨리기"
+t[6391]="아이언포지로 날아가기"
+t[6392]="브록에게 돌아가기"
+t[6393]="정령들의 전쟁"
+t[6394]="타즈릴의 곡괭이"
+t[6395]="말라의 마지막 소원"
+t[64]="두고 온 회중시계"
+t[640]="깨진 인장"
+t[6401]="카야의 생존 소식"
+t[6402]="스톰윈드 회합"
+t[6403]="대단한 가장무도회"
+t[641]="소라딘의 인장"
+t[642]="함정에 빠진 공주"
+t[6421]="구릉바위 협곡"
+t[643]="아라소르의 인장"
+t[644]="트롤베인의 인장"
+t[6441]="사티로스의 뿔"
+t[6442]="조람 해안의 나가"
+t[645]="트롤칼라"
+t[646]="트롤칼라"
+t[6461]="식탐꾼들"
+t[6462]="트롤 부적"
+t[647]="맥크릴의 위스키"
+t[648]="OOX-17/TN 구출"
+t[6481]="토석인이여 깨어나라"
+t[6482]="루울에게 자유를"
+t[649]="리플 회수"
+t[65]="데피아즈단"
+t[650]="리플 회수"
+t[6501]="용의 눈"
+t[6502]="비룡불꽃 아뮬렛"
+t[6503]="잿빛 골짜기 정찰꾼"
+t[6504]="잃어버린 열 두쪽"
+t[651]="마법진의 돌"
+t[652]="쐐기돌 깨기"
+t[6521]="사악한 동맹"
+t[6522]="사악한 동맹"
+t[6523]="카야 구출"
+t[653]="미즈라엘의 친구들"
+t[654]="타나리스 현장 견본 수집"
+t[6541]="카드라크에게 보고"
+t[6542]="카드라크에게 보고"
+t[6543]="전쟁노래부족 보고서"
+t[6544]="토렉의 공격"
+t[6545]="전쟁노래부족 길잡이 최신정보"
+t[6546]="전쟁노래부족 척후병 최신정보"
+t[6547]="전쟁노래부족 정찰병 최신정보"
+t[6548]="침략에 대한 복수"
+t[655]="해머폴"
+t[65593]="연인의 유품"
+t[65597]="결속"
+t[656]="공주 소환"
+t[65601]="사랑은 아프다"
+t[65602]="사랑이란 무얼까?"
+t[65603]="결속"
+t[65604]="결속"
+t[6561]="검은심연의 음모"
+t[65610]="그대가 여기 있었으면"
+t[6562]="검은심연의 나락으로..."
+t[6563]="아쿠마이의 정수"
+t[6564]="고대 신들에 대한 충성"
+t[6565]="고대 신들에 대한 충성"
+t[6566]="바람이 전해 온 소식"
+t[6567]="호드의 용사"
+t[6568]="렉사르의 유언"
+t[6569]="눈동자의 환영"
+t[657]="새로운 역병의 징조?"
+t[6570]="엠버스트라이프"
+t[6571]="전쟁노래부족 보급품"
+t[658]="새로운 역병의 징조?"
+t[6581]="전쟁노래부족 톱날"
+t[6582]="해골 시험 - 스크라이어"
+t[6583]="해골 시험 - 솜누스"
+t[6584]="해골 시험 - 크로날리스"
+t[6585]="해골 시험 - 악트로즈"
+t[659]="새로운 역병의 징조?"
+t[66]="스탈반의 전설"
+t[660]="새로운 역병의 징조?"
+t[6601]="진급"
+t[6602]="검은용 용사의 피"
+t[6603]="여명의 설원에 생긴 문제!"
+t[6604]="성난 올빼미야수"
+t[6605]="엽기적인 그녀와의 만남"
+t[6606]="작은 행운"
+t[6607]="낚시의 달인 내트 페이글"
+t[6608]="청출어람"
+t[6609]="빈털터리!"
+t[661]="새로운 역병의 징조?"
+t[6610]="조개 별미"
+t[6611]="가젯잔으로 출발!"
+t[6612]="내가 아는 고블린"
+t[662]="심해의 인양 작업"
+t[6621]="썩은나무일족의 왕"
+t[6622]="응급 치료"
+t[6623]="호드 응급의학회"
+t[6624]="응급 치료"
+t[6625]="얼라이언스 응급의학회"
+t[6626]="악의 무리"
+t[6627]="지혜의 시험"
+t[6628]="지혜의 시험"
+t[6629]="그룬디히 다크클라우드 처치"
+t[663]="육지다!"
+t[664]="비통한 마음"
+t[6641]="채찍꼬리 보르샤"
+t[6642]="토륩 대장조합의 평판, 검은무쇠 광석"
+t[6643]="토륨 대장조합의 평판, 불꽃의 정수"
+t[6644]="토륩 대장조합의 평판, 화산의 정수"
+t[6645]="토륩 대장조합의 평판, 용암 가죽"
+t[6646]="토륩 대장조합의 평판, 산의 피"
+t[665]="가라앉은 보물"
+t[666]="가라앉은 보물"
+t[6661]="깊은굴 지하철 쥐떼 소탕"
+t[6662]="우리 형 닙시"
+t[667]="나가의 공격"
+t[668]="가라앉은 보물"
+t[6681]="라벤홀트 장원"
+t[669]="가라앉은 보물"
+t[67]="스탈반의 전설"
+t[670]="가라앉은 보물"
+t[6701]="비밀결사대 문장"
+t[671]="사악한 마법"
+t[672]="되살아나는 영혼"
+t[6721]="사냥꾼의 길"
+t[6722]="사냥꾼의 길"
+t[673]="사악한 마법"
+t[674]="되살아나는 영혼"
+t[6741]="추가 전리품!"
+t[675]="되살아나는 영혼"
+t[676]="해머폴 함락 위기"
+t[6761]="새로운 미개척지"
+t[6762]="라빈 사투르나"
+t[677]="전장으로"
+t[678]="전장으로"
+t[6781]="방어구 조각"
+t[679]="전장으로"
+t[68]="스탈반의 전설"
+t[680]="거대한 위협"
+t[6801]="얼음군주 로크홀라"
+t[6804]="독이 든 물"
+t[6805]="먼지 폭풍과 우레의 모래정령"
+t[681]="북부습곡 장원"
+t[682]="스트롬가드 휘장"
+t[6821]="엠버시어의 눈"
+t[6822]="화산 심장부"
+t[6823]="히드락시스의 하수인"
+t[6824]="적의 손"
+t[6825]="바람의 부름 - 구스의 편대"
+t[6826]="바람의 부름 - 제즈톨의 편대"
+t[6827]="바람의 부름 - 멀베릭의 편대"
+t[683]="사라 발루의 탄원서"
+t[684]="현상 수배: 마레즈 코울"
+t[6841]="<UNUSED>"
+t[6842]="<UNUSED>"
+t[6844]="기록관 움버"
+t[6845]="과거의 비밀 밝히기"
+t[6846]="공격 개시!"
+t[6847]="비밀결사대장 라이슨의 천리안"
+t[6848]="비밀결사대장 라이슨의 천리안"
+t[685]="현상 수배: 오토와 팰컨크레스트"
+t[686]="왕의 하사품"
+t[6861]="진피즐렉스의 휴대용 벌목기 장치"
+t[6862]="진피즐렉스의 휴대용 벌목기 장치"
+t[687]="실성한 텔두린"
+t[688]="미즈라엘의 친구들"
+t[6881]="숲군주 이부스"
+t[689]="왕의 하사품"
+t[69]="스탈반의 전설"
+t[690]="멀린의 요청"
+t[6901]="공격 개시!"
+t[691]="마법 재료 구하기"
+t[692]="잃어버린 조각"
+t[6921]="폐허 사이로"
+t[6922]="군주 아쿠아니스"
+t[693]="마법 지팡이 회수"
+t[694]="트렐레인의 방어 장치"
+t[6941]="바람의 부름 - 비포르의 편대"
+t[6942]="바람의 부름 - 실도르의 편대"
+t[6943]="바람의 부름 - 이크만의 편대"
+t[695]="수습생의 마법"
+t[696]="탑 공격"
+t[6961]="겨울 할아버지, 우리 마을에 오셨네!"
+t[6962]="겨울 할아버지 대접하기"
+t[6963]="도둑맞은 장난감"
+t[6964]="축제의 유래"
+t[697]="멀린의 의뢰"
+t[698]="보급품 보충"
+t[6981]="빛나는 조각"
+t[6982]="얼음이빨 광산 보급품"
+t[6983]="고약한 녀석..."
+t[6984]="굴뚝나무 목장조합의 선물!"
+t[6985]="깊은무쇠 광산 보급품"
+t[699]="보급품 보충"
+t[7]="코볼트 소탕"
+t[70]="스탈반의 전설"
+t[700]="왕의 하사품"
+t[7001]="빈 우리"
+t[7002]="산양 통가죽 고삐"
+t[7003]="변형된 거인"
+t[701]="랩터의 기민함"
+t[702]="랩터의 기민함"
+t[7021]="겨울 할아버지, 우리 마을에 오셨네!"
+t[7022]="겨울 할아버지, 우리 마을에 오셨네!"
+t[7023]="겨울 할아버지, 우리 마을에 오셨네!"
+t[7024]="겨울 할아버지, 우리 마을에 오셨네!"
+t[7025]="겨울 할아버지 대접하기"
+t[7026]="산양 통가죽 고삐"
+t[7027]="빈 우리"
+t[7028]="뒤틀린 악마"
+t[7029]="바일텅의 타락"
+t[703]="대머리수리 날개 구이"
+t[704]="아그몬드의 운명"
+t[7041]="바일텅의 타락"
+t[7042]="도둑맞은 장난감"
+t[7043]="고약한 녀석..."
+t[7044]="마라우돈의 전설"
+t[7045]="굴뚝나무 목장조합의 선물!"
+t[7046]="셀레브라스의 홀"
+t[705]="진주잡이"
+t[706]="이글거리는 불꽃의 부적"
+t[7061]="겨울맞이 축제"
+t[7062]="축제의 유래"
+t[7063]="겨울맞이 축제"
+t[7064]="대지와 씨앗의 오염"
+t[7065]="대지와 씨앗의 오염"
+t[7066]="생명의 씨앗"
+t[7067]="추방자의 지시서"
+t[7068]="음영석 조각"
+t[7069]="<UNUSED>"
+t[707]="아이언밴드의 호출"
+t[7070]="음영석 조각"
+t[708]="블랙박스"
+t[7081]="알터랙 계곡의 무덤"
+t[7082]="알터랙 계곡의 무덤"
+t[709]="멸망의 해결책"
+t[71]="토마스에게 보고"
+t[710]="바위의 정령 연구"
+t[7101]="보초탑과 참호"
+t[7102]="보초탑과 참호"
+t[711]="바위의 정령 연구"
+t[712]="바위의 정령 연구"
+t[7121]="병참장교"
+t[7122]="광산 점령"
+t[7123]="병참장교와의 대화"
+t[7124]="광산 점령"
+t[713]="최고의 냉각제"
+t[714]="태엽...장치?"
+t[7141]="알터랙의 전투"
+t[7142]="알터랙의 전투"
+t[715]="액체 돌"
+t[716]="돌로 만든 보호구"
+t[7161]="신병 계급장"
+t[7162]="신병 계급장"
+t[7163]="명예로운 계급 상승"
+t[7164]="서리늑대부족의 존경"
+t[7165]="경이로운 계급 상승"
+t[7166]="전설의 영웅"
+t[7167]="지휘의 눈"
+t[7168]="진급"
+t[7169]="스톰파이크 경비대의 존경"
+t[717]="대지의 진동"
+t[7170]="경이로운 계급 상승"
+t[7171]="전설의 영웅"
+t[7172]="지휘의 눈"
+t[718]="신기루"
+t[7181]="콜라크의 전설"
+t[719]="행운의 곡괭이"
+t[72]="스탈반의 전설"
+t[720]="희망의 전조"
+t[7201]="마지막 원소"
+t[7202]="피의 광전사 콜라크"
+t[721]="희망의 전조"
+t[722]="비밀의 아뮬렛"
+t[7221]="발굴조사단장 스톤휴어와의 대화"
+t[7222]="보그가 데스그립과의 대화"
+t[7223]="방어구 조각"
+t[7224]="전리품"
+t[723]="돈독한 믿음"
+t[724]="돈독한 믿음"
+t[7241]="서리늑대부족 수호"
+t[725]="위협의 경고"
+t[726]="위협의 경고"
+t[7261]="칙명"
+t[727]="야그인의 법전을 찾아서"
+t[728]="야그인의 법전을 찾아서"
+t[7281]="우애"
+t[7282]="우애"
+t[729]="정신 없는 발굴조사단장"
+t[73]="<TXT> No Reward"
+t[730]="어둠의 해안에 생긴 문제"
+t[7301]="추락한 편대사령관들"
+t[7302]="추락한 편대사령관들"
+t[731]="정신 없는 발굴조사단장"
+t[732]="대지의 진동"
+t[7321]="독특한 거북이 비스크"
+t[733]="자재 모으기"
+t[734]="불길한 예감"
+t[7341]="공정한 거래"
+t[7342]="화살 거래"
+t[735]="별, 손, 그리고 심장"
+t[736]="별, 손, 그리고 심장"
+t[7361]="검은창 부족의 호의"
+t[7362]="타우렌의 동지"
+t[7363]="인간의 본질"
+t[7364]="놈리건 현상금"
+t[7365]="스태그헬름의 진혼곡"
+t[7366]="대주교의 자비"
+t[7367]="지뢰 제거"
+t[7368]="지뢰 제거"
+t[737]="금지된 지식"
+t[738]="아그몬드 찾기"
+t[7381]="콜라크의 귀환"
+t[7382]="영생의 콜라크"
+t[7383]="대지의 왕관"
+t[7385]="한 사발의 피"
+t[7386]="폭풍 수정 묶음"
+t[739]="멀달록"
+t[74]="스탈반의 전설"
+t[7401]="현상 수배: 드워프!"
+t[7402]="현상 수배: 오크!"
+t[741]="정신 없는 발굴조사단장"
+t[742]="잿빛 골짜기 사냥 대회"
+t[7421]="Darkspear Defense"
+t[7422]="Tuft it Out"
+t[7423]="I've Got A Fever For More Bone Chips"
+t[7424]="What the Hoof?"
+t[7425]="Staghelm's Mojo Jamboree"
+t[7426]="One Man's Love"
+t[7427]="Wanted: MORE DWARVES!"
+t[7428]="Wanted: MORE ORCS!"
+t[7429]="노트 구출 대작전"
+t[743]="성난바람하피의 위협"
+t[744]="의식을 위한 준비"
+t[7441]="푸실린과 노쇠한 아즈토르딘"
+t[745]="대지의 공유"
+t[746]="드워프 발굴지"
+t[7461]="내면의 광기"
+t[7462]="셴드랄라의 보물"
+t[7463]="신비의 원기 회복 주문"
+t[747]="사냥의 시작"
+t[748]="오염된 우물"
+t[7481]="엘프의 전설"
+t[7482]="엘프의 전설"
+t[7483]="신속의 성서"
+t[7484]="집중의 성서"
+t[7485]="보호의 성서"
+t[7486]="영웅의 보상"
+t[7488]="레스텐드리스의 그물"
+t[7489]="레스텐드리스의 그물"
+t[749]="습격당한 짐마차 행렬"
+t[7490]="호드의 승리"
+t[7491]="승리의 축제"
+t[7492]="모자케 야영지"
+t[7493]="모험은 이제부터"
+t[7494]="페더문 요새"
+t[7495]="얼라이언스의 승리"
+t[7496]="대축제"
+t[7497]="모험은 이제부터"
+t[7498]="가로나: 은신과 기만에 대한 연구"
+t[7499]="방어의 고서"
+t[75]="스탈반의 전설"
+t[750]="계속되는 사냥"
+t[7500]="신비술사의 요리책"
+t[7501]="빛과 정의에 관하여"
+t[7502]="지배의 그림자"
+t[7503]="사냥꾼의 위대한 혈통"
+t[7504]="성스러운 볼로냐: 빛이 알려주지 않는 것들"
+t[7505]="냉기 충격과 주술"
+t[7506]="에메랄드의 꿈..."
+t[7507]="노스트로의 용사냥 개론"
+t[7508]="쿠엘세라 검 만들기"
+t[7509]="쿠엘세라 검 만들기"
+t[751]="습격당한 짐마차 행렬"
+t[752]="작은 부탁"
+t[753]="작은 부탁"
+t[754]="윈터후프 정화"
+t[7541]="호드를 위한 활약"
+t[755]="대지모신의 의식"
+t[756]="썬더혼 토템상"
+t[7562]="모르줄 블러드브링어"
+t[7563]="피의 광란"
+t[7564]="와일드아이즈"
+t[757]="힘의 의식"
+t[758]="썬더혼 정화"
+t[7581]="감옥벽의 재료"
+t[7582]="감옥의 외벽"
+t[7583]="감옥에 가두기"
+t[759]="와일드메인 토템상"
+t[76]="석영 광산"
+t[760]="와일드메인 정화"
+t[7601]="나이비께서 명하사"
+t[7602]="완전무결한 지옥의 정수"
+t[7603]="크로쉬우스의 지옥핵"
+t[7604]="대장조합 계약서"
+t[761]="검독수리 사냥"
+t[76156]="대지모신과의 대화"
+t[76160]="대지모신과의 대화"
+t[762]="악의 사자"
+t[7621]="경고"
+t[7622]="빛과 어둠의 균형"
+t[7623]="군주 베인할로우"
+t[7624]="배신자 울라텍"
+t[76240]="대지모신과의 대화"
+t[7625]="소로시안 별가루"
+t[7626]="데스무라의 종"
+t[7627]="어둠의 물레"
+t[7628]="심판의 양초"
+t[7629]="임프 배달"
+t[763]="대지모신의 의식"
+t[7630]="아케이나이트"
+t[7631]="소로스의 공포마"
+t[7632]="고대의 잎사귀"
+t[7633]="고대의 잎사귀"
+t[7634]="힘줄 감긴 고대의 잎주머니"
+t[7635]="최고의 활시위"
+t[7636]="고대정령의 지팡이"
+t[7637]="희생의 중요성"
+t[7638]="그레이슨 섀도브레이커 경"
+t[7639]="희생과 심판"
+t[764]="투자개발회사"
+t[7640]="테러데일 퇴마"
+t[7641]="그리만트 엘모어의 마갑"
+t[7642]="마갑 재료 수집"
+t[7643]="고대 준마의 영혼"
+t[7644]="축복받은 아케이나이트 마갑"
+t[7645]="맛좋은 만나 사료"
+t[7646]="예언의 탐지기"
+t[7647]="심판과 구원의 손길"
+t[7648]="그리만트의 걸작품"
+t[7649]="마력깃든 토륨 갑옷 I"
+t[765]="감독관 피즈스프로켓"
+t[7650]="마력깃든 토륨 갑옷 II"
+t[7651]="마력깃든 토륨 갑옷 III"
+t[7652]="괜찮은 거래"
+t[7653]="황제의 판금 허리띠"
+t[7654]="황제의 판금 장화"
+t[7655]="황제의 판금 팔보호구"
+t[7656]="황제의 판금 흉갑"
+t[7657]="황제의 판금 투구"
+t[7658]="황제의 판금 다리보호구"
+t[7659]="황제의 판금 어깨보호구"
+t[766]="마즈라나체"
+t[7660]="늑대 교환 - 북극 늑대"
+t[7661]="늑대 교환 - 붉은 늑대"
+t[7662]="새로운 청색 코도"
+t[7663]="새로운 녹색 코도"
+t[7664]="상아색 랩터 교환"
+t[7665]="붉은 랩터 교환"
+t[7666]="다시 대형 납골당으로"
+t[7667]="물질적인 부탁"
+t[7668]="다크리버의 위협"
+t[7669]="다시 대형 납골당으로..."
+t[767]="예언의 의식"
+t[7670]="그레이슨 섀도브레이커 경"
+t[7671]="빙호 교환"
+t[7672]="흑호 교환"
+t[7673]="서리 산양 교환"
+t[7674]="검은 산양 교환"
+t[7675]="최신형 투명청색 기계타조 교환"
+t[7676]="최신형 흰색 기계타조 교환"
+t[7677]="백마 교환"
+t[7678]="황토마 교환"
+t[768]="가죽 수집"
+t[7681]="Hunter test quest"
+t[7682]="Hunter test quest2"
+t[769]="코도 가죽 가방"
+t[77]="까다로운 임무"
+t[770]="악마의 흔적이 남은 가죽망토"
+t[7701]="현상수배: 감독관 말토류스"
+t[7703]="고르독 일 마무리"
+t[7704]="엄청나게 큰 베개!"
+t[771]="예언의 의식"
+t[772]="예언의 의식"
+t[7721]="변환을 위한 연료"
+t[7722]="불꽃 융해촉진제?"
+t[7723]="두꺼운 손가락의 슬픔"
+t[7724]="뒤꽁무니에서 불을 뿜는 거미"
+t[7725]="잔류물 수집"
+t[7726]="연료 재충전"
+t[7727]="인센도사우루스라니 무슨..."
+t[7728]="도난품: 가열로 바람구멍 및 감시병의 망원경"
+t[7729]="구인광고: 경쟁 선별"
+t[773]="지혜의 의식"
+t[7730]="주크애쉬 출몰"
+t[7731]="채찍쐐기"
+t[7732]="주크애쉬 보고서"
+t[7733]="품질 향상"
+t[7734]="품질 향상"
+t[7735]="온전한 설인 가죽"
+t[7736]="불꽃 융해촉진제 보급품"
+t[7737]="인정받기"
+t[7738]="완전한 설인 가죽"
+t[774]="<UNUSED>"
+t[7741]=" "
+t[775]="썬더 블러프로의 여정"
+t[776]="대지모신의 의식"
+t[7761]="블랙핸드의 명령서"
+t[777]="불길한 예감"
+t[778]="불길한 예감"
+t[7781]="검은바위부족의 군주"
+t[7782]="검은바위부족의 군주"
+t[7783]="검은바위부족의 군주"
+t[7784]="검은바위부족의 군주"
+t[7785]="결정 조사"
+t[7786]="바람추적자 썬더란"
+t[7787]="일어나라, 우레폭풍이여!"
+t[7788]="침략자 처단!"
+t[7789]="은빛날개 분쟁 진압"
+t[779]="대지의 봉인"
+t[7790]="강줄기가 닿는 끝"
+t[7791]="양모 옷감 기부"
+t[7792]="양모 옷감 기부"
+t[7793]="비단 옷감 기부"
+t[7794]="마법 옷감 기부"
+t[7795]="룬무늬 옷감 기부"
+t[7796]="룬무늬 옷감 추가 기부"
+t[7797]="Dimensional Ripper - Everlook"
+t[7798]="비단 옷감 기부"
+t[7799]="마법 옷감 기부"
+t[78]="스탈반의 전설"
+t[780]="전투멧돼지"
+t[7800]="룬무늬 옷감 기부"
+t[7801]="룬무늬 옷감 추가 기부"
+t[7802]="양모 옷감 기부"
+t[7803]="비단 옷감 기부"
+t[7804]="마법 옷감 기부"
+t[7805]="룬무늬 옷감 기부"
+t[7806]="룬무늬 옷감 추가 기부"
+t[7807]="양모 옷감 기부"
+t[7808]="비단 옷감 기부"
+t[78088]="기묘한 유물"
+t[78089]="스톰윈드 자문"
+t[7809]="마법 옷감 기부"
+t[78090]="2차 의견"
+t[78091]="소금 모으기"
+t[78092]="반드시 파괴해야 하는 것"
+t[78093]="델그렌에게 가기"
+t[781]="나라체 야영지에 대한 공격"
+t[7810]="검투사"
+t[7811]="룬무늬 옷감 기부"
+t[7812]="룬무늬 옷감 추가 기부"
 end)()
