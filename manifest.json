@@ -74,7 +74,7 @@
   "sfocus": 246,
   "skin": 28,
   "sla": 7390,
-  "spell": 13959,
+  "spell": 32514,
   "spf": 33,
   "spm": 5637,
   "spw": 15876,
@@ -111,7 +111,7 @@
   "submissions": 67
  },
  "fixes": 7,
- "hash": "162e6db26e5d812e",
+ "hash": "f13cfd9d5f3e548c",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
