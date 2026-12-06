@@ -216,10 +216,13 @@ the build only stamps its version.
   - The sync tool (CommandCenter repo, `sync/sync-recordings.ps1`) sends it as `collected/dbc-<account>-e<batch>.lua`.
     With *clear after sending* (`-SetClear on`) it writes a receipt to `ForeverDB_Collector/Sent.lua`; at the next
     login the collector drops that batch and starts the next one (`epoch`), so batches add up and nothing is sent twice.
-  - In game: collectors whisper new findings in hidden addon messages to a **hub** (`/dbc hub on` on a PC that runs
-    the sync tool; it says "I'm here" in guild / group). The hub keeps them per sender under a hash
-    (`DBCollectorData.relay`); the build counts each sender as a recording of its own. `DBCollector.HUBS` can list
-    the only characters accepted as hub.
+  - In game, everyone shares with everyone: every collector is a hub by default (`/dbc hub off` to stop taking
+    others' findings). It says "I'm here" in guild / group, takes what other collectors found
+    (`DBCollectorData.relay[collector id]`) and carries it until it meets a **sink** - a collector whose PC runs the
+    sync tool (the tool stamps `DBCollectorSync` into `Sent.lua`) - which uploads it. Findings travel under the
+    collector's random id, never a name, as whole tallies; the build files every copy of one collector as one
+    recording (`dbc-relay-<id>`, high-water mark), so a finding that arrives twice counts once. A collector that
+    uploads itself is left out of what others carried for it.
 - **Build:** `tools/build.py` reads `DBCollectorData` like the other recordings (tables loot, skinl, gold, vend, svc,
   qst, npc, obj, item, sp). Vendor rows are merged per item; `svc` letters are added to `nsvc`.
 - **Tests:** `tests/collector_test.lua` (a mock of the game: recording, the database check, sharing, clearing).

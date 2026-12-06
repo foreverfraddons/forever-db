@@ -401,12 +401,13 @@ def main():
             "--out", os.path.join(tmp, "dbc.json"))
     dj = json.load(open(os.path.join(tmp, "dbc.json")))
     check("collector: creature added", dj["npc"]["4242"][0] == "Collector Crab")
-    check("collector: batches and relayed senders add up (4 + 6 + 10 kills, 10 drops)", [4242, 5000] in dj["drop"]["5523"])
+    check("collector: batches add up, a carried collector counts once, an uploader's carried copy is left out (4 + 10 + 6 kills, 10 drops)",
+          [4242, 5000] in dj["drop"]["5523"])
     check("collector: vendor rows from every recording", dj["vp"]["200"]["7000"][:2] == [55, 1] and dj["vp"]["200"]["8001"][:2] == [9, 1]
           and dj["vp"]["200"]["5523"][:2] == [125, 5])
     check("collector: services added", "r" in dj["nsvc"].get("200", dj["nsvc"].get(200, "")) and "v" in dj["nsvc"]["4242"])
     check("collector: working lists and unknown relay tables left out",
-          all("pend" not in json.load(open(os.path.join(dkeep, f))) and "junk" not in json.load(open(os.path.join(dkeep, f)))
+          all("pend" not in json.load(open(os.path.join(dkeep, f))) and "rpend" not in json.load(open(os.path.join(dkeep, f))) and "junk" not in json.load(open(os.path.join(dkeep, f)))
               for f in os.listdir(dkeep)))
     sys.exit(0 if ok else 1)
 

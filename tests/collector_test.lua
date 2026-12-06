@@ -119,37 +119,87 @@ check("service: repair new, vendor known", DBCollectorData.svc[54] == "r")
 fire("QUEST_DETAIL")
 check("quest giver recorded", DBCollectorData.qst[50001].g[1] == "c54" and DBCollectorData.qst[50001].n == "Skyborne Welcome")
 
--- sharing: sender -> hub (a second Lua state would be nicer; here: capture and replay into a hub copy)
-local pend = 0 for _ in pairs(DBCollectorData.pend) do pend = pend + 1 end
+-- sharing: everyone is a hub. Sender -> Carrier (an ordinary player) -> Sink (its PC runs the sync tool)
+local function count(tb) local n = 0 for _ in pairs(tb) do n = n + 1 end return n end
+local function whispers() local w = {} for _, m in ipairs(sentMsgs) do if m[3] == "WHISPER" and m[2]:sub(1, 2) ~= "A|" and not m[2]:match("^C[01]$") then w[#w + 1] = m end end return w end
+local function ackLines() local a = {} for _, m in ipairs(sentMsgs) do if m[2]:sub(1, 2) == "A|" then a[#a + 1] = m[2] end end return a end
+local pend = count(DBCollectorData.pend)
 check("findings pending", pend >= 8)
+check("hub by default", C:IsHub() and not C:IsSink())
 sentMsgs = {}
-fire("CHAT_MSG_ADDON", "DBCollector", "C", "GUILD", "Hubby-Realm")
+fire("CHAT_MSG_ADDON", "DBCollector", "C0", "GUILD", "Carrier-Realm")
 advance(11); advance(60)
-local whispers = {}
-for _, m in ipairs(sentMsgs) do if m[3] == "WHISPER" then whispers[#whispers + 1] = m end end
-check("backlog whispered to the hub", #whispers >= pend and whispers[1][4] == "Hubby-Realm")
-local long = 0 for _, m in ipairs(whispers) do if #m[2] > 255 then long = long + 1 end end
+local w1 = whispers()
+check("own findings whispered to any collector", #w1 >= pend and w1[1][4] == "Carrier-Realm")
+local long = 0 for _, m in ipairs(w1) do if #m[2] > 255 then long = long + 1 end end
 check("messages fit", long == 0)
 local senderData = DBCollectorData
+local sid = senderData.id
 
--- hub side
-DBCollectorData = { hub = true, asked = 1 }; ME = "Hubby"
+-- the carrier takes them, acknowledges, and keeps them to pass on
+DBCollectorData = { asked = 1 }; ME = "Carrier"
 sentMsgs = {}
-for _, m in ipairs(whispers) do fire("CHAT_MSG_ADDON", "DBCollector", m[2], "WHISPER", "Sender-Realm") end
-advance(5); advance(20)
-local r = DBCollectorData.relay[C.Relay.Hash("Sender-Realm")]
-check("hub stored loot", r and r.loot["c:6"].n == 2 and r.loot["c:6"].i[9001] == 1)
-check("hub stored the rest", r.npc[777][1] == "Sea Crawler" and r.vend[54][9001][1] == 7 and r.svc[54] == "r" and r.sp["c:6"][1411][1] == 900
+for _, m in ipairs(w1) do fire("CHAT_MSG_ADDON", "DBCollector", m[2], "WHISPER", "Sender-Realm") end
+advance(5)
+local carrierAcks = ackLines()
+local r = DBCollectorData.relay[sid]
+check("carrier stored loot under the collector id", r and r.loot["c:6"].n == 2 and r.loot["c:6"].i[9001] == 1)
+check("carrier stored the rest", r.npc[777][1] == "Sea Crawler" and r.vend[54][9001][1] == 7 and r.svc[54] == "r" and r.sp["c:6"][1411][1] == 900
   and r.qst[50001].g[1] == "c54" and r.item[9001][1] == "Forever Thing" and r.gold[6].c == 105 and r.skinl[6].i[2318] == 1)
-check("no sender name kept", next(DBCollectorData.relay) ~= "Sender-Realm")
-check("junk refused", C.Relay.Store("X-Realm", "l|c:6|abc|") == false and C.Relay.Store("X-Realm", "z|1") == false)
-local acks = {}
-for _, m in ipairs(sentMsgs) do if m[2]:sub(1, 2) == "A|" then acks[#acks + 1] = m[2] end end
-check("hub acknowledges", #acks >= 1)
--- back to the sender: acks clear pend
+check("no character name kept", DBCollectorData.relay["Sender-Realm"] == nil and count(DBCollectorData.relay) == 1)
+check("junk refused", C.Relay.Store("abcdefghijkl", "l|c:6|abc|") == false and C.Relay.Store("abcdefghijkl", "z|1") == false)
+check("carrier acknowledges", #carrierAcks >= 1)
+check("carrier queues them for a sink", count(DBCollectorData.rpend) >= pend)
+-- the same findings arriving again change nothing (whole tallies)
+for _, m in ipairs(w1) do fire("CHAT_MSG_ADDON", "DBCollector", m[2], "WHISPER", "Sender-Realm") end
+check("arriving twice counts once", DBCollectorData.relay[sid].loot["c:6"].n == 2 and #DBCollectorData.relay[sid].sp["c:6"][1411] == 2)
+-- carrier meets a sink: passes on what it carries
+sentMsgs = {}
+fire("CHAT_MSG_ADDON", "DBCollector", "C1", "GUILD", "Sinky-Realm")
+advance(11); advance(60)
+local w2 = whispers()
+check("carried findings go to the sink, with the first collector's id", #w2 >= pend and w2[1][4] == "Sinky-Realm" and w2[1][2]:find(";" .. sid .. ";", 1, true) ~= nil)
+local carrierData = DBCollectorData
+
+-- the sink
+DBCollectorData = { asked = 1 }; DBCollectorSync = time(); ME = "Sinky"
+check("sync tool seen: this collector uploads", C:IsSink())
+sentMsgs = {}
+for _, m in ipairs(w2) do fire("CHAT_MSG_ADDON", "DBCollector", m[2], "WHISPER", "Carrier-Realm") end
+advance(5)
+local sinkAcks = ackLines()
+local rs = DBCollectorData.relay[sid]
+check("sink has the first collector's findings", rs and rs.loot["c:6"].n == 2 and rs.npc[777][1] == "Sea Crawler" and count(DBCollectorData.relay) == 1)
+check("sink carries nothing onward", count(DBCollectorData.rpend) == 0)
+units.target = { guid = cguid(999, "S1"), name = "Sink Mob", lvl = 5 }
+fire("PLAYER_TARGET_CHANGED")
+check("sink's own findings aren't queued for sharing", DBCollectorData.npc[999] ~= nil and count(DBCollectorData.pend) == 0)
+DBCollectorSync = nil
+
+-- back on the carrier: the sink's acknowledgement lets go of what it carried
+DBCollectorData = carrierData; ME = "Carrier"
+for _, a in ipairs(sinkAcks) do fire("CHAT_MSG_ADDON", "DBCollector", a, "WHISPER", "Sinky-Realm") end
+check("carrier lets go after the sink confirmed", count(DBCollectorData.rpend) == 0 and DBCollectorData.relay[sid] == nil)
+
+-- back on the sender: an ordinary collector's acknowledgement keeps the findings queued, a sink's clears them
 DBCollectorData = senderData; ME = "Sender"
-for _, a in ipairs(acks) do fire("CHAT_MSG_ADDON", "DBCollector", a, "WHISPER", "Hubby-Realm") end
-check("acknowledged findings leave the queue", next(DBCollectorData.pend) == nil)
+units.target = { guid = cguid(777, "A2"), name = "Sea Crawler", lvl = 14, cls = "elite" }
+for _, a in ipairs(carrierAcks) do fire("CHAT_MSG_ADDON", "DBCollector", a, "WHISPER", "Carrier-Realm") end
+check("still queued until a sink has them", count(DBCollectorData.pend) == pend)
+sentMsgs = {}
+fire("CHAT_MSG_ADDON", "DBCollector", "C1", "GUILD", "Sinky-Realm")
+advance(11); advance(60)
+local w3 = whispers()
+DBCollectorData = { asked = 1 }; DBCollectorSync = time(); ME = "Sinky"
+sentMsgs = {}
+for _, m in ipairs(w3) do fire("CHAT_MSG_ADDON", "DBCollector", m[2], "WHISPER", "Sender-Realm") end
+advance(5)
+local acks3 = ackLines()
+DBCollectorSync = nil
+DBCollectorData = senderData; ME = "Sender"
+for _, a in ipairs(acks3) do fire("CHAT_MSG_ADDON", "DBCollector", a, "WHISPER", "Sinky-Realm") end
+check("a sink's acknowledgement clears the queue", count(DBCollectorData.pend) == 0)
+C.Command("hub off"); check("hub off", not C:IsHub()); C.Command("hub on"); check("hub on again", C:IsHub())
 
 -- off switch
 C:SetEnabled(false)

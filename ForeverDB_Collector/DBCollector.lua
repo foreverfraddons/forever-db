@@ -19,8 +19,9 @@
 --   * the sync tool (sync-recordings.ps1) reads DBCollectorData from SavedVariables and sends it. With its
 --     "clear after sending" option it writes a receipt (Sent.lua); at the next login the collector drops what
 --     was sent and starts a new batch (epoch), so nothing is ever sent or counted twice.
---   * in game: collectors whisper new findings (hidden addon messages) to a hub - a collector whose owner
---     runs the sync tool and switched "/dbc hub on". The hub keeps them per sender (a hash, not the name).
+--   * in game: every collector shares with every other one (guild, group) in hidden addon messages, and
+--     carries what it was given until it meets a collector whose PC runs the sync tool, which uploads it.
+--     Findings travel under a random collector id, never a name. "/dbc hub off" stops taking others' findings.
 --
 -- Saved in DBCollectorData (account-wide). /dbc (or /dbcollector): status, on, off, hub on|off, ask.
 local ADDON = ...
@@ -33,11 +34,8 @@ if type(old) == "table" and old.frame then pcall(old.frame.UnregisterAllEvents, 
 local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
--- Characters allowed to act as hub ("Name-Realm" = true). Empty: any collector with hub mode on is accepted.
-C.HUBS = {}
-
 local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp" }
-local STATE = { "recent", "pend", "relay" }
+local STATE = { "recent", "pend", "rpend", "relay" }
 local SPOT_NEAR, SPOT_MAX = 15, 40          -- 1.5% of a map = the same spot; spots kept per map
 local WORLD_NEAR = 60                       -- yards: a known spawn this close = the same spot
 local RECENT = 15 * 60
@@ -70,7 +68,15 @@ C.Data = D
 
 function C:Enabled() return D().on ~= false end
 function C:SetEnabled(v) D().on = v and true or false end
-function C:IsHub() return D().hub == true end
+function C:IsHub() return D().hub ~= false end
+-- a "sink" uploads: the sync tool runs on this PC (it stamps DBCollectorSync into Sent.lua on every run)
+local function isSink()
+  local d = D()
+  local s = tonumber(rawget(_G, "DBCollectorSync"))
+  if s and s > (d.sink or 0) then d.sink = s end
+  return d.sink ~= nil and now() - d.sink < 30 * 86400
+end
+function C:IsSink() return isSink() end
 
 -- Other recorders. Until they hand over (C:TakeOver), the collector leaves their tables to them so
 -- nothing is counted twice: Command Center's Collector (loot, vendors, npcs, quests, items, spots) and
@@ -167,7 +173,7 @@ end
 local seq = 0
 local function mark(kind, key)
   local d = D()
-  if d.hub then return end
+  if isSink() then return end                 -- this PC uploads itself: nothing to pass on in game
   seq = seq + 1
   d.pend[kind .. "|" .. tostring(key)] = seq
 end
@@ -501,10 +507,19 @@ local function onQuest(ending)
 end
 
 ---------------------------------------------------------------------------
--- In-game sharing
+-- In-game sharing: everyone shares with everyone
+--   * Every collector is a hub by default: it says "I'm here" in guild / group, takes what other collectors
+--     found and carries it. A collector whose PC runs the sync tool is a "sink": it uploads, so what reaches
+--     it reaches ForeverDB.
+--   * Everyone else whispers its own new findings to every collector it meets, and what it carries for
+--     others to every sink. Its own findings stay queued until a sink confirms them.
+--   * Findings travel under the collector's random id (DBCollectorData.id), never a name. Counts are whole
+--     tallies ("looted 8 times so far"), so the same finding arriving twice, by two routes or through
+--     three players, is still counted once by the build.
 ---------------------------------------------------------------------------
 local PREFIX = "DBCollector"
-local HELLO_EVERY, HUB_FRESH, GAP, PER_SESSION, MAX_SENDERS = 600, 900, 0.5, 400, 2000
+local HELLO_EVERY, PEER_FRESH, GAP, PER_SESSION = 600, 900, 0.5, 400
+local MAX_ORIGINS, MAX_ORIGINS_SINK = 300, 2000
 local R = {}
 C.Relay = R
 
@@ -527,50 +542,63 @@ local function canSend()
   return true
 end
 local queue, sentN = {}, 0
-local hub, hubAt, lastWhisper = nil, 0, 0
+local peers = {}                 -- [name] = { at = last heard, sink = uploads }
+local told = {}                  -- [name] = { [entry] = seq }   what each collector was sent this session
+local pending = {}               -- [name .. "/" .. id] = { "o" own / "r" carried, entry key, seq }
+local lastTo, lastWhisper = nil, 0
 local function push(text, channel, target)
-  if #queue < 600 then queue[#queue + 1] = { text, channel, target } end
+  if #queue < 800 then queue[#queue + 1] = { text, channel, target } end
 end
 local function sendOne()
   if #queue == 0 or not canSend() then return false end
   local m = table.remove(queue, 1)
-  if m[2] == "WHISPER" then lastWhisper = GetTime() end
+  if m[2] == "WHISPER" then
+    if not peers[m[3]] then return true end           -- (went offline meanwhile)
+    lastTo, lastWhisper = m[3], GetTime()
+  end
   pcall(C_ChatInfo.SendAddonMessage, PREFIX, m[1], m[2], m[3])
   return true
 end
 R.SendOne = sendOne
+local function dropPeer(name)
+  peers[name], told[name] = nil, nil
+  for k in pairs(pending) do if k:sub(1, #name + 1) == name .. "/" then pending[k] = nil end end
+end
 local function text(s)          -- a name safe to put in a message / keep from one
   s = tostring(s or ""):gsub("[%c|;]", " ")
   return s:sub(1, 80)
 end
 
--- an entry as message bodies (each under 240 bytes; every body stands on its own)
+-- an entry as message bodies (every body stands on its own; with the id and origin in front a message
+-- stays under the game's 255 bytes)
+local BODY = 215
 local function chunks(head, parts)
   local out, line = {}, ""
   for _, p in ipairs(parts) do
-    if #head + #line + #p + 1 > 235 and line ~= "" then out[#out + 1] = head .. line; line = "" end
+    if #head + #line + #p + 1 > BODY and line ~= "" then out[#out + 1] = head .. line; line = "" end
     line = line == "" and p or (line .. "," .. p)
   end
   out[#out + 1] = head .. line
   return out
 end
-local function encode(pk)
-  local d = D()
+local function encode(pk, d)
+  d = d or D()
   local kind, key, sub = pk:match("^(%a)|([^|]+)|?(.*)$")
   if not kind then return nil end
   local nkey = tonumber(key)
+  local function tb(name) return type(d[name]) == "table" and d[name] or {} end
   if kind == "l" or kind == "k" then
-    local e = kind == "l" and d.loot[key] or d.skinl[nkey]
+    local e = kind == "l" and tb("loot")[key] or tb("skinl")[nkey]
     if type(e) ~= "table" then return nil end
     local parts = {}
     for it, c in pairs(e.i or {}) do parts[#parts + 1] = it .. ":" .. c end
     return chunks(("%s|%s|%d|"):format(kind, key, e.n or 0), parts)
   elseif kind == "g" then
-    local e = d.gold[nkey]
+    local e = tb("gold")[nkey]
     if type(e) ~= "table" then return nil end
     return { ("g|%d|%d|%d|%d|%d"):format(nkey, e.n or 0, e.c or 0, e.lo or 0, e.hi or 0) }
   elseif kind == "v" then
-    local e = d.vend[nkey]
+    local e = tb("vend")[nkey]
     if type(e) ~= "table" then return nil end
     local parts = {}
     for it, r in pairs(e) do
@@ -578,78 +606,87 @@ local function encode(pk)
     end
     return chunks(("v|%d|"):format(nkey), parts)
   elseif kind == "x" then
-    return d.svc[nkey] and { ("x|%d|%s"):format(nkey, d.svc[nkey]) } or nil
+    return tb("svc")[nkey] and { ("x|%d|%s"):format(nkey, tb("svc")[nkey]) } or nil
   elseif kind == "n" then
-    local e = d.npc[nkey]
+    local e = tb("npc")[nkey]
     if type(e) ~= "table" or not e[1] then return nil end
     return { ("n|%d|%d|%d|%d|%d|%s"):format(nkey, e[2] or 0, e[3] or 0, e[4] or -1, e[5] or 0, text(e[1])) }
   elseif kind == "o" then
-    local e = d.obj[nkey]
+    local e = tb("obj")[nkey]
     return type(e) == "table" and e[1] and { ("o|%d|%s"):format(nkey, text(e[1])) } or nil
   elseif kind == "i" then
-    local e = d.item[nkey]
+    local e = tb("item")[nkey]
     return type(e) == "table" and e[1] and { ("i|%d|%d|%s"):format(nkey, e[2] or -1, text(e[1])) } or nil
   elseif kind == "s" then
     local m = tonumber(sub)
-    local l = m and d.sp[key] and d.sp[key][m]
+    local l = m and tb("sp")[key] and tb("sp")[key][m]
     if type(l) ~= "table" then return nil end
     local parts = {}
     for j = 1, #l - 1, 2 do parts[#parts + 1] = l[j] .. ":" .. l[j + 1] end
     return chunks(("s|%s|%d|"):format(key, m), parts)
   elseif kind == "q" then
-    local e = d.qst[nkey]
+    local e = tb("qst")[nkey]
     if type(e) ~= "table" then return nil end
     local function j(l) return table.concat(type(l) == "table" and l or {}, ",") end
     local s = ("q|%d|%d|%s|%s|%s|%s|%s"):format(nkey, e.lv or 0, j(e.g), j(e.e), j(e.r), j(e.c), text(e.n))
-    return #s <= 240 and { s } or nil
+    return #s <= BODY and { s } or nil
   end
 end
 R.Encode = encode
 
-local pending = {}             -- [id] = { pend key, its seq when sent }
-function R.SendBacklog()
+-- send a collector what it hasn't had from us this session
+function R.SendTo(name)
   local d = D()
-  if not C:Enabled() or d.hub or not hub or now() - hubAt > HUB_FRESH then return 0 end
-  local n = 0
+  local p = peers[name]
+  if not C:Enabled() or not p or now() - p.at > PEER_FRESH or isSink() then return 0 end
+  told[name] = told[name] or {}
+  local t, n = told[name], 0
+  local function send(tag, origin, entry, pk, s, src)
+    if sentN >= PER_SESSION or t[tag .. entry] == s then return true end
+    local bodies = encode(pk, src)
+    if not bodies then return false end
+    local id = tag .. hash(entry)
+    pending[name .. "/" .. id] = { tag, entry, s }
+    t[tag .. entry] = s
+    for i, b in ipairs(bodies) do
+      push((i == #bodies and id or "-") .. ";" .. origin .. ";" .. b, "WHISPER", name)
+      sentN, n = sentN + 1, n + 1
+    end
+    return true
+  end
   for pk, s in pairs(d.pend) do
-    if sentN >= PER_SESSION then break end
-    local id = hash(pk)
-    if not (pending[id] and pending[id][2] == s) then
-      local bodies = encode(pk)
-      if not bodies then
-        d.pend[pk] = nil
-      else
-        pending[id] = { pk, s }
-        for i, b in ipairs(bodies) do
-          push((i == #bodies and id or "-") .. ";" .. b, "WHISPER", hub)
-          sentN, n = sentN + 1, n + 1
-        end
-      end
+    if not send("o", d.id, pk, pk, s, d) then d.pend[pk] = nil end
+  end
+  if p.sink then                               -- what we carry for others: only to someone who uploads
+    for rk, s in pairs(d.rpend) do
+      local origin, pk = rk:match("^(%w+)|(.+)$")
+      local src = origin and d.relay[origin]
+      if not src or not send("r", origin, rk, pk, s, src) then d.rpend[rk] = nil end
     end
   end
   return n
 end
 
--- hub: keep what a sender found, under a hash of its name
+-- keep what another collector found, under its id
 local function num(s, lo, hi)
   local v = tonumber(s)
   if not v or v ~= floor(v) or v < (lo or 0) or v > (hi or 2000000000) then return nil end
   return v
 end
-local function store(sender, body)
+local function store(origin, body)
   local d = D()
-  local h = hash(sender)
-  local r = d.relay[h]
+  local r = d.relay[origin]
   if not r then
     local n = 0
     for _ in pairs(d.relay) do n = n + 1 end
-    if n >= MAX_SENDERS then return false end
+    if n >= (isSink() and MAX_ORIGINS_SINK or MAX_ORIGINS) then return false end
     r = {}
-    d.relay[h] = r
+    d.relay[origin] = r
   end
   r.t = now()
   local kind, rest = body:match("^(%a)|(.*)$")
   local function tbl(name) r[name] = r[name] or {}; return r[name] end
+  local pk
   if kind == "l" or kind == "k" then
     local key, n, list = rest:match("^([%w:]+)|(%d+)|([%d:,]*)$")
     n = num(n, 0, 1000000)
@@ -662,16 +699,19 @@ local function store(sender, body)
       key = num(key, 1); if not key then return false end
       e = tbl("skinl")[key] or { n = 0, i = {} }; r.skinl[key] = e
     end
-    e.n = n                                        -- (their whole tally: the newest replaces it)
+    e.n = max(e.n, n)                              -- whole tallies: they only ever grow
     for it, c in list:gmatch("(%d+):(%d+)") do
       it, c = num(it, 1), num(c, 0, 10000000)
-      if it and c then e.i[it] = c end
+      if it and c then e.i[it] = max(e.i[it] or 0, c) end
     end
+    pk = kind .. "|" .. key
   elseif kind == "g" then
     local id, n, c, lo, hi = rest:match("^(%d+)|(%d+)|(%d+)|(%d+)|(%d+)$")
     id, n, c, lo, hi = num(id, 1), num(n, 0, 1000000), num(c), num(lo), num(hi)
     if not (id and n and c and lo and hi) then return false end
-    tbl("gold")[id] = { n = n, c = c, lo = lo > 0 and lo or nil, hi = hi > 0 and hi or nil }
+    local cur = tbl("gold")[id]
+    if not cur or n >= (cur.n or 0) then r.gold[id] = { n = n, c = c, lo = lo > 0 and lo or nil, hi = hi > 0 and hi or nil } end
+    pk = "g|" .. id
   elseif kind == "v" then
     local id, list = rest:match("^(%d+)|([%d:,]*)$")
     id = num(id, 1)
@@ -683,11 +723,13 @@ local function store(sender, body)
       if it and p and s and a then e[it] = { p, s, a > 0 and a or nil } end
     end
     e.t = now()
+    pk = "v|" .. id
   elseif kind == "x" then
     local id, s = rest:match("^(%d+)|([vritbasf]+)$")
     id = num(id, 1)
     if not id or #s > 8 then return false end
     tbl("svc")[id] = s
+    pk = "x|" .. id
   elseif kind == "n" then
     local id, lo, hi, rank, react, name = rest:match("^(%d+)|(%-?%d+)|(%-?%d+)|(%-?%d+)|(%d+)|(.+)$")
     id = num(id, 1)
@@ -695,16 +737,19 @@ local function store(sender, body)
     if not id or not name or abs(lo) > 100 or abs(hi) > 100 then return false end
     tbl("npc")[id] = { text(name), lo ~= 0 and lo or nil, hi ~= 0 and hi or nil, (rank >= 0 and rank <= 4) and rank or nil,
       (react >= 1 and react <= 8) and react or nil }
+    pk = "n|" .. id
   elseif kind == "o" then
     local id, name = rest:match("^(%d+)|(.+)$")
     id = num(id, 1)
     if not id then return false end
     tbl("obj")[id] = { text(name) }
+    pk = "o|" .. id
   elseif kind == "i" then
     local id, q, name = rest:match("^(%d+)|(%-?%d+)|(.+)$")
     id, q = num(id, 1), tonumber(q)
     if not id then return false end
     tbl("item")[id] = { text(name), (q and q >= 0 and q <= 8) and q or nil }
+    pk = "i|" .. id
   elseif kind == "s" then
     local key, m, list = rest:match("^([co]:%d+)|(%d+)|([%d:,]*)$")
     m = num(m, 1)
@@ -721,6 +766,7 @@ local function store(sender, body)
         if not dup then l[#l + 1] = x; l[#l + 1] = y end
       end
     end
+    pk = "s|" .. key .. "|" .. m
   elseif kind == "q" then
     local id, lv, g, e, rw, ch, name = rest:match("^(%d+)|(%d+)|([co%d,]*)|([co%d,]*)|([%d,]*)|([%d,]*)|(.*)$")
     id, lv = num(id, 1), num(lv, 0, 100)
@@ -730,76 +776,103 @@ local function store(sender, body)
     local function ids(s) local l = {}; for w in s:gmatch("%d+") do l[#l + 1] = tonumber(w) end; return #l > 0 and l or nil end
     q.g, q.e, q.r, q.c = who(g), who(e), ids(rw), ids(ch)
     tbl("qst")[id] = q
+    pk = "q|" .. id
   else
     return false
   end
-  return true
+  return true, pk
 end
 R.Store = store
-
-local ackBuf, ackTo = {}, nil
-local function flushAcks()
-  if not ackTo or #ackBuf == 0 then return end
-  local line = ""
-  for _, id in ipairs(ackBuf) do
-    if #line + #id + 1 > 230 then push("A|" .. line, "WHISPER", ackTo); line = "" end
-    line = line == "" and id or (line .. ";" .. id)
+-- a carried entry reached a sink: no need to keep it
+local FIELD = { l = "loot", k = "skinl", g = "gold", v = "vend", x = "svc", n = "npc", o = "obj", i = "item", q = "qst" }
+local function forget(origin, pk)
+  local r = D().relay[origin]
+  if type(r) ~= "table" then return end
+  local kind, key, sub = pk:match("^(%a)|([^|]+)|?(.*)$")
+  if kind == "s" then
+    if r.sp and r.sp[key] then r.sp[key][tonumber(sub) or 0] = nil; if not next(r.sp[key]) then r.sp[key] = nil end end
+  elseif FIELD[kind] and r[FIELD[kind]] then
+    r[FIELD[kind]][kind == "l" and key or tonumber(key)] = nil
   end
-  if line ~= "" then push("A|" .. line, "WHISPER", ackTo) end
-  ackBuf = {}
+  for _, name in pairs(FIELD) do if r[name] and next(r[name]) then return end end
+  if r.sp and next(r.sp) then return end
+  D().relay[origin] = nil
+end
+
+local acks = {}                  -- [name] = { id, ... }
+local function flushAcks()
+  for name, ids in pairs(acks) do
+    local line = ""
+    for _, id in ipairs(ids) do
+      if #line + #id + 1 > 230 then push("A|" .. line, "WHISPER", name); line = "" end
+      line = line == "" and id or (line .. ";" .. id)
+    end
+    if line ~= "" then push("A|" .. line, "WHISPER", name) end
+  end
+  acks = {}
 end
 local function me() return UnitName and clean(UnitName("player")) or nil end
-local function hubAllowed(sender)
-  if not next(C.HUBS) then return true end
-  return C.HUBS[sender] or C.HUBS[sender:match("^([^%-]+)") or sender] or false
-end
+local function helloText() return isSink() and "C1" or "C0" end
 function R.Hello()
   if not (C:IsHub() and C:Enabled() and canSend()) then return end
-  if IsInGuild and IsInGuild() then push("C", "GUILD") end
-  if IsInRaid and IsInRaid() then push("C", "RAID") elseif IsInGroup and IsInGroup() then push("C", "PARTY") end
+  if IsInGuild and IsInGuild() then push(helloText(), "GUILD") end
+  if IsInRaid and IsInRaid() then push(helloText(), "RAID") elseif IsInGroup and IsInGroup() then push(helloText(), "PARTY") end
 end
 function R.Ask()
-  if C:IsHub() or not C:Enabled() or not canSend() then return end
+  if not C:Enabled() or isSink() or not canSend() or not next(D().pend) then return end
   if IsInGuild and IsInGuild() then push("?", "GUILD") end
 end
 function R.OnMessage(prefix, msg, channel, sender)
   if prefix ~= PREFIX or type(msg) ~= "string" or secret(msg) or type(sender) ~= "string" or secret(sender) then return end
-  if (sender:match("^([^%-]+)") or sender) == me() then return end
-  local isHub = C:IsHub() and C:Enabled()
+  if (sender:match("^([^%-]+)") or sender) == me() or not C:Enabled() then return end
+  local d = D()
+  local flag = msg:match("^C([01])$")
   if msg == "?" then
-    if isHub then push("C", "WHISPER", sender) end
-  elseif msg == "C" then
-    if C:IsHub() or not hubAllowed(sender) then return end
-    hub, hubAt = sender, now()
-    if C_Timer and C_Timer.After then C_Timer.After(2 + math.random() * 8, R.SendBacklog) else R.SendBacklog() end
+    if C:IsHub() then peers[sender] = peers[sender] or { at = now() }; push(helloText(), "WHISPER", sender) end
+  elseif flag then
+    peers[sender] = { at = now(), sink = flag == "1" }
+    if C_Timer and C_Timer.After then C_Timer.After(2 + math.random() * 8, function() R.SendTo(sender) end) else R.SendTo(sender) end
   elseif msg == "B" then
-    if sender == hub then hub = nil; queue = {} end
+    dropPeer(sender)
   elseif msg:sub(1, 2) == "A|" then
-    if sender ~= hub then return end
-    local d = D()
+    local p = peers[sender]
     for id in msg:sub(3):gmatch("[^;]+") do
-      local p = pending[id]
-      if p then
-        if d.pend[p[1]] == p[2] then d.pend[p[1]] = nil end
-        pending[id] = nil
+      local e = pending[sender .. "/" .. id]
+      if e then
+        pending[sender .. "/" .. id] = nil
+        if p and p.sink then                       -- it uploads: this finding is on its way to ForeverDB
+          if e[1] == "o" then
+            if d.pend[e[2]] == e[3] then d.pend[e[2]] = nil end
+          elseif d.rpend[e[2]] == e[3] then
+            d.rpend[e[2]] = nil
+            local origin, pk = e[2]:match("^(%w+)|(.+)$")
+            if origin then forget(origin, pk) end
+          end
+        end
       end
     end
-  elseif isHub and channel == "WHISPER" then
-    local id, body = msg:match("^([%w%-]+);(.+)$")
-    if id and store(sender, body) and id ~= "-" then
-      ackBuf[#ackBuf + 1] = id
-      ackTo = sender
+  elseif channel == "WHISPER" and C:IsHub() then
+    local id, origin, body = msg:match("^([%w%-]+);(%w+);(.+)$")
+    if not id or #origin ~= 12 or origin == d.id then return end
+    local ok, pk = store(origin, body)
+    if ok then
+      if not isSink() then seq = seq + 1; d.rpend[origin .. "|" .. pk] = seq end
       R.got = (R.got or 0) + 1
-      R.ackAt = GetTime() + 1.5
+      if id ~= "-" then
+        acks[sender] = acks[sender] or {}
+        table.insert(acks[sender], id)
+        peers[sender] = peers[sender] or { at = now() }
+        R.ackAt = GetTime() + 1.5
+      end
     end
   end
 end
--- the hub went offline while we were whispering: stop, and keep the game's "no player named" line out of chat
+-- someone we were whispering to went offline: stop, and keep the game's "no player named" line out of chat
 local function hubGone(_, _, sysmsg)
-  if hub and type(sysmsg) == "string" and not secret(sysmsg) and GetTime() - lastWhisper < 5 and ERR_CHAT_PLAYER_NOT_FOUND_S then
-    local short = hub:match("^([^%-]+)") or hub
-    if sysmsg == ERR_CHAT_PLAYER_NOT_FOUND_S:format(hub) or sysmsg == ERR_CHAT_PLAYER_NOT_FOUND_S:format(short) then
-      hub = nil; queue = {}
+  if lastTo and type(sysmsg) == "string" and not secret(sysmsg) and GetTime() - lastWhisper < 5 and ERR_CHAT_PLAYER_NOT_FOUND_S then
+    local short = lastTo:match("^([^%-]+)") or lastTo
+    if sysmsg == ERR_CHAT_PLAYER_NOT_FOUND_S:format(lastTo) or sysmsg == ERR_CHAT_PLAYER_NOT_FOUND_S:format(short) then
+      dropPeer(lastTo)
       return true
     end
   end
@@ -825,7 +898,7 @@ local function applyReceipt()
   if type(r) ~= "table" or not r.clear then return false end
   if tonumber(r.e) ~= d.epoch or tonumber(r.s) ~= d.saved or not d.saved then return false end
   for _, k in ipairs(TABLES) do d[k] = {} end
-  d.pend, d.relay = {}, {}
+  d.pend, d.rpend, d.relay = {}, {}, {}
   d.epoch = d.epoch + 1
   d.cleared = now()
   return true
@@ -859,8 +932,8 @@ local function command(msg)
   if msg == "on" then C:SetEnabled(true); d.asked = d.asked or now(); say("recording is on.")
   elseif msg == "off" then C:SetEnabled(false); d.asked = d.asked or now(); say("recording is off.")
   elseif msg == "ask" then ask()
-  elseif msg == "hub on" then d.hub = true; d.pend = {}; say("this PC is a hub: it keeps what other players' collectors send. Run the sync tool to pass it on.")
-  elseif msg == "hub off" then d.hub = nil; say("hub mode is off.")
+  elseif msg == "hub on" then d.hub = nil; say("sharing is on: this collector takes other players' findings and passes them on.")
+  elseif msg == "hub off" then d.hub = false; d.rpend, d.relay = {}, {}; say("this collector no longer takes other players' findings (its own are still shared).")
   else
     local s = C:Stats()
     say(("recording is %s (batch %d). New to the database: %d loot sources, %d vendors, %d quests, %d NPCs, %d items, %d spots, %d services."):format(
@@ -868,8 +941,9 @@ local function command(msg)
     if ccRecords() or qRecords() then
       say((ccRecords() and "Command Center" or "Questicus") .. " records loot, vendors and NPCs itself on this PC.")
     end
-    if d.hub then say(("hub: %d players' findings kept, %d messages this session."):format(s.senders, R.got or 0))
-    else say(("%d findings wait for a hub%s."):format(s.pending, hub and " (one is online)" or "")) end
+    if isSink() then say(("this PC uploads to ForeverDB (sync tool). Carrying %d other collectors' findings."):format(s.senders))
+    else say(("%d of your findings wait for a collector that uploads. Carrying %d other collectors' findings%s."):format(s.pending, s.senders,
+      C:IsHub() and "" or " (taking new ones is off)")) end
     say("/dbc on | off | ask | hub on | hub off")
   end
 end
@@ -908,7 +982,7 @@ H.GROUP_ROSTER_UPDATE = function() R.helloAt = GetTime() + 10 end
 H.PLAYER_LOGOUT = function()
   local d = D()
   d.saved = now()
-  if d.hub and C_ChatInfo and C_ChatInfo.SendAddonMessage and IsInGuild and IsInGuild() then
+  if C:IsHub() and C:Enabled() and C_ChatInfo and C_ChatInfo.SendAddonMessage and IsInGuild and IsInGuild() then
     pcall(C_ChatInfo.SendAddonMessage, PREFIX, "B", "GUILD")
   end
 end
@@ -952,7 +1026,7 @@ f:SetScript("OnUpdate", function(_, el)
   if helloAcc >= HELLO_EVERY then
     helloAcc = 0
     R.Hello()
-    R.SendBacklog()
+    for name in pairs(peers) do R.SendTo(name) end
   end
 end)
 

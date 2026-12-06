@@ -54,6 +54,7 @@ def as_dict(v):
 
 def load_recordings(folders):
     recs = []
+    relayed = {}
     for folder in folders:
         for path in sorted(glob.glob(os.path.join(folder, "**", "*.lua"), recursive=True)):
             # utf-8-sig: the PC's sync script (PowerShell) writes a byte-order mark, which hid every
@@ -73,14 +74,41 @@ def load_recordings(folders):
                     # recording of its own (kept as <file>-relay-<sender hash>)
                     relay = v.pop("relay", None)
                     v.pop("relayAck", None)
+                    v.pop("rpend", None)
                     recs.append((path, var, v))
                     for h, r in sorted(as_dict(relay).items()):
                         if isinstance(r, dict):
                             allowed = DBC_TABLES if var == "DBCollectorData" else ("resp", "nspawn", "zcross", "osummon")
                             r = {k: val for k, val in r.items() if k in allowed}
-                            if r:
+                            if not r:
+                                continue
+                            if var == "DBCollectorData":
+                                # in-game sharing: findings travel under the first collector's id and may
+                                # arrive by several players and in several batches. They are whole tallies,
+                                # so every copy of one collector is one recording (dbc-relay-<id>), merged
+                                # with the high-water mark - never added up.
+                                name = os.path.join(os.path.dirname(path), "dbc-relay-%s.lua" % h)
+                                if name in relayed:
+                                    relayed[name] = high_water(relayed[name], json_keys(r))
+                                else:
+                                    relayed[name] = json_keys(r)
+                            else:
                                 recs.append((path[:-4] + "-relay-" + str(h) + ".lua", var, r))
+    recs += [(name, "DBCollectorData", r) for name, r in sorted(relayed.items())]
     return recs
+
+
+def drop_relayed_uploaders(recs):
+    """A collector that uploads its own recording (its id is in a dbc-*.lua file) is left out of what other
+    players carried for it, or its findings would count twice."""
+    ids = {str(v.get("id")) for _, var, v in recs if var == "DBCollectorData" and v.get("id")}
+    out = []
+    for path, var, v in recs:
+        m = re.match(r"dbc-relay-(\w+)", os.path.basename(path))
+        if var == "DBCollectorData" and m and m.group(1) in ids:
+            continue
+        out.append((path, var, v))
+    return out
 
 
 # ------------------------------------------------------------------ recordings kept for good
@@ -1357,7 +1385,7 @@ def main():
     fx = json.load(open(a.fixes, encoding="utf-8")) if a.fixes and os.path.exists(a.fixes) else {}
     for k in fx.get("nyi") or []:
         base.setdefault("nyi", {})[str(k) if str(k)[:1] in "iq" else "i%s" % k] = 1
-    recs = keep_recordings(load_recordings(a.collected), a.keep)
+    recs = drop_relayed_uploaders(keep_recordings(load_recordings(a.collected), a.keep))
     agg = merge_recordings(recs)
     merge_extra(recs, agg)
     dt = load_droptables(a.droptables)
