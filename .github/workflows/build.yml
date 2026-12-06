@@ -199,7 +199,9 @@ jobs:
           mkdir -p dist
           mkdir -p addon-src/collected
           # recorded/ keeps every recording for good (counts never go down, nothing recorded is ever dropped)
-          python tools/build.py --base work/base.json --collected collected addon-src/collected --keep recorded --out dist/forever.json \
+          # other players' data (DBCollector, relays) waits in incoming/ - only what the weekly checkup
+          # (comb.yml) passed into combed/ goes into the database
+          python tools/build.py --base work/base.json --collected collected addon-src/collected --keep recorded --incoming incoming --combed combed --out dist/forever.json \
             --sources-json work/sources.json --droptables work/src/droptables/data/shared.json \
             --source-note "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + WoW Forever in-game recordings"
 
@@ -214,10 +216,10 @@ jobs:
       - name: Keep recordings (also when the data didn't change)
         if: steps.diff.outputs.changed != 'true'
         run: |
-          if [ -n "$(git status --porcelain recorded)" ]; then
+          if [ -n "$(git status --porcelain recorded incoming)" ]; then
             git config user.name "forever-db bot"
             git config user.email "actions@users.noreply.github.com"
-            git add recorded
+            git add recorded incoming
             git commit -m "Keep recordings" && git push origin HEAD
           fi
 
@@ -265,7 +267,7 @@ jobs:
           git config user.name "forever-db bot"
           git config user.email "actions@users.noreply.github.com"
           cp dist/report.md REPORT.md
-          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector REPORT.md recorded
+          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector REPORT.md recorded incoming
           git commit -m "ForeverDB $VERSION (data ${{ steps.diff.outputs.new }})" || true
           git tag "v$VERSION"
           git push origin HEAD "v$VERSION"

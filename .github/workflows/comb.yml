@@ -1,0 +1,68 @@
+# Weekly checkup / cleanup of the data other players send (DBCollector, in-game relays).
+# The build keeps it in incoming/ and never uses it directly. Once a week this checks everything in incoming/
+# against the published database (tools/comb.py): junk and fake entries are removed, unusual ones are held
+# until a second player confirms them, and a sender that sends mostly junk is blocked. What's left over is
+# committed to combed/ (with the report COMB.md), and only then does a build put it into a CurseForge release.
+# incoming/ itself is never changed, so a held entry is checked again next week and nothing is lost.
+name: Weekly data checkup
+
+on:
+  schedule:
+    - cron: "41 4 * * 0"          # Sundays 04:41 UTC (Saturday night in Toronto), before the 07:17 build
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: build-db                 # never at the same time as a build
+  cancel-in-progress: false
+
+jobs:
+  comb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Get the published database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/${{ github.repository }}/releases/tags/latest" --jq '.assets[] | select(.name=="forever.json.gz") | .id')
+          gh api -H "Accept: application/octet-stream" "repos/${{ github.repository }}/releases/assets/$id" > forever.json.gz
+          test -s forever.json.gz
+
+      - name: Comb other players' data
+        run: |
+          mkdir -p incoming
+          python tools/comb.py --incoming incoming --db forever.json.gz --fixes fixes.json --out combed --report COMB.md --json comb.json
+          cat COMB.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit what passed
+        id: commit
+        run: |
+          git config user.name "forever-db bot"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p combed
+          git add -A combed COMB.md comb.json
+          if git diff --cached --quiet -- combed; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            git commit -q -m "Weekly data checkup: nothing new passed" || true
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git commit -q -m "Weekly data checkup: combed other players' data"
+          fi
+          git push origin HEAD
+
+      - name: Build with the combed data
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # an ordinary build: it only publishes to CurseForge when the database really changed
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/build.yml/dispatches" -f ref=main

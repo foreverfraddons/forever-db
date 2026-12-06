@@ -9,6 +9,60 @@ def run(*a):
     subprocess.run([sys.executable, *a], check=True, cwd=ROOT)
 
 
+def comb_checks(tmp, check):
+    """tools/comb.py on hand-made DBCollector data: junk removed, unusual entries held until a 2nd player sends them"""
+    d = os.path.join(tmp, "comb")
+    inc, out = os.path.join(d, "incoming"), os.path.join(d, "combed")
+    os.makedirs(inc)
+    db = {"meta": {"hash": "x"}, "nyi": {"i9999": 1}, "umap": {"1411": ["Durotar", 0, 3, 0]},
+          "npc": {"100": ["Bristleback", None, 9, 10, 0], "200": ["Old Vendor", None, 20, 20, 0]},
+          "item": {"5523": ["Clam", 1, 0, 10], "8000": ["Doomblade", 4, 60, 70]},
+          "obj": {"300": ["Chest"]}, "quest": {"50": ["Real Title", 5, 1]}, "iprice": {"5523": [100, 25]}, "drop": {}}
+    json.dump(db, open(os.path.join(d, "db.json"), "w"))
+    a = {"v": 1, "id": "aaaa", "epoch": 1,
+         "npc": {"100": ["Bristleback", 9, 10, 0, 7], "101": ["WTS gold cheap www.gold4u.com", 5, 5, 0, 7],
+                 "102": ["Odd Crab", 5, 99, 0, 7], "200": ["Fake Vendor Name", 20, 20, 0, 7], "103": ["Test Dummy", 1, 1, 0, 7]},
+         "loot": {"c:100": {"n": 4, "i": {"5523": 2, "9999": 1, "8000": 1}}, "c:101": {"n": 2, "i": {"5523": 900}}},
+         "gold": {"100": {"n": 2, "c": 90000000}},
+         "vend": {"200": {"t": 5, "5523": [120, 1], "7777": [-5, 1]}},
+         "sp": {"c:100": {"1411": [100, 200, 5000, 10], "99999": [1, 1]}},
+         "qst": {"50": {"n": "Real Title", "lv": 5, "g": ["c:100", "<b>"]}},
+         "svc": {"200": "vr<"}, "obj": {"301": ["Bristleback"]}, "bogus": {"1": 2}}
+    a["sp"].update({"o:%d" % (500 + i): {"1411": [i, i]} for i in range(60)})     # plenty of good data too
+    b = {"v": 1, "id": "bbbb", "npc": {"200": ["Fake Vendor Name", 20, 20, 0, 7]}}
+    bad = {"npc": {str(1000 + i): ["http://spam%d.com" % i, 1, 1, 0, 0] for i in range(12)}}
+    for n, v in (("dbc-aaaa-e1", a), ("dbc-bbbb-e1", b), ("dbc-aaaa-e1-relay-evil", bad)):
+        json.dump(v, open(os.path.join(inc, n + ".DBCollectorData.json"), "w"))
+    json.dump({"combtrust": []}, open(os.path.join(d, "fixes.json"), "w"))
+
+    def comb():
+        run("tools/comb.py", "--incoming", inc, "--db", os.path.join(d, "db.json"), "--fixes", os.path.join(d, "fixes.json"),
+            "--out", out, "--report", os.path.join(d, "COMB.md"), "--json", os.path.join(d, "comb.json"))
+        return json.load(open(os.path.join(out, "dbc-aaaa-e1.DBCollectorData.json")))
+    c = comb()
+    r = json.load(open(os.path.join(d, "comb.json")))
+    check("comb: spam / test names and impossible levels removed", "101" not in c["npc"] and "102" not in c["npc"]
+          and "103" not in c["npc"] and c["npc"]["100"][0] == "Bristleback")
+    check("comb: never-in-game item and impossible counts removed", "9999" not in c["loot"]["c:100"]["i"]
+          and c["loot"]["c:101"]["i"] == {} and not c.get("gold"))
+    check("comb: high item level from a low creature held", "8000" not in c["loot"]["c:100"]["i"]
+          and c["loot"]["c:100"]["i"]["5523"] == 2)
+    check("comb: bad vendor row, spots off the map, bad givers, bad letters, unknown tables",
+          c["vend"]["200"].get("5523") == [120, 1] and "7777" not in c["vend"]["200"] and c["sp"]["c:100"] == {"1411": [100, 200]} and len(c["sp"]) == 61
+          and c["qst"]["50"]["g"] == ["c:100"] and c["svc"]["200"] == "vr" and "bogus" not in c)
+    check("comb: object named like a creature held", "301" not in c.get("obj", {}))
+    check("comb: a rename confirmed by 2 players is kept", c["npc"].get("200", [None])[0] == "Fake Vendor Name")
+    check("comb: a sender sending mostly junk is blocked whole", "relay-evil" in r["blocked"]
+          and not os.path.exists(os.path.join(out, "dbc-aaaa-e1-relay-evil.DBCollectorData.json")))
+    os.remove(os.path.join(inc, "dbc-bbbb-e1.DBCollectorData.json"))
+    check("comb: a rename by one player waits", "200" not in comb()["npc"])
+    json.dump({"combtrust": ["aaaa"]}, open(os.path.join(d, "fixes.json"), "w"))
+    c = comb()
+    check("comb: trusted sender's held entries pass, junk still removed", c["npc"].get("200") and "8000" in c["loot"]["c:100"]["i"]
+          and "101" not in c["npc"])
+    check("comb: report written", "Weekly checkup" in open(os.path.join(d, "COMB.md")).read())
+
+
 def main():
     tmp = tempfile.mkdtemp()
     dump, col, out = os.path.join(tmp, "dump"), os.path.join(tmp, "collected"), os.path.join(tmp, "addon")
@@ -56,7 +110,19 @@ def main():
     sp6 = [g for g in db["spw"].get("c6", []) if g[0] == 0]
     check("new spawn points merged, near ones once", sp6 and sum(1 for g in sp6 for k in range(1, len(g) - 1, 2) if abs(g[k] - 10000) < 30) == 1)
     check("hand-set route paths kept", db["fpath"].get("complete:5", {}).get("n") == [1, 2, 3, 4, 5, 6])
-    check("findings relayed in game from another player count as their own recording", db["resp"].get("c7777") == 300)
+    check("findings relayed from another player wait for the comb", db["resp"].get("c7777") is None)
+    # other players' data: kept in incoming/, combed, then used (tools/comb.py)
+    inc, cmb = os.path.join(tmp, "incoming"), os.path.join(tmp, "combed")
+    run("tools/build.py", "--base", os.path.join(tmp, "base.json"), "--collected", col, "--out", os.path.join(tmp, "f2.json"),
+        "--incoming", inc, "--droptables", os.path.join(HERE, "fixtures", "droptables.json"))
+    check("relayed sender kept in incoming/, not used yet", any("-relay-" in f for f in os.listdir(inc))
+          and json.load(open(os.path.join(tmp, "f2.json")))["meta"]["waitingForComb"] >= 1)
+    run("tools/comb.py", "--incoming", inc, "--db", os.path.join(tmp, "f2.json"), "--fixes", os.path.join(tmp, "nofixes.json"),
+        "--out", cmb, "--report", os.path.join(tmp, "COMB.md"), "--json", os.path.join(tmp, "comb.json"))
+    run("tools/build.py", "--base", os.path.join(tmp, "base.json"), "--collected", col, "--out", os.path.join(tmp, "f3.json"),
+        "--incoming", inc, "--combed", cmb, "--droptables", os.path.join(HERE, "fixtures", "droptables.json"))
+    check("findings relayed from another player used once combed", json.load(open(os.path.join(tmp, "f3.json")))["resp"].get("c7777") == 300)
+    comb_checks(tmp, check)
     check("zone border crossings: near points merged, removed ones gone", db["zcross"]["1"]["14-17"] == [305, -3768])
     check("walls drawn by hand kept, removed ones gone", db["walls"].get("1", {}).get("wa", {}).get("n") == [0, 0, 50, 50] and "wb" not in db["walls"].get("1", {}))
     check("zone outline redrawn by hand", db["zbord"].get("9001", {}).get("w") == [[0, 0, 100, 0, 100, 100]] and db["zbordEd"].get("1"))
@@ -395,10 +461,15 @@ def main():
     shutil.copy(os.path.join(HERE, "rec1.lua"), dcol)
     shutil.copy(os.path.join(HERE, "dbc1.lua"), os.path.join(dcol, "dbc-0de876f5e912-e1.lua"))
     shutil.copy(os.path.join(HERE, "dbc2.lua"), os.path.join(dcol, "dbc-0de876f5e912-e2.lua"))
-    dkeep = os.path.join(tmp, "dbc-keep")
+    dkeep, dinc, dcmb = os.path.join(tmp, "dbc-keep"), os.path.join(tmp, "dbc-incoming"), os.path.join(tmp, "dbc-combed")
+    run("tools/build.py", "--base", os.path.join(tmp, "base.json"), "--collected", dcol, "--keep", dkeep, "--incoming", dinc,
+        "--out", os.path.join(tmp, "dbc0.json"))
+    check("collector: nothing from DBCollector before the comb", "4242" not in json.load(open(os.path.join(tmp, "dbc0.json")))["npc"])
+    run("tools/comb.py", "--incoming", dinc, "--db", os.path.join(tmp, "dbc0.json"), "--out", dcmb,
+        "--report", os.path.join(tmp, "dbc-COMB.md"), "--json", os.path.join(tmp, "dbc-comb.json"))
     for _ in range(2):          # twice: a kept batch read again doesn't count twice
-        run("tools/build.py", "--base", os.path.join(tmp, "base.json"), "--collected", dcol, "--keep", dkeep,
-            "--out", os.path.join(tmp, "dbc.json"))
+        run("tools/build.py", "--base", os.path.join(tmp, "base.json"), "--collected", dcol, "--keep", dkeep, "--incoming", dinc,
+            "--combed", dcmb, "--out", os.path.join(tmp, "dbc.json"))
     dj = json.load(open(os.path.join(tmp, "dbc.json")))
     check("collector: creature added", dj["npc"]["4242"][0] == "Collector Crab")
     check("collector: batches add up, a carried collector counts once, an uploader's carried copy is left out (4 + 10 + 6 kills, 10 drops)",
@@ -407,8 +478,8 @@ def main():
           and dj["vp"]["200"]["5523"][:2] == [125, 5])
     check("collector: services added", "r" in dj["nsvc"].get("200", dj["nsvc"].get(200, "")) and "v" in dj["nsvc"]["4242"])
     check("collector: working lists and unknown relay tables left out",
-          all("pend" not in json.load(open(os.path.join(dkeep, f))) and "rpend" not in json.load(open(os.path.join(dkeep, f))) and "junk" not in json.load(open(os.path.join(dkeep, f)))
-              for f in os.listdir(dkeep)))
+          all("pend" not in json.load(open(os.path.join(dinc, f))) and "rpend" not in json.load(open(os.path.join(dinc, f))) and "junk" not in json.load(open(os.path.join(dinc, f)))
+              for f in os.listdir(dinc)))
     sys.exit(0 if ok else 1)
 
 

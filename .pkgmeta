@@ -12,6 +12,10 @@ ignore:
   - slices
   - collected
   - recorded
+  - incoming
+  - combed
+  - COMB.md
+  - comb.json
   - work
   - dist
   - out

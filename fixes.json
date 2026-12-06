@@ -48,5 +48,11 @@
  "dropnpc": [
   17078
  ],
- "_about_dropnpc": "17078 Jimmy McWeaksauce <Cool Guy>: a developer joke NPC listed as a Soul Shard vendor - user's report 2026-12-06"
+ "_about_dropnpc": "17078 Jimmy McWeaksauce <Cool Guy>: a developer joke NPC listed as a Soul Shard vendor - user's report 2026-12-06",
+ "_about_comb": "Weekly checkup of other players' data (tools/comb.py, comb.yml). combtrust: senders whose 'held' entries pass without a second player (account hash of dbc-<hash>-e<n> / rec-<hash> files; relays are relay-<hash>) - the user's own accounts. combblock: senders that are always left out.",
+ "combtrust": [
+  "16d32a1151c7",
+  "0de876f5e912"
+ ],
+ "combblock": []
 }

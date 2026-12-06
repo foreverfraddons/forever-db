@@ -179,6 +179,23 @@ def keep_recordings(recs, folder):
     return [(os.path.join(folder, n + ".json"), n.rsplit(".", 1)[-1], v) for n, v in sorted(kept.items())]
 
 
+# ------------------------------------------------------------------ other players' data waits for the comb
+def from_others(path, var):
+    """DBCollector recordings and relayed senders: kept in incoming/ and only used once tools/comb.py has
+    checked them (combed/). Our own Command Center / Questicus recordings go straight in."""
+    return var == "DBCollectorData" or "-relay-" in os.path.basename(str(path))
+
+
+def load_combed(folder):
+    recs = []
+    if not folder or not os.path.isdir(folder):
+        return recs
+    for path in sorted(glob.glob(os.path.join(folder, "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            recs.append((path, os.path.basename(path)[:-5].rsplit(".", 1)[-1], json.load(f)))
+    return recs
+
+
 def merge_recordings(recs):
     agg = {"loot": {}, "vend": {}, "qst": {}, "npc": {}, "obj": {}, "sp": {}, "item": {}, "qsp": {}, "qsrc": {},
            "ptl": {}, "qwk": {}, "removed": {}, "svc": {}}
@@ -1374,6 +1391,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--source-note", default="cMaNGOS classic-db (GPL-3.0) + WoW Forever in-game recordings")
     ap.add_argument("--keep", help="folder that keeps every recording for good (recorded/ in the repo)")
+    ap.add_argument("--incoming", help="folder that keeps other players' data (DBCollector, relays) until it's combed")
+    ap.add_argument("--combed", help="other players' data that passed the weekly checkup (tools/comb.py)")
     ap.add_argument("--droptables", help="Drop Tables data/shared.json (CC BY-SA 4.0)")
     ap.add_argument("--sources-json", help="JSON list of {name, repo, ref, licence} for meta.sourceList")
     ap.add_argument("--fixes", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fixes.json"),
@@ -1385,7 +1404,13 @@ def main():
     fx = json.load(open(a.fixes, encoding="utf-8")) if a.fixes and os.path.exists(a.fixes) else {}
     for k in fx.get("nyi") or []:
         base.setdefault("nyi", {})[str(k) if str(k)[:1] in "iq" else "i%s" % k] = 1
-    recs = drop_relayed_uploaders(keep_recordings(load_recordings(a.collected), a.keep))
+    # other players' data (DBCollector, relays) never goes in uncombed: it's kept in incoming/ and the weekly
+    # checkup (tools/comb.py, comb.yml) writes what passed to combed/, which is what the build uses
+    raw = drop_relayed_uploaders(load_recordings(a.collected))
+    waiting = keep_recordings([r for r in raw if from_others(r[0], r[1])], a.incoming) if a.incoming else []
+    recs = [r for r in keep_recordings([r for r in raw if not from_others(r[0], r[1])], a.keep) if not from_others(r[0], r[1])]
+    combed = load_combed(a.combed)
+    recs += combed
     agg = merge_recordings(recs)
     merge_extra(recs, agg)
     dt = load_droptables(a.droptables)
@@ -1406,6 +1431,8 @@ def main():
         "hash": h[:16],
         "sources": a.source_note,
         "recordings": len(recs),
+        "combed": len(combed),
+        "waitingForComb": len(waiting),
         "dropTables": dict(dts, built=(dt or {}).get("built"), submissions=(dt or {}).get("submissions")),
         "fixes": fixed,
         "chainPrereqs": chained,
