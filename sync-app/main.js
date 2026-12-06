@@ -1,7 +1,7 @@
 // ForeverDB Sync - main process: finds the game, sends new collector batches to the sync server, writes the
 // collector's receipts, keeps the history, and serves the pages their data.
 "use strict";
-const { app, BrowserWindow, Tray, Menu, ipcMain, dialog, shell, nativeImage } = require("electron");
+const { app, BrowserWindow, Tray, Menu, ipcMain, dialog, shell, nativeImage, Notification } = require("electron");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
@@ -131,9 +131,32 @@ async function checkUpdate(manual) {
       if (p - last >= 0.05) { last = p; update.progress = p; push(); }
     });
     update = { state: "ready", version: found.version, file, checked: !!found.sha256 }; push();
+    announceUpdate(found.version);
   } catch (e) {
     update = { state: "error", error: String(e.message || e) }; push();
   }
+}
+// make a ready update hard to miss: a Windows notification, a flashing taskbar button, the tray
+function announceUpdate(version) {
+  try {
+    if (tray) {
+      tray.setToolTip("ForeverDB Sync - version " + version + " is ready, restart to update");
+      tray.setContextMenu(Menu.buildFromTemplate([
+        { label: "Restart to update to " + version, click: () => installUpdate() },
+        { type: "separator" },
+        { label: "Open ForeverDB Sync", click: () => { win.show(); win.focus(); } },
+        { label: "Sync now", click: () => syncNow("manual") },
+        { type: "separator" },
+        { label: "Quit", click: () => { quitting = true; app.quit(); } },
+      ]));
+    }
+    if (win && !win.isDestroyed() && !win.isFocused()) { win.flashFrame(true); win.once("focus", () => win.flashFrame(false)); }
+    if (Notification.isSupported()) {
+      const n = new Notification({ title: "ForeverDB Sync " + version + " is ready", body: "Click to open, then restart to update.", icon: path.join(__dirname, "build", "icon.png") });
+      n.on("click", () => { win.show(); win.focus(); });
+      n.show();
+    }
+  } catch (e) { /* the banner in the window still shows */ }
 }
 function installUpdate() {
   if (update.state !== "ready" || !update.file || !fs.existsSync(update.file)) return false;
@@ -189,6 +212,7 @@ if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on("second-instance", () => { if (win) { win.show(); win.focus(); } });
   app.whenReady().then(() => {
+    app.setAppUserModelId("com.foreverfraddons.foreverdbsync");
     loadSettings();
     createWindow(process.argv.includes("--hidden"));
     createTray();

@@ -14,7 +14,7 @@ function ago(t) {
 const clock = (t) => new Date(t).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
 const kb = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round((b || 0) / 1024)) + " KB");
 
-let state = null, online = null, dbInfo = null;
+let state = null, online = null, dbInfo = null, dismissedUpdate = "";
 const TITLES = { dashboard: "Dashboard", uploads: "My uploads", database: "Database", chat: "Chat", settings: "Settings" };
 
 // ------------------------------------------------------------------ navigation
@@ -148,6 +148,11 @@ function render() {
     error: "Couldn't check for updates: " + u.error }[u.state] || "";
   $("#sVersion").textContent = "ForeverDB Sync " + s.version + (uText ? " · " + uText : "");
   $("#sAuto").checked = s.settings.autoUpdate !== false;
+  const ready = u.state === "ready";
+  $("#updBar").hidden = !ready || dismissedUpdate === u.version;
+  $("#updTitle").textContent = "Version " + (u.version || "") + " is ready";
+  $("#navUpd").hidden = !ready;
+  $("#updateBtn").classList.toggle("glow", ready);
   const ub = $("#updateBtn");
   ub.hidden = !(u.state === "ready" || u.state === "downloading" || u.state === "available");
   ub.disabled = u.state === "downloading";
@@ -309,6 +314,8 @@ $("#sEvery").addEventListener("change", (e) => save({ everyMinutes: Number(e.tar
 $("#sClear").addEventListener("change", (e) => save({ clearAfterSend: e.target.checked }));
 $("#sStart").addEventListener("change", (e) => save({ startWithWindows: e.target.checked }));
 $("#sTray").addEventListener("change", (e) => save({ closeToTray: e.target.checked }));
+$("#updNow").addEventListener("click", () => window.api.updateInstall());
+$("#updLater").addEventListener("click", () => { dismissedUpdate = (state.update && state.update.version) || "x"; render(); });
 $("#sAuto").addEventListener("change", (e) => save({ autoUpdate: e.target.checked }));
 $("#updateBtn").addEventListener("click", async () => {
   if (state.update && state.update.state === "ready") window.api.updateInstall(); else { state = await window.api.updateCheck(); render(); }

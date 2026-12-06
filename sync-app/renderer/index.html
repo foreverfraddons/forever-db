@@ -19,7 +19,7 @@
       <button data-page="database"><i class="ic ic-db"></i>Database</button>
       <button data-page="chat"><i class="ic ic-chat"></i>Chat <em id="navOnline"></em></button>
       <hr>
-      <button data-page="settings"><i class="ic ic-cog"></i>Settings</button>
+      <button data-page="settings"><i class="ic ic-cog"></i>Settings <em class="dot" id="navUpd" hidden></em></button>
       <button data-link="https://github.com/foreverfraddons/forever-db"><i class="ic ic-help"></i>Help</button>
     </nav>
     <div class="who">
@@ -42,6 +42,11 @@
         <div class="winbtns"><button data-win="min" aria-label="Minimise">&#x2013;</button><button data-win="max" aria-label="Maximise">&#x25A1;</button><button data-win="close" aria-label="Close">&#x2715;</button></div>
       </div>
     </header>
+    <div class="updbar" id="updBar" hidden role="status">
+      <span class="updicon" aria-hidden="true">&#x2191;</span>
+      <div><b id="updTitle">An update is ready</b><span id="updText">Restart ForeverDB Sync to finish installing it.</span></div>
+      <button class="btn dark" id="updNow">Restart now</button><button class="btn plain" id="updLater">Later</button>
+    </div>
     <div class="demo" id="demo" hidden>Preview with made-up sample data - not real numbers</div>
 
     <section class="page" id="page-dashboard">
