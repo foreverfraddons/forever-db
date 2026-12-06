@@ -12,6 +12,7 @@ function ago(t) {
   return new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
 const clock = (t) => new Date(t).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+const newerVersion = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
 const kb = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round((b || 0) / 1024)) + " KB");
 
 let state = null, online = null, dbInfo = null, dismissedUpdate = "";
@@ -153,6 +154,18 @@ function render() {
   $("#sAddon").textContent = at;
   $("#sAddonAuto").checked = s.settings.autoAddon !== false;
   $("#addonBtn").disabled = a.state === "updating" || !s.wowOk;
+  // dashboard: green = latest version, yellow = update available, red = not installed
+  const bar = $("#addonBar"), act = $("#addonAct");
+  let cls = "", title = "ForeverDB addon", text = "Checking ...", btn = "";
+  if (!s.wowOk) { cls = "bad"; title = "ForeverDB addon: game folder not found"; text = "Choose your WoW: Forever folder so the addon can be checked and installed."; btn = "Open Settings"; }
+  else if (a.state === "updating") { cls = "busy"; title = "ForeverDB addon: " + (av ? "updating" : "installing"); text = a.message || "Working ..."; }
+  else if (!av) { cls = "bad"; title = "ForeverDB addon: not installed"; text = a.published ? "Version " + a.published + " is ready to install into your AddOns folder." : "It can be installed into your AddOns folder from here."; btn = "Install"; }
+  else if (a.state === "error") { cls = "warn"; title = "ForeverDB addon " + av; text = "Couldn't update: " + a.error; btn = "Try again"; }
+  else if (a.published && av !== a.published && !newerVersion(av, a.published)) { cls = "warn"; title = "ForeverDB addon " + av + ": update available"; text = "Version " + a.published + " is out." + (s.settings.autoAddon !== false ? " It installs by itself in a moment." : ""); btn = "Update"; }
+  else if (a.published) { cls = "good"; title = "ForeverDB addon " + av + ": latest version"; text = (a.updatedAt ? "Updated " + ago(a.updatedAt) + " - type /reload in game to use it. " : "") + (a.installed.ForeverDB_Collector ? "Collector included." : "The collector comes with the next published version."); }
+  else { title = "ForeverDB addon " + av; text = "Checking for the latest version ..."; }
+  bar.className = "addonbar " + cls; $("#addonTitle").textContent = title; $("#addonText").textContent = text;
+  act.hidden = !btn; act.textContent = btn; act.dataset.what = btn;
   const u = s.update || { state: "idle" };
   const uText = { checking: "Checking for updates ...", none: "You have the newest version.", available: "Version " + u.version + " is available.",
     downloading: "Downloading version " + u.version + " ... " + Math.round((u.progress || 0) * 100) + "%", ready: "Version " + u.version + " is ready - restart to update.",
@@ -379,6 +392,10 @@ $("#bgShots").addEventListener("click", async () => {
     b.addEventListener("click", async () => { state = await window.api.setBg(f.path); box.hidden = true; render(); });
     box.append(b);
   }
+});
+$("#addonAct").addEventListener("click", async () => {
+  if ($("#addonAct").dataset.what === "Open Settings") { go("settings"); return; }
+  $("#addonAct").hidden = true; state = await window.api.addonCheck(); render();
 });
 $("#sAddonAuto").addEventListener("change", (e) => save({ autoAddon: e.target.checked }));
 $("#addonBtn").addEventListener("click", async () => { $("#addonBtn").disabled = true; state = await window.api.addonCheck(); render(); });
