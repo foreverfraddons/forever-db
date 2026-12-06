@@ -146,3 +146,7 @@ main { display: flex; flex-direction: column; min-width: 0; height: 100%; }
 .tlist { min-height: 0; overflow-y: auto; display: block; padding-right: 4px; } .tlist button { width: 100%; margin-bottom: 2px; }
 .tscroll { min-height: 0; overflow: auto; }
 .btn.update { background: none; border-color: var(--mint); color: var(--mint); }
+.credits { display: flex; flex-direction: column; gap: 4px; padding: 12px 8px 0; margin-top: 12px; border-top: 1px solid var(--line2); font-size: 12px; color: var(--text3); }
+.credits b { color: var(--text2); font-weight: 600; } .credits i { font-style: normal; margin: 0 6px; }
+.credits button { background: none; border: 0; padding: 0; color: var(--mint); cursor: pointer; font-size: 12px; } .credits button:hover { text-decoration: underline; }
+.credits button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 3px; }

@@ -32,7 +32,7 @@ $("#nav").addEventListener("click", (e) => {
 });
 document.addEventListener("click", (e) => {
   const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go);
-  const l = e.target.closest(".page [data-link]"); if (l) window.api.openLink(l.dataset.link);
+  const l = e.target.closest(".page [data-link], .credits [data-link]"); if (l) window.api.openLink(l.dataset.link);
   const w = e.target.closest("[data-win]"); if (w) window.api.window(w.dataset.win);
 });
 
