@@ -22,7 +22,7 @@
   "ftime": 6,
   "fvend": 348,
   "gevent": 99,
-  "gold": 1948,
+  "gold": 1960,
   "hol": 23,
   "idrop": 2750,
   "ieff": 9026,
@@ -64,12 +64,12 @@
   "rare": 2,
   "resp": 10,
   "rew": 3211,
-  "seen": 3109,
+  "seen": 3120,
   "seff": 3931,
   "skin": 28,
   "sla": 7390,
   "spf": 33,
-  "spm": 5625,
+  "spm": 5637,
   "spw": 15876,
   "spz": 16539,
   "start": 832,
@@ -96,13 +96,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796575433,
-  "kills": 83310,
-  "mobs": 3089,
-  "submissions": 66
+  "built": 1796587088,
+  "kills": 84283,
+  "mobs": 3100,
+  "submissions": 67
  },
  "fixes": 7,
- "hash": "a46ecab737874a69",
+ "hash": "fbae8f399a949390",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -151,7 +151,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "8002281",
+   "ref": "675eb99",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -159,7 +159,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "legacy",
-   "ref": "746e4d4",
+   "ref": "37ef9b6",
    "repo": "cjber/legacy-forever",
    "title": "LegacyForever"
   },
@@ -167,7 +167,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "71e8026",
+   "ref": "f92e820",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
@@ -175,7 +175,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "c35cad6",
+   "ref": "c7a85b0",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
