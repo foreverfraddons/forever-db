@@ -1,12 +1,13 @@
 # ForeverDB merge report
 
-Sources in priority order: clientloc, client, questie, att, vmangos, cmangos, pfquest, legacy, spf, terrain (Forever sources win any field they have; otherwise the most common value wins).
+Sources in priority order: clientloc, spells, client, questie, att, vmangos, cmangos, pfquest, legacy, spf, terrain (Forever sources win any field they have; otherwise the most common value wins).
 
 ## Entries per source
 
 | Source | npc | obj | item | quest |
 |---|---|---|---|---|
 | clientloc | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
+| spells | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | client | 0 (0 only here) | 0 (0 only here) | 32011 (5341 only here) | 0 (0 only here) |
 | questie | 15570 (5175 only here) | 7495 (754 only here) | 24227 (246 only here) | 6106 (168 only here) |
 | att | 1746 (0 only here) | 253 (2 only here) | 14590 (3 only here) | 5181 (99 only here) |
@@ -17,7 +18,7 @@ Sources in priority order: clientloc, client, questie, att, vmangos, cmangos, pf
 | spf | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | terrain | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 
-Merged: npc 15836, obj 12126, item 32280, quest 6386, qg 5704, qe 6066, vend 3937, rew 3208, drop 11054, odrop 3766, idrop 2750, qx 6106, nfac 7639, dng 237, ind 239, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3407, mtree 2883, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 103, wmo 1081, legacy 6, lcrit 6, explore 43, spf 33, zbord 58, abord 833, agrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 487, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, toy 22, start 832, world 3136, spw 15877, spz 16543, qtext 6058
+Merged: npc 15836, obj 12126, item 32280, quest 6386, qg 5704, qe 6066, vend 3937, rew 3208, drop 11054, odrop 3766, idrop 2750, qx 6106, nfac 7639, dng 237, ind 239, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3407, mtree 2883, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 103, wmo 1081, legacy 6, lcrit 6, explore 43, spf 33, zbord 58, abord 833, agrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 487, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, toy 22, spell 13959, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 13978, start 830, world 3136, spw 15877, spz 16543, qtext 6058
 
 Forever-only entries (only the Forever source has them): npc 5175, obj 756, item 5590, quest 267
 

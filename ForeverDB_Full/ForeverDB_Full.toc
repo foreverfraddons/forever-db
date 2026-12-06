@@ -2,7 +2,7 @@
 ## Title: ForeverDB (Full)
 ## Notes: The complete ForeverDB: every drop source of every item (uncapped), every map position and which source each entry came from. Loaded only when an addon asks for it (global ForeverDBFull).
 ## Author: Fatedfr
-## Version: 2026.12.06.80
+## Version: 2026.12.06.81
 ## LoadOnDemand: 1
 ## X-License: GPL-3.0 - sources and their licences in LICENSE-DATA.txt
 ## X-Website: https://github.com/foreverfraddons/forever-db
@@ -14,3 +14,4 @@ ForeverDB_Full_4.lua
 ForeverDB_Full_5.lua
 ForeverDB_Full_6.lua
 ForeverDB_Full_7.lua
+ForeverDB_Full_8.lua
