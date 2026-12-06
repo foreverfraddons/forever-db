@@ -274,7 +274,7 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         uses: BigWigsMods/packager@v2
         with:
-          args: -p ${{ env.CF_PROJECT }}
+          args: -p ${{ env.CF_PROJECT }} -g 1.60.1   # CurseForge game version: WoW Forever 1.60.1 only (the toc keeps 120007 so the client still loads it)
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
 
