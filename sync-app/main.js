@@ -22,6 +22,7 @@ const readJson = (name, fallback) => { try { return JSON.parse(fs.readFileSync(f
 const writeJson = (name, value) => { fs.mkdirSync(dataDir(), { recursive: true }); fs.writeFileSync(file(name), JSON.stringify(value, null, 1)); };
 
 let settings, history, status = { syncing: false, last: null, message: "", server: "" };
+let lastUpdateCheck = 0;
 let update = { state: "idle" };          // idle | checking | none | downloading | ready | error
 
 function loadSettings() {
@@ -118,6 +119,7 @@ async function syncNow(reason) {
 async function checkUpdate(manual) {
   if (update.state === "checking" || update.state === "downloading") return;
   if (update.state === "ready" && !manual) return;
+  lastUpdateCheck = Date.now();
   try {
     update = { state: "checking" }; push();
     const found = await updater.check(app.getVersion());
@@ -192,7 +194,13 @@ else {
     createTray();
     schedule();
     setTimeout(() => syncNow("start"), 4000);
-    if (app.isPackaged) { setTimeout(() => checkUpdate(false), 15000); setInterval(() => checkUpdate(false), 6 * 3600000); }
+    if (app.isPackaged) {
+      // shortly after start, every 30 minutes, and when the window is brought up after a while
+      setTimeout(() => checkUpdate(false), 8000);
+      setInterval(() => checkUpdate(false), 30 * 60000);
+      win.on("show", () => { if (Date.now() - lastUpdateCheck > 10 * 60000) checkUpdate(false); });
+      win.on("focus", () => { if (Date.now() - lastUpdateCheck > 10 * 60000) checkUpdate(false); });
+    }
   });
   app.on("before-quit", () => { quitting = true; });
   app.on("window-all-closed", () => { /* stays in the tray */ });

@@ -148,7 +148,10 @@ function render() {
     error: "Couldn't check for updates: " + u.error }[u.state] || "";
   $("#sVersion").textContent = "ForeverDB Sync " + s.version + (uText ? " · " + uText : "");
   $("#sAuto").checked = s.settings.autoUpdate !== false;
-  $("#updateBtn").hidden = u.state !== "ready"; $("#updateBtn").textContent = "Restart to update to " + (u.version || "");
+  const ub = $("#updateBtn");
+  ub.hidden = !(u.state === "ready" || u.state === "downloading" || u.state === "available");
+  ub.disabled = u.state === "downloading";
+  ub.textContent = u.state === "ready" ? "Restart to update to " + u.version : u.state === "downloading" ? "Downloading update " + Math.round((u.progress || 0) * 100) + "%" : "Update to " + u.version;
   const uc = $("#updCheck"); uc.disabled = u.state === "checking" || u.state === "downloading";
   uc.textContent = u.state === "ready" ? "Restart to update" : u.state === "available" ? "Download it" : "Check for updates";
 }
@@ -307,7 +310,9 @@ $("#sClear").addEventListener("change", (e) => save({ clearAfterSend: e.target.c
 $("#sStart").addEventListener("change", (e) => save({ startWithWindows: e.target.checked }));
 $("#sTray").addEventListener("change", (e) => save({ closeToTray: e.target.checked }));
 $("#sAuto").addEventListener("change", (e) => save({ autoUpdate: e.target.checked }));
-$("#updateBtn").addEventListener("click", () => window.api.updateInstall());
+$("#updateBtn").addEventListener("click", async () => {
+  if (state.update && state.update.state === "ready") window.api.updateInstall(); else { state = await window.api.updateCheck(); render(); }
+});
 $("#updCheck").addEventListener("click", async () => {
   if (state.update && state.update.state === "ready") { window.api.updateInstall(); return; }
   state = await window.api.updateCheck(); render();

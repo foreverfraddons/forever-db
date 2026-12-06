@@ -23,19 +23,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # a published version is never rebuilt (its installer and fingerprint must stay the same for the updater)
+      - name: Already published?
+        id: have
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if gh release view "sync-app-v$VERSION" >/dev/null 2>&1; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "::notice::sync-app-v$VERSION is already published - raise the version in sync-app/package.json to ship a new one."; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
       - run: npm install --no-audit --no-fund
+        if: steps.have.outputs.skip != 'true'
       - run: npm test
+        if: steps.have.outputs.skip != 'true'
       - run: npm run dist
+        if: steps.have.outputs.skip != 'true'
       - uses: actions/upload-artifact@v4
+        if: steps.have.outputs.skip != 'true'
         with:
           name: ForeverDB-Sync-Setup
           path: sync-app/dist/*.exe
       - name: Release
+        if: steps.have.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
           TAG="sync-app-v$VERSION"
-          gh release delete "$TAG" --yes --cleanup-tag || true
           gh release create "$TAG" dist/*.exe --latest=false --title "ForeverDB Sync $VERSION" \
             --notes "ForeverDB Sync for Windows: sends what the ForeverDB collector found in WoW: Forever to the database, shows your uploads and the whole database, and has a chatroom. Windows may warn that the publisher is unknown (the installer isn't code-signed): More info > Run anyway."
