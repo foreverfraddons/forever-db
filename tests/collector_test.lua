@@ -79,6 +79,20 @@ fire("PLAYER_LOGIN"); advance(13)
 check("asks on first launch", popup ~= nil and DBCollectorData.asked == nil)
 check("recording on before answering", C:Enabled())
 popup.OnAccept(); check("yes keeps it on", C:Enabled() and DBCollectorData.asked)
+advance(1)
+check("yes: a thank-you with the two ways to help", popup == StaticPopupDialogs["DBCOLLECTOR_THANKS"]
+  and popup.text:find("Thank you") and popup.text:find("In game") and popup.text:find("ForeverDB Sync"))
+local box = { t = "" }
+function box:SetText(t) self.t = t end
+function box:HighlightText() end
+function box:SetFocus() end
+local b2 = { t = "" }
+function b2:SetText(t) self.t = t end
+local dlg = { editBox = box, button2 = b2 }
+popup.OnShow(dlg)
+check("the GitHub link to the sync app is ready to copy", box.t:find("github.com/foreverfraddons/forever%-db/releases") and b2.t == "CurseForge link")
+check("the second button swaps to the CurseForge page and keeps the window open",
+  popup.OnCancel(dlg) == true and box.t:find("curseforge.com/wow/addons/forever%-db") and b2.t == "GitHub link")
 
 -- known npc: nothing recorded; unknown npc recorded
 units.target = { guid = cguid(6, "A1"), name = "Kobold Vermin", lvl = 2 }

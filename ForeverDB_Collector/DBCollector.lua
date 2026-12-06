@@ -906,12 +906,48 @@ end
 C.ApplyReceipt = applyReceipt
 
 local function say(msg) if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage("|cff4fd1c5ForeverDB|r: " .. msg) end end
+-- after "Yes, help": thank them and show the two ways to help, with copyable links (the game can't open links)
+C.LINKS = {
+  { "GitHub", "https://github.com/foreverfraddons/forever-db/releases?q=sync-app" },
+  { "CurseForge", "https://www.curseforge.com/wow/addons/forever-db" },
+}
+local function showHelp()
+  if not StaticPopupDialogs or not StaticPopup_Show then return end
+  local which = 1
+  local function fill(dialog)
+    local box = dialog and (dialog.editBox or dialog.EditBox)
+    if box then box:SetText(C.LINKS[which][2]); box:HighlightText(); box:SetFocus() end
+    local b2 = dialog and (dialog.button2 or (dialog.GetButton2 and dialog:GetButton2()))
+    if b2 and b2.SetText then b2:SetText(C.LINKS[which % #C.LINKS + 1][1] .. " link") end
+  end
+  StaticPopupDialogs["DBCOLLECTOR_THANKS"] = {
+    text = "Thank you for helping build ForeverDB!\n\nThere are two ways to help:\n\n"
+      .. "|cff4fd1c51. In game|r - nothing else to do, just play. What you find is passed to other ForeverDB players in "
+      .. "your guild and group, and reaches the database through anyone who uses the sync app.\n\n"
+      .. "|cff4fd1c52. ForeverDB Sync|r (Windows app) - sends what you find straight to the database and shows how much "
+      .. "you've added. Get it from GitHub or the ForeverDB page on CurseForge: copy the link below with Ctrl+C.",
+    button1 = "Done", button2 = C.LINKS[2][1] .. " link",
+    hasEditBox = true, editBoxWidth = 330,
+    OnShow = function(self) which = 1; fill(self) end,
+    OnCancel = function(self) which = which % #C.LINKS + 1; fill(self); return true end,   -- stay open, swap the link
+    EditBoxOnEscapePressed = function(self) self:GetParent():Hide() end,
+    EditBoxOnTextChanged = function(self) if self:GetText() ~= C.LINKS[which][2] then self:SetText(C.LINKS[which][2]); self:HighlightText() end end,
+    OnHide = function() say("thank you for helping! /dbc help shows the ways to help and the links again.") end,
+    timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
+  }
+  StaticPopup_Show("DBCOLLECTOR_THANKS")
+end
+C.ShowHelp = showHelp
+
 local function ask()
   if not StaticPopupDialogs or not StaticPopup_Show then return end
   StaticPopupDialogs["DBCOLLECTOR_ASK"] = {
     text = "ForeverDB is built from what players see in the game.\n\nMay it note game data you come across that the database doesn't have yet - loot, vendors, quest givers, NPCs and where they are?\n\nNever your character, account, chat or settings. Change it any time with /dbc.",
     button1 = "Yes, help", button2 = "No thanks",
-    OnAccept = function() C:SetEnabled(true); D().asked = now() end,
+    OnAccept = function()
+      C:SetEnabled(true); D().asked = now()
+      if C_Timer and C_Timer.After then C_Timer.After(0, showHelp) else showHelp() end   -- after this popup is gone
+    end,
     OnCancel = function() C:SetEnabled(false); D().asked = now(); say("recording is off. /dbc on turns it back on.") end,
     timeout = 0, whileDead = true, hideOnEscape = false, preferredIndex = 3,
   }
@@ -932,6 +968,9 @@ local function command(msg)
   if msg == "on" then C:SetEnabled(true); d.asked = d.asked or now(); say("recording is on.")
   elseif msg == "off" then C:SetEnabled(false); d.asked = d.asked or now(); say("recording is off.")
   elseif msg == "ask" then ask()
+  elseif msg == "help" or msg == "sync" then
+    showHelp()
+    for _, l in ipairs(C.LINKS) do say(l[1] .. ": " .. l[2]) end
   elseif msg == "hub on" then d.hub = nil; say("sharing is on: this collector takes other players' findings and passes them on.")
   elseif msg == "hub off" then d.hub = false; d.rpend, d.relay = {}, {}; say("this collector no longer takes other players' findings (its own are still shared).")
   else
@@ -944,7 +983,7 @@ local function command(msg)
     if isSink() then say(("this PC uploads to ForeverDB (sync tool). Carrying %d other collectors' findings."):format(s.senders))
     else say(("%d of your findings wait for a collector that uploads. Carrying %d other collectors' findings%s."):format(s.pending, s.senders,
       C:IsHub() and "" or " (taking new ones is off)")) end
-    say("/dbc on | off | ask | hub on | hub off")
+    say("/dbc on | off | ask | help | hub on | hub off")
   end
 end
 
