@@ -1,0 +1,17 @@
+# ForeverDB Sync server: takes recordings from the sync app, keeps the all-users totals and runs the chatroom.
+# One SQLite-backed Durable Object holds everything (works on Cloudflare's free plan).
+name = "forever-db-sync"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]
+
+# Secrets (set by the deploy workflow from the repository's secrets):
+#   EXPORT_KEY  lets forever-db's build download what players sent
+#   MOD_KEY     lets the owner remove chat messages / mute someone

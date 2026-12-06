@@ -1,0 +1,79 @@
+// Finds what the game's collector (ForeverDB_Collector, DBCollectorData) saved, and writes its receipts.
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+const lua = require("./lua");
+
+const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp"];
+const LABELS = {
+  loot: "Loot sources", skinl: "Skinning", gold: "Money per kill", vend: "Vendors", svc: "NPC services", qst: "Quests",
+  npc: "NPCs", obj: "Objects", item: "Items", sp: "Map spots", relay: "Carried for others",
+};
+const size = (t) => (t && typeof t === "object" ? Object.keys(t).length : 0);
+
+function guessWowPaths() {
+  const out = [];
+  for (const d of ["C", "D", "E", "F", "G"]) {
+    for (const p of ["Program Files (x86)\\World of Warcraft", "Program Files\\World of Warcraft", "World of Warcraft", "Blizzard\\World of Warcraft", "Games\\World of Warcraft"]) {
+      out.push(`${d}:\\${p}\\_forever_`);
+    }
+  }
+  return out;
+}
+const isWowPath = (p) => !!p && fs.existsSync(path.join(p, "WTF")) && fs.existsSync(path.join(p, "Interface"));
+const findWow = () => guessWowPaths().find(isWowPath) || "";
+
+function svFiles(wowPath) {
+  const root = path.join(wowPath, "WTF", "Account");
+  let accounts = [];
+  try { accounts = fs.readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name); } catch (e) { return []; }
+  return accounts
+    .map((name) => ({ account: name, file: path.join(root, name, "SavedVariables", "ForeverDB_Collector.lua") }))
+    .filter((a) => fs.existsSync(a.file));
+}
+
+// one account's batch, ready to send: the block without its working lists, and what's in it
+function readBatch(file, account) {
+  let text = fs.readFileSync(file, "utf8");
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  let block = lua.block(text, "DBCollectorData");
+  if (!block) return null;
+  for (const k of ["recent", "pend", "rpend"]) block = lua.dropKey(block, k);
+  const data = lua.parse(block.slice(block.indexOf("{")));
+  if (!data || typeof data.id !== "string" || !/^[0-9a-z]{12}$/.test(data.id)) return null;
+  const counts = {};
+  let entries = 0;
+  for (const t of TABLES) { const n = size(data[t]); if (n) { counts[t] = n; entries += n; } }
+  let carried = 0;
+  for (const r of Object.values(data.relay && typeof data.relay === "object" ? data.relay : {})) {
+    for (const t of TABLES) carried += size(r && r[t]);
+  }
+  if (carried) { counts.relay = carried; entries += carried; }
+  return {
+    account: crypto.createHash("sha256").update(account).digest("hex").slice(0, 12),
+    id: data.id, epoch: Number(data.epoch) || 1, saved: Number(data.saved) || 0,
+    recording: data.on !== false, counts, entries, block, bytes: Buffer.byteLength(block),
+  };
+}
+function readBatches(wowPath) {
+  const out = [];
+  for (const a of svFiles(wowPath)) {
+    try { const b = readBatch(a.file, a.account); if (b) out.push(b); } catch (e) { out.push({ error: String(e.message || e), file: a.file }); }
+  }
+  return out;
+}
+
+// Sent.lua tells the collector that this PC uploads, and (with "clear after sending") which batches arrived
+function writeSent(wowPath, receipts, clear) {
+  const dir = path.join(wowPath, "Interface", "AddOns", "ForeverDB_Collector");
+  if (!fs.existsSync(dir)) return false;
+  const lines = ["-- written by ForeverDB Sync", "DBCollectorSync = " + Math.floor(Date.now() / 1000), "DBCollectorSent = {"];
+  if (clear) for (const r of receipts) if (r.saved) lines.push(`  ["${r.id}"] = { e = ${r.epoch}, s = ${r.saved}, clear = true },`);
+  lines.push("}");
+  fs.writeFileSync(path.join(dir, "Sent.lua"), lines.join("\r\n") + "\r\n", "ascii");
+  return true;
+}
+const collectorInstalled = (wowPath) => fs.existsSync(path.join(wowPath, "Interface", "AddOns", "ForeverDB_Collector", "DBCollector.lua"));
+
+module.exports = { TABLES, LABELS, findWow, isWowPath, svFiles, readBatch, readBatches, writeSent, collectorInstalled };

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src wss: ws://localhost:*; img-src 'self' data:">
+<title>ForeverDB Sync</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand drag">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><ellipse cx="16" cy="9" rx="10" ry="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9v7c0 2.3 4.5 4.2 10 4.2s10-1.900 10-4.200V9M6 16v7c0 2.300 4.500 4.200 10 4.200s10-1.900 10-4.200v-7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21.500 3.500l3 3-3 3" fill="none" stroke="#7ef0cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>FOREVERDB</b><span>Sync</span></div>
+    </div>
+    <nav id="nav">
+      <button data-page="dashboard" class="on"><i class="ic ic-grid"></i>Dashboard</button>
+      <button data-page="uploads"><i class="ic ic-up"></i>My uploads</button>
+      <button data-page="database"><i class="ic ic-db"></i>Database</button>
+      <button data-page="chat"><i class="ic ic-chat"></i>Chat <em id="navOnline"></em></button>
+      <hr>
+      <button data-page="settings"><i class="ic ic-cog"></i>Settings</button>
+      <button data-link="https://github.com/foreverfraddons/forever-db"><i class="ic ic-help"></i>Help</button>
+    </nav>
+    <div class="who">
+      <div class="avatar" id="avatar">?</div>
+      <div><b id="whoName">Collector</b><span id="whoSub">not connected</span></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="top drag">
+      <h1 id="title">Dashboard</h1>
+      <div class="top-right nodrag">
+        <span class="pill" id="statusPill"><i></i><span id="statusText">Starting ...</span></span>
+        <button class="btn primary" id="syncBtn">Sync now</button>
+        <div class="winbtns"><button data-win="min" aria-label="Minimise">&#x2013;</button><button data-win="max" aria-label="Maximise">&#x25A1;</button><button data-win="close" aria-label="Close">&#x2715;</button></div>
+      </div>
+    </header>
+    <div class="demo" id="demo" hidden>Preview with made-up sample data - not real numbers</div>
+
+    <section class="page" id="page-dashboard">
+      <div class="notice" id="setupNotice" hidden></div>
+      <div class="row r1">
+        <div class="tiles">
+          <div class="tile hero"><span>Entries you sent</span><b id="tEntries">0</b><em id="tEntriesSub"></em></div>
+          <div class="tile"><span>Syncs</span><b id="tSyncs">0</b><em id="tSyncsSub"></em></div>
+          <div class="tile"><span>Your share of player data</span><b id="tShare">-</b><em id="tShareSub"></em></div>
+          <div class="tile"><span>Waiting to send</span><b id="tWaiting">0</b><em id="tWaitingSub"></em></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-head"><h2>Entries sent per day</h2>
+            <div class="legend"><span><i class="sw s-all"></i>All collectors</span><span><i class="sw s-you"></i>You</span></div></div>
+          <div class="chart" id="chart"></div>
+        </div>
+      </div>
+      <div class="row r2">
+        <div class="card">
+          <div class="card-head"><h2>Recent uploads</h2><button class="btn ghost" data-go="uploads">See all</button></div>
+          <table class="tbl" id="recentTbl"><thead><tr><th>When</th><th>Batch</th><th class="num">New entries</th><th>What</th><th>Result</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="card chat-card">
+          <div class="card-head"><h2>Chat</h2><span class="muted" id="chatOnline"></span></div>
+          <div class="chat-log" id="chatLogMini"></div>
+          <form class="chat-form" data-chat><input maxlength="300" placeholder="Say something to other collectors ..." aria-label="Chat message"><button class="btn primary" type="submit">Send</button></form>
+        </div>
+      </div>
+      <div class="row r3">
+        <div class="card">
+          <div class="card-head"><h2>The database, all time</h2><button class="btn ghost" data-go="database">Browse tables</button></div>
+          <div class="life">
+            <div><b id="lTotal">-</b><span>entries in ForeverDB</span></div>
+            <div><b id="lTables">-</b><span>tables</span></div>
+            <div><b id="lPlayers">-</b><span>entries sent by players</span></div>
+            <div><b id="lUsers">-</b><span>collectors with the app</span></div>
+          </div>
+          <div class="bars" id="tableBars"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Top collectors</h2></div>
+          <ol class="board" id="board"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-uploads" hidden>
+      <div class="row r-split">
+        <div class="card">
+          <div class="card-head"><h2>On this PC</h2></div>
+          <div id="batches"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>What you sent, by table</h2></div>
+          <div class="bars" id="myBars"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Upload history</h2><span class="muted" id="histCount"></span></div>
+        <table class="tbl" id="histTbl"><thead><tr><th>When</th><th>Batch</th><th class="num">New entries</th><th class="num">Size</th><th>What</th><th>Result</th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section class="page" id="page-database" hidden>
+      <div class="dbwrap">
+        <div class="card dblist">
+          <div class="card-head"><h2>Tables</h2><span class="muted" id="dbBuild"></span></div>
+          <input class="in" id="tableSearch" placeholder="Find a table ..." aria-label="Find a table">
+          <div class="tlist" id="tlist"></div>
+        </div>
+        <div class="card dbview">
+          <div class="card-head"><h2 id="dbTitle">Pick a table</h2><span class="muted" id="dbAbout"></span></div>
+          <div class="filters">
+            <input class="in grow" id="rowSearch" placeholder="Search by id, name or anything in a row ..." aria-label="Search rows">
+            <select class="in" id="rowKind" aria-label="Kind" hidden><option value="">Creatures and objects</option><option value="c">Creatures only</option><option value="o">Objects only</option></select>
+            <input class="in small" id="rowMin" type="number" placeholder="Id from" aria-label="Lowest id">
+            <input class="in small" id="rowMax" type="number" placeholder="Id to" aria-label="Highest id">
+            <select class="in" id="rowSort" aria-label="Sort"><option value="key">Sort by id</option><option value="key-d">Id, highest first</option><option value="name">Sort by name</option><option value="name-d">Name, Z to A</option></select>
+          </div>
+          <div class="tscroll"><table class="tbl" id="rowsTbl"><thead><tr><th>Id</th><th>Name</th><th>Data</th></tr></thead><tbody></tbody></table></div>
+          <div class="pager"><span class="muted" id="rowCount"></span><span><button class="btn ghost" id="prevPage">Previous</button><button class="btn ghost" id="nextPage">Next</button></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-chat" hidden>
+      <div class="card chat-full">
+        <div class="card-head"><h2>Collectors' chatroom</h2><span class="muted" id="chatOnline2"></span></div>
+        <div class="chat-log" id="chatLog"></div>
+        <form class="chat-form" data-chat><input maxlength="300" placeholder="Say something to other collectors ..." aria-label="Chat message"><button class="btn primary" type="submit">Send</button></form>
+      </div>
+    </section>
+
+    <section class="page" id="page-settings" hidden>
+      <div class="card set">
+        <h2>Game</h2>
+        <div class="setrow"><div><b>WoW: Forever folder</b><span id="sPath" class="muted"></span></div><button class="btn" id="pickBtn">Choose folder</button></div>
+        <div class="setrow"><div><b>Collector addon</b><span id="sCollector" class="muted"></span></div></div>
+      </div>
+      <div class="card set">
+        <h2>Syncing</h2>
+        <div class="setrow"><div><b>Send automatically every</b><span class="muted">Also sends a few seconds after you log out or /reload.</span></div>
+          <select class="in" id="sEvery"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">hour</option><option value="180">3 hours</option><option value="720">12 hours</option></select></div>
+        <label class="setrow"><div><b>Clear recorded data after sending</b><span class="muted">Once a batch has arrived, the collector drops it at your next login and starts a fresh one. Nothing is sent twice either way.</span></div><input type="checkbox" class="sw-in" id="sClear"></label>
+        <label class="setrow"><div><b>Start with Windows</b><span class="muted">Runs quietly in the tray.</span></div><input type="checkbox" class="sw-in" id="sStart"></label>
+        <label class="setrow"><div><b>Keep running when I close the window</b><span class="muted">Right-click the tray icon to quit.</span></div><input type="checkbox" class="sw-in" id="sTray"></label>
+      </div>
+      <div class="card set">
+        <h2>You</h2>
+        <div class="setrow"><div><b>Name in chat and on the board</b><span class="muted" id="nickMsg">3 to 16 letters or numbers. No account needed.</span></div>
+          <form id="nickForm" class="inline"><input class="in" id="sNick" maxlength="16" aria-label="Name"><button class="btn" type="submit">Save</button></form></div>
+        <div class="setrow"><div><b>What is sent</b><span class="muted">Only game data the collector noted: loot, vendors, quests, NPCs, items and map spots. Never your character or account name, chat or settings.</span></div></div>
+        <div class="setrow"><div><b>Version</b><span class="muted" id="sVersion"></span></div><button class="btn ghost" data-link="https://github.com/foreverfraddons/forever-db/releases">Check for a newer one</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

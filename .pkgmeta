@@ -24,4 +24,7 @@ ignore:
   - README.md
   - LICENSE-DATA.txt
   - manifest.json
+  - sync-app
+  - server
+  - app-uploads
   - .github

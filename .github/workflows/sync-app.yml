@@ -1,0 +1,41 @@
+# Builds the ForeverDB Sync installer for Windows when the app changes and attaches it to a release
+# "sync-app-v<version>" (never marked as the repository's latest release - that is the database).
+name: Sync app
+
+on:
+  push:
+    branches: [main]
+    paths: ["sync-app/**", ".github/workflows/sync-app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: sync-app
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ForeverDB-Sync-Setup
+          path: sync-app/dist/*.exe
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="sync-app-v$VERSION"
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" dist/*.exe --latest=false --title "ForeverDB Sync $VERSION" \
+            --notes "ForeverDB Sync for Windows: sends what the ForeverDB collector found in WoW: Forever to the database, shows your uploads and the whole database, and has a chatroom. Windows may warn that the publisher is unknown (the installer isn't code-signed): More info > Run anyway."

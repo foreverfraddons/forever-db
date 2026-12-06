@@ -194,14 +194,22 @@ jobs:
           git -C addon-src sparse-checkout set collected
           mkdir -p addon-src/collected
 
+      - name: Get what players sent with the sync app
+        if: vars.SYNC_URL != ''
+        env:
+          EXPORT_KEY: ${{ secrets.SYNC_EXPORT_KEY }}
+        run: |
+          mkdir -p addon-src/collected
+          python tools/fetch_uploads.py "${{ vars.SYNC_URL }}" app-uploads collected addon-src/collected || echo "::warning::could not fetch the sync app's uploads - building without the new ones"
+
       - name: Build master
         run: |
           mkdir -p dist
-          mkdir -p addon-src/collected
+          mkdir -p addon-src/collected app-uploads
           # recorded/ keeps every recording for good (counts never go down, nothing recorded is ever dropped)
           # other players' data (DBCollector, relays) waits in incoming/ - only what the weekly checkup
           # (comb.yml) passed into combed/ goes into the database
-          python tools/build.py --base work/base.json --collected collected addon-src/collected --keep recorded --incoming incoming --combed combed --out dist/forever.json \
+          python tools/build.py --base work/base.json --collected collected addon-src/collected app-uploads --keep recorded --incoming incoming --combed combed --out dist/forever.json \
             --sources-json work/sources.json --droptables work/src/droptables/data/shared.json \
             --source-note "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + WoW Forever in-game recordings"
 

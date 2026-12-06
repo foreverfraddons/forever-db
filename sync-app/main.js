@@ -1,0 +1,211 @@
+// ForeverDB Sync - main process: finds the game, sends new collector batches to the sync server, writes the
+// collector's receipts, keeps the history, and serves the pages their data.
+"use strict";
+const { app, BrowserWindow, Tray, Menu, ipcMain, dialog, shell, nativeImage } = require("electron");
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+const col = require("./lib/collector");
+const { Database } = require("./lib/database");
+
+const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/sync-app/server.json";
+const DOWNLOADS = "https://github.com/foreverfraddons/forever-db/releases";
+const ALLOWED_LINKS = ["https://github.com/foreverfraddons/", "https://www.curseforge.com/"];
+
+let win, tray, timer, watcher, quitting = false;
+const db = new Database();
+const dataDir = () => app.getPath("userData");
+const file = (name) => path.join(dataDir(), name);
+const readJson = (name, fallback) => { try { return JSON.parse(fs.readFileSync(file(name), "utf8")); } catch (e) { return fallback; } };
+const writeJson = (name, value) => { fs.mkdirSync(dataDir(), { recursive: true }); fs.writeFileSync(file(name), JSON.stringify(value, null, 1)); };
+
+let settings, history, status = { syncing: false, last: null, message: "", server: "" };
+
+function loadSettings() {
+  settings = Object.assign({
+    wowPath: "", everyMinutes: 30, clearAfterSend: false, startWithWindows: true, closeToTray: true, watchGame: true, install: "",
+  }, readJson("settings.json", {}));
+  if (!/^[0-9a-f]{48}$/.test(settings.install)) settings.install = crypto.randomBytes(24).toString("hex");
+  if (!col.isWowPath(settings.wowPath)) settings.wowPath = col.findWow();
+  writeJson("settings.json", settings);
+  history = readJson("history.json", []);
+}
+
+async function fetchText(url, options) {
+  const r = await fetch(url, Object.assign({ signal: AbortSignal.timeout(30000) }, options));
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.text();
+}
+// where the server is: looked up from the repo, so the address can change without a new installer
+async function serverUrl() {
+  if (status.server && Date.now() - (status.serverAt || 0) < 3600000) return status.server;
+  let url = "";
+  try { url = JSON.parse(await fetchText(SERVER_FILE)).url || ""; } catch (e) { /* offline: use the copy below */ }
+  if (!url) { try { url = JSON.parse(fs.readFileSync(path.join(__dirname, "server.json"), "utf8")).url || ""; } catch (e) { url = ""; } }
+  url = /^https:\/\/[a-z0-9.\-]+(\/[\w\-/]*)?$/i.test(url) ? url.replace(/\/+$/, "") : "";
+  status.server = url; status.serverAt = Date.now();
+  return url;
+}
+async function api(pathname, options = {}) {
+  const base = await serverUrl();
+  if (!base) throw new Error("The sync server isn't set up yet.");
+  const r = await fetch(base + "/v1/" + pathname, Object.assign({ signal: AbortSignal.timeout(30000) }, options,
+    { headers: Object.assign({ "x-install": settings.install }, options.headers || {}) }));
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.error || "The server answered " + r.status);
+  return body;
+}
+
+function publicState() {
+  const wowOk = col.isWowPath(settings.wowPath);
+  let batches = [];
+  if (wowOk) batches = col.readBatches(settings.wowPath).filter((b) => !b.error).map(({ block, ...rest }) => rest);
+  const sentKey = new Set(history.filter((h) => h.ok).map((h) => h.id + "/" + h.epoch + "/" + h.saved));
+  return {
+    version: app.getVersion(), settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
+    wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
+    batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
+    history: history.slice(-200).reverse(), status, serverReady: !!status.server, downloads: DOWNLOADS,
+  };
+}
+const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state", publicState()); };
+
+async function syncNow(reason) {
+  if (status.syncing) return publicState();
+  status.syncing = true; status.message = "Looking for new data ..."; push();
+  let sent = 0, entries = 0;
+  try {
+    if (!col.isWowPath(settings.wowPath)) throw new Error("Choose your WoW: Forever folder in Settings first.");
+    const batches = col.readBatches(settings.wowPath).filter((b) => !b.error);
+    if (!batches.length) throw new Error(col.collectorInstalled(settings.wowPath)
+      ? "Nothing recorded yet - play a little, then log out or /reload."
+      : "The ForeverDB collector isn't installed. It comes with the ForeverDB addon.");
+    await serverUrl();
+    const done = [];
+    for (const b of batches) {
+      const key = b.id + "/" + b.epoch + "/" + b.saved;
+      const already = history.some((h) => h.ok && h.id + "/" + h.epoch + "/" + h.saved === key);
+      if (already) { done.push(b); continue; }
+      if (!b.entries) { done.push(b); continue; }
+      status.message = "Sending batch " + b.epoch + " ..."; push();
+      const before = history.filter((h) => h.ok && h.id === b.id && h.epoch === b.epoch).reduce((m, h) => Math.max(m, h.total || 0), 0);
+      const r = await api(`upload?id=${b.id}&epoch=${b.epoch}&saved=${b.saved}`, {
+        method: "POST", headers: { "content-type": "text/plain; charset=utf-8", "x-counts": JSON.stringify(b.counts) }, body: b.block,
+      });
+      const fresh = Math.max(0, b.entries - before);
+      history.push({ at: Date.now(), ok: true, id: b.id, epoch: b.epoch, saved: b.saved, total: b.entries, entries: fresh, counts: b.counts, bytes: b.bytes, same: !!r.same });
+      sent++; entries += fresh; done.push(b);
+    }
+    // the collector learns that this PC uploads, and (if chosen) which batches it may clear
+    col.writeSent(settings.wowPath, done, settings.clearAfterSend);
+    status.last = { at: Date.now(), ok: true, sent, entries };
+    status.message = sent ? `Sent ${entries.toLocaleString()} new entr${entries === 1 ? "y" : "ies"}.` : "Everything is already sent.";
+  } catch (e) {
+    status.last = { at: Date.now(), ok: false, error: String(e.message || e) };
+    status.message = String(e.message || e);
+    if (reason === "manual") history.push({ at: Date.now(), ok: false, error: status.message });
+  }
+  history = history.slice(-500);
+  writeJson("history.json", history);
+  status.syncing = false; push();
+  return publicState();
+}
+
+function schedule() {
+  clearInterval(timer);
+  timer = setInterval(() => syncNow("timer"), Math.max(5, Number(settings.everyMinutes) || 30) * 60000);
+  if (watcher) { watcher.close(); watcher = null; }
+  if (settings.watchGame && col.isWowPath(settings.wowPath)) {
+    // the game writes its saved data at logout and /reload: send a moment after that
+    let wait;
+    try {
+      watcher = fs.watch(path.join(settings.wowPath, "WTF", "Account"), { recursive: true }, (_, name) => {
+        if (name && String(name).endsWith("ForeverDB_Collector.lua")) { clearTimeout(wait); wait = setTimeout(() => syncNow("game"), 8000); }
+      });
+    } catch (e) { watcher = null; }
+  }
+  if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: !!settings.startWithWindows, args: ["--hidden"] });
+}
+
+function createWindow(hidden) {
+  win = new BrowserWindow({
+    width: 1280, height: 820, minWidth: 1040, minHeight: 680, show: false, frame: false, backgroundColor: "#0b1313",
+    icon: path.join(__dirname, "build", "icon.png"),
+    webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true },
+  });
+  win.loadFile(path.join(__dirname, "renderer", "index.html"));
+  win.once("ready-to-show", () => { if (!hidden) win.show(); });
+  win.on("close", (e) => { if (!quitting && settings.closeToTray) { e.preventDefault(); win.hide(); } });
+  win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+  win.webContents.on("will-navigate", (e) => e.preventDefault());
+}
+function createTray() {
+  const icon = nativeImage.createFromPath(path.join(__dirname, "build", "icon.png")).resize({ width: 16, height: 16 });
+  tray = new Tray(icon);
+  tray.setToolTip("ForeverDB Sync");
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: "Open ForeverDB Sync", click: () => { win.show(); win.focus(); } },
+    { label: "Sync now", click: () => syncNow("manual") },
+    { type: "separator" },
+    { label: "Quit", click: () => { quitting = true; app.quit(); } },
+  ]));
+  tray.on("click", () => { win.show(); win.focus(); });
+}
+
+if (!app.requestSingleInstanceLock()) app.quit();
+else {
+  app.on("second-instance", () => { if (win) { win.show(); win.focus(); } });
+  app.whenReady().then(() => {
+    loadSettings();
+    createWindow(process.argv.includes("--hidden"));
+    createTray();
+    schedule();
+    setTimeout(() => syncNow("start"), 4000);
+  });
+  app.on("before-quit", () => { quitting = true; });
+  app.on("window-all-closed", () => { /* stays in the tray */ });
+}
+
+ipcMain.handle("state", async () => { await serverUrl(); return publicState(); });
+ipcMain.handle("sync-now", () => syncNow("manual"));
+ipcMain.handle("set-settings", (_, patch) => {
+  const allowed = ["wowPath", "everyMinutes", "clearAfterSend", "startWithWindows", "closeToTray", "watchGame"];
+  for (const k of allowed) if (patch && k in patch) settings[k] = patch[k];
+  settings.everyMinutes = Math.max(5, Math.min(1440, Math.round(Number(settings.everyMinutes) || 30)));
+  writeJson("settings.json", settings);
+  schedule();
+  return publicState();
+});
+ipcMain.handle("pick-folder", async () => {
+  const r = await dialog.showOpenDialog(win, { title: "Choose your WoW: Forever folder (_forever_)", properties: ["openDirectory"] });
+  if (r.canceled || !r.filePaths[0]) return { ok: false };
+  let p = r.filePaths[0];
+  if (!col.isWowPath(p) && col.isWowPath(path.join(p, "_forever_"))) p = path.join(p, "_forever_");
+  if (!col.isWowPath(p)) return { ok: false, error: "That folder has no WTF and Interface folders - pick the _forever_ folder inside World of Warcraft." };
+  settings.wowPath = p; writeJson("settings.json", settings); schedule();
+  return { ok: true, state: publicState() };
+});
+ipcMain.handle("online", async () => {
+  try { const [me, all] = await Promise.all([api("me"), api("stats")]); return { ok: true, me, all }; }
+  catch (e) { return { ok: false, error: String(e.message || e), serverReady: !!status.server }; }
+});
+ipcMain.handle("set-nick", async (_, nick) => {
+  try { return Object.assign({ ok: true }, await api("nick", { method: "POST", body: JSON.stringify({ nick }) })); }
+  catch (e) { return { ok: false, error: String(e.message || e) }; }
+});
+ipcMain.handle("chat-info", async () => {
+  const base = await serverUrl();
+  return base ? { url: base.replace(/^https:/, "wss:") + "/v1/chat?install=" + settings.install } : { url: "" };
+});
+ipcMain.handle("db-overview", async () => {
+  try { return Object.assign({ ok: true }, db.loaded ? db.overview() : await db.load(settings.wowPath, file("db-cache"), fetchText)); }
+  catch (e) { return { ok: false, error: "Couldn't load the database: " + String(e.message || e) }; }
+});
+ipcMain.handle("db-rows", (_, table, query) => (db.loaded ? db.rows(String(table), query || {}) : { total: 0, rows: [] }));
+ipcMain.handle("open-link", (_, url) => { if (ALLOWED_LINKS.some((a) => String(url).startsWith(a))) shell.openExternal(url); });
+ipcMain.on("window", (_, what) => {
+  if (!win) return;
+  if (what === "min") win.minimize();
+  else if (what === "max") { if (win.isMaximized()) win.unmaximize(); else win.maximize(); }
+  else if (what === "close") win.close();
+});
