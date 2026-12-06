@@ -164,11 +164,20 @@ def main():
                         loc.setdefault(lang, {}).setdefault(dst, {})[i] = v
                         n += 1
             stats["%s %s" % (table, lang)] = n
+    # the client's toy list (Toy.db2: ItemID), when the client has one
+    toy = {}
+    for r in src.rows("Toy", "enUS") or []:
+        try:
+            if int(r.get("ItemID") or 0):
+                toy[int(r["ItemID"])] = 1
+        except ValueError:
+            pass
+    print("toys in the client:", len(toy))
     langs = {l: sum(len(t) for t in v.values()) for l, v in loc.items()}
     print("client translations (build %s):" % a.build, langs)
     print("per table:", {k: v for k, v in stats.items() if v})
     with open(a.out, "w", encoding="utf-8") as f:
-        json.dump({"loc": loc}, f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)
+        json.dump({"loc": loc, "toy": toy}, f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)
 
 
 if __name__ == "__main__":

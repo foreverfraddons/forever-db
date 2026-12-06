@@ -1051,6 +1051,162 @@ TEST_NPC = re.compile(r"(^World .*Trainer$)|\[(UNUSED|PH)\]|\bUNUSED\b|Placehold
                       r"|Only GM can see it|\bDNT\b", re.I)
 
 
+def side_at(db, mp, x, y):
+    """'a' / 'h' / '' for a world point: its zone (agrid) and that zone's AreaTable faction group (2 / 4)"""
+    g = (db.get("agrid") or {}).get(mp) or (db.get("agrid") or {}).get(str(mp))
+    if not g:
+        return ""
+    o, c = g.get("o"), g.get("c")
+    row, col = int((o - x) / c), int((o - y) / c)
+    line = (g.get("z") or {}).get(row) or (g.get("z") or {}).get(str(row))
+    if not line:
+        return ""
+    at, zone = 0, 0
+    for run in line.split(","):
+        z, n = run.split("*")
+        if at + int(n) > col:
+            zone = int(z)
+            break
+        at += int(n)
+    def side_of(aid):
+        a = (db.get("area") or {}).get(aid) or (db.get("area") or {}).get(str(aid))
+        return a[4] if isinstance(a, list) and len(a) > 4 else 0
+    side = side_of(zone)
+    if side not in (2, 4):
+        # a contested zone: the town (sub-zone) the point stands in decides (abord outlines, even-odd)
+        for aid, e in (db.get("abord") or {}).items():
+            if not isinstance(e, dict) or str(e.get("z")) != str(zone) or side_of(aid) not in (2, 4):
+                continue
+            inside = False
+            for lp in e.get("w") or []:
+                pts = list(zip(lp[0::2], lp[1::2]))
+                for i in range(len(pts)):
+                    (x1, y1), (x2, y2) = pts[i - 1], pts[i]
+                    if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / ((y2 - y1) or 1e-9) + x1:
+                        inside = not inside
+            if inside:
+                side = side_of(aid)
+                break
+    return "a" if side == 2 else "h" if side == 4 else ""
+
+
+def more_tables(db, agg, recs=()):
+    """tables other addons asked for (claude/forever-db-requests.md)"""
+    ts = db.get("tspell") or {}
+    # ptrn[npc] = {rank: [copper, skill needed, level needed]} for profession trainers, rank 1..4
+    ptrn = {}
+    for npc, tr in (db.get("trainer") or {}).items():
+        for sp, row in (tr.get("s") or {}).items():
+            v = ts.get(int(sp)) if str(sp).isdigit() else None
+            if isinstance(v, dict) and v.get("step") and isinstance(row, list):
+                ptrn.setdefault(npc, {})[int(v["step"])] = [row[0], row[2], row[3]]
+    by_name = {v["n"]: (v["skill"], v["step"]) for v in ts.values() if isinstance(v, dict) and v.get("n") and v.get("step")}
+    for npc, rows in (db.get("trn") or {}).items():       # opened in WoW Forever: wins
+        for name, row in rows.items():
+            base = re.sub(r" \((available|unavailable|used)\)$", "", str(name))
+            sub = row[4] if isinstance(row, list) and len(row) > 4 else None
+            hit = by_name.get(base) or (by_name.get("%s %s" % (sub, base)) if sub else None)
+            if hit and isinstance(row, list):
+                old = ptrn.get(npc, {}).get(int(hit[1])) or [None, None, None]
+                ptrn.setdefault(npc, {})[int(hit[1])] = [row[0] if row[0] is not None else old[0], old[1],
+                                                         row[1] if len(row) > 1 and row[1] else old[2]]
+    db["ptrn"] = ptrn
+
+    # fvend[npc] = "f" / "d" / "fd": sells food / drink (every vendor, not capped like vend)
+    food = {int(v) for v in ((db.get("spf") or {}).get("Food") or {}).values() if str(v).isdigit()}
+    drink = {int(v) for v in ((db.get("spf") or {}).get("Drink") or {}).values() if str(v).isdigit()}
+    fvend = {}
+    for it, lst in (db.get("vend") or {}).items():
+        letter = "f" if it in food else "d" if it in drink else None
+        if letter and isinstance(lst, list):
+            for npc in lst:
+                if letter not in fvend.get(npc, ""):
+                    fvend[npc] = "".join(sorted(fvend.get(npc, "") + letter, key="fd".index))
+    for npc, rows in (db.get("vendx") or {}).items():
+        for it in rows:
+            it = int(it) if str(it).isdigit() else it
+            letter = "f" if it in food else "d" if it in drink else None
+            if letter and letter not in fvend.get(npc, ""):
+                fvend[npc] = "".join(sorted(fvend.get(npc, "") + letter, key="fd".index))
+    db["fvend"] = fvend
+
+    # mside[mailbox] = "a" / "h" / "": whose ground the mailbox stands on (zone border + the zone's faction)
+    # (contested zones: the side of the innkeepers / bankers / flight masters within 300 yd decides)
+    hosts = []
+    for npc, s in (db.get("nsvc") or {}).items():
+        f = (db.get("nfac") or {}).get(npc) or (db.get("nfac") or {}).get(str(npc))
+        if f in ("A", "H") and any(ch in s for ch in "ibf"):
+            for pt in (db.get("spw") or {}).get("c%s" % npc) or []:
+                if isinstance(pt, list) and len(pt) >= 3:
+                    for i in range(1, len(pt) - 1, 2):
+                        hosts.append((pt[0], pt[i], pt[i + 1], f.lower()))
+    mside = {}
+    for k, m in ((db.get("spf") or {}).get("Mailboxes") or {}).items():
+        if isinstance(m, dict) and m.get("x") is not None:
+            s = side_at(db, m.get("map"), m["x"], m["y"])
+            if not s:
+                near = [(((hx - m["x"]) ** 2 + (hy - m["y"]) ** 2) ** 0.5, f) for mp, hx, hy, f in hosts if mp == m.get("map")]
+                near = sorted(n for n in near if n[0] <= 300)
+                if near and all(f == near[0][1] for _, f in near):
+                    s = near[0][1]
+            mside[m.get("id", k)] = s
+    db["mside"] = mside
+
+    # flight times players took (QuesticusCollect.ftime "from>to" = {s}) replace TaxiPaths' seconds; ftime keeps all
+    ftime, fat = {}, {}
+    for _, _, r in recs:
+        for key, e in (r.get("ftime") or {}).items() if isinstance(r, dict) and isinstance(r.get("ftime"), dict) else ():
+            if isinstance(e, dict) and e.get("s") and (e.get("at") or 0) >= fat.get(str(key), -1):
+                ftime[str(key)], fat[str(key)] = int(e["s"]), e.get("at") or 0
+    for p in ((db.get("spf") or {}).get("TaxiPaths") or {}).values():
+        if isinstance(p, dict):
+            s = ftime.get("%s>%s" % (p.get("from"), p.get("to")))
+            if s:
+                p["seconds"], p["rec"] = s, 1
+    db["ftime"] = ftime
+
+    # bpitem[species] = {items that teach the companion} (an item whose use spell is the pet's summon spell)
+    summon = {}
+    for sid, row in (db.get("bpet") or {}).items():
+        if isinstance(row, list) and len(row) > 1 and row[1]:
+            summon.setdefault(row[1], []).append(sid)
+    bpitem = {}
+    for it, effs in (db.get("ieff") or {}).items():
+        for e in effs or []:
+            if isinstance(e, list) and e and e[0] in summon:
+                for sid in summon[e[0]]:
+                    bpitem.setdefault(sid, []).append(it)
+    db["bpitem"] = bpitem
+
+    # quests the game replaced with a newer version: no quest details (qx) while a quest with the same title has
+    # them, and nobody met them in game. Left out; qreplaced[old] = new.
+    recorded = set((db.get("qinfo") or {}).keys()) | {q for q, e in (db.get("qtext") or {}).items() if isinstance(e, dict) and e.get("rec")}
+    titles = {}
+    for q, row in (db.get("quest") or {}).items():
+        if isinstance(row, list) and row and isinstance(row[0], str):
+            titles.setdefault(row[0], []).append(q)
+    qx = db.get("qx") or {}
+    replaced = {}
+    for name, qs in titles.items():
+        new = [q for q in qs if q in qx]
+        for q in qs:
+            if q not in qx and new and q not in recorded:
+                replaced[q] = min(new, key=lambda n: (abs((db["quest"][n][1] or 0) - (db["quest"][q][1] or 0)), -n))
+    for q in replaced:
+        for t in ("quest", "qg", "qe", "qtext", "qrw", "qwk"):
+            (db.get(t) or {}).pop(q, None)
+        for lang in (db.get("loc") or {}).values():
+            for t in ("quest", "qtext"):
+                (lang.get(t) or {}).pop(q, None)
+                (lang.get(t) or {}).pop(str(q), None)
+    for it, q in list((db.get("start") or {}).items()):
+        if q in replaced:
+            db["start"][it] = replaced[q]
+    db["qreplaced"] = replaced
+    print("more tables: ptrn %d, fvend %d, mside %d, ftime %d, bpitem %d, quests replaced %d"
+          % (len(ptrn), len(fvend), len(mside), len(ftime), len(bpitem), len(replaced)))
+
+
 def drop_test_npcs(db, recorded):
     """remove test creatures and every reference to them (recorded creatures stay)"""
     gone = {k for k, v in (db.get("npc") or {}).items()
@@ -1160,6 +1316,7 @@ def main():
     recorded_npcs |= {k for k in agg.get("npc", {}) if isinstance(k, int)}
     recorded_npcs |= {k for t in ("trn", "vendx") for k in (db.get(t) or {}) if isinstance(k, int)}
     print("test creatures left out:", drop_test_npcs(db, recorded_npcs))
+    more_tables(db, agg, recs)
     fixed = apply_fixes(db, a.fixes, agg["sp"])
     h = digest(db)
     db["meta"] = {

@@ -207,6 +207,37 @@ def main():
           and 90001 not in (xd["prank"].get("164") or {}).get("3", []))
     check("test creatures: real names and creatures met in game stay", "90004" in xd["npc"] and "90005" in xd["npc"])
 
+    # ---- tables other addons asked for (claude/forever-db-requests.md)
+    mb = json.load(open(os.path.join(tmp, "base.json")))
+    mb["trainer"] = {"2836": {"t": 2, "s": {"3539": [4500, 164, 125, 20]}}}
+    mb["tspell"] = {"3539": {"n": "Expert Blacksmith", "skill": 164, "step": 3}}
+    mb["spf"] = {"Food": {"1": 117}, "Drink": {"1": 159},
+                 "Mailboxes": {"1": {"id": 516, "map": 0, "x": -10546, "y": -1157}},
+                 "TaxiPaths": {"1": {"from": 2, "to": 4, "seconds": 78, "points": {}}}}
+    mb["vend"] = dict(mb.get("vend") or {}, **{"117": [66, 152], "159": [152]})
+    mb["agrid"] = {"0": {"o": 17066.67, "c": 33.333, "z": {"826": "10*1024"}}}
+    mb["area"] = dict(mb.get("area") or {}, **{"10": ["Duskwood", 0, 0, 0, 0, 64]})
+    mb["nsvc"] = {"6790": "viq"}
+    mb["nfac"] = dict(mb.get("nfac") or {}, **{"6790": "A"})
+    mb["spw"] = dict(mb.get("spw") or {}, **{"c6790": [[0, -10516, -1161]]})
+    mb["bpet"] = {"39": [2671, 4055, 132761, 4, 2, -1]}
+    mb["ieff"] = {"4401": [[4055, 0, -1, 0, -1]]}
+    mb["quest"] = dict(mb.get("quest") or {}, **{"6221": ["Deadwood of the North", 50, 48], "8461": ["Deadwood of the North", 50, 48]})
+    mb["qx"] = dict(mb.get("qx") or {}, **{"8461": {}})
+    mb["qg"] = dict(mb.get("qg") or {}, **{"6221": ["c11554"]})
+    json.dump(mb, open(os.path.join(tmp, "base_m.json"), "w"))
+    mcol = os.path.join(tmp, "mcol"); os.makedirs(mcol)
+    with open(os.path.join(mcol, "qrec.lua"), "w") as f:
+        f.write('QuesticusCollect = { ["ftime"] = { ["2>4"] = { ["s"] = 81, ["at"] = 5 } } }\n')
+    run("tools/build.py", "--base", os.path.join(tmp, "base_m.json"), "--collected", mcol, "--out", os.path.join(tmp, "m.json"))
+    md = json.load(open(os.path.join(tmp, "m.json")))
+    check("requests: ptrn (profession rank cost, skill, level)", md["ptrn"]["2836"] == {"3": [4500, 125, 20]})
+    check("requests: fvend (food / drink sellers, every vendor)", md["fvend"] == {"66": "f", "152": "fd"})
+    check("requests: mside (contested zone: the friendly innkeeper nearby decides)", md["mside"] == {"516": "a"})
+    check("requests: recorded flight time replaces TaxiPaths seconds", md["spf"]["TaxiPaths"]["1"]["seconds"] == 81 and md["ftime"] == {"2>4": 81})
+    check("requests: bpitem (the item that teaches a companion)", md["bpitem"] == {"39": [4401]})
+    check("requests: a quest the game replaced is left out", "6221" not in md["quest"] and "6221" not in md["qg"] and md["qreplaced"] == {"6221": 8461})
+
     # ---- every client language
     lsp = os.path.join(tmp, "lsp.json"); json.dump({"ieff": {"25": [[1, 0, 0, 0, 0]]}}, open(lsp, "w"))
     run("tools/import_locales.py", "1.0", os.path.join(tmp, "lcache"), os.path.join(tmp, "lo.json"),

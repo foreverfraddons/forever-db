@@ -33,7 +33,7 @@ TABLES = ["creature_template", "creature", "gameobject_template", "gameobject", 
           "npc_vendor", "npc_vendor_template", "quest_template", "creature_questrelation",
           "creature_involvedrelation", "gameobject_questrelation", "gameobject_involvedrelation",
           "quest_relations", "questgiver_greeting",
-          "npc_trainer", "npc_trainer_template", "spell_template"]
+          "npc_trainer", "npc_trainer_template", "spell_template", "game_event", "game_event_creature"]
 
 WORLD_DROP_USERS = 40     # a shared loot table used by this many creatures = world drop
 SPAWN_CAP = 120           # spawn points kept per creature/object
@@ -67,7 +67,7 @@ def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
     out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "qrw",
                            "qtext", "qgreet",
-                           "trainer", "tspell", "vlim"]}
+                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent"]}
 
     # --- creatures
     ct = T["creature_template"]
@@ -87,10 +87,20 @@ def build(tables):
             npc_loot[e] = e
         if c_vtpl is not None and r[c_vtpl]:
             npc_vtpl[e] = r[c_vtpl]
+    # what an NPC does, from npcflag: v vendor, r repairs, i innkeeper, t trainer, b banker, a auctioneer,
+    # s stable master, f flight master, q quest giver
+    c_nf = ct.col("npcflags", "npcflag", "npc_flags")
+    if c_nf is not None:
+        bits = ((4, "v"), (16384, "r"), (128, "i"), (16, "t"), (256, "b"), (4096, "a"), (8192, "s"), (8, "f"), (2, "q"))
+        for r in ct:
+            f = r[c_nf] or 0
+            s = "".join(ch for bit, ch in bits if f & bit)
+            if s:
+                out["nsvc"][r[c_entry]] = s
     # trainers: type (0 class, 1 mounts, 2 professions, 3 pets), class, the spell you must know, template
+    c_flags = ct.col("npcflags", "npcflag", "npc_flags")
     c_ttype, c_tcls = ct.col("trainertype", "trainer_type"), ct.col("trainerclass", "trainer_class")
     c_tspell, c_ttpl = ct.col("trainerspell", "trainer_spell"), ct.col("trainertemplateid", "trainer_id")
-    c_flags = ct.col("npcflags", "npcflag", "npc_flags")
     npc_ttpl = {}
     for r in ct:
         e = r[c_entry]
@@ -119,8 +129,15 @@ def build(tables):
     # --- items
     it = T["item_template"]
     i_entry, i_name, i_q, i_req, i_sq = it.col("entry"), it.col("name"), it.col("quality"), it.col("requiredlevel", "required_level"), it.col("startquest", "start_quest")
+    # the same fields as the client's 14-field rows (tools/merge.py FIELDS["item"]); icon / faction / rep stay None
+    i_cols = [it.col("itemlevel", "item_level"), it.col("class"), it.col("subclass"), it.col("inventorytype", "inventory_type")]
+    i_cls, i_sk, i_skr, i_race = it.col("allowableclass", "allowable_class"), it.col("requiredskill", "required_skill"), \
+        it.col("requiredskillrank", "required_skill_rank"), it.col("allowablerace", "allowable_race")
+    def iv(r, c):
+        return r[c] if c is not None else None
     for r in it:
-        out["item"][r[i_entry]] = [r[i_name], r[i_q] if i_q is not None else None, r[i_req] if i_req is not None else None]
+        out["item"][r[i_entry]] = [r[i_name], iv(r, i_q), iv(r, i_req)] + [iv(r, c) for c in i_cols] + \
+            [None, iv(r, i_cls), iv(r, i_sk), iv(r, i_skr), iv(r, i_race), None, None]
         if i_sq is not None and r[i_sq]:
             out["start"][r[i_entry]] = r[i_sq]
 
@@ -385,6 +402,25 @@ def build(tables):
             if res:
                 out["spw"]["%s%d" % (kind, ent)] = res
     spawns(T["creature"], "c")
+
+    # --- event-only creatures (Winter Veil, Hallow's End, Darkmoon Faire ... vendors): every spawn is in
+    # game_event_creature with a positive event. nevent = {npc: [event, ...]}, gevent = {event: description}
+    ge, gec, cr = T["game_event"], T["game_event_creature"], T["creature"]
+    if ge.col("entry") is not None:
+        for r in ge:
+            if r[ge.col("description")]:
+                out["gevent"][r[ge.col("entry")]] = r[ge.col("description")]
+    if gec.col("guid") is not None and cr.col("guid") is not None:
+        ev = defaultdict(set)
+        for r in gec:
+            ev[r[gec.col("guid")]].add(r[gec.col("event")])
+        by_npc = defaultdict(list)
+        for r in cr:
+            by_npc[r[cr.col("id")]].append(r[cr.col("guid")])
+        for npc, guids in by_npc.items():
+            evs = [ev.get(g) for g in guids]
+            if guids and all(e and all(x > 0 for x in e) for e in evs):
+                out["nevent"][npc] = sorted(set().union(*evs))
     spawns(T["gameobject"], "o")
     return out
 

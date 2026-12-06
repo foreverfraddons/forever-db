@@ -76,7 +76,17 @@
     "trainer",
     "tspell",
     "prank",
-    "vlim"
+    "vlim",
+    "nsvc",
+    "nevent",
+    "gevent",
+    "toy",
+    "ptrn",
+    "fvend",
+    "mside",
+    "ftime",
+    "bpitem",
+    "qreplaced"
   ],
   "prune": false,
   "max_rows": {
