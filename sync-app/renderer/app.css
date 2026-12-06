@@ -132,3 +132,17 @@ main { display: flex; flex-direction: column; min-width: 0; height: 100%; }
 ::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 5px; border: 2px solid var(--panel); } ::-webkit-scrollbar-track { background: transparent; }
 #recentTbl td:nth-child(-n+3), #histTbl td:nth-child(-n+4), .tbl th { white-space: nowrap; }
 .tag::before { flex: none; } .tag { align-items: baseline; }
+
+/* 1.0.1: the status message scrolls when it doesn't fit; the table list and the rows scroll inside their cards */
+.pill { text-overflow: clip; } .pill #statusText { display: inline-block; white-space: nowrap; will-change: transform; }
+.pill .clip { overflow: hidden; min-width: 0; flex: 1; }
+.pill.long #statusText { animation: slide var(--dur, 8s) ease-in-out infinite alternate; }
+@keyframes slide { 0%, 15% { transform: translateX(0); } 85%, 100% { transform: translateX(var(--shift, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .pill.long #statusText { animation: none; } .pill.long { max-width: none; white-space: normal; } .pill.long #statusText { white-space: normal; } }
+#page-database:not([hidden]) { display: flex; flex-direction: column; padding-bottom: 20px; }
+.shell { grid-template-rows: minmax(0, 1fr); } main { min-height: 0; overflow: hidden; } .side { min-height: 0; overflow: auto; }
+.dbwrap { flex: 1; min-height: 0; height: auto; grid-template-rows: minmax(0, 1fr); }
+.dblist, .dbview { min-height: 0; overflow: hidden; }
+.tlist { min-height: 0; overflow-y: auto; display: block; padding-right: 4px; } .tlist button { width: 100%; margin-bottom: 2px; }
+.tscroll { min-height: 0; overflow: auto; }
+.btn.update { background: none; border-color: var(--mint); color: var(--mint); }

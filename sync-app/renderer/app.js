@@ -79,6 +79,7 @@ function render() {
   const pill = $("#statusPill");
   pill.className = "pill " + (s.status.syncing ? "busy" : s.status.last ? (s.status.last.ok ? "ok" : "bad") : "");
   $("#statusText").textContent = s.status.syncing ? s.status.message : s.status.last ? s.status.message + " · " + ago(s.status.last.at) : "Ready";
+  fitStatus();
   $("#syncBtn").disabled = s.status.syncing;
   $("#syncBtn").textContent = s.status.syncing ? "Syncing ..." : "Sync now";
 
@@ -141,8 +142,30 @@ function render() {
   $("#sCollector").textContent = s.collectorInstalled ? "Installed (ForeverDB_Collector)" : "Not found - it comes with the ForeverDB addon";
   $("#sEvery").value = String(s.settings.everyMinutes); $("#sClear").checked = !!s.settings.clearAfterSend;
   $("#sStart").checked = !!s.settings.startWithWindows; $("#sTray").checked = !!s.settings.closeToTray;
-  $("#sVersion").textContent = "ForeverDB Sync " + s.version;
+  const u = s.update || { state: "idle" };
+  const uText = { checking: "Checking for updates ...", none: "You have the newest version.", available: "Version " + u.version + " is available.",
+    downloading: "Downloading version " + u.version + " ... " + Math.round((u.progress || 0) * 100) + "%", ready: "Version " + u.version + " is ready - restart to update.",
+    error: "Couldn't check for updates: " + u.error }[u.state] || "";
+  $("#sVersion").textContent = "ForeverDB Sync " + s.version + (uText ? " · " + uText : "");
+  $("#sAuto").checked = s.settings.autoUpdate !== false;
+  $("#updateBtn").hidden = u.state !== "ready"; $("#updateBtn").textContent = "Restart to update to " + (u.version || "");
+  const uc = $("#updCheck"); uc.disabled = u.state === "checking" || u.state === "downloading";
+  uc.textContent = u.state === "ready" ? "Restart to update" : u.state === "available" ? "Download it" : "Check for updates";
 }
+
+// a status message longer than its pill slides back and forth so all of it can be read (and shows whole on hover)
+function fitStatus() {
+  const pill = $("#statusPill"), text = $("#statusText"), clip = text.parentElement;
+  pill.title = text.textContent;
+  pill.classList.remove("long");
+  const over = text.scrollWidth - clip.clientWidth;
+  if (over > 4) {
+    pill.style.setProperty("--shift", -over + "px");
+    pill.style.setProperty("--dur", Math.max(5, over / 28 + 3) + "s");
+    pill.classList.add("long");
+  }
+}
+window.addEventListener("resize", () => state && fitStatus());
 
 // ------------------------------------------------------------------ chart: entries per day, one axis, two series
 function drawChart(allDays, myDays) {
@@ -283,6 +306,12 @@ $("#sEvery").addEventListener("change", (e) => save({ everyMinutes: Number(e.tar
 $("#sClear").addEventListener("change", (e) => save({ clearAfterSend: e.target.checked }));
 $("#sStart").addEventListener("change", (e) => save({ startWithWindows: e.target.checked }));
 $("#sTray").addEventListener("change", (e) => save({ closeToTray: e.target.checked }));
+$("#sAuto").addEventListener("change", (e) => save({ autoUpdate: e.target.checked }));
+$("#updateBtn").addEventListener("click", () => window.api.updateInstall());
+$("#updCheck").addEventListener("click", async () => {
+  if (state.update && state.update.state === "ready") { window.api.updateInstall(); return; }
+  state = await window.api.updateCheck(); render();
+});
 $("#nickForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const r = await window.api.setNick($("#sNick").value);

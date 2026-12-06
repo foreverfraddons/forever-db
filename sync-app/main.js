@@ -7,6 +7,8 @@ const path = require("path");
 const crypto = require("crypto");
 const col = require("./lib/collector");
 const { Database } = require("./lib/database");
+const updater = require("./lib/updater");
+const { spawn } = require("child_process");
 
 const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/sync-app/server.json";
 const DOWNLOADS = "https://github.com/foreverfraddons/forever-db/releases";
@@ -20,10 +22,11 @@ const readJson = (name, fallback) => { try { return JSON.parse(fs.readFileSync(f
 const writeJson = (name, value) => { fs.mkdirSync(dataDir(), { recursive: true }); fs.writeFileSync(file(name), JSON.stringify(value, null, 1)); };
 
 let settings, history, status = { syncing: false, last: null, message: "", server: "" };
+let update = { state: "idle" };          // idle | checking | none | downloading | ready | error
 
 function loadSettings() {
   settings = Object.assign({
-    wowPath: "", everyMinutes: 30, clearAfterSend: false, startWithWindows: true, closeToTray: true, watchGame: true, install: "",
+    wowPath: "", everyMinutes: 30, clearAfterSend: false, startWithWindows: true, closeToTray: true, watchGame: true, autoUpdate: true, install: "",
   }, readJson("settings.json", {}));
   if (!/^[0-9a-f]{48}$/.test(settings.install)) settings.install = crypto.randomBytes(24).toString("hex");
   if (!col.isWowPath(settings.wowPath)) settings.wowPath = col.findWow();
@@ -65,7 +68,7 @@ function publicState() {
     version: app.getVersion(), settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
     wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
     batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
-    history: history.slice(-200).reverse(), status, serverReady: !!status.server, downloads: DOWNLOADS,
+    history: history.slice(-200).reverse(), status, update: Object.assign({}, update, { file: undefined }), serverReady: !!status.server, downloads: DOWNLOADS,
   };
 }
 const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state", publicState()); };
@@ -109,6 +112,34 @@ async function syncNow(reason) {
   writeJson("history.json", history);
   status.syncing = false; push();
   return publicState();
+}
+
+// ------------------------------------------------------------------ updates (from this repository's releases)
+async function checkUpdate(manual) {
+  if (update.state === "checking" || update.state === "downloading") return;
+  if (update.state === "ready" && !manual) return;
+  try {
+    update = { state: "checking" }; push();
+    const found = await updater.check(app.getVersion());
+    if (!found) { update = { state: "none", at: Date.now() }; push(); return; }
+    if (!manual && !settings.autoUpdate) { update = { state: "available", version: found.version }; push(); return; }
+    update = { state: "downloading", version: found.version, progress: 0 }; push();
+    let last = 0;
+    const file = await updater.download(found, path.join(app.getPath("temp"), "ForeverDB-Sync-update"), (p) => {
+      if (p - last >= 0.05) { last = p; update.progress = p; push(); }
+    });
+    update = { state: "ready", version: found.version, file, checked: !!found.sha256 }; push();
+  } catch (e) {
+    update = { state: "error", error: String(e.message || e) }; push();
+  }
+}
+function installUpdate() {
+  if (update.state !== "ready" || !update.file || !fs.existsSync(update.file)) return false;
+  // the installer replaces the app and starts it again
+  spawn(update.file, ["/S", "--force-run"], { detached: true, stdio: "ignore" }).unref();
+  quitting = true;
+  app.quit();
+  return true;
 }
 
 function schedule() {
@@ -161,6 +192,7 @@ else {
     createTray();
     schedule();
     setTimeout(() => syncNow("start"), 4000);
+    if (app.isPackaged) { setTimeout(() => checkUpdate(false), 15000); setInterval(() => checkUpdate(false), 6 * 3600000); }
   });
   app.on("before-quit", () => { quitting = true; });
   app.on("window-all-closed", () => { /* stays in the tray */ });
@@ -169,7 +201,7 @@ else {
 ipcMain.handle("state", async () => { await serverUrl(); return publicState(); });
 ipcMain.handle("sync-now", () => syncNow("manual"));
 ipcMain.handle("set-settings", (_, patch) => {
-  const allowed = ["wowPath", "everyMinutes", "clearAfterSend", "startWithWindows", "closeToTray", "watchGame"];
+  const allowed = ["wowPath", "everyMinutes", "clearAfterSend", "startWithWindows", "closeToTray", "watchGame", "autoUpdate"];
   for (const k of allowed) if (patch && k in patch) settings[k] = patch[k];
   settings.everyMinutes = Math.max(5, Math.min(1440, Math.round(Number(settings.everyMinutes) || 30)));
   writeJson("settings.json", settings);
@@ -203,6 +235,8 @@ ipcMain.handle("db-overview", async () => {
 });
 ipcMain.handle("db-rows", (_, table, query) => (db.loaded ? db.rows(String(table), query || {}) : { total: 0, rows: [] }));
 ipcMain.handle("open-link", (_, url) => { if (ALLOWED_LINKS.some((a) => String(url).startsWith(a))) shell.openExternal(url); });
+ipcMain.handle("update-check", async () => { await checkUpdate(true); return publicState(); });
+ipcMain.handle("update-install", () => installUpdate());
 ipcMain.on("window", (_, what) => {
   if (!win) return;
   if (what === "min") win.minimize();

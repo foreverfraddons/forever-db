@@ -26,6 +26,15 @@ check("receipt written", /DBCollectorSync = \d+/.test(sent) && sent.includes('["
 col.writeSent(wow, [b], false);
 check("no receipt without clear-after-sending", !fs.readFileSync(path.join(wow, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8").includes("abc123"));
 
+// updater: picks the newest sync-app release above the running version, only from this repo's downloads
+const up = require("../lib/updater");
+const rel = (v, extra) => Object.assign({ tag_name: "sync-app-v" + v, assets: [{ name: `ForeverDB-Sync-Setup-${v}.exe`, size: 5,
+  browser_download_url: up.ASSET_PREFIX + v + `/ForeverDB-Sync-Setup-${v}.exe`, digest: "sha256:" + "a".repeat(64) }] }, extra);
+const list = [{ tag_name: "latest", assets: [{ name: "forever.json.gz" }] }, rel("1.0.0"), rel("1.2.0"), rel("1.10.0"), rel("2.0.0", { prerelease: true }),
+  { tag_name: "sync-app-v9.9.9", assets: [{ name: "ForeverDB-Sync-Setup-9.9.9.exe", browser_download_url: "https://example.com/evil.exe" }] }];
+check("updater: newest real release wins (1.10.0 over 1.2.0), others ignored", up.pick(list, "1.0.1").version === "1.10.0" && up.pick(list, "1.0.1").sha256.length === 64);
+check("updater: nothing when already newest", up.pick(list, "1.10.0") === null && up.newer("1.0.1", "1.0.0") && !up.newer("1.0.0", "1.0.0"));
+
 // the published database (the repo's own ForeverDB folder stands in for an installed addon)
 const repoDb = path.join(__dirname, "..", "..", "ForeverDB");
 const fake = path.join(tmp, "wow2");

@@ -20,6 +20,7 @@ if (!window.api) {
     top: [["Morrowgar", 6120], ["Fatedfr", 4812], ["Tinkwick", 3990], ["Ossa", 2204], ["Brakk", 1876], ["Lune", 1410]].map(([nick, entries]) => ({ nick, entries })), recent: [] };
   const tables = [["spell", 32514, "Spells"], ["item", 32280, "Items"], ["spz", 16539, ""], ["spw", 15876, "Spawn points (world coordinates)"], ["npc", 15013, "Creatures: name, title, levels, rank"], ["iprice", 13978, "Item buy / sell prices"], ["obj", 12126, "World objects"], ["drop", 10981, "Creature drops per item, with chances"], ["quest", 6369, "Quests: title, level, minimum level"], ["vend", 3603, "Vendors per item"]]
     .map(([name, entries, about]) => ({ name, entries, about, viewable: name !== "spz" }));
+  if (new URLSearchParams(location.search).get("long")) Object.assign(state.status, { last: { at: now, ok: false }, message: "The ForeverDB collector isn't installed. It comes with the ForeverDB addon." });
   const npc = [[3, "Flesh Eater", "Flesh Eater, 24, 25, 0"], [6, "Kobold Vermin", "Kobold Vermin, 1, 2, 0"], [30, "Forest Spider", "Forest Spider, 5, 6, 0"], [36, "Harvest Golem", "Harvest Golem, 11, 12, 0"], [38, "Defias Thug", "Defias Thug, 3, 4, 0"], [40, "Kobold Miner", "Kobold Miner, 6, 7, 0"], [43, "Mine Spider", "Mine Spider, 8, 9, 0"], [46, "Murloc Forager", "Murloc Forager, 9, 10, 0"]];
   const ok = (v) => Promise.resolve(v);
   window.api = {
@@ -27,7 +28,7 @@ if (!window.api) {
     online: () => ok({ ok: true, me, all }), setNick: (nick) => ok({ ok: true, nick }), chatInfo: () => ok({ url: "", demo: true }),
     dbOverview: () => ok({ ok: true, build: "2026-12-06", source: "sample", total: 270931, tables }),
     dbRows: (t, q) => { const rows = npc.filter((r) => !q.search || r.join(" ").toLowerCase().includes(q.search.toLowerCase())).map(([key, name, value]) => ({ key, name, value })); return ok({ total: rows.length, of: 15013, rows }); },
-    openLink: () => {}, window: () => {}, onState: () => {},
+    updateCheck: () => ok(state), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},
   };
   window.DEMO_CHAT = [["Morrowgar", "anyone else mapping Zephras Isle today?", 14], ["Tinkwick", "yes - vendors on the north dock are all new", 12], ["Fatedfr", "nice, the rates for the crabs there just went live", 9], ["Ossa", "my sync shows 300+ entries from one evening, love it", 4]];
 }
