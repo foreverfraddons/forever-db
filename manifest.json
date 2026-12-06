@@ -1,6 +1,7 @@
 {
  "build": "2026-12-06",
  "chainPrereqs": 160,
+ "combed": 0,
  "counts": {
   "abord": 833,
   "ach": 493,
@@ -13,7 +14,7 @@
   "ctun": 103,
   "ctype": 400,
   "dng": 237,
-  "drop": 10981,
+  "drop": 10982,
   "enc": 7,
   "explore": 43,
   "fcost": 14,
@@ -23,7 +24,7 @@
   "fvend": 347,
   "gevent": 99,
   "gofocus": 2805,
-  "gold": 1960,
+  "gold": 1967,
   "hol": 23,
   "idrop": 2750,
   "ieff": 9026,
@@ -62,13 +63,13 @@
   "qsp": 145,
   "qsrc": 46,
   "qtext": 6041,
-  "quest": 6369,
+  "quest": 6374,
   "qwk": 99,
   "qx": 6106,
   "rare": 2,
   "resp": 10,
   "rew": 3211,
-  "seen": 3120,
+  "seen": 3128,
   "seff": 3931,
   "sfobj": 137,
   "sfocus": 246,
@@ -76,7 +77,7 @@
   "sla": 7390,
   "spell": 32514,
   "spf": 33,
-  "spm": 5637,
+  "spm": 5649,
   "spw": 15876,
   "spz": 16539,
   "start": 830,
@@ -105,13 +106,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796587088,
-  "kills": 84283,
-  "mobs": 3100,
-  "submissions": 67
+  "built": 1796593877,
+  "kills": 84849,
+  "mobs": 3108,
+  "submissions": 68
  },
  "fixes": 7,
- "hash": "f13cfd9d5f3e548c",
+ "hash": "e417f67aa0505536",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -160,7 +161,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "3f9ed33",
+   "ref": "98d152a",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -184,7 +185,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "c7a85b0",
+   "ref": "acd92e6",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
@@ -197,5 +198,6 @@
    "title": "WoW Forever client terrain (zone borders)"
   }
  ],
- "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + WoW Forever in-game recordings"
+ "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + WoW Forever in-game recordings",
+ "waitingForComb": 0
 }
