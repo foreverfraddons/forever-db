@@ -1,0 +1,962 @@
+-- DBCollector: ForeverDB's information collector. Ships with ForeverDB, so every addon that uses
+-- ForeverDB has it. It quietly notes what the game shows while you play and ForeverDB doesn't know yet:
+--   loot   ["c:npc" / "o:object" / "i:item"] = { n = times looted, i = { [item] = count } }
+--   skinl  [npc] = { n = skinned, i = { [item] = count } }        skinning loot (never mixed into kill loot)
+--   gold   [npc] = { n = corpses, c = copper, lo, hi }             money per kill
+--   vend   [npc] = { [item] = { price, stack, limited }, t }       vendor rows ForeverDB lacks or has differently
+--   svc    [npc] = "letters"   v vendor, r repairs, i innkeeper, t trainer, b banker, a auctioneer, s stable, f flights
+--   qst    [quest] = { n = title, lv, g = givers, e = enders, r = rewards, c = reward choices }
+--   npc    [id] = { name, min level, max level, rank, reaction }
+--   obj    [id] = { name }        item [id] = { name, quality }
+--   sp     ["c:id" / "o:id"] = { [uiMap] = { x, y, ... } }         map spots (0-1000)
+-- Only game data. Never: your character or account name, other players, chat, gold you own, settings.
+--
+-- "Only new data": every fact is checked against the loaded ForeverDB first and skipped when the database
+-- already has it. Kill / loot counts are the exception - each kill is a new observation (drop rates need them);
+-- the same corpse is never counted twice.
+--
+-- How it leaves the PC (an addon can't upload):
+--   * the sync tool (sync-recordings.ps1) reads DBCollectorData from SavedVariables and sends it. With its
+--     "clear after sending" option it writes a receipt (Sent.lua); at the next login the collector drops what
+--     was sent and starts a new batch (epoch), so nothing is ever sent or counted twice.
+--   * in game: collectors whisper new findings (hidden addon messages) to a hub - a collector whose owner
+--     runs the sync tool and switched "/dbc hub on". The hub keeps them per sender (a hash, not the name).
+--
+-- Saved in DBCollectorData (account-wide). /dbc (or /dbcollector): status, on, off, hub on|off, ask.
+local ADDON = ...
+local VERSION = 1
+
+local old = rawget(_G, "DBCollector")
+if type(old) == "table" and (old.version or 0) >= VERSION then return end
+if type(old) == "table" and old.frame then pcall(old.frame.UnregisterAllEvents, old.frame) end
+
+local C = { version = VERSION, addon = ADDON, takeover = {} }
+_G.DBCollector = C
+
+-- Characters allowed to act as hub ("Name-Realm" = true). Empty: any collector with hub mode on is accepted.
+C.HUBS = {}
+
+local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp" }
+local STATE = { "recent", "pend", "relay" }
+local SPOT_NEAR, SPOT_MAX = 15, 40          -- 1.5% of a map = the same spot; spots kept per map
+local WORLD_NEAR = 60                       -- yards: a known spawn this close = the same spot
+local RECENT = 15 * 60
+
+local floor, abs, min, max = math.floor, math.abs, math.min, math.max
+local function now() return time and time() or 0 end
+local function secret(v) return issecretvalue and issecretvalue(v) or false end
+local function clean(v) if v == nil or secret(v) then return nil end return v end
+
+---------------------------------------------------------------------------
+-- Saved data
+---------------------------------------------------------------------------
+local function D()
+  local d = rawget(_G, "DBCollectorData")
+  if type(d) ~= "table" then d = {}; DBCollectorData = d end
+  if d.v ~= VERSION or not d.id then
+    d.v = VERSION
+    d.epoch = tonumber(d.epoch) or 1
+    if type(d.id) ~= "string" then
+      local s = ""
+      for _ = 1, 12 do local k = math.random(1, 36); s = s .. ("0123456789abcdefghijklmnopqrstuvwxyz"):sub(k, k) end
+      d.id = s
+    end
+  end
+  for _, k in ipairs(TABLES) do if type(d[k]) ~= "table" then d[k] = {} end end
+  for _, k in ipairs(STATE) do if type(d[k]) ~= "table" then d[k] = {} end end
+  return d
+end
+C.Data = D
+
+function C:Enabled() return D().on ~= false end
+function C:SetEnabled(v) D().on = v and true or false end
+function C:IsHub() return D().hub == true end
+
+-- Other recorders. Until they hand over (C:TakeOver), the collector leaves their tables to them so
+-- nothing is counted twice: Command Center's Collector (loot, vendors, npcs, quests, items, spots) and
+-- Questicus' Record.lua (money, skinning; and the Command Center set when Command Center isn't there).
+local function loaded(name)
+  if C_AddOns and C_AddOns.IsAddOnLoaded then return C_AddOns.IsAddOnLoaded(name) and true or false end
+  return IsAddOnLoaded and IsAddOnLoaded(name) and true or false
+end
+function C:TakeOver(who) self.takeover[who] = true end
+local function ccRecords()
+  return not C.takeover.cc and loaded("CommandCenter") and type(rawget(_G, "CommandCenterCollect")) == "table"
+end
+local function qRecords()
+  local q = rawget(_G, "Questicus")
+  return not C.takeover.questicus and type(q) == "table" and type(q.Record) == "table"
+end
+local function coreOn() return C:Enabled() and not ccRecords() and not qRecords() end
+local function extraOn() return C:Enabled() and not qRecords() end
+C.CoreOn, C.ExtraOn = coreOn, extraOn
+
+---------------------------------------------------------------------------
+-- What ForeverDB already knows
+---------------------------------------------------------------------------
+local function FDB()
+  local f = rawget(_G, "ForeverDB")
+  return type(f) == "table" and f or nil
+end
+local K = {}
+C.Known = K
+function K.npc(id, name, lvl, rank)
+  local f = FDB(); local r = f and f.npc and f.npc[id]
+  if type(r) ~= "table" or r[1] ~= name then return false end
+  if lvl and lvl > 0 and not ((r[3] or 0) <= lvl and lvl <= (r[4] or 0)) then return false end
+  if rank and (r[5] or 0) ~= rank then return false end
+  return true
+end
+function K.obj(id, name)
+  local f = FDB(); local r = f and f.obj and f.obj[id]
+  return type(r) == "table" and r[1] == name
+end
+function K.item(id, name, quality)
+  local f = FDB(); local r = f and f.item and f.item[id]
+  return type(r) == "table" and r[1] == name and (quality == nil or r[2] == quality)
+end
+function K.vend(npc, item, price, stack)
+  local f = FDB(); local r = f and f.vp and f.vp[npc] and f.vp[npc][item]
+  return type(r) == "table" and r[1] == price and (r[2] or 1) == stack
+end
+function K.svc(npc, letter)
+  local f = FDB(); local s = f and f.nsvc and f.nsvc[npc]
+  return type(s) == "string" and s:find(letter, 1, true) ~= nil
+end
+local function inList(l, v)
+  if type(l) ~= "table" then return false end
+  for i = 1, #l do if l[i] == v then return true end end
+  return false
+end
+function K.giver(q, who) local f = FDB(); return f and f.qg and inList(f.qg[q], who) or false end
+function K.ender(q, who) local f = FDB(); return f and f.qe and inList(f.qe[q], who) or false end
+function K.quest(q, title, lvl)
+  local f = FDB(); local r = f and f.quest and f.quest[q]
+  return type(r) == "table" and (title == nil or r[1] == title) and (lvl == nil or r[2] == lvl)
+end
+function K.reward(q, item)
+  local f = FDB(); return f and f.rew and inList(f.rew[item], q) or false
+end
+-- a spot: near a known map spot, or (world coordinates) near a known spawn
+function K.spot(key, m, x, y, wm, wx, wy)
+  local f = FDB()
+  if not f then return false end
+  local k = key:gsub(":", "")
+  local pts = f.spm and f.spm[k] and f.spm[k][m]
+  if type(pts) == "table" then
+    for j = 1, #pts - 1, 2 do
+      if abs(pts[j] - x) <= SPOT_NEAR and abs(pts[j + 1] - y) <= SPOT_NEAR then return true end
+    end
+  end
+  local groups = wx and f.spw and f.spw[k]
+  if type(groups) == "table" then
+    for _, g in ipairs(groups) do
+      if type(g) == "table" and g[1] == wm then
+        for j = 2, #g - 1, 2 do
+          if abs(g[j] - wx) <= WORLD_NEAR and abs(g[j + 1] - wy) <= WORLD_NEAR then return true end
+        end
+      end
+    end
+  end
+  return false
+end
+
+---------------------------------------------------------------------------
+-- Changed entries wait in pend until a hub confirms them (in-game sharing)
+---------------------------------------------------------------------------
+local seq = 0
+local function mark(kind, key)
+  local d = D()
+  if d.hub then return end
+  seq = seq + 1
+  d.pend[kind .. "|" .. tostring(key)] = seq
+end
+
+---------------------------------------------------------------------------
+-- Helpers
+---------------------------------------------------------------------------
+local function parseGUID(guid)
+  guid = clean(guid)
+  if type(guid) ~= "string" then return nil end
+  local typ, _, _, _, _, id = strsplit("-", guid)
+  if typ == "Creature" or typ == "Vehicle" then return "c", tonumber(id) end
+  if typ == "GameObject" then return "o", tonumber(id) end
+  if typ == "Item" then return "i", nil end
+end
+C.ParseGUID = parseGUID
+
+local function here()
+  if not (C_Map and C_Map.GetBestMapForUnit) then return nil end
+  local ok, m = pcall(C_Map.GetBestMapForUnit, "player")
+  m = ok and clean(m) or nil
+  if not m then return nil end
+  local ok2, pos = pcall(C_Map.GetPlayerMapPosition, m, "player")
+  if not ok2 or not pos or not pos.GetXY then return m end
+  local x, y = pos:GetXY()
+  if secret(x) or not x or not y or (x <= 0 and y <= 0) then return m end
+  return m, floor(x * 1000 + 0.5), floor(y * 1000 + 0.5)
+end
+local function world()
+  if not UnitPosition then return nil end
+  local ok, y, x, _, inst = pcall(UnitPosition, "player")
+  if not ok or not x or secret(x) or secret(inst) then return nil end
+  return inst, x, y
+end
+
+local function noteSpot(kind, id)
+  if not id then return end
+  local m, x, y = here()
+  if not (m and x) then return end
+  local key = kind .. ":" .. id
+  local d = D()
+  local list = d.sp[key] and d.sp[key][m]
+  if list then
+    for k = 1, #list - 1, 2 do
+      if abs(list[k] - x) <= SPOT_NEAR and abs(list[k + 1] - y) <= SPOT_NEAR then return end
+    end
+    if #list >= SPOT_MAX * 2 then return end
+  end
+  local wm, wx, wy = world()
+  if K.spot(key, m, x, y, wm, wx, wy) then return end
+  d.sp[key] = d.sp[key] or {}
+  list = d.sp[key][m] or {}
+  d.sp[key][m] = list
+  list[#list + 1] = x; list[#list + 1] = y
+  mark("s", key .. "|" .. m)
+end
+
+local function noteItem(link)
+  link = clean(link)
+  if type(link) ~= "string" then return nil end
+  local id = tonumber(link:match("item:(%d+)"))
+  if not id then return nil end
+  if not coreOn() then return id end
+  local name = link:match("%[(.-)%]")
+  if not name or name == "" then return id end
+  local q
+  if C_Item and C_Item.GetItemQualityByID then
+    local ok, v = pcall(C_Item.GetItemQualityByID, id)
+    if ok then q = clean(v) end
+  end
+  if K.item(id, name, q) then return id end
+  local d = D()
+  local e = d.item[id]
+  if not e or e[1] ~= name or (q and e[2] ~= q) then
+    d.item[id] = { name, q or (e and e[2]) }
+    mark("i", id)
+  end
+  return id
+end
+
+local CLS = { worldboss = 3, rareelite = 2, elite = 1, rare = 4, normal = 0, trivial = 0, minus = 0 }
+local function noteUnit(unit)
+  if not UnitExists(unit) or UnitIsPlayer(unit) then return nil end
+  local kind, id = parseGUID(UnitGUID(unit))
+  if kind ~= "c" or not id then return nil end
+  if not coreOn() then return id end
+  local name, lvl = clean(UnitName(unit)), clean(UnitLevel(unit))
+  if not name or name == "" or name == UNKNOWNOBJECT then return id end
+  local c = clean(UnitClassification(unit))
+  local rank = c and CLS[c] or nil
+  if K.npc(id, name, lvl, rank) then return id end
+  local d = D()
+  local e = d.npc[id] or {}
+  local before = table.concat({ tostring(e[1]), tostring(e[2]), tostring(e[3]), tostring(e[4]) }, "/")
+  e[1] = name
+  if lvl and lvl > 0 then
+    e[2] = (e[2] and e[2] > 0 and min(e[2], lvl)) or lvl
+    e[3] = (e[3] and max(e[3], lvl)) or lvl
+  elseif lvl == -1 then e[2], e[3] = e[2] or -1, e[3] or -1 end
+  if rank then e[4] = rank end
+  local r = clean(UnitReaction(unit, "player")); if r then e[5] = r end
+  d.npc[id] = e
+  if before ~= table.concat({ tostring(e[1]), tostring(e[2]), tostring(e[3]), tostring(e[4]) }, "/") then mark("n", id) end
+  return id
+end
+
+local function noteSvc(unit, letter)
+  if not C:Enabled() or not UnitExists(unit) or UnitIsPlayer(unit) then return end
+  local kind, id = parseGUID(UnitGUID(unit))
+  if kind ~= "c" or not id or K.svc(id, letter) then return end
+  local d = D()
+  local s = d.svc[id] or ""
+  if s:find(letter, 1, true) then return end
+  d.svc[id] = s .. letter
+  mark("x", id)
+end
+
+-- the same corpse / chest is only counted once (also across a /reload)
+local function seen(guid)
+  local d = D()
+  local t = now()
+  if d.recent[guid] and t - d.recent[guid] < RECENT then return true end
+  d.recent[guid] = t
+  return false
+end
+local function pruneRecent()
+  local d = D(); local t = now()
+  for g, at in pairs(d.recent) do if t - at >= RECENT then d.recent[g] = nil end end
+end
+
+---------------------------------------------------------------------------
+-- Loot (kill loot, skinning, money)
+---------------------------------------------------------------------------
+local GATHER = { Skinning = "skin", ["Herb Gathering"] = "herb", Mining = "mine", Disenchant = "dis", Fishing = "fish" }
+local lastSpell, lastSpellAt = nil, 0
+local function onCast(unit, _, spellID)
+  if unit ~= "player" or not spellID or secret(spellID) then return end
+  local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(spellID)) or (GetSpellInfo and GetSpellInfo(spellID))
+  if nm and GATHER[nm] then lastSpell, lastSpellAt = GATHER[nm], GetTime() end
+end
+local lastContainer, lastContainerAt = nil, 0
+if C_Container and C_Container.UseContainerItem and hooksecurefunc then
+  hooksecurefunc(C_Container, "UseContainerItem", function(bag, slot)
+    if rawget(_G, "DBCollector") ~= C then return end
+    local ok, i = pcall(C_Container.GetContainerItemInfo, bag, slot)
+    if ok and type(i) == "table" and clean(i.hasLoot) and clean(i.itemID) then
+      lastContainer, lastContainerAt = i.itemID, GetTime()
+      if i.hyperlink then noteItem(i.hyperlink) end
+    end
+  end)
+end
+
+local function moneyOf(slot)
+  local ok, _, txt = pcall(GetLootSlotInfo, slot)
+  txt = ok and clean(txt) or nil
+  if type(txt) ~= "string" then return nil end
+  local function n(word) return tonumber(txt:match("(%d+)%s*" .. word)) or 0 end
+  local g = n("Gold") * 10000 + n("Silver") * 100 + n("Copper")
+  return g > 0 and g or nil
+end
+
+local function onLoot()
+  local core, extra = coreOn(), extraOn()
+  if not (core or extra) or not GetNumLootItems then return end
+  local n = GetNumLootItems() or 0
+  if n == 0 or (IsFishingLoot and IsFishingLoot()) then return end
+  local spell = (GetTime() - lastSpellAt < 4) and lastSpell or nil
+  local guids, copper, items = {}, {}, {}
+  for slot = 1, n do
+    local id = noteItem(GetLootSlotLink and GetLootSlotLink(slot))
+    local typ = GetLootSlotType and GetLootSlotType(slot)
+    local src = GetLootSourceInfo and { pcall(GetLootSourceInfo, slot) } or { false }
+    if src[1] then
+      for k = 2, #src, 2 do
+        local guid, qty = clean(src[k]), clean(src[k + 1])
+        if type(guid) == "string" then
+          guids[guid] = true
+          if typ == 2 or (LOOT_SLOT_MONEY and typ == LOOT_SLOT_MONEY) then
+            copper[guid] = (copper[guid] or 0) + (moneyOf(slot) or 0)
+          elseif id then
+            items[guid] = items[guid] or {}
+            items[guid][id] = (items[guid][id] or 0) + 1
+          end
+        end
+      end
+    end
+  end
+  local d = D()
+  for guid in pairs(guids) do
+    local kind, sid = parseGUID(guid)
+    local once = guid .. (spell or "")
+    if kind == "i" then
+      sid = (lastContainer and GetTime() - lastContainerAt < 5) and lastContainer or nil
+      once = guid .. tostring(GetTime())
+    end
+    if kind and sid and not seen(once) then
+      if kind == "c" and spell == "skin" then
+        if extra then
+          local e = d.skinl[sid] or { n = 0, i = {} }
+          e.n = e.n + 1
+          for it, c in pairs(items[guid] or {}) do e.i[it] = (e.i[it] or 0) + c end
+          d.skinl[sid] = e
+          mark("k", sid)
+        end
+      elseif kind == "c" and spell then
+        -- mining / herbing a corpse: not kill loot, and not a table the database has yet
+      else
+        if kind == "c" and extra then
+          local g = d.gold[sid] or { n = 0, c = 0 }
+          g.n = g.n + 1
+          local cp = copper[guid]
+          if cp and cp > 0 then
+            g.c = g.c + cp
+            g.lo = g.lo and min(g.lo, cp) or cp
+            g.hi = g.hi and max(g.hi, cp) or cp
+          end
+          d.gold[sid] = g
+          mark("g", sid)
+        end
+        if core then
+          local key = kind .. ":" .. sid
+          local e = d.loot[key] or { n = 0, i = {} }
+          e.n = e.n + 1
+          for it, c in pairs(items[guid] or {}) do e.i[it] = (e.i[it] or 0) + c end
+          d.loot[key] = e
+          mark("l", key)
+          if kind ~= "i" then noteSpot(kind, sid) end
+          if kind == "o" then
+            local name = GameTooltipTextLeft1 and GameTooltip and GameTooltip:IsShown() and clean(GameTooltipTextLeft1:GetText())
+            if name and name ~= "" and not K.obj(sid, name) and not (d.obj[sid] and d.obj[sid][1] == name) then
+              d.obj[sid] = { name }
+              mark("o", sid)
+            end
+          end
+        end
+      end
+    end
+  end
+end
+
+---------------------------------------------------------------------------
+-- Vendors and other services
+---------------------------------------------------------------------------
+local function merchantItem(i)
+  if C_MerchantFrame and C_MerchantFrame.GetItemInfo then
+    local ok, t = pcall(C_MerchantFrame.GetItemInfo, i)
+    if ok and type(t) == "table" then return t.price, t.stackCount, t.numAvailable end
+  end
+  if GetMerchantItemInfo then
+    local _, _, price, stack, avail = GetMerchantItemInfo(i)
+    return price, stack, avail
+  end
+end
+local function onMerchant()
+  if not C:Enabled() then return end
+  noteSvc("npc", "v")
+  if CanMerchantRepair and clean(CanMerchantRepair()) then noteSvc("npc", "r") end
+  if not coreOn() then return end
+  local id = noteUnit("npc")
+  if not id then return end
+  noteSpot("c", id)
+  local d = D()
+  local changed = false
+  local list = d.vend[id] or {}
+  for i = 1, (GetMerchantNumItems and GetMerchantNumItems() or 0) do
+    local item = noteItem(GetMerchantItemLink and GetMerchantItemLink(i))
+    if item then
+      local price, stack, avail = merchantItem(i)
+      price, stack, avail = clean(price) or 0, clean(stack) or 1, clean(avail) or -1
+      local lim = avail > 0 and avail or nil
+      local cur = list[item]
+      local same = type(cur) == "table" and cur[1] == price and cur[2] == stack
+      if not same and not (lim == nil and K.vend(id, item, price, stack)) then
+        list[item] = { price, stack, lim }
+        changed = true
+      end
+    end
+  end
+  if changed then list.t = now(); d.vend[id] = list; mark("v", id) end
+end
+
+---------------------------------------------------------------------------
+-- Quests
+---------------------------------------------------------------------------
+local function questNPC()
+  for _, u in ipairs({ "questnpc", "npc" }) do
+    if UnitExists(u) then
+      local kind, id = parseGUID(UnitGUID(u))
+      if kind == "c" then noteUnit(u) end
+      if kind and id and kind ~= "i" then return kind .. id, kind, id end
+    end
+  end
+end
+local function addTo(e, field, v)
+  local l = e[field] or {}
+  for _, x in ipairs(l) do if x == v then return false end end
+  l[#l + 1] = v
+  e[field] = l
+  return true
+end
+local function onQuest(ending)
+  if not coreOn() then return end
+  local qid = clean(GetQuestID and GetQuestID())
+  if not qid or qid == 0 then return end
+  local d = D()
+  local e = d.qst[qid] or {}
+  local changed = false
+  local title = clean(GetTitleText and GetTitleText())
+  if title and title ~= "" and e.n ~= title and not K.quest(qid, title) then e.n = title; changed = true end
+  local who, kind, id = questNPC()
+  if who then
+    noteSpot(kind, id)
+    if ending then
+      if not K.ender(qid, who) and addTo(e, "e", who) then changed = true end
+    elseif not K.giver(qid, who) and addTo(e, "g", who) then changed = true end
+  end
+  if ending then
+    for i = 1, (GetNumQuestRewards and GetNumQuestRewards() or 0) do
+      local it = noteItem(GetQuestItemLink("reward", i))
+      if it and not K.reward(qid, it) and addTo(e, "r", it) then changed = true end
+    end
+    for i = 1, (GetNumQuestChoices and GetNumQuestChoices() or 0) do
+      local it = noteItem(GetQuestItemLink("choice", i))
+      if it and not K.reward(qid, it) and addTo(e, "c", it) then changed = true end
+    end
+  else
+    local lvl = C_QuestLog and C_QuestLog.GetQuestDifficultyLevel and clean(C_QuestLog.GetQuestDifficultyLevel(qid))
+    if lvl and lvl > 0 and e.lv ~= lvl and not K.quest(qid, nil, lvl) then e.lv = lvl; changed = true end
+  end
+  if changed then d.qst[qid] = e; mark("q", qid) end
+end
+
+---------------------------------------------------------------------------
+-- In-game sharing
+---------------------------------------------------------------------------
+local PREFIX = "DBCollector"
+local HELLO_EVERY, HUB_FRESH, GAP, PER_SESSION, MAX_SENDERS = 600, 900, 0.5, 400, 2000
+local R = {}
+C.Relay = R
+
+local function hash(s)
+  local h = 5381
+  for i = 1, #s do h = (h * 33 + s:byte(i)) % 4294967296 end
+  local out, chars = "", "0123456789abcdefghijklmnopqrstuvwxyz"
+  for _ = 1, 7 do local k = h % 36; out = out .. chars:sub(k + 1, k + 1); h = floor(h / 36) end
+  return out
+end
+R.Hash = hash
+
+local function canSend()
+  if not (C_ChatInfo and C_ChatInfo.SendAddonMessage) then return false end
+  if InCombatLockdown and InCombatLockdown() then return false end
+  if C_ChatInfo.InChatMessagingLockdown then
+    local ok, locked = pcall(C_ChatInfo.InChatMessagingLockdown)
+    if ok and locked then return false end
+  end
+  return true
+end
+local queue, sentN = {}, 0
+local hub, hubAt, lastWhisper = nil, 0, 0
+local function push(text, channel, target)
+  if #queue < 600 then queue[#queue + 1] = { text, channel, target } end
+end
+local function sendOne()
+  if #queue == 0 or not canSend() then return false end
+  local m = table.remove(queue, 1)
+  if m[2] == "WHISPER" then lastWhisper = GetTime() end
+  pcall(C_ChatInfo.SendAddonMessage, PREFIX, m[1], m[2], m[3])
+  return true
+end
+R.SendOne = sendOne
+local function text(s)          -- a name safe to put in a message / keep from one
+  s = tostring(s or ""):gsub("[%c|;]", " ")
+  return s:sub(1, 80)
+end
+
+-- an entry as message bodies (each under 240 bytes; every body stands on its own)
+local function chunks(head, parts)
+  local out, line = {}, ""
+  for _, p in ipairs(parts) do
+    if #head + #line + #p + 1 > 235 and line ~= "" then out[#out + 1] = head .. line; line = "" end
+    line = line == "" and p or (line .. "," .. p)
+  end
+  out[#out + 1] = head .. line
+  return out
+end
+local function encode(pk)
+  local d = D()
+  local kind, key, sub = pk:match("^(%a)|([^|]+)|?(.*)$")
+  if not kind then return nil end
+  local nkey = tonumber(key)
+  if kind == "l" or kind == "k" then
+    local e = kind == "l" and d.loot[key] or d.skinl[nkey]
+    if type(e) ~= "table" then return nil end
+    local parts = {}
+    for it, c in pairs(e.i or {}) do parts[#parts + 1] = it .. ":" .. c end
+    return chunks(("%s|%s|%d|"):format(kind, key, e.n or 0), parts)
+  elseif kind == "g" then
+    local e = d.gold[nkey]
+    if type(e) ~= "table" then return nil end
+    return { ("g|%d|%d|%d|%d|%d"):format(nkey, e.n or 0, e.c or 0, e.lo or 0, e.hi or 0) }
+  elseif kind == "v" then
+    local e = d.vend[nkey]
+    if type(e) ~= "table" then return nil end
+    local parts = {}
+    for it, r in pairs(e) do
+      if type(r) == "table" then parts[#parts + 1] = ("%d:%d:%d:%d"):format(it, r[1] or 0, r[2] or 1, r[3] or 0) end
+    end
+    return chunks(("v|%d|"):format(nkey), parts)
+  elseif kind == "x" then
+    return d.svc[nkey] and { ("x|%d|%s"):format(nkey, d.svc[nkey]) } or nil
+  elseif kind == "n" then
+    local e = d.npc[nkey]
+    if type(e) ~= "table" or not e[1] then return nil end
+    return { ("n|%d|%d|%d|%d|%d|%s"):format(nkey, e[2] or 0, e[3] or 0, e[4] or -1, e[5] or 0, text(e[1])) }
+  elseif kind == "o" then
+    local e = d.obj[nkey]
+    return type(e) == "table" and e[1] and { ("o|%d|%s"):format(nkey, text(e[1])) } or nil
+  elseif kind == "i" then
+    local e = d.item[nkey]
+    return type(e) == "table" and e[1] and { ("i|%d|%d|%s"):format(nkey, e[2] or -1, text(e[1])) } or nil
+  elseif kind == "s" then
+    local m = tonumber(sub)
+    local l = m and d.sp[key] and d.sp[key][m]
+    if type(l) ~= "table" then return nil end
+    local parts = {}
+    for j = 1, #l - 1, 2 do parts[#parts + 1] = l[j] .. ":" .. l[j + 1] end
+    return chunks(("s|%s|%d|"):format(key, m), parts)
+  elseif kind == "q" then
+    local e = d.qst[nkey]
+    if type(e) ~= "table" then return nil end
+    local function j(l) return table.concat(type(l) == "table" and l or {}, ",") end
+    local s = ("q|%d|%d|%s|%s|%s|%s|%s"):format(nkey, e.lv or 0, j(e.g), j(e.e), j(e.r), j(e.c), text(e.n))
+    return #s <= 240 and { s } or nil
+  end
+end
+R.Encode = encode
+
+local pending = {}             -- [id] = { pend key, its seq when sent }
+function R.SendBacklog()
+  local d = D()
+  if not C:Enabled() or d.hub or not hub or now() - hubAt > HUB_FRESH then return 0 end
+  local n = 0
+  for pk, s in pairs(d.pend) do
+    if sentN >= PER_SESSION then break end
+    local id = hash(pk)
+    if not (pending[id] and pending[id][2] == s) then
+      local bodies = encode(pk)
+      if not bodies then
+        d.pend[pk] = nil
+      else
+        pending[id] = { pk, s }
+        for i, b in ipairs(bodies) do
+          push((i == #bodies and id or "-") .. ";" .. b, "WHISPER", hub)
+          sentN, n = sentN + 1, n + 1
+        end
+      end
+    end
+  end
+  return n
+end
+
+-- hub: keep what a sender found, under a hash of its name
+local function num(s, lo, hi)
+  local v = tonumber(s)
+  if not v or v ~= floor(v) or v < (lo or 0) or v > (hi or 2000000000) then return nil end
+  return v
+end
+local function store(sender, body)
+  local d = D()
+  local h = hash(sender)
+  local r = d.relay[h]
+  if not r then
+    local n = 0
+    for _ in pairs(d.relay) do n = n + 1 end
+    if n >= MAX_SENDERS then return false end
+    r = {}
+    d.relay[h] = r
+  end
+  r.t = now()
+  local kind, rest = body:match("^(%a)|(.*)$")
+  local function tbl(name) r[name] = r[name] or {}; return r[name] end
+  if kind == "l" or kind == "k" then
+    local key, n, list = rest:match("^([%w:]+)|(%d+)|([%d:,]*)$")
+    n = num(n, 0, 1000000)
+    if not key or not n then return false end
+    local e
+    if kind == "l" then
+      if not key:match("^[coi]:%d+$") then return false end
+      e = tbl("loot")[key] or { n = 0, i = {} }; r.loot[key] = e
+    else
+      key = num(key, 1); if not key then return false end
+      e = tbl("skinl")[key] or { n = 0, i = {} }; r.skinl[key] = e
+    end
+    e.n = n                                        -- (their whole tally: the newest replaces it)
+    for it, c in list:gmatch("(%d+):(%d+)") do
+      it, c = num(it, 1), num(c, 0, 10000000)
+      if it and c then e.i[it] = c end
+    end
+  elseif kind == "g" then
+    local id, n, c, lo, hi = rest:match("^(%d+)|(%d+)|(%d+)|(%d+)|(%d+)$")
+    id, n, c, lo, hi = num(id, 1), num(n, 0, 1000000), num(c), num(lo), num(hi)
+    if not (id and n and c and lo and hi) then return false end
+    tbl("gold")[id] = { n = n, c = c, lo = lo > 0 and lo or nil, hi = hi > 0 and hi or nil }
+  elseif kind == "v" then
+    local id, list = rest:match("^(%d+)|([%d:,]*)$")
+    id = num(id, 1)
+    if not id then return false end
+    local e = tbl("vend")[id] or {}
+    r.vend[id] = e
+    for it, p, s, a in list:gmatch("(%d+):(%d+):(%d+):(%d+)") do
+      it, p, s, a = num(it, 1), num(p), num(s, 1, 10000), num(a, 0, 100000)
+      if it and p and s and a then e[it] = { p, s, a > 0 and a or nil } end
+    end
+    e.t = now()
+  elseif kind == "x" then
+    local id, s = rest:match("^(%d+)|([vritbasf]+)$")
+    id = num(id, 1)
+    if not id or #s > 8 then return false end
+    tbl("svc")[id] = s
+  elseif kind == "n" then
+    local id, lo, hi, rank, react, name = rest:match("^(%d+)|(%-?%d+)|(%-?%d+)|(%-?%d+)|(%d+)|(.+)$")
+    id = num(id, 1)
+    lo, hi, rank, react = tonumber(lo), tonumber(hi), tonumber(rank), tonumber(react)
+    if not id or not name or abs(lo) > 100 or abs(hi) > 100 then return false end
+    tbl("npc")[id] = { text(name), lo ~= 0 and lo or nil, hi ~= 0 and hi or nil, (rank >= 0 and rank <= 4) and rank or nil,
+      (react >= 1 and react <= 8) and react or nil }
+  elseif kind == "o" then
+    local id, name = rest:match("^(%d+)|(.+)$")
+    id = num(id, 1)
+    if not id then return false end
+    tbl("obj")[id] = { text(name) }
+  elseif kind == "i" then
+    local id, q, name = rest:match("^(%d+)|(%-?%d+)|(.+)$")
+    id, q = num(id, 1), tonumber(q)
+    if not id then return false end
+    tbl("item")[id] = { text(name), (q and q >= 0 and q <= 8) and q or nil }
+  elseif kind == "s" then
+    local key, m, list = rest:match("^([co]:%d+)|(%d+)|([%d:,]*)$")
+    m = num(m, 1)
+    if not key or not m then return false end
+    local maps = tbl("sp")[key] or {}
+    r.sp[key] = maps
+    local l = maps[m] or {}
+    maps[m] = l
+    for x, y in list:gmatch("(%d+):(%d+)") do
+      x, y = num(x, 0, 1000), num(y, 0, 1000)
+      if x and y and #l < SPOT_MAX * 2 then
+        local dup = false
+        for j = 1, #l - 1, 2 do if abs(l[j] - x) <= SPOT_NEAR and abs(l[j + 1] - y) <= SPOT_NEAR then dup = true break end end
+        if not dup then l[#l + 1] = x; l[#l + 1] = y end
+      end
+    end
+  elseif kind == "q" then
+    local id, lv, g, e, rw, ch, name = rest:match("^(%d+)|(%d+)|([co%d,]*)|([co%d,]*)|([%d,]*)|([%d,]*)|(.*)$")
+    id, lv = num(id, 1), num(lv, 0, 100)
+    if not id or not lv then return false end
+    local q = { n = name ~= "" and text(name) or nil, lv = lv > 0 and lv or nil }
+    local function who(s) local l = {}; for w in s:gmatch("[co]%d+") do l[#l + 1] = w end; return #l > 0 and l or nil end
+    local function ids(s) local l = {}; for w in s:gmatch("%d+") do l[#l + 1] = tonumber(w) end; return #l > 0 and l or nil end
+    q.g, q.e, q.r, q.c = who(g), who(e), ids(rw), ids(ch)
+    tbl("qst")[id] = q
+  else
+    return false
+  end
+  return true
+end
+R.Store = store
+
+local ackBuf, ackTo = {}, nil
+local function flushAcks()
+  if not ackTo or #ackBuf == 0 then return end
+  local line = ""
+  for _, id in ipairs(ackBuf) do
+    if #line + #id + 1 > 230 then push("A|" .. line, "WHISPER", ackTo); line = "" end
+    line = line == "" and id or (line .. ";" .. id)
+  end
+  if line ~= "" then push("A|" .. line, "WHISPER", ackTo) end
+  ackBuf = {}
+end
+local function me() return UnitName and clean(UnitName("player")) or nil end
+local function hubAllowed(sender)
+  if not next(C.HUBS) then return true end
+  return C.HUBS[sender] or C.HUBS[sender:match("^([^%-]+)") or sender] or false
+end
+function R.Hello()
+  if not (C:IsHub() and C:Enabled() and canSend()) then return end
+  if IsInGuild and IsInGuild() then push("C", "GUILD") end
+  if IsInRaid and IsInRaid() then push("C", "RAID") elseif IsInGroup and IsInGroup() then push("C", "PARTY") end
+end
+function R.Ask()
+  if C:IsHub() or not C:Enabled() or not canSend() then return end
+  if IsInGuild and IsInGuild() then push("?", "GUILD") end
+end
+function R.OnMessage(prefix, msg, channel, sender)
+  if prefix ~= PREFIX or type(msg) ~= "string" or secret(msg) or type(sender) ~= "string" or secret(sender) then return end
+  if (sender:match("^([^%-]+)") or sender) == me() then return end
+  local isHub = C:IsHub() and C:Enabled()
+  if msg == "?" then
+    if isHub then push("C", "WHISPER", sender) end
+  elseif msg == "C" then
+    if C:IsHub() or not hubAllowed(sender) then return end
+    hub, hubAt = sender, now()
+    if C_Timer and C_Timer.After then C_Timer.After(2 + math.random() * 8, R.SendBacklog) else R.SendBacklog() end
+  elseif msg == "B" then
+    if sender == hub then hub = nil; queue = {} end
+  elseif msg:sub(1, 2) == "A|" then
+    if sender ~= hub then return end
+    local d = D()
+    for id in msg:sub(3):gmatch("[^;]+") do
+      local p = pending[id]
+      if p then
+        if d.pend[p[1]] == p[2] then d.pend[p[1]] = nil end
+        pending[id] = nil
+      end
+    end
+  elseif isHub and channel == "WHISPER" then
+    local id, body = msg:match("^([%w%-]+);(.+)$")
+    if id and store(sender, body) and id ~= "-" then
+      ackBuf[#ackBuf + 1] = id
+      ackTo = sender
+      R.got = (R.got or 0) + 1
+      R.ackAt = GetTime() + 1.5
+    end
+  end
+end
+-- the hub went offline while we were whispering: stop, and keep the game's "no player named" line out of chat
+local function hubGone(_, _, sysmsg)
+  if hub and type(sysmsg) == "string" and not secret(sysmsg) and GetTime() - lastWhisper < 5 and ERR_CHAT_PLAYER_NOT_FOUND_S then
+    local short = hub:match("^([^%-]+)") or hub
+    if sysmsg == ERR_CHAT_PLAYER_NOT_FOUND_S:format(hub) or sysmsg == ERR_CHAT_PLAYER_NOT_FOUND_S:format(short) then
+      hub = nil; queue = {}
+      return true
+    end
+  end
+  return false
+end
+
+---------------------------------------------------------------------------
+-- Sent receipts (sync tool, "clear after sending"), first-launch question, commands
+---------------------------------------------------------------------------
+local function count(t) local n = 0; for _ in pairs(t) do n = n + 1 end; return n end
+function C:Stats()
+  local d = D()
+  local s = {}
+  for _, k in ipairs(TABLES) do s[k] = count(d[k]) end
+  s.pending, s.senders, s.epoch = count(d.pend), count(d.relay), d.epoch
+  return s
+end
+-- the sync tool wrote "this batch arrived, clear it": drop what was sent and start the next batch
+local function applyReceipt()
+  local d = D()
+  local sent = rawget(_G, "DBCollectorSent")
+  local r = type(sent) == "table" and sent[d.id]
+  if type(r) ~= "table" or not r.clear then return false end
+  if tonumber(r.e) ~= d.epoch or tonumber(r.s) ~= d.saved or not d.saved then return false end
+  for _, k in ipairs(TABLES) do d[k] = {} end
+  d.pend, d.relay = {}, {}
+  d.epoch = d.epoch + 1
+  d.cleared = now()
+  return true
+end
+C.ApplyReceipt = applyReceipt
+
+local function say(msg) if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage("|cff4fd1c5ForeverDB|r: " .. msg) end end
+local function ask()
+  if not StaticPopupDialogs or not StaticPopup_Show then return end
+  StaticPopupDialogs["DBCOLLECTOR_ASK"] = {
+    text = "ForeverDB is built from what players see in the game.\n\nMay it note game data you come across that the database doesn't have yet - loot, vendors, quest givers, NPCs and where they are?\n\nNever your character, account, chat or settings. Change it any time with /dbc.",
+    button1 = "Yes, help", button2 = "No thanks",
+    OnAccept = function() C:SetEnabled(true); D().asked = now() end,
+    OnCancel = function() C:SetEnabled(false); D().asked = now(); say("recording is off. /dbc on turns it back on.") end,
+    timeout = 0, whileDead = true, hideOnEscape = false, preferredIndex = 3,
+  }
+  StaticPopup_Show("DBCOLLECTOR_ASK")
+end
+local function askWhenQuiet()
+  if D().asked then return end
+  if InCombatLockdown and InCombatLockdown() then
+    if C_Timer and C_Timer.After then C_Timer.After(15, askWhenQuiet) end
+    return
+  end
+  ask()
+end
+
+local function command(msg)
+  msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
+  local d = D()
+  if msg == "on" then C:SetEnabled(true); d.asked = d.asked or now(); say("recording is on.")
+  elseif msg == "off" then C:SetEnabled(false); d.asked = d.asked or now(); say("recording is off.")
+  elseif msg == "ask" then ask()
+  elseif msg == "hub on" then d.hub = true; d.pend = {}; say("this PC is a hub: it keeps what other players' collectors send. Run the sync tool to pass it on.")
+  elseif msg == "hub off" then d.hub = nil; say("hub mode is off.")
+  else
+    local s = C:Stats()
+    say(("recording is %s (batch %d). New to the database: %d loot sources, %d vendors, %d quests, %d NPCs, %d items, %d spots, %d services."):format(
+      C:Enabled() and "on" or "off", s.epoch, s.loot, s.vend, s.qst, s.npc, s.item, s.sp, s.svc))
+    if ccRecords() or qRecords() then
+      say((ccRecords() and "Command Center" or "Questicus") .. " records loot, vendors and NPCs itself on this PC.")
+    end
+    if d.hub then say(("hub: %d players' findings kept, %d messages this session."):format(s.senders, R.got or 0))
+    else say(("%d findings wait for a hub%s."):format(s.pending, hub and " (one is online)" or "")) end
+    say("/dbc on | off | ask | hub on | hub off")
+  end
+end
+
+---------------------------------------------------------------------------
+-- Events
+---------------------------------------------------------------------------
+local f = CreateFrame("Frame")
+C.frame = f
+local lootDone, lastMo = false, 0
+local H = {}
+H.LOOT_OPENED = function() if lootDone then return end lootDone = true; onLoot() end
+H.LOOT_CLOSED = function() lootDone = false end
+H.PLAYER_ENTERING_WORLD = function() lootDone = false end
+H.UNIT_SPELLCAST_SUCCEEDED = onCast
+H.MERCHANT_SHOW = function() if C_Timer and C_Timer.After then C_Timer.After(0.3, function() pcall(onMerchant) end) else onMerchant() end end
+H.MERCHANT_UPDATE = function() if MerchantFrame and MerchantFrame:IsShown() then onMerchant() end end
+H.QUEST_DETAIL = function() onQuest(false) end
+H.QUEST_COMPLETE = function() onQuest(true) end
+H.QUEST_PROGRESS = function() if coreOn() then local _, kind, id = questNPC(); if id then noteSpot(kind, id) end end end
+H.GOSSIP_SHOW = function() if coreOn() then local id = noteUnit("npc"); if id then noteSpot("c", id) end end end
+H.PLAYER_TARGET_CHANGED = function() if coreOn() then noteUnit("target") end end
+H.UPDATE_MOUSEOVER_UNIT = function()
+  if not coreOn() or GetTime() - lastMo < 0.25 then return end
+  lastMo = GetTime()
+  noteUnit("mouseover")
+end
+H.TRAINER_SHOW = function() noteSvc("npc", "t") end
+H.TAXIMAP_OPENED = function() noteSvc("npc", "f") end
+H.BANKFRAME_OPENED = function() noteSvc("npc", "b") end
+H.AUCTION_HOUSE_SHOW = function() noteSvc("npc", "a") end
+H.PET_STABLE_SHOW = function() noteSvc("npc", "s") end
+H.CONFIRM_BINDER = function() noteSvc("npc", "i") end
+H.CHAT_MSG_ADDON = function(...) R.OnMessage(...) end
+H.GROUP_ROSTER_UPDATE = function() R.helloAt = GetTime() + 10 end
+H.PLAYER_LOGOUT = function()
+  local d = D()
+  d.saved = now()
+  if d.hub and C_ChatInfo and C_ChatInfo.SendAddonMessage and IsInGuild and IsInGuild() then
+    pcall(C_ChatInfo.SendAddonMessage, PREFIX, "B", "GUILD")
+  end
+end
+H.PLAYER_LOGIN = function()
+  local d = D()
+  if applyReceipt() then say("your last batch reached ForeverDB - cleared, recording only new data from here.") end
+  local v, b = GetBuildInfo and GetBuildInfo()
+  d.build = tostring(v or "") .. "-" .. tostring(b or "")
+  pruneRecent()
+  if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then pcall(C_ChatInfo.RegisterAddonMessagePrefix, PREFIX) end
+  if ChatFrame_AddMessageEventFilter then ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", hubGone) end
+  if C_Timer and C_Timer.After then
+    -- checking against the database needs it loaded (addons that use it load it anyway)
+    C_Timer.After(6, function()
+      if not FDB() and C:Enabled() then
+        if C_AddOns and C_AddOns.LoadAddOn then pcall(C_AddOns.LoadAddOn, "ForeverDB") elseif LoadAddOn then pcall(LoadAddOn, "ForeverDB") end
+      end
+    end)
+    C_Timer.After(12, askWhenQuiet)
+    C_Timer.After(20, R.Hello)
+    C_Timer.After(45, R.Ask)
+  end
+end
+for ev in pairs(H) do pcall(f.RegisterEvent, f, ev) end
+f:SetScript("OnEvent", function(_, ev, ...)
+  local h = H[ev]
+  if h then
+    local ok, err = pcall(h, ...)
+    if not ok then C.lastError = tostring(err) end
+  end
+end)
+local gapAcc, helloAcc = 0, 0
+f:SetScript("OnUpdate", function(_, el)
+  gapAcc, helloAcc = gapAcc + el, helloAcc + el
+  if gapAcc >= GAP then
+    gapAcc = 0
+    if R.ackAt and GetTime() >= R.ackAt then R.ackAt = nil; flushAcks() end
+    if R.helloAt and GetTime() >= R.helloAt then R.helloAt = nil; R.Hello() end
+    if #queue > 0 then sendOne() end
+  end
+  if helloAcc >= HELLO_EVERY then
+    helloAcc = 0
+    R.Hello()
+    R.SendBacklog()
+  end
+end)
+
+SLASH_DBCOLLECTOR1, SLASH_DBCOLLECTOR2 = "/dbcollector", "/dbc"
+SlashCmdList = SlashCmdList or {}
+SlashCmdList["DBCOLLECTOR"] = command
+C.Command = command

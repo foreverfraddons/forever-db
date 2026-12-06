@@ -1,0 +1,12 @@
+## Interface: 16001, 120007
+## Title: ForeverDB Collector
+## Notes: DBCollector - notes game data ForeverDB doesn't have yet (loot, vendors, quest givers, NPCs, map spots) while you play, so the database keeps growing. Game data only; asks once, off any time with /dbc.
+## Author: Fatedfr
+## Version: 1
+## SavedVariables: DBCollectorData
+## OptionalDeps: ForeverDB
+## X-License: GPL-3.0
+## X-Website: https://github.com/foreverfraddons/forever-db
+
+Sent.lua
+DBCollector.lua

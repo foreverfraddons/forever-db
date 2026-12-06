@@ -39,6 +39,9 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp")   # DBCollectorData
+
+
 def keyed(d):
     return {int(k) if isinstance(k, str) and k.lstrip("-").isdigit() else k: v for k, v in (d or {}).items()}
 
@@ -57,9 +60,15 @@ def load_recordings(folders):
             # recording from the build until 2026-11-21
             with open(path, encoding="utf-8-sig", errors="replace") as f:
                 text = f.read()
-            for var in ("CommandCenterCollect", "QuesticusCollect"):
+            for var in ("CommandCenterCollect", "QuesticusCollect", "DBCollectorData"):
                 v = load_var(text, var)
                 if isinstance(v, dict):
+                    if var == "DBCollectorData":
+                        # ForeverDB's own collector (ForeverDB_Collector/DBCollector.lua): only what the
+                        # database didn't have. Its working lists stay out; a hub's relay holds other
+                        # players' findings in the same tables.
+                        for k in ("recent", "pend"):
+                            v.pop(k, None)
                     # other players' findings relayed in game (Questicus Relay.lua): each sender is a
                     # recording of its own (kept as <file>-relay-<sender hash>)
                     relay = v.pop("relay", None)
@@ -67,7 +76,8 @@ def load_recordings(folders):
                     recs.append((path, var, v))
                     for h, r in sorted(as_dict(relay).items()):
                         if isinstance(r, dict):
-                            r = {k: val for k, val in r.items() if k in ("resp", "nspawn", "zcross", "osummon")}
+                            allowed = DBC_TABLES if var == "DBCollectorData" else ("resp", "nspawn", "zcross", "osummon")
+                            r = {k: val for k, val in r.items() if k in allowed}
                             if r:
                                 recs.append((path[:-4] + "-relay-" + str(h) + ".lua", var, r))
     return recs
@@ -143,7 +153,7 @@ def keep_recordings(recs, folder):
 
 def merge_recordings(recs):
     agg = {"loot": {}, "vend": {}, "qst": {}, "npc": {}, "obj": {}, "sp": {}, "item": {}, "qsp": {}, "qsrc": {},
-           "ptl": {}, "qwk": {}, "removed": {}}
+           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}}
     for _, _, r in recs:
         for key, e in as_dict(r.get("loot")).items():
             e = as_dict(e)
@@ -152,10 +162,24 @@ def merge_recordings(recs):
             for it, c in as_dict(e.get("i")).items():
                 a["i"][int(it)] = a["i"].get(int(it), 0) + int(c)
         for npc, lst in as_dict(r.get("vend")).items():
+            # per item, the newest recording wins (DBCollector only sends the rows that are new or changed,
+            # so a vendor's list is put together from every recording, not taken whole from the newest)
             lst = as_dict(lst)
-            cur = agg["vend"].get(int(npc))
-            if cur is None or (lst.get("t") or 0) >= (cur.get("t") or 0):
-                agg["vend"][int(npc)] = lst
+            t = lst.get("t") or 0
+            cur = agg["vend"].setdefault(int(npc), {"t": 0})
+            seen_at = agg.setdefault("_vend_t", {}).setdefault(int(npc), {})
+            for it, row in lst.items():
+                if it == "t":
+                    continue
+                if t >= seen_at.get(str(it), -1):
+                    for k in [k for k in cur if k != "t" and str(k) == str(it)]:
+                        del cur[k]
+                    cur[it] = row
+                    seen_at[str(it)] = t
+            cur["t"] = max(cur["t"], t)
+        for npc, s in as_dict(r.get("svc")).items():          # services seen in game (DBCollector)
+            if isinstance(s, str) and str(npc).isdigit():
+                agg["svc"][int(npc)] = "".join(sorted(set(agg["svc"].get(int(npc), "")) | {c for c in s if c in "vritbasf"}))
         for qid, e in as_dict(r.get("qst")).items():
             e = as_dict(e)
             a = agg["qst"].setdefault(int(qid), {})
@@ -935,6 +959,13 @@ def build(base, agg):
                 vl.append(npc)
             v = v if isinstance(v, list) else [as_dict(v).get(k) for k in range(1, 5)]
             db["vp"].setdefault(npc, {})[it] = (v + [None] * 4)[:4]
+    # services seen in game add to the server databases' npcflag letters
+    order = "vritbasfq"
+    for npc, s in (agg.get("svc") or {}).items():
+        nsvc = db.setdefault("nsvc", {})
+        key = npc if npc in nsvc or str(npc) not in nsvc else str(npc)
+        have = nsvc.get(key, "")
+        nsvc[key] = "".join(sorted(set(have) | set(s), key=lambda c: order.index(c) if c in order else 99))
     # quests
     for qid, e in agg["qst"].items():
         b = db["quest"].get(qid)

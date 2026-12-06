@@ -196,3 +196,30 @@ The master `forever.json` (release asset) also has `spz` (all Forever map positi
 
 The merged data is GPL-3.0. Every slice ships `LICENSE-DATA.txt` (sources and their licences),
 `LICENSE-GPL.txt` and `LICENSE-pfQuest.txt` (MIT notice).
+
+## DBCollector (the `ForeverDB_Collector` folder)
+
+ForeverDB's own information collector. It is a small always-loaded addon in the same CurseForge package, so
+every player of an addon that uses ForeverDB has it. Hand-written (`ForeverDB_Collector/DBCollector.lua`) -
+the build only stamps its version.
+
+- **What it notes:** loot counts per creature / object / container, skinning loot, money per kill, vendor rows,
+  NPC services (vendor, repairs, innkeeper, trainer, banker, auctioneer, stable, flights), quest givers / enders /
+  rewards, NPC names / levels / ranks, object and item names, map spots. Game data only - never a character or
+  account name, other players, chat or settings.
+- **Only new data:** every fact is checked against the loaded ForeverDB and skipped when the database already has
+  it. Kills are counted (drop rates need them); the same corpse is never counted twice.
+- **Consent:** recording is on; the first login asks "Yes, help / No thanks". `/dbc on`, `/dbc off`, `/dbc` (status).
+- **Other recorders:** Command Center's Collector hands over to it. While Questicus' Record.lua records the same
+  tables it stands down for those (until Questicus calls `DBCollector:TakeOver("questicus")`).
+- **Leaving the PC:** saved in `DBCollectorData` (SavedVariables\ForeverDB_Collector.lua).
+  - The sync tool (CommandCenter repo, `sync/sync-recordings.ps1`) sends it as `collected/dbc-<account>-e<batch>.lua`.
+    With *clear after sending* (`-SetClear on`) it writes a receipt to `ForeverDB_Collector/Sent.lua`; at the next
+    login the collector drops that batch and starts the next one (`epoch`), so batches add up and nothing is sent twice.
+  - In game: collectors whisper new findings in hidden addon messages to a **hub** (`/dbc hub on` on a PC that runs
+    the sync tool; it says "I'm here" in guild / group). The hub keeps them per sender under a hash
+    (`DBCollectorData.relay`); the build counts each sender as a recording of its own. `DBCollector.HUBS` can list
+    the only characters accepted as hub.
+- **Build:** `tools/build.py` reads `DBCollectorData` like the other recordings (tables loot, skinl, gold, vend, svc,
+  qst, npc, obj, item, sp). Vendor rows are merged per item; `svc` letters are added to `nsvc`.
+- **Tests:** `tests/collector_test.lua` (a mock of the game: recording, the database check, sharing, clearing).
