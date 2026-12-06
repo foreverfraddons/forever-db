@@ -48,6 +48,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1 >/dev/null
           python tests/run_tests.py
+          lua5.1 tests/collector_test.lua ForeverDB_Collector/DBCollector.lua
 
       - name: Get the source databases
         env:
@@ -258,11 +259,13 @@ jobs:
             rm -rf "$d"; cp -r "$src" "$d"
             sed -i "s/^## Version:.*/## Version: $VERSION/" "$d/$d.toc"
           done
+          # the collector (hand-written, always loaded) ships in the same package with the same version
+          sed -i "s/^## Version:.*/## Version: $VERSION/" ForeverDB_Collector/ForeverDB_Collector.toc
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           git config user.name "forever-db bot"
           git config user.email "actions@users.noreply.github.com"
           cp dist/report.md REPORT.md
-          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales REPORT.md recorded
+          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector REPORT.md recorded
           git commit -m "ForeverDB $VERSION (data ${{ steps.diff.outputs.new }})" || true
           git tag "v$VERSION"
           git push origin HEAD "v$VERSION"
