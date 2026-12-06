@@ -1,5 +1,6 @@
 ## Interface: 16001, 120007
 ## Title: ForeverDB
+## Category: ForeverDB
 ## Notes: World of Warcraft: Forever database - item sources with drop chances, vendors, quests, NPCs and map spots. Merged from QuestieDB (Forever), VMaNGOS, cMaNGOS and pfQuest, cross-checked, plus in-game recordings. Shared by any addon that wants it (Command Center uses it). Loaded only when an addon asks for it.
 ## Author: Fatedfr
 ## Version: 2026.12.06.85

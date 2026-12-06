@@ -1,5 +1,7 @@
 ## Interface: 16001, 120007
-## Title: ForeverDB (Full)
+## Title: ForeverDB - Full data
+## Category: ForeverDB
+## Group: ForeverDB
 ## Notes: The complete ForeverDB: every drop source of every item (uncapped), every map position and which source each entry came from. Loaded only when an addon asks for it (global ForeverDBFull).
 ## Author: Fatedfr
 ## Version: 2026.12.06.85
