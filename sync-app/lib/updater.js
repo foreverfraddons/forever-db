@@ -36,6 +36,17 @@ function pick(releases, current) {
   }
   return best;
 }
+// The newest version number, cheap enough to ask every 30 seconds: the app's own package.json on main
+// (a plain file, not GitHub's rate-limited API; "not changed" when nothing was pushed).
+const VERSION_FILE = `https://raw.githubusercontent.com/${REPO}/main/sync-app/package.json`;
+async function latestVersion(etag) {
+  const r = await fetch(VERSION_FILE, { headers: etag ? { "if-none-match": etag } : {}, signal: AbortSignal.timeout(20000) });
+  if (r.status === 304) return { same: true };
+  if (!r.ok) throw new Error("GitHub answered " + r.status);
+  const version = String(JSON.parse(await r.text()).version || "");
+  if (!parseVersion(version)) throw new Error("Couldn't read the newest version.");
+  return { version, etag: r.headers.get("etag") || "" };
+}
 async function check(current) {
   const r = await fetch(API, { headers: { accept: "application/vnd.github+json", "user-agent": "ForeverDB-Sync" }, signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error("GitHub answered " + r.status);
@@ -61,4 +72,4 @@ async function download(update, dir, onProgress) {
   return dest;
 }
 
-module.exports = { parseVersion, newer, pick, check, download, ASSET_PREFIX };
+module.exports = { parseVersion, newer, pick, check, latestVersion, download, ASSET_PREFIX };

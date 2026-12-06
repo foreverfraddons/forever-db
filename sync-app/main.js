@@ -197,6 +197,23 @@ function announceUpdate(version) {
     }
   } catch (e) { /* the banner in the window still shows */ }
 }
+// Every 30 seconds: is there a newer version number? Only then is the release looked up (its installer takes
+// a few minutes to be built after the number changes, so that lookup is retried once a minute until it's there).
+let versionEtag = "", wantVersion = "", lastLookup = 0;
+async function watchVersion() {
+  if (update.state === "checking" || update.state === "downloading") return;
+  try {
+    const p = await updater.latestVersion(versionEtag);
+    if (!p.same) { versionEtag = p.etag; wantVersion = p.version; }
+  } catch (e) { return; }
+  const have = update.state === "ready" ? update.version : app.getVersion();
+  if (!wantVersion || !updater.newer(wantVersion, have)) return;
+  if (Date.now() - lastLookup < 60000) return;
+  lastLookup = Date.now();
+  if (update.state === "ready") update = { state: "idle" };          // a newer one than the one waiting
+  await checkUpdate(false);
+  if (update.state === "none" || update.state === "error") { update = { state: "idle" }; push(); }   // not built yet: keep looking quietly
+}
 function installUpdate() {
   if (update.state !== "ready" || !update.file || !fs.existsSync(update.file)) return false;
   // the installer replaces the app and starts it again
@@ -262,7 +279,8 @@ else {
     if (app.isPackaged) {
       // shortly after start, every 30 minutes, and when the window is brought up after a while
       setTimeout(() => checkUpdate(false), 8000);
-      setInterval(() => checkUpdate(false), 30 * 60000);
+      setInterval(() => watchVersion(), 30000);               // every 30 seconds, like the addon
+      setInterval(() => checkUpdate(false), 6 * 3600000);     // and a full look a few times a day, in case
       win.on("show", () => { if (Date.now() - lastUpdateCheck > 10 * 60000) checkUpdate(false); });
       win.on("focus", () => { if (Date.now() - lastUpdateCheck > 10 * 60000) checkUpdate(false); });
     }

@@ -33,6 +33,7 @@ const rel = (v, extra) => Object.assign({ tag_name: "sync-app-v" + v, assets: [{
 const list = [{ tag_name: "latest", assets: [{ name: "forever.json.gz" }] }, rel("1.0.0"), rel("1.2.0"), rel("1.10.0"), rel("2.0.0", { prerelease: true }),
   { tag_name: "sync-app-v9.9.9", assets: [{ name: "ForeverDB-Sync-Setup-9.9.9.exe", browser_download_url: "https://example.com/evil.exe" }] }];
 check("updater: newest real release wins (1.10.0 over 1.2.0), others ignored", up.pick(list, "1.0.1").version === "1.10.0" && up.pick(list, "1.0.1").sha256.length === 64);
+check("updater: has the 30-second version check", typeof up.latestVersion === "function");
 check("updater: nothing when already newest", up.pick(list, "1.10.0") === null && up.newer("1.0.1", "1.0.0") && !up.newer("1.0.0", "1.0.0"));
 
 // addon updater: installs a published version's folders from the repo (here: served from this checkout)
