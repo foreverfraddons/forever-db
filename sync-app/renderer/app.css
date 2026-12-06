@@ -150,3 +150,10 @@ main { display: flex; flex-direction: column; min-width: 0; height: 100%; }
 .credits b { color: var(--text2); font-weight: 600; } .credits i { font-style: normal; margin: 0 6px; }
 .credits button { background: none; border: 0; padding: 0; color: var(--mint); cursor: pointer; font-size: 12px; } .credits button:hover { text-decoration: underline; }
 .credits button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 3px; }
+/* 1.0.3: window buttons sit in the very corner, like any Windows app */
+.winbtns { position: fixed; top: 0; right: 0; z-index: 8; margin: 0; display: flex; }
+.winbtns button { width: 46px; height: 32px; border-radius: 0; font-size: 13px; color: var(--text2); }
+.winbtns button:hover { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+.winbtns button[data-win="close"]:hover { background: #e81123; color: #fff; }
+.winbtns button:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+.top { padding-top: 40px; } .side { padding-top: 26px; }
