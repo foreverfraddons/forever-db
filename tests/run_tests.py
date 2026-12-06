@@ -238,6 +238,32 @@ def main():
     check("requests: bpitem (the item that teaches a companion)", md["bpitem"] == {"39": [4401]})
     check("requests: a quest the game replaced is left out", "6221" not in md["quest"] and "6221" not in md["qg"] and md["qreplaced"] == {"6221": 8461})
 
+    # ---- spells, talents, item sets (the client's), spell focus objects (moonwells), hand-checked nyi / dropnpc
+    run("tools/import_spells.py", "1.0", os.path.join(tmp, "scache"), os.path.join(tmp, "sp.json"),
+        "--files", os.path.join(HERE, "fixtures", "spells"))
+    sp = json.load(open(os.path.join(tmp, "sp.json")))
+    check("spells: cast time, range, cost, global cooldown, level from the client's tables",
+          sp["spell"]["686"] == {"n": "Shadow Bolt", "r": "Rank 1", "d": "Sends a shadowy bolt.", "cast": 1700, "rng": [0, 30],
+                                 "school": 32, "cost": 25, "gcd": 1500, "lvl": 1, "base": 1})
+    check("spells: reagents and the spell focus a transmute needs", sp["spell"]["17007"]["reag"] == {"7076": 1} and sp["spell"]["17007"]["focus"] == 883)
+    check("talents and item set bonuses", sp["talent"]["1003"] == {"tab": 301, "tier": 0, "col": 1, "ranks": [1120]}
+          and sp["iset"]["203"]["bonus"] == [[3, 23046]] and sp["ttab"]["301"]["n"] == "Affliction")
+    fb = json.load(open(os.path.join(tmp, "base.json")))
+    fb["sfocus"] = {"883": "Moonwell"}
+    fb["gofocus"] = {"177272": 883}
+    fb["obj"] = dict(fb.get("obj") or {}, **{"177272": ["Moonwell"], "400010": ["Moonwell"], "176184": ["Corrupt Jaedenar Moonwell"]})
+    fb["npc"] = dict(fb.get("npc") or {}, **{"17078": ["Jimmy McWeaksauce", "Cool Guy", 1, 1, 0]})
+    fb["vend"] = dict(fb.get("vend") or {}, **{"6265": [17078], "3134": [5520]})
+    json.dump(fb, open(os.path.join(tmp, "base_f.json"), "w"))
+    ffx = os.path.join(tmp, "fx.json"); json.dump({"nyi": [3134], "dropnpc": [17078]}, open(ffx, "w"))
+    fcol = os.path.join(tmp, "fcol"); os.makedirs(fcol)
+    run("tools/build.py", "--base", os.path.join(tmp, "base_f.json"), "--collected", fcol, "--fixes", ffx, "--out", os.path.join(tmp, "f.json"))
+    fd = json.load(open(os.path.join(tmp, "f.json")))
+    check("moonwells for transmutes: the focus' objects, Forever's own moonwell too, not the corrupted one",
+          fd["sfobj"] == {"883": [177272, 400010]})
+    check("fixes.json: hand-checked never-in-game items and a joke vendor are left out",
+          "3134" not in fd["vend"] and "17078" not in fd["npc"] and fd["vend"].get("6265", []) == [] and fd["nyi"].get("i3134") == 1)
+
     # ---- every client language
     lsp = os.path.join(tmp, "lsp.json"); json.dump({"ieff": {"25": [[1, 0, 0, 0, 0]]}}, open(lsp, "w"))
     run("tools/import_locales.py", "1.0", os.path.join(tmp, "lcache"), os.path.join(tmp, "lo.json"),

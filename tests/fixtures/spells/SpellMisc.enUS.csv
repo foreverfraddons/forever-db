@@ -1,0 +1,3 @@
+ID,DifficultyID,CastingTimeIndex,DurationIndex,RangeIndex,SchoolMask,SpellID
+1,0,4,0,5,32,686
+2,0,1,21,1,1,17007

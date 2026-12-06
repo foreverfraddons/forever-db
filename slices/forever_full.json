@@ -32,7 +32,16 @@
     "mside",
     "ftime",
     "bpitem",
-    "qreplaced"
+    "qreplaced",
+    "spell",
+    "talent",
+    "ttab",
+    "iset",
+    "sfocus",
+    "sfobj",
+    "gofocus",
+    "petstats",
+    "iprice"
   ],
   "prune": false
 }

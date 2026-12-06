@@ -1,0 +1,224 @@
+"""The WoW Forever client's spell, talent and item-set data -> source json for tools/merge.py.
+
+Read from the client's own tables (wago.tools CSVs for the build, like tools/import_locales.py), so Forever's new and
+reworked spells (the Banes, Drain Hope, the Incubus ...), its talent trees and its item-set bonuses come straight
+from the game.
+
+  spell[id] = {n = name, r = rank / subtext, d = description, ad = aura description, cast = ms, dur = ms (-1 = until
+               cancelled), rng = {min, max} yards, cost = power cost, pct = % of base mana, ptype = power type
+               (0 mana, 1 rage, 3 energy ...), cd = ms, ccd = category ms, gcd = ms, reag = {item: count},
+               lvl = spell level, base = base level, max = max level, focus = spell focus (sfocus), school = mask}
+  talent[id] = {tab = talent tab, tier, col, ranks = {spell, ...}, pre = {talent, rank}}
+  ttab[id]   = {n = name, cls = class mask, pet = pet talent mask, order, icon}
+  iset[id]   = {n = name, items = {item, ...}, bonus = {{pieces, spell}, ...}, skill, skillRank}
+  sfocus[id] = name of a spell focus ("Moonwell", "Anvil", "Forge" ...)
+
+Which spells: every spell in SkillLineAbility (class, race, profession, pet), the talents' ranks, the item sets'
+bonus spells, the spells of --spells json files (ieff / seff / sla / tspell / trainer) and the spells they teach.
+
+  python tools/import_spells.py <build> <cache> <out.json> [--english <csv folder>] [--files DIR] [--spells a.json,b.json]
+"""
+import argparse, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from import_locales import Source  # noqa: E402
+
+
+def num(v):
+    try:
+        f = float(v)
+        return int(f) if f == int(f) else f
+    except (TypeError, ValueError):
+        return None
+
+
+def cols(row, prefix):
+    """values of prefix_0, prefix_1 ... in order"""
+    out = []
+    for i in range(32):
+        k = "%s_%d" % (prefix, i)
+        if k not in row:
+            break
+        out.append(row[k])
+    return out
+
+
+def by(rows, key="ID"):
+    out = {}
+    for r in rows or []:
+        k = num(r.get(key))
+        if k is not None:
+            out.setdefault(k, r)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("build")
+    ap.add_argument("cache")
+    ap.add_argument("out")
+    ap.add_argument("--english")
+    ap.add_argument("--files")
+    ap.add_argument("--spells", help="json files whose spells are wanted too, comma separated")
+    a = ap.parse_args()
+    src = Source(a.build, a.cache, a.files, a.english)
+
+    def T(name):
+        rows = src.rows(name, "enUS") or []
+        print("%s: %d rows%s" % (name, len(rows), (" " + ",".join(list(rows[0].keys())[:40])) if rows else ""), flush=True)
+        return rows
+
+    want = set()
+    # --- talents
+    talent, ttab = {}, {}
+    for r in T("TalentTab"):
+        i = num(r.get("ID"))
+        if i is None:
+            continue
+        ttab[i] = {k: v for k, v in (("n", r.get("Name_lang")), ("cls", num(r.get("ClassMask"))), ("pet", num(r.get("PetTalentMask"))),
+                                     ("order", num(r.get("OrderIndex"))), ("icon", num(r.get("SpellIconID")))) if v not in (None, "")}
+    for r in T("Talent"):
+        i = num(r.get("ID"))
+        if i is None:
+            continue
+        ranks = [num(x) for x in cols(r, "SpellRank") if num(x)]
+        if not ranks and num(r.get("SpellID")):
+            ranks = [num(r.get("SpellID"))]
+        pre = [[num(t_), num(rk) or 0] for t_, rk in zip(cols(r, "PrereqTalent"), cols(r, "PrereqRank")) if num(t_)]
+        e = {"tab": num(r.get("TabID")), "tier": num(r.get("TierID")), "col": num(r.get("ColumnIndex")), "ranks": ranks}
+        if pre:
+            e["pre"] = pre[0] if len(pre) == 1 else pre
+        talent[i] = e
+        want.update(ranks)
+
+    # --- item sets and their bonuses
+    iset = {}
+    for r in T("ItemSet"):
+        i = num(r.get("ID"))
+        if i is None:
+            continue
+        e = {"n": r.get("Name_lang") or "", "items": [num(x) for x in cols(r, "ItemID") if num(x)]}
+        bon = [[num(th), num(sp)] for sp, th in zip(cols(r, "SetSpellID"), cols(r, "SetThreshold")) if num(sp)]
+        if bon:
+            e["bonus"] = bon
+        if num(r.get("RequiredSkill")):
+            e["skill"], e["skillRank"] = num(r.get("RequiredSkill")), num(r.get("RequiredSkillRank"))
+        iset[i] = e
+    for r in T("ItemSetSpell"):
+        s, sp = num(r.get("ItemSetID")), num(r.get("SpellID"))
+        if s in iset and sp:
+            b = iset[s].setdefault("bonus", [])
+            if [num(r.get("Threshold")), sp] not in b:
+                b.append([num(r.get("Threshold")), sp])
+    for e in iset.values():
+        if "bonus" in e:
+            e["bonus"].sort()
+            want.update(sp for _, sp in e["bonus"])
+
+    # --- which spells
+    sla = T("SkillLineAbility")
+    want.update(num(r.get("Spell")) for r in sla if num(r.get("Spell")))
+    for p in (a.spells or "").split(","):
+        if p and os.path.exists(p):
+            d = json.load(open(p, encoding="utf-8"))
+            for k in list((d.get("seff") or {})) + list((d.get("sla") or {})) + list((d.get("tspell") or {})):
+                if num(k):
+                    want.add(num(k))
+            for v in (d.get("tspell") or {}).values():
+                if isinstance(v, dict) and v.get("learn"):
+                    want.add(v["learn"])
+            for tr in (d.get("trainer") or {}).values():
+                for k in (tr.get("s") or {}) if isinstance(tr, dict) else ():
+                    if num(k):
+                        want.add(num(k))
+            for rows in (d.get("ieff") or {}).values():
+                for e in rows or []:
+                    if isinstance(e, list) and e and num(e[0]):
+                        want.add(num(e[0]))
+    want.discard(None)
+
+    # --- the spell tables
+    names = by(T("SpellName"))
+    texts = by(T("Spell"))
+    misc = {}
+    for r in T("SpellMisc"):
+        s = num(r.get("SpellID"))
+        if s and (num(r.get("DifficultyID")) or 0) == 0:
+            misc.setdefault(s, r)
+    casts, durs, rngs = by(T("SpellCastTimes")), by(T("SpellDuration")), by(T("SpellRange"))
+    power = {}
+    for r in T("SpellPower"):
+        s = num(r.get("SpellID"))
+        if s and (num(r.get("OrderIndex")) or 0) == 0:
+            power.setdefault(s, r)
+    cds = {}
+    for r in T("SpellCooldowns"):
+        s = num(r.get("SpellID"))
+        if s and (num(r.get("DifficultyID")) or 0) == 0:
+            cds.setdefault(s, r)
+    reag = {num(r.get("SpellID")): r for r in T("SpellReagents") if num(r.get("SpellID"))}
+    lvls = {}
+    for r in T("SpellLevels"):
+        s = num(r.get("SpellID"))
+        if s and (num(r.get("DifficultyID")) or 0) == 0:
+            lvls.setdefault(s, r)
+    req = {num(r.get("SpellID")): r for r in T("SpellCastingRequirements") if num(r.get("SpellID"))}
+    sfocus = {num(r.get("ID")): r.get("Name_lang") for r in T("SpellFocusObject") if num(r.get("ID"))}
+
+    spell = {}
+    for s in sorted(want):
+        e = {}
+        n = names.get(s)
+        if n and n.get("Name_lang"):
+            e["n"] = n["Name_lang"]
+        t = texts.get(s) or {}
+        for k, c in (("r", "NameSubtext_lang"), ("d", "Description_lang"), ("ad", "AuraDescription_lang")):
+            if t.get(c):
+                e[k] = t[c]
+        m = misc.get(s)
+        if m:
+            ct = casts.get(num(m.get("CastingTimeIndex")))
+            if ct and num(ct.get("Base")) is not None:
+                e["cast"] = num(ct["Base"])
+            du = durs.get(num(m.get("DurationIndex")))
+            if du and num(du.get("Duration")) is not None:
+                e["dur"] = num(du["Duration"])
+            rg = rngs.get(num(m.get("RangeIndex")))
+            if rg:
+                e["rng"] = [num(rg.get("RangeMin_0")) or 0, num(rg.get("RangeMax_0")) or 0]
+            if num(m.get("SchoolMask")):
+                e["school"] = num(m["SchoolMask"])
+        p = power.get(s)
+        if p:
+            for k, c in (("cost", "ManaCost"), ("pct", "PowerCostPct"), ("ptype", "PowerType")):
+                if num(p.get(c)):
+                    e[k] = num(p[c])
+        c = cds.get(s)
+        if c:
+            for k, col in (("cd", "RecoveryTime"), ("ccd", "CategoryRecoveryTime"), ("gcd", "StartRecoveryTime")):
+                if num(c.get(col)):
+                    e[k] = num(c[col])
+        rr = reag.get(s)
+        if rr:
+            items = {num(i): num(n_) for i, n_ in zip(cols(rr, "Reagent"), cols(rr, "ReagentCount")) if num(i) and num(i) > 0}
+            if items:
+                e["reag"] = items
+        lv = lvls.get(s)
+        if lv:
+            for k, col in (("lvl", "SpellLevel"), ("base", "BaseLevel"), ("max", "MaxLevel")):
+                if num(lv.get(col)):
+                    e[k] = num(lv[col])
+        q = req.get(s)
+        if q and num(q.get("RequiresSpellFocus")):
+            e["focus"] = num(q["RequiresSpellFocus"])
+        if e:
+            spell[s] = e
+    print("spells: %d of %d wanted, talents %d in %d tabs, item sets %d (%d with bonuses), spell focuses %d"
+          % (len(spell), len(want), len(talent), len(ttab), len(iset), sum(1 for v in iset.values() if v.get("bonus")), len(sfocus)))
+    with open(a.out, "w", encoding="utf-8") as f:
+        json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus}, f,
+                  separators=(",", ":"), ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    main()

@@ -86,7 +86,13 @@
     "mside",
     "ftime",
     "bpitem",
-    "qreplaced"
+    "qreplaced",
+    "talent",
+    "ttab",
+    "iset",
+    "sfocus",
+    "sfobj",
+    "petstats"
   ],
   "prune": false,
   "max_rows": {

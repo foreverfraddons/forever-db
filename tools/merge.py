@@ -26,7 +26,7 @@ where sources disagreed (with examples), so the data can be checked.
 import argparse, json, os, statistics
 from collections import Counter, defaultdict
 
-FOREVER = {"clientloc", "client", "questie", "att", "recordings"}   # WoW Forever data: wins any field it has
+FOREVER = {"clientloc", "spells", "client", "questie", "att", "recordings"}   # WoW Forever data: wins any field it has
 ENTITY = ["npc", "obj", "item", "quest"]
 UNION = ["qg", "qe", "vend", "rew"]
 DROPS = ["drop", "odrop", "idrop"]
@@ -43,7 +43,9 @@ PASS = ["qx", "nfac", "dng", "ind",    # single-source detail tables: first sour
         "nyi",
         "trainer", "tspell", "vlim",
         "nsvc", "nevent", "gevent",                                 # NPC services (npcflag), event-only creatures (MaNGOS)
-        "toy"]                                                      # the client's toys (Toy.db2)                                # trainers, their spells, vendors' limited stock (MaNGOS)                                                      # never implemented (AllTheThings), e.g. the Forever beta event loot
+        "toy",
+        "spell", "talent", "ttab", "iset", "sfocus",                # the client's spells, talents, item sets (import_spells)
+        "gofocus", "petstats", "iprice"]                            # spell focus objects, pet stats, item prices (MaNGOS)                                                      # the client's toys (Toy.db2)                                # trainers, their spells, vendors' limited stock (MaNGOS)                                                      # never implemented (AllTheThings), e.g. the Forever beta event loot
 FIELDS = {"npc": ["name", "sub", "minLv", "maxLv", "rank"], "obj": ["name"],
           "item": ["name", "quality", "reqLevel", "ilvl", "class", "subclass", "slot", "icon", "classes", "skill",
                    "skillRank", "races", "minFaction", "minRep"],

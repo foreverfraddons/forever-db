@@ -140,6 +140,10 @@ jobs:
             # the client's own texts in every language it has (item / zone / map / achievement ... names)
             imp clientloc "$CB" sh -c "python tools/import_locales.py '$CB' work/locales work/cache/src-clientloc.json \
               --english work/src/att/.contrib/.db/forever/.config/.wago --spells work/cache/src-client.json"
+            # the client's spells (cast / duration / range / cost / cooldown / reagents / focus), talents, item set bonuses
+            imp spells "$CB-$REF_VMANGOS-$REF_CMANGOS" sh -c "python tools/import_spells.py '$CB' work/locales work/cache/src-spells.json \
+              --english work/src/att/.contrib/.db/forever/.config/.wago \
+              --spells work/cache/src-client.json,work/cache/src-vmangos.json,work/cache/src-cmangos.json"
           fi
           imp legacy "$REF_LEGACY" sh -c "lua5.1 tools/lua/export.lua ns work/cache/legacy.json work/src/legacy/Data/Legacy.lua work/src/legacy/Data/Explore.lua && python tools/import_extra.py legacy work/cache/legacy.json work/cache/src-legacy.json --locations work/src/legacy/tools/locations.json"
           imp spf "$REF_SPF" sh -c "lua5.1 tools/lua/export.lua ns work/cache/spf.json \$(ls work/src/spf/Data/*.lua | grep -vE 'Credits|Heights|RoadCells|RoadEdges') && python tools/import_extra.py spf work/cache/spf.json work/cache/src-spf.json"
@@ -155,6 +159,7 @@ jobs:
           # priority order: Forever data first, then the most accurate vanilla databases
           python tools/merge.py --out work/base.json --report dist/report.json \
             $( [ -f work/cache/src-clientloc.json ] && echo clientloc=work/cache/src-clientloc.json ) \
+            $( [ -f work/cache/src-spells.json ] && echo spells=work/cache/src-spells.json ) \
             client=work/cache/src-client.json questie=work/cache/src-questie.json att=work/cache/src-att.json \
             vmangos=work/cache/src-vmangos.json cmangos=work/cache/src-cmangos.json pfquest=work/cache/src-pfquest.json \
             legacy=work/cache/src-legacy.json spf=work/cache/src-spf.json \

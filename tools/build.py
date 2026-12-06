@@ -1178,6 +1178,24 @@ def more_tables(db, agg, recs=()):
                     bpitem.setdefault(sid, []).append(it)
     db["bpitem"] = bpitem
 
+    # sfobj[focus] = {objects}: where a spell that needs a spell focus can be cast (spell[id].focus), e.g. the
+    # moonwells for transmutes. Server data (gameobject type 8), plus objects named after a "...Moonwell" focus
+    # (WoW Forever's own moonwells, e.g. 400010) unless corrupted / a hidden helper
+    sfobj = {}
+    for obj, focus in (db.get("gofocus") or {}).items():
+        sfobj.setdefault(int(focus), []).append(obj)
+    for fid, name in (db.get("sfocus") or {}).items():
+        if isinstance(name, str) and "Moonwell" in name and "Corrupt" not in name:
+            for obj, row in (db.get("obj") or {}).items():
+                n = row[0] if isinstance(row, list) and row else None
+                if isinstance(n, str) and "Moonwell" in n and not re.search(r"Corrupt|Spell Focus|DND", n):
+                    lst = sfobj.setdefault(int(fid), [])
+                    if obj not in lst:
+                        lst.append(obj)
+    for lst in sfobj.values():
+        lst.sort(key=lambda o: (0, o) if isinstance(o, int) else (1, str(o)))
+    db["sfobj"] = sfobj
+
     # quests the game replaced with a newer version: no quest details (qx) while a quest with the same title has
     # them, and nobody met them in game. Left out; qreplaced[old] = new.
     recorded = set((db.get("qinfo") or {}).keys()) | {q for q, e in (db.get("qtext") or {}).items() if isinstance(e, dict) and e.get("rec")}
@@ -1207,10 +1225,11 @@ def more_tables(db, agg, recs=()):
           % (len(ptrn), len(fvend), len(mside), len(ftime), len(bpitem), len(replaced)))
 
 
-def drop_test_npcs(db, recorded):
-    """remove test creatures and every reference to them (recorded creatures stay)"""
+def drop_test_npcs(db, recorded, force=()):
+    """remove test creatures and every reference to them (recorded creatures stay; fixes.json dropnpc always goes)"""
     gone = {k for k, v in (db.get("npc") or {}).items()
             if isinstance(v, list) and v and isinstance(v[0], str) and TEST_NPC.search(v[0]) and k not in recorded}
+    gone |= {k for k in (db.get("npc") or {}) if k in set(force)}
     if not gone:
         return 0
     keys = {"c%d" % k for k in gone} | {"c:%d" % k for k in gone}
@@ -1303,6 +1322,10 @@ def main():
     a = ap.parse_args()
     with open(a.base, encoding="utf-8") as f:
         base = json.load(f)
+    # fixes.json "nyi": items / quests checked by hand as never in the game; "dropnpc": creatures that aren't real
+    fx = json.load(open(a.fixes, encoding="utf-8")) if a.fixes and os.path.exists(a.fixes) else {}
+    for k in fx.get("nyi") or []:
+        base.setdefault("nyi", {})[str(k) if str(k)[:1] in "iq" else "i%s" % k] = 1
     recs = keep_recordings(load_recordings(a.collected), a.keep)
     agg = merge_recordings(recs)
     merge_extra(recs, agg)
@@ -1315,7 +1338,7 @@ def main():
     recorded_npcs = {int(k.split(":")[1]) for k in list(agg["loot"]) + list(agg["sp"]) if str(k).startswith("c:") and str(k).split(":")[1].isdigit()}
     recorded_npcs |= {k for k in agg.get("npc", {}) if isinstance(k, int)}
     recorded_npcs |= {k for t in ("trn", "vendx") for k in (db.get(t) or {}) if isinstance(k, int)}
-    print("test creatures left out:", drop_test_npcs(db, recorded_npcs))
+    print("test creatures left out:", drop_test_npcs(db, recorded_npcs, [int(n) for n in fx.get("dropnpc") or []]))
     more_tables(db, agg, recs)
     fixed = apply_fixes(db, a.fixes, agg["sp"])
     h = digest(db)

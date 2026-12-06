@@ -33,7 +33,8 @@ TABLES = ["creature_template", "creature", "gameobject_template", "gameobject", 
           "npc_vendor", "npc_vendor_template", "quest_template", "creature_questrelation",
           "creature_involvedrelation", "gameobject_questrelation", "gameobject_involvedrelation",
           "quest_relations", "questgiver_greeting",
-          "npc_trainer", "npc_trainer_template", "spell_template", "game_event", "game_event_creature"]
+          "npc_trainer", "npc_trainer_template", "spell_template", "game_event", "game_event_creature",
+          "pet_levelstats"]
 
 WORLD_DROP_USERS = 40     # a shared loot table used by this many creatures = world drop
 SPAWN_CAP = 120           # spawn points kept per creature/object
@@ -67,7 +68,7 @@ def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
     out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "qrw",
                            "qtext", "qgreet",
-                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent"]}
+                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice"]}
 
     # --- creatures
     ct = T["creature_template"]
@@ -123,6 +124,8 @@ def build(tables):
     obj_loot = {}
     for r in gt:
         out["obj"][r[g_entry]] = [r[g_name]]
+        if g_type is not None and r[g_type] == 8 and gt.col("data0") is not None and r[gt.col("data0")]:
+            out["gofocus"][r[g_entry]] = r[gt.col("data0")]          # a spell focus (moonwell, anvil, forge ...)
         if g_type is not None and r[g_type] in (3, 25) and g_d1 is not None and r[g_d1]:   # chest / fishing hole
             obj_loot[r[g_entry]] = r[g_d1]
 
@@ -135,6 +138,10 @@ def build(tables):
         it.col("requiredskillrank", "required_skill_rank"), it.col("allowablerace", "allowable_race")
     def iv(r, c):
         return r[c] if c is not None else None
+    i_buy, i_sell = it.col("buyprice", "buy_price"), it.col("sellprice", "sell_price")
+    for r in it:
+        if i_buy is not None and (r[i_buy] or (i_sell is not None and r[i_sell])):
+            out["iprice"][r[i_entry]] = [r[i_buy], iv(r, i_sell)]          # copper: buy from a vendor, sell to one
     for r in it:
         out["item"][r[i_entry]] = [r[i_name], iv(r, i_q), iv(r, i_req)] + [iv(r, c) for c in i_cols] + \
             [None, iv(r, i_cls), iv(r, i_sk), iv(r, i_skr), iv(r, i_race), None, None]
@@ -402,6 +409,13 @@ def build(tables):
             if res:
                 out["spw"]["%s%d" % (kind, ent)] = res
     spawns(T["creature"], "c")
+
+    # --- pet stats by level (warlock demons, hunter pets): {creature: {level: [hp, mana, armor, str, agi, sta, int, spi]}}
+    pl = T["pet_levelstats"]
+    if pl.col("creature_entry") is not None:
+        cols = [pl.col(c) for c in ("hp", "mana", "armor", "str", "agi", "sta", "inte", "spi")]
+        for r in pl:
+            out["petstats"].setdefault(r[pl.col("creature_entry")], {})[r[pl.col("level")]] = [r[c] if c is not None else None for c in cols]
 
     # --- event-only creatures (Winter Veil, Hallow's End, Darkmoon Faire ... vendors): every spawn is in
     # game_event_creature with a positive event. nevent = {npc: [event, ...]}, gevent = {event: description}

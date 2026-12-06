@@ -1,31 +1,52 @@
 {
-  "_about": "Hand-checked corrections, applied last (they win over every source and recording). spm: replaces an npc/object's map spots (uiMap -> [x, y, ...] in 0-1000). qg / qe: extra quest givers / enders. note: a short tip shown by questing addons. pre: prerequisite quests (any one of them) when the data has none. races: who can take a quest (race mask, 0 = everyone).",
-  "spm": {
-    "c257001": {
-      "2548": [
-        771,
-        728
-      ]
-    }
-  },
-  "qg": {
-    "95120": [
-      "c259961"
-    ]
-  },
-  "qe": {},
-  "note": {
-    "c257001": "Stands in a rickety murloc hut next to three murlocs around a fire. Respawns in about 3 minutes.",
-    "c259988": "Gorgegut only offers Step One: Rock after the whole chain that starts with Rise Up!: Rise Up!, Death to the Executioner, Twilight No More!, Spread the Word and Land of Giants.",
-    "c7996": "Qiaga the Keeper (Jintha'Alor, Hinterlands) drops the Sacred Mallet. Use it at the altar at the top of Jintha'Alor (59, 77) to get the Mallet of Zul'Farrak - it rings the gong in Zul'Farrak that summons Gahz'rilla."
-  },
-  "pre": {
-    "95183": [
-      95420
-    ],
-    "95427": [
-      95433
-    ]
-  },
-  "races": {}
+ "_about": "Hand-checked corrections, applied last (they win over every source and recording). spm: replaces an npc/object's map spots (uiMap -> [x, y, ...] in 0-1000). qg / qe: extra quest givers / enders. note: a short tip shown by questing addons. pre: prerequisite quests (any one of them) when the data has none. races: who can take a quest (race mask, 0 = everyone).",
+ "spm": {
+  "c257001": {
+   "2548": [
+    771,
+    728
+   ]
+  }
+ },
+ "qg": {
+  "95120": [
+   "c259961"
+  ]
+ },
+ "qe": {},
+ "note": {
+  "c257001": "Stands in a rickety murloc hut next to three murlocs around a fire. Respawns in about 3 minutes.",
+  "c259988": "Gorgegut only offers Step One: Rock after the whole chain that starts with Rise Up!: Rise Up!, Death to the Executioner, Twilight No More!, Spread the Word and Land of Giants.",
+  "c7996": "Qiaga the Keeper (Jintha'Alor, Hinterlands) drops the Sacred Mallet. Use it at the altar at the top of Jintha'Alor (59, 77) to get the Mallet of Zul'Farrak - it rings the gong in Zul'Farrak that summons Gahz'rilla."
+ },
+ "pre": {
+  "95183": [
+   95420
+  ],
+  "95427": [
+   95433
+  ]
+ },
+ "races": {},
+ "nyi": [
+  1228,
+  3134,
+  3140,
+  4203,
+  4210,
+  4211,
+  4212,
+  4218,
+  4220,
+  5720,
+  5725,
+  5726,
+  9207,
+  9228
+ ],
+ "_about_nyi": "Grimoires that were never in the game (Blood Boil, Curse of Mannoroth, Pestilence, Create (Lesser) Bloodstone) - user's report 2026-12-06",
+ "dropnpc": [
+  17078
+ ],
+ "_about_dropnpc": "17078 Jimmy McWeaksauce <Cool Guy>: a developer joke NPC listed as a Soul Shard vendor - user's report 2026-12-06"
 }
