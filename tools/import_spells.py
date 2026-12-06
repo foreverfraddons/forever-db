@@ -13,7 +13,8 @@ from the game.
   iset[id]   = {n = name, items = {item, ...}, bonus = {{pieces, spell}, ...}, skill, skillRank}
   sfocus[id] = name of a spell focus ("Moonwell", "Anvil", "Forge" ...)
 
-Which spells: every spell in SkillLineAbility (class, race, profession, pet), the talents' ranks, the item sets'
+Which spells: every spell the client names (SpellName), so also Forever's spells learned from books / runes; first of all
+every spell in SkillLineAbility (class, race, profession, pet), the talents' ranks, the item sets'
 bonus spells, the spells of --spells json files (ieff / seff / sla / tspell / trainer) and the spells they teach.
 
   python tools/import_spells.py <build> <cache> <out.json> [--english <csv folder>] [--files DIR] [--spells a.json,b.json]
@@ -165,6 +166,9 @@ def main():
     req = {num(r.get("SpellID")): r for r in T("SpellCastingRequirements") if num(r.get("SpellID"))}
     sfocus = {num(r.get("ID")): r.get("Name_lang") for r in T("SpellFocusObject") if num(r.get("ID"))}
 
+    # every spell the client names: Forever's new abilities aren't all in SkillLineAbility (learned from books,
+    # talents, runes ...), so nothing is left out
+    want.update(k for k, r in names.items() if r.get("Name_lang"))
     spell = {}
     for s in sorted(want):
         e = {}

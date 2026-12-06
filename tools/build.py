@@ -1185,7 +1185,7 @@ def more_tables(db, agg, recs=()):
     for obj, focus in (db.get("gofocus") or {}).items():
         sfobj.setdefault(int(focus), []).append(obj)
     for fid, name in (db.get("sfocus") or {}).items():
-        if isinstance(name, str) and "Moonwell" in name and "Corrupt" not in name:
+        if isinstance(name, str) and name.strip() == "Moonwell":                 # the generic moonwell focus
             for obj, row in (db.get("obj") or {}).items():
                 n = row[0] if isinstance(row, list) and row else None
                 if isinstance(n, str) and "Moonwell" in n and not re.search(r"Corrupt|Spell Focus|DND", n):
