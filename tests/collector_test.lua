@@ -141,6 +141,12 @@ check("disenchanting recorded by the item, with amounts", de and de.n == 1 and d
   and DBCollectorData.loot["i:15253"] == nil)
 local enc = DBCollector.Relay and DBCollector.Relay.Encode and DBCollector.Relay.Encode("d|15253") or nil
 check("disenchanting shared in game (d|item|n|result:times:amount)", enc ~= nil and (enc[1]:match("^d|15253|1|") and enc[1]:find("10940:1:2", 1, true)))
+-- flight times (EyeKneed / EverArrow call DBCollector:Flight) and EverArrow's pathing (DBCollector:Nav)
+check("a flight time is kept once, impossible ones aren't", DBCollector:Flight(23, 40, 417.4) == true
+  and DBCollectorData.ftime["23>40"].s == 417 and DBCollector:Flight(23, 40, 300) == false and DBCollector:Flight(1, 2, 2) == false)
+check("EverArrow's pathing kept as one block, personal learning left out",
+  DBCollector:Nav({ v = 1, by = "EverArrow", ver = "0.4.8", walls = { [0] = { w1 = { n = { 1, 2, 3, 4 }, t = 5 } } }, trail = { 1 } }) == true
+  and DBCollectorData.nav.walls[0].w1 and DBCollectorData.nav.trail == nil)
 -- an item opened without Disenchant stays a container
 advance(10)
 loot = { { link = link(10940, "Strange Dust"), guid = "Item-0-0-0-AC" } }

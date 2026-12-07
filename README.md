@@ -255,3 +255,7 @@ the build only stamps its version.
 | `lockpicking` | `{object: Lockpicking skill needed}` every chest / lockbox you can pick and the skill it needs (Forever client locks; opened in game wins). Same data as the old name `oskill`, kept for older addons |
 | `lockpickingByLock` | `{lock id: Lockpicking skill}` every lock the client says Lockpicking opens (Full; old name `lockpick`) |
 | `chestLock` | `{object: lock id}` which lock a chest has (Full; old name `golock`) |
+
+### Pathing and flight times from players (2026-12-07)
+EverArrow hands its pathing to the collector (`DBCollector:Nav(nav)` / `DBCollectorData.nav`) and EyeKneed / EverArrow time flights (`DBCollector:Flight(from, to, seconds)` → `DBCollectorData.ftime`). The data checkup (tools/comb.py) lifts `nav`'s `walls`, `fpath`, `zbord`, `zcross`, `zcrossDel`, `ftime` (personal `avoid` / `pathk` / `trail` are not used): walls, flight paths, zone borders and removed crossings only from the user's own accounts (fixes.json `combtrust`, a sync-app user hash covers all its collector ids); crossings and flight times from anyone (a stranger's flight time must be within 25% of the database's `ftime` / `ftimeEst` or be confirmed by a second player within ~10 s). What passes is merged like QuesticusCollect's tables (newest wall wins, `ftime` measured times).
+

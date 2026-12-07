@@ -58,8 +58,10 @@
  "_about_comb": "Weekly checkup of other players' data (tools/comb.py, comb.yml). combtrust: senders whose 'held' entries pass without a second player (account hash of dbc-<hash>-e<n> / rec-<hash> files; relays are relay-<hash>) - the user's own accounts. combblock: senders that are always left out.",
  "combtrust": [
   "16d32a1151c7",
-  "0de876f5e912"
+  "0de876f5e912",
+  "u93a104862cce"
  ],
  "combblock": [],
- "_about_spm_c263569": "Location from a public guide (conquestcapped.com, Darkspear Islands reputation guide: Northwatch Hold, The Barrens 63.4, 58.8), not yet seen in game - Questicus' recording replaces it."
+ "_about_spm_c263569": "Location from a public guide (conquestcapped.com, Darkspear Islands reputation guide: Northwatch Hold, The Barrens 63.4, 58.8), not yet seen in game - Questicus' recording replaces it.",
+ "_about_combtrust_u93a104862cce": "The user's own PC in the ForeverDB Sync app (sender u93a104862cce...): its EverArrow nav carries exactly the 192 walls the user drew (recorded/ QuesticusCollect walls), checked 2026-12-07."
 }

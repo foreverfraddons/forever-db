@@ -30,6 +30,8 @@ def comb_checks(tmp, check):
          "svc": {"200": "vr<"}, "obj": {"301": ["Bristleback"]}, "bogus": {"1": 2},
          "de": {"5523": {"n": 2, "i": {"10940": 2, "9999": 1}, "q": {"10940": 3, "9999": 1}}}}
     a["sp"].update({"o:%d" % (500 + i): {"1411": [i, i]} for i in range(60)})     # plenty of good data too
+    a["nav"] = {"by": "EverArrow", "walls": {"0": {"w1": {"n": [1, 2, 3, 4], "t": 5}}}, "trail": {"0": {"1": 1}},
+                "ftime": {"23>40": {"s": 417, "at": 1}, "1>2": {"s": 2}}, "zcross": {"0": {"10-40": [-10865, 634]}}}
     b = {"v": 1, "id": "bbbb", "npc": {"200": ["Fake Vendor Name", 20, 20, 0, 7]}}
     bad = {"npc": {str(1000 + i): ["http://spam%d.com" % i, 1, 1, 0, 0] for i in range(12)}}
     for n, v in (("dbc-aaaa-e1", a), ("dbc-bbbb-e1", b), ("dbc-aaaa-e1-relay-evil", bad)):
@@ -52,6 +54,10 @@ def comb_checks(tmp, check):
           c["vend"]["200"].get("5523") == [120, 1] and "7777" not in c["vend"]["200"] and c["sp"]["c:100"] == {"1411": [100, 200]} and len(c["sp"]) == 61
           and c["qst"]["50"]["g"] == ["c:100"] and c["svc"]["200"] == "vr" and "bogus" not in c)
     check("comb: object named like a creature held", "301" not in c.get("obj", {}))
+    check("comb: EverArrow's nav lifted; a stranger's walls held, crossings and plausible flight times kept, bad times removed",
+          "walls" not in c and "nav" not in c and "trail" not in c and c["zcross"] == {"0": {"10-40": [-10865, 634]}}
+          and "1>2" not in c.get("ftime", {}))
+    check("comb: a stranger's new flight time waits for a second player", "23>40" not in c.get("ftime", {}))
     check("comb: disenchanting checked like loot, amounts kept for what passed",
           c["de"]["5523"]["i"] == {"10940": 2} and c["de"]["5523"]["q"] == {"10940": 3})
     check("comb: a rename confirmed by 2 players is kept", c["npc"].get("200", [None])[0] == "Fake Vendor Name")
@@ -61,6 +67,8 @@ def comb_checks(tmp, check):
     check("comb: a rename by one player waits", "200" not in comb()["npc"])
     json.dump({"combtrust": ["aaaa"]}, open(os.path.join(d, "fixes.json"), "w"))
     c = comb()
+    check("comb: the user's own walls and flight times go in", c.get("walls") == {"0": {"w1": {"n": [1, 2, 3, 4], "t": 5}}}
+          and c["ftime"]["23>40"]["s"] == 417)
     check("comb: trusted sender's held entries pass, junk still removed", c["npc"].get("200") and "8000" in c["loot"]["c:100"]["i"]
           and "101" not in c["npc"])
     check("comb: report written", "Weekly checkup" in open(os.path.join(d, "COMB.md")).read())

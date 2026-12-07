@@ -70,6 +70,10 @@ def load_recordings(folders):
                         # players' findings in the same tables.
                         for k in ("recent", "pend"):
                             v.pop(k, None)
+                        # EverArrow's pathing (DBCollectorData.nav): its shareable tables in QuesticusCollect's
+                        # shapes (walls, fpath, zbord, zcross, zcrossDel, ftime); the comb decides who may add what
+                        from comb import lift_nav
+                        lift_nav(v)
                     # other players' findings relayed in game (Questicus Relay.lua): each sender is a
                     # recording of its own (kept as <file>-relay-<sender hash>)
                     relay = v.pop("relay", None)

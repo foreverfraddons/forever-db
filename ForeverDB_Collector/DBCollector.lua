@@ -3,6 +3,9 @@
 --   loot   ["c:npc" / "o:object" / "i:item"] = { n = times looted, i = { [item] = count } }
 --   skinl  [npc] = { n = skinned, i = { [item] = count } }        skinning loot (never mixed into kill loot)
 --   de     [item] = { n = disenchanted, i = { [result] = times }, q = { [result] = amount } }   disenchanting
+--   ftime  ["from>to"] = { s = seconds, at = time() }               a flight ForeverDB has no measured time for
+--   nav    = { by, ver, at, walls, fpath, zbord, zcross, zcrossDel, ftime, ... }   EverArrow's pathing (state,
+--            not a tally: the newest copy is the whole truth, never cleared after sending)
 --   gold   [npc] = { n = corpses, c = copper, lo, hi }             money per kill
 --   vend   [npc] = { [item] = { price, stack, limited }, t }       vendor rows ForeverDB lacks or has differently
 --   svc    [npc] = "letters"   v vendor, r repairs, i innkeeper, t trainer, b banker, a auctioneer, s stable, f flights
@@ -35,7 +38,7 @@ if type(old) == "table" and old.frame then pcall(old.frame.UnregisterAllEvents, 
 local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
-local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de" }
+local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime" }
 local STATE = { "recent", "pend", "rpend", "relay" }
 local SPOT_NEAR, SPOT_MAX = 15, 40          -- 1.5% of a map = the same spot; spots kept per map
 local WORLD_NEAR = 60                       -- yards: a known spawn this close = the same spot
@@ -107,6 +110,34 @@ local function FDB()
 end
 local K = {}
 C.Known = K
+
+-- Flight times (EyeKneed, EverArrow, any addon that times a flight): only trips ForeverDB has no measured time for,
+-- the first time kept. from / to = taxi node ids as in ForeverDB.taxi / spf.TaxiNodes.
+function C:Flight(from, to, secs)
+  from, to, secs = tonumber(from), tonumber(to), tonumber(secs)
+  if not (from and to and secs) or secs < 5 or secs > 1800 or not C:Enabled() then return false end
+  local key = ("%d>%d"):format(from, to)
+  local f = FDB()
+  if f and type(f.ftime) == "table" and f.ftime[key] then return false end
+  local d = D()
+  d.ftime = d.ftime or {}
+  if d.ftime[key] then return false end
+  d.ftime[key] = { s = math.floor(secs + 0.5), at = time and time() or 0 }
+  return true
+end
+
+-- EverArrow's pathing: it hands over its live tables; kept as one state block (DBCollectorData.nav).
+local NAV = { "walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime" }
+function C:Nav(nav)
+  if type(nav) ~= "table" or not C:Enabled() then return false end
+  local d = D()
+  local keep = { v = nav.v or 1, by = nav.by or "EverArrow", ver = nav.ver, at = nav.at or (time and time() or 0) }
+  for _, t in ipairs(NAV) do
+    if type(nav[t]) == "table" then keep[t] = nav[t] end
+  end
+  d.nav = keep
+  return true
+end
 function K.npc(id, name, lvl, rank)
   local f = FDB(); local r = f and f.npc and f.npc[id]
   if type(r) ~= "table" or r[1] ~= name then return false end

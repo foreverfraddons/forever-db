@@ -34,7 +34,11 @@ MAX_GOLD_AVG = 500000  # 50 gold per kill
 PRICE_GAP = 100       # vendor price this many times above / below the item's own price is unusual
 ILVL_GAP = 15          # item level this far above the creature's level is unusual for a drop
 SPOT_MAX = 400
-TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de")
+TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de",
+          "ftime", "zcross", "walls", "fpath", "zbord", "zcrossDel")     # the last six: EverArrow's pathing ("nav")
+NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime")      # what EverArrow's nav shares (avoid / pathk /
+                                                                       # trail are personal learning - not used)
+OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel")   # can block or bend roads: only from the user's own accounts
 RELAY_Q = ("resp", "nspawn", "zcross", "osummon")       # Questicus relays
 
 TEST_NPC = re.compile(r"(^World .*Trainer$)|\[(UNUSED|PH)\]|\bUNUSED\b|Placeholder|\btest\b|\bDEBUG\b|\bDebug\b"
@@ -104,6 +108,11 @@ class Comb:
         self.inc_items, self.inc_npcs = set(), set()
         self.log = []                     # (outcome, sender, table, key, reason)
 
+    def trusted(self, s):
+        """a combtrust entry is a sender id or the start of one (a sync-app user "u<user hash>" covers every
+        collector id that user's PC uploads)"""
+        return any(s == t or (len(t) >= 8 and s.startswith(t)) for t in self.trust)
+
     # ---- what the database says
     def dbrow(self, t, k):
         return (self.db.get(t) or {}).get(str(k))
@@ -127,7 +136,7 @@ class Comb:
         return key
 
     def ok_vote(self, key, sender):
-        return sender in self.trust or len(self.votes[key]) >= CONFIRM
+        return self.trusted(sender) or len(self.votes[key]) >= CONFIRM
 
     def run(self, files):
         """files: [(name, var, data)] -> {name: combed data}, per-sender stats"""
@@ -175,8 +184,78 @@ class Comb:
             if t not in TABLES or fn is None:
                 self.note("removed", s, t, "*", "not a DBCollector table", st)
                 continue
-            keep[t] = fn(as_dict(v), s, st)
+            res = fn(as_dict(v), s, st)
+            if res is not None:
+                keep[t] = res
         return keep
+
+    # ---- EverArrow's pathing (nav)
+    def own(self, t, tbl, s, st):
+        """walls, flight paths, zone borders, removed crossings: only from the user's own accounts (combtrust) -
+        a stranger's wall could close a road for everyone. Others' wait (held) and are never used."""
+        if self.trusted(s):
+            self.note("ok", s, t, "*", "", st)
+            return tbl
+        self.note("held", s, t, "*", "%d entries - %s only from your own accounts (fixes.json combtrust)" % (len(tbl), t), st)
+        return None
+
+    def t_walls(self, tbl, s, st):
+        return self.own("walls", tbl, s, st)
+
+    def t_fpath(self, tbl, s, st):
+        return self.own("fpath", tbl, s, st)
+
+    def t_zbord(self, tbl, s, st):
+        return self.own("zbord", tbl, s, st)
+
+    def t_zcrossDel(self, tbl, s, st):
+        return self.own("zcrossDel", tbl, s, st)
+
+    def t_zcross(self, tbl, s, st):
+        """zone crossings {continent: {"lo-hi": [x, y, ...]}} - world yards, from anyone"""
+        out = {}
+        for cont, prs in tbl.items():
+            keep = {}
+            for pk, pts in as_dict(prs).items():
+                pts = as_list(pts)
+                if not pts:                              # an emptied crossing: nothing to add
+                    continue
+                if not re.fullmatch(r"\d+-\d+", str(pk)) or len(pts) % 2 or \
+                        not all(num(v) and abs(v) <= 20000 for v in pts):
+                    self.note("removed", s, "zcross", "%s/%s" % (cont, pk), "impossible crossing", st)
+                    continue
+                keep[str(pk)] = pts
+                self.note("ok", s, "zcross", pk, "", st)
+            if keep and (str(cont) == "0" or good_id(cont) is not None):
+                out[str(cont)] = keep
+        return out
+
+    def t_ftime(self, tbl, s, st):
+        """flight times {"from>to": {s, at}} - from anyone: 5-1800 s; a stranger's time must be within 25% of what
+        the database has for the trip (ftime / ftimeEst) or be confirmed by a second player within 10%"""
+        out = {}
+        known = dict(self.db.get("ftimeEst") or {})
+        known.update(self.db.get("ftime") or {})
+        for k, e in tbl.items():
+            e = as_dict(e)
+            sec = e.get("s")
+            if not re.fullmatch(r"\d+>\d+", str(k)) or not num(sec) or not 5 <= sec <= 1800:
+                self.note("removed", s, "ftime", k, "impossible flight time %r" % (sec,), st)
+                continue
+            ref = known.get(str(k))
+            if not self.trusted(s):
+                if ref:
+                    if abs(sec - ref) > 0.25 * ref:
+                        self.note("held", s, "ftime", k, "%d s, the database says %d s" % (sec, ref), st)
+                        continue
+                else:
+                    vk = self.unusual("ftime", k, int(round(sec / 10.0)), s)      # ~10 s buckets
+                    if not self.ok_vote(vk, s):
+                        self.note("held", s, "ftime", k, "%d s, a new trip (needs %d players)" % (sec, CONFIRM), st)
+                        continue
+            out[str(k)] = {"s": int(sec), "at": e.get("at") if num(e.get("at")) else None}
+            self.note("ok", s, "ftime", k, "", st)
+        return out
 
     # ---- the tables
     def t_loot(self, tbl, s, st, skin=False, what=None):
@@ -460,13 +539,30 @@ class Comb:
         return out
 
 
+def lift_nav(data):
+    """DBCollectorData.nav (EverArrow) -> its shareable tables at the top, like QuesticusCollect's; a top-level table
+    of the same name (DBCollector:Flight's ftime) keeps its entries and gets nav's missing ones."""
+    nav = data.pop("nav", None) if isinstance(data, dict) else None
+    if isinstance(nav, dict):
+        for t in NAV:
+            v = nav.get(t)
+            if isinstance(v, dict) and v:
+                cur = data.get(t)
+                if isinstance(cur, dict):
+                    for k, e in v.items():
+                        cur.setdefault(k, e)
+                else:
+                    data[t] = v
+    return data
+
+
 def load_incoming(folder):
     files = []
     for path in sorted(glob.glob(os.path.join(folder, "*.json"))):
         name = os.path.basename(path)[:-5]
         var = name.rsplit(".", 1)[-1]
         with open(path, encoding="utf-8") as f:
-            files.append((name, var, json.load(f)))
+            files.append((name, var, lift_nav(json.load(f)) if var == "DBCollectorData" else json.load(f)))
     return files
 
 
