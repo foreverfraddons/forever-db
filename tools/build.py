@@ -628,7 +628,10 @@ def apply_extra(db, x):
     db["qmiss"] = {qid: {npc: v[1] for npc, v in npcs.items() if v[0] >= QMISS_MIN}
                    for qid, npcs in x["qmiss"].items()}
     db["qmiss"] = {q: v for q, v in db["qmiss"].items() if v}
-    db["qrep"] = x["qrep"]
+    # reputation a quest gives: the server databases, then what Questicus saw in game (wins per quest)
+    qrep = {int(k) if str(k).isdigit() else k: {str(f): v for f, v in (fs or {}).items()} for k, fs in (db.pop("qrepb", None) or {}).items()}
+    qrep.update(x["qrep"])
+    db["qrep"] = qrep
     db["zsub"] = x["zsub"]
     db["enc"] = x["enc"]
     # rares: where they're seen, and the shortest gap between two sightings (a respawn hint, seconds)
@@ -1195,7 +1198,7 @@ def profession_spells(db):
         while len(row) < 14:
             row.append(None)
         changed = False
-        for slot, v in zip((0, 1, 2, 3, 8, 9, 10), sp_[:7]):
+        for slot, v in zip((0, 1, 2, 3, 8, 9, 10, 12, 13), sp_[:7] + list(sp_[9:11])):
             if row[slot] is None and v not in (None, ""):
                 row[slot], changed = v, True
         filled += changed
@@ -1313,6 +1316,31 @@ def reputation_prices(db, fixes):
         base = p[0] if isinstance(p, list) and p and p[0] else None
         if base:
             rprice[item] = [base] + [base * (100 - disc.get(st, 0)) // 100 for st in ("4", "5", "6", "7")]
+    # each reputation's world: repitem[faction] = {standing: [items it needs that standing for]} (ItemSparse
+    # MinFactionID / MinReputation), repnpc[faction] = {"q": quartermasters (sell those items), "d": vendors / trainers
+    # whose prices follow it}, repquest[faction] = quests that give it, repkill[faction] = creatures that give it
+    items = db.get("item") or {}
+    repitem, sellers = {}, {}
+    for i, row in items.items():
+        if isinstance(row, list) and len(row) > 13 and row[12] and row[13] is not None:
+            repitem.setdefault(str(row[12]), {}).setdefault(str(row[13]), []).append(int(i))
+            for n in get(db.get("vend") or {}, i) or []:
+                sellers.setdefault(str(row[12]), set()).add(int(n[0] if isinstance(n, list) else n))
+    repnpc = {}
+    for f, ns in sellers.items():
+        repnpc.setdefault(f, {})["q"] = sorted(ns)
+    for n, f in nrep.items():
+        repnpc.setdefault(str(f), {}).setdefault("d", []).append(int(n))
+    repquest, repkill = {}, {}
+    for q, fs in (db.get("qrep") or {}).items():
+        for f, v in (fs or {}).items():
+            if v and v > 0:
+                repquest.setdefault(str(f), []).append(int(q))
+    for n, rows in (db.get("krep") or {}).items():
+        for r in rows or []:
+            if r[0] and r[1] and r[1] > 0:
+                repkill.setdefault(str(r[0]), []).append(int(n))
+    db["repitem"], db["repnpc"], db["repquest"], db["repkill"] = repitem, repnpc, repquest, repkill
     db["nrep"], db["rdisc"], db["rprice"] = nrep, disc, rprice
     db.pop("nftmpl", None), db.pop("ftrep", None)
     return len(nrep), len(rprice)

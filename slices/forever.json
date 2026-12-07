@@ -103,7 +103,11 @@
     "nrep",
     "rdisc",
     "rprice",
-    "rfac"
+    "rfac",
+    "rfaci",
+    "repitem",
+    "repnpc",
+    "krep"
   ],
   "prune": false,
   "max_rows": {

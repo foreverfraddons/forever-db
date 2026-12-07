@@ -49,7 +49,7 @@ PASS = ["qx", "nfac", "dng", "ind",    # single-source detail tables: first sour
         "smake", "lockpick", "tcost",
         "iflight",
         "slagone", "sbuild", "sobj", "isparse",
-        "nftmpl", "rfac", "ftrep"]   # newest client: removed recipes, its build, objects spells place, ItemSparse
+        "nftmpl", "rfac", "ftrep", "rfaci", "qrepb", "krep"]   # newest client: removed recipes, its build, objects spells place, ItemSparse
 FIELDS = {"npc": ["name", "sub", "minLv", "maxLv", "rank"], "obj": ["name"],
           "item": ["name", "quality", "reqLevel", "ilvl", "class", "subclass", "slot", "icon", "classes", "skill",
                    "skillRank", "races", "minFaction", "minRep"],

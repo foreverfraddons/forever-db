@@ -56,7 +56,14 @@
     "nrep",
     "rdisc",
     "rprice",
-    "rfac"
+    "rfac",
+    "rfaci",
+    "repitem",
+    "repnpc",
+    "repquest",
+    "repkill",
+    "qrep",
+    "krep"
   ],
   "prune": false
 }

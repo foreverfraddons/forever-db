@@ -34,7 +34,7 @@ TABLES = ["creature_template", "creature", "gameobject_template", "gameobject", 
           "creature_involvedrelation", "gameobject_questrelation", "gameobject_involvedrelation",
           "quest_relations", "questgiver_greeting",
           "npc_trainer", "npc_trainer_template", "spell_template", "game_event", "game_event_creature",
-          "pet_levelstats"]
+          "pet_levelstats", "creature_onkill_reputation"]
 
 WORLD_DROP_USERS = 40     # a shared loot table used by this many creatures = world drop
 SPAWN_CAP = 120           # spawn points kept per creature/object
@@ -68,7 +68,7 @@ def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
     out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "qrw",
                            "qtext", "qgreet",
-                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "smake", "nftmpl"]}
+                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "smake", "nftmpl", "qrepb", "krep"]}
 
     # --- creatures
     ct = T["creature_template"]
@@ -326,6 +326,21 @@ def build(tables):
     # --- quests
     qt = T["quest_template"]
     q_e, q_t, q_lv, q_min = qt.col("entry"), qt.col("title"), qt.col("questlevel"), qt.col("minlevel")
+    # reputation a quest gives: qrepb[quest] = {faction: value} (RewRepFaction1-5 / RewRepValue1-5)
+    rep_cols = [(qt.col("rewrepfaction%d" % k), qt.col("rewrepvalue%d" % k)) for k in range(1, 6)]
+    for r in qt:
+        for fc, vc in rep_cols:
+            if fc is not None and vc is not None and r[fc] and r[vc]:
+                out["qrepb"].setdefault(r[q_e], {})[str(r[fc])] = r[vc]
+    # reputation for a kill: krep[npc] = [[faction, value, up to standing], ...] (creature_onkill_reputation)
+    kr = T["creature_onkill_reputation"]
+    k_id = kr.col("creature_id", "creature_entry", "entry")
+    if k_id is not None:
+        for r in kr:
+            for k in (1, 2):
+                f, v, m = kr.col("rewonkillrepfaction%d" % k), kr.col("rewonkillrepvalue%d" % k), kr.col("maxstanding%d" % k)
+                if f is not None and v is not None and r[f] and r[v]:
+                    out["krep"].setdefault(r[k_id], []).append([r[f], r[v], r[m] if m is not None else None])
     rew_cols = [qt.col("rewchoiceitemid%d" % k) for k in range(1, 7)] + [qt.col("rewitemid%d" % k) for k in range(1, 5)]
     rew_cols = [c for c in rew_cols if c is not None]
     # rewards: money, full XP (classic formula from RewMoneyMaxLevel), choice items, fixed items

@@ -167,6 +167,12 @@ Tables:
 | `nrep` | `{npc: faction}` vendors / trainers / flight masters / repairers whose prices follow your reputation with that faction (creature faction template → FactionTemplate → Faction with a reputation bar) |
 | `rprice` | `{item: [base, Friendly, Honored, Revered, Exalted]}` buy price in copper at each standing, for every item a reputation vendor sells (rounded down as the game does) |
 | `rfac` | `{faction: name}` the factions you can have reputation with (newest client) |
+| `rfaci` | `{faction: [side "a" / "h" / "b", parent faction, description]}` (Faction.db2; side = which races have the bar) |
+| `repitem` | `{faction: {standing: [items]}}` items that need a standing with the faction to buy / use (ItemSparse MinFactionID / MinReputation, newest client) - the reputation rewards, recipes included |
+| `repnpc` | `{faction: {"q": [quartermasters: vendors selling its reward items], "d": [vendors / trainers whose prices follow it]}}` |
+| `qrep` | `{quest: {faction: value}}` reputation a quest gives: server databases, then what Questicus saw in game |
+| `krep` | `{npc: [[faction, value, up to standing], ...]}` reputation for a kill (creature_onkill_reputation) |
+| `repquest` / `repkill` | `{faction: [quests / creatures that give it]}` (Full) |
 | `toy` | `{item: 1}` the client's toy list (Toy.db2), when the client has one |
 | `bpet` | `{species: [creature, summon spell, icon, pet type, flags, source type]}` battle pet species (BattlePetSpecies.db2) - [1] is the companion's creature, not an item; `bpitem = {species: {item, ...}}` the items that teach it (an item whose use spell is the summon spell) |
 | `qreplaced` | `{old quest: new quest}` older versions the game replaced (no quest details while a quest with the same title has them, and never met in game): left out of `quest` / `qg` / `qe` / `qtext` / `qrw` / `qwk`, `start` points to the new one |

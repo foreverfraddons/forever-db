@@ -296,13 +296,21 @@ def main():
         if i:
             isparse[i] = [r.get("Display_lang") or None, num(r.get("OverallQualityID")), num(r.get("RequiredLevel")),
                           num(r.get("ItemLevel")), num(r.get("AllowableClass")), num(r.get("RequiredSkill")),
-                          num(r.get("RequiredSkillRank")), num(r.get("BuyPrice")), num(r.get("SellPrice"))]
+                          num(r.get("RequiredSkillRank")), num(r.get("BuyPrice")), num(r.get("SellPrice")),
+                          num(r.get("MinFactionID")), num(r.get("MinReputation"))]
 
     # reputation: FactionTemplate -> Faction; ftrep[template] = faction with a reputation bar, rfac[faction] = name
-    rfac, ftrep = {}, {}
+    # rfaci[faction] = [side "a" / "h" / "b", parent faction, description] (ReputationRaceMask: who has the bar)
+    rfac, ftrep, rfaci = {}, {}, {}
+    ALLI, HORDE = 1 | 4 | 8 | 64 | 1024, 2 | 16 | 32 | 128 | 512
     for r in T("Faction"):
         if num(r.get("ID")) and (num(r.get("ReputationIndex")) if r.get("ReputationIndex") not in (None, "") else -1) >= 0:
             rfac[num(r["ID"])] = r.get("Name_lang") or ""
+            mask = 0
+            for i in range(4):
+                mask |= num(r.get("ReputationRaceMask_%d" % i)) or 0
+            side = "b" if not mask or (mask & ALLI and mask & HORDE) else "a" if mask & ALLI else "h" if mask & HORDE else "b"
+            rfaci[num(r["ID"])] = [side, num(r.get("ParentFactionID")) or None, r.get("Description_lang") or None]
     for r in T("FactionTemplate"):
         if num(r.get("ID")) and num(r.get("Faction")) in rfac:
             ftrep[num(r["ID"])] = num(r["Faction"])
@@ -330,7 +338,7 @@ def main():
         json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus,
                    "smake": smake, "lockpick": lockpick, "tcost": tcost, "sla": sla_out,
                    "slagone": {str(x): 1 for x in sla_gone}, "sbuild": {"build": a.build},
-                   "sobj": sobj, "isparse": isparse, "rfac": rfac, "ftrep": ftrep}, f,
+                   "sobj": sobj, "isparse": isparse, "rfac": rfac, "ftrep": ftrep, "rfaci": rfaci}, f,
                   separators=(",", ":"), ensure_ascii=False)
 
 
