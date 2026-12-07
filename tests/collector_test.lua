@@ -5,7 +5,14 @@ function time() return 1800000000 + math.floor(T) end
 function GetTime() return T end
 function strsplit(sep, s) local out = {} for p in (s .. sep):gmatch("(.-)%" .. sep) do out[#out + 1] = p end return (table.unpack or unpack)(out) end
 local frames = {}
-function CreateFrame() local f = { ev = {} }
+-- widgets: any method exists and does nothing (enough to run the window-building code)
+local function widget() return setmetatable({}, { __index = function() return function() end end }) end
+UIParent = widget()
+local built = {}
+function CreateFrame(kind, name) local f = setmetatable({ ev = {} }, { __index = function(_, k)
+    if k == "CreateFontString" then return function() return widget() end end
+    return function() end end })
+  built[#built + 1] = kind .. (name and (":" .. name) or "")
   function f:RegisterEvent(e) self.ev[e] = true end
   function f:UnregisterAllEvents() self.ev = {} end
   function f:SetScript(k, fn) self[k] = fn end
@@ -20,6 +27,8 @@ end
 local function fire(ev, ...) for _, f in ipairs(frames) do if f.ev[ev] and f.OnEvent then f.OnEvent(f, ev, ...) end end end
 DEFAULT_CHAT_FRAME = { AddMessage = function(_, m) print("  [chat] " .. m) end }
 StaticPopupDialogs = {}
+SLASH_TABLE = {}
+SlashCmdList = SLASH_TABLE
 local popup
 function StaticPopup_Show(n) popup = StaticPopupDialogs[n] end
 UNKNOWNOBJECT = "Unknown"
@@ -76,23 +85,20 @@ local function load() local chunk = assert(loadfile(path)); chunk("ForeverDB_Col
 load()
 local C = DBCollector
 fire("PLAYER_LOGIN"); advance(13)
-check("asks on first launch", popup ~= nil and DBCollectorData.asked == nil)
+check("asks on first launch, in its own window", C.dialog and C.dialog.kind == "ask" and DBCollectorData.asked == nil)
+check("its window was built without an error", C.windowError == nil and table.concat(built, " "):find("Frame:DBCollectorWindow") and table.concat(built, " "):find("EditBox"))
+check("no game pop-up dialog is used (it would taint the game's own)", popup == nil and next(StaticPopupDialogs) == nil)
+check("the game's slash-command table is not replaced", SlashCmdList == SLASH_TABLE and type(SlashCmdList.DBCOLLECTOR) == "function")
 check("recording on before answering", C:Enabled())
-popup.OnAccept(); check("yes keeps it on", C:Enabled() and DBCollectorData.asked)
-advance(1)
-check("yes: a thank-you with the two ways to help", popup == StaticPopupDialogs["DBCOLLECTOR_THANKS"]
-  and popup.text:find("Thank you") and popup.text:find("In game") and popup.text:find("ForeverDB Sync"))
-local box = { t = "" }
-function box:SetText(t) self.t = t end
-function box:HighlightText() end
-function box:SetFocus() end
-local b2 = { t = "" }
-function b2:SetText(t) self.t = t end
-local dlg = { editBox = box, button2 = b2 }
-popup.OnShow(dlg)
-check("the GitHub link to the sync app is ready to copy", box.t:find("github.com/foreverfraddons/forever%-db/releases") and b2.t == "CurseForge link")
-check("the second button swaps to the CurseForge page and keeps the window open",
-  popup.OnCancel(dlg) == true and box.t:find("curseforge.com/wow/addons/forever%-db") and b2.t == "GitHub link")
+C.dialog.accept(); check("yes keeps it on", C:Enabled() and DBCollectorData.asked)
+check("yes: a thank-you with the two ways to help", C.dialog and C.dialog.kind == "thanks"
+  and C.dialog.text:find("Thank you") and C.dialog.text:find("In game") and C.dialog.text:find("ForeverDB Sync"))
+check("thank-you: GitHub link first, the other button offers CurseForge", C.dialog.link:find("github.com/foreverfraddons/forever%-db") and C.dialog.button2 == "CurseForge link")
+C.dialog.cancel()
+check("thank-you: second button swaps to the CurseForge link and stays open", C.dialog and C.dialog.link:find("curseforge.com") and C.dialog.button2 == "GitHub link")
+C.dialog.accept()
+check("thank-you: Done closes it", C.dialog == nil)
+C.Command("help"); check("/dbc help shows it again", C.dialog and C.dialog.kind == "thanks"); C.dialog.accept()
 
 -- known npc: nothing recorded; unknown npc recorded
 units.target = { guid = cguid(6, "A1"), name = "Kobold Vermin", lvl = 2 }

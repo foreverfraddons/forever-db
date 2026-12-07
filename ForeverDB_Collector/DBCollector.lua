@@ -25,7 +25,7 @@
 --
 -- Saved in DBCollectorData (account-wide). /dbc (or /dbcollector): status, on, off, hub on|off, ask.
 local ADDON = ...
-local VERSION = 1
+local VERSION = 2
 
 local old = rawget(_G, "DBCollector")
 if type(old) == "table" and (old.version or 0) >= VERSION then return end
@@ -911,47 +911,108 @@ C.LINKS = {
   { "GitHub", "https://github.com/foreverfraddons/forever-db/releases?q=sync-app" },
   { "CurseForge", "https://www.curseforge.com/wow/addons/forever-db" },
 }
-local function showHelp()
-  if not StaticPopupDialogs or not StaticPopup_Show then return end
-  local which = 1
-  local function fill(dialog)
-    local box = dialog and (dialog.editBox or dialog.EditBox)
-    if box then box:SetText(C.LINKS[which][2]); box:HighlightText(); box:SetFocus() end
-    local b2 = dialog and (dialog.button2 or (dialog.GetButton2 and dialog:GetButton2()))
-    if b2 and b2.SetText then b2:SetText(C.LINKS[which % #C.LINKS + 1][1] .. " link") end
+-- The collector's own little window. It must NOT use the game's StaticPopup dialogs: an addon that shows
+-- one taints those shared frames, and the game then blocks its own protected pop-ups ("ForeverDB_Collector has
+-- been blocked from an action only available to the Blizzard UI"). So: a plain frame of our own.
+-- C.dialog always says what is showing ({ kind, text, link, accept, cancel }), with or without a real frame.
+local win
+local function buildWindow()
+  if win or not CreateFrame or not UIParent then return win end
+  local f = CreateFrame("Frame", "DBCollectorWindow", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+  f:SetSize(460, 200)
+  f:SetPoint("CENTER", 0, 120)
+  f:SetFrameStrata("DIALOG")
+  f:EnableMouse(true)
+  f:SetMovable(true)
+  f:RegisterForDrag("LeftButton")
+  f:SetScript("OnDragStart", f.StartMoving)
+  f:SetScript("OnDragStop", f.StopMovingOrSizing)
+  if f.SetBackdrop then
+    f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 14,
+      insets = { left = 3, right = 3, top = 3, bottom = 3 } })
+    f:SetBackdropColor(0.04, 0.08, 0.08, 0.96)
+    f:SetBackdropBorderColor(0.31, 0.82, 0.77, 0.9)
   end
-  StaticPopupDialogs["DBCOLLECTOR_THANKS"] = {
+  f.title = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+  f.title:SetPoint("TOP", 0, -14)
+  f.title:SetText("|cff4fd1c5ForeverDB|r")
+  f.text = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+  f.text:SetPoint("TOP", f.title, "BOTTOM", 0, -10)
+  f.text:SetWidth(420)
+  f.text:SetJustifyH("LEFT")
+  f.box = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
+  f.box:SetSize(400, 22)
+  f.box:SetAutoFocus(false)
+  f.box:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+  f.box:SetScript("OnTextChanged", function(self)       -- a link to copy, not to edit
+    if f.link and self:GetText() ~= f.link then self:SetText(f.link); self:HighlightText() end
+  end)
+  f.box:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+  f.b1 = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+  f.b1:SetSize(150, 24)
+  f.b2 = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+  f.b2:SetSize(150, 24)
+  f.b1:SetScript("OnClick", function() if C.dialog and C.dialog.accept then C.dialog.accept() end end)
+  f.b2:SetScript("OnClick", function() if C.dialog and C.dialog.cancel then C.dialog.cancel() end end)
+  f:Hide()
+  win = f
+  return f
+end
+local function closeWindow()
+  C.dialog = nil
+  if win then win:Hide() end
+end
+local function showWindow(d)
+  C.dialog = d
+  local ok, err = pcall(function()
+    local f = buildWindow()
+    if not f then return end
+    f.text:SetText(d.text)
+    f.link = d.link
+    local h = 44 + (f.text:GetStringHeight() or 100)
+    f.box:ClearAllPoints(); f.b1:ClearAllPoints(); f.b2:ClearAllPoints()
+    if d.link then
+      f.box:SetPoint("TOP", f.text, "BOTTOM", 2, -12)
+      f.box:SetText(d.link); f.box:Show(); f.box:SetFocus(); f.box:HighlightText()
+      h = h + 36
+    else
+      f.box:Hide()
+    end
+    f.b1:SetText(d.button1); f.b2:SetText(d.button2)
+    f.b1:SetPoint("BOTTOMRIGHT", f, "BOTTOM", -6, 14)
+    f.b2:SetPoint("BOTTOMLEFT", f, "BOTTOM", 6, 14)
+    f:SetHeight(h + 52)
+    f:Show()
+  end)
+  C.windowError = (not ok) and tostring(err) or nil
+  if not ok and win then pcall(win.Hide, win) end
+end
+
+local function showHelp(which)
+  which = which or 1
+  local link = C.LINKS[which]
+  showWindow({
+    kind = "thanks", link = link[2], linkName = link[1],
     text = "Thank you for helping build ForeverDB!\n\nThere are two ways to help:\n\n"
       .. "|cff4fd1c51. In game|r - nothing else to do, just play. What you find is passed to other ForeverDB players in "
       .. "your guild and group, and reaches the database through anyone who uses the sync app.\n\n"
       .. "|cff4fd1c52. ForeverDB Sync|r (Windows app) - sends what you find straight to the database and shows how much "
-      .. "you've added. Get it from GitHub or the ForeverDB page on CurseForge: copy the link below with Ctrl+C.",
-    button1 = "Done", button2 = C.LINKS[2][1] .. " link",
-    hasEditBox = true, editBoxWidth = 330,
-    OnShow = function(self) which = 1; fill(self) end,
-    OnCancel = function(self) which = which % #C.LINKS + 1; fill(self); return true end,   -- stay open, swap the link
-    EditBoxOnEscapePressed = function(self) self:GetParent():Hide() end,
-    EditBoxOnTextChanged = function(self) if self:GetText() ~= C.LINKS[which][2] then self:SetText(C.LINKS[which][2]); self:HighlightText() end end,
-    OnHide = function() say("thank you for helping! /dbc help shows the ways to help and the links again.") end,
-    timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
-  }
-  StaticPopup_Show("DBCOLLECTOR_THANKS")
+      .. "you've added. Get it from GitHub or the ForeverDB page on CurseForge: copy the " .. link[1] .. " link below with Ctrl+C.",
+    button1 = "Done", button2 = C.LINKS[which % #C.LINKS + 1][1] .. " link",
+    accept = function() closeWindow(); say("thank you for helping! /dbc help shows the ways to help and the links again.") end,
+    cancel = function() showHelp(which % #C.LINKS + 1) end,          -- stay open, swap the link
+  })
 end
 C.ShowHelp = showHelp
 
 local function ask()
-  if not StaticPopupDialogs or not StaticPopup_Show then return end
-  StaticPopupDialogs["DBCOLLECTOR_ASK"] = {
+  showWindow({
+    kind = "ask",
     text = "ForeverDB is built from what players see in the game.\n\nMay it note game data you come across that the database doesn't have yet - loot, vendors, quest givers, NPCs and where they are?\n\nNever your character, account, chat or settings. Change it any time with /dbc.",
     button1 = "Yes, help", button2 = "No thanks",
-    OnAccept = function()
-      C:SetEnabled(true); D().asked = now()
-      if C_Timer and C_Timer.After then C_Timer.After(0, showHelp) else showHelp() end   -- after this popup is gone
-    end,
-    OnCancel = function() C:SetEnabled(false); D().asked = now(); say("recording is off. /dbc on turns it back on.") end,
-    timeout = 0, whileDead = true, hideOnEscape = false, preferredIndex = 3,
-  }
-  StaticPopup_Show("DBCOLLECTOR_ASK")
+    accept = function() C:SetEnabled(true); D().asked = now(); showHelp(1) end,
+    cancel = function() C:SetEnabled(false); D().asked = now(); closeWindow(); say("recording is off. /dbc on turns it back on.") end,
+  })
 end
 local function askWhenQuiet()
   if D().asked then return end
@@ -1021,7 +1082,7 @@ H.GROUP_ROSTER_UPDATE = function() R.helloAt = GetTime() + 10 end
 H.PLAYER_LOGOUT = function()
   local d = D()
   d.saved = now()
-  if C:IsHub() and C:Enabled() and C_ChatInfo and C_ChatInfo.SendAddonMessage and IsInGuild and IsInGuild() then
+  if C:IsHub() and C:Enabled() and canSend() and IsInGuild and IsInGuild() then
     pcall(C_ChatInfo.SendAddonMessage, PREFIX, "B", "GUILD")
   end
 end
@@ -1070,6 +1131,7 @@ f:SetScript("OnUpdate", function(_, el)
 end)
 
 SLASH_DBCOLLECTOR1, SLASH_DBCOLLECTOR2 = "/dbcollector", "/dbc"
-SlashCmdList = SlashCmdList or {}
-SlashCmdList["DBCOLLECTOR"] = command
+-- (only ever add our own key: assigning the global SlashCmdList itself - even "SlashCmdList = SlashCmdList or {}" -
+-- taints it, and the game then blocks protected slash commands like /target and blames this addon)
+if type(rawget(_G, "SlashCmdList")) == "table" then SlashCmdList["DBCOLLECTOR"] = command end
 C.Command = command
