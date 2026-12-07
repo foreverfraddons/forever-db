@@ -1215,7 +1215,8 @@ def profession_spells(db):
     slaold = {}
     for k, rows in list(sla.items()):
         r = (rows or [[None] * 5])[0]
-        if isinstance(r, list) and len(r) > 4 and r[4] == 3 and (r[0], sname(k)) in live and str(live[(r[0], sname(k))]) != str(k):
+        if isinstance(r, list) and len(r) > 4 and r[4] == 3 and r[0] in PROF_SKILLS and (r[0], sname(k)) in live \
+                and str(live[(r[0], sname(k))]) != str(k):          # professions only: class ranks share names on purpose
             slaold[k] = int(live[(r[0], sname(k))])
             gone.add(str(k))
     db["slaold"] = slaold
