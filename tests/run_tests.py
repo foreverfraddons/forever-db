@@ -322,14 +322,24 @@ def main():
     check("spells: reagents and the spell focus a transmute needs", sp["spell"]["17007"]["reag"] == {"7076": 1} and sp["spell"]["17007"]["focus"] == 883)
     check("talents and item set bonuses", sp["talent"]["1003"] == {"tab": 301, "tier": 0, "col": 1, "ranks": [1120]}
           and sp["iset"]["203"]["bonus"] == [[3, 23046]] and sp["ttab"]["301"]["n"] == "Affliction")
-    check("what a spell makes, lockpicking per lock, flight costs (client)", sp["smake"] == {"3275": 1251}
+    check("what a spell makes, lockpicking per lock, flight costs (client)", sp["smake"] == {"3275": 1251, "1229737": 279981}
           and sp["lockpick"] == {"5": 70, "7": 175} and sp["tcost"] == {"2>4": 120, "4>2": 120})
     fb = json.load(open(os.path.join(tmp, "base.json")))
     # requests 13-17 (Ineed): recipe items, chest lockpicking, flight costs, ammo vendors, full item rows, vendor prices
     check("newest client: skill line spells, removed recipes listed", sp["sla"].get("1244433") == [[129, 1, 135, 175, 0, 0, 1, 0]]
           and "2330" not in sp["sla"] and sp["slagone"] == {"2330": 1})
+    check("campfire: description filled in ($s1, $d), objects the spell places, newest client's items",
+          sp["spell"]["1307227"]["d"] == "Builds a basic campfire that allows cooking and the placement of up to 3 additional camp features for 15 min."
+          and sp["sobj"] == {"1307227": [529161, 573022]} and sp["isparse"]["279981"][1] == 1)
+    fb["isparse"], fb["sobj"] = sp["isparse"], sp["sobj"]
+    fb["spell"] = dict(fb.get("spell") or {}, **{k: sp["spell"][k] for k in ("1307227",)},
+                       **{"818": {"n": "Basic Campfire"}, "1229737": {"n": "Basic Campfire"}, "1283400": {"n": "Journeyman Campfire"}})
+    fb["ieff"] = {"279981": [[1307227, 0, -1, 0, 300000]], "273087": [[402265, 0, -1, -1, -1], [1283400, 6, 0, -1, -1]]}
+    fb["sfocus"] = {"4": "Cooking Fire"}
+    fb["item"] = dict(fb.get("item") or {}, **{"279981": [None, None, None, None, 0, 8, 0, 7808148, None, None, None, None, None, None],
+                                                 "273087": ["Blueprint: Journeyman Campfire", None, None, None, 9, 5, 0, 1, None, None, None, None, None, None]})
     fb["smake"], fb["lockpick"], fb["tcost"] = dict(sp["smake"], **{"2330": 118}), sp["lockpick"], sp["tcost"]
-    fb["sla"], fb["slagone"] = dict(sp["sla"], **{"2330": [[171, 1, 55, 95, 3, 0, 1, 0]]}), sp["slagone"]
+    fb["sla"], fb["slagone"] = dict(sp["sla"], **{"2330": [[171, 1, 55, 95, 3, 0, 1, 0]], "1283400": [[185, 1, 95, 95, 0, 0, 1, 0]]}), sp["slagone"]
     fb["spell"] = dict(fb.get("spell") or {}, **{"1244433": {"n": "Healing Potion"}})
     fb["item"] = dict(fb.get("item") or {}, **{"929": ["Healing Potion", 1, 22, 32, 0, 0]})
     fb["golock"] = {"178244": 7, "300": 6}
@@ -354,6 +364,12 @@ def main():
           "2330" not in fd["sla"] and "2330" not in fd["smake"] and fd["sla"]["1244433"][0][0] == 129)
     check("professions: the item a recipe makes found by its unique name", fd["smake"].get("1244433") == 929)
     check("professions: skill thresholds (skill, learn, yellow, green, grey)", fd["skt"]["1244433"] == [129, 1, 135, 155, 175])
+    check("campfire: the old Basic Campfire (818) replaced by Forever's (1229737), which makes the kit",
+          fd["slaold"] == {"818": 1229737} and "818" not in fd["sla"] and "818" not in fd["skt"] and fd["smake"]["1229737"] == 279981)
+    check("campfire: kit and blueprint completed from ItemSparse (quality, skill rank, price)", fd["item"]["279981"][:4] == ["Basic Campfire Kit", 1, 0, 4]
+          and fd["item"]["279981"][9:11] == [185, 1] and fd["iprice"]["279981"] == [5000, 0] and fd["item"]["273087"][1] == 2)
+    check("campfire: a blueprint's skill rank is when its recipe can be learned", fd["skt"]["1283400"] == [185, 90, 95, 95, 95])
+    check("campfire: campfire kits put down a Cooking Fire", fd["sfitem"] == {"4": [279981]})
     check("request 16: lockpicking a chest needs (golock -> Lock), other locks left out", fd["oskill"] == {"178244": 175})
     check("request 15: flight cost on every TaxiPath the client prices", fd["spf"]["TaxiPaths"]["1"]["cost"] == 120
           and "cost" not in fd["spf"]["TaxiPaths"]["2"])

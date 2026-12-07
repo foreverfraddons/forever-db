@@ -97,7 +97,9 @@
     "iprice",
     "avend",
     "skt",
-    "smake"
+    "smake",
+    "sfitem",
+    "slaold"
   ],
   "prune": false,
   "max_rows": {

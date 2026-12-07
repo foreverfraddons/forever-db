@@ -1183,8 +1183,42 @@ def profession_spells(db):
     - smake for a profession spell with no CREATE_ITEM effect: the item with exactly the spell's name (unique)
     - skt[spell] = [skill line, learnable at, yellow at, green at, grey at] (SkillLineAbility: MinSkillLineRank or the
       trainer's / recipe's requirement, TrivialSkillLineRankLow, (low + high) / 2, TrivialSkillLineRankHigh)"""
+    # items: fill what the older tables miss from the newest client's ItemSparse (never overwrites a known value)
+    items, iprice, filled = db.setdefault("item", {}), db.setdefault("iprice", {}), 0
+    for i, sp_ in (db.pop("isparse", None) or {}).items():
+        row = items.get(i) if i in items else items.get(int(i)) if str(i).isdigit() else None
+        key = i if i in items else int(i) if str(i).isdigit() and int(i) in items else i
+        if row is None:
+            if not sp_[0]:
+                continue
+            row = items[key] = [None] * 14
+        while len(row) < 14:
+            row.append(None)
+        changed = False
+        for slot, v in zip((0, 1, 2, 3, 8, 9, 10), sp_[:7]):
+            if row[slot] is None and v not in (None, ""):
+                row[slot], changed = v, True
+        filled += changed
+        if (sp_[7] or sp_[8]) and key not in iprice and str(key) not in iprice:
+            iprice[key] = [sp_[7] or 0, sp_[8] or 0]
     gone = {str(k) for k in (db.get("slagone") or {})}
     sla, smake = db.get("sla") or {}, db.get("smake") or {}
+    # an old recipe Forever replaced with its own (same name, same profession; the old one can't be learned any more,
+    # AcquireMethod 3) - e.g. the classic Basic Campfire 818 -> Forever's Basic Campfire 1229737 (makes a Campfire Kit)
+    spells = db.get("spell") or {}
+    sname = lambda k: ((spells.get(str(k)) or spells.get(k) or {}) if isinstance(spells, dict) else {}).get("n")
+    live = {}
+    for k, rows in sla.items():
+        r = (rows or [[None] * 5])[0]
+        if isinstance(r, list) and len(r) > 4 and r[4] != 3 and sname(k):
+            live.setdefault((r[0], sname(k)), k)
+    slaold = {}
+    for k, rows in list(sla.items()):
+        r = (rows or [[None] * 5])[0]
+        if isinstance(r, list) and len(r) > 4 and r[4] == 3 and (r[0], sname(k)) in live and str(live[(r[0], sname(k))]) != str(k):
+            slaold[k] = int(live[(r[0], sname(k))])
+            gone.add(str(k))
+    db["slaold"] = slaold
     for k in list(sla):
         if str(k) in gone:
             del sla[k]
@@ -1201,6 +1235,12 @@ def profession_spells(db):
         for sp, row in ((tr.get("s") or {}).items() if isinstance(tr, dict) else ()):
             if isinstance(row, list) and len(row) > 2 and row[2]:
                 learn[str(sp)] = max(learn.get(str(sp), 0), row[2])
+    for i, effs in (db.get("ieff") or {}).items():  # a recipe / blueprint teaches its spell (trigger 6): its skill rank
+        row = items.get(i) if i in items else items.get(int(i)) if str(i).isdigit() else None
+        rank = row[10] if isinstance(row, list) and len(row) > 10 else None
+        for e in effs or []:
+            if isinstance(e, list) and len(e) > 1 and e[1] == 6 and e[0] and rank:
+                learn[str(e[0])] = max(learn.get(str(e[0]), 0), rank)
     ts = db.get("tspell") or {}
     for sp, v in ts.items():                       # a trainer spell teaches another: the learned one needs the rank too
         if isinstance(v, dict) and v.get("learn") and str(sp) in learn:
@@ -1221,7 +1261,25 @@ def profession_spells(db):
             break
     db["skt"] = skt
     db["smake"] = smake
-    return len(gone), named, len(skt)
+    # sfitem[focus] = items that put one down: an item whose use spell places objects (sobj) and is named like the
+    # focus ("Iron Oven"), or a campfire kit (the spell "allows cooking") for the Cooking Fire focus (4)
+    sobj, sf, sfitem = db.get("sobj") or {}, db.get("sfocus") or {}, {}
+    byname = {v: k for k, v in sf.items()}
+    for i, effs in (db.get("ieff") or {}).items():
+        row = items.get(i) if i in items else items.get(int(i)) if str(i).isdigit() else None
+        for e in effs or []:
+            if not (isinstance(e, list) and e and e[0] and e[1] == 0 and (str(e[0]) in sobj or e[0] in sobj)):
+                continue
+            desc = ((spells.get(str(e[0])) or spells.get(e[0]) or {}) if isinstance(spells, dict) else {}).get("d") or ""
+            f = byname.get(row[0]) if isinstance(row, list) and row else None
+            if f is None and "allows cooking" in desc.lower():
+                f = 4
+            if f is not None:
+                lst = sfitem.setdefault(str(f), [])
+                if int(i) not in lst:
+                    lst.append(int(i))
+    db["sfitem"] = sfitem
+    return len(gone), named, len(skt), filled, len(slaold), sum(len(v) for v in sfitem.values())
 
 
 def flight_times(db, recorded):
@@ -1414,8 +1472,9 @@ def more_tables(db, agg, recs=()):
         if q in replaced:
             db["start"][it] = replaced[q]
     db["qreplaced"] = replaced
-    gone, named, nskt = profession_spells(db)
-    print("professions: %d recipes the client removed, %d made items found by name, %d skill thresholds" % (gone, named, nskt))
+    gone, named, nskt, ifill, old, nsfi = profession_spells(db)
+    print("professions: %d recipes the client removed (%d old ones Forever replaced), %d made items found by name, %d skill "
+          "thresholds, %d items completed from ItemSparse, %d items that put down a crafting spot" % (gone, old, named, nskt, ifill, nsfi))
     # tspell[spell].item = the item a recipe makes (smake: the client's CREATE_ITEM effects)
     smake = db.get("smake") or {}
     made = 0

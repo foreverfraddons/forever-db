@@ -49,7 +49,10 @@
     "golock",
     "avend",
     "skt",
-    "sla"
+    "sla",
+    "sfitem",
+    "slaold",
+    "sobj"
   ],
   "prune": false
 }

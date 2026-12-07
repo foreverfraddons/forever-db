@@ -237,6 +237,67 @@ def main():
         sp, it = num(r.get("SpellID")), num(r.get("EffectItemType"))
         if sp and it and it > 0 and num(r.get("Effect")) == 24 and sp not in smake:
             smake[sp] = it
+    # objects a spell puts down (camp features, campfires, ovens ...): SpellEffect 50 TRANS_DOOR / 76 SUMMON_OBJECT_WILD /
+    # 104-107 summon object slot, MiscValue_0 = gameobject entry -> sobj[spell] = [object, ...]
+    sobj, values = {}, {}
+    for r in T("SpellEffect"):
+        sp, ef = num(r.get("SpellID")), num(r.get("Effect"))
+        if not sp or num(r.get("DifficultyID")):
+            continue
+        bp = r.get("EffectBasePointsF") or r.get("EffectBasePoints")
+        try:
+            values[(sp, (num(r.get("EffectIndex")) or 0) + 1)] = float(bp) if bp not in (None, "") else 0.0
+        except ValueError:
+            pass
+        if ef in (50, 76, 104, 105, 106, 107) and num(r.get("EffectMiscValue_0")):
+            lst = sobj.setdefault(sp, [])
+            if num(r["EffectMiscValue_0"]) not in lst:
+                lst.append(num(r["EffectMiscValue_0"]))
+
+    # descriptions: fill in $s1 / $m1 (an effect's value), $d (duration) and $12345s1 (another spell's value), the way
+    # the game's tooltip does - e.g. "the placement of up to $s1 additional camp features" -> "up to 3 ..."
+    def dur_text(ms):
+        if not ms or ms < 0:
+            return None
+        s_ = ms // 1000
+        if s_ >= 3600 and s_ % 3600 == 0:
+            return "%d hour%s" % (s_ // 3600, "" if s_ == 3600 else "s")
+        if s_ >= 60 and s_ % 60 == 0:
+            return "%d min" % (s_ // 60)
+        return "%d sec" % s_
+
+    def fill(text, sid):
+        def val(m):
+            other, kind, idx = m.group(1), m.group(2), m.group(3)
+            src = int(other) if other else sid
+            if kind == "d":
+                t = dur_text((spell.get(src) or {}).get("dur"))
+                return t if t else m.group(0)
+            v = values.get((src, int(idx or 1)))
+            if v is None:
+                return m.group(0)
+            v = abs(v)
+            return str(int(v)) if v == int(v) else ("%.1f" % v).rstrip("0").rstrip(".")
+        return re.sub(r"\$(\d+)?([smd])(\d)?(?![a-zA-Z])", val, text)
+    filled = 0
+    for sid, e in spell.items():
+        for k in ("d", "ad"):
+            if e.get(k) and "$" in e[k]:
+                t = fill(e[k], sid)
+                if t != e[k]:
+                    e[k] = t
+                    filled += 1
+
+    # items from the newest client (ItemSparse): fills what older tables miss - Forever's new items (campfire kits,
+    # blueprints, camp gear) had no quality, level, required skill or price
+    isparse = {}
+    for r in T("ItemSparse"):
+        i = num(r.get("ID"))
+        if i:
+            isparse[i] = [r.get("Display_lang") or None, num(r.get("OverallQualityID")), num(r.get("RequiredLevel")),
+                          num(r.get("ItemLevel")), num(r.get("AllowableClass")), num(r.get("RequiredSkill")),
+                          num(r.get("RequiredSkillRank")), num(r.get("BuyPrice")), num(r.get("SellPrice"))]
+
     # locks: the lockpicking skill a lock asks for (Type 2 = lock type, Index 1 = Lockpicking)
     lockpick = {}
     for r in T("Lock"):
@@ -252,13 +313,15 @@ def main():
         if f_ and t_ and c is not None:
             tcost["%d>%d" % (f_, t_)] = c
     print("spells: %d of %d wanted, talents %d in %d tabs, item sets %d (%d with bonuses), spell focuses %d, "
-          "spells that make an item %d, lockpicking locks %d, flight costs %d, skill line spells %d (%d removed from the client)"
+          "spells that make an item %d, lockpicking locks %d, flight costs %d, skill line spells %d (%d removed from the client), "
+          "descriptions filled in %d, spells that place objects %d, items from ItemSparse %d"
           % (len(spell), len(want), len(talent), len(ttab), len(iset), sum(1 for v in iset.values() if v.get("bonus")), len(sfocus),
-             len(smake), len(lockpick), len(tcost), len(sla_out), len(sla_gone)))
+             len(smake), len(lockpick), len(tcost), len(sla_out), len(sla_gone), filled, len(sobj), len(isparse)))
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus,
                    "smake": smake, "lockpick": lockpick, "tcost": tcost, "sla": sla_out,
-                   "slagone": {str(x): 1 for x in sla_gone}, "sbuild": {"build": a.build}}, f,
+                   "slagone": {str(x): 1 for x in sla_gone}, "sbuild": {"build": a.build},
+                   "sobj": sobj, "isparse": isparse}, f,
                   separators=(",", ":"), ensure_ascii=False)
 
 

@@ -1,4 +1,8 @@
-ID,SpellID,EffectIndex,Effect,EffectItemType
-1,3275,0,24,1251
-2,686,0,2,0
-3,2550,0,24,0
+ID,DifficultyID,SpellID,EffectIndex,Effect,EffectItemType,EffectBasePointsF,EffectMiscValue_0
+1,0,3275,0,24,1251,0,0
+2,0,686,0,2,0,0,0
+3,0,2550,0,24,0,0,0
+4,0,1307227,0,50,0,3,529161
+5,0,1307227,2,76,0,0,573022
+6,0,1229737,0,24,279981,0,0
+7,1,1307227,0,50,0,9,999

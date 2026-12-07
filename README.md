@@ -160,6 +160,9 @@ Tables:
 | `skt` | `{spell: [skill line, learnable at, yellow at, green at, grey at]}` profession skill thresholds (when a recipe turns yellow / green / grey) from the newest Forever client's SkillLineAbility; "learnable at" = the trainer's requirement when known |
 | `smake` | `{spell: item}` what a spell makes: CREATE_ITEM from the client / server spells, else the one item with exactly the spell's name (Forever's new recipes) |
 | `sla` | `{spell: [[skill line, min rank, yellow, grey, acquire method, class mask, skill-ups, supersedes], ...]}` from the newest Forever client on wago.tools; recipes the client removed (e.g. the old Alchemy healing potions - First Aid makes them on Forever) are left out |
+| `slaold` | `{old spell: Forever's spell}` old recipes Forever replaced with its own of the same name (the old one can't be learned, AcquireMethod 3) - e.g. Basic Campfire 818 → 1229737; the old one is left out of `sla` / `skt` / `smake` |
+| `sobj` | `{spell: [gameobject, ...]}` objects a spell puts down (campfires, camp features, ovens ...), from the client's SpellEffect (Full) |
+| `sfitem` | `{spell focus: [item, ...]}` items that put down a crafting spot: Campfire Kits → Cooking Fire (4), Iron Oven → Iron Oven (2257) |
 | `toy` | `{item: 1}` the client's toy list (Toy.db2), when the client has one |
 | `bpet` | `{species: [creature, summon spell, icon, pet type, flags, source type]}` battle pet species (BattlePetSpecies.db2) - [1] is the companion's creature, not an item; `bpitem = {species: {item, ...}}` the items that teach it (an item whose use spell is the summon spell) |
 | `qreplaced` | `{old quest: new quest}` older versions the game replaced (no quest details while a quest with the same title has them, and never met in game): left out of `quest` / `qg` / `qe` / `qtext` / `qrw` / `qwk`, `start` points to the new one |
