@@ -41,7 +41,12 @@
     "sfobj",
     "gofocus",
     "petstats",
-    "iprice"
+    "iprice",
+    "smake",
+    "tcost",
+    "lockpick",
+    "golock",
+    "avend"
   ],
   "prune": false
 }

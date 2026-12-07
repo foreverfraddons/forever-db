@@ -959,7 +959,12 @@ def build(base, agg):
         db["obj"][oid] = [e[0]]
     for it, e in agg["item"].items():
         b = db["item"].get(it)
-        db["item"][it] = [e[0], e[1] if e[1] is not None else (b[1] if b else None), b[2] if b else None]
+        # what we saw in game wins name and quality; every other field (level, class, slot ...) stays
+        row = list(b) if b else [None, None, None]
+        row[0] = e[0]
+        if e[1] is not None:
+            row[1] = e[1]
+        db["item"][it] = row
     # loot: Drop Tables first (other players' counts), then our own recordings on top
     field = {"c": "drop", "o": "odrop", "i": "idrop"}
     for key, e in agg.get("dtloot", {}).items():
@@ -1297,8 +1302,52 @@ def more_tables(db, agg, recs=()):
         if q in replaced:
             db["start"][it] = replaced[q]
     db["qreplaced"] = replaced
-    print("more tables: ptrn %d, fvend %d, mside %d, ftime %d, bpitem %d, quests replaced %d"
-          % (len(ptrn), len(fvend), len(mside), len(ftime), len(bpitem), len(replaced)))
+    # tspell[spell].item = the item a recipe makes (smake: the client's CREATE_ITEM effects)
+    smake = db.get("smake") or {}
+    made = 0
+    for sid, v in ts.items():
+        if isinstance(v, dict):
+            it = smake.get(v.get("learn")) or smake.get(str(v.get("learn"))) or smake.get(sid) or smake.get(str(sid))
+            if it:
+                v["item"] = it
+                made += 1
+    # oskill[object] = lockpicking skill a chest needs: chest lock (golock) -> Lock.db2 (lockpick); opened in game wins
+    lp, osk = db.get("lockpick") or {}, {}
+    for oid, lock in (db.get("golock") or {}).items():
+        sk = lp.get(lock) if lock in lp else lp.get(str(lock))
+        if sk is not None:
+            osk[oid] = sk
+    for oid, v in (db.get("oskill") or {}).items():
+        osk[oid] = v
+    db["oskill"] = osk
+    # spf.TaxiPaths[n].cost = copper (TaxiPath.db2)
+    tc, costs = db.get("tcost") or {}, 0
+    for p_ in ((db.get("spf") or {}).get("TaxiPaths") or {}).values():
+        if isinstance(p_, dict) and p_.get("from") and p_.get("to"):
+            c = tc.get("%s>%s" % (p_["from"], p_["to"]))
+            if c is not None:
+                p_["cost"] = c
+                costs += 1
+    # avend[npc] = "a" / "b" / "ab": sells arrows / bullets (every vendor, not capped like vend)
+    item, avend = db.get("item") or {}, {}
+    def ammo(i):
+        r = item.get(i) if i in item else item.get(int(i)) if str(i).isdigit() else None
+        if isinstance(r, list) and len(r) > 5 and r[4] == 6:
+            return {2: "a", 3: "b"}.get(r[5])
+    for npc, lst in (db.get("vend") or {}).items():
+        for i in lst or []:
+            letter = ammo(i[0] if isinstance(i, list) else i)
+            if letter and letter not in avend.get(npc, ""):
+                avend[npc] = "".join(sorted(avend.get(npc, "") + letter))
+    for npc, rows in (db.get("vendx") or {}).items():
+        for i in rows or {}:
+            letter = ammo(i)
+            if letter and letter not in avend.get(npc, ""):
+                avend[npc] = "".join(sorted(avend.get(npc, "") + letter))
+    db["avend"] = avend
+    print("more tables: ptrn %d, fvend %d, mside %d, ftime %d, bpitem %d, quests replaced %d, recipes with their item %d, "
+          "lockpicking chests %d, flight costs %d, ammo vendors %d"
+          % (len(ptrn), len(fvend), len(mside), len(ftime), len(bpitem), len(replaced), made, len(osk), costs, len(avend)))
 
 
 def drop_test_npcs(db, recorded, force=()):

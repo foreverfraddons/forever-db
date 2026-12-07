@@ -314,7 +314,17 @@ def main():
     check("spells: reagents and the spell focus a transmute needs", sp["spell"]["17007"]["reag"] == {"7076": 1} and sp["spell"]["17007"]["focus"] == 883)
     check("talents and item set bonuses", sp["talent"]["1003"] == {"tab": 301, "tier": 0, "col": 1, "ranks": [1120]}
           and sp["iset"]["203"]["bonus"] == [[3, 23046]] and sp["ttab"]["301"]["n"] == "Affliction")
+    check("what a spell makes, lockpicking per lock, flight costs (client)", sp["smake"] == {"3275": 1251}
+          and sp["lockpick"] == {"5": 70, "7": 175} and sp["tcost"] == {"2>4": 120, "4>2": 120})
     fb = json.load(open(os.path.join(tmp, "base.json")))
+    # requests 13-17 (Ineed): recipe items, chest lockpicking, flight costs, ammo vendors, full item rows, vendor prices
+    fb["smake"], fb["lockpick"], fb["tcost"] = sp["smake"], sp["lockpick"], sp["tcost"]
+    fb["golock"] = {"178244": 7, "300": 6}
+    fb["tspell"] = dict(fb.get("tspell") or {}, **{"3279": {"n": "First Aid", "learn": 3275}})
+    fb["spf"] = {"TaxiPaths": {"1": {"from": 2, "to": 4, "seconds": 78}, "2": {"from": 9, "to": 10}}}
+    fb["item"] = dict(fb.get("item") or {}, **{"2512": ["Rough Arrow", 1, 1, 5, 6, 2, 24], "2516": ["Light Shot", 1, 1, 5, 6, 3, 24]})
+    fb["vend"] = dict(fb.get("vend") or {}, **{"1000": [2512, 2516], "1001": [2512]})
+    fb["iprice"] = {"2512": [10, 0], "2516": [10, 0], "99999": [5, 1]}
     fb["sfocus"] = {"883": "Moonwell"}
     fb["gofocus"] = {"177272": 883}
     fb["obj"] = dict(fb.get("obj") or {}, **{"177272": ["Moonwell"], "400010": ["Moonwell"], "176184": ["Corrupt Jaedenar Moonwell"]})
@@ -323,8 +333,20 @@ def main():
     json.dump(fb, open(os.path.join(tmp, "base_f.json"), "w"))
     ffx = os.path.join(tmp, "fx.json"); json.dump({"nyi": [3134], "dropnpc": [17078]}, open(ffx, "w"))
     fcol = os.path.join(tmp, "fcol"); os.makedirs(fcol)
+    open(os.path.join(fcol, "rec-x.lua"), "w").write('CommandCenterCollect = {["item"] = {[2512] = {"Rough Arrow", 1}}}\n')
     run("tools/build.py", "--base", os.path.join(tmp, "base_f.json"), "--collected", fcol, "--fixes", ffx, "--out", os.path.join(tmp, "f.json"))
     fd = json.load(open(os.path.join(tmp, "f.json")))
+    check("request 14: a recipe trainers teach knows the item it makes", fd["tspell"]["3279"].get("item") == 1251)
+    check("request 16: lockpicking a chest needs (golock -> Lock), other locks left out", fd["oskill"] == {"178244": 175})
+    check("request 15: flight cost on every TaxiPath the client prices", fd["spf"]["TaxiPaths"]["1"]["cost"] == 120
+          and "cost" not in fd["spf"]["TaxiPaths"]["2"])
+    check("request 17: an item seen in game keeps class / sub class; ammo vendors", fd["item"]["2512"][4:6] == [6, 2]
+          and fd["avend"] == {"1000": "ab", "1001": "a"})
+    fdir = os.path.join(tmp, "fslice"); os.makedirs(fdir); shutil.copy(os.path.join(HERE, "..", "slices", "forever.toc"), os.path.join(fdir, "ForeverDB.toc"))
+    run("tools/slice.py", os.path.join(HERE, "..", "slices", "forever.json"), os.path.join(tmp, "f.json"), fdir)
+    lua_txt = "".join(open(os.path.join(fdir, f)).read() for f in os.listdir(fdir) if f.endswith(".lua"))
+    check("request 13: vendor prices in the base addon, only for items vendors sell",
+          "iprice" in lua_txt and "[2512]={10,0}" in lua_txt and "[99999]=" not in lua_txt)
     check("moonwells for transmutes: the focus' objects, Forever's own moonwell too, not the corrupted one",
           fd["sfobj"] == {"883": [177272, 400010]})
     check("fixes.json: hand-checked never-in-game items and a joke vendor are left out",

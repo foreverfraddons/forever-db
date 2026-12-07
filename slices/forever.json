@@ -92,7 +92,9 @@
     "iset",
     "sfocus",
     "sfobj",
-    "petstats"
+    "petstats",
+    "iprice",
+    "avend"
   ],
   "prune": false,
   "max_rows": {
@@ -101,5 +103,12 @@
     "idrop": 30,
     "vend": 30,
     "rew": 20
+  },
+  "only_items_of": {
+    "iprice": [
+      "vend",
+      "vendx",
+      "vp"
+    ]
   }
 }

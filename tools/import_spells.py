@@ -12,6 +12,9 @@ from the game.
   ttab[id]   = {n = name, cls = class mask, pet = pet talent mask, order, icon}
   iset[id]   = {n = name, items = {item, ...}, bonus = {{pieces, spell}, ...}, skill, skillRank}
   sfocus[id] = name of a spell focus ("Moonwell", "Anvil", "Forge" ...)
+  smake[spell] = the item the spell makes (SpellEffect CREATE_ITEM)
+  lockpick[lock] = lockpicking skill the lock needs (Lock.db2)
+  tcost["from>to"] = flight cost in copper (TaxiPath.db2, node ids as in taxi / spf.TaxiNodes)
 
 Which spells: every spell the client names (SpellName), so also Forever's spells learned from books / runes; first of all
 every spell in SkillLineAbility (class, race, profession, pet), the talents' ranks, the item sets'
@@ -217,10 +220,33 @@ def main():
             e["focus"] = num(q["RequiresSpellFocus"])
         if e:
             spell[s] = e
-    print("spells: %d of %d wanted, talents %d in %d tabs, item sets %d (%d with bonuses), spell focuses %d"
-          % (len(spell), len(want), len(talent), len(ttab), len(iset), sum(1 for v in iset.values() if v.get("bonus")), len(sfocus)))
+    # what a spell makes: SpellEffect CREATE_ITEM (24) -> smake[spell] = item (recipes, conjures, enchanting rods ...)
+    smake = {}
+    for r in T("SpellEffect"):
+        sp, it = num(r.get("SpellID")), num(r.get("EffectItemType"))
+        if sp and it and it > 0 and num(r.get("Effect")) == 24 and sp not in smake:
+            smake[sp] = it
+    # locks: the lockpicking skill a lock asks for (Type 2 = lock type, Index 1 = Lockpicking)
+    lockpick = {}
+    for r in T("Lock"):
+        i = num(r.get("ID"))
+        for ty, ix, sk in zip(cols(r, "Type"), cols(r, "Index"), cols(r, "Skill")):
+            if i and num(ty) == 2 and num(ix) == 1:
+                lockpick[i] = num(sk) or 0
+                break
+    # flight costs: TaxiPath -> tcost["from>to"] = copper
+    tcost = {}
+    for r in T("TaxiPath"):
+        f_, t_, c = num(r.get("FromTaxiNode")), num(r.get("ToTaxiNode")), num(r.get("Cost"))
+        if f_ and t_ and c is not None:
+            tcost["%d>%d" % (f_, t_)] = c
+    print("spells: %d of %d wanted, talents %d in %d tabs, item sets %d (%d with bonuses), spell focuses %d, "
+          "spells that make an item %d, lockpicking locks %d, flight costs %d"
+          % (len(spell), len(want), len(talent), len(ttab), len(iset), sum(1 for v in iset.values() if v.get("bonus")), len(sfocus),
+             len(smake), len(lockpick), len(tcost)))
     with open(a.out, "w", encoding="utf-8") as f:
-        json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus}, f,
+        json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus,
+                   "smake": smake, "lockpick": lockpick, "tcost": tcost}, f,
                   separators=(",", ":"), ensure_ascii=False)
 
 

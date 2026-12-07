@@ -68,7 +68,7 @@ def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
     out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "qrw",
                            "qtext", "qgreet",
-                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice"]}
+                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock"]}
 
     # --- creatures
     ct = T["creature_template"]
@@ -126,6 +126,8 @@ def build(tables):
         out["obj"][r[g_entry]] = [r[g_name]]
         if g_type is not None and r[g_type] == 8 and gt.col("data0") is not None and r[gt.col("data0")]:
             out["gofocus"][r[g_entry]] = r[gt.col("data0")]          # a spell focus (moonwell, anvil, forge ...)
+        if g_type is not None and r[g_type] == 3 and gt.col("data0") is not None and r[gt.col("data0")]:
+            out["golock"][r[g_entry]] = r[gt.col("data0")]          # a chest's lock (Lock.db2: what opening it needs)
         if g_type is not None and r[g_type] in (3, 25) and g_d1 is not None and r[g_d1]:   # chest / fishing hole
             obj_loot[r[g_entry]] = r[g_d1]
 
