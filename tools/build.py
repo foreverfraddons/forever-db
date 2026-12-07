@@ -1625,6 +1625,12 @@ def more_tables(db, agg, recs=()):
         if q in replaced:
             db["start"][it] = replaced[q]
     db["qreplaced"] = replaced
+    # quests the newest client doesn't know (QuestV2): kept, but listed - most are Classic quests Forever removed
+    qc = db.pop("qclient", None) or {}
+    if qc:
+        known = {str(k) for k in qc}
+        db["qnoclient"] = {q: 1 for q in (db.get("quest") or {}) if str(q) not in known}
+        print("quests the client doesn't know: %d of %d" % (len(db["qnoclient"]), len(db.get("quest") or {})))
     gone, named, nskt, ifill, old, nsfi = profession_spells(db)
     nr, rp = reputation_prices(db, db.pop("_fixes", None))
     print("reputation: %d vendors / trainers give a discount, %d items with their discounted prices" % (nr, rp))

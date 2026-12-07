@@ -112,7 +112,8 @@
     "dloot",
     "dis",
     "drule",
-    "deskill"
+    "deskill",
+    "qnoclient"
   ],
   "prune": false,
   "max_rows": {

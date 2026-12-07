@@ -321,6 +321,38 @@ def main():
                      num(r.get("MaxLevel")), num(r.get("ID")), num(r.get("SkillRequired")) or 0]
                     for r in T("ItemDisenchantLoot") if num(r.get("ID"))], key=lambda x: (x[0] or 0, x[2] or 0, x[3] or 0))
 
+    # the newest client's item and quest data, so it replaces the Classic Era server databases field by field
+    # (merge.py: this source wins every field it has; recordings still win in build.py):
+    #   item[id]  = [name, quality, req level, ilvl, class, sub class, slot, icon, classes, skill, skill rank, races,
+    #                min faction, min standing]  (ItemSparse + Item)
+    #   iprice[id] = [buy, sell]   iinfo[id] = [bonding, stack, max count, bag slots, speed ms, item set, lock,
+    #                starts quest, bag family, PvP rank, description, material, inventory time limit]
+    #   qclient[quest] = 1 for every quest the client knows (QuestV2); creature rows for the few it has (Creature)
+    icls = {num(r.get("ID")): r for r in T("Item") if num(r.get("ID"))}
+    item_rows, iprice_c, iinfo = {}, {}, {}
+    for r in T("ItemSparse"):
+        i = num(r.get("ID"))
+        if not i:
+            continue
+        c = icls.get(i) or {}
+        race = num(r.get("AllowableRace_0"))
+        item_rows[i] = [r.get("Display_lang") or None, num(r.get("OverallQualityID")), num(r.get("RequiredLevel")),
+                        num(r.get("ItemLevel")), num(c.get("ClassID")), num(c.get("SubclassID")), num(r.get("InventoryType")),
+                        num(c.get("IconFileDataID")), num(r.get("AllowableClass")), num(r.get("RequiredSkill")) or None,
+                        num(r.get("RequiredSkillRank")) or None, race if race not in (None, -1, 0) else None,
+                        num(r.get("MinFactionID")) or None, num(r.get("MinReputation")) if num(r.get("MinFactionID")) else None]
+        if num(r.get("BuyPrice")) or num(r.get("SellPrice")):
+            iprice_c[i] = [num(r.get("BuyPrice")) or 0, num(r.get("SellPrice")) or 0]
+        iinfo[i] = [num(r.get("Bonding")), num(r.get("Stackable")), num(r.get("MaxCount")), num(r.get("ContainerSlots")),
+                    num(r.get("ItemDelay")), num(r.get("ItemSet")) or None, num(r.get("LockID")) or None,
+                    num(r.get("StartQuestID")) or None, num(r.get("BagFamily")) or None, num(r.get("RequiredPVPRank")) or None,
+                    r.get("Description_lang") or None, num(r.get("Material")), num(r.get("DurationInInventory")) or None]
+    qclient = {num(r.get("ID")): 1 for r in T("QuestV2") if num(r.get("ID"))}
+    npc_rows = {}
+    for r in T("Creature"):
+        if num(r.get("ID")) and r.get("Name_lang"):
+            npc_rows[num(r["ID"])] = [r["Name_lang"], r.get("Title_lang") or None, None, None, num(r.get("Classification"))]
+
     # locks: the lockpicking skill a lock asks for (Type 2 = lock type, Index 1 = Lockpicking)
     lockpick = {}
     for r in T("Lock"):
@@ -345,7 +377,8 @@ def main():
                    "smake": smake, "lockpick": lockpick, "tcost": tcost, "sla": sla_out,
                    "slagone": {str(x): 1 for x in sla_gone}, "sbuild": {"build": a.build},
                    "sobj": sobj, "isparse": isparse, "rfac": rfac, "ftrep": ftrep, "rfaci": rfaci,
-                   "drule": {"rules": drule}}, f,
+                   "drule": {"rules": drule}, "item": item_rows, "iprice": iprice_c, "iinfo": iinfo, "qclient": qclient,
+                   "npc": npc_rows}, f,
                   separators=(",", ":"), ensure_ascii=False)
 
 

@@ -50,7 +50,8 @@ PASS = ["qx", "nfac", "dng", "ind",    # single-source detail tables: first sour
         "iflight",
         "slagone", "sbuild", "sobj", "isparse",
         "nftmpl", "rfac", "ftrep", "rfaci", "qrepb", "krep",
-        "idis", "dloot", "drule"]   # disenchanting (server loot, client rules)
+        "idis", "dloot", "drule",   # disenchanting (server loot, client rules)
+        "iinfo", "qclient"]         # newest client: item details, quests it knows
 FIELDS = {"npc": ["name", "sub", "minLv", "maxLv", "rank"], "obj": ["name"],
           "item": ["name", "quality", "reqLevel", "ilvl", "class", "subclass", "slot", "icon", "classes", "skill",
                    "skillRank", "races", "minFaction", "minRep"],

@@ -172,6 +172,8 @@ Tables:
 | `dis` | `{item: {n = times disenchanted, r = [[result, chance x10000, average amount x100], ...]}}` disenchanting seen in game (DBCollector, combed) - use before `dloot` |
 | `drule` | `{n: [class, sub class, quality, min ilvl, max ilvl, loot id, skill]}` the client's disenchant rules |
 | `deskill` | `{up to item level: enchanting skill}` skill needed to disenchant (Classic Era rule) |
+| `iinfo` | `{item: [bonding, stack size, max count, bag slots, weapon speed ms, item set, lock, starts quest, bag family, PvP rank, description, material, time limit]}` from the newest Forever client's ItemSparse (Full) |
+| `qnoclient` | `{quest: 1}` quests in the database the newest Forever client doesn't know (QuestV2) - mostly Classic quests Forever removed; kept, only listed |
 | `rfaci` | `{faction: [side "a" / "h" / "b", parent faction, description]}` (Faction.db2; side = which races have the bar) |
 | `repitem` | `{faction: {standing: [items]}}` items that need a standing with the faction to buy / use (ItemSparse MinFactionID / MinReputation, newest client) - the reputation rewards, recipes included |
 | `repnpc` | `{faction: {"q": [quartermasters: vendors selling its reward items], "d": [vendors / trainers whose prices follow it]}}` |

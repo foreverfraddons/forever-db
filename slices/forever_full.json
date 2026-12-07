@@ -68,7 +68,9 @@
     "dloot",
     "dis",
     "drule",
-    "deskill"
+    "deskill",
+    "qnoclient",
+    "iinfo"
   ],
   "prune": false
 }
