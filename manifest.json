@@ -30,7 +30,7 @@
   "fvend": 347,
   "gevent": 99,
   "gofocus": 2805,
-  "gold": 2041,
+  "gold": 2051,
   "golock": 830,
   "hol": 23,
   "idis": 11708,
@@ -93,7 +93,7 @@
   "rfaci": 75,
   "rprice": 1469,
   "sbuild": 1,
-  "seen": 3224,
+  "seen": 3225,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -107,7 +107,7 @@
   "sobj": 435,
   "spell": 32514,
   "spf": 33,
-  "spm": 5766,
+  "spm": 5767,
   "spw": 15876,
   "spz": 16539,
   "start": 830,
@@ -137,13 +137,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796653867,
-  "kills": 104771,
-  "mobs": 3204,
-  "submissions": 83
+  "built": 1796658525,
+  "kills": 105395,
+  "mobs": 3205,
+  "submissions": 84
  },
  "fixes": 8,
- "hash": "5c7dc3e4879732a9",
+ "hash": "54601f1689b97da9",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -154,7 +154,7 @@
    "forever": true,
    "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
    "name": "questie",
-   "ref": "2195a06",
+   "ref": "83878a6",
    "repo": "Questie/QuestieDB",
    "title": "QuestieDB (WoW Forever)"
   },
@@ -169,7 +169,7 @@
   {
    "licence": "GPL-3.0",
    "name": "cmangos",
-   "ref": "0be6987",
+   "ref": "8f2c469",
    "repo": "cmangos/classic-db",
    "title": "cMaNGOS classic-db"
   },
@@ -216,7 +216,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "915df33",
+   "ref": "8a75526",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
