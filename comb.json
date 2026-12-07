@@ -1,8 +1,36 @@
 {
  "blocked": [],
- "checked": 5,
- "combed": 5,
+ "checked": 6,
+ "combed": 6,
  "log": [
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "10210",
+   "name 'Elegant Mantle of Spirit', the database says 'Elegant Mantle'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "10225",
+   "name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "10248",
+   "name \"Master's Bracers of Nature Protection\", the database says \"Master's Bracers\""
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "15276",
+   "name 'Magus Long Staff of Magic', the database says 'Magus Long Staff'"
+  ],
   [
    "held",
    "u673856c8f840xup6euf",
@@ -68,6 +96,11 @@
   ]
  ],
  "stats": {
+  "u4f815cc1a4b6xhjt8yf": {
+   "held": 4,
+   "ok": 71,
+   "removed": 0
+  },
   "u673856c8f840xup6euf": {
    "held": 3,
    "ok": 117,
@@ -85,7 +118,7 @@
   },
   "u93a104862ccexlvurli": {
    "held": 0,
-   "ok": 70,
+   "ok": 71,
    "removed": 0
   },
   "ua33bbe570418xqmtcxw": {
