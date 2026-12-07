@@ -33,7 +33,7 @@
   "gold": 2041,
   "golock": 830,
   "hol": 23,
-  "idis": 11503,
+  "idis": 11494,
   "idrop": 2750,
   "ieff": 9026,
   "iflight": 2,
@@ -75,7 +75,7 @@
   "qsp": 145,
   "qsrc": 46,
   "qtext": 6041,
-  "quest": 6374,
+  "quest": 6375,
   "qwk": 99,
   "qx": 6106,
   "rare": 2,
@@ -140,7 +140,7 @@
   "submissions": 83
  },
  "fixes": 8,
- "hash": "07a73a3dd3cc8997",
+ "hash": "acbd42a1362b7ed6",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -189,7 +189,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "7ded56f",
+   "ref": "99f0342",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
