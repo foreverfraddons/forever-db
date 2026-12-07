@@ -77,7 +77,7 @@
   "rdisc": 4,
   "repitem": 25,
   "repkill": 15,
-  "repnpc": 37,
+  "repnpc": 38,
   "repquest": 55,
   "resp": 10,
   "rew": 3211,
@@ -134,8 +134,8 @@
   "mobs": 3176,
   "submissions": 79
  },
- "fixes": 7,
- "hash": "f66d4d85ea8d2884",
+ "fixes": 8,
+ "hash": "fe6fd2aaeba044b0",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -200,7 +200,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "339ed55",
+   "ref": "8c89151",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },

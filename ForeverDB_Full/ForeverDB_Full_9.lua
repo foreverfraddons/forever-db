@@ -34778,7 +34778,7 @@ t[2779]={"b",nil,"The High Order are the Skyborne descendants of the Highborne m
 t[2782]={"b",nil,"Exiled for betraying their false prophets, these former members of the Twilight's Hammer seek to forge their own path."}
 t[2787]={"h",nil,"The Earthen Ring is a loose collective of Horde-aligned shamans and druids who seek to maintain and nurture the balance of nature on Azeroth."}
 t[2798]={"h",892,"Loyal to the troll nation, the Darkspear Raiders battle the Theramore Expeditionary Force for control of their ancestral Darkspear Islands."}
-t[2799]={"b",891,"Loyal partisans for their city, the Theramore Expeditionary Force battles the Darkspear Raiders for control of the so-called Darkspear Islands."}
+t[2799]={"a",891,"Loyal partisans for their city, the Theramore Expeditionary Force battles the Darkspear Raiders for control of the so-called Darkspear Islands."}
 t[2800]={"b"}
 t[2801]={"b"}
 t[2802]={"b"}
@@ -34853,6 +34853,7 @@ t[2758]={q={254151}}
 t[2765]={q={255151}}
 t[2787]={q={264078}}
 t[2798]={q={263570}}
+t[2799]={q={263569}}
 t[2827]={q={255897}}
 end)()
 D.repquest = D.repquest or {}
