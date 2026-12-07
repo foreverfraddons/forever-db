@@ -7,7 +7,6 @@ if not L or ForeverDBLocaleAll then W = setmetatable({}, { __index = function() 
 D.loc = D.loc or {}
 if W["esES"] then D.loc["esES"] = D.loc["esES"] or {}; D.loc["esES"]["qtext"] = D.loc["esES"]["qtext"] or {} end
 ;(function() if not W["esES"] then return end local t = D.loc["esES"]["qtext"]
-t[4741]={d="En las zonas septentrionales de Cuna del Invierno, los lechúcicos son todavía más feroces. Debemos seguir allí con nuestras medidas.$B$BDa caza a las lechubestias lunadón de Cuna del Invierno y explora la zona en la que habitan.$B$BEs un terreno muy peligroso, pero sé que podrás enfrentarte al desafío. Vuelve a verme cuando hayas acabado con 13 de esos lechúcicos.",o="Trull Fallarruina de Frondavil quiere que caces 13 lechubestias Lunadón."}
 t[4742]={d="Como verás, el sello sin adornos tiene tres ranuras vacías. En cada ranura hay que encajar una gema que representa el mando del liderazgo. Por último, el Señor Supremo Wyrmthalak, maestro de la ciudadela inferior, debe forjar el sello con las llamas del Vuelo negro.$B$BDebes entender esto, mortal: la probabilidad de que uno de los tres generales de la ciudadela inferior lleve una gema en cualquier momento es escasa. Debes estar muy atento en tu misión. ¡Mantén la determinación!",o="Encuentra las 3 gemas del mando: La gema de Espina Ahumada, la gema de Cumbrerroca y la gema de Hacha de Sangre. Llévaselas, junto con el Sello de Ascensión sin adornos a Vaelan. Los generales, como te dijo Vaelan, son: el maestro de guerra Voone de los Espina Ahumada, el Alto señor Omokk de los Cumbrerroca y el Señor Supremo Vermiothalak de los Hacha de Sangre."}
 t[4743]={d="Pocos dragonantes, que no sean los de la ciudadela superior, tienen la habilidad de forjar el sello con su propio aliento llameante. Wyrmthalak es uno de esos dragonantes pero su voluntad es inquebrantable.$B$BDebes ir a la Ciénaga de Fuego en Marjal Revolcafango. Allí encontrarás a un anciano dragón llamado Brasaliza. Debes romper su voluntad, $N. Rómpela y usa este orbe cuando esté debilitado. Tendrás escasos segundos para controlar su mente y avivar las llamas que forjarán el sello.",o="Viaja a la Ciénaga de Fuego en Marjal Revolcafango. Encuentra al anciano draco Brasaliza y derrótalo sin contemplaciones hasta doblegar su voluntad. Este es el preciso momento en el que debes colocar el Sello de ascensión sin forjar ante la colosal bestia. Debes entonces ser rápido en usar el orbe de energía dracónica sobre su debilitada forma y reclamar el dominio sobre sus facultades mentales. ¡Controla la bestia y dirige las llamas del Vuelo Negro sobre el Sello de ascensión sin forjar!"}
 t[475]={d="Se avecinan problemas en el bosque.$b$bGaerolas Talvethren es el Gran Alcaide de los druidas de la Garra hibernantes en Túmulo de Ban'ethil. Su función como protector de los Adormecidos es preservar su seguridad de modo que no se rompa el pacto que tienen con Ysera. Viaja al este hasta la Aldea Brisa Estelar para hablar con Gaerolas y regresa para informarme de todo. Cuando sepa que mis hermanos duermen apaciblemente, me quedaré más tranquilo.",o="Busca a Gaerolas Talvethren en la Aldea Brisa Estelar."}
@@ -127,7 +126,6 @@ t[505]={d="Soy el nuevo magistrado de Costasur. Mi ilustre predecesor fue asesin
 t[5050]={d="Parece que me equivoqué contigo, $N, y te debo mis disculpas. Mi hermana me envió algunos efectos personales, entre ellos, tiene gracia, las escrituras de la granja de Piedra Mácula. Creo que por ahora no voy a reclamarla.$B$BSi el espíritu de mi hermana sigue atado a la granja y no encuentra descanso, por favor... ¿puedes devolverle esto? Es la mitad de un talismán que ella tenía, su marido tenía la otra mitad.$B$BQuizás si sabe que tengo estas cosas dejará que su alma descanse.",o="Devuelve a Janice Piedra Mácula en las Tierras de la Peste del Oeste su Medio talismán de buena suerte."}
 t[5051]={d="El pobre espíritu sigue mascullando palabras sin sentido:$B$B\"Tengo mucho frío, John. ¡Dame tu talismán y estaremos juntos! Rápido John, antes de que la Peste venga para convertirnos en horribles bestias! No puedo verte John... pero sé que estás cerca. Te siento junto a mí.\"$B$BTal vez si encontraras la segunda mitad del talismán y reunieras las dos partes, dieras con lo que busca el espíritu de Janice Piedra Mácula.",o="Localiza la otra mitad del talismán de la suerte en algún lugar de la Granja de Piedra Mácula, en las Tierras de la Peste del Oeste, y recomponlo. Dale el talismán de la suerte a Janice Piedra Mácula en la Granja de Piedra Mácula, en las Tierras de la Peste del Oeste."}
 t[5052]={d="Además de las espinas, la sangre afectó a <gruñe> otros aspectos de la tierra: piedras teñidas de rojo sangre mezcladas con otros minerales. Los Erizapúas excavan en busca de estos fragmentos y los llevan como totems <gruñe> para que les den fuerza en la batalla y para su magia <gruñe.>$B$BConozco los secretos de esa magia.$B$BLlévale a Quebrantadientes uno de estos fragmentos ensangrentados para demostrarle que entiendes de qué va el asunto. Llévale a Quebrantadientes muchos fragmentos y te bendecirá con la magia de los jabaespines, es decir, ¡la magia de Agamaggan! <gruñe.>",o="Llévale un fragmento ensangrentado a Quebrantadientes en el Campamento Taurajo en Los Baldíos. Reúne más fragmentos ensangrentados si quieres que te bendiga con el poder de Agamaggan."}
-t[5053]={d="This quest will send you mail to your mail box. Just hit complete.",o="Test quest to see if mail is sent to your mailbox. Just hit complete, then go check your mail.$B$BHave a nice day."}
 t[5054]={d="En las nevadas montañas de Cuna del Invierno, al Noroeste, un diestro cazador acecha a su presa... me refiero a Ursius de los osos Dentoesquirla, una bestia ágil e inteligente.$B$BTe envío a enfrentarte con él. Vaga por las escarpadas colinas al noroeste de Vista Eterna. Da con él y cázalo antes de que advierta tus intenciones.$B$BTodo el que ha tenido un encuentro con Ursius se ha visto convertido en presa y a él en cazador. Mantente en guardia.",o="Ventisca Pezumbría de Vista Eterna, en Cuna del Invierno, quiere que mates a Ursius."}
 t[5055]={d="Rápida e inteligente, Brumerán planea silenciosamente por el nevado paisaje del sur de Cuna del Invierno. Pero no dejes que su grácil figura te haga pensar que es inofensiva. Todo el que se encuentra con ella lo paga muy caro, a menudo con su propia vida.$B$BBusca a Brumerán de los venfresco entre las quimeras. Acaba con ella y vuelve a verme.",o="Ventisca Pezumbría de Vista Eterna, en Cuna del Invierno, quiere que mates a Brumerán."}
 t[5056]={d="En la parte norte de Cuna del Invierno, los grandes felinos se reúnen en torno a un lugar conocido como Roca Sable de Hielo. La líder de los felinos responde al nombre de Shy-Rotam. Si derrotaras a la matriarca de los sables de hielo ganarías mucho respeto a ojos de tu compañero $r.$B$BVuelve a esas inhóspitas tierras y, cuando estés allí, recoge carne sagrada de los sables de hielo. Encuentra la Piedra de Shy-Rotam y colócala allí. Cuando pongas la carne de sus prójimos en la piedra, invocarás a Shy-Rotam, estará furiosa.$B$BDebes estar $gpreparado:preparada; para su ira y derrotarla.",o="Ventisca Pezumbría de Vista Eterna, en Cuna del Invierno, quiere que acabes con Shy-Rotam."}
@@ -504,7 +502,6 @@ t[599]={d="¡Voto a bríos! ¿Así que los Bucaneros Velasangre están planeando
 t[6]={d="Garrick Piesuaves es un maleante que lleva semanas acosando a granjeros y mercaderes. Ha sido visto en una choza cerca de los viñedos, cruzando el puente al este de la abadía. Tráeme la cabeza de ese villano y podrás quedarte con su botín.$b$bPero ve con cuidado, $N. Garrick anda con una pandilla de matones. Puede que no te sea fácil llegar hasta él.",o="Mata a Garrick Piesuaves y lleva su cabeza al ayudante Willem a la Abadía de Villanorte."}
 t[60]={d="Hola, $gchico:chica;. ¿Tienes un momento?$B$BMi hermano y yo tenemos un herbolario en Ventormenta. Yo estoy aquí para conseguir velas grandes, por la cera, ya me entiendes. ¿Puedes ayudarme?$B$BPuedes conseguir velas grandes de los kobolds. He oído rumores de que están infestando las minas de Elwynn... La Mina Abisal del sur y la Cantera de Jaspe del este. Puedes empezar la búsqueda en esos lugares.",o="Lleva 8 velas grandes a William Mortero a Villadorada."}
 t[600]={d="Ventura y Cía. está llevando varias operaciones en Tuercespina que priva a los duros trabajadores goblins, como yo, de conseguir un dinero honrado. ¡Por favor, tienes que ayudarme!$B$BVentura y Cía. está excavando cerca de la Mina de Cristal, al norte. No pueden entrar en la Mina debido a los basiliscos, pero consiguen extraer cristales canto de las colinas de alrededor.$B$BCoge los cristales y demuéstrales que no son los amos de la jungla.$B$BY... mmm... ¡tráeme esos cristales como prueba!",o="Lleva 10 cristales canto azules a Loquillo Pinchabujas en la Bahía del Botín."}
-t[6000]={d="$N! I would not have expected to see you in the area were however instructed to hold after you look out.$B$BHighest one time of your training is continued. With the next attendance in Stormwind should you with Gakin clean-look. $B$BIt will expect you.",o="Announces you to Gakin the Darkbinder in the Magic quarter of Stormwind."}
 t[6001]={d="Al este de Auberdine hay muchas cuevas de lechúcicos lunares. La que está más cerca de Auberdine alberga una piedra de lechúcico lunar en su interior. Garraluna, el guardián de la piedra, solo se enfrentará a ti cuando le apliques polvo de luna Cenarion. Garraluna posee una fuerza que debes usar como miembro de la zarpa.$B$BTe has ganado el derecho a usar este polvo de luna Cenarion, $n... ¡Ahora demuéstrame que también te has ganado el derecho a poseer la fuerza física y de corazón que necesitas como druida!",o="Utiliza el polvo de luna Cenarion en la piedra de lechúcico lunar de Auberdine para invocar a Garraluna.  Luego tendrás que enfrentarte a Garraluna y ganar la fuerza física y de corazón que posee. Cuando hayas acabado, vuelve a Darnassus y habla con Mathrengyl Garroso."}
 t[6002]={d="Al oeste de Taurajo en Los Baldíos, justo antes de Mulgore, yace una piedra de lechúcico lunar. Los lechúcicos lunares son criaturas muy especiales no nativas de estas tierras. Garraluna, el guardián de la piedra, se enfrentará a ti cuando le apliques a la piedra polvo de luna Cenarion. Garraluna posee una fuerza que debes usar como miembro de la zarpa.$B$BTe has ganado el derecho a usar este polvo de luna Cenarion, $n... ¡Ahora demuéstrame que también te has ganado el derecho a poseer la fuerza física y de corazón que necesitas como druida!",o="Aplica el polvo de luna Cenarion a la piedra de lechúcico lunar que se encuentra entre Mulgore y Los Baldíos para provocar a Garraluna. Hecho esto, has de enfrentarte a Garraluna para obtener la fuerza física y de corazón que posee. Habla con Turak Runatótem en Cima del Trueno cuando hayas acabado."}
 t[6004]={d="Fui enviada como rastreadora para dañar y calibrar la fuerza de las defensas de la Vega del Amparo. Algunos miembros de la Alianza tenían la sensación de que la pequeña ciudad tenía algo más que importancia histórica. Mi trabajo no consiste en preguntarme cuál pueda ser esa importancia pero no estoy en condiciones de seguir adelante hasta que descanse.$B$BSi lo deseas, pagaría generosamente tu ayuda. Comienza al sur de aquí, en un campamento cercano al pequeño baluarte que han levantado. Si demuestras ser lo suficientemente fuerte, tal vez pueda unir tu ayuda con mi objetivo principal.",o="Mata a 2 médicos Escarlata, 2 cazadores Escarlata, 2 magos Escarlata y 2 caballeros Escarlata antes de regresar con Kirsta Sombraprofunda en las Tierras de la Peste del Oeste."}
@@ -735,11 +732,11 @@ t[6607]={d="No puedo decir que pescar me guste. Y llevo pescando unos 20 o 30 a�
 t[6608]={d="Lumak no puede enseñar nada ya a $n. ¡Lo haces demasiado bien! Busca al Nat Pagle. ¡No te come, es amigo de Lumak! Nat te enseñará a pescar.$B$BEstá en el Marjal Revolcafango, al sur de Humie, Thermornoséqué. Nat seguro está pescando. ¡Ve!",o="Parece que Lumak piensa que ya no puede enseñarte nada más sobre la pesca. Ve a buscar a su amigo, Nat Pagle, un humano pescador que vive en una isla al sur de Theramore (o eso parece que ha dicho)."}
 t[6609]={d="¡Soy un enano, $g niño:niña;! ¡Nací para pescar! ¡Mira, mira! Es como si fuera de piedra.$b$bMe has dejado seco. ¡Te he enseñado todo lo que sé!$b$b¿No lo pillas? En fin, tengo un amigo que puede echarte un cable. Nat Pagle se llama, un buen tipo. Lo encontrarás por las islas que hay al sur de Theramore. Venga, ¡arreando!",o="Ve a Kalimdor, a la ciudad costera de Theramore. Busca una isla hacia el sur. ¡Nat Pagle te espera!"}
 t[661]={d="He visto a Kinelory con mucho peor aspecto después de una noche en la taberna que ahora. No hay duda de que tu protección fue de gran ayuda.$B$BCon los objetos que trajo de la Granja, Phin debería hacerse una idea de lo que está ocurriendo en Arathi. Solo para asegurarnos de que no hay represalias después de vuestra incursión, nos quedaremos aquí un poco más. ¿Te gustaría volver a Costasur y hablar con Phin?",o="Encuentra a Phin Odelic en Costasur."}
-end)()
-;(function() if not W["esES"] then return end local t = D.loc["esES"]["qtext"]
 t[6610]={d="¿Has oído hablar de los almejates? ¡Pues claro que no! Son mi última y exquisita creación culinaria. ¡Ay, $n, solo pensar en un almejate se me hace la boca agua!$B$BPor desgracia, no tengo los ingredientes necesarios para prepararte uno. ¿Qué te parece si hacemos un trato? Tú me consigues las provisiones necesarias para preparar un almejate y yo te enseño los más refinados trucos de la cocina exótica. ¡E incluso puede que te invite a un par de almejates! ¿¿¿Trato hecho???$B$BEsto es lo que necesito:",o="Dirge Hojágil quiere que le consigas lo siguiente: 12 huevos gigantes. Pueden ser huevos de los rocs que deambulan por Tanaris o de cualquier otro pájaro de grandes dimensiones. 10 piezas de carne de almeja sabrosa. ¡Esta la podrás obtener de las almejas, por supuesto! 20 piezas de queso suizo de Alterac. ¡Podrás encontrarlo en cualquier quesería! Consigue todo lo que Dirge necesita y llévaselo."}
 t[6611]={d="¿Cómo quieres que Zamja te enseñe nada? ¡Tienes todo el mojo de cocina de Zamja y aún pides más!$B$BZamja no puede ayudar, tienes que ir a Gadgetzan. Allí hay un goblin, Dirge. Él te ayudará, tragaldabas.$B$BCuando cocines muy bien, vuelve y enséñale a Zamja, ¿eh? Y ahora, vete.",o="Ve a Gadgetzan, en el Desierto de Tanaris, y habla con Dirge Hojágil sobre tus habilidades culinarias."}
 t[6612]={d="Veo que tiés las ideas claras. La pena es que yo no te puedo decir ná.$b$bPero por suerte, conozco a un fulano, un goblin que es el mejor cocinero de tó Kalimdor.$b$bAsí que $g zagal:zagala;, pallá que te tiés que ir, a Kalimdor. Vete pa Gadgetzan y habla con Dirge Hojágil, ese t’echará una mano.",o="Ve a Gadgetzan, en el Desierto de Tanaris, y habla con Dirge Hojágil sobre tus habilidades culinarias."}
+end)()
+;(function() if not W["esES"] then return end local t = D.loc["esES"]["qtext"]
 t[662]={d="O’Breen guió a las naves hasta la cala. Estábamos seguros de que ahí encontraríamos el tesoro. El Heraldo atracó sin novedad pero cuando El Capricho y el Espíritu de Argénteos se acercaban, la marea empezó a bajar. ¡Lo más extraño que haya visto nunca!$b$bbLas dos naves encallaron en algo… una especie de templo que había en el arrecife. Se hundieron a gran velocidad... Fue una tragedia.$b$bNecesitamos recuperar sus cuadernos de bitácora y sus cartas de navegación antes de partir. ¡No podemos permitir que nadie vea esa información!",o="El primer oficial Nizlix quiere que recuperes los cuadernos de bitácora y las cartas de navegación de El capricho y del Espíritu de argénteos."}
 t[6621]={d="$N, otra tribu de Furbolgs, los Corrupto, viven al sureste de Astranaar. No son tantos como los Piel de Cardo pero su ferocidad representa una amenaza futura. Con una demostración de fuerza podemos eliminar la amenaza.$B$BToma este estandarte, ve al pueblo de los Corrupto y colócalo en el montículo de su tótem. Tratarán de destruir el estandarte pero resiste hasta que su jefe, Murgut, aparezca para salvar la reputación de la tribu. Tráeme el tótem que lleva.$B$BReúne a tus aliados, $N. Esta no es tarea para un solo $c.",o="Coloca el estandarte de Karang en el túmulo del tótem corrupto. No permitas que los furbolgs destruyan el estandarte. Derrota al jefe Murgut y lleva el tótem de Murgut a Karang Amakkar en Zoram'gar."}
 t[6622]={d="Buenos días, $gdoctor:doctora;. Se pondrá a prueba tu capacidad para seleccionar pacientes esta tarde. En caso de superar el examen, pasarás a formar parte de las prestigiosas filas del Dispensario de la Horda.$B$B¡Presta atención! En primer lugar hay que ocuparse de los heridos graves. Después de los graves vienen los malheridos. En último lugar hay que ocuparse de los heridos leves. Debes salvar a 15 pacientes para superar este examen. Suspenderás si mueren 6 de tus pacientes en la selección.$B$BSe te facilitarán vendas identificativas.$B$BQue tengas suerte, $gdoctor:doctora.",o="Salva a pacientes asignando vendas identificativas para atender sus heridas por orden de gravedad. Debes salvar a 15 pacientes antes de que 6 mueran a consecuencia de sus heridas. ¡Ten presente el orden de prioridad! Los soldados gravemente heridos mueren antes que los soldados con graves heridas. Los soldados malheridos son los que más tardan en morir y solo hay que salvarlos DESPUÉS de identificar y atender a los soldados gravemente heridos y a los soldados con graves heridas."}
@@ -1196,7 +1193,6 @@ t[79976]={o="Quienquiera que estuviese aquí acaba de irse."}
 t[79980]={o="Descubre lo que te aguarda."}
 t[8]={d="¡Eh, colega! ¿Le harías un favor a un joven hombre que ha combatido a más zombis y arañas de los que puede contar?$B$BTengo una carta que tiene que llegar a Rémol... Es para una tabernera llamada Renee no sé qué. No creo que importe cómo se apellida, la verdad.$B$BPero el sitio es muy acogedor y está lleno de víctimas de la Plaga que intentan abrirse paso en el mundo. Es el sitio ideal para descansar... si es que necesitas hacerlo. Anímate... si vas, te pagaré bien.",o="Lleva la carta indefinida a Claros de Tirisfal y entrégasela a la tabernera Renee."}
 t[80]={d="Estuve vigilando a ese asqueroso de Stalvan durante mucho tiempo. Si está página fue escrita por la misma mano... tenemos una prueba de su culpabilidad más allá de una duda razonable.$B$BEl secretario Daltry, a lo largo de sus años en el registro, se ha convertido en un experto calígrafo. Muéstrale esta página y pídele que compruebe si la caligrafía coincide con la de la firma del registro.",o="Enseña la página del diario manchada de sangre al dependiente Daltry."}
-t[8001]={d="I am Corpus and you are a wretched speciman, YES! You will do nicely, It has become overcrowded in this town and it is getting harder to find a empty grave. Can you help me get rid of some of the filthy zombies investing my graves, 5 should be enough to guarantee me a resting space.",o="Kill 5 Wretched Zombies"}
 t[804]={d="La hazaña que has hecho por mí llena de valor mi corazón. ¡No puedo caer tan fácilmente! ¡Debo resistir!$B$BPero lo cierto es que no puedo hacer el camino de vuelta a El Cubil sin ayuda. Por favor, $n, vuelve a El Cubil e informa a Gornek de mi situación. Quizás él pueda ayudarme.",o="Informa de la situación de Hana'zua a Gornek en El Cubil."}
 t[80411]={o="Encuentra el dije de Kazdor en Zul'Farrak y llévalo de vuelta a la Mansión Ravenholdt. Debes completar este trabajo a solas."}
 t[80453]={o="Lleva el Dije de Kazdor a Zan Chafadento en el sótano de la Mansión Ravenholdt."}
@@ -1523,12 +1519,12 @@ t[8492]={d="Eh, hola, $c, ¡parece que estás en forma para contribuir a nuestro
 t[8493]={d="¿Otra vez aquí, $c? ¡Fantástico! Necesitamos aún más pilas de lingotes de cobre si puedes conseguirlos para preparar la guerra de Ahn'Qiraj. ¿Nos ayudarás?",o="Llévale 20 lingotes de cobre al sargento Petrocejas en la base aérea de Dun Morogh."}
 t[8494]={d="Vaya, vaya, hola, $gSe-ño-ri-to:Se-ño-ri-ta;, dichosos los ojos. Por si no ha llegado a tus oídos, mientras despachabas tu \"agitada vida social\", la Alianza se ha estado preparando para la guerra de Ahn'Qiraj y necesita lingotes de hierro... pero que la tira de ellos. Tráemelos en pilas de 20. Porque podemos contar contigo, ¿no?, $c?",o="Llévale 20 lingotes de hierro al cabo Carnes en La Sala Militar de Forjaz."}
 t[8495]={d="¿Ya has vuelto? ¿Así pretendes conseguir que mejore la opinión que tengo de ti, $c? ¡Es que se me saltan las lágrimas! Así que, como verás, aún no tenemos suficientes barras de hierro para todas las armas, armaduras, tanques de vapor y demás chismes que hay que construir para la caza de bichos. ¿Crees que podrás hacer un hueco para traer otra pila de 20 barras de hierro entre un garbeo y otro a Zul'Gurub, o adondequiera que vayan los jóvenes de hoy en día?",o="Llévale 20 lingotes de hierro al cabo Carnes en la base aérea de Dun Morogh."}
-end)()
-;(function() if not W["esES"] then return end local t = D.loc["esES"]["qtext"]
 t[8496]={d="Debido a las víctimas que hemos tenido recientemente, nuestro suministro de vendajes en el campo de batalla empieza a escasear peligrosamente. Consigue un lote de suministros de primeros auxilios y llévaselo a Clamavientos Cuerno Digno en el Fuerte Cenarion.",o="Lleva 30 vendas de paño rúnico gruesas, 30 vendas de seda gruesas y 30 vendas de tejido mágico gruesas a Clamavientos Cuerno Digno en el Fuerte Cenarion, en Silithus. También debes llevar el Informe de tareas logísticas X para poder completar la misión."}
 t[8497]={d="Con la llegada de reclutas frescos al Fuerte Cenarion llega también el problema de su supervivencia en el desierto. Las innumerables criaturas venenosas que viven en él y la deshidratación son serias amenazas para los voluntarios poco experimentados. Reúne los suministros necesarios para un equipo de supervivencia en el desierto y llévaselos a Calandrath al Fuerte Cenarion.",o="Lleva 4 globos de agua, 4 contravenenos potentes y 4 albóndigas del desierto ahumadas a Calandrath en la taberna del Fuerte Cenarion, en Silithus. También debes llevar el Informe de tareas logísticas I para poder completar la misión."}
 t[8498]={d="Nuestros exploradores han informado de que los líderes del Martillo Crepuscular han enviado nuevas órdenes de batalla. Los Profetas Crepusculares, protegidos por una gran escolta, están distribuyendo las órdenes. Intercepta las órdenes y llévaselas al comandante Mar'alith.",o="Consigue las órdenes de batalla de Crepusculares y llévaselas al comandante Mar'alith en el Fuerte Cenarion, en Silithus. También debes llevar el Informe de tareas tácticas X para poder completar la misión."}
 t[8499]={d="Es muy amable por tu parte el preguntar si la Alianza necesita algo. Además de todas las recolecciones que se están realizando, necesitamos gran cantidad de lingotes de torio, que es la tarea de la que me encargo. El torio se usará en la creación de muchas cosas diferentes para la guerra, entre las que destaca la construcción de un batallón de tanques de vapor que serán aerotransportados a Silithus en cuanto estén listos. ¿Puedes ayudarnos en esta tarea, $c?",o="Llévale 20 lingotes de torio a Dama Trenzado en La Sala Militar de Forjaz."}
+end)()
+;(function() if not W["esES"] then return end local t = D.loc["esES"]["qtext"]
 t[85]={d="He perdido mi collar... creo que me lo robó ese granuja de Billy Maclure. Normalmente pasa el día escondido como una rata en Los Viñedos de Maclure, al este de aquí.$B$BRecupera mi collar y darás una alegría al corazón de una anciana viuda.",o="Habla con Billy Maclure."}
 t[850]={d="Los centauros han acosado a los tauren durante años. Y recientemente, los centauros Kolkar de Los Baldíos se han convertido en una auténtica amenaza. No solían estar organizados pero han surgido nuevos jefes entre ellos. Y se han unido.$B$BPara mantener nuestras propiedades, hay que destruir a estos jefes de los centauros.$B$BTráeme la cabeza de Barak Aterrakodos. Su campamento está cerca de Las Charcas del Olvido hacia el norte.$B$BDerrótalo y vuelve aquí.",o="Llévale la cabeza de Barak a Regthar Portamorta, al oeste de El Cruce."}
 t[8500]={d="¡Qué alegría volver a verte, $n! Espero que todo te vaya bien. Es cierto que aún necesitamos barras de torio. Si te sobra alguno, los estoy reuniendo para los preparativos de la guerra de Ahn'Qiraj.",o="Llévale 20 lingotes de torio a Dama Trenzado en la base aérea de Dun Morogh."}
@@ -2428,10 +2424,7 @@ t[9292]={d="En el cadáver de la abominación encuentras un cristal quebrado que
 t[92947]={o="Acaba con 7 guardianes de Al'Aketh, 7 clamaespíritus de Al'Aketh y 7 maestros del acero de Al'Aketh, y luego informa a Hyusaa Brisa Presta en el Santuario de Akir."}
 t[9295]={d="Has encontrado esta carta en uno de los muchos esbirros de la Plaga que has liquidado. Por el aspecto y el olor, el no-muerto la llevó consigo durante bastante tiempo. Puede que a alguien de la Capilla de la Esperanza de la Luz le interese examinarla más atentamente...",o="Lleva la carta rota al Guardián de los Pergaminos de la Capilla de la Esperanza de la Luz, en las Tierras de la Peste del Este."}
 t[92959]={o="Caza y destruye al anciano corrupto Cortezahendida y luego planta una semilla en sus restos."}
-t[9296]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
 t[92960]={o="Recupera 6 de esencia efímera para Elaena Susurrolunar."}
-t[9297]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
-t[9298]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
 t[9299]={d="Has encontrado esta carta en uno de los muchos esbirros de la Plaga que has liquidado. Por el aspecto y el olor, el no-muerto la llevó consigo durante bastante tiempo. Puede que a alguien de la Capilla de la Esperanza de la Luz le interese examinarla más atentamente...",o="Lleva la nota desgastada al Guardián de los Pergaminos de la Capilla de la Esperanza de la Luz, en las Tierras de la Peste del Este."}
 t[93]={d="Te voy a contar un secreto: ¡las croquetas de \"cangrejo\", en realidad se hacen con patas de araña! Sé que es un poco asqueroso, pero las patas de araña son muy sabrosas y las croquetas quedan estupendas. Tráeme patas pegajosas de araña y yo te preparo algunas croquetas.$B$BHe oído que las arañas de hilo venenoso son las mejores para cocinar. Están al norte, entre las laderas de las colinas y el río.",o="Reúne 6 patas pegajosas de araña y llévaselas al Chef Grual a Villa Oscura."}
 t[930]={d="Un gran fruto redondo pende entre las hojas de esta resplandeciente planta.$B$BTienes la certeza de que a Denalan le gustaría analizarlo.",o="Llévale el fruto resplandeciente a Denalan, que está en el Lago Al'Ameth."}
@@ -2591,8 +2584,6 @@ t[941]={d="He quitado el musgo que recubría el corazón pero aun así sigue est
 t[9415]={d="¿Eres uno de los nuevos reclutas del alguacil Murazul? ¡Claro que sí!$b$b¿A qué esperas? Soldados muy valientes están muriendo en el desierto. ¿No sientes emoción al pensar que te vas a unir a ellos?$b$bAhora vamos, en marcha, y no te quedes $gseco:seca; por el camino.",o="Habla con el alguacil Murazul en el campamento de la Alianza cerca de Colmen'Zora."}
 t[9416]={d="Tú debes ser uno de los nuevos reclutas del general Kirika. Ya era hora de que llegases. El desierto está plagado de cuerpos.$b$bLos enanos han estado recibiendo refuerzos constantemente y no podemos arriesgarnos a perder posiciones en nuestra lucha por los recursos de Silithus.$b$bEl general tiene unas instrucciones para darte. Mi misión no es instruirte, sino solamente encontrarte.",o="Habla con el general Kirika en el campamento de la Horda cerca de Colmen'Regal."}
 t[9419]={d="Hace poco nos hemos enterado que la Horda ha estado escarbando el desierto en búsqueda de recursos, pero poca atención le prestamos entonces. Pensamos que no valdría la pena establecer muchas tropas en este desierto calcinante.$b$bSin embargo, los recursos encontrados son de magna importancia y ahora tenemos que luchar para hacernos con ellos.$b$bSi contamos con tu ayuda, quizás puedas ir al desierto a recuperar la silitista y regresar aquí con ella.",o="Encuentra y entrega la silitista al extractor de silitista y después habla con el alguacil Murazul en el campamento de la Alianza cerca de Colmen'Zora."}
-end)()
-;(function() if not W["esES"] then return end local t = D.loc["esES"]["qtext"]
 t[942]={d="Este fósil tiene un parecido asombroso con uno que vi en Forjaz una vez. Un arqueólogo llamado Gargavino lo trajo a nuestra conferencia anual de la Liga de Exploradores. Creía que el fósil encerraba un poder y que este podría liberarse de alguna forma.$B$BLo último que supe de Gargavino es que se había refugiado en el Mesón Aguahonda, en el Puerto de Menethil y que esperaba una escolta para llegar a la Excavación de Whelgar. Búscalo y muéstrale el fósil de Remtravel. Quizás él consiga revelar los secretos del pasado.$B$BEl barco para Menethil zarpa de Auberdine.",o="Lleva el fósil misterioso al arqueólogo Gargavino al Puerto de Menethil."}
 t[94212]={o="Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción."}
 t[94213]={o="Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción."}
@@ -2604,6 +2595,8 @@ t[94218]={o="Consigue los objetos solicitados por el cliente y entrégalos en la
 t[94219]={o="Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción."}
 t[9422]={d="Desde hace algún tiempo que venimos extrayendo los recursos cristalíferos del desierto de Silithus. Los únicos peligros que encontramos, además de la arena, el calor y el polvo, provenían de criaturas que habitaban allí.$b$bPero ahora la Alianza parece estar interesada en lo que tenemos aquí. Esto se ha convertido en una carrera por capturar los recursos naturales.$b$bNecesito toda la ayuda disponible. Espero poder contar contigo.",o="Encuentra y entrega la silitista al extractor de silitista y después habla con el general Kirika en el campamento de la horda cerca de Colmen'Regal."}
 t[94220]={o="Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción."}
+end)()
+;(function() if not W["esES"] then return end local t = D.loc["esES"]["qtext"]
 t[94221]={o="Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción."}
 t[94222]={o="Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción."}
 t[94223]={o="Consigue los objetos solicitados por el cliente y entrégalos en la ubicación marcada en el mapa. Debes tener la libranza para completar la transacción."}
@@ -3615,8 +3608,6 @@ t[1001]="La caja mecánica 411"
 t[1002]="La caja mecánica 323"
 t[1003]="La caja mecánica 525"
 t[1004]="La nueva frontera"
-t[1005]="What Lurks Beyond"
-t[1006]="What Lies Beyond"
 t[1007]="La antigua estatuilla"
 t[1008]="La Ensenada de Zoram"
 t[1009]="Ruuzel"
@@ -3697,7 +3688,6 @@ t[1076]="Demonios en Páramos de Poniente"
 t[1077]="Entrega especial para Gaxim"
 t[1078]="Escamas cristalizadas para Mauren"
 t[1079]="Operaciones secretas: plan A"
-t[108]="<TXT> Mystery Reward"
 t[1080]="Operaciones secretas: plan B"
 t[1081]="El recibimiento de Tyrande"
 t[1082]="Noticias para Centinela Thenysil"
@@ -3718,7 +3708,6 @@ t[1095]="Más instrucciones"
 t[1096]="Gerenzo Silbillave"
 t[1097]="La tarea de Elmore"
 t[1098]="Mortacechadores en Colmillo Oscuro"
-t[1099]="Goblins Win!"
 t[11]="Recompensas por los gnolls Zarparrío"
 t[110]="Análisis de trozos de insecto"
 t[1100]="El diario de Henrig Soliceja"
@@ -3799,7 +3788,6 @@ t[1170]="Los hijos de Onyxia"
 t[1171]="Los hijos de Onyxia"
 t[1172]="Los hijos de Onyxia"
 t[1173]="Desafiar al Señor Supremo Mok'Morokk"
-t[1174]="Gnomes Win!"
 t[1175]="Un bache en la carretera"
 t[1176]="Menos peso"
 t[1177]="¡Qué hambre!"
@@ -3868,7 +3856,6 @@ t[126]="El aullido de las colinas"
 t[1260]="Morgan Stern"
 t[1261]="Las declaraciones de Marg"
 t[1262]="Informa a Zor"
-t[1263]="The Burning Inn <CHANGE TO GOSSIP>"
 t[1264]="El diplomático desaparecido"
 t[1265]="El diplomático desaparecido"
 t[1266]="El diplomático desaparecido"
@@ -3887,9 +3874,7 @@ t[1278]="<nyi> <TXT> The Grim Totem Clan"
 t[1279]="<nyi> <TXT>The Centaur Hoofprints"
 t[128]="La recompensa de Roca Negra"
 t[1280]="<nyi> <TXT>The Centaur Hoofprints"
-t[1281]="Jim's Song <CHANGE TO GOSSIP>"
 t[1282]="Lo llaman Jim Sonrisas"
-t[1283]="Fire at the Shady Rest <CHANGE TO GOSSIP>"
 t[1284]="Huellas pezuñales sospechosas"
 t[1285]="Los hombres de Daelin"
 t[1286]="Los desertores"
@@ -4051,7 +4036,6 @@ t[1498]="Camino de defensa"
 t[1499]="Familiares viles"
 t[15]="Investigar la Mina del Eco"
 t[150]="Cazadores furtivos"
-t[1500]="Waking Naralex"
 t[1501]="Criatura abisal"
 t[1502]="Thun'grim Vistafuego"
 t[1503]="Acero fundido"
@@ -4406,7 +4390,6 @@ t[2342]="Los tesoros reclamados"
 t[235]="La Caza de Vallefresno"
 t[2358]="Cuernos de Nez'ra"
 t[2359]="La torre de Klaven"
-t[236]="Awaiting Word"
 t[2360]="Mathias y los Defias"
 t[2361]="Restaurar el collar"
 t[237]="En defensa de las tierras del rey"
@@ -4765,7 +4748,6 @@ t[3130]="En contra de los Crestafuria"
 t[314]="La protección del rebaño"
 t[3141]="Loramus"
 t[315]="La cerveza perfecta"
-t[316]="<UNUSED>"
 t[3161]="Gahz'rilo"
 t[317]="Los suministros del reactor a vapor"
 t[318]="La tajada"
@@ -4916,7 +4898,6 @@ t[3569]="La filtración de la Corrupción"
 t[357]="La identidad del exánime"
 t[3570]="La filtración de la Corrupción"
 t[358]="Profanadores"
-t[3581]="Plainsrunning"
 t[359]="Las obligaciones de los Renegados"
 t[36]="Estofado de los Páramos de Poniente"
 t[360]="Vuelve con el magistrado"
@@ -5022,7 +5003,6 @@ t[3884]="Diario de Williden"
 t[3885]="<NYI> <TXT> The Gadgetzan Run"
 t[389]="Bazil Thredd"
 t[39]="Entrega el informe de Thomas"
-t[390]="<UNUSED>"
 t[3901]="Sacudir esqueletos"
 t[3902]="Hurgar en Camposanto"
 t[3903]="Milly Osworth"
@@ -5474,7 +5454,6 @@ t[505]="Hermandad de asesinos"
 t[5050]="Talismán de la buena suerte"
 t[5051]="Dos mitades hacen una"
 t[5052]="Fragmentos ensangrentados de Agamaggan"
-t[5053]="<UNUSED>"
 t[5054]="Ursius de los dentoesquirla"
 t[5055]="Brumeran de los Venfresco"
 t[5056]="Shy-Rotam"
@@ -5914,7 +5893,6 @@ t[599]="Bucaneros Velasangre"
 t[6]="La recompensa por Garrick Piesuaves"
 t[60]="Las velas de los kobolds"
 t[600]="La minería de Ventura y Cía."
-t[6000]="Swearing to Gakin"
 t[6001]="Cuerpo y corazón"
 t[6002]="Cuerpo y corazón"
 t[6004]="Negocios inconclusos"
@@ -6556,7 +6534,6 @@ t[7735]="Pellejo de yeti prístino"
 t[7736]="Fabricar fluido ardiente con sangrerregia"
 t[7737]="Ganarse el respeto"
 t[7738]="Pellejo de yeti perfecto"
-t[774]="<UNUSED>"
 t[7741]=" "
 t[775]="Viaja a Cima del Trueno"
 t[776]="Ritos de la Madre Tierra"
@@ -6580,7 +6557,6 @@ t[7793]="Un donativo de seda"
 t[7794]="Un donativo de paño mágico"
 t[7795]="Un donativo de paño rúnico"
 t[7796]="Un donativo extra de paño rúnico"
-t[7797]="Dimensional Ripper - Everlook"
 t[7798]="Un donativo de seda"
 t[7799]="Un donativo de paño mágico"
 t[78]="La leyenda de Stalvan"
@@ -6607,8 +6583,6 @@ t[7811]="Un donativo de paño rúnico"
 t[7812]="Un donativo extra de paño rúnico"
 t[78124]="El almanaque de Nar'thalas"
 t[78127]="El compendio de Dalaran"
-end)()
-;(function() if not W["esES"] then return end local t = D.loc["esES"]["quest"]
 t[7813]="Un donativo de lana"
 t[7814]="Un donativo de seda"
 t[78142]="Encantamientos y embelesamientos"
@@ -6626,6 +6600,8 @@ t[7818]="Un donativo de paño rúnico"
 t[7819]="Un donativo extra de paño rúnico"
 t[782]="Alianzas rotas"
 t[7820]="Un donativo de lana"
+end)()
+;(function() if not W["esES"] then return end local t = D.loc["esES"]["quest"]
 t[7821]="Un donativo de seda"
 t[7822]="Un donativo de paño mágico"
 t[7823]="Un donativo de paño rúnico"
@@ -6769,16 +6745,12 @@ t[7946]="Huevo de Jubjub"
 t[795]="El Sello de la Tierra"
 t[79535]="Basiliscos: ¿hay que temer la petrificación?"
 t[79536]="Un gran amigo de la biblioteca"
-t[796]="<UNUSED>"
 t[7961]="Waskily Wabbits!"
 t[7962]="Wabbit Pelts"
 t[79624]="Cualquiera puede cocinar"
 t[79677]="Una compra rápida"
 t[79678]="La cata"
-t[797]="<UNUSED>"
-t[798]="<UNUSED>"
 t[7981]="1200 vales: amuleto de la Luna Negra"
-t[799]="<UNUSED>"
 t[79939]="El martillo roto"
 t[79940]="Un hermano perdido"
 t[79945]="Las Órdenes del Gran Cruzado"
@@ -6797,18 +6769,7 @@ t[79976]="Este debe de ser el lugar"
 t[79980]="Revolver"
 t[8]="Un trato de pícaro"
 t[80]="La leyenda de Stalvan"
-t[800]="<UNUSED>"
 t[80001]="Reavivar"
-t[8001]="Zombie Cleansing"
-t[801]="<UNUSED>"
-t[802]="<UNUSED>"
-t[8021]="Redeem iCoke Prize Voucher"
-t[8022]="Redeem iCoke Prize Voucher"
-t[8023]="Redeem iCoke Prize Voucher"
-t[8024]="Redeem iCoke Prize Voucher"
-t[8025]="Redeem iCoke Prize Voucher"
-t[8026]="Redeem iCoke Prize Voucher"
-t[803]="<UNUSED>"
 t[804]="Sarkoth"
 t[8041]="La fuerza del Monte Mugamba"
 t[80411]="El dije de Kazdor"
@@ -7803,12 +7764,7 @@ t[8968]="La parte izquierda del amuleto de Lord Valthalak"
 t[8969]="La parte izquierda del amuleto de Lord Valthalak"
 t[897]="El Cosechador"
 t[8970]="En tu destino veo la Isla de Alcaz..."
-t[8971]="REUSE"
-t[8972]="REUSE"
 t[8973]="REUSE"
-t[8974]="REUSE"
-t[8975]="REUSE"
-t[8976]="REUSE"
 t[8977]="Regresa junto a Deliana"
 t[8978]="Vuelve con Mokvar"
 t[8979]="El presentimiento de Fenstad"
@@ -7877,7 +7833,6 @@ t[9036]="Los quijotes acorator"
 t[9037]="El casco acorator"
 t[9038]="Los espaldares acorator"
 t[9039]="Los escarpes acorator"
-t[904]="<UNUSED>"
 t[9040]="Los guanteletes acorator"
 t[9041]="Los guardarrenes acorator"
 t[9042]="Los brazales acorator"
@@ -8194,7 +8149,6 @@ t[92483]="Un hogar entre las sombras"
 t[92484]="Uno con los elementos"
 t[92485]="El estudio de la naturaleza"
 t[92489]="Poder sobrecogedor"
-t[9249]="40 Tickets - Schematic: Steam Tonk Controller"
 t[925]="Marca de la pezuña de Cairne"
 t[9250]="Cuerpo de Atiesh"
 t[92500]="Un trozo de cielo"
@@ -8263,7 +8217,6 @@ t[92709]="Una gran aventura"
 t[9271]="Atiesh, el gran báculo del guardián"
 t[9272]="Vístete como tal"
 t[92727]="El erudito desaparecido"
-t[9273]="Redeem iCoke Prize Voucher"
 t[92741]="Visitas inoportunas"
 t[92742]="Probar los pozos"
 t[92743]="Una corona para un conquistador"
@@ -8316,10 +8269,7 @@ t[9292]="Cristal necrótico quebrado"
 t[92947]="Es nuestro turno"
 t[9295]="Una carta del frente"
 t[92959]="Los ancianos moribundos"
-t[9296]="reuse"
 t[92960]="Esencia efímera extraída"
-t[9297]="reuse"
-t[9298]="reuse"
 t[9299]="Una nota del frente"
 t[93]="Las croquetas de cangrejo"
 t[930]="El fruto resplandeciente"
@@ -8414,7 +8364,6 @@ t[93465]="Notas sobre la draenetista"
 t[935]="La corona de la Tierra"
 t[93510]="Despertar recuerdos"
 t[93521]="Desafío a los dioses"
-t[9353]="Redeem iCoke Gift Box Voucher"
 t[93546]="La mena de hierro espectral"
 t[93547]="Una solución espinosa"
 t[93551]="Alabanza"
@@ -8678,8 +8627,6 @@ t[94533]="El hocico de Snargl"
 t[94535]="Los bandidos de las Colinas Erizadas"
 t[94556]="Jom-jom a la fuga"
 t[94568]="Las verdaderas intenciones del culto"
-t[9458]="<UNUSED>Potion of Heightened Senses"
-t[9459]="<UNUSED>Anti-crit Potion"
 t[946]="<UNUSED>"
 t[94613]="Mi reino por un caballo"
 t[94614]="Diablillos de agua dulce"
@@ -8705,22 +8652,16 @@ t[94744]="El guerrero díscolo"
 t[94745]="Labrarse un camino"
 t[94748]="Romper sus cadenas"
 t[94768]="Traedme su cabeza"
-t[9477]="<UNUSED>Potion of Nature's Armor"
 t[94773]="Gracia divina"
 t[94774]="Gracia divina"
-t[9478]="<UNUSED>Portable Healing Font"
 t[94782]="El puesto occidental"
 t[94789]="La llamada del aire"
-t[9479]="<UNUSED>Glorious Standard of the Alliance"
 t[94792]="Domar a la bestia"
 t[94793]="Entrenar a la bestia"
 t[948]="Onus"
-t[9480]="<UNUSED>Debuff Banner"
-t[9481]="<UNUSED>Light Consumable"
 t[94817]="Destello desconcertante"
 t[94818]="Plan de contingencia"
 t[94819]="Plan de contingencia"
-t[9482]="<UNUSED>Nature Resist Potion"
 t[94824]="Destello desconcertante"
 t[94829]="Lo perdido"
 t[94832]="El anillo de Belle"
@@ -9479,7 +9420,6 @@ t[98574]="Memorándum santificado"
 t[98581]="Runa arcaica"
 t[986]="El maestro perdido"
 t[98601]="Una senda complicada"
-t[987]="<UNUSED>"
 t[98731]="Bendiciones del gran espíritu felino"
 t[98738]="Bendiciones del gran espíritu felino natoviento"
 t[98739]="Bendiciones del gran espíritu felino"
@@ -9565,7 +9505,6 @@ t[996]="Flor del viento corrupta"
 t[99670]="Vuelve con Jereman"
 t[997]="Las tierras de Denalan"
 t[998]="Flor del viento corrupta"
-t[999]="When Dreams Turn to Nightmares"
 end)()
 D.loc = D.loc or {}
 if W["esES"] then D.loc["esES"] = D.loc["esES"] or {}; D.loc["esES"]["race"] = D.loc["esES"]["race"] or {} end

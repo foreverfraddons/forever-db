@@ -25648,7 +25648,6 @@ t[1095]={o="Lleva las nuevas órdenes a Ziz Fizziks en Sierra Espolón."}
 t[1096]={o="Lleva el brazo mecánico de Gerenzo Silbillave a Ziz Fizziks, en Sierra Espolón."}
 t[1097]={o="Habla con Grimand Elmore."}
 t[1098]={o="Encuentra a los mortacechadores Adamant y Vincent."}
-t[1099]={o="Requisitos:"}
 t[11]={o="Lleva 8 bandas gnoll pintadas al ayudante de alguacil Rainer al Cuartel."}
 t[110]={o="Busca al alquimista Morterozugg en Gadgetzan y comprueba su análisis de los trozos de insecto."}
 t[1100]={o="Lee el diario de Henrig Soliceja."}
@@ -25728,7 +25727,6 @@ t[1170]={o="Habla con el señor supremo Mok'Morokk en el Poblado Murohelecho."}
 t[1171]={o="Ve al Poblado Murohelecho y habla con Draz'Zilb."}
 t[1172]={o="Draz'Zilb, del Poblado Murohelecho, quiere que destruyas 5 huevos de Onyxia."}
 t[1173]={o="Derrota a Mok'Morokk y ve al Poblado Murohelecho a informar a Draz'Zilb."}
-t[1174]={o="Requisitos:"}
 t[1175]={o="El maestro rastreador Zherin quiere que mates a 10 basiliscos Piedra de sal, 10 vitropieles Piedra de sal y 6 observadores Piedra de sal en El Desierto de Sal."}
 t[1176]={o="Consigue 10 huesos huecos de buitre para Pozzik en El Desierto de Sal."}
 t[1177]={o="Fangolpe Piesucio en el norte de Revolcafango quiere 12 cabezas de ancalodo."}
@@ -26613,7 +26611,6 @@ t[3130]={o="Preséntate ante Latronicus Lanzaluna, en el Bastión Plumaluna."}
 t[314]={o="Rudra Semperámbar quiere que mates a Vagash y le lleves su colmillo a la granja de carneros."}
 t[3141]={o="Escucha la historia de Loramus Thalimedes."}
 t[315]={o="Llévale 6 cardaluz a Rejold Cebadiz en Las Birras."}
-t[316]={o="Requisitos:"}
 t[3161]={o="Marvon Buscarroblones de Tanaris quiere que reúnas 30 adornos de gahz'rilo."}
 t[317]={o="Reúne 4 trozos de carne de jabalí y 2 pelajes de oso grueso y llévaselas al piloto Bramiz al Almacén de Brasacerada."}
 t[318]={o="Consigue un tonel de tajada de Rejold Cebadiz de Las Birras."}
@@ -27212,7 +27209,6 @@ t[505]={o="Mata a 12 asaltantes de caminos y 8 ladrones de la Hermandad e inform
 t[5050]={o="Devuelve a Janice Piedra Mácula en las Tierras de la Peste del Oeste su Medio talismán de buena suerte."}
 t[5051]={o="Localiza la otra mitad del talismán de la suerte en algún lugar del Campo de Piedramácula, en las Tierras de la Peste del Oeste, y recomponlo. Dale el talismán de la suerte a Janice Piedra Mácula en la Granja de Piedra Mácula, en las Tierras de la Peste del Oeste."}
 t[5052]={o="Llévale una esquirla de sangre a Quebrantadientes en el Campamento Taurajo en Los Baldíos. Reúne más esquirlas de sangre si quieres que te bendiga con el poder de Agamaggan."}
-t[5053]={o="Test quest to see if mail is sent to your mailbox. Just hit complete, then go check your mail.\n\nHave a nice day."}
 t[5054]={o="Ventisca Pezuña Umbría de Vista Eterna, en Cuna del Invierno, quiere que mates a Ursius."}
 t[5055]={o="Ventisca Pezuña Umbría de Vista Eterna, en Cuna del Invierno, quiere que mates a Brumerán."}
 t[5056]={o="Ventisca Pezuña Umbría de Vista Eterna, en Cuna del Invierno, quiere que acabes con Shi-Rotam."}
@@ -28254,12 +28250,6 @@ t[79976]={o="Quien sea que fuera acaba de irse."}
 t[79980]={o="Descubre lo que te espera."}
 t[8]={o="Lleva la carta anodina a Claros de Tirisfal y entrégasela a la tabernera Renee."}
 t[80]={o="Enseña la página del diario manchada de sangre al secretario Daltry."}
-t[8021]={o="Requisitos:"}
-t[8022]={o="Requisitos:"}
-t[8023]={o="Requisitos:"}
-t[8024]={o="Requisitos:"}
-t[8025]={o="Requisitos:"}
-t[8026]={o="Requisitos:"}
 t[804]={o="Informa de la situación de Hana'zua a Gornek en El Cubil."}
 t[805]={o="Habla con el maestro Gadrin en el Poblado Sen'jin."}
 t[8053]={o="Lleva a Jin'rokh el Rompedor unas ataduras Hakkari primigenias. También debes tener una reputación mínima de <amistoso/amistosa> con la tribu Zandalar. Jin'rokh el Rompedor está en Isla Yojamba, en la Vega de Tuercespina."}
@@ -28540,8 +28530,6 @@ t[8509]={o="Llévale 20 lágrimas de Arthas al Sargento Mayor Germaine en La Sal
 t[851]={o="Lleva la cabeza de Verog a Regthar Portamorta, al oeste de El Cruce."}
 t[8510]={o="Llévale 20 lágrimas de Arthas al Sargento Mayor Germaine en la base aérea de Dun Morogh."}
 t[8511]={o="Llévale 10 piezas de cuero ligero a Bonnie Cazarrocas en La Sala Militar de Forjaz."}
-end)()
-;(function() if not W["esMX"] then return end local t = D.loc["esMX"]["qtext"]
 t[8512]={o="Llévale 10 piezas de cuero ligero a Bonnie Cazarrocas en la base aérea de Dun Morogh."}
 t[8513]={o="Llévale 10 piezas de cuero medio al soldado Porter en La Sala Militar de Forjaz."}
 t[8514]={o="Llévale 10 piezas de cuero medio al soldado Porter en la base aérea de Dun Morogh."}
@@ -28552,6 +28540,8 @@ t[8518]={o="Llévale 20 vendas de lino a la Centinela Cielargento en la base aé
 t[8519]={o="Aprende todo lo que puedas del pasado y habla con Anacronos en las Cavernas del Tiempo de Tanaris."}
 t[852]={o="Lleva la cabeza de Hezrul a Regthar Portamorta, al oeste de El Cruce."}
 t[8520]={o="Llévale 20 vendas de seda a la Enfermera Pedregosa en La Sala Militar de Forjaz."}
+end)()
+;(function() if not W["esMX"] then return end local t = D.loc["esMX"]["qtext"]
 t[8521]={o="Llévale 20 vendas de seda a la Enfermera Pedregosa en la base aérea de Dun Morogh."}
 t[8522]={o="Llévale 20 vendas de paño rúnico al vigilante Sombra Lunar en La Sala Militar de Forjaz."}
 t[8523]={o="Llévale 20 vendas de paño rúnico al vigilante Sombra Lunar en la base aérea de Dun Morogh."}
@@ -28930,12 +28920,7 @@ t[8968]={o="Usa el Blandón de Señalización para invocar al espíritu de Jarie
 t[8969]={o="Usa el Blandón de Señalización para invocar al espíritu de Kormok y mátalo. Vuelve junto a Bodley en el interior de la Montaña Roca Negra con la parte izquierda del amuleto de Lord Valthalak y el Blandón de Señalización."}
 t[897]={o="Llévale la cabeza del Cosechador a Jorn Vidente del Cielo."}
 t[8970]={o="Reúne 20 algas de sangre de los nagas de Strashaz y regresa junto a Bodley en el interior de la Montaña Roca Negra."}
-t[8971]={o="Requisitos:"}
-t[8972]={o="Requisitos:"}
 t[8973]={o="Requisitos:"}
-t[8974]={o="Requisitos:"}
-t[8975]={o="Requisitos:"}
-t[8976]={o="Requisitos:"}
 t[8977]={o="Lleva el detector de fantasmas extra dimensional a Deliana a Forjaz."}
 t[8978]={o="Lleva el detector de fantasmas extradimensional a Mokvar a Orgrimmar."}
 t[8979]={o="Lleva 1 frasco de colonia y 1 de perfume a la boticaria Zinge, que está en El Apothecarium de Entrañas."}
@@ -29352,7 +29337,6 @@ t[92708]={o="Escucha lo que Ayessa Cantoalba tiene para decir."}
 t[92709]={o="Escucha lo que Elaadrin Ventopar en Valanaar tiene para decir."}
 t[9271]={o="Anacronos, en las Cavernas del Tiempo en Tanaris, quiere que lleves a Atiesh, el gran báculo del guardián, a Stratholme y lo uses en la Tierra consagrada. Derrota al ser diabólico exorcizado del báculo y vuelve a ver a Anacronos."}
 t[92727]={o="Descubre qué le ocurrió a Fillion Brisallama."}
-t[9273]={o="Requisitos:"}
 t[92741]={o="Viaja al Bosque Ventarrosombra y recoge 8 garfas de chillín para Iaadaria Vientoglacial en Valanaar."}
 t[92742]={o="Utiliza el kit de muestra de agua de pozo para recoger muestras de los pozos que hay en la Finca de Jansen y la Granja de Molsen."}
 t[92743]={o="Mantén tu reputación con los Magram y llévale una corona de conquistador de las Tierras Inhóspitas a Warug en el Poblado Magram."}
@@ -29402,10 +29386,7 @@ t[9292]={o="Lleva el cristal necrótico rajado al teniente Orrin, que está fuer
 t[92947]={o="Mata a 7 guardianes Al'Aketh, 7 clamaespíritus Al'Aketh y 7 maestros del acero Al'Aketh, y luego preséntate ante Hyusaa Ventirraudo en el Santuario de Akir."}
 t[9295]={o="Lleva la carta rota al Guardián de los Pergaminos de la Capilla de la Esperanza de la Luz, en las Tierras de la Peste del Este."}
 t[92959]={o="Caza al antiguo Rajacorteza corrompido y destrúyelo. Luego planta una semilla en sus restos."}
-t[9296]={o="Deliver the Dim Necrotic Stone to SOMEONE."}
 t[92960]={o="Consigue 6 esencias efímeras para Elaena Susurrolunar."}
-t[9297]={o="Deliver the Dim Necrotic Stone to SOMEONE."}
-t[9298]={o="Deliver the Dim Necrotic Stone to SOMEONE."}
 t[9299]={o="Lleva la nota desgastada al Guardián de los Pergaminos de la Capilla de la Esperanza de la Luz, en las Tierras de la Peste del Este."}
 t[93]={o="Reúne 6 patas pegajosas de araña y llévaselas al Chef Grual a Villa Oscura."}
 t[930]={o="Llévale el fruto resplandeciente a Denalan, que está en el Lago Al'Ameth."}
@@ -29484,7 +29465,6 @@ t[93464]={o="Viaja a Desolace y busca al mago que conoce el verdadero poder del 
 t[93465]={o="Toma las notas de Gimashi sobre la draenetista y llévaselas a Azore Aldamort."}
 t[935]={o="Llévale la vasija llena al archidruida Fandral Corzocelada de Darnassus."}
 t[93510]={o="Busca el ancla que el veterano de guerra recuerda de su infancia en Lago Sempiterno."}
-t[9353]={o="Requisitos:"}
 t[93546]={o="Busca depósitos de hierro espectral en Shen'dralas y recoge 10 menas de hierro espectral. Cuando hayas encontrado suficientes, regresa con Vindael en Shen'dralas."}
 t[93547]={o="Planta semillas espinosas cerca de la posada, la torre de almacenamiento y los árboles del campamento de los druidas leales."}
 t[93552]={o="Recoge 15 cúmulos de piedras de viento a partir de piedras de viento en bruto en Arboleda Thendal."}
@@ -29732,8 +29712,6 @@ t[94533]={o="Encuentra a Snargl en las Colinas Espinosas, mátalo y llévale su 
 t[94535]={o="Recupera 40 minerales robados de los gnolls en las Colinas Espinosas para Kreza Espinoscura."}
 t[94556]={o="Escolta a Jom-jom y llévalo con Puñoklug en Pedreg'ok."}
 t[94568]={o="Habla con Talaanis Cantosombrío y escucha la conversación."}
-t[9458]={o="Requisitos:"}
-t[9459]={o="Requisitos:"}
 t[94613]={o="Ve a Cortijo de Wheeler y pregunta por los caballos desaparecidos."}
 t[94614]={o="Mata a 8 oráculos Aletalodos y 8 guerreros Aletalodo a lo largo del río cerca de Cortijo de Wheeler."}
 t[94615]={o="Busca pistas del paradero de los caballos desaparecidos cerca de los establos de Cortijo de Wheeler."}
@@ -29757,18 +29735,12 @@ t[94744]={o="Encuentra a Da'grosh en las colinas al oeste de Rog'mar."}
 t[94745]={o="Derrota a 8 fanáticos Crepusculares, a 8 corruptores Crepusculares y a 8 campeones Crepusculares dentro del Sudario Crepuscular para Da'grosh."}
 t[94748]={o="Rescata a 5 exploradores de Rog'mar en el Sudario Crepuscular para Da'grosh."}
 t[94768]={o="Derrota al señor supremo Kilgar en el Sudario Crepuscular y llévale su cabeza a Da'grosh."}
-t[9477]={o="Requisitos:"}
 t[94774]={o="Habla con la suma sacerdotisa Laurena en Ventormenta."}
-t[9478]={o="Requisitos:"}
 t[94782]={o="Reúnete con Zet'gan en la avanzada."}
 t[94789]={o="Encuentra a Veyric Horcatrueno en las Tierras Altas de Arathi."}
-t[9479]={o="Requisitos:"}
 t[94792]={o="Usa la fusta de doma para domar un jabalí Pielroca. Practica un poco y devuélvele la fusta a Josephine Carson."}
 t[94793]={o="Habla con Isaac Chan en Villadorada."}
 t[948]={o="Ve al Páramo de los Ancianos y habla con Onus."}
-t[9480]={o="Requisitos:"}
-t[9481]={o="Requisitos:"}
-t[9482]={o="Requisitos:"}
 t[94829]={o="Recoge 5 recuerdos de los granjeros que tienen los asaltantes Crepusculares y colócalos en las tumbas al oeste de la Granja de Elbrim."}
 t[94832]={o="Muéstrale el anillo a Daythor Brellan."}
 t[94841]={o="Entrega el cajón de embalaje perdido a Friz Chisporreante en Puerto Polvomecha, en Claros del Río."}
@@ -30647,7 +30619,6 @@ t[1076]="Demonios en los Páramos de Poniente"
 t[1077]="Entrega especial para Gaxim"
 t[1078]="Escamas cristalizadas para Mauren"
 t[1079]="Operaciones secretas: plan A"
-t[108]="<TXT> Mystery Reward"
 t[1080]="Operaciones secretas: plan B"
 t[1081]="El recibimiento de Tyrande"
 t[1082]="Noticias para Centinela Thenysil"
@@ -30668,7 +30639,6 @@ t[1095]="Nuevas instrucciones"
 t[1096]="Gerenzo Silbillave"
 t[1097]="La tarea de Elmore"
 t[1098]="Mortacechadores en Colmillo Oscuro"
-t[1099]="¡Los goblins ganan!"
 t[11]="Recompensas por los gnolls Zarparrío"
 t[110]="Análisis de trozos de insecto"
 t[1100]="El diario de Soliceja"
@@ -30749,7 +30719,6 @@ t[1170]="El linaje de Onyxia"
 t[1171]="El linaje de Onyxia"
 t[1172]="El linaje de Onyxia"
 t[1173]="Desafía al señor supremo Mok'Morokk"
-t[1174]="¡Los gnomos ganan!"
 t[1175]="Un bache en la carretera"
 t[1176]="Menos peso"
 t[1177]="¡Qué hambre!"
@@ -31696,7 +31665,6 @@ t[3130]="En contra de los Crestafuria"
 t[314]="La protección del rebaño"
 t[3141]="Loramus"
 t[315]="La cerveza perfecta"
-t[316]="<UNUSED>"
 t[3161]="Gahz'rilo"
 t[317]="Los suministros del reactor a vapor"
 t[318]="La tajada"
@@ -31946,7 +31914,6 @@ t[3883]="Ecología alienígena"
 t[3884]="Diario de Williden"
 t[389]="Bazil Thredd"
 t[39]="Entrega el informe de Thomas"
-t[390]="<UNUSED>"
 t[3901]="Sacudir esqueletos"
 t[3902]="Hurgar en Camposanto"
 t[3903]="Milly Osworth"
@@ -32395,7 +32362,6 @@ t[505]="Asesinos de la Hermandad"
 t[5050]="Talismán de buena suerte"
 t[5051]="Dos mitades hacen una"
 t[5052]="Esquirlas de sangre de Agamaggan"
-t[5053]="<UNUSED>"
 t[5054]="Ursius de los Dentoesquirla"
 t[5055]="Brumerán de los Orvallo"
 t[5056]="Shi-Rotam"
@@ -33469,7 +33435,6 @@ t[7735]="Pellejo de yeti prístino"
 t[7736]="Fabricar flujo ígneo con sangrerregia"
 t[7737]="Conseguir aceptación"
 t[7738]="Pellejo de yeti perfecto"
-t[774]="<UNUSED>"
 t[7741]=" "
 t[775]="Viaje a Cima del Trueno"
 t[776]="Los ritos de la Madre Tierra"
@@ -33559,8 +33524,6 @@ t[7836]="Un donativo de paño rúnico"
 t[7837]="Un donativo extra de paño rúnico"
 t[7838]="El maestro mayor de la arena"
 t[7839]="Los vándalos de Vilrama"
-end)()
-;(function() if not W["esMX"] then return end local t = D.loc["esMX"]["quest"]
 t[784]="Vencer a los traidores"
 t[7840]="Lard perdió su almuerzo"
 t[7841]="Un mensaje para los Martillo Salvaje"
@@ -33568,6 +33531,8 @@ t[7842]="Un nuevo mensaje para los Martillo Salvaje"
 t[7843]="Un mensaje final para los Martillo Salvaje"
 t[7844]="Unos primos caníbales"
 t[7845]="El secuestro del anciano Colmillopartido"
+end)()
+;(function() if not W["esMX"] then return end local t = D.loc["esMX"]["quest"]
 t[7846]="¡Recupera la llave!"
 t[7847]="Regresa junto a Primigenia Colmillopartido"
 t[7848]="Armonización con el Núcleo"
@@ -33679,16 +33644,12 @@ t[7946]="Huevo de Jubjub"
 t[795]="El Sello de la Tierra"
 t[79535]="Los basiliscos y el infundado miedo a la petrificación"
 t[79536]="Contribuyente mayor de la biblioteca"
-t[796]="<UNUSED>"
 t[7961]="Waskily Wabbits!"
 t[7962]="Pieles de conejo"
 t[79624]="Cualquiera puede cocinar"
 t[79677]="Una compra veloz"
 t[79678]="Prueba de sabores"
-t[797]="<UNUSED>"
-t[798]="<UNUSED>"
 t[7981]="1200 vales: amuleto de la Luna Negra"
-t[799]="<UNUSED>"
 t[79939]="El martillo roto"
 t[79940]="Un hermano perdido"
 t[79945]="Órdenes del Gran Cruzado"
@@ -33707,17 +33668,7 @@ t[79976]="Este debe ser el lugar"
 t[79980]="A correr"
 t[8]="Un trato de pícaro"
 t[80]="La leyenda de Stalvan"
-t[800]="<UNUSED>"
 t[80001]="Reavivar"
-t[801]="<UNUSED>"
-t[802]="<UNUSED>"
-t[8021]="Redeem iCoke Prize Voucher"
-t[8022]="Redeem iCoke Prize Voucher"
-t[8023]="Redeem iCoke Prize Voucher"
-t[8024]="Redeem iCoke Prize Voucher"
-t[8025]="Redeem iCoke Prize Voucher"
-t[8026]="Redeem iCoke Prize Voucher"
-t[803]="<UNUSED>"
 t[804]="Sarkoth"
 t[8041]="La fuerza del Monte Mugamba"
 t[8042]="La fuerza del Monte Mugamba"
@@ -34697,12 +34648,7 @@ t[8968]="La parte izquierda del amuleto de Lord Valthalak"
 t[8969]="La parte izquierda del amuleto de Lord Valthalak"
 t[897]="El Cosechador"
 t[8970]="En tu destino veo la Isla de Alcaz..."
-t[8971]="REUSE"
-t[8972]="REUSE"
 t[8973]="REUSE"
-t[8974]="REUSE"
-t[8975]="REUSE"
-t[8976]="REUSE"
 t[8977]="Regresa junto a Deliana"
 t[8978]="Regresa junto a Mokvar"
 t[8979]="El presentimiento de Fenstad"
@@ -35146,7 +35092,6 @@ t[92709]="Una gran aventura"
 t[9271]="Atiesh, el gran báculo del guardián"
 t[9272]="Vístete como tal"
 t[92727]="El erudito desaparecido"
-t[9273]="Redeem iCoke Prize Voucher"
 t[92741]="Visitantes inoportunos"
 t[92742]="Pruebas en los pozos"
 t[92743]="La corona de conquistador"
@@ -35199,10 +35144,7 @@ t[9292]="Cristal necrótico rajado"
 t[92947]="Nuestro movimiento"
 t[9295]="Una carta del frente"
 t[92959]="Los ancestros moribundos"
-t[9296]="reuse"
 t[92960]="Esencia efímera absorbida"
-t[9297]="reuse"
-t[9298]="reuse"
 t[9299]="Una nota del frente"
 t[93]="Los pasteles de cangrejo oscuro"
 t[930]="El fruto resplandeciente"
@@ -35296,7 +35238,6 @@ t[93464]="Un mago vino a verme"
 t[93465]="Notas sobre draenetista"
 t[935]="La corona de la Tierra"
 t[93510]="La estela del recuerdo"
-t[9353]="Redeem iCoke Gift Box Voucher"
 t[93546]="Mena de hierro espectral"
 t[93547]="Una solución peliaguda"
 t[93552]="Recolectar piedras de viento"
@@ -35551,8 +35492,6 @@ t[94533]="Hocico de Snargl"
 t[94535]="Bandidos en las Colinas Espinosas"
 t[94556]="Escape de Jom-jom"
 t[94568]="Los verdaderos planes del culto"
-t[9458]="<UNUSED>Potion of Heightened Senses"
-t[9459]="<UNUSED>Anti-crit Potion"
 t[946]="<UNUSED>"
 t[94613]="Mi reino por un caballo"
 t[94614]="Malignos de agua dulce"
@@ -35578,19 +35517,13 @@ t[94744]="El guerrero descarriado"
 t[94745]="La apertura de un camino"
 t[94748]="Cadenas rotas"
 t[94768]="Tráeme su cabeza"
-t[9477]="<UNUSED>Potion of Nature's Armor"
 t[94773]="Gracia divina"
 t[94774]="Gracia divina"
-t[9478]="<UNUSED>Portable Healing Font"
 t[94782]="El puesto oeste"
 t[94789]="La llamada del aire"
-t[9479]="<UNUSED>Glorious Standard of the Alliance"
 t[94792]="Domesticar la bestia"
 t[94793]="Domesticar la bestia"
 t[948]="Onus"
-t[9480]="<UNUSED>Debuff Banner"
-t[9481]="<UNUSED>Light Consumable"
-t[9482]="<UNUSED>Nature Resist Potion"
 t[94829]="Las cosas que perdimos"
 t[94832]="El anillo de Belle"
 t[94841]="Cajón de embalaje perdido"

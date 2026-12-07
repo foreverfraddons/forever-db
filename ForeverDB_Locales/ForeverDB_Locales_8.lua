@@ -7,23 +7,6 @@ if not L or ForeverDBLocaleAll then W = setmetatable({}, { __index = function() 
 D.loc = D.loc or {}
 if W["koKR"] then D.loc["koKR"] = D.loc["koKR"] or {}; D.loc["koKR"]["quest"] = D.loc["koKR"]["quest"] or {} end
 ;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["quest"]
-t[78124]="나르탈라스 연감"
-t[78127]="달라란 소식지"
-t[7813]="양모 옷감 기부"
-t[7814]="비단 옷감 기부"
-t[78142]="마술과 비술"
-t[78143]="꿈꾸는 자의 비밀"
-t[78145]="신비한 체계 설명서"
-t[78146]="고아즈 두루마리"
-t[78147]="범죄에 맞서는 해부학"
-t[78148]="마술사 왕의 룬"
-t[78149]="대지의 격노"
-t[7815]="무쇠턱바다거북 처치"
-t[78150]="도서관의 친구"
-t[7816]="감메리타 처치"
-t[7817]="마법 옷감 기부"
-t[7818]="룬무늬 옷감 기부"
-t[7819]="룬무늬 옷감 추가 기부"
 t[782]="깨어진 동맹"
 t[7820]="양모 옷감 기부"
 t[7821]="비단 옷감 기부"
@@ -169,16 +152,12 @@ t[7946]="줍줍의 알"
 t[795]="대지의 봉인"
 t[79535]="바실리스크: 과연 석화를 두려워해야 하는가?"
 t[79536]="훌륭한 도서관의 친구"
-t[796]="<UNUSED>"
 t[7961]="Waskily Wabbits!"
 t[7962]="Wabbit Pelts"
 t[79624]="야, 너도 요리할 수 있어"
 t[79677]="빠른 장보기"
 t[79678]="시식회"
-t[797]="<UNUSED>"
-t[798]="<UNUSED>"
 t[7981]="상품권 1200 매 - 다크문의 아뮬렛"
-t[799]="<UNUSED>"
 t[79939]="부서진 망치"
 t[79940]="사라진 형제"
 t[79945]="십자군 사령관의 명령서"
@@ -197,18 +176,7 @@ t[79976]="여기가 분명해"
 t[79980]="허겁지겁"
 t[8]="도적의 거래"
 t[80]="스탈반의 전설"
-t[800]="<UNUSED>"
 t[80001]="재점화"
-t[8001]="Zombie Cleansing"
-t[801]="<UNUSED>"
-t[802]="<UNUSED>"
-t[8021]="Redeem iCoke Prize Voucher"
-t[8022]="Redeem iCoke Prize Voucher"
-t[8023]="Redeem iCoke Prize Voucher"
-t[8024]="Redeem iCoke Prize Voucher"
-t[8025]="Redeem iCoke Prize Voucher"
-t[8026]="Redeem iCoke Prize Voucher"
-t[803]="<UNUSED>"
 t[804]="사르코스"
 t[8041]="무감바의 힘"
 t[80411]="카즈도르의 부적"
@@ -1217,12 +1185,7 @@ t[8968]="군주 발타라크의 아뮬렛 왼쪽 조각"
 t[8969]="군주 발타라크의 아뮬렛 왼쪽 조각"
 t[897]="여왕 실리시드"
 t[8970]="예언 속의 알카즈 섬"
-t[8971]="REUSE"
-t[8972]="REUSE"
 t[8973]="REUSE"
-t[8974]="REUSE"
-t[8975]="REUSE"
-t[8976]="REUSE"
 t[8977]="델리아나에게 돌아가기"
 t[8978]="모크바르에게 돌아가기"
 t[8979]="펜스타드의 육감"
@@ -1291,7 +1254,6 @@ t[9036]="무쌍의 다리갑옷"
 t[9037]="무쌍의 투구"
 t[9038]="무쌍의 어깨갑옷"
 t[9039]="무쌍의 발덮개"
-t[904]="<UNUSED>"
 t[9040]="무쌍의 건틀릿"
 t[9041]="무쌍의 허리보호대"
 t[9042]="무쌍의 팔보호구"
@@ -1612,7 +1574,6 @@ t[92483]="그림자에 익숙해지기"
 t[92484]="원소의 포옹"
 t[92485]="자연의 학생"
 t[92489]="압도적인 힘"
-t[9249]="40 Tickets - Schematic: Steam Tonk Controller"
 t[925]="케른의 발굽도장"
 t[9250]="아티쉬의 몸통"
 t[92500]="하늘 한 조각"
@@ -1681,7 +1642,6 @@ t[92709]="위대한 모험"
 t[9271]="아티쉬 - 수호자의 지팡이"
 t[9272]="해적 복장 입기"
 t[92727]="사라진 학자"
-t[9273]="Redeem iCoke Prize Voucher"
 t[92741]="불청객"
 t[92742]="우물 검사"
 t[92743]="정복자의 왕관"
@@ -1734,10 +1694,7 @@ t[9292]="부서진 죽음의 수정"
 t[92947]="움직일 때"
 t[9295]="전방에서 온 편지"
 t[92959]="죽어 가는 고대정령들"
-t[9296]="reuse"
 t[92960]="덧없는 정수 착취"
-t[9297]="reuse"
-t[9298]="reuse"
 t[9299]="전방에서 온 쪽지"
 t[93]="갈색 게살 케이크"
 t[930]="빛나는 과일"
@@ -1831,7 +1788,6 @@ t[93465]="드레니시스트 연구 기록"
 t[935]="대지의 왕관"
 t[93510]="깨어나는 기억"
 t[93521]="신들에게 맞선 자"
-t[9353]="Redeem iCoke Gift Box Voucher"
 t[93546]="망령무쇠 광석"
 t[93547]="가시 돋친 해결책"
 t[93551]="찬사"
@@ -2116,8 +2072,6 @@ t[94533]="스나글의 주둥이"
 t[94535]="뾰족털 언덕 좀도둑"
 t[94556]="좀좀의 탈출"
 t[94568]="이교도의 진정한 계획"
-t[9458]="<UNUSED>Potion of Heightened Senses"
-t[9459]="<UNUSED>Anti-crit Potion"
 t[946]="<UNUSED>"
 t[94613]="내 나라를 줄 터이니 말을 다오"
 t[94614]="민물의 악귀"
@@ -2143,19 +2097,13 @@ t[94744]="날뛰는 전사"
 t[94745]="길을 열어라"
 t[94748]="사슬을 부숴라"
 t[94768]="적의 숨통을 끊어라"
-t[9477]="<UNUSED>Potion of Nature's Armor"
 t[94774]="신성한 은총"
-t[9478]="<UNUSED>Portable Healing Font"
 t[94782]="서부 초소"
 t[94789]="바람의 부름"
-t[9479]="<UNUSED>Glorious Standard of the Alliance"
 t[94792]="야수 길들이기"
 t[94793]="야수 길들이기"
 t[948]="오누"
-t[9480]="<UNUSED>Debuff Banner"
-t[9481]="<UNUSED>Light Consumable"
 t[94819]="비상 대책"
-t[9482]="<UNUSED>Nature Resist Potion"
 t[94820]="비상 대책"
 t[94822]="교란의 섬광"
 t[94823]="교란의 섬광"
@@ -2929,7 +2877,6 @@ t[98574]="성스러운 쪽지"
 t[98581]="구시대의 룬"
 t[986]="사라진 주인"
 t[98601]="어려운 길"
-t[987]="<UNUSED>"
 t[98731]="거대한 살쾡이의 혼이 내리는 축복"
 t[98738]="위대한 바람살이 표범 정령의 축복"
 t[98739]="거대한 살쾡이의 혼이 내리는 축복"
@@ -3007,8 +2954,6 @@ t[99212]="멋진 타기"
 t[99213]="멋진 타기"
 t[99216]="멋진 타기"
 t[99257]="수정 심장"
-end)()
-;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["quest"]
 t[99258]="마나에 미치다"
 t[99260]="필리온의 임무"
 t[99267]="비운의 최후"
@@ -3021,7 +2966,6 @@ t[996]="오염된 바람꽃"
 t[99670]="제레만에게 돌아가기"
 t[997]="데날란의 흙"
 t[998]="오염된 바람꽃"
-t[999]="When Dreams Turn to Nightmares"
 end)()
 D.loc = D.loc or {}
 if W["koKR"] then D.loc["koKR"] = D.loc["koKR"] or {}; D.loc["koKR"]["race"] = D.loc["koKR"]["race"] or {} end
@@ -83819,7 +83763,6 @@ t[2342]={d="Varrer o viveiro dos morcegos com esta vassoura não é digno de um 
 t[235]={d="Atenção, jovens aventureiros! Os ermos selvagens do Vale Gris esperam por vocês!$B$BA Horda estabeleceu uma forte presença nas terras ao norte dos Sertões. Nossos dois postos avançados, o Posto Machadada e o Posto da Praia de Zoram, pelejam pela glória da Horda! Os que desejarem se pôr à prova deverão seguir para um desses postos para obter orientações. E atenção: Senani Coração Trovejante, no Posto Machadada, ao norte dos Sertões, procura aventureiros dispostos a tomar parte numa grande caçada no Vale Gris!",o="Fale com Senani Coração Trovejante no Posto Machadada, que fica no Vale Gris."}
 t[2358]={d="Many years ago, the Horns of Nez'ra were stolen from Ravenholdt manor. Across continents and oceans I have searched, only to discover that these insignificant beasts have had it in their possession all along.$B$BSlay every Blackrock orc you cross until the Horns of Nez'ra are recovered. Should you recover the horns, find me in Lakeshire.$B$BDo this for me and your name shall be known to Ravenholdt, $N.",o="Return the Horns of Nez'ra to Arantir's Shadow in Lakeshire."}
 t[2359]={d="Eu tenho vigiado esta torre há semanas, $N. Recentemente, uma grande remessa chegou da Floresta do Crepúsculo e, junto com ela, vieram aqueles guardas.$B$BO que são eles? Eu sei tanto quanto você. Mas posso lhe assegurar uma coisa: eles não são humanos.$B$BDe qualquer forma, o carregamento tinha um baú — que é o que eu presumo que essas abominações estão guardando. O zumbi com espinhos está coma a chave de que precisamos.$B$BPegue aquela chave, entre na torre e descubra o que tem naquele baú. Leve suas descobertas ao Mathias.",o="Roube a chave, entre na Torre Défias e descubra o que tem dentro do Baú da Floresta do Crepúsculo. Leve todas as informações que coletar para Mathias Shaw em Ventobravo. Consulte o Diário de Marta se quiser mais detalhes sobre a torre."}
-t[236]={d="A few weeks ago, I dispatched Watcher Callahan and a few others to the northern border of Duskwood to deal with the wolf infestation. I haven't heard word from him for quite some time. If he followed my instructions, he'll be camped out on the road north from Darkshire. $B$BIf it's on your way, please check up on him and inform him that I am awaiting a progress report from him.",o="Speak with Watcher Callahan."}
 t[2360]={d="Até que enfim, $N. O reconhecimento da AVIN relata atividade particularmente pesada dos Défias em Cerro Oeste.$B$BAparentemente, os Défias ocuparam uma torre de vigia abandonada da Aliança a sudeste do Morro da Sentinela, e a usam como base das operações de recepção de contrabando da rota de suprimentos da Cristarrubra.$B$BVá até Cerro Oeste e fale com a Agente Marta Hari para receber mais instruções. Ela está escondida perto da torre.$B$BE, $N, caso descubram sua presença, a AVIN negará ter conhecimento da sua existência. ",o="Viaje para Cerro Oeste e encontre a Agente Marta Hari para receber instruções."}
 t[237]={d="O Montanhista Sapatorro foi só elogios em relação a você, $r. Por esse motivo, eu vou lhe confiar uma missão da maior importância. Precisamos manter a pressão sobre as forças invasoras de troggs até que os nossos irmãos anões retornem do front da Aliança.$b$bVá para as colinas ao sul e mate 10 Batecrânios Lascapedra e 10 Videntes Lascapedra. Seus ataques vão nos dar algum tempo. Reporte-se quando sua missão estiver concluída.",o="O Montanhista Cascalhaça, da torre de guarda sul, quer que você mate 10 Batecrânios Lascapedra e 10 Videntes Lascapedra e fale novamente com ele."}
 t[2378]={d="Você tem sido de muita serventia aos Sicários, $N, mas talvez esteja na hora de seguir em frente. Embora seja $Gtalentoso:talentosa; nos quesitos furtividade e enganação, você ainda precisa de muito treino.$B$BOs Sicários têm aliados na Mão Despedaçada. Vá atrás daqueles dispostos a nos ajudar. Fale com Shenthul em Orgrimmar.",o="Vá até Orgrimmar e fale com Shenthul no Antro das Sombras."}
@@ -83869,9 +83812,9 @@ t[2541]={d="Os xamãs Masca-pinho que habitam este lugar descobriram um jeito de
 t[255]={d="Pra tu vê, dois meses só para ouvir de Altaforja que receberemos um punhado de soldados para a nossa defesa, e mais dois meses até eles chegarem! Não bastasse nossa cidade estar desprotegida, a escavação e a represa — a represa, tchê! — também estão abertas a ataques.$b$bBah, não tenho escolha, ao que parece. Vou precisar contratar ajuda.$b$bE tu? Parece bem aprumad$Go:a;, $c. Um grupo de ogros montou acampamento a nordeste do lago. Talvez tu possa arrebanhar alguns outros para ajudar a pelear e eliminar a ameaça à nossa cidade?",o="O Magistrado Grã-narina de Thelsamar contratou você para matar 4 Ogros Mo'grosh, 4 Brutamontes Mo'grosh e 4 Impositores Mo'grosh."}
 t[256]={d="Por ordem do Magistrado de Thelsamar:$b$bChok'sul, o ogro que supostamente liderou os ataques contra Thelsamar, o Dique Lapidado e o sítio arqueológico, foi condenado à morte.$b$bSerá oferecida uma recompensa financeira a quem entregar uma prova da morte do facínora ao Magistrado.$b$bChok'sul foi visto pela última vez no acampamento dos ogros, que fica a nordeste de Loch Modan.",o="Mate Chok'sul e entregue a cabeça para o Magistrado Grã-narina, em Thelsamar."}
 t[2561]={d="Após examinar este patuá, $N, descobri o que precisa ser feito. Por favor, pegue-o e faça o que eu disser.$B$BVocê deve explorar as áreas mais profundas da Gruta de Ban'ethil. Lá dentro, você encontrará meu corpo sem alma... Lamento muito pelo que vou lhe pedir, mas não vejo outra maneira de me libertar do controle dos Masca-pinho.$B$BPara que eu possa escapar deles, você terá de matar minha forma física e usar o Patuá Vodu em meu corpo inerte. Após completar esta tarefa, fale novamente comigo.",o="Oben Patafúria quer que você mate seu corpo sem alma e, em seguida, use o Patuá Vodu."}
+t[257]={d="Você acredita mesmo que pode competir em inteligência com Dário, o Ousado, hein? Acho que não! É claro que tem todo o direito de tentar. Vou lhe propor um desafio que deve estar acima de suas habilidades, então não se sinta mal se não estiver à altura.$b$bUm bando de urubus aninhou-se aqui em Loch Modan. Por que não tenta se livrar de alguns desses bichos? Vamos fazer assim, se cumprir meu desafio em quinze minutos, eu lhe darei meu arco ou minha arma.$b$b<Dário $Go:a; encara com desdém.>$b$bParece que você não tem muito a perder, de qualquer maneira.",o="Mate 6 Urubus Montanheses e fale novamente com Dário, o Novato, no Pavilhão dos Andarilhos, dentro de 15 minutos."}
 end)()
 ;(function() if not W["ptBR"] then return end local t = D.loc["ptBR"]["qtext"]
-t[257]={d="Você acredita mesmo que pode competir em inteligência com Dário, o Ousado, hein? Acho que não! É claro que tem todo o direito de tentar. Vou lhe propor um desafio que deve estar acima de suas habilidades, então não se sinta mal se não estiver à altura.$b$bUm bando de urubus aninhou-se aqui em Loch Modan. Por que não tenta se livrar de alguns desses bichos? Vamos fazer assim, se cumprir meu desafio em quinze minutos, eu lhe darei meu arco ou minha arma.$b$b<Dário $Go:a; encara com desdém.>$b$bParece que você não tem muito a perder, de qualquer maneira.",o="Mate 6 Urubus Montanheses e fale novamente com Dário, o Novato, no Pavilhão dos Andarilhos, dentro de 15 minutos."}
 t[258]={d="$nath, é isso? Vejo que está explodindo de orgulho por ter completado o primeiro teste, não é mesmo? Como lhe disse antes, não foi nada demais.$b$bVocê deveria experimentar caçar javali. Confie em mim, isso aqui não se parece em nada com a caça ao javali do Vale Cristálgida, então é melhor tomar bastante cuidado. Vou lhe dar apenas doze minutos desta vez.$b$bNão se sinta mal se falhar. Sou capaz de lhe dar minha roupa do corpo se você conseguir!$b$bJá lhe contei a história de como arranjei minha famosa cicatriz? Não? Foi há dois anos...",o="Mate 5 Javalis Montanheses Anciãos e fale novamente com Dário, o Novato, no Pavilhão dos Andarilhos, dentro de 12 minutos."}
 t[2581]={d="É um fato notório que as hienas possuem uma força tremenda em suas mandíbulas, mas força para romper sete centímetros de aço tório? Impossível, improvável e, no entanto, pude contemplar isso com meus próprios olhos.$B$BAvance pela Barreira do Inferno e traga-me três mandíbulas de rasgarrindo. Enquanto procura pela rasgarrindo, fique atento a javalis e escórpodes. A amostra inicial também requer dois pulmões de javali destroçados e uma tenaz de escórpode.",o="Traga três Mandíbulas de Rasgarrindo, dois Pulmões de Javali Destroçados e uma Tenaz de Escórpode para o Mago Sangrento Drazial."}
 t[2582]={d="Ah, $N, bem-vind$Go:a; de volta. Parece que você gostou da aplicação robusta e operacional derivada do rasgarrindo. Um aviso, embora o efeito imediato seja uma explosão titânica de força, a longo prazo pode ter consequências perigosas para sua inteligência e seu espírito.$B$BDito isso, você tem certeza de que quer mais? Se for o caso, traga-me mais três mandíbulas de rasgarrindo, dois pulmões de javali destroçados e uma tenaz de escórpode.",o="Leve três Mandíbulas de Rasgarrindo, dois Pulmões de Javali Destroçados e uma Tenaz de Escórpode para o Mago Sangrento Drazial."}
@@ -84296,7 +84239,6 @@ t[3568]={d="Está vendo essa taurena atrás de mim? A que parece que vai vomitar
 t[3569]={d="Dê isto para Thersa. Talvez isto a cure... talvez não. Só vamos saber depois que ela tiver bebido o elixir.",o="Dê o Elixir do Arnaldo para Thersa Cantéolo, na Cidade Baixa."}
 t[357]={d="Há um lich na ilha no Lago Águas Claras, ao norte. Embora ele seja um Renegado com livre-arbítrio, ele crê que todos os outros mortos-vivos são escravos do Flagelo, e faz seus lacaios atacarem qualquer um que se aproxime.$B$BNo entanto, como ele é um Renegado, a Rainha quererá falar com ele. E, se ele for habilidoso com a necromancia, o conhecimento dele seria... bastante útil para nós.$B$BPara descobrir a identidade e os talentos dele, eu preciso ver o grimório dele. Entre incógnit$go:a; no acampamento, roube-o e venha falar comigo.",o="Leve o Grimório do Lich para Boanerges Stalactus na Cidade Baixa."}
 t[358]={d="As sepulturas coletivas a sudoeste do Sítio dos Garren, ao norte, foram feitas para acomodar o número... impressionante... de mortos em Tirisfal quando a Peste chegou.$B$BOs corpos nessas sepulturas escaparam à morte-viva até agora, mas o Flagelo enviou gnolls Putricouro para recolher os cadáveres e usá-los para os exércitos deles. Não podemos permitir isso!$B$BSua tarefa é dupla: mate os gnolls Putricouro na sepultura coletiva e no sítio dos Garren e extraia a Linfa Embalsamadora que lhes dá vida.",o="Mate Roubacovas Putricouro e Mestiços Putricouro. Leve 8 frascos de Linfa Embalsamadora para o Magistrado Sevren, em Montalvo."}
-t[3581]={d="Imagine yourself racing across the plains, through forests and over mountains, the wind in your face... Traveling over unseen territory",o="Speak to Saern Priderunner again to learn the Plainsrunning skill."}
 t[359]={d="Preciso de um relatório atualizado de nossa estação de passagem de necroguardas a leste daqui.$B$BPreciso saber se mais tropas do Flagelo conseguiram se infiltrar pelo Baluarte em Tirisfal. Nossa vigília nas fronteiras das Terras Pestilentas deve ser mantida. Não podemos permitir que o Flagelo finque o pé aqui!$B$BVá para o sul seguindo a estrada e então vire para leste na encruzilhada e siga até a estação de passagem. Fale com a Necroguarda Lina. Ela tem a informação de que preciso.",o="Fale com a Necroguarda Lina."}
 t[36]={d="Nunca achei que chegaria o dia em que eu sairia da fazenda. Mas os campos estão infestados de ladrões, e agora está perigoso demais para nós aqui. Assim que o Fazendeiro Taturana concertar a carroça, a gente pega a estrada.$b$bSerá que você não podia me fazer um favor? Deixa eu anotar aqui a minha receita do ensopado de Cerro Oeste. Você leva pra Salma Saldanha, da outra fazenda? A fazenda dos Saldanha fica logo depois da bifurcação na estrada.",o="Vera Taturana quer que você entregue a receita de Ensopado de Cerro Oeste dela a Salma Saldanha."}
 t[360]={d="Apresente-se ao magistrado Sevren com a informação que eu lhe dei. Ele precisa das informações o quanto antes, então apresse-se.$B$BE se você vir qualquer criatura do Flagelo no caminho de volta, acabe com ela. Não podemos deixar que eles vaguem pelas nossas terras impunemente.",o="Fale novamente com o Magistrado Sevren em Montalvo."}
@@ -84639,4 +84581,6 @@ t[4727]={d="Há um esqueleto de tartaruga marinha na areia das praias setentrion
 t[4728]={d="Há uma carcaça de uma espécie de mamífero marinho gigante parcialmente esviscerada na praia. Um carrinho de mão e várias ferramentas foram abandonados perto da criatura encalhada, como se alguém tivesse tentado estudá-la. Apesar de os murlocs a terem destroçado, há o suficiente para levar uma amostra a Gwennyth Bly'Leggonde em Auberdine.",o="Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine."}
 t[4729]={d="Você deve estar se perguntando o que estou caçando aqui. Olhe as jaulas aí! Não está na cara?$B$BEu sou um amante dos animais antes de mais nada, mas meu ofício é o comércio. Eu caço animais exóticos para gente rica e famosa, domestico as feras para que se comportem como bichinhos mansos.$B$BAgora você deve estar se perguntando: \"como posso lhe ajudar, Kibler\"? A resposta é simples: é só levar essa jaula e enfiar uns filhotes de worg aí dentro. Em troca, eu vou domesticar um worg para você!",o="Vá para o Pico da Rocha Negra e encontre Filhotes de Worg Machado Sangrento. Use a jaula para carregar essas pequenas feras. Leve um Filhote de Worg Enjaulado para Kibler."}
 t[473]={d="$N, não só em Algaz que o clã órquico Presa do Dragão está mostrando sua força. O Capitão Punhoforte quer falar com quem estiver disposto a oferecer ajuda contra esses orcs. Ele está dentro da bastilha, na sala de guerra.",o="Fale com o Capitão Punhoforte."}
+t[4730]={d="Há um cadáver semidevorado de uma espécie de mamífero marinho gigante na praia. Um bando de murlocs, mais fortes do que aqueles encontrados perto de Auberdine, se estabeleceram em torno da criatura caída. Há o suficiente dela para levar uma amostra de seus ossos para Gwennyth Bly'Leggonde em Auberdine.",o="Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine."}
+t[4731]={d="Há outra carcaça de tartaruga marinha encalhada na costa. Esse cadáver tem uma carruagem abandonada presa ao casco. Talvez essa criatura tenha sido levada para o litoral por seres desconhecidos, em vez de encalhar, como algumas das outras carcaças sugerem. Os poderosos murlocs Brumagris se instalaram na carcaça.$B$BNa carruagem, você encontra uma caixa com marcas estranhas. Talvez Gwennyth Bly'Leggonde em Auberdine consiga entender.",o="Leve a Caixa com Marcações Estranhas para Gwennyth Bly'Leggonde em Auberdine."}
 end)()

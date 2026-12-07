@@ -28801,7 +28801,6 @@ t[2342]={d="Sweeping the bat pens with this broom is not befitting a Garrett!  I
 t[235]={d="年輕的冒險者們，注意了！梣谷的野獸正在等著你們！$B$B部落在貧瘠之地以北的區域建立了強大的基地。我們的兩個前哨站——碎木崗哨和左拉姆海岸崗哨——正在努力地為部落的榮耀而戰！想要證明自己能力的勇士就到那兒去吧。碎木崗哨位於貧瘠之地的正北方，塞娜尼·雷心正在那裡招募願意參與梣谷狩獵中的冒險者！",o="與梣谷碎木崗哨的塞娜尼·雷心談話。"}
 t[2358]={d="Many years ago, the Horns of Nez'ra were stolen from Ravenholdt manor. Across continents and oceans I have searched, only to discover that these insignificant beasts have had it in their possession all along.$B$BSlay every Blackrock orc you cross until the Horns of Nez'ra are recovered. Should you recover the horns, find me in Lakeshire.$B$BDo this for me and your name shall be known to Ravenholdt, $N.",o="將奈茲拉之角交給湖畔鎮的阿蘭提爾。"}
 t[2359]={d="I've been staking out this tower for weeks, $N. Recently a major shipment came through from Duskwood, and along with it came those guards.$B$BWhat are they? Your guess is as good as mine. I can tell you one thing - they aren't human.$B$BAnyhow, the shipment had a chest - which is what I assume those abominations are guarding. The zombie with the spikes holds a key we'll need.$B$BGet that key, get in the tower, and uncover whatever is in that chest. Take your findings back to Mathias.",o="偷取迪菲亞塔樓鑰匙，進入迪菲亞塔樓，看看暮色森林的箱子裡到底有什麼東西，然後向暴風城的馬迪亞斯·肖爾彙報。"}
-t[236]={d="A few weeks ago, I dispatched Watcher Callahan and a few others to the northern border of Duskwood to deal with the wolf infestation. I haven't heard word from him for quite some time. If he followed my instructions, he'll be camped out on the road north from Darkshire. $B$BIf it's on your way, please check up on him and inform him that I am awaiting a progress report from him.",o="Speak with Watcher Callahan."}
 t[2360]={d="Not a moment too soon, $N. SI:7 reconnaissance is reporting unusually heavy Defias activity in Westfall.$B$BIt would seem that the Defias have taken over an abandoned Alliance watch tower southeast of Sentinel Hill and are using it as a base of operations to smuggle in goods from the Redridge supply route.$B$BGet to Westfall and contact Agent Kearnen for your debriefing. You will find her hidden near the tower.$B$B...and $N, should you be discovered, SI:7 will disavow all knowledge of your existence. ",o="去西部荒野和密探吉爾妮談話。"}
 t[237]={d="巡山人庫伯弗林特總是在我面前稱讚你，$c。因此現在我要交給你一個極其重要的任務，你必須不斷給那些入侵的穴居人施加壓力，直到我們的兄弟們從聯盟前線回來。$b$b到南部的丘陵去，殺掉10個碎石怪擊顱者和10個碎石怪先知。你的行動可以為我們贏得一點時間，完成任務後就回來向我報告。",o="南部警戒塔的巡山人格拉維戈要你殺掉10個碎石怪擊顱者和10個碎石怪先知，然後回去向他彙報。"}
 t[2378]={d="You have served the Deathstalkers well, $N, but perhaps it is time for you to venture outward. While you have shown aptitude in the ways of stealth and deception, you still require much training.$B$BThe Deathstalkers have allies within the Shattered Hand. Seek out those that would assist us - find Shenthul in Orgrimmar.",o="前往奧格瑪，和暗影裂口那的申蘇爾談話。"}
@@ -29276,7 +29275,6 @@ t[3568]={d="See that tauren behind me--the one who looks like she's going to be 
 t[3569]={d="Give this to Thersa. Perhaps it will cure her... perhaps not. We really won't know until after she drinks it.",o="將科雷的藥劑交給幽暗城的瑟爾薩·風歌。"}
 t[357]={d="北邊澈水湖中的一個小島上住著一個巫妖。雖然他是個獨立的亡靈，不過他認為其他所有的亡靈都是天譴軍團的奴隸，他的爪牙會襲擊任何靠近他的人。$B$B他是個無主之人，所以黑暗女王想要招降他。如果他確實精通於巫術的話，那麼他的知識會對我們很有幫助。$B$B不過我得先看過他的法術書才能瞭解他的身份和學問。潛入他的營地，把書拿回來見我。",o="把巫妖的法術書帶給幽暗城的比索·埃斯沙德。"}
 t[358]={d="北邊的加倫鬼屋你去過嗎？那個地區的西南角是一大片亂葬崗，裡面葬著提里斯法一帶的大量因瘟疫而死的人。$B$B那邊墳墓裡的屍體大多沒能變亡靈，但最近天譴軍團派出了一群腐皮豺狼人到那裡去收集屍體，以此來壯大他們的軍隊。我們不能允許這樣的事情發生！$B$B你的任務有兩個：殺光躲在亂葬崗和加倫鬼屋裡的腐皮豺狼人，並把他們身上的防腐劑搶回來，正是這種防腐劑使他們活過來的。",o="殺死腐皮盜墓賊和混血腐皮豺狼人。 給布瑞爾的執政官塞弗倫帶回8瓶防腐劑。"}
-t[3581]={d="Imagine yourself racing across the plains, through forests and over mountains, the wind in your face... Traveling over unseen territory",o="Speak to Saern Priderunner again to learn the Plainsrunning skill."}
 t[359]={d="I need a fresh report from our Deathguard waystation to the east.$B$BI must know if more Scourge forces have slipped past The Bulwark and into Tirisfal.  Our vigilance on the border to the Plaguelands must be maintained - we can't let the Scourge get a stronger foothold here!$B$BTravel south along the road, then east at the fork to the waystation.  Speak with Deathguard Linnea.  She has the information I need.",o="與亡靈衛兵林奈談話。"}
 t[36]={d="我從來沒有想過有一天會被迫離開我的農莊。但是現在，那些滿是小賊和強盜的田地對我們來說已經是太過危險了。等法布隆修好他的車之後，我們就要逃離這裡了。$b$b或許你能幫我一個小忙？先讓我把我的獨家絕活雜味燉肉的食譜給抄下來，然後你幫我把它交給薩爾瑪·薩丁。薩丁農場就在路口的另一邊。",o="弗娜·法布隆要求你將她的雜味燉肉食譜交給薩爾瑪·薩丁。"}
 t[360]={d="現在帶著這些情報回到執政官塞弗倫那裡去吧。他急需這幾份報告，你動作最好快點。$B$B如果你回程的路上看見了任何天譴軍團的成員，就順便幹掉他們，我們可不能讓這些垃圾在我們的地盤上胡作非為。",o="向布瑞爾的執政官塞弗倫報告。"}
@@ -29347,11 +29345,11 @@ t[3791]={d="坦白說吧，$N。我對達納蘇斯的大德魯伊以塞納里奧
 t[38]={d="來幫我完成這道西部荒野燉肉吧！拜託啦，幫我找到這些材料：$b$b3塊禿鷲肉$b3個血牙野豬的鼻子$b3顆魚人的眼睛$b3棵秋葵",o="薩爾瑪·薩丁需要3塊禿鷲肉、3個血牙野豬的鼻子、3顆魚人的眼睛和3棵秋葵。"}
 t[380]={d="我們的一項最重要的任務就是獲取賴以生存的自然資源。即使在當年聯盟最鼎盛的時候，黃金資源也是非常缺乏的。$b$b這裡的西北面有一處金礦，我們需要礦坑裡的資源，但是那裡蜘蛛橫行，我們根本無法進去採掘金礦。我手上沒有人可以去完成這項任務，所以我們只有一步一步慢慢地來。去那裡看看吧，也許你能做些什麼……",o="執行官阿倫要你去殺掉10隻小夜行蜘蛛和8隻夜行蜘蛛。"}
 t[3801]={d="你好，$N。我是弗蘭克羅恩·鑄鐵。沒錯，正是我創造了以石頭為基礎的建築方法。在探索這個飽受戰爭創傷的世界的旅途中，你一定見過了不少由我設計建造的建築物。$B$B你也許想要知道我為什麼在這裡，以及我想要你幫我做些什麼——這些問題都很合理。$B$B我當然需要你的幫助。作為請求你幫助我的交換條件，我會給你一把鑰匙，讓你得以進入這座由我建造的……被詛咒的城市。",o="如果你想要得到進入這座城市主城區的鑰匙，就去和弗蘭克羅恩·鑄鐵談話。"}
-end)()
-;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["qtext"]
 t[3802]={d="你可以在秩序競技場外的工匠大廳裡找到弗諾斯·達克維爾。殺掉那個卑鄙的傢伙，拿回我的鐵膽之錘。$B$B把鐵膽之錘拿到索瑞森神殿去，然後把它放在正確的地方——就是我的雕像的手裡。$B$B當你把鐵膽之錘放上去之後，我存放主宰鑰匙的那個小機關將會打開。更重要的是，鐵膽之錘將會永遠掌握在我的手中。如果有人想要拿走戰錘的話，那整座雕像和戰錘都會碎裂，永遠無法修復。",o="殺掉弗諾斯·達克維爾並拿回戰錘鐵膽。把鐵膽之錘拿到索瑞森神殿去，將其放在弗蘭克羅恩·鑄鐵的雕像上。"}
 t[381]={d="得知我們在金礦的進展非常順利，你一定很開心吧？得益於你的幫助，我們終於可以把注意力放到別的事情上了。$b$b我的斥候報告說，一支血色十字軍的小分隊在東南方建立了營地。血色十字軍是一個卑鄙的組織，他們視我們為死敵，只要有一個亡靈——無論是巫妖王的爪牙還是我們被遺忘者——還活著，他們就不會停止追殺我們的行動。所以我們必須先發制人！$b$b你要多加小心，這些邪惡而狂妄的十字軍是一群非常危險的傢伙。",o="從血色信徒和血色新兵身上收集12枚血色十字軍臂章，把它們交給執行官阿倫。"}
 t[382]={d="布瑞爾那邊的上級發來給我的檔案顯示，有一個從血色修道院出發的血色十字軍斥候已經潛入了喪鐘鎮。有報告說這個人攜帶著非常重要的情報。至於更多的細節，我不得而知。但不管怎麼樣，我們必須得到這份情報！$b$b你是我眼前能配合調動的最適人選，$n。找到那個信差，帶回你能取得的任何情報。",o="到十字軍營地去殺掉信差邁文·考加爾，將你發現的情報交給執行官阿倫。"}
+end)()
+;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["qtext"]
 t[3821]={d="Sha'ni was sent to investigate reports of strange ritualistic activity coming from the Firegut ogres of the Burning Steppes over three weeks ago.$B$BGoretooth tells me that he hasn't heard from anyone in that platoon and that it's best that I move on and focus on the task at hand. Can you believe it? That's my wife!$B$BI can't leave my post, $N, but I must know what became of Sha'ni. Travel to the Burning Steppes and search for her.",o="到燃燒平原去找到沙妮·長齒。"}
 t[3822]={d="My whole platoon was captured, $N. All were slain - except me.$B$BTheir leader, Krom'Grul, wanted to save me for some sort of ritual.$B$BI was chained to this altar and brutalized by the beast. My physical being ceased functioning after an hour of this torture. The beast then ripped my wedding nose-ring off of my face and stuck it on his finger. I had never seen such savagery!$B$BFind Krom'Grul and kill him! Take my ring back to Thal'trak.$B$BAnd $N, tell him that we will meet again... in another life. ",o="從克羅格盧爾手中拿回沙妮的鼻環，把它還給卡加斯的薩特拉克。搜尋巨槌石的每一處山洞和礦坑。"}
 t[3823]={d="We must strike at our enemies before they strike at us!$B$BI'll make this brief, soldier.$B$BThe Firegut ogres of the Burning Steppes are allies of the Blackrock orcs. They work closely with those vile orcs, keeping the mineral rich Dreadmaul Rock guarded and the supply lines open at all times.$B$BLeave your mark, $N. Cripple their forces and return to me when the job is done.$B$B<Oralius grabs at the air and makes a choking motion.>$B$BI WILL KILL YOU, WINKY!",o="殺掉15個火腹巨魔法師、7個火腹巨魔和7個火腹蠻兵，完成任務之後向奧拉留斯報告。"}
@@ -29754,7 +29752,6 @@ t[505]={d="我是南海鎮的新鎮長，前一任鎮長被刺殺之後，我剛
 t[5050]={d="看起來我錯怪你了，$N，為此我應向你道歉。我姐姐送給我許多東西，包括看起來很滑稽的費爾斯通農場地契，我想我一時半會是沒法收回它了。$B$B如果我姐姐的靈魂還被束縛在農場不能安息，請你幫幫忙……你能把這個還給她嗎？這是她的半個護身符，她的丈夫拿著另外一半。$B$B或許當她知道我拿到這些東西之後就可以安息了。",o="把半個好運護符還給西瘟疫之地的詹妮絲·費爾斯通。"}
 t[5051]={d="這個可憐的鬼魂繼續說道：$B$B「我好冷，約翰，把你的護身符帶給我，我們就可以在一起了！快點，約翰，在瘟疫把我們變成可惡的野獸之前！我看不到你，約翰……但是我知道你就在附近。我感覺你就在我身旁，」$B$B或許，找到另一半的護身符並組合起來，就能組成珍妮絲·菲爾斯通的靈魂所尋找的東西。",o="在西瘟疫之地的菲爾斯通農場的某個地方找尋另外半個幸運符並組合起來。 把幸運符交給西瘟疫之地菲爾斯通農場的珍妮絲·菲爾斯通。"}
 t[5052]={d="Along with the thorns, the blood affected <snort> other aspects of the earth: blood red stones mixed in with other minerals. The Bristleback dig up these shards and carry them as totems <snort> for strength in battle and as totems for their magics. <snort>$B$BI know the secrets of that magic.$B$BBring Mangletooth one of these blood shards to show you understand. Bring Mangletooth many of the shards, and he will bless you with quilboar magic--the magic of Agamaggan! <snort>",o="給陶拉祖營地的碎牙帶去一塊血岩碎片。 如果你想要他賜予你阿迦瑪甘的力量，就搜集更多的血岩碎片。"}
-t[5053]={d="This quest will send you mail to your mail box. Just hit complete.",o="Test quest to see if mail is sent to your mailbox. Just hit complete, then go check your mail.$B$BHave a nice day."}
 t[5054]={d="In the snowy mountains of Winterspring, a skilled hunter stalks his prey... I speak of Ursius of the shardtooth bears, an agile and clever beast.$B$BI send you now against him. He roams the sloping hills to the west of Everlook. Find and hunt him, before he discovers your intent.$B$BAll that have gone up against Ursius have quickly found themselves to be the prey, and he, the hunter. Stay on your guard.",o="費伍德森林血毒崗哨的斯托姆·影蹄想要你去殺死尤西烏斯。"}
 t[5055]={d="Swift, and clever, Brumeran glides silently across the snowy landscape of southern Winterspring. But do not let her graceful appearance convince you that she is harmless. All that cross her pay considerably, and often with their own lives.$B$BSeek out Brumeran of the chillwind among the chimera. Defeat her, then return again to me.",o="費伍德森林血毒崗哨的斯托姆·影蹄想要你去殺死布魯米蘭。"}
 t[5056]={d="在冬泉谷的北方，有一大群兇猛的雪豹聚集在一處被稱作霜刀石的地方。這些豹子的首領是希洛塔姆。打敗她，你的同伴就會對你充滿敬意。$B$B再去一次冬泉谷，一到那裡就開始從霜刃豹身上搜集它們的肉。找到希洛塔姆之石，把肉放在那裡，這樣就可以召來憤怒的希洛塔姆。$B$B迎戰狂怒的霜刃豹首領，並打敗她。",o="費伍德森林血毒崗哨的斯托姆·影蹄想要你去殺死希洛塔姆。"}
@@ -30131,7 +30128,6 @@ t[599]={d="太令我吃驚了！那麼血帆海盜正計畫著進攻藏寶海灣
 t[6]={d="Garrick Padfoot - a cutthroat who's plagued our farmers and merchants for weeks - was seen at a shack near the vineyards, which lies east of the Abbey and across the bridge.  Bring me the villain's head, and earn his bounty!$B$BBut be wary, $N.  Garrick has gathered a gang of thugs around him.  He will not be an easy man to reach.",o="殺死加瑞克·帕德弗特，帶著他的頭到北郡修道院去找維里副隊長。"}
 t[60]={d="你好，$g親愛的先生:尊貴的女士;！你有時間嗎？$B$B我和我兄弟在暴風城開了間藥店，我現在正在這一帶收集些大蠟燭，以便提取其中的蠟。你能幫助我嗎？$B$B你可以在狗頭人的身上找到大蠟燭，我聽說在艾爾文森林的礦坑一帶有很多狗頭人……在南邊的法戈第礦坑和東邊的玉石礦坑裡也有不少。我建議你去這兩個礦坑裡看看。",o="幫閃金鎮的威廉·匹斯特收集8支大蠟燭。"}
 t[600]={d="最近，風險投資公司在荊棘谷一帶展開了一系列的行動，這讓我們這些誠實努力的哥布林們，你看，比如我，根本沒辦法在這裡討生活了！拜託，你一定要幫幫我！$B$B風險投資公司打算在北邊的水晶礦坑那裡採礦，可是由於那邊的石化蜥蜴到處肆虐，他們根本沒辦法進入礦坑，只能在周圍的山上開採歌唱水晶。$B$B去把他們的水晶都搶來，讓他們知道他們不該在這片叢林裡如此囂張。$B$B還有……嗯嗯……把那些水晶給我帶回來當證據！",o="給藏寶海灣的克蘭克·菲茲巴布帶回10塊藍色歌唱水晶。"}
-t[6000]={d="$N! I would not have expected to see you in the area were however instructed to hold after you look out.$B$BHighest one time of your training is continued. With the next attendance in Stormwind should you with Gakin clean-look. $B$BIt will expect you.",o="Announces you to Gakin the Darkbinder in the Magic quarter of Stormwind."}
 t[6001]={d="Directly east of Auberdine lay many moonkin caves.  The one closest to Auberdine has a Moonkin Stone inside it.  Lunaclaw, the defender of the stone, will face you only when Cenarion Moondust is applied to it.  Lunaclaw possesses within it a strength that you must use as one of the Claw.$B$BYou've earned the right to use this Cenarion Moondust, $N... now show me that you've earned the right to possess the strength of body and the strength of heart needed as a druid!",o="使用奧伯丁的月夜梟獸之石上面的塞納里奧月塵引出月爪梟獸，然後擊敗月爪梟獸並吸取它所擁有的身心之力。 任務完成之後，與達納蘇斯的瑪斯雷·馭熊者談話。"}
 t[6002]={d="在貧瘠之地的陶拉祖營地西邊——就在快要進入莫高雷的地方——有一塊月夜梟獸之石。月夜梟獸是一種特殊的獸類，不是當地土生土長的動物。月爪梟獸是那塊石頭的守護者，只有當塞納里奧月塵灑在石頭上的時候它才會出現。月爪梟獸的體內有一種力量，你必須得到這種力量，才能成為真正的利爪德魯伊。$B$B你已經獲得了使用塞納里奧月塵的權力，$N……現在向我證明你已經贏得了擁有身心之力的權力！",o="使用莫高雷與貧瘠之地交界處的月夜梟獸之石上面的塞納里奧月塵引出月爪梟獸，然後擊敗月爪梟獸並吸取它所擁有的身心之力。 任務完成之後，與雷霆崖的圖拉克·符文圖騰談話。"}
 t[6004]={d="我以間諜的身份來此暗中搞破壞，並負責偵查壁爐谷的防禦力量。聯盟中的一些人認為這座小鎮的重要性並不局限於其歷史意義，不過這與我的工作無關。但無論如何，我要好好休息一下才有精力繼續做事。$B$B如果你願意的話，我願意出大價錢換取你的幫助。沿著堡壘附近的營帳往南查看。如果你能證明自己的實力，或許你就能幫上我的大忙呢。",o="殺死2個血色醫護員、2個血色獵人、2個血色魔法師和2個血色騎士，然後回到西瘟疫之地的科爾斯塔·迪普沙東那兒。"}
@@ -30541,10 +30537,10 @@ t[734]={d="太好啦，太好啦。$B$B<魯特維爾看了你一會兒，又去�
 t[735]={d="雅格因的筆記？你要它幹什麼？沒關係，我不該問這個。$B$B我會幫你的，因為我這裡還有一本。我們得互相幫助，對不對？這樣我們才能各自獲利。$B$B我需要三件寶物，把它們給我拿來，我就給你那本筆記。$B$B我不會說出它們的名字，因為可能有人正在偷聽，不過我可以把這幾個名字寫下來。",o="找齊葛利·硬骨的便箋上列出的東西，然後把它們交給鐵爐堡的葛利·硬骨。"}
 t[736]={d="You need Yagyin's Digest?  Your plan, then, is to gather another flock?  Of course it is...and of course I will help you, $gbrother:sister;.$B$BBut you must help me too.$B$BI require three items of power.  Bring me these and the digest will be yours.$B$BI cannot utter the names of these items, but I will write them down.$B$BGet me the items on this list.  If you can do that, then you are truly worthy of opening your own chapter of our order.",o="把貝爾杜加的便箋上列出的東西帶給幽暗城的看守者貝爾杜加。"}
 t[7361]={d="<Najak snarls.>$B$BBefore the night elves existed there was troll. It was from troll that the night elves came.$B$BTheir mutinous attacks against my people will not be tolerated. Staghelm seeks to wipe us out - to leave no trace of those that bore him and his ilk. It will not happen!$B$BFor every night elf that you slay and decapitate, Najak will grant you favor amongst the Darkspear. Word of your deeds will be spread across Kalimdor and the Eastern Kingdoms. Go now and serve the Darkspear!",o="You have been tasked with slaying opposing night elf players in Alterac Valley.$B$BKill a night elf and return to Najak Hexxen at Frostwolf Keep with a Severed Night Elf Head."}
-end)()
-;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["qtext"]
 t[7362]={d="The Elder Crone has sent me to this warzone to research the other races. More specifically, I am to collect gnome samples. Magatha is primarily interested in their survivability. Aye, the gnomes - while pitifully weak and miniscule - exude great resilience both in and out of combat.$B$BFortunately for you, I am looking for ruffians to do Magatha's bidding. Return to me with tufts of gnome hair and you shall be known to the tauren as an ally.",o="You have been tasked with slaying opposing gnome players in Alterac Valley.$B$BKill a gnome and return to Ravak Grimtotem at Frostwolf Keep with a Tuft of Gnome Hair."}
 t[7363]={d="Humans are so utterly detestable.$B$B<Commander Philips grimaces.>$B$BWhile it is true that I am a soldier of Frostwolf, I remain a servant of Sylvanas.$B$BDuring my tour of duty, I do extra work on the side for the Dark Apothecaries of the Undercity.$B$BI have been tasked with collecting human bone chips that are to be used in curing the human condition.$B$BI am authorized to pass that task on to my subordinates.$B$BFind them. Kill them. Return their bone chips to me.",o="You have been tasked with slaying opposing human players in Alterac Valley.$B$BKill a human and return to Commander Louis Philips (who wanders between the front lines and Frostwolf keep) with a  Human Bone Chip.$B$BA cure for the human condition is close at hand!"}
+end)()
+;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["qtext"]
 t[7364]={d="The High Tinkerer himself has sent me to this field of battle to defend my gnomish brothers and sisters. We have received word that the tauren are singling out and slaying gnomes. Worst of all, they are removing tufts of glorious gnome hair from the corpses of the fallen. These atrocities must be stopped. We must reciprocate!$B$BI want them de-hoofed, $c. Bring me their hooves! Show yourself as an ally of the gnomes.",o="妳被指派去殺死奧特蘭克山谷中的牛頭人玩家。 殺死壹個牛頭人，然後把牛頭人的蹄子交給丹巴達爾的德爾克。"}
 t[7365]={d="Staghelm has given the order. All trolls on the field of battle must be exterminated. Their preposterous claims of birthing night elves must be met with force and due prejudice.$B$BSlay them and return to me with their mojo. To reiterate: I want you to steal their mojo.",o="妳被指派去殺死奧特蘭克山谷中的巨魔玩家。 殺死壹個巨魔，將暗矛巨魔魔精交給丹巴達爾的亞斯拉瑪尼斯。"}
 t[7366]={d="The Archbishop is as kind as he is wise. For a man to look mercifully on such a wretched lot...$B$B<Commander Philips shakes his head in disbelief.>$B$BToo kind... Just too kind.$B$BThe Archbishop asks that we take pity on the undead and grant them swift and permanent deaths. For this grand display of mercy, we merely require their black, disease ridden hearts.$B$BBring me the hearts of the Forsaken so that they may be ceremoniously incinerated at the Cathedral of Light. Make haste, $N!",o="妳被指派去殺死奧特蘭克山谷中的被遺忘者玩家。 殺死壹個被遺忘者，然後把壹枚被遺忘者的精華交給指揮官卡爾·菲利普（他壹般在伐木場和礦井之間徘徊）。"}
@@ -30813,7 +30809,6 @@ t[79976]={o="不管這裡的人是誰，你都剛好錯過對方。"}
 t[79980]={o="找出等待著你的事物。"}
 t[8]={d="嘿，朋友！幫我一個忙如何？一大堆殭屍和蜘蛛實在讓我應接不暇。$B$B我手裡有一封要送到布瑞爾的信，是要送給一個名叫蕾妮還是什麼的旅店老闆。別管她姓什麼啦！$B$B總之，那裡是一個舒適而溫暖的小地方，裡面都是些努力地想活在這個世界上的瘟疫受害者，當然那裡也是你休息的好去處。你應該自己去看看……如果你願意跑一趟，我會給你不錯的報酬。",o="將一封無聊的信送給在提里斯法林地的布瑞爾旅店老闆蕾妮。"}
 t[80]={d="有一段時間我一直注意著斯塔文這個討厭的傢伙。如果這些東西都是他寫的，那就足以給他定罪了。$b$b書記員達爾塔多年以來一直負責著鎮裡的檔案，他很擅長辨認筆跡。把這張紙給他，看看是否和檔案裡面斯塔文的簽名筆跡相吻合。",o="把染血的日記書頁交給書記員達爾塔。"}
-t[8001]={d="I am Corpus and you are a wretched speciman, YES! You will do nicely, It has become overcrowded in this town and it is getting harder to find a empty grave. Can you help me get rid of some of the filthy zombies investing my graves, 5 should be enough to guarantee me a resting space.",o="Kill 5 Wretched Zombies"}
 t[804]={d="看見你為我這麼一個素不相識的可憐傢伙做了這麼多事情，我突然又堅強了起來。我絕不能就這麼輕易地死在這種地方！我得堅持下去！$b$b可現在我還是不能自己回到大獸穴去。$n，請你再幫個忙，回大獸穴向高內克報告一下我現在的情況。",o="將哈納祖目前的狀況告訴大獸穴內的高內克。"}
 t[80411]={o="在祖爾法拉克中尋找卡茲多咒符。接著再交給拉文霍德莊園的法拉德。你必須隻身完成任務。"}
 t[80453]={o="將卡茲多咒符交給位在拉文霍德莊園地下室的薩恩‧刀鏈。"}
@@ -31988,10 +31983,7 @@ t[9292]={d="在陷入憎恨的屍體身上，你發現破碎的水晶，以微�
 t[92947]={o="殺死7個奧拉凱斯守護者、7個奧拉凱斯招魂師、7個奧拉凱斯大劍師，之後再向奧基爾聖殿的休莎‧迅風回報。"}
 t[9295]={d="You found this letter on one of the many Scourge minions you've slain. From its appearance and smell, it has been with the undead for some time. Perhaps someone at Light's Hope Chapel would be interested in examining it further...",o="將被撕碎的信交給東瘟疫之地聖光之願禮拜堂的名單登記員。"}
 t[92959]={o="追擊並摧毀腐化的古樹裂皮，接著再把種子埋到他的遺骸之中。"}
-t[9296]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
 t[92960]={o="幫伊蓮娜‧語月取回6個瞬逝精華。"}
-t[9297]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
-t[9298]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
 t[9299]={d="You found this letter on one of the many Scourge minions you've slain. From its appearance and smell, it has been with the undead for some time. Perhaps someone at Light's Hope Chapel would be interested in examining it further...",o="將潦草的便箋交給東瘟疫之地聖光之願禮拜堂的名單登記員。"}
 t[93]={d="我可以告訴你一個小秘密——黑「螃蟹」蛋糕實際上是用蜘蛛腿做的！我知道這聽起來有點噁心，不過這種蛋糕的味道絕對芳香美味而且是很好的點心！幫我找點黏糊的蜘蛛腿來，我很快就能做好給你。$B$B我聽說結網毒蜘蛛身上很容易拿到這種東西——它們的巢穴就在北邊，在山丘和小河之間。",o="收集6條黏糊的蜘蛛腿，把它們交給夜色鎮的廚師格魯奧。"}
 t[930]={d="一顆又大又圓的果實掛在葉下。$B$B你覺得德納蘭一定會想要研究一下這東西。",o="把這顆發光的水果交給奧拉密斯湖的德納蘭。"}
@@ -32044,8 +32036,6 @@ t[93269]={o="將永望鎮的郵件帶去給海加爾山山頂的旅店老闆塞�
 t[933]={d="在達納蘇斯城門的東南方還有一口月井，就在亞里斯瑞恩之池的岸邊。由於瘤骨熊怪的數量無節制地增長，以及他們對於這個地區的瘋狂攻擊，哨兵們根本無法有效地控制這一地區。$b$b在尋找月井的時候小心點，一定要時刻握緊你的武器。",o="用月井的水裝滿紅玉瓶，然後把它交給多蘭納爾的科瑞薩斯·月怒。"}
 t[9330]={d="This flame, stolen from the heart of Stormwind itself, floods you with warmth. This raw power is foreign to you, but the Talespinner might know more...",o="將暴風城營火帶給節慶故事使者。"}
 t[9331]={d="This flame, stolen from the heart of Ironforge itself, floods you with warmth. This raw power is foreign to you, but the Talespinner might know more...",o="將鐵爐堡營火帶給節慶故事使者。"}
-end)()
-;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["qtext"]
 t[93317]={o="收集6塊風歌蟹肉。"}
 t[93318]={o="在申德高地殺死『貪食者』弗加拉，並將她的頭顱帶給達納里‧吼幕。"}
 t[93319]={o="從申德高地的高地強盜身上收集10個被偷走的風石。"}
@@ -32077,6 +32067,8 @@ t[93551]={o="前往海加爾山，在哀悼之眠的壞掉的火砲附近使用�
 t[93552]={o="在坦德爾林地從原始風石身上收集15個風石簇。"}
 t[93567]={o="在哀悼之眠的壞掉的火砲旁，讓第三次大戰的精兵訴說他的故事。"}
 t[93568]={o="把部分消化的項圈交給知道的人。你應該可以在淒涼之地的申德拉斯找到他。"}
+end)()
+;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["qtext"]
 t[93574]={o="尋找對食屍者的甲殼感興趣的人。"}
 t[93584]={o="擊殺10個黑荊精兵和10個荒烙教徒"}
 t[93585]={o="護送塔托神父到避難營。"}
@@ -33164,8 +33156,6 @@ t[1001]="傳聲盒411號"
 t[1002]="傳聲盒323號"
 t[1003]="傳聲盒525號"
 t[1004]="新的邊疆"
-t[1005]="What Lurks Beyond"
-t[1006]="What Lies Beyond"
 t[1007]="遠古雕像"
 t[1008]="左拉姆海岸"
 t[1009]="盧澤爾"
@@ -33246,7 +33236,6 @@ t[1076]="西部荒野中的惡魔"
 t[1077]="給加克希姆的特快專遞"
 t[1078]="完鱗歸瑪倫"
 t[1079]="隱秘行動：A"
-t[108]="<TXT> Mystery Reward"
 t[1080]="隱秘行動：B"
 t[1081]="泰蘭妲的接待"
 t[1082]="向塞恩希爾報告"
@@ -33267,7 +33256,6 @@ t[1095]="新的指示"
 t[1096]="格雷蘇"
 t[1097]="艾爾默的任務"
 t[1098]="影牙城堡裡的亡靈哨兵"
-t[1099]="Goblins Win!"
 t[11]="懸賞河爪豺狼人"
 t[110]="昆蟲研究"
 t[1100]="亨里格的日記"
@@ -33348,7 +33336,6 @@ t[1170]="奧妮克希亞的血脈"
 t[1171]="奧妮克希亞的血脈"
 t[1172]="奧妮克希亞的血脈"
 t[1173]="挑戰莫格穆洛克"
-t[1174]="Gnomes Win!"
 t[1175]="安全隱患"
 t[1176]="減輕負重"
 t[1177]="餓！"
@@ -33417,7 +33404,6 @@ t[126]="山中的嚎叫"
 t[1260]="摩根·斯特恩"
 t[1261]="瑪格的囑託"
 t[1262]="向佐爾報告"
-t[1263]="The Burning Inn <CHANGE TO GOSSIP>"
 t[1264]="失蹤的使節"
 t[1265]="失蹤的使節"
 t[1266]="失蹤的使節"
@@ -33436,9 +33422,7 @@ t[1278]="<nyi> <TXT> The Grim Totem Clan"
 t[1279]="<nyi> <TXT>The Centaur Hoofprints"
 t[128]="懸賞：黑石氏族"
 t[1280]="<nyi> <TXT>The Centaur Hoofprints"
-t[1281]="Jim's Song <CHANGE TO GOSSIP>"
 t[1282]="微笑的吉姆"
-t[1283]="Fire at the Shady Rest <CHANGE TO GOSSIP>"
 t[1284]="可疑的蹄印"
 t[1285]="戴林的下屬"
 t[1286]="背叛者"
@@ -33600,7 +33584,6 @@ t[1498]="防禦之道"
 t[1499]="邪靈劣魔"
 t[15]="回音山調查行動"
 t[150]="魚人偷獵者"
-t[1500]="Waking Naralex"
 t[1501]="虛空中的生物"
 t[1502]="索恩格瑞姆·火眼"
 t[1503]="鍛造好的鋼錠"
@@ -33955,7 +33938,6 @@ t[2342]="尋找寶物"
 t[235]="梣谷狩獵"
 t[2358]="奈茲拉之角"
 t[2359]="克拉文之塔"
-t[236]="Awaiting Word"
 t[2360]="馬迪亞斯和迪菲亞盜賊"
 t[2361]="修復項鏈"
 t[237]="保衛國王的領土"
@@ -34314,7 +34296,6 @@ t[3130]="憎世納迦之戰"
 t[314]="保護牲畜"
 t[3141]="洛拉姆斯"
 t[315]="完美烈酒"
-t[316]="<UNUSED>"
 t[3161]="加茲瑞迪安"
 t[317]="貝爾丁的補給"
 t[318]="艾沃沙酒"
@@ -34465,7 +34446,6 @@ t[3569]="墮落之水"
 t[357]="巫妖的身份"
 t[3570]="墮落之水"
 t[358]="盜墓賊"
-t[3581]="Plainsrunning"
 t[359]="亡靈衛兵的職責"
 t[36]="雜味燉肉"
 t[360]="向塞弗倫回報"
@@ -34571,7 +34551,6 @@ t[3884]="威利德的日記"
 t[3885]="<NYI> <TXT> The Gadgetzan Run"
 t[389]="巴基爾·斯瑞德"
 t[39]="傳遞湯瑪斯的報告"
-t[390]="<UNUSED>"
 t[3901]="斷骨骷髏"
 t[3902]="撿破爛"
 t[3903]="米莉·奧斯沃斯"
@@ -35023,7 +35002,6 @@ t[505]="辛迪加刺客"
 t[5050]="好運護符"
 t[5051]="合二為一"
 t[5052]="阿迦瑪甘的血岩碎片"
-t[5053]="<UNUSED>"
 t[5054]="碎齒熊尤西烏斯"
 t[5055]="冰風奇美拉布魯米蘭"
 t[5056]="希洛塔姆"
@@ -35463,7 +35441,6 @@ t[599]="血帆海盜"
 t[6]="加瑞克·帕德弗特的賞金"
 t[60]="狗頭人的蠟燭"
 t[600]="風險投資公司"
-t[6000]="Swearing to Gakin"
 t[6001]="身心之力"
 t[6002]="身心之力"
 t[6004]="未竟的事業"
@@ -36107,7 +36084,6 @@ t[7735]="原始雪人毛皮"
 t[7736]="熾熱助熔劑的補給：皇血草"
 t[7737]="獲得信任"
 t[7738]="完美的雪人毛皮"
-t[774]="<UNUSED>"
 t[7741]=" "
 t[775]="雷霆崖之旅"
 t[776]="大地之母儀祭"
@@ -36131,7 +36107,6 @@ t[7793]="捐獻絲綢"
 t[7794]="捐獻魔紋布"
 t[7795]="捐獻符文布"
 t[7796]="更多的符文布"
-t[7797]="Dimensional Ripper - Everlook"
 t[7798]="捐獻絲綢"
 t[7799]="捐獻魔紋布"
 t[78]="斯塔文的傳說"
@@ -36156,8 +36131,6 @@ t[781]="納拉其營地的危機"
 t[7810]="競技場高手"
 t[7811]="捐獻符文布"
 t[7812]="更多的符文布"
-end)()
-;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["quest"]
 t[78124]="納薩拉斯年鑑"
 t[78127]="達拉然文摘"
 t[7813]="捐獻毛料"
@@ -36175,6 +36148,8 @@ t[7816]="加莫里塔！"
 t[7817]="捐獻魔紋布"
 t[7818]="捐獻符文布"
 t[7819]="更多的符文布"
+end)()
+;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["quest"]
 t[782]="破碎的聯盟"
 t[7820]="捐獻毛料"
 t[7821]="捐獻絲綢"
@@ -36318,16 +36293,12 @@ t[7946]="加布加布"
 t[795]="大地封印"
 t[79535]="石化蜥蜴：應該害怕石化嗎？"
 t[79536]="圖書館的益友"
-t[796]="<UNUSED>"
 t[7961]="Waskily Wabbits!"
 t[7962]="Wabbit Pelts"
 t[79624]="料理無難事"
 t[79677]="快速補貨"
 t[79678]="料理試吃"
-t[797]="<UNUSED>"
-t[798]="<UNUSED>"
 t[7981]="1200張獎券 - 暗月護符"
-t[799]="<UNUSED>"
 t[79939]="損壞的戰錘"
 t[79940]="失去的兄弟"
 t[79945]="來自大十字軍的命令"
@@ -36346,18 +36317,7 @@ t[79976]="必是此地"
 t[79980]="匆匆忙忙"
 t[8]="盜賊的交易"
 t[80]="斯塔文的傳說"
-t[800]="<UNUSED>"
 t[80001]="死灰復燃"
-t[8001]="Zombie Cleansing"
-t[801]="<UNUSED>"
-t[802]="<UNUSED>"
-t[8021]="Redeem iCoke Prize Voucher"
-t[8022]="Redeem iCoke Prize Voucher"
-t[8023]="Redeem iCoke Prize Voucher"
-t[8024]="Redeem iCoke Prize Voucher"
-t[8025]="Redeem iCoke Prize Voucher"
-t[8026]="Redeem iCoke Prize Voucher"
-t[803]="<UNUSED>"
 t[804]="薩科斯"
 t[8041]="穆賈巴之力"
 t[80411]="卡茲多咒符"
@@ -37360,12 +37320,7 @@ t[8968]="瓦薩拉克護符的左半塊"
 t[8969]="瓦薩拉克護符的左半塊"
 t[897]="收割者"
 t[8970]="我看見你的未來有奧卡茲島……"
-t[8971]="REUSE"
-t[8972]="REUSE"
 t[8973]="REUSE"
-t[8974]="REUSE"
-t[8975]="REUSE"
-t[8976]="REUSE"
 t[8977]="回到德莉娜那裡"
 t[8978]="回到莫克瓦那裡"
 t[8979]="芬斯塔的預感"
@@ -37434,7 +37389,6 @@ t[9036]="無畏腿鎧"
 t[9037]="無畏頭盔"
 t[9038]="無畏肩鎧"
 t[9039]="無畏馬靴"
-t[904]="<UNUSED>"
 t[9040]="無畏護手"
 t[9041]="無畏腰帶"
 t[9042]="無畏護腕"
@@ -37752,7 +37706,6 @@ t[92483]="以暗影為家"
 t[92484]="擁抱元素"
 t[92485]="自然學徒"
 t[92489]="壓倒性的力量"
-t[9249]="40 Tickets - Schematic: Steam Tonk Controller"
 t[925]="凱恩的蹄印"
 t[9250]="埃提耶什之杖"
 t[92500]="天空碎片"
@@ -37821,7 +37774,6 @@ t[92709]="偉大的冒險"
 t[9271]="阿泰絲，守護者之杖"
 t[9272]="適宜的服裝"
 t[92727]="失蹤的學者"
-t[9273]="Redeem iCoke Prize Voucher"
 t[92741]="不速之客"
 t[92742]="測試井水"
 t[92743]="征服者之冠"
@@ -37874,10 +37826,7 @@ t[9292]="破碎的死靈水晶"
 t[92947]="展開行動"
 t[9295]="被撕碎的信"
 t[92959]="垂死古樹"
-t[9296]="reuse"
 t[92960]="吸取瞬逝精華"
-t[9297]="reuse"
-t[9298]="reuse"
 t[9299]="潦草的便箋"
 t[93]="黑螃蟹蛋糕"
 t[930]="發光的水果"
@@ -37970,7 +37919,6 @@ t[93465]="德萊尼水晶筆記"
 t[935]="大地之冠"
 t[93510]="喚醒回憶"
 t[93521]="神靈挑戰者"
-t[9353]="Redeem iCoke Gift Box Voucher"
 t[93546]="鬼靈鐵礦石"
 t[93547]="棘手之策"
 t[93551]="讚美"
@@ -38231,8 +38179,6 @@ t[94533]="史納戈的鼻子"
 t[94535]="鬃丘強盜"
 t[94556]="逃脫的忠忠"
 t[94568]="教團真正的計畫"
-t[9458]="<UNUSED>Potion of Heightened Senses"
-t[9459]="<UNUSED>Anti-crit Potion"
 t[946]="<UNUSED>"
 t[94613]="馬上王國"
 t[94614]="淡水惡魔"
@@ -38258,19 +38204,13 @@ t[94744]="迷途的戰士"
 t[94745]="開闢道路"
 t[94748]="斷開鎖鏈"
 t[94768]="把他的頭帶來"
-t[9477]="<UNUSED>Potion of Nature's Armor"
 t[94774]="神聖恩典"
-t[9478]="<UNUSED>Portable Healing Font"
 t[94782]="西邊哨站"
 t[94789]="風之召喚"
-t[9479]="<UNUSED>Glorious Standard of the Alliance"
 t[94792]="馴服野獸"
 t[94793]="訓練野獸"
 t[948]="安努"
-t[9480]="<UNUSED>Debuff Banner"
-t[9481]="<UNUSED>Light Consumable"
 t[94819]="應變計畫"
-t[9482]="<UNUSED>Nature Resist Potion"
 t[94824]="惑淆閃光"
 t[94829]="失去之物"
 t[94832]="貝利的戒指"
@@ -39036,7 +38976,6 @@ t[98576]="雕紋羊皮紙"
 t[98581]="古式符文"
 t[986]="丟失的主人"
 t[98601]="艱難的道路"
-t[987]="<UNUSED>"
 t[98731]="巨豹之靈的祝福"
 t[98738]="偉大的風裔獵豹之靈的祝福"
 t[98739]="巨豹之靈的祝福"
@@ -39118,7 +39057,6 @@ t[996]="被腐化的迎風花"
 t[99670]="回去找傑瑞曼"
 t[997]="德納蘭的泥土"
 t[998]="被腐化的迎風花"
-t[999]="When Dreams Turn to Nightmares"
 end)()
 D.loc = D.loc or {}
 if W["zhTW"] then D.loc["zhTW"] = D.loc["zhTW"] or {}; D.loc["zhTW"]["race"] = D.loc["zhTW"]["race"] or {} end

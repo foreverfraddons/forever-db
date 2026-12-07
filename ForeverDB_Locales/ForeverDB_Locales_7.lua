@@ -15,8 +15,6 @@ t[1001]="Bigobox 411"
 t[1002]="Bigobox 323"
 t[1003]="Bigobox 525"
 t[1004]="La nouvelle frontière"
-t[1005]="What Lurks Beyond"
-t[1006]="What Lies Beyond"
 t[1007]="L'ancienne statuette"
 t[1008]="La grève de Zoram"
 t[1009]="Ruuzel"
@@ -97,7 +95,6 @@ t[1076]="Des diables dans la marche de l'Ouest"
 t[1077]="Livraison spéciale pour Gaxim"
 t[1078]="Des retrouvailles pour Mauren"
 t[1079]="Opérations secrètes – Plan A"
-t[108]="<TXT> Mystery Reward"
 t[1080]="Opérations secrètes – Plan B"
 t[1081]="Réception par Tyrande"
 t[1082]="Une mise à jour pour la Sentinelle Thenysil"
@@ -118,7 +115,6 @@ t[1095]="D'autres instructions"
 t[1096]="Gerenzo Wrenchwhistle"
 t[1097]="La quête d'Elmore"
 t[1098]="Des Traqueurs noirs à Ombrecroc"
-t[1099]="Goblins Win!"
 t[11]="Prime pour les gnolls Rivepatte"
 t[110]="Analyse des morceaux d'insectes"
 t[1100]="Journal de Lonebrow"
@@ -199,7 +195,6 @@ t[1170]="La portée d'Onyxia"
 t[1171]="La portée d'Onyxia"
 t[1172]="La portée d'Onyxia"
 t[1173]="Défier le Seigneur Mok'Morokk"
-t[1174]="Gnomes Win!"
 t[1175]="Les cahots de la piste"
 t[1176]="Allégement de la structure"
 t[1177]="Faim !"
@@ -268,7 +263,6 @@ t[126]="Les collines aux hurlements"
 t[1260]="Morgan Stern"
 t[1261]="Marg parle"
 t[1262]="Rapport à Zor"
-t[1263]="The Burning Inn <CHANGE TO GOSSIP>"
 t[1264]="Un diplomate a disparu"
 t[1265]="Un diplomate a disparu"
 t[1266]="Un diplomate a disparu"
@@ -287,9 +281,7 @@ t[1278]="<nyi> <TXT> The Grim Totem Clan"
 t[1279]="<nyi> <TXT>The Centaur Hoofprints"
 t[128]="La prime rochenoire"
 t[1280]="<nyi> <TXT>The Centaur Hoofprints"
-t[1281]="Jim's Song <CHANGE TO GOSSIP>"
 t[1282]="Ils l'appellent Jim le Souriant"
-t[1283]="Fire at the Shady Rest <CHANGE TO GOSSIP>"
 t[1284]="Des empreintes de sabots suspectes"
 t[1285]="Les hommes de Daelin"
 t[1286]="Les déserteurs"
@@ -451,7 +443,6 @@ t[1498]="La voie de la défense"
 t[1499]="Les vils quasits"
 t[15]="Enquête sur la crête aux échos"
 t[150]="Les braconniers murlocs"
-t[1500]="Waking Naralex"
 t[1501]="La créature du Vide"
 t[1502]="Thun'grim Firegaze"
 t[1503]="Acier forgé"
@@ -806,7 +797,6 @@ t[2342]="Des Trésors à recouvrer"
 t[235]="La Chasse d'Ashenvale"
 t[2358]="Cornes de Nez'ra"
 t[2359]="La Tour de Klaven"
-t[236]="Awaiting Word"
 t[2360]="Mathias et les Défias"
 t[2361]="Réparer le Collier"
 t[237]="À la défense des terres du roi"
@@ -1165,7 +1155,6 @@ t[3130]="Contre les Hainecrête"
 t[314]="Protection du troupeau"
 t[3141]="Loramus"
 t[315]="La bière parfaite"
-t[316]="<UNUSED>"
 t[3161]="Gahz'ridian"
 t[317]="Ravitailler le Crache-vapeur"
 t[318]="L’Evershine"
@@ -1316,7 +1305,6 @@ t[3569]="Corruption Suintante"
 t[357]="Le Nom de la Liche"
 t[3570]="Corruption Suintante"
 t[358]="Les Profanateurs"
-t[3581]="Plainsrunning"
 t[359]="Mission des Réprouvés"
 t[36]="Le ragoût de la marche de l'Ouest"
 t[360]="Retourner voir le Magistrat"
@@ -1422,7 +1410,6 @@ t[3884]="Le journal de Williden"
 t[3885]="<NYI> <TXT> The Gadgetzan Run"
 t[389]="Bazil Thredd"
 t[39]="Remettre le rapport de Thomas"
-t[390]="<UNUSED>"
 t[3901]="Faites cliqueter les thorax !"
 t[3902]="La chasse aux trésors"
 t[3903]="Milly Osworth"
@@ -1874,7 +1861,6 @@ t[505]="Syndicat d'assassins"
 t[5050]="Charme porte-bonheur"
 t[5051]="Deux moitiés deviennent Une"
 t[5052]="Joyaux de sang d'Agammagan"
-t[5053]="<UNUSED>"
 t[5054]="Ursius des Crocs acérés"
 t[5055]="Brumeran des Noroît"
 t[5056]="Shy-Rotam"
@@ -2314,7 +2300,6 @@ t[599]="Les boucaniers de la Voile sanglante"
 t[6]="La prime pour Garrick Padfoot"
 t[60]="Les bougies de kobolds"
 t[600]="La mauvaise mine de la KapitalRisk"
-t[6000]="Swearing to Gakin"
 t[6001]="Corps et cœur"
 t[6002]="Corps et cœur"
 t[6004]="Un travail inachevé"
@@ -2956,7 +2941,6 @@ t[7735]="Une peau de yéti en parfait état"
 t[7736]="Réapprovisionnement en flux embrasé (Sang-royal)"
 t[7737]="Se faire accepter"
 t[7738]="Une peau de yéti parfaite"
-t[774]="<UNUSED>"
 t[7741]=" "
 t[775]="Voyage à Thunder Bluff"
 t[776]="Les Rites de la Terre-mère"
@@ -2980,7 +2964,6 @@ t[7793]="Un don de soie"
 t[7794]="Un don de tisse-mage"
 t[7795]="Un don d'étoffe runique"
 t[7796]="Encore de l'étoffe runique"
-t[7797]="Dimensional Ripper - Everlook"
 t[7798]="Un don de soie"
 t[7799]="Un don de tisse-mage"
 t[78]="La légende de Stalvan"
@@ -3007,8 +2990,6 @@ t[7811]="Un don d'étoffe runique"
 t[7812]="Encore de l'étoffe runique"
 t[78124]="Almanach de Nar’thalas"
 t[78127]="Le compendium de Dalaran"
-end)()
-;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["quest"]
 t[7813]="Un don de laine"
 t[7814]="Un don de soie"
 t[78142]="Envoûtements et glamours"
@@ -3026,6 +3007,8 @@ t[7818]="Un don d'étoffe runique"
 t[7819]="Encore de l'étoffe runique"
 t[782]="Alliances rompues"
 t[7820]="Un don de laine"
+end)()
+;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["quest"]
 t[7821]="Un don de soie"
 t[7822]="Un don de tisse-mage"
 t[7823]="Un don d'étoffe runique"
@@ -3169,16 +3152,12 @@ t[7946]="Le rejeton de Jubjub"
 t[795]="Sceau de la Terre"
 t[79535]="Les basilics : faut-il avoir peur de se faire pétrifier ?"
 t[79536]="Mécène de la bibliothèque"
-t[796]="<UNUSED>"
 t[7961]="Waskily Wabbits!"
 t[7962]="Wabbit Pelts"
 t[79624]="N’importe qui peut cuisiner"
 t[79677]="Une petite liste de courses"
 t[79678]="Test de dégustation"
-t[797]="<UNUSED>"
-t[798]="<UNUSED>"
 t[7981]="1200 bons - Amulette de la Sombrelune"
-t[799]="<UNUSED>"
 t[79939]="Le marteau brisé"
 t[79940]="Un frère perdu"
 t[79945]="Ordres du grand croisé"
@@ -3197,18 +3176,7 @@ t[79976]="Ça doit être ici"
 t[79980]="Décaniller"
 t[8]="Un marché de voleur"
 t[80]="La légende de Stalvan"
-t[800]="<UNUSED>"
 t[80001]="Rallumer"
-t[8001]="Zombie Cleansing"
-t[801]="<UNUSED>"
-t[802]="<UNUSED>"
-t[8021]="Redeem iCoke Prize Voucher"
-t[8022]="Redeem iCoke Prize Voucher"
-t[8023]="Redeem iCoke Prize Voucher"
-t[8024]="Redeem iCoke Prize Voucher"
-t[8025]="Redeem iCoke Prize Voucher"
-t[8026]="Redeem iCoke Prize Voucher"
-t[803]="<UNUSED>"
 t[804]="Sarkoth"
 t[8041]="La force du mont Mugamba"
 t[80411]="Le talisman de Kazdor"
@@ -4232,12 +4200,7 @@ t[8968]="Le morceau gauche de l'amulette du seigneur Valthalak"
 t[8969]="Le morceau gauche de l'amulette du seigneur Valthalak"
 t[897]="Le Moissonneur"
 t[8970]="Votre avenir passe par l'île d'Alcaz"
-t[8971]="REUSE"
-t[8972]="REUSE"
 t[8973]="REUSE"
-t[8974]="REUSE"
-t[8975]="REUSE"
-t[8976]="REUSE"
 t[8977]="Retourner voir Deliana"
 t[8978]="Retourner voir Mokvar"
 t[8979]="L'intuition de Fenstad"
@@ -4306,7 +4269,6 @@ t[9036]="Cuissards de cuirassier"
 t[9037]="Casque de cuirassier"
 t[9038]="Espauliers de cuirassier"
 t[9039]="Solerets de cuirassier"
-t[904]="<UNUSED>"
 t[9040]="Gantelets de cuirassier"
 t[9041]="Sangle de cuirassier"
 t[9042]="Brassards de cuirassier"
@@ -4626,7 +4588,6 @@ t[92483]="Un foyer dans les ombres"
 t[92484]="S’ouvrir aux éléments"
 t[92485]="Élève de la nature"
 t[92489]="Puissance accablante"
-t[9249]="40 Tickets - Schematic: Steam Tonk Controller"
 t[925]="L'empreinte de Cairne"
 t[9250]="La hampe d'Atiesh"
 t[92500]="Un morceau de ciel"
@@ -4695,7 +4656,6 @@ t[92709]="Une grande aventure"
 t[9271]="Atiesh, le grand bâton du Gardien"
 t[9272]="L'habit fait le boucanier"
 t[92727]="L’érudit disparu"
-t[9273]="Redeem iCoke Prize Voucher"
 t[92741]="Visiteuses indésirables"
 t[92742]="Tester les puits"
 t[92743]="La couronne d’un conquérant"
@@ -4748,10 +4708,7 @@ t[9292]="Cristal nécrotique lézardé"
 t[92947]="Passage à l’action"
 t[9295]="Une lettre du front"
 t[92959]="Les anciens mourants"
-t[9296]="reuse"
 t[92960]="Essence éphémère siphonnée"
-t[9297]="reuse"
-t[9298]="reuse"
 t[9299]="Une note du front"
 t[93]="Gâteaux au crabe brun"
 t[930]="Le fruit luminescent"
@@ -4846,7 +4803,6 @@ t[93465]="Notes sur la draenéthyste"
 t[935]="La couronne de la Terre"
 t[93510]="Souvenirs éveillés"
 t[93521]="Le provocateur des dieux"
-t[9353]="Redeem iCoke Gift Box Voucher"
 t[93546]="Du minerai de fer spectral"
 t[93547]="Une solution épineuse"
 t[93551]="Éloge"
@@ -5141,8 +5097,6 @@ t[94533]="Le groin de Snargl"
 t[94535]="Bandits des collines Hirsutes"
 t[94556]="La fuite de Jom-jom"
 t[94568]="Le véritable objectif de la secte"
-t[9458]="<UNUSED>Potion of Heightened Senses"
-t[9459]="<UNUSED>Anti-crit Potion"
 t[946]="<UNUSED>"
 t[94613]="Mon royaume pour un cheval"
 t[94614]="Démons d’eau douce"
@@ -5168,24 +5122,18 @@ t[94744]="Le guerrier téméraire"
 t[94745]="Tracer un chemin"
 t[94748]="Briser leurs chaînes"
 t[94768]="Ramenez-moi sa tête"
-t[9477]="<UNUSED>Potion of Nature's Armor"
 t[94773]="Grâce divine"
 t[94774]="Grâce divine"
 t[94775]="Grâce divine"
 t[94776]="Grâce divine"
-t[9478]="<UNUSED>Portable Healing Font"
 t[94782]="Le poste ouest"
 t[94789]="L’appel de l’air"
-t[9479]="<UNUSED>Glorious Standard of the Alliance"
 t[94792]="Dompter la bête"
 t[94793]="Entraîner la bête"
 t[948]="Onu"
-t[9480]="<UNUSED>Debuff Banner"
-t[9481]="<UNUSED>Light Consumable"
 t[94817]="Éclair déconcertant"
 t[94818]="Plan d’urgence"
 t[94819]="Plan d’urgence"
-t[9482]="<UNUSED>Nature Resist Potion"
 t[94820]="Plan d’urgence"
 t[94821]="Éclair déconcertant"
 t[94824]="Éclair déconcertant"
@@ -5972,7 +5920,6 @@ t[98576]="Parchemin glyphé"
 t[98581]="La rune archaïque"
 t[986]="Un maître perdu"
 t[98601]="Un chemin tortueux"
-t[987]="<UNUSED>"
 t[98731]="Bénédiction de l’esprit du Grand félin"
 t[98738]="Bénédiction de l’esprit du Grand félin du vent"
 t[98739]="Bénédiction de l’esprit du Grand félin"
@@ -6009,8 +5956,6 @@ t[990]="Voyage vers Ashenvale"
 t[99046]="La messagère égarée"
 t[99047]="Toujours en vie"
 t[99048]="Une main en moins"
-end)()
-;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["quest"]
 t[99049]="Une menace venue d’en bas"
 t[99050]="La bonté du Grand arbre"
 t[99051]="Une menace venue d’en bas"
@@ -6064,6 +6009,8 @@ t[99213]="Une chevauchée épique"
 t[99214]="Une chevauchée épique"
 t[99216]="Une chevauchée épique"
 t[99217]="Une chevauchée épique"
+end)()
+;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["quest"]
 t[99257]="Un cœur de cristal"
 t[99258]="Le mana et ses manies"
 t[99260]="La mission de Fillion"
@@ -6078,7 +6025,6 @@ t[996]="La fleur-de-vent corrompue"
 t[99670]="Retournez voir Jereman"
 t[997]="La terre de Denalan"
 t[998]="La fleur-de-vent corrompue"
-t[999]="When Dreams Turn to Nightmares"
 end)()
 D.loc = D.loc or {}
 if W["frFR"] then D.loc["frFR"] = D.loc["frFR"] or {}; D.loc["frFR"]["race"] = D.loc["frFR"]["race"] or {} end
@@ -88042,7 +87988,6 @@ t[2342]={d="가레트 가문의 사람이 이런 빗자루로 박쥐 우리나 �
 t[235]={d="젊은 모험가들이여, 내 말을 잘 들으시오! 잿빛 골짜기의 야생이 당신을 기다리고 있소!$B$B우리 호드는 불모의 땅 북쪽에 튼튼한 기지를 세웠소. 토막나무 주둔지와 조람 해안 주둔지에서는 호드의 이름을 빛내려고 고군분투하고 있는 것이오! 자신을 증명하고 싶은 이는 모두 그곳으로 가서 길을 찾으시오. 불모의 땅 바로 북쪽에 있는 토막나무 주둔지의 세나니 썬더하트가 잿빛 골짜기 사냥 대회에 참가할 모험가를 모집하고 있다오!",o="잿빛 골짜기 토막나무 주둔지에 있는 세나니 썬더하트를 만나야 합니다."}
 t[2358]={d="Many years ago, the Horns of Nez'ra were stolen from Ravenholdt manor. Across continents and oceans I have searched, only to discover that these insignificant beasts have had it in their possession all along.$B$BSlay every Blackrock orc you cross until the Horns of Nez'ra are recovered. Should you recover the horns, find me in Lakeshire.$B$BDo this for me and your name shall be known to Ravenholdt, $N.",o="호숫골에 있는 아란티르에게 네즈라의 뿔을 돌려줘야 합니다."}
 t[2359]={d="I've been staking out this tower for weeks, $N. Recently a major shipment came through from Duskwood, and along with it came those guards.$B$BWhat are they? Your guess is as good as mine. I can tell you one thing - they aren't human.$B$BAnyhow, the shipment had a chest - which is what I assume those abominations are guarding. The zombie with the spikes holds a key we'll need.$B$BGet that key, get in the tower, and uncover whatever is in that chest. Take your findings back to Mathias.",o="데피아즈단 탑 열쇠를 훔쳐 데피아즈단 탑으로 숨어 들어간 후, 그늘숲 궤짝에 무엇이 들어 있는지 밝혀 내야 합니다. 알아낸 모든 정보를 가지고 스톰윈드에 있는 마티아스 쇼에게 돌아가야 합니다. 켈넌의 보고서을 읽고 탑에 대한 정보를 얻으십시오."}
-t[236]={d="A few weeks ago, I dispatched Watcher Callahan and a few others to the northern border of Duskwood to deal with the wolf infestation. I haven't heard word from him for quite some time. If he followed my instructions, he'll be camped out on the road north from Darkshire. $B$BIf it's on your way, please check up on him and inform him that I am awaiting a progress report from him.",o="Speak with Watcher Callahan."}
 t[2360]={d="Not a moment too soon, $N. SI:7 reconnaissance is reporting unusually heavy Defias activity in Westfall.$B$BIt would seem that the Defias have taken over an abandoned Alliance watch tower southeast of Sentinel Hill and are using it as a base of operations to smuggle in goods from the Redridge supply route.$B$BGet to Westfall and contact Agent Kearnen for your debriefing. You will find her hidden near the tower.$B$B...and $N, should you be discovered, SI:7 will disavow all knowledge of your existence. ",o="서부 몰락지대로 가서 첩보원 켈넌을 찾아 보고를 받아야 합니다."}
 t[237]={d="산악경비대 코블플린트가 당신에 대해 입에 침이 마르도록 칭찬하더군, $C 친구. 그럼 당신을 믿고 아주 중대한 임무를 맡기도록 하겠소. 드워프 형제들이 얼라이언스 최전선으로부터 돌아올 때까지 침략자 트로그들을 계속 밀어붙여야 하오.$b$b남쪽 언덕으로 가서 가루바위일족 망치잡이 10마리와 가루바위일족 점쟁이 10마리를 처치해 주시오. 그러면 얼마간의 시간을 벌 수 있을 테니까 말이오. 임무를 완수하면 내게 돌아와 알려 주시오.",o="남쪽 경비탑의 산악경비대 그레이블고가 가루바위일족 망치잡이와 가루바위일족 점쟁이를 각각 10마리씩 처치한 후 그에게 돌아와 보고해 달라고 부탁했습니다."}
 t[2378]={d="지금까지 자네는 죽음의추적자들을 위해 열심히 일해 왔네만 이제는 저 밖으로 모험을 떠날 때가 된 것 같군. 이제까지는 은신과 속임수에 소질을 보여 왔지만 아직 더 배워야 할 게 많다네.$B$B죽음의추적자들에게는 검은손 도적단 내부에 동지들이 있네. 우리를 도와줄 이를 찾게. 바로 오그리마에 있는 셴툴일세.",o="오그리마로 가서 어둠의 틈에 있는 셴툴과 대화해야 합니다."}
@@ -88518,7 +88463,6 @@ t[3568]={d="내 뒤에 금방이라도 쓰러질 듯한 모습의 타우렌이 �
 t[3569]={d="이걸 테레사에게 줘보시오. 어쩌면 병이 나을 수도 있고... 어쩌면 낫지 않을 수도 있소. 테레사가 이 약을 마셔봐야 알 수 있을 거요.",o="언더시티에 있는 테레사 윈드송에게 큘리의 비약을 줘야 합니다."}
 t[357]={d="북쪽 청명 호수에 섬이 있는데 거기에 마술사가 한 명 살고 있지. 그가 자유의지를 가진 포세이큰이기는 하지만 다른 언데드들은 모두 스컬지 노예라고 여기는 데다, 그에게 접근하는 자는 누구든 졸개들을 시켜 공격한다네.$B$B그가 강령술에 능통하다면 우리에게 큰 도움이 될 것이며 포세이큰의 일원이기에 어둠의 여왕님께 충성해야 마땅하네.$B$B그의 정체와 능력을 알아내려면 그의 마법책이 필요해. 그의 은거지로 숨어 들어가서 마법책을 훔친 다음 내게 가져다주게.",o="언더시티에 있는 베소르 아이스샤드에게 마술사의 마법책을 가져가야 합니다."}
 t[358]={d="북쪽 가렌의 흉가의 남서쪽엔 묘지가 하나 있는데, 그 묘지는 역병이 처음 퍼졌을 때 안타깝게 죽은 수많은 티리스팔 주민들을 매장하기 위해 만들어진 곳일세.$B$B이 묘지의 시체들은 지금까지 언데드가 되는 신세를 면해 왔는데 최근 스컬지가 썩은가죽 놀들을 보내 시체를 모아 그들의 군대로 만들려 하고 있어. 절대 이런 일이 일어나서는 안 되지!$B$B자네의 임무는 두 가지네. 가렌의 흉가와 묘지에서 썩은가죽 놀들을 처치하고 그들에게 생명을 불어넣는 불변의 영액을 빼앗아 돌아오게나.",o="썩은가죽일족 도굴꾼 8마리와 썩은가죽일족 싸움꾼 5마리를 처치해야 합니다. 이들에게서 불변의 영액 8개를 모은 후 브릴에 있는 집정관 세브렌에게 가져가야 합니다."}
-t[3581]={d="Imagine yourself racing across the plains, through forests and over mountains, the wind in your face... Traveling over unseen territory",o="Speak to Saern Priderunner again to learn the Plainsrunning skill."}
 t[359]={d="동쪽에 있는 죽음의경비병 초소로부터 최근 상황에 대한 보고를 받아야 하네.$B$B스컬지 병력이 보루를 빠져나와 티리스팔로 들어왔는지가 내 관심거리일세. 역병지대 변두리에 대한 경계를 유지하지 않으면 스컬지가 이 지역에 근거지를 구축할지도 몰라!$B$B길을 따라 남쪽으로 이동한 후 세 갈래 길에서 동쪽 길로 가면 초소가 나오네. 죽음의경비병 리니아와 이야기를 나눠보면 필요한 정보를 들을 수 있을 거야.",o="죽음경비병 리니아와 대화해야 합니다."}
 t[36]={d="전 농장을 떠나게 되리라고는 꿈에도 생각지 못했답니다. 하지만, 밭에 작물 도둑들이 들끓으니 이제 이곳은 너무 위험해서 살 수가 없네요. 제 남편인 펄브로우가 마차를 수리하면 바로 떠날 거예요.$b$b제 부탁을 하나만 들어주시겠어요? 제가 서부정통 스튜의 조리법을 적어 드릴 테니 저쪽 농장에 있는 살마 살딘에게 가져다주세요. 살딘 농장은 길이 갈라지는 곳 바로 너머에 있어요.",o="베르나 펄브로우가 살마 살딘에게 서부정통 스튜 조리법을 전해 달라고 부탁했습니다."}
 t[360]={d="이제 내가 알려준 정보들을 집정관 세브렌님께 보고해 주시오. 세브렌님께서 가능한 빨리 보고를 받길 원하실 것이니 최대한 서두르시오.$B$B돌아가는 길에 혹시 스컬지가 눈에 띄거든 없애 버리도록 하시오. 우리 땅에서 그들이 활개치는 걸 볼 순 없으니까 말이오.",o="브릴에 있는 집정관 세브렌에게 돌아가야 합니다."}
@@ -88660,10 +88604,10 @@ t[4022]={d="용군단은 네가 이글거리는 협곡에서 한 일에 대해 �
 t[4023]={d="용군단을 찾는 것인가? 내게 너의 가치를 입증하라, 나약한 $R.",o="키루스 테레펜터스에게 자신의 가치를 증명해 보여야 합니다. 키루스가 이미 당신이 가치가 없다는 사실을 알고 있는 것 같은 느낌이 듭니다."}
 t[4024]={d="난 불의 산에서 나오는 격렬한 화염을 맛보고 싶다. 검은바위가 녹아 들어가는 화염의 폭포를 직접 맞아 보고 싶다. 그 정기, 그 격렬한 화염이 바로 내가 원하는 것이다.$B$B검은바위 나락에는 라그나로스의 불로 태어난 밸가르라는 순수한 화염의 존재가 살고 있다. 밸가르를 처치하고 그의 불타는 시체에서 그 내면의 불 일부를 내게 가져와라.$B$B그의 시체에 검은용군단 허물을 사용해 내면의 화염을 안전하게 추출하도록 해라. 성공하면 보상받게 될 것이다.",o="검은바위 나락으로 가서 밸가르를 처치하십시오. 이 거인이 검은바위 나락 내에 살고 있다는 것만 알고 있으며 밸가르의 시체에 변형된 검은용군단 허물을 사용해 불의 정수를 추출해야만 합니다. 키루스 테레펜터스에게 담겨진 불의 정수를 가져가야 합니다."}
 t[404]={d="스컬지가 티리스팔 숲에 침투하여 브릴 서쪽 지역에 있는 오래된 다리 근처를 완전히 오염시켰네.$B$B그곳으로 가서 썩어 문드러진 망자와 심하게 훼손된 시체들을 눈에 띄는 대로 처치한 다음 내게 썩은 발톱을 가져오게. 그리하면 죽음의경비대에서 보상이 있을 것이네.",o="브릴에 있는 죽음경비병 딜링거에게 썩은 발톱 7개를 가져가야 합니다."}
-end)()
-;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
 t[405]={d="남쪽 언더시티에 계신 강력한 고위 마법사 베소르 아이스샤드님께서 스컬지를 상대할 수 있는 실력 있는 요원을 보내 달라고 명하셨네. 그래서 자네를 보내려고 하는데 말이야.$B$B이 명령서를 베소르님께 드리면 임무를 내리실 걸세. 정확한 내용은 나도 모르지만 대충 듣기로는 마음이 흔들리고 있는 마술사를 포섭하는 것과 관련된 일이라고 하니 위험한 일이 될 거야.$B$B단단히 준비하도록 하고 절대로 실패해서는 안 된다는 것을 명심하게. 베소르님을 찾으려면 언더시티의 마법 지구로 가보도록 하게.",o="언더시티에 있는 베소르 아이스샤드에게 세브렌의 명령서를 보여 줘야 합니다."}
 t[4061]={d="우리가 이글거리는 협곡에 처음 급습했을 때 기계들이 나타났었네. 더 자세히 조사한 결과, 그 기계들이 불타는 평원에서 수입되고 있다는 사실을 알게 됐지. 아마 검은바위 나락에서 오는걸게야. 바로 이 때문에 자네가 필요한 것일세.$B$B자네의 첫 임무는 불타는 평원으로 가서 그 지역의 바위 골렘류나 하급 바위 정령류에게서 원소 파편을 구해 오는 것이야. 충분한 양을 모아 내게 가져오면 녀석들의 근원을 파악할 수 있을 것일세.",o="불타는 평원으로 가서 제사장 테오도라 뮬바다니아에게 가져갈 부서진 원소 파편 10개를 모아야 합니다. 그 지역의 골렘과 정령들에게서 이 파편을 구할 수 있을 거라고 테오도라가 말했던 것이 기억납니다."}
+end)()
+;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
 t[4062]={d="G.L.A.$B$B이 '약자'가 정령 파편에 새겨져 있군. 약자 밑에는 어떤 계급 표시 같은 게 있네. 자네가 불타는 평원에서 파괴한 기계들은 'IV 계급' 이었지만 아마도 이건 낮은 계급일 것일세.$B$B이 파편 견본을 동쪽 야영지에 있는 로트윌 베리아투스에게 가져가 보시게. 그는 정령과학 분야에서 꽤 이름이 높은 학자이니 우리 연구를 도와 줄 수 있을지 모르네.",o="로트윌 베리아투스에게 원소 파편 견본을 가져가야 합니다. 테오도라가 로트윌은 동쪽 야영지에 있다고 얘기했던 것이 기억납니다."}
 t[4063]={d="이건... 아젤마크일 리가 없어! 아젤마크는 10년 전에 살해당했단 말이에요. 어떻게 확신하느냐고요? 아젤마크를 처치한 자가 바로 나니까요.$B$B녀석은 아주 비열한 드워프였죠. 내가 평생 동안 이룬 업적을 자신의 사악한 목적에 악용하려고 수단 방법을 가리지 않았어요. 사악한 자들은 항상 정의를 피해 가는 길을 찾아내는 것 같군요.$B$B이게 분명 아젤마크의 솜씨라면 녀석을 반드시 없애야 해요. 그러려면 녀석이 가장 최근에 만든 것들의 견본이 필요해요. 제대로 된 견본만 있다면 이 봉기를 제압할 수 있을지도 몰라요. 검은바위 나락에 아젤마크가 부하들의 경호를 받으며 있을 거예요.",o="골렘 군주 아젤마크를 찾아 처치하고 그 증거로 그의 머리카락을 로트윌에게 가져가야 합니다. 그리고 아젤마크를 호위하는 재앙의 피조물과 맹위의 전투골렘들에게서 온전한 원소핵 10개도 모아야 합니다."}
 t[407]={d="당신이 가져온 호박들은 겉으론 그냥 호박이지. 하지만 북쪽에서 전진해 오는 아서스의 진군을 막아내고, 남쪽에서 점점 늘어나고 있는 인간의 수를 줄이려면 우리 언데드의 잠재된 능력을 모두 발휘해야 하오.$b$b약간의 재주만 발휘하면 평범한 호박을 어둠의 여왕님의 위대한 계획에 큰 도움이 되는 재료로 만들 수 있소. 방금 이 호박에 내 최신 처방을 했으니 이제 꽤 쓸만한 물건이 될 것이오.$b$b아직 붉은십자군 광신도 중 한 명이 포로로 잡혀서 갤로우 선술집 지하실에 갇혀 있을 거요. 이 호박을 그 얼간이에게 가져다주시오.",o="사로잡힌 붉은십자군 광신도에게 줄무늬 호박을 가져다주십시오. 갤로우 선술집 지하실에 갇혀 있습니다."}
@@ -88996,7 +88940,6 @@ t[505]={d="나는 얼마 전 암살된 전임 집정관의 후임으로 임명�
 t[5050]={d="내가 사람을 잘못 본 것 같군요. 사과하겠습니다. 내 여동생이 우습게도 펠스톤 농장의 토지 소유문서를 포함한 개인 소지품 몇 가지를 보냈군요. 지금은 농장을 되찾는 일은 다음으로 미루는 게 좋겠습니다.$B$B내 여동생의 영혼이 농장에 구속되어 잠들지 못하다니... 부탁인데, 이걸 그 애에게 갖다주지 않겠어요? 이전에 동생이 지니고 있던 행운의 부적 조각인데, 다른 절반은 그 애 남편이 지니고 있답니다.$B$B이 물건을 내가 갖고 있다는 걸 알면 그 애의 영혼이 편히 쉴 수 있을 겁니다.",o="서부 역병지대에 있는 재니스 펠스톤에게 행운의 부적 조각을 되돌려줘야 합니다."}
 t[5051]={d="불쌍한 이 유령은 계속해서 두서없는 말을 늘어놓습니다.$B$B\"너무 추워요, 존. 당신 부적 조각도 갖고 오면 다시 만날 수 있을 거예요! 서둘러요, 존. 이 역병이 우리를 포악한 짐승으로 만들어버리기 전에! 당신이 보이지는 않지만 가까이에 있는 건 알아요. 당신이 가까이 있다는 게 느껴져요.\"$B$B재니스 펠스톤은 부적의 반대 조각을 찾아 다시 붙이기를 원하는 것 같습니다.",o="서부 역병지대에 있는 펠스톤 농장에서 행운의 부적 목줄을 찾아 붙이십시오. 서부 역병지대의 펠스톤 농장에 있는 재니스 펠스톤에게 행운의 부적을 가져가야 합니다."}
 t[5052]={d="그분의 피는 <킁킁> 가시 덩굴처럼 이 땅에 많은 영향을 끼쳤어. 혈석은 다른 광물과 섞였지. 뾰족털일족은 그 파편들을 발굴해서 일종의 부적처럼 가지고 다녀. <킁킁> 그것을 토템으로 가지고 다니면 전장에서 힘이 솟고 마력도 올라간다는군.<킁킁>$B$B나는 그 물건의 비밀을 알고 있지.$B$B그게 뭔지 가르쳐줄 테니 그 조각 하나를 뻐드렁니에게 가져오게. 많이 가지고 온다면 이 뻐드렁니가 가시멧돼지의 신, 아감마간님의 마법으로 자네를 축복해주지! <킁킁>",o="불모의 땅의 타우라조 야영지에 있는 뻐드렁니에게 혈석을 가져가야 합니다. 아감마간의 힘을 빌린 축복을 받고 싶다면 최대한 많이 수집해야 합니다."}
-t[5053]={d="This quest will send you mail to your mail box. Just hit complete.",o="Test quest to see if mail is sent to your mailbox. Just hit complete, then go check your mail.$B$BHave a nice day."}
 t[5054]={d="여기서 북서쪽으로 눈 덮인 여명의 설원의 산맥에서는 솜씨가 아주 뛰어난 사냥꾼이 지금도 먹이를 쫓고 있다네... 톱니이빨곰 우르시우스라는 놈인데, 아주 재빠르고 영리한 짐승이지.$B$B이제 자네를 녀석에게 보내겠네. 눈망루 마을 북서쪽에 있는 경사진 언덕에서 돌아다니고 있을테니 녀석을 찾아 살금살금 다가가 처치하게.$B$B지금까지 우르시우스와 대적하려고 한 자들은 모두 녀석의 사냥감이 되어 쫓기게 됐지. 그러니 항상 경계를 늦추지 말게나.",o="여명의 설원 눈망루 마을에 있는 스톰 섀도후프가 우르시우스를 처치해달라고 요청했습니다."}
 t[5055]={d="재빠르고 영리한 브룸랜은 여명의 설원 남부의 눈 내린 땅 위를 조용히 미끄러져 다닌다네. 하지만 그 우아한 자태만 보고 해롭지 않을 거라는 착각은 말게. 그녀와 마주친 자들은 모두 크나큰 대가를 치러야 했고 종종 목숨을 잃는 경우도 있었으니까.$B$B서리바람 키메라들 사이에서 브룸랜을 찾아 처치하고 내게 돌아오게.",o="여명의 설원 눈망루 마을에 있는 스톰 섀도후프가 브룸랜을 처치해 달라고 요청했습니다."}
 t[5056]={d="여명의 설원 북부, 눈호랑이 바위란 곳에 거대한 호랑이들이 모인다네. 호랑이들의 우두머리는 바로 샤이로탐이라는 녀석인데, 이놈을 해치우면 자네 동료 $r들 사이에서 꽤 자랑거리가 될 걸세.$B$B거친 설원으로 가서 눈호랑이들을 처치하고 신성한 눈호랑이 고기를 하나 구하게. 샤이로탐의 돌을 찾아 그곳에 고기를 놓게. 동족의 피냄새를 맡고 분노한 샤이로탐이 나타날 걸세.$B$B각오 단단히 하고 성난 호랑이를 물리치게나.",o="여명의 설원 눈망루 마을에 있는 스톰 섀도후프가 샤이로탐을 처치해 달라고 요청했습니다."}
@@ -89373,7 +89316,6 @@ t[599]={d="이런 제길! 그래, 붉은해적단 놈들이 무법항을 공격�
 t[6]={d="몇 주 동안 우리 농부들과 상인들을 괴롭혀 온 개릭 패드풋이라는 살인마가 수도원 동쪽 다리 건너편 포도밭 근처에 있는 통나무집에서 목격되었습니다. 그 악당을 처치하고 증거로 그의 가면을 가져오시면 보상을 지급하도록 하겠습니다!$B$B개릭은 주위에 악당 패거리를 거느리고 있어 접근하기 쉽지 않을 것이니 조심하시기 바랍니다.",o="개릭 패드풋을 처치한 후 그 증거로 개릭의 가면을 노스샤이어 수도원 근처에 있는 부관 윌렘에게로 가져가야 합니다."}
 t[60]={d="안녕하십니까. 잠깐 시간 좀 있으신가요?$B$B저희 형제는 스톰윈드에서 연금술 가게를 운영하고 있는데 큰 양초를 모아 그 밀랍을 얻으려고 이곳에 왔습니다. 절 좀 도와주실 수 있습니까?$B$B큰 양초는 코볼트들에게 얻을 수 있는데 듣자하니 이 코볼트들은 엘윈 숲의 광산에 출몰한다고 하더군요. 남쪽의 개미굴 광산과 동쪽의 석영 광산에 말이죠. 이 두 곳 중 한 곳에 가서 양초를 구해다 주시면 보상을 해 드리도록 하겠습니다.",o="큰 양초 8개를 모아 골드샤이어에 있는 윌리엄 페슬에게 가져가야 합니다."}
 t[600]={d="투자개발회사는 가시덤불 골짜기 전역에서 일련의 사업을 벌이고 있죠. 덕분에 열심히 일하는 나 같은 고블린은 정직하게 돈을 벌지도 못한다고요! 당신이 날 좀 꼭 도와줘야겠어요!$B$B투자개발회사는 북쪽의 수정 광산 근처에서 채광하고 있어요. 그들은 바실리스크 때문에 광산에 들어가지 못하고 있지만 주변 언덕에서 여전히 노래하는 수정을 캐내고 있답니다.$B$B그들에게서 수정을 빼앗고, 그들이 정글의 주인이 아니란 걸 깨닫게 해 줘요. 그리고... 험... 그 수정은... 내게 증거로 가져오세요.",o="무법항에 있는 크랭크 피즐버브에게 노래하는 파란 수정 10개를 가져가야 합니다."}
-t[6000]={d="$N! I would not have expected to see you in the area were however instructed to hold after you look out.$B$BHighest one time of your training is continued. With the next attendance in Stormwind should you with Gakin clean-look. $B$BIt will expect you.",o="Announces you to Gakin the Darkbinder in the Magic quarter of Stormwind."}
 t[6001]={d="아우버다인의 바로 동쪽에는 많은 달빛야수 동굴이 있습니다.  아우버다인과 가장 가까운 곳에는 달빛야수석이 들어 있습니다.  돌의 수호자인 루나클로는 돌에 세나리온 문더스트를 바르면 당신과 마주하게 됩니다.  달발톱에는 발톱 중 하나로서 사용해야 할 힘이 있습니다.$B$B당신은 이 세나리온 문더스트를 사용할 권리를 얻었습니다. $N... 이제 당신이 그 힘을 소유할 권리를 얻었다는 것을 보여주십시오.  드루이드에게 필요한 육체와 마음의 힘!",o="아우버다인의 달빛야수 비석에 세나리온 달가루를 뿌려서 초승달발톱을 불러내야 합니다. 그런 다음 초승달발톱과 대면하여 그가 가진 육체와 정신의 힘을 얻어야 합니다. 모든 일을 마치면 다르나서스에 있는 마스렌길 베어워커와 대화하십시오."}
 t[6002]={d="불모의 땅에 있는 타우라조 서쪽 지역, 멀고어로 들어가기 직전에 달빛야수 비석이 있네. 달빛야수는 자연의 일부가 아닌 아주 특별한 종족이지. 비석을 지키는 초승달발톱은 세나리온 달가루를 받으면 자네 앞에 나타난다네. 초승달발톱 안에는 자네가 발톱 중 하나로 사용해야 하는 힘이 들어 있네.$B$B자네는 이 세나리온 달가루를 이용할 수 있는 권한을 얻었으니 드루이드에게 필요한 육체의 힘과 마음의 힘을 소유할 수 있다는 것도 보여주게나.",o="초승달발톱을 불러내려면 멀고어와 불모의 땅 사이에 있는 달빛야수 비석에 세나리온 달가루를 사용해야 합니다. 거기에서 초승달발톱과 대적하여 그가 가진 육체와 마음의 힘을 얻으십시오. 임무를 마치면 썬더 블러프에 있는 투락 룬토템과 대화해야 합니다."}
 t[6004]={d="저는 하스글렌의 수비력을 파악하고 이를 저하시키기 위해 파견된 정찰병입니다. 얼라이언스에는 그 작은 마을에 역사적 중요성 이상의 무언가가 있다고 느끼는 이들도 있더군요. 뭐가 그렇게 중요한지 알아내는 건 제 일이 아니지요. 어쨌거나 좀 쉬어야 일을 계속할 수 있겠네요.$B$B저를 좀 도와주신다면 보상은 충분히 하겠습니다. 이 지역 남쪽에 그들이 마련한 작은 보루 근처에 야영지가 있는데 거기서부터 시작하세요. 당신이 힘을 증명해 보인다면 저의 진짜 목적을 수행할 때 당신에게 도움을 청할지도 모르겠군요.",o="붉은십자군 의무병 2명, 붉은십자군 사냥꾼 2명, 붉은십자군 마법사 2명, 붉은십자군 기사 2명을 처치하고 서부 역병지대에 있는 키르스타 딥섀도에게 돌아가야 합니다."}
@@ -89948,11 +89890,11 @@ t[7785]={d="필멸의 생명체여, 환생의 관을 조사하십시오. 이 결
 t[7786]={d="제가 아는 건 모두 얘기해 드렸습니다, $N. 엘레멘티움을 찾는 건 당신 몫입니다. 불의 군주의 육체를 파괴하는 것도 그렇고요.$B$B그러면 당신은 썬더란의 축복을 얻게 될 것입니다.",o="바람추적자 썬더란을 감옥에서 해방시키려면 실리더스에 있는 대영주 데미트리안에게 바람추적자의 족쇄의 오른쪽 조각과 왼쪽 조각, 엘레멘티움 주괴 10개, 그리고 불의 군주의 정수를 가져가야 합니다."}
 t[7787]={d="바람추적자를 물리쳤습니다. 애처롭게 쓰러져 있는 데미트리안에게 잠들어 있는 성검을 주어 우레폭풍을 깨운 그의 배신 행위를 일깨워 주도록 하십시오.",o="잠들어 있는 바람의 성검을 대영주 데미트리안 앞에 내 놓아야 합니다."}
 t[7788]={d="젊은 $C|1이여;여;, 이 터널 너머에서 그대는 투쟁과 동요의 현장을 경험하게 될 것입니다. 호드는 신성한 숲을 더럽히고 울창한 푸른 나무들을 베어내며 자신들의 전쟁 기계를 가동시키는 동력으로 사용하고 있습니다.$B$B이 길을 따라 전쟁노래 협곡으로 가서 은빛날개 요새를 지켜 주십시오. 침략자인 호드 군대를 이 땅에서 몰아내 주십시오!$B$B호드를 몰아내고 무공 훈장을 얻으십시오. 훈장을 가져오시면 보상을 지급하겠습니다.",o="전쟁노래 협곡으로 들어가 호드를 무찌르고 전쟁노래 협곡 명예 훈장을 얻어 은빛날개 숲에 있는 파수꾼 파송에게 돌아가야 합니다."}
-end)()
-;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
 t[7789]={d="The wilds of the Ashenvale forest will succumb to the might of the Horde, $r. Nothing the Silverwing say or do can stop our sovereign imperative. Kalimdor belongs to the Horde. How dare they attempt to prevent us from harvesting what is rightfully ours!$B$BLet the pride swell in your chest as you cut down their weak attempts at slowing our progress. Destroy the Silverwing Sentinels, and earn a Mark of Honor.  Return to me with such a Mark, $N, and you will be rewarded.",o="전쟁노래 협곡으로 진입하여 얼라이언스 진영을 무찌르고 전쟁노래 협곡 명예 훈장을 얻으십시오. 몰샨 주둔지에 있는 부대장 쉐터스컬에게 가져가야 합니다."}
 t[7790]={d="Defeat the Warsong Mill, then return to me.",o="톤드로릴 강 일대에서 스카이본이 힘겨워하는 원인을 알아내야 합니다."}
 t[7795]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Clavicus Knavingham."}
+end)()
+;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
 t[78]={d="자넬 도와줄 만한 사람을 알고 있네. 내가 스톰윈드 경비병을 지휘하던 시절에 우리는 다크샤이어에 있는 진홍 까마귀 선술집에서 술을 마시곤 했지. 선술집주인 스미츠는 그 지역에서 일어나는 일이라면 모르는 게 없었다네. 그에게 이 일지를 보여주고 뭔가 알고 있는지 물어보게나.",o="선술집주인 스미츠에게 색 바랜 일지 페이지를 가져가야 합니다."}
 t[780]={d="동쪽에 있는 칼날가시 협곡의 전투멧돼지들이 우리 부족의 사냥터를 침범하고 있소. 그 전투맷돼지들은 우리와 전쟁 중인 뾰족털 가시멧돼지 놈들이 조련시킨 것이오.$b$b이 괘씸한 짐승들을 처치하고 우리 아이들을 위해 스튜를 만들 수 있도록 주둥이와 갈비살을 몇 점 가져다주시오.",o="나라체 야영지에 있는 그룰 호크윈드가 전투멧돼지를 처치하고 전투멧돼지 주둥이 8개와 전투멧돼지 갈비살 8점을 가져다 달라고 부탁했습니다."}
 t[7800]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Raedon Duskstriker."}
@@ -90065,7 +90007,6 @@ t[79976]={o="누군지 몰라도 간발의 차로 놓친 듯합니다."}
 t[79980]={o="무엇이 기다리는지 알아내야 합니다."}
 t[8]={d="이보시오! 감당하기 힘들만큼 많은 실성한 좀비와 거미들을 상대로 싸워온 젊은이의 청 하나 들어주지 않으시겠소?$B$B여기 이 편지를 브릴에 있는 여관주인에게 가져가야 하는데... 이름이 리니 뭐라고 하더군. 성이야 몰라도 상관없소.$B$B어쨌든 그 여관은 세상을 헤쳐나가려는 역병의 희생자들이 모여있는 아담하고 아늑한 곳이지. 필요하면 휴식을 취하기에도 좋은 장소라오. 한번 다녀와보시오. 돌아오면 수고비는 넉넉히 주겠소.",o="티리스팔 숲에 있는 여관주인 리니에게 평범한 편지를 가져가야 합니다."}
 t[80]={d="난 오랫동안 그 스탈반이란 녀석을 주시해 왔소. 만약 이 일지를 녀석이 작성했다면 이로써 녀석의 죄가 분명히 입증되는 것이오.$b$b지금까지 마을 등기부를 관리해 오고 있는 서기관 달트리는 필체 감정 전문가의 수준이라고 할 수 있소. 그에게 이 일지를 보여 주고 이 필체가 등록된 서명의 필체와 일치하는지 확인해 보도록 하시오.",o="서기관 달트리에게 피투성이의 일지 페이지를 보여 주어야 합니다."}
-t[8001]={d="I am Corpus and you are a wretched speciman, YES! You will do nicely, It has become overcrowded in this town and it is getting harder to find a empty grave. Can you help me get rid of some of the filthy zombies investing my graves, 5 should be enough to guarantee me a resting space.",o="Kill 5 Wretched Zombies"}
 t[804]={d="당신이 나를 위해 해준 용감한 행동에 크게 감명 받았소. 내가 이렇게 쉽게 죽을 수는 없지 않겠소! 반드시 이겨 낼 것이오!$b$b하지만 다른 이의 도움 없이는 동굴 막사로 돌아갈 수 없다는 게 문제구료. 동굴 막사로 돌아가 고르넥에게 내 상황을 좀 전해 주시오. 아마 그는 날 도와 줄 수 있을 거요.",o="동굴 막사에 있는 고르넥에게 하나주아의 현재 상황을 전해야 합니다."}
 t[80411]={o="줄파락에서 카즈도르의 부적을 찾아낸 후, 라벤홀트 장원에 있는 파라드에게 가져가야 합니다. 이 퀘스트는 혼자 수행해야 합니다."}
 t[805]={d="이곳 시험의 골짜기에서 불타는칼날단을 상대로 한 시험은 이것으로 끝났어요. 하지만 당신이 발견한 사실들을 보고해 줬으면 좋겠는데...$B$B트롤들의 마을인 센진 마을로 가서 장로 가드린을 찾도록 하세요. 센진 마을은 시험의 골짜기 밖으로 나가 동쪽으로 가다 보면 나오는 갈림길에서 오른쪽에 있습니다.$B$B가드린에게 불타는칼날단이 시험의 골짜기까지 넘보고 있다고 전하세요. 녀석들이 벌써 센진 마을에까지 이른 것은 아닌지 그에게 알아보세요.$B$B가세요, $N. 서둘러야 합니다. 불타는칼날단의 소굴의 악이 더 큰 위협을 예고하는 건 아닌지 걱정이군요.",o="센진 마을에 있는 가드린 장로와 대화하십시오."}
@@ -91312,10 +91253,7 @@ t[9292]={d="혐오스러운 언데드의 시체에서 죽음의 기운을 희미
 t[92947]={o="알아케스 수호자 7명, 알아케스 영혼소환사 7명, 알아케스 검귀 7명을 처치한 후 아키르 사당에 있는 휴사 퀵브리즈에게 보고해야 합니다."}
 t[9295]={d="수많은 스컬지 앞잡이들의 시체 중 하나에서 편지를 발견했습니다. 편지의 상태나 냄새로 보아 언데드가 꽤 오랫동안 지니고 있었던 것 같습니다. 희망의 빛 예배당에는 이 편지를 좀 더 조사하려는 사람이 있을 것입니다.",o="동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 찢어진 편지를 가져가야 합니다."}
 t[92959]={o="타락한 고대정령 분열껍질을 추적해 처치한 뒤, 분열껍질의 잔재에 씨앗을 심어야 합니다."}
-t[9296]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
 t[92960]={o="엘라에나 문위스퍼에게 줄 덧없는 정수 6개를 회수해야 합니다."}
-t[9297]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
-t[9298]={d="This stone radiates a dark energy. You should deliver it to SOMEONE.",o="Deliver the Dim Necrotic Stone to SOMEONE."}
 t[9299]={d="수많은 스컬지 앞잡이들의 시체 중 하나에서 편지를 발견했습니다. 편지의 상태나 냄새로 보아 언데드가 꽤 오랫동안 지니고 있었던 것 같습니다. 희망의 빛 예배당에는 이 편지를 좀 더 조사하려는 사람이 있을 것입니다.",o="동부 역병지대의 희망의 빛 예배당에 있는 기록 보관원에게 근심 가득한 쪽지를 가져가야 합니다."}
 t[93]={d="작은 비밀을 하나 알려 드릴까요? 갈색 게살 케이크는 사실 거미 다리로 만든 거랍니다! 좀 메스껍다는 건 알지만 톡 쏘는 맛이 훌륭하고 씹는 맛도 일품이거든요! 끈끈한 거미 다리를 가져다주시면 케이크를 몇 개 구워 드리도록 하죠.$B$B북쪽에 있는 언덕과 강 사이에 서식하는 그물독거미가 최고의 재료라고 합니다.",o="끈끈한 거미 다리 6개를 모아 다크샤이어에 있는 주방장 그루얼에게 가져가야 합니다."}
 t[930]={d="이 빛나는 식물의 널찍한 잎 아래 크고 둥근 과일이 달려 있습니다.$B$B데날란이 이 과일을 연구하고 싶어할 것이 분명합니다.",o="알아메스 호수에 있는 데날란에게 빛나는 과일을 가져가야 합니다."}
@@ -91964,8 +91902,6 @@ t[95961]={o="화약심지 항구에서 그레이 돈브라이트를 찾아야 �
 t[95975]={o="야생화 20송이를 채집해 파홀드 성채의 테사 돈브라이트에게 전달해야 합니다."}
 t[95981]={o="공동묘지에 있는 어둠의 사제 알리스터를 위해 달라란 마술사 8명과 달라란 파수꾼 8명을 처치해야 합니다."}
 t[95982]={o="짭짤한 해산물 스튜 10개를 화약심지 항구에 있는 야스퍼 기어토글에게 전달해야 합니다."}
-end)()
-;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
 t[95983]={o="갉아 먹힌 해골을 테랄의 감시터에 있는 감시자 코넬리우스에게 가져가야 합니다."}
 t[95984]={o="온전한 타조 부리를 테랄의 감시터에 있는 감시자 코넬리우스에게 가져가야 합니다."}
 t[95986]={o="타조의 부름을 사용해 사자 무리의 우두머리를 불러내야 합니다. 야수를 처치한 후 그 가죽을 테랄의 감시터에 있는 감시자 코넬리우스에게 가져가야 합니다."}
@@ -91989,6 +91925,8 @@ t[96045]={o="아이언포지에서 보수르 브락셀과 대화하여 현재 �
 t[96046]={o="카라노스에서 얄 해머스톤과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
 t[96047]={o="카라노스에서 탐네르 폴과 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
 t[96050]={o="던 모로의 얼음 호수 근처에서 팩스턴 간터와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
+end)()
+;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
 t[96055]={o="아이언포지에서 레이나 스톤브랜치와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
 t[96056]={o="아이언포지에서 발투스 스톤플레이어와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
 t[96057]={o="아이언포지에서 우슬라 스렉스와 대화하여 현재 전문 기술로 만들 수 있는 캠핑 장비의 제작법을 배워야 합니다. 단, 충분한 숙련도를 달성했음을 증명해야 합니다."}
@@ -92543,8 +92481,6 @@ t[1001]="버즈박스 411"
 t[1002]="버즈박스 323"
 t[1003]="버즈박스 525"
 t[1004]="새로운 미개척지"
-t[1005]="What Lurks Beyond"
-t[1006]="What Lies Beyond"
 t[1007]="고대 조각상"
 t[1008]="조람 해안"
 t[1009]="루젤"
@@ -92625,7 +92561,6 @@ t[1076]="서부 몰락지대의 악령"
 t[1077]="각심을 위한 특별한 선물"
 t[1078]="마우렌 돕기"
 t[1079]="비밀 작전 - 1단계"
-t[108]="<TXT> Mystery Reward"
 t[1080]="비밀 작전 - 2단계"
 t[1081]="티란데의 환대"
 t[1082]="파수꾼 테니실"
@@ -92646,7 +92581,6 @@ t[1095]="추가 지령"
 t[1096]="게렌조 렌치휘슬"
 t[1097]="엘모어의 임무"
 t[1098]="그림자송곳니 성채의 죽음추적자"
-t[1099]="Goblins Win!"
 t[11]="갈퀴발 놀 현상금"
 t[110]="곤충 기관 분석"
 t[1100]="론브로우의 일지"
@@ -92727,7 +92661,6 @@ t[1170]="오닉시아 일당"
 t[1171]="오닉시아 일당"
 t[1172]="오닉시아 일당"
 t[1173]="대군주 모크모로크에게 도전"
-t[1174]="Gnomes Win!"
 t[1175]="경주 중의 충돌"
 t[1176]="하중 줄이기"
 t[1177]="배고픈 오우거"
@@ -92796,7 +92729,6 @@ t[126]="언덕에서 들려 오는 울음소리"
 t[1260]="모건 스턴"
 t[1261]="말하는 마그"
 t[1262]="조르에게 보고하기"
-t[1263]="The Burning Inn <CHANGE TO GOSSIP>"
 t[1264]="실종된 사신"
 t[1265]="실종된 사신"
 t[1266]="실종된 사신"
@@ -92815,9 +92747,7 @@ t[1278]="<nyi> <TXT> The Grim Totem Clan"
 t[1279]="<nyi> <TXT>The Centaur Hoofprints"
 t[128]="검은바위부족 현상금"
 t[1280]="<nyi> <TXT>The Centaur Hoofprints"
-t[1281]="Jim's Song <CHANGE TO GOSSIP>"
 t[1282]="유쾌한 짐이라 불리는 사나이"
-t[1283]="Fire at the Shady Rest <CHANGE TO GOSSIP>"
 t[1284]="수상한 발굽 자국"
 t[1285]="대린의 부하"
 t[1286]="탈영병"
@@ -92979,7 +92909,6 @@ t[1498]="수호자의 길"
 t[1499]="악마의 하수인"
 t[15]="메아리 광산 조사"
 t[150]="침입자 멀록"
-t[1500]="Waking Naralex"
 t[1501]="공허의 존재"
 t[1502]="툰그림 파이어게이즈"
 t[1503]="단조된 강철"
@@ -93334,7 +93263,6 @@ t[2342]="보물 되찾기"
 t[235]="잿빛 골짜기 사냥 대회"
 t[2358]="네즈라의 뿔"
 t[2359]="클라벤의 탑"
-t[236]="Awaiting Word"
 t[2360]="마티아스와 데피아즈단"
 t[2361]="목걸이 복원"
 t[237]="왕국 수호"
@@ -93693,7 +93621,6 @@ t[3130]="증오의갈기일족과의 전투"
 t[314]="가축 보호"
 t[3141]="로라무스"
 t[315]="최고급 스타우트 맥주"
-t[316]="<UNUSED>"
 t[3161]="가즈리디안"
 t[317]="증기 전차 공급품 비축"
 t[318]="에버샤인"
@@ -93844,7 +93771,6 @@ t[3569]="스며드는 타락"
 t[357]="마술사의 정체"
 t[3570]="스며드는 타락"
 t[358]="묘지 도굴꾼"
-t[3581]="Plainsrunning"
 t[359]="포세이큰의 의무"
 t[36]="서부정통 스튜"
 t[360]="집정관에게 돌아가기"
@@ -93950,7 +93876,6 @@ t[3884]="윌리덴의 일지"
 t[3885]="<NYI> <TXT> The Gadgetzan Run"
 t[389]="바질 스레드"
 t[39]="토마스의 보고 전달"
-t[390]="<UNUSED>"
 t[3901]="덜그럭거리는 해골 처치"
 t[3902]="데스넬에서의 폐품 수집"
 t[3903]="밀리 오스워드"
@@ -94402,7 +94327,6 @@ t[505]="비밀결사대 암살자"
 t[5050]="행운의 부적"
 t[5051]="두 개의 조각이 하나되어"
 t[5052]="아감마간의 혈석 파편"
-t[5053]="<UNUSED>"
 t[5054]="톱니이빨곰 우르시우스"
 t[5055]="서리바람 브룸랜"
 t[5056]="샤이로탐"
@@ -94842,7 +94766,6 @@ t[599]="붉은해적단"
 t[6]="개릭 패드풋 현상금"
 t[60]="코볼트 양초"
 t[600]="투자개발회사 채광"
-t[6000]="Swearing to Gakin"
 t[6001]="육체와 정신"
 t[6002]="육체와 정신"
 t[6004]="끝나지 않은 임무"
@@ -95486,7 +95409,6 @@ t[7735]="온전한 설인 가죽"
 t[7736]="불꽃 융해촉진제 보급품"
 t[7737]="인정받기"
 t[7738]="완전한 설인 가죽"
-t[774]="<UNUSED>"
 t[7741]=" "
 t[775]="썬더 블러프로의 여정"
 t[776]="대지모신의 의식"
@@ -95510,7 +95432,6 @@ t[7793]="비단 옷감 기부"
 t[7794]="마법 옷감 기부"
 t[7795]="룬무늬 옷감 기부"
 t[7796]="룬무늬 옷감 추가 기부"
-t[7797]="Dimensional Ripper - Everlook"
 t[7798]="비단 옷감 기부"
 t[7799]="마법 옷감 기부"
 t[78]="스탈반의 전설"
@@ -95535,4 +95456,21 @@ t[781]="나라체 야영지에 대한 공격"
 t[7810]="검투사"
 t[7811]="룬무늬 옷감 기부"
 t[7812]="룬무늬 옷감 추가 기부"
+t[78124]="나르탈라스 연감"
+t[78127]="달라란 소식지"
+t[7813]="양모 옷감 기부"
+t[7814]="비단 옷감 기부"
+t[78142]="마술과 비술"
+t[78143]="꿈꾸는 자의 비밀"
+t[78145]="신비한 체계 설명서"
+t[78146]="고아즈 두루마리"
+t[78147]="범죄에 맞서는 해부학"
+t[78148]="마술사 왕의 룬"
+t[78149]="대지의 격노"
+t[7815]="무쇠턱바다거북 처치"
+t[78150]="도서관의 친구"
+t[7816]="감메리타 처치"
+t[7817]="마법 옷감 기부"
+t[7818]="룬무늬 옷감 기부"
+t[7819]="룬무늬 옷감 추가 기부"
 end)()
