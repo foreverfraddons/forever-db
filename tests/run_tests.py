@@ -349,10 +349,11 @@ def main():
     fb["vend"] = dict(fb.get("vend") or {}, **{"2512": [1000, 1001], "2516": [1000]})
     fb["iprice"] = {"2512": [10, 0], "2516": [10, 0], "99999": [5, 1]}
     check("reputation factions from the client", sp["rfac"] == {"76": "Orgrimmar"} and sp["ftrep"] == {"68": 76})
-    check("reputation: side, parent and description of a faction", sp["rfaci"] == {"76": ["h", 1174, "Orgrimmar city."]})
+    check("reputation: side, parent and description of a faction", sp["rfaci"]["76"][1:] == [1174, "Orgrimmar city."])
     fb["rfac"], fb["ftrep"], fb["nftmpl"] = sp["rfac"], sp["ftrep"], {"1000": 68, "1001": 35}
     fb["item"]["2516"] = ["Light Shot", 1, 1, 5, 6, 3, 24, None, None, None, None, None, 76, 5]
     fb["qrepb"], fb["krep"] = {"50": {"76": 250}}, {"100": [[76, 5, 4]]}
+    fb["rfaci"] = dict(sp["rfaci"], **{"76": ["b", 1174, "Orgrimmar city."], "1174": ["b", 67, None], "67": ["b", None, None]})
     fb["nsvc"] = dict(fb.get("nsvc") or {}, **{"1000": "vr", "1001": "v"})
     fb["sfocus"] = {"883": "Moonwell"}
     fb["gofocus"] = {"177272": 883}
@@ -383,6 +384,7 @@ def main():
     check("reputation: items needing a standing, quartermasters, discount NPCs, quests and kills that give it",
           fd["repitem"] == {"76": {"5": [2516]}} and fd["repnpc"]["76"] == {"q": [1000], "d": [1000]}
           and fd["repquest"] == {"76": [50]} and fd["repkill"] == {"76": [100]} and fd["qrep"]["50"] == {"76": 250})
+    check("reputation: side from the parent chain (Orgrimmar -> Horde)", fd["rfaci"]["76"][0] == "h")
     check("request 16: lockpicking a chest needs (golock -> Lock), other locks left out", fd["oskill"] == {"178244": 175})
     check("request 15: flight cost on every TaxiPath the client prices", fd["spf"]["TaxiPaths"]["1"]["cost"] == 120
           and "cost" not in fd["spf"]["TaxiPaths"]["2"])

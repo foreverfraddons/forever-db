@@ -1340,6 +1340,23 @@ def reputation_prices(db, fixes):
         for r in rows or []:
             if r[0] and r[1] and r[1] > 0:
                 repkill.setdefault(str(r[0]), []).append(int(n))
+    # side: up the parent chain to Horde (67) / Alliance (469), else from its quartermasters' sides (nfac "A" / "H")
+    rfaci, nfac = db.get("rfaci") or {}, db.get("nfac") or {}
+    for f, info in rfaci.items():
+        if not isinstance(info, list) or not info:
+            continue
+        p, seen, side = f, set(), None
+        while p and str(p) not in seen:
+            seen.add(str(p))
+            if str(p) in ("67", "469"):
+                side = "h" if str(p) == "67" else "a"
+                break
+            p = (get(rfaci, p) or [None, None])[1]
+        if side is None:
+            sides = {get(nfac, n) for n in (repnpc.get(str(f)) or {}).get("q", [])} - {None}
+            side = "a" if sides == {"A"} else "h" if sides == {"H"} else None
+        if side:
+            info[0] = side
     db["repitem"], db["repnpc"], db["repquest"], db["repkill"] = repitem, repnpc, repquest, repkill
     db["nrep"], db["rdisc"], db["rprice"] = nrep, disc, rprice
     db.pop("nftmpl", None), db.pop("ftrep", None)
