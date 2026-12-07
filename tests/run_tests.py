@@ -352,9 +352,10 @@ def main():
     fb["vend"] = dict(fb.get("vend") or {}, **{"2512": [1000, 1001], "2516": [1000]})
     fb["iprice"] = {"2512": [10, 0], "2516": [10, 0], "99999": [5, 1]}
     check("disenchanting rules from the client", sp["drule"] == {"rules": [[2, -1, 2, 5, 15, 3, 0], [4, -1, 2, 5, 15, 4, 0]]})
-    fb["drule"], fb["idis"], fb["dloot"] = sp["drule"], {"7000": 9}, {"9": [[10940, 7500, 1, 2], [10938, 2500, 1, 1]]}
+    fb["drule"], fb["idis"], fb["dloot"] = sp["drule"], {"7000": 9, "7003": 9}, {"9": [[10940, 7500, 1, 2], [10938, 2500, 1, 1]]}
     fb["item"] = dict(fb["item"], **{"7001": ["Forever Sword", 2, 5, 12, 2, 7, 13], "7002": ["Grey Rag", 0, 1, 3, 4, 1, 5],
-                                     "7000": ["Old Ring", 2, 10, 15, 4, 0, 11]})
+                                     "7000": ["Old Ring", 2, 10, 15, 4, 0, 11],
+                                     "7003": ["Old Axe", 2, 5, 10, 2, 0, 13], "7004": ["Forever Cloak", 2, 5, 14, 4, 1, 16]})
     check("reputation factions from the client", sp["rfac"] == {"76": "Orgrimmar"} and sp["ftrep"] == {"68": 76})
     check("reputation: side, parent and description of a faction", sp["rfaci"]["76"][1:] == [1174, "Orgrimmar city."])
     fb["rfac"], fb["ftrep"], fb["nftmpl"] = sp["rfac"], sp["ftrep"], {"1000": 68, "1001": 35}
@@ -394,8 +395,8 @@ def main():
           fd["repitem"] == {"76": {"5": [2516]}} and fd["repnpc"]["76"] == {"q": [1000, 263569], "d": [1000]}
           and fd["repquest"] == {"76": [50]} and fd["repkill"] == {"76": [100]} and fd["qrep"]["50"] == {"76": 250})
     check("reputation: side from the parent chain (Orgrimmar -> Horde)", fd["rfaci"]["76"][0] == "h")
-    check("disenchanting: the server's loot id first, else the client's rule (green Forever sword), not grey items",
-          fd["idis"] == {"7000": 9, "7001": 3} and fd["dloot"]["9"][0] == [10940, 7500, 1, 2])
+    check("disenchanting: the server's loot id first, else the client's rule translated to the server's id (Forever items), not grey items",
+          fd["idis"] == {"7000": 9, "7003": 9, "7001": 9, "7004": 9} and fd["dloot"]["9"][0] == [10940, 7500, 1, 2])
     check("disenchanting recorded in game: chance and average amount", fd["dis"]["7000"] == {"n": 4, "r": [[10940, 7500, 167], [10938, 2500, 100]]})
     check("disenchanting: enchanting skill by item level", fd["deskill"]["20"] == 1 and fd["deskill"]["60"] == 200 and fd["drule"]["1"][5] == 3)
     check("request 16: lockpicking a chest needs (golock -> Lock), other locks left out", fd["oskill"] == {"178244": 175})

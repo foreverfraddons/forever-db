@@ -1392,6 +1392,24 @@ def disenchanting(db, x):
     items = db.get("item") or {}
     idis = {str(k): v for k, v in (db.get("idis") or {}).items()}
     rules = ((db.get("drule") or {}).get("rules") if isinstance(db.get("drule"), dict) else db.get("drule")) or []
+    # the client numbers its rules its own way; the server's loot ids differ: give each rule the loot id most server
+    # items it covers have (rules no server item backs up are not used - no loot to show for them)
+    def rule_of(row):
+        q, ilvl, cls, sub = row[1], row[3], row[4], row[5]
+        if cls not in (2, 4) or q not in (2, 3, 4) or not ilvl:
+            return None
+        for r in rules:
+            if r[0] == cls and r[1] in (-1, sub) and r[2] == q and r[3] <= ilvl <= r[4]:
+                return r
+    votes = {}
+    for i, lid in idis.items():
+        row = items.get(i) if i in items else items.get(int(i)) if str(i).isdigit() else None
+        r = rule_of(row) if isinstance(row, list) and len(row) >= 6 else None
+        if r:
+            votes.setdefault(r[5], {}).setdefault(lid, 0)
+            votes[r[5]][lid] += 1
+    to_server = {rid: max(v.items(), key=lambda kv: kv[1])[0] for rid, v in votes.items()}
+    dl = db.get("dloot") or {}
     by_rule = 0
     for i, row in items.items():
         if str(i) in idis or not isinstance(row, list) or len(row) < 6:
@@ -1399,11 +1417,11 @@ def disenchanting(db, x):
         q, ilvl, cls, sub = row[1], row[3], row[4], row[5]
         if cls not in (2, 4) or q not in (2, 3, 4) or not ilvl:
             continue
-        for r in rules:
-            if r[0] == cls and r[1] in (-1, sub) and r[2] == q and r[3] <= ilvl <= r[4]:
-                idis[str(i)] = r[5]
-                by_rule += 1
-                break
+        r = rule_of(row)
+        lid = to_server.get(r[5]) if r else None
+        if lid is not None and (str(lid) in dl or lid in dl):
+            idis[str(i)] = lid
+            by_rule += 1
     dis = {}
     for item, e in ((x or {}).get("de") or {}).items():
         if e["n"] >= 1:
