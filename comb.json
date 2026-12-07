@@ -7,8 +7,22 @@
    "held",
    "u673856c8f840xup6euf",
    "item",
+   "10788",
+   "name \"Atal'ai Girdle of the Tiger\", the database says \"Atal'ai Girdle\""
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "item",
    "7355",
    "name \"Elder's Bracers of the Prophet\", the database says \"Elder's Bracers\""
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "item",
+   "9940",
+   "name \"Abjurer's Hood of Intellect\", the database says \"Abjurer's Hood\""
   ],
   [
    "held",
@@ -44,22 +58,29 @@
    "npc",
    "8479",
    "name 'Velarok Windblade', the database says 'Kalaran Windblade'"
+  ],
+  [
+   "held",
+   "ua33bbe570418xqmtcxw",
+   "npc",
+   "13016",
+   "name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'"
   ]
  ],
  "stats": {
   "u673856c8f840xup6euf": {
-   "held": 1,
-   "ok": 37,
+   "held": 3,
+   "ok": 117,
    "removed": 0
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 3,
-   "ok": 134,
+   "ok": 137,
    "removed": 0
   },
   "u6f984c61879dx6f4kza": {
    "held": 2,
-   "ok": 158,
+   "ok": 160,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
@@ -68,8 +89,8 @@
    "removed": 0
   },
   "ua33bbe570418xqmtcxw": {
-   "held": 0,
-   "ok": 14,
+   "held": 1,
+   "ok": 150,
    "removed": 0
   }
  }
