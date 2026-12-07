@@ -110,8 +110,8 @@
   "sobj": 435,
   "spell": 32514,
   "spf": 33,
-  "spm": 5807,
-  "spw": 15876,
+  "spm": 5806,
+  "spw": 15878,
   "spz": 16539,
   "start": 830,
   "talent": 432,
@@ -146,7 +146,7 @@
   "submissions": 86
  },
  "fixes": 8,
- "hash": "cac264774359a4c4",
+ "hash": "5c238c5395a8e193",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -195,7 +195,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "3425440",
+   "ref": "cd60527",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -240,5 +240,5 @@
   }
  ],
  "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + WoW Forever in-game recordings",
- "waitingForComb": 4
+ "waitingForComb": 5
 }
