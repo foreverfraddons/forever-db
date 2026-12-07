@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 2,
- "combed": 2,
+ "checked": 4,
+ "combed": 4,
  "log": [
   [
    "held",
@@ -9,6 +9,20 @@
    "item",
    "7355",
    "name \"Elder's Bracers of the Prophet\", the database says \"Elder's Bracers\""
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "npc",
+   "5858",
+   "name 'Searing Lava Spider', the database says 'Greater Lava Spider'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "npc",
+   "8479",
+   "name 'Velarok Windblade', the database says 'Kalaran Windblade'"
   ],
   [
    "removed",
@@ -21,7 +35,17 @@
  "stats": {
   "u673856c8f840xup6euf": {
    "held": 1,
-   "ok": 24,
+   "ok": 32,
+   "removed": 0
+  },
+  "u6dc422ef42baxwfb8tw": {
+   "held": 0,
+   "ok": 9,
+   "removed": 0
+  },
+  "u6f984c61879dx6f4kza": {
+   "held": 2,
+   "ok": 91,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
