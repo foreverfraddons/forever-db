@@ -68,7 +68,7 @@ def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
     out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "qrw",
                            "qtext", "qgreet",
-                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock"]}
+                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "smake"]}
 
     # --- creatures
     ct = T["creature_template"]
@@ -297,6 +297,13 @@ def build(tables):
                 if r[ef] == 44 and mv is not None:                          # SPELL_EFFECT_SKILL_STEP
                     d["skill"], d["step"] = r[mv], (r[bp] or 0) + 1 if bp is not None else None
             return d
+        # what a spell makes (SPELL_EFFECT_CREATE_ITEM 24): smake[spell] = item - recipes the client has no effect rows for
+        for sid, r in rows.items():
+            for k in (1, 2, 3):
+                ef, ity = st.col("effect%d" % k), st.col("effectitemtype%d" % k)
+                if ef is not None and ity is not None and r[ef] == 24 and r[ity]:
+                    out["smake"][sid] = r[ity]
+                    break
         for sid in want:
             d = info(sid)
             if d is None:

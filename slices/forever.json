@@ -105,10 +105,10 @@
     "rew": 20
   },
   "only_items_of": {
-    "iprice": [
-      "vend",
-      "vendx",
-      "vp"
-    ]
+    "iprice": {
+      "vend": "keys",
+      "vendx": "inner",
+      "vp": "inner"
+    }
   }
 }

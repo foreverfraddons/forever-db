@@ -11,7 +11,7 @@ Spec (slices/<name>.json):
     "prune": true,                       keep only npcs/objects/quests/items referenced by the other tables
     "fields": {"npc": [0, 1, 2, 3, 4]}   optional: which columns of a row to keep
     "max_rows": {"drop": 40}             optional: keep only the best N sources per item
-    "only_items_of": {"iprice": ["vend", "vendx", "vp"]}   optional: keep only the items those vendor tables sell
+    "only_items_of": {"iprice": {"vend": "keys", "vendx": "inner"}}   optional: keep only the items vendors sell
   }
 Flattening done for Lua: drop/odrop/idrop rows [[src, chance], ...] -> {src, chance, src, chance, ...}.
 Big tables are written in chunks wrapped in functions (Lua's per-function constant limit),
@@ -122,12 +122,10 @@ def make_slice(db, spec):
     sold = {}
     for t, srcs in spec.get("only_items_of", {}).items():
         ids = set()
-        for st in srcs:
-            for v in (db.get(st) or {}).values():
-                for i in (v if isinstance(v, list) else (v or {})):
-                    i = i[0] if isinstance(i, list) else i
-                    if str(i).lstrip("-").isdigit():
-                        ids.add(int(i))
+        for st, how in srcs.items():               # "keys": vend[item]; "inner": vendx[npc][item], vp[npc][item]
+            tbl = db.get(st) or {}
+            found = tbl.keys() if how == "keys" else [i for v in tbl.values() if isinstance(v, dict) for i in v]
+            ids.update(int(i) for i in found if str(i).lstrip("-").isdigit())
         sold[t] = ids
     caps = spec.get("max_rows", {})
     if caps:

@@ -1334,10 +1334,11 @@ def more_tables(db, agg, recs=()):
         r = item.get(i) if i in item else item.get(int(i)) if str(i).isdigit() else None
         if isinstance(r, list) and len(r) > 5 and r[4] == 6:
             return {2: "a", 3: "b"}.get(r[5])
-    for npc, lst in (db.get("vend") or {}).items():
-        for i in lst or []:
-            letter = ammo(i[0] if isinstance(i, list) else i)
-            if letter and letter not in avend.get(npc, ""):
+    for i, npcs in (db.get("vend") or {}).items():            # vend[item] = {npc, ...}
+        letter = ammo(i)
+        for npc in npcs or [] if letter else []:
+            npc = npc[0] if isinstance(npc, list) else npc
+            if letter not in avend.get(npc, ""):
                 avend[npc] = "".join(sorted(avend.get(npc, "") + letter))
     for npc, rows in (db.get("vendx") or {}).items():
         for i in rows or {}:

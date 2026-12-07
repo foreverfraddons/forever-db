@@ -230,7 +230,7 @@ def main():
     lockpick = {}
     for r in T("Lock"):
         i = num(r.get("ID"))
-        for ty, ix, sk in zip(cols(r, "Type"), cols(r, "Index"), cols(r, "Skill")):
+        for ty, ix, sk in zip(cols(r, "Type"), cols(r, "Index") or cols(r, "_Index"), cols(r, "Skill")):   # wago: _Index_n
             if i and num(ty) == 2 and num(ix) == 1:
                 lockpick[i] = num(sk) or 0
                 break

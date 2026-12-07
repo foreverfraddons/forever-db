@@ -323,7 +323,7 @@ def main():
     fb["tspell"] = dict(fb.get("tspell") or {}, **{"3279": {"n": "First Aid", "learn": 3275}})
     fb["spf"] = {"TaxiPaths": {"1": {"from": 2, "to": 4, "seconds": 78}, "2": {"from": 9, "to": 10}}}
     fb["item"] = dict(fb.get("item") or {}, **{"2512": ["Rough Arrow", 1, 1, 5, 6, 2, 24], "2516": ["Light Shot", 1, 1, 5, 6, 3, 24]})
-    fb["vend"] = dict(fb.get("vend") or {}, **{"1000": [2512, 2516], "1001": [2512]})
+    fb["vend"] = dict(fb.get("vend") or {}, **{"2512": [1000, 1001], "2516": [1000]})
     fb["iprice"] = {"2512": [10, 0], "2516": [10, 0], "99999": [5, 1]}
     fb["sfocus"] = {"883": "Moonwell"}
     fb["gofocus"] = {"177272": 883}
