@@ -353,6 +353,7 @@ def main():
     fb["rfac"], fb["ftrep"], fb["nftmpl"] = sp["rfac"], sp["ftrep"], {"1000": 68, "1001": 35}
     fb["item"]["2516"] = ["Light Shot", 1, 1, 5, 6, 3, 24, None, None, None, None, None, 76, 5]
     fb["qrepb"], fb["krep"] = {"50": {"76": 250}}, {"100": [[76, 5, 4]]}
+    fb["npc"] = dict(fb.get("npc") or {}, **{"263569": ["Bryanna Embreeze", "Orgrimmar Quartermaster", 55, 55, 1]})
     fb["rfaci"] = dict(sp["rfaci"], **{"76": ["b", 1174, "Orgrimmar city."], "1174": ["b", 67, None], "67": ["b", None, None]})
     fb["nsvc"] = dict(fb.get("nsvc") or {}, **{"1000": "vr", "1001": "v"})
     fb["sfocus"] = {"883": "Moonwell"}
@@ -382,7 +383,7 @@ def main():
     check("reputation: prices at Friendly / Honored / Revered / Exalted for what rep vendors sell (rounded down)",
           fd["rprice"]["2512"] == [10, 10, 9, 9, 9] and fd["rprice"]["2516"] == [10, 10, 9, 9, 9] and "nftmpl" not in fd)
     check("reputation: items needing a standing, quartermasters, discount NPCs, quests and kills that give it",
-          fd["repitem"] == {"76": {"5": [2516]}} and fd["repnpc"]["76"] == {"q": [1000], "d": [1000]}
+          fd["repitem"] == {"76": {"5": [2516]}} and fd["repnpc"]["76"] == {"q": [1000, 263569], "d": [1000]}
           and fd["repquest"] == {"76": [50]} and fd["repkill"] == {"76": [100]} and fd["qrep"]["50"] == {"76": 250})
     check("reputation: side from the parent chain (Orgrimmar -> Horde)", fd["rfaci"]["76"][0] == "h")
     check("request 16: lockpicking a chest needs (golock -> Lock), other locks left out", fd["oskill"] == {"178244": 175})

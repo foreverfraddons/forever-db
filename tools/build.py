@@ -1326,6 +1326,13 @@ def reputation_prices(db, fixes):
             repitem.setdefault(str(row[12]), {}).setdefault(str(row[13]), []).append(int(i))
             for n in get(db.get("vend") or {}, i) or []:
                 sellers.setdefault(str(row[12]), set()).add(int(n[0] if isinstance(n, list) else n))
+    # quartermasters by their in-game title too: "<faction> Quartermaster" (finds ones no vendor list has yet,
+    # e.g. Bryanna Embreeze <Theramore Expeditionary Force Quartermaster>)
+    byname = {str(v).lower(): str(k) for k, v in (db.get("rfac") or {}).items()}
+    for n, row in (db.get("npc") or {}).items():
+        sub = row[1] if isinstance(row, list) and len(row) > 1 else None
+        if isinstance(sub, str) and sub.lower().endswith(" quartermaster") and sub[:-len(" quartermaster")].lower() in byname:
+            sellers.setdefault(byname[sub[:-len(" quartermaster")].lower()], set()).add(int(n))
     repnpc = {}
     for f, ns in sellers.items():
         repnpc.setdefault(f, {})["q"] = sorted(ns)
