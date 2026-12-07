@@ -162,7 +162,7 @@ class Comb:
         keep = {}
         relay_q = var == "QuesticusCollect"
         for t, v in data.items():
-            if t in ("recent", "pend", "relay", "relayAck"):       # working lists, never data
+            if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink"):   # the collector's own state, never data
                 continue
             if t in ("v", "id", "epoch", "saved", "build", "t", "on", "asked", "hub"):
                 keep[t] = v
@@ -341,7 +341,7 @@ class Comb:
             self.note("removed", s, t, k, "bad or test name %r" % (name,), st)
             return False
         row = self.dbrow(t, k)
-        if isinstance(row, list) and row and row[0] and row[0] != name:
+        if isinstance(row, list) and row and row[0] and row[0] not in ("Unknown", "UNKNOWN") and row[0] != name:
             vk = self.unusual(t, k, name, s)
             if not self.ok_vote(vk, s):
                 self.note("held", s, t, k, "name %r, the database says %r" % (name, row[0]), st)
