@@ -42,7 +42,9 @@ INSERT INTO `reference_loot_template` VALUES (24000,8000,20,0,1,1,0),(24001,8001
 CREATE TABLE `gameobject_template` (`entry` int, `type` int, `displayId` int, `name` varchar(100), `data0` int, `data1` int);
 INSERT INTO `gameobject_template` VALUES (300,3,1,'Battered Chest',0,300),(301,2,1,'Mailbox',0,0);
 CREATE TABLE `gameobject` (`guid` int, `id` int, `map` int, `position_x` float, `position_y` float, `position_z` float);
-INSERT INTO `gameobject` VALUES (9,300,1,100.4,200.6,0);
+INSERT INTO `gameobject` VALUES (9,300,1,100.4,200.6,0),(10,0,1,500,600,0);
+CREATE TABLE `gameobject_spawn_entry` (`guid` int, `entry` int);
+INSERT INTO `gameobject_spawn_entry` VALUES (10,300),(10,301);
 CREATE TABLE `gameobject_loot_template` (`entry` int, `item` int, `ChanceOrQuestChance` float, `groupid` int, `mincountOrRef` int, `maxcount` int, `condition_id` int);
 INSERT INTO `gameobject_loot_template` VALUES (300,5523,12,0,1,1,0);
 CREATE TABLE `item_template` (`entry` int, `class` int, `name` varchar(255), `Quality` int, `RequiredLevel` int, `startquest` int);

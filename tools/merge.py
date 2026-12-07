@@ -56,7 +56,7 @@ FIELDS = {"npc": ["name", "sub", "minLv", "maxLv", "rank"], "obj": ["name"],
           "item": ["name", "quality", "reqLevel", "ilvl", "class", "subclass", "slot", "icon", "classes", "skill",
                    "skillRank", "races", "minFaction", "minRep"],
           "quest": ["title", "level", "minLevel"]}
-SPAWN_CAP = 120
+SPAWN_CAP = 5000        # was 120 (cut common nodes / mobs short, 2026-12-07)
 NEAR_WORLD = 8          # yards: world spawn points closer than this are one point
 NEAR_MAP = 6            # 0-1000 map units
 EXAMPLES = 25

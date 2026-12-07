@@ -16,7 +16,7 @@ redrew a few zone maps, e.g. Mulgore).
 """
 import json, os, re, sys
 
-SPAWN_CAP = 120
+SPAWN_CAP = 5000        # was 120 (cut common nodes / mobs short, 2026-12-07)
 
 
 def obj_list(v):

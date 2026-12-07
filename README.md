@@ -259,3 +259,8 @@ the build only stamps its version.
 ### Pathing and flight times from players (2026-12-07)
 EverArrow hands its pathing to the collector (`DBCollector:Nav(nav)` / `DBCollectorData.nav`) and EyeKneed / EverArrow time flights (`DBCollector:Flight(from, to, seconds)` → `DBCollectorData.ftime`). The data checkup (tools/comb.py) lifts `nav`'s `walls`, `fpath`, `zbord`, `zcross`, `zcrossDel`, `ftime` (personal `avoid` / `pathk` / `trail` are not used): walls, flight paths, zone borders and removed crossings only from the user's own accounts (fixes.json `combtrust`, a sync-app user hash covers all its collector ids); crossings and flight times from anyone (a stranger's flight time must be within 25% of the database's `ftime` / `ftimeEst` or be confirmed by a second player within ~10 s). What passes is merged like QuesticusCollect's tables (newest wall wins, `ftime` measured times).
 
+### Spawn points and redrawn zone outlines (2026-12-07)
+- `spw` keeps up to 5,000 points per creature / object (was 120, which cut common ore / herb nodes and mobs short). cMaNGOS spawns with id 0 (random mining / herb nodes, mixed camps) are read from `gameobject_spawn_entry` / `creature_spawn_entry` and given to every entry listed for that spawn.
+- A zone outline redrawn in game (`zbordEd`) now gets its map loops `m` again, worked out from the zone's `umaa` placement (before, `m` was dropped).
+- Some objects have no spawn source at all (e.g. Copper Vein 103714 / 181248, Tin Vein 103709 / 181249, Iron Deposit 103710 / 103712, Rich Thorium Vein 176644, Ooze Covered Iron Deposit 73939, Spectral Iron Deposit 613761 / 613764, Blindweed 183046, Obsidian Chunks 181068 / 181069): none of the open databases spawns them. They fill in from players' recordings (DBCollector `sp`).
+

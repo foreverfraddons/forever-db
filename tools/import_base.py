@@ -35,10 +35,11 @@ TABLES = ["creature_template", "creature", "gameobject_template", "gameobject", 
           "creature_involvedrelation", "gameobject_questrelation", "gameobject_involvedrelation",
           "quest_relations", "questgiver_greeting",
           "npc_trainer", "npc_trainer_template", "spell_template", "game_event", "game_event_creature",
-          "pet_levelstats", "creature_onkill_reputation"]
+          "pet_levelstats", "creature_onkill_reputation",
+          "creature_spawn_entry", "gameobject_spawn_entry"]   # cMaNGOS: a spawn with id 0 picks one of these entries
 
 WORLD_DROP_USERS = 40     # a shared loot table used by this many creatures = world drop
-SPAWN_CAP = 120           # spawn points kept per creature/object
+SPAWN_CAP = 5000          # spawn points kept per creature/object (was 120: cut common nodes / mobs short)
 MIN_CHANCE = 1            # per 10000; smaller drops are dropped
 
 
@@ -438,14 +439,27 @@ def build(tables):
                 lst.append(w)
 
     # --- spawns
-    def spawns(t, kind):
+    def spawns(t, kind, entry_t=None):
         m, x, y = t.col("map"), t.col("position_x"), t.col("position_y")
         ids = [c for c in (t.col("id"), t.col("id2"), t.col("id3"), t.col("id4"), t.col("id5")) if c is not None]
+        # cMaNGOS: a spawn row with id 0 takes one of the entries listed for its guid in *_spawn_entry
+        # (random mining / herb nodes, mixed mob camps) - those points belong to every listed entry
+        alt = defaultdict(list)
+        if entry_t is not None and entry_t.col("guid") is not None:
+            for r in entry_t:
+                alt[r[entry_t.col("guid")]].append(r[entry_t.col("entry")])
+        g = t.col("guid")
         grouped = defaultdict(lambda: defaultdict(list))
         for r in t:
+            pt = (int(round(r[x])), int(round(r[y])))
+            found = False
             for i in ids:                    # VMaNGOS: a spawn point can hold one of several creatures
                 if r[i]:
-                    grouped[r[i]][r[m]].append((int(round(r[x])), int(round(r[y]))))
+                    grouped[r[i]][r[m]].append(pt)
+                    found = True
+            if not found and g is not None:
+                for e in alt.get(r[g], ()):
+                    grouped[e][r[m]].append(pt)
         for ent, maps in grouped.items():
             res, total = [], 0
             for mp, pts in sorted(maps.items(), key=lambda kv: -len(kv[1])):
@@ -459,7 +473,7 @@ def build(tables):
                     res.append(flat)
             if res:
                 out["spw"]["%s%d" % (kind, ent)] = res
-    spawns(T["creature"], "c")
+    spawns(T["creature"], "c", T["creature_spawn_entry"])
 
     # --- pet stats by level (warlock demons, hunter pets): {creature: {level: [hp, mana, armor, str, agi, sta, int, spi]}}
     pl = T["pet_levelstats"]
@@ -486,7 +500,7 @@ def build(tables):
             evs = [ev.get(g) for g in guids]
             if guids and all(e and all(x > 0 for x in e) for e in evs):
                 out["nevent"][npc] = sorted(set().union(*evs))
-    spawns(T["gameobject"], "o")
+    spawns(T["gameobject"], "o", T["gameobject_spawn_entry"])
     return out
 
 

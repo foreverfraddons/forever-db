@@ -745,15 +745,47 @@ def apply_extra(db, x):
         zd.setdefault(str(cont), {})[pk] = out
     db["zcross"] = zc
     db["zcrossDel"] = zd
-    # zone outlines redrawn by hand replace ForeverDB's (map loops m dropped: they'd no longer match)
+    # zone outlines redrawn by hand replace ForeverDB's; their map loops m are worked out again from the
+    # zone's UiMapAssignment placement (umaa), as import_terrain does (before 2026-12-07 m was just dropped:
+    # Alterac, Arathi, Western Plaguelands, Hillsbrad and the Hinterlands had no m)
+    def place_of(ui, mid, zone):
+        best = None
+        for row in (db.get("umaa") or {}).values():
+            if not isinstance(row, list) or len(row) < 13 or row[0] != ui or row[1] != mid:
+                continue
+            score = (row[2] == zone, (row[3], row[4], row[5], row[6]) == (0, 0, 1, 1))
+            if best is None or score > best[0]:
+                best = (score, row)
+        return best and best[1]
+
+    def map_loops(row, loops):
+        x0, y0, x1, y1 = float(row[7]), float(row[8]), float(row[10]), float(row[11])
+        if x1 == x0 or y1 == y0:
+            return None
+        out = []
+        for lp in loops:
+            ml = []
+            for j in range(0, len(lp) - 1, 2):
+                x, y = lp[j], lp[j + 1]
+                u = row[3] + (y1 - y) / (y1 - y0) * (row[5] - row[3])
+                v = row[4] + (x1 - x) / (x1 - x0) * (row[6] - row[4])
+                ml += [int(round(u * 1000)), int(round(v * 1000))]
+            out.append(ml)
+        return out
+
     ed = {}
     for zone, e in x["zbord"].items():
         # (the base's tables have int keys - a str key here made zbord mixed and json.dumps(sort_keys) failed:
         # builds of 2026-11-23 23:41 and 11-24 08:35)
         zone = int(zone) if str(zone).lstrip("-").isdigit() else zone
         if zone in db.get("zbord", {}):
-            db["zbord"][zone]["w"] = e["w"]
-            db["zbord"][zone].pop("m", None)
+            zb = db["zbord"][zone]
+            zb["w"] = e["w"]
+            zb.pop("m", None)
+            row = zb.get("ui") and place_of(zb["ui"], zb.get("c", e["c"]), zone)
+            m = row and map_loops(row, e["w"])
+            if m:
+                zb["m"] = m
         else:
             db.setdefault("zbord", {})[zone] = {"c": e["c"], "w": e["w"]}
         ed[str(e["c"])] = True

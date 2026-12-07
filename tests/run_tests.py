@@ -118,6 +118,8 @@ def main():
           and 5523 in db["vend"]["9999"])
     check("objects that appear on a kill have no respawn time", db["osummon"].get("o4444") == 1)
     check("respawn between 'not back after' and 'back by'", db["resp"].get("c5555") == 150)
+    check("cMaNGOS random node spawn (id 0 + gameobject_spawn_entry) given to every listed object",
+          any(500 in g[1::2] for g in db["spw"].get("o300", [])) and any(500 in g[1::2] for g in db["spw"].get("o301", [])))
     sp6 = [g for g in db["spw"].get("c6", []) if g[0] == 0]
     check("new spawn points merged, near ones once", sp6 and sum(1 for g in sp6 for k in range(1, len(g) - 1, 2) if abs(g[k] - 10000) < 30) == 1)
     check("hand-set route paths kept", db["fpath"].get("complete:5", {}).get("n") == [1, 2, 3, 4, 5, 6])
