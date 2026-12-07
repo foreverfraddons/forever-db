@@ -1,29 +1,32 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-07 19:10 UTC against the published database (data cf6c5d8e182ae2a5). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-07 20:07 UTC against the published database (data 5c238c5395a8e193). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 307 |
-| held (waiting for 2 players) | 4 |
+| kept | 413 |
+| held (waiting for 2 players) | 6 |
 | removed (junk / fake) | 0 |
-| recordings checked | 4 |
+| recordings checked | 5 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
-| u673856c8f840xup6euf | 34 | 1 | 0 |  |
-| u6dc422ef42baxwfb8tw | 46 | 0 | 0 |  |
-| u6f984c61879dx6f4kza | 157 | 3 | 0 |  |
+| u673856c8f840xup6euf | 37 | 1 | 0 |  |
+| u6dc422ef42baxwfb8tw | 134 | 3 | 0 |  |
+| u6f984c61879dx6f4kza | 158 | 2 | 0 |  |
 | u93a104862ccexlvurli | 70 | 0 | 0 |  |
+| ua33bbe570418xqmtcxw | 14 | 0 | 0 |  |
 
 ## Removed (0)
 
 
-## Held (4)
+## Held (6)
 
 - `u673856c8f840xup6euf` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
+- `u6dc422ef42baxwfb8tw` item 10121 - name 'Ornate Gauntlets of the Tiger', the database says 'Ornate Gauntlets'
+- `u6dc422ef42baxwfb8tw` item 22403 - name 'Nacreous Shell Necklace', the database says "Diana's Pearl Necklace"
+- `u6dc422ef42baxwfb8tw` obj 176215 - name 'Mock Me', the database says 'Cannonball Stack'
 - `u6f984c61879dx6f4kza` npc 416 - name 'Piploz', the database says 'Pagmat'
-- `u6f984c61879dx6f4kza` npc 5858 - name 'Searing Lava Spider', the database says 'Greater Lava Spider'
 - `u6f984c61879dx6f4kza` npc 8479 - name 'Velarok Windblade', the database says 'Kalaran Windblade'
