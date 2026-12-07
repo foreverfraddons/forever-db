@@ -10,6 +10,7 @@
   "avend": 135,
   "bpet": 122,
   "bpitem": 111,
+  "chestLock": 830,
   "crit": 3407,
   "ctree": 6797,
   "ctun": 103,
@@ -47,6 +48,8 @@
   "lcrit": 6,
   "legacy": 6,
   "lockpick": 49,
+  "lockpicking": 53,
+  "lockpickingByLock": 49,
   "meta": 1,
   "mside": 59,
   "mtree": 2883,
@@ -143,7 +146,7 @@
   "submissions": 86
  },
  "fixes": 8,
- "hash": "e319eacf4a360337",
+ "hash": "cf6c5d8e182ae2a5",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -192,7 +195,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "c12d641",
+   "ref": "53248a9",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -208,7 +211,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "a2f2552",
+   "ref": "b53787b",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
