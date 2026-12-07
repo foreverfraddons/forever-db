@@ -235,7 +235,7 @@ jobs:
             git config user.name "forever-db bot"
             git config user.email "actions@users.noreply.github.com"
             git add recorded incoming
-            git commit -m "Keep recordings" && git push origin HEAD
+            git commit -m "Keep recordings" && git pull -q --rebase -X theirs origin main && git push origin HEAD:main
           fi
 
       - name: Slices
@@ -285,8 +285,10 @@ jobs:
           cp dist/report.md REPORT.md
           git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector REPORT.md recorded incoming
           git commit -m "ForeverDB $VERSION (data ${{ steps.diff.outputs.new }})" || true
+          # main may have moved while this built (the 30-minute data checkup, a push): put this commit on top
+          git pull -q --rebase -X theirs origin main
           git tag "v$VERSION"
-          git push origin HEAD "v$VERSION"
+          git push origin HEAD:main "v$VERSION"
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest dist/forever.json.gz dist/*.zip dist/report.md dist/report.json --title "Forever database (latest)" \
             --notes "ForeverDB $VERSION, built $(date -u +%F) from the Forever client tables + AllTheThings ${REF_ATT}, QuestieDB ${REF_QUESTIE}, VMaNGOS ${REF_VMANGOS}, cMaNGOS ${REF_CMANGOS}, pfQuest ${REF_PFQUEST}, LegacyForever ${REF_LEGACY}, Shortest Path Forever ${REF_SPF}, Drop Tables ${REF_DROPTABLES} + recordings. Hash ${{ steps.diff.outputs.new }}. See report.md for the cross-check."

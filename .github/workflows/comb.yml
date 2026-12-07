@@ -1,14 +1,15 @@
-# Weekly checkup / cleanup of the data other players send (DBCollector, in-game relays).
-# The build keeps it in incoming/ and never uses it directly. Once a week this checks everything in incoming/
-# against the published database (tools/comb.py): junk and fake entries are removed, unusual ones are held
-# until a second player confirms them, and a sender that sends mostly junk is blocked. What's left over is
-# committed to combed/ (with the report COMB.md), and only then does a build put it into a CurseForge release.
-# incoming/ itself is never changed, so a held entry is checked again next week and nothing is lost.
-name: Weekly data checkup
+# Data checkup / cleanup of what other players send (DBCollector, in-game relays, the ForeverDB Sync app), every
+# 30 minutes (user, 2026-12-07). The build keeps that data in incoming/ and never uses it directly. Each run fetches
+# what arrived (sync app uploads, the PC sync's dbc- files), keeps it in incoming/, checks everything in incoming/
+# against the published database (tools/comb.py): junk and fake entries are removed, unusual ones are held until a
+# second player confirms them, and a sender that sends mostly junk is blocked. What's left over is committed to
+# combed/ (with the report COMB.md), and only then does a build put it into a release (only when something new
+# passed - quiet runs commit nothing). incoming/ is never cut down, so a held entry is checked again every run.
+name: Data checkup
 
 on:
   schedule:
-    - cron: "41 4 * * 0"          # Sundays 04:41 UTC (Saturday night in Toronto), before the 07:17 build
+    - cron: "11,41 * * * *"       # every 30 minutes
   workflow_dispatch:
 
 permissions:
@@ -16,7 +17,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: build-db                 # never at the same time as a build
+  group: comb-db                  # its own queue (sharing the build's would cancel a waiting build); pushes rebase
   cancel-in-progress: false
 
 jobs:
@@ -24,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -37,6 +40,35 @@ jobs:
           gh api -H "Accept: application/octet-stream" "repos/${{ github.repository }}/releases/assets/$id" > forever.json.gz
           test -s forever.json.gz
 
+      - name: Get recordings from the addon repo
+        if: vars.ADDON_REPO != ''
+        env:
+          TOKEN: ${{ secrets.PIPELINE_TOKEN }}
+          ADDON_REPO: ${{ vars.ADDON_REPO }}
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse "https://x-access-token:${TOKEN}@github.com/${ADDON_REPO}.git" addon-src
+          git -C addon-src sparse-checkout set collected
+
+      - name: Get what players sent with the sync app
+        if: vars.SYNC_URL != ''
+        env:
+          EXPORT_KEY: ${{ secrets.SYNC_EXPORT_KEY }}
+        run: |
+          mkdir -p addon-src/collected
+          python tools/fetch_uploads.py "${{ vars.SYNC_URL }}" app-uploads collected addon-src/collected || echo "::warning::could not fetch the sync app's uploads"
+
+      - name: Keep what arrived in incoming/
+        run: |
+          mkdir -p addon-src/collected app-uploads incoming
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "tools")
+          import build
+          raw = build.drop_relayed_uploaders(build.load_recordings(["collected", "addon-src/collected", "app-uploads"]))
+          kept = build.keep_recordings([r for r in raw if build.from_others(r[0], r[1])], "incoming")
+          print("incoming:", len(kept), "recordings")
+          PY
+
       - name: Comb other players' data
         run: |
           mkdir -p incoming
@@ -49,15 +81,17 @@ jobs:
           git config user.name "forever-db bot"
           git config user.email "actions@users.noreply.github.com"
           mkdir -p combed
-          git add -A combed COMB.md comb.json
-          if git diff --cached --quiet -- combed; then
+          git add -A incoming combed
+          if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            git commit -q -m "Weekly data checkup: nothing new passed" || true
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            git commit -q -m "Weekly data checkup: combed other players' data"
+            echo "nothing new arrived or passed"
+            exit 0
           fi
-          git push origin HEAD
+          if git diff --cached --quiet -- combed; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          git add COMB.md comb.json
+          git commit -q -m "Data checkup: combed other players' data"
+          git pull -q --rebase origin main
+          git push origin HEAD:main
 
       - name: Build with the combed data
         if: steps.commit.outputs.changed == 'true'
