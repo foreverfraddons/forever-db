@@ -1171,6 +1171,61 @@ def side_at(db, mp, x, y):
     return "a" if side == 2 else "h" if side == 4 else ""
 
 
+def flight_times(db, recorded):
+    """every flight path travel time: ftime = measured whole trips ("from>to" = seconds; ours recorded in game win,
+    then InFlight's Forever / Classic Era times, faction tables merged), ftimeEst = trips nobody timed yet, summed
+    from the direct legs (spf.TaxiPaths seconds) along the quickest chain of the faction's flight masters, plus the
+    usual extra time per stop measured from trips we know both ways"""
+    ftime = {}
+    for fac in ("Horde", "Alliance"):
+        for k, v in (((db.get("iflight") or {}).get(fac)) or {}).items():
+            if isinstance(v, (int, float)) and v > 0:
+                ftime[str(k)] = min(int(v), ftime.get(str(k), 10 ** 9))
+    ftime.update({str(k): int(v) for k, v in recorded.items()})
+    spf = db.get("spf") or {}
+    nodes = {str(k): v for k, v in (spf.get("TaxiNodes") or {}).items() if isinstance(v, dict)}
+    legs = {}
+    for p in (spf.get("TaxiPaths") or {}).values():
+        if isinstance(p, dict) and p.get("from") and p.get("to") and p.get("seconds"):
+            legs.setdefault(str(p["from"]), {})[str(p["to"])] = int(p["seconds"])
+    import heapq
+
+    def chains(src, fac):
+        ok = lambda n: (nodes.get(n) or {}).get("faction") in (None, "", "Neutral", "Both", fac)
+        best, prev, q = {src: 0}, {}, [(0, src)]
+        while q:
+            d, n = heapq.heappop(q)
+            if d > best.get(n, 1e18):
+                continue
+            for m, s in legs.get(n, {}).items():
+                if ok(m) and d + s < best.get(m, 1e18):
+                    best[m], prev[m] = d + s, n
+                    heapq.heappush(q, (d + s, m))
+        hops = {}
+        for m in best:
+            h, x = 0, m
+            while x != src:
+                x, h = prev[x], h + 1
+            hops[m] = h
+        return best, hops
+
+    paths = {}
+    for fac in ("Horde", "Alliance"):
+        for n in legs:
+            if (nodes.get(n) or {}).get("faction") in (None, "", "Neutral", "Both", fac):
+                best, hops = chains(n, fac)
+                for m, d in best.items():
+                    if m != n:
+                        k = "%s>%s" % (n, m)
+                        if k not in paths or d < paths[k][0]:
+                            paths[k] = (d, hops[m])
+    # extra seconds a stop adds (landing / take-off), from the trips we know: median of (measured - legs) / (stops)
+    extra = sorted((ftime[k] - d) / (h - 1) for k, (d, h) in paths.items() if h > 1 and k in ftime and ftime[k] > d)
+    per_stop = extra[len(extra) // 2] if extra else 0
+    fest = {k: int(round(d + per_stop * (h - 1))) for k, (d, h) in paths.items() if k not in ftime}
+    return ftime, fest
+
+
 def more_tables(db, agg, recs=()):
     """tables other addons asked for (claude/forever-db-requests.md)"""
     ts = db.get("tspell") or {}
@@ -1244,7 +1299,11 @@ def more_tables(db, agg, recs=()):
             s = ftime.get("%s>%s" % (p.get("from"), p.get("to")))
             if s:
                 p["seconds"], p["rec"] = s, 1
-    db["ftime"] = ftime
+    nrec = len(ftime)
+    ftime, fest = flight_times(db, ftime)
+    db["ftime"], db["ftimeEst"] = ftime, fest
+    print("flight times: %d measured (%d recorded in game, %d from InFlight), %d estimated from the legs"
+          % (len(ftime), nrec, len(ftime) - nrec, len(fest)))
 
     # bpitem[species] = {items that teach the companion} (an item whose use spell is the pet's summon spell)
     summon = {}

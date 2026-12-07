@@ -279,7 +279,11 @@ def main():
     mb["tspell"] = {"3539": {"n": "Expert Blacksmith", "skill": 164, "step": 3}}
     mb["spf"] = {"Food": {"1": 117}, "Drink": {"1": 159},
                  "Mailboxes": {"1": {"id": 516, "map": 0, "x": -10546, "y": -1157}},
-                 "TaxiPaths": {"1": {"from": 2, "to": 4, "seconds": 78, "points": {}}}}
+                 "TaxiPaths": {"1": {"from": 2, "to": 4, "seconds": 78, "points": {}}, "2": {"from": 4, "to": 6, "seconds": 50},
+                               "3": {"from": 6, "to": 8, "seconds": 40}, "4": {"from": 6, "to": 10, "seconds": 5}},
+                 "TaxiNodes": {"2": {"faction": "Alliance"}, "4": {"faction": "Alliance"}, "6": {}, "8": {"faction": "Alliance"},
+                               "10": {"faction": "Horde"}}}
+    mb["iflight"] = {"Alliance": {"2>4": 70, "2>6": 140}, "Horde": {"6>10": 6}}
     mb["vend"] = dict(mb.get("vend") or {}, **{"117": [66, 152], "159": [152]})
     mb["agrid"] = {"0": {"o": 17066.67, "c": 33.333, "z": {"826": "10*1024"}}}
     mb["area"] = dict(mb.get("area") or {}, **{"10": ["Duskwood", 0, 0, 0, 0, 64]})
@@ -300,7 +304,11 @@ def main():
     check("requests: ptrn (profession rank cost, skill, level)", md["ptrn"]["2836"] == {"3": [4500, 125, 20]})
     check("requests: fvend (food / drink sellers, every vendor)", md["fvend"] == {"66": "f", "152": "fd"})
     check("requests: mside (contested zone: the friendly innkeeper nearby decides)", md["mside"] == {"516": "a"})
-    check("requests: recorded flight time replaces TaxiPaths seconds", md["spf"]["TaxiPaths"]["1"]["seconds"] == 81 and md["ftime"] == {"2>4": 81})
+    check("requests: recorded flight time replaces TaxiPaths seconds", md["spf"]["TaxiPaths"]["1"]["seconds"] == 81 and md["ftime"]["2>4"] == 81)
+    check("flight times: InFlight's times, both factions", md["ftime"] == {"2>4": 81, "2>6": 140, "6>10": 6})
+    check("flight times: the rest estimated from the legs + the measured extra per stop, own faction's nodes only",
+          md["ftimeEst"]["2>8"] == 81 + 50 + 40 + 2 * 9 and md["ftimeEst"]["4>8"] == 90 + 9 and "2>10" not in md["ftimeEst"]
+          and "2>4" not in md["ftimeEst"] and "4>10" not in md["ftimeEst"] and md["ftimeEst"]["6>8"] == 40)
     check("requests: bpitem (the item that teaches a companion)", md["bpitem"] == {"39": [4401]})
     check("requests: a quest the game replaced is left out", "6221" not in md["quest"] and "6221" not in md["qg"] and md["qreplaced"] == {"6221": 8461})
 

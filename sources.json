@@ -66,5 +66,11 @@
   "repo": "wago.tools (client files by file ID)",
   "licence": "game data; method after OpenMap (MIT)",
   "forever": true
+ },
+ {
+  "name": "inflight",
+  "title": "InFlight Taxi Timer - built-in flight times (Classic Era + WoW Forever)",
+  "repo": "LudiusMaximus/InFlight",
+  "licence": "MIT"
  }
 ]

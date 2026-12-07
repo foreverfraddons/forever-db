@@ -155,7 +155,8 @@ Tables:
 | `ptrn` | `{npc: {rank: [copper, skill needed, level needed]}}` profession trainers, rank 1 Apprentice .. 4 Artisan (server data; trainers opened in WoW Forever win) |
 | `fvend` | `{npc: "f" / "d" / "fd"}` sells food / drink (`spf.Food` / `spf.Drink` items), every vendor - `vend` is capped at 30 vendors per item |
 | `mside` | `{mailbox id (spf.Mailboxes .id): "a" / "h" / ""}` whose ground a mailbox stands on: the zone's faction (zone borders), in a contested zone the innkeepers / bankers / flight masters within 300 yd if they're all on one side, else "" |
-| `ftime` | `{"from>to": seconds}` flights players timed in WoW Forever (Questicus); they replace `spf.TaxiPaths[n].seconds` (marked `rec = 1`) |
+| `ftime` | `{"from>to": seconds}` whole-trip flight times (node ids as in `taxi` / `spf.TaxiNodes`, stops included): timed in WoW Forever by Questicus first (they also replace `spf.TaxiPaths[n].seconds`, marked `rec = 1`), then InFlight's built-in WoW Forever + Classic Era times (MIT) |
+| `ftimeEst` | `{"from>to": seconds}` every other trip between a faction's flight masters, estimated: the direct legs (`spf.TaxiPaths` seconds) along the quickest chain + the median extra time per stop measured from `ftime` |
 | `toy` | `{item: 1}` the client's toy list (Toy.db2), when the client has one |
 | `bpet` | `{species: [creature, summon spell, icon, pet type, flags, source type]}` battle pet species (BattlePetSpecies.db2) - [1] is the companion's creature, not an item; `bpitem = {species: {item, ...}}` the items that teach it (an item whose use spell is the summon spell) |
 | `qreplaced` | `{old quest: new quest}` older versions the game replaced (no quest details while a quest with the same title has them, and never met in game): left out of `quest` / `qg` / `qe` / `qtext` / `qrw` / `qwk`, `start` points to the new one |

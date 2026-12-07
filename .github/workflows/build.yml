@@ -93,6 +93,9 @@ jobs:
             echo "REF_SPF=$(git -C work/src/spf rev-parse --short HEAD)" >> "$GITHUB_ENV"
           else echo "::warning::Shortest Path Forever could not be fetched"; fi
           # Drop Tables (data CC BY-SA 4.0): loot, money, skinning and kill spots players record on WoW Forever
+          if git clone -q --depth 1 https://github.com/LudiusMaximus/InFlight.git work/src/inflight; then
+            echo "REF_INFLIGHT=$(git -C work/src/inflight rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          fi
           if git clone -q --depth 1 --filter=blob:none --sparse https://github.com/valcheffnet/DropTables.git work/src/droptables; then
             git -C work/src/droptables sparse-checkout set --no-cone '/data/shared.json' '/LICENSE-DATA'
             echo "REF_DROPTABLES=$(git -C work/src/droptables rev-parse --short HEAD)" >> "$GITHUB_ENV"
@@ -147,6 +150,7 @@ jobs:
               --spells work/cache/src-client.json,work/cache/src-vmangos.json,work/cache/src-cmangos.json"
           fi
           imp legacy "$REF_LEGACY" sh -c "lua5.1 tools/lua/export.lua ns work/cache/legacy.json work/src/legacy/Data/Legacy.lua work/src/legacy/Data/Explore.lua && python tools/import_extra.py legacy work/cache/legacy.json work/cache/src-legacy.json --locations work/src/legacy/tools/locations.json"
+          [ -d work/src/inflight ] && imp inflight "$REF_INFLIGHT" sh -c "lua5.1 tools/lua/inflight.lua work/src/inflight work/cache/inflight.json && python -c \"import json; json.dump({'iflight': json.load(open('work/cache/inflight.json'))}, open('work/cache/src-inflight.json', 'w'))\""
           imp spf "$REF_SPF" sh -c "lua5.1 tools/lua/export.lua ns work/cache/spf.json \$(ls work/src/spf/Data/*.lua | grep -vE 'Credits|Heights|RoadCells|RoadEdges') && python tools/import_extra.py spf work/cache/spf.json work/cache/src-spf.json"
 
       - name: Merge and cross-check the sources
@@ -164,7 +168,8 @@ jobs:
             client=work/cache/src-client.json questie=work/cache/src-questie.json att=work/cache/src-att.json \
             vmangos=work/cache/src-vmangos.json cmangos=work/cache/src-cmangos.json pfquest=work/cache/src-pfquest.json \
             legacy=work/cache/src-legacy.json spf=work/cache/src-spf.json \
-            $( [ -f work/cache/src-terrain.json ] && echo terrain=work/cache/src-terrain.json )
+            $( [ -f work/cache/src-terrain.json ] && echo terrain=work/cache/src-terrain.json ) \
+            $( [ -f work/cache/src-inflight.json ] && echo inflight=work/cache/src-inflight.json )
           python - <<'PY'
           import json, os
           src = json.load(open("sources.json"))
@@ -246,6 +251,7 @@ jobs:
             if [ -f work/src/pfquest/LICENSE ]; then cp work/src/pfquest/LICENSE "out/$name/$target/LICENSE-pfQuest.txt"; fi
             if [ -f work/src/att/LICENSE ]; then cp work/src/att/LICENSE "out/$name/$target/LICENSE-AllTheThings.txt"; fi
             if [ -f work/src/droptables/LICENSE-DATA ]; then cp work/src/droptables/LICENSE-DATA "out/$name/$target/LICENSE-DropTables.txt"; fi
+            if [ -f work/src/inflight/LICENSE ]; then cp work/src/inflight/LICENSE "out/$name/$target/LICENSE-InFlight.txt"; fi
             (cd "out/$name" && zip -qr "../../dist/$name.zip" "$target")
           done
           gzip -kf dist/forever.json

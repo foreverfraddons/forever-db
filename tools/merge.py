@@ -46,7 +46,8 @@ PASS = ["qx", "nfac", "dng", "ind",    # single-source detail tables: first sour
         "toy",
         "spell", "talent", "ttab", "iset", "sfocus",                # the client's spells, talents, item sets (import_spells)
         "gofocus", "petstats", "iprice", "golock",                  # ... chest locks (MaNGOS)
-        "smake", "lockpick", "tcost"]                               # what a spell makes, lockpicking per lock, flight costs (client)                            # spell focus objects, pet stats, item prices (MaNGOS)                                                      # the client's toys (Toy.db2)                                # trainers, their spells, vendors' limited stock (MaNGOS)                                                      # never implemented (AllTheThings), e.g. the Forever beta event loot
+        "smake", "lockpick", "tcost",
+        "iflight"]                                                  # InFlight's flight times (MIT), per faction                               # what a spell makes, lockpicking per lock, flight costs (client)                            # spell focus objects, pet stats, item prices (MaNGOS)                                                      # the client's toys (Toy.db2)                                # trainers, their spells, vendors' limited stock (MaNGOS)                                                      # never implemented (AllTheThings), e.g. the Forever beta event loot
 FIELDS = {"npc": ["name", "sub", "minLv", "maxLv", "rank"], "obj": ["name"],
           "item": ["name", "quality", "reqLevel", "ilvl", "class", "subclass", "slot", "icon", "classes", "skill",
                    "skillRank", "races", "minFaction", "minRep"],
