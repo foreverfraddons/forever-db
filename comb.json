@@ -9,39 +9,18 @@
    "item",
    "7355",
    "name \"Elder's Bracers of the Prophet\", the database says \"Elder's Bracers\""
-  ],
-  [
-   "held",
-   "u673856c8f840xup6euf",
-   "npc",
-   "275487",
-   "name 'Azurky', the database says 'Unknown'"
-  ],
-  [
-   "removed",
-   "u673856c8f840xup6euf",
-   "sink",
-   "*",
-   "not a DBCollector table"
-  ],
-  [
-   "removed",
-   "u93a104862ccexlvurli",
-   "sink",
-   "*",
-   "not a DBCollector table"
   ]
  ],
  "stats": {
   "u673856c8f840xup6euf": {
-   "held": 2,
-   "ok": 17,
-   "removed": 1
+   "held": 1,
+   "ok": 18,
+   "removed": 0
   },
   "u93a104862ccexlvurli": {
    "held": 0,
    "ok": 1,
-   "removed": 1
+   "removed": 0
   }
  }
 }
