@@ -3964,7 +3964,7 @@ t[2280]={learn=3101,n="Journeyman Alchemist",skill=171,step=2}
 t[2338]={item=2303,learn=2153,n="Handstitched Leather Pants"}
 t[2339]={item=2455,learn=2331,n="Minor Mana Potion"}
 t[2340]={item=2456,learn=2332,n="Minor Rejuvenation Potion"}
-t[2341]={item=858,learn=2337,n="Lesser Healing Potion"}
+t[2341]={learn=2337,n="Lesser Healing Potion"}
 t[2372]={learn=2366,n="Apprentice Herbalist",skill=182,step=1}
 t[2373]={learn=2368,n="Journeyman Herbalist",skill=182,step=2}
 t[2414]={item=2575,learn=2392,n="Red Linen Shirt"}
@@ -4084,7 +4084,7 @@ t[3423]={item=3776,learn=3421,n="Crippling Poison"}
 t[3433]={learn=7369,n="Cleave"}
 t[3434]={learn=11608,n="Cleave"}
 t[3435]={learn=11609,n="Cleave"}
-t[3458]={item=929,learn=3447,n="Healing Potion"}
+t[3458]={learn=3447,n="Healing Potion"}
 t[3459]={item=3823,learn=3448,n="Lesser Invisibility Potion"}
 t[3461]={item=3827,learn=3452,n="Mana Potion"}
 t[3465]={learn=3464,n="Expert Alchemist",skill=171,step=3}
@@ -4415,7 +4415,7 @@ t[7148]={item=5962,learn=7147,n="Guardian Pants"}
 t[7152]={item=5964,learn=7151,n="Barbaric Shoulders"}
 t[7157]={item=5966,learn=7156,n="Guardian Gloves"}
 t[7180]={item=5996,learn=7179,n="Elixir of Water Breathing"}
-t[7182]={item=1710,learn=7181,n="Greater Healing Potion"}
+t[7182]={learn=7181,n="Greater Healing Potion"}
 t[7225]={item=6040,learn=7223,n="Golden Scale Bracers"}
 t[7296]={learn=7294,n="Retribution Aura"}
 t[7323]={learn=7322,n="Frostbolt"}
@@ -4432,12 +4432,12 @@ t[7409]={item=6214,learn=7408,n="Heavy Copper Maul"}
 t[7414]={learn=7411,n="Apprentice Enchanting",skill=333,step=1}
 t[7415]={learn=7412,n="Journeyman Enchanting",skill=333,step=2}
 t[7416]={learn=7413,n="Expert Enchanting",skill=333,step=3}
-t[7422]={learn=7420,n="Enchant Chest - Minor Health"}
-t[7429]={learn=7428,n="Enchant Bracer - Minor Deflection"}
+t[7422]={item=273459,learn=7420,n="Enchant Chest - Minor Health"}
+t[7429]={item=273461,learn=7428,n="Enchant Bracer - Minor Deflection"}
 t[7431]={item=6219,learn=7430,n="Arclight Spanner"}
-t[7441]={learn=7454,n="Enchant Cloak - Minor Resistance"}
-t[7459]={learn=7457,n="Enchant Bracer - Minor Stamina"}
-t[7461]={learn=7771,n="Enchant Cloak - Minor Protection"}
+t[7441]={item=273463,learn=7454,n="Enchant Cloak - Minor Resistance"}
+t[7459]={item=273464,learn=7457,n="Enchant Bracer - Minor Stamina"}
+t[7461]={item=273468,learn=7771,n="Enchant Cloak - Minor Protection"}
 t[7626]={item=6238,learn=7623,n="Brown Linen Robe"}
 t[7627]={item=6241,learn=7624,n="White Linen Robe"}
 t[7642]={learn=7641,n="Shadow Bolt"}
@@ -4454,10 +4454,10 @@ t[7665]={learn=1098,n="Enslave Demon"}
 t[7666]={learn=1490,n="Curse of the Elements"}
 t[7733]={learn=7620,n="Apprentice Fishing",skill=356,step=1}
 t[7734]={learn=7731,n="Journeyman Fishing",skill=356,step=2}
-t[7746]={learn=7745,n="Enchant 2H Weapon - Minor Impact"}
-t[7749]={learn=7748,n="Enchant Chest - Lesser Health"}
-t[7789]={learn=7788,n="Enchant Weapon - Minor Striking"}
-t[7796]={learn=7779,n="Enchant Bracer - Minor Agility"}
+t[7746]={item=273465,learn=7745,n="Enchant 2H Weapon - Minor Impact"}
+t[7749]={item=273466,learn=7748,n="Enchant Chest - Lesser Health"}
+t[7789]={item=273473,learn=7788,n="Enchant Weapon - Minor Striking"}
+t[7796]={item=273470,learn=7779,n="Enchant Bracer - Minor Agility"}
 t[7797]={item=6339,learn=7795,n="Runed Silver Rod"}
 t[7819]={item=6350,learn=7817,n="Rough Bronze Boots"}
 t[7820]={item=6338,learn=7818,n="Silver Rod"}
@@ -4465,8 +4465,8 @@ t[7838]={item=6370,learn=7836,n="Blackmouth Oil"}
 t[7839]={item=6371,learn=7837,n="Fire Oil"}
 t[7842]={item=6372,learn=7841,n="Swim Speed Potion"}
 t[7846]={item=6373,learn=7845,n="Elixir of Firepower"}
-t[7858]={learn=7857,n="Enchant Chest - Health"}
-t[7862]={learn=7861,n="Enchant Cloak - Lesser Fire Resistance"}
+t[7858]={item=273475,learn=7857,n="Enchant Chest - Health"}
+t[7862]={item=273477,learn=7861,n="Enchant Cloak - Lesser Fire Resistance"}
 t[7889]={learn=7887,n="Overpower"}
 t[7930]={item=6450,learn=7928,n="Silk Bandage"}
 t[7936]={item=6452,learn=7934,n="Anti-Venom"}
@@ -4947,7 +4947,7 @@ t[11483]={item=8949,learn=11449,n="Elixir of Agility"}
 t[11484]={item=8951,learn=11450,n="Elixir of Greater Defense"}
 t[11486]={item=8956,learn=11451,n="Oil of Immolation"}
 t[11488]={item=6149,learn=11448,n="Greater Mana Potion"}
-t[11491]={item=3928,learn=11457,n="Superior Healing Potion"}
+t[11491]={learn=11457,n="Superior Healing Potion"}
 t[11495]={item=9154,learn=11460,n="Elixir of Detect Undead"}
 t[11496]={item=9155,learn=11461,n="Arcane Elixir"}
 t[11497]={item=9179,learn=11465,n="Elixir of Greater Intellect"}
@@ -5106,15 +5106,15 @@ t[13221]={item=10918,learn=13220,n="Wound Poison"}
 t[13231]={item=10920,learn=13228,n="Wound Poison"}
 t[13232]={item=10921,learn=13229,n="Wound Poison"}
 t[13233]={item=10922,learn=13230,n="Wound Poison"}
-t[13373]={learn=7426,n="Enchant Chest - Minor Absorption"}
-t[13391]={learn=7863,n="Enchant Boots - Minor Stamina"}
-t[13392]={learn=13378,n="Enchant Shield - Minor Stamina"}
-t[13422]={learn=13421,n="Enchant Cloak - Lesser Protection"}
-t[13499]={learn=13485,n="Enchant Shield - Lesser Spirit"}
-t[13502]={learn=13501,n="Enchant Bracer - Lesser Stamina"}
-t[13504]={learn=13503,n="Enchant Weapon - Lesser Striking"}
-t[13531]={learn=13529,n="Enchant 2H Weapon - Lesser Impact"}
-t[13539]={learn=13538,n="Enchant Chest - Lesser Absorption"}
+t[13373]={item=273460,learn=7426,n="Enchant Chest - Minor Absorption"}
+t[13391]={item=273478,learn=7863,n="Enchant Boots - Minor Stamina"}
+t[13392]={item=273480,learn=13378,n="Enchant Shield - Minor Stamina"}
+t[13422]={item=273483,learn=13421,n="Enchant Cloak - Lesser Protection"}
+t[13499]={item=273485,learn=13485,n="Enchant Shield - Lesser Spirit"}
+t[13502]={item=273486,learn=13501,n="Enchant Bracer - Lesser Stamina"}
+t[13504]={item=273487,learn=13503,n="Enchant Weapon - Lesser Striking"}
+t[13531]={item=273489,learn=13529,n="Enchant 2H Weapon - Lesser Impact"}
+t[13539]={item=273491,learn=13538,n="Enchant Chest - Lesser Absorption"}
 t[13545]={learn=13542,n="Mend Pet"}
 t[13546]={learn=13543,n="Mend Pet"}
 t[13547]={learn=13544,n="Mend Pet"}
@@ -5125,45 +5125,45 @@ t[13559]={learn=13552,n="Serpent Sting"}
 t[13560]={learn=13553,n="Serpent Sting"}
 t[13561]={learn=13554,n="Serpent Sting"}
 t[13562]={learn=13555,n="Serpent Sting"}
-t[13609]={learn=13607,n="Enchant Chest - Mana"}
-t[13623]={learn=13622,n="Enchant Bracer - Lesser Intellect"}
-t[13627]={learn=13626,n="Enchant Chest - Minor Stats"}
+t[13609]={item=273492,learn=13607,n="Enchant Chest - Mana"}
+t[13623]={item=273496,learn=13622,n="Enchant Bracer - Lesser Intellect"}
+t[13627]={item=273497,learn=13626,n="Enchant Chest - Minor Stats"}
 t[13629]={item=11130,learn=13628,n="Runed Golden Rod"}
-t[13634]={learn=13631,n="Enchant Shield - Lesser Stamina"}
-t[13636]={learn=13635,n="Enchant Cloak - Defense"}
-t[13638]={learn=13637,n="Enchant Boots - Lesser Agility"}
-t[13641]={learn=13640,n="Enchant Chest - Greater Health"}
-t[13643]={learn=13642,n="Enchant Bracer - Spirit"}
-t[13645]={learn=13644,n="Enchant Boots - Lesser Stamina"}
-t[13649]={learn=13648,n="Enchant Bracer - Stamina"}
-t[13658]={learn=13657,n="Enchant Cloak - Fire Resistance"}
-t[13660]={learn=13659,n="Enchant Shield - Spirit"}
-t[13662]={learn=13661,n="Enchant Bracer - Strength"}
-t[13666]={learn=13663,n="Enchant Chest - Greater Mana"}
-t[13694]={learn=13693,n="Enchant Weapon - Striking"}
-t[13696]={learn=13695,n="Enchant 2H Weapon - Impact"}
-t[13701]={learn=13700,n="Enchant Chest - Lesser Stats"}
+t[13634]={item=273498,learn=13631,n="Enchant Shield - Lesser Stamina"}
+t[13636]={item=273499,learn=13635,n="Enchant Cloak - Defense"}
+t[13638]={item=273500,learn=13637,n="Enchant Boots - Lesser Agility"}
+t[13641]={item=273501,learn=13640,n="Enchant Chest - Greater Health"}
+t[13643]={item=273502,learn=13642,n="Enchant Bracer - Spirit"}
+t[13645]={item=273503,learn=13644,n="Enchant Boots - Lesser Stamina"}
+t[13649]={item=273505,learn=13648,n="Enchant Bracer - Stamina"}
+t[13658]={item=273508,learn=13657,n="Enchant Cloak - Fire Resistance"}
+t[13660]={item=273509,learn=13659,n="Enchant Shield - Spirit"}
+t[13662]={item=273510,learn=13661,n="Enchant Bracer - Strength"}
+t[13666]={item=273511,learn=13663,n="Enchant Chest - Greater Mana"}
+t[13694]={item=273514,learn=13693,n="Enchant Weapon - Striking"}
+t[13696]={item=273515,learn=13695,n="Enchant 2H Weapon - Impact"}
+t[13701]={item=273517,learn=13700,n="Enchant Chest - Lesser Stats"}
 t[13703]={item=11145,learn=13702,n="Runed Truesilver Rod"}
-t[13749]={learn=13746,n="Enchant Cloak - Greater Defense"}
-t[13798]={learn=13794,n="Enchant Cloak - Resistance"}
+t[13749]={item=273518,learn=13746,n="Enchant Cloak - Greater Defense"}
+t[13798]={item=273519,learn=13794,n="Enchant Cloak - Resistance"}
 t[13799]={learn=13795,n="Immolation Trap"}
 t[13811]={learn=13809,n="Frost Trap"}
 t[13814]={learn=13813,n="Explosive Trap"}
-t[13816]={learn=13815,n="Enchant Gloves - Agility"}
-t[13829]={learn=13822,n="Enchant Bracer - Intellect"}
-t[13837]={learn=13836,n="Enchant Boots - Stamina"}
-t[13861]={learn=13858,n="Enchant Chest - Superior Health"}
-t[13888]={learn=13887,n="Enchant Gloves - Strength"}
-t[13891]={learn=13890,n="Enchant Boots - Minor Speed"}
-t[13906]={learn=13905,n="Enchant Shield - Greater Spirit"}
-t[13919]={learn=13917,n="Enchant Chest - Superior Mana"}
+t[13816]={item=273520,learn=13815,n="Enchant Gloves - Agility"}
+t[13829]={item=273522,learn=13822,n="Enchant Bracer - Intellect"}
+t[13837]={item=273523,learn=13836,n="Enchant Boots - Stamina"}
+t[13861]={item=273526,learn=13858,n="Enchant Chest - Superior Health"}
+t[13888]={item=273529,learn=13887,n="Enchant Gloves - Strength"}
+t[13891]={item=273530,learn=13890,n="Enchant Boots - Minor Speed"}
+t[13906]={item=273532,learn=13905,n="Enchant Shield - Greater Spirit"}
+t[13919]={item=273534,learn=13917,n="Enchant Chest - Superior Mana"}
 t[13921]={learn=13920,n="Artisan Enchanting",skill=333,step=4}
-t[13936]={learn=13935,n="Enchant Boots - Agility"}
-t[13938]={learn=13937,n="Enchant 2H Weapon - Greater Impact"}
-t[13940]={learn=13939,n="Enchant Bracer - Greater Strength"}
-t[13942]={learn=13941,n="Enchant Chest - Stats"}
-t[13944]={learn=13943,n="Enchant Weapon - Greater Striking"}
-t[13950]={learn=13948,n="Enchant Gloves - Minor Haste"}
+t[13936]={item=273537,learn=13935,n="Enchant Boots - Agility"}
+t[13938]={item=273538,learn=13937,n="Enchant 2H Weapon - Greater Impact"}
+t[13940]={item=273539,learn=13939,n="Enchant Bracer - Greater Strength"}
+t[13942]={item=273540,learn=13941,n="Enchant Chest - Stats"}
+t[13944]={item=273541,learn=13943,n="Enchant Weapon - Greater Striking"}
+t[13950]={item=273544,learn=13948,n="Enchant Gloves - Minor Haste"}
 t[14332]={learn=14260,n="Raptor Strike"}
 t[14333]={learn=14261,n="Raptor Strike"}
 t[14334]={learn=14262,n="Raptor Strike"}
@@ -5218,7 +5218,7 @@ t[14446]={learn=14327,n="Scare Beast"}
 t[14805]={item=11287,learn=14293,n="Lesser Magic Wand"}
 t[14808]={item=11288,learn=14807,n="Greater Magic Wand"}
 t[14811]={item=11289,learn=14809,n="Lesser Mystic Wand"}
-t[14812]={item=11290,learn=14810,n="Greater Mystic Wand"}
+t[14812]={item=217287,learn=14810,n="Greater Mystic Wand"}
 t[14820]={learn=14819,n="Divine Spirit"}
 t[14922]={learn=14916,n="Growl"}
 t[14931]={item=8217,learn=14930,n="Quickdraw Quiver"}
