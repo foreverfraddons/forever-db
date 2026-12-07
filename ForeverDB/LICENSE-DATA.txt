@@ -41,6 +41,11 @@ Sources and their licences:
   https://github.com/openmap-world/openmap); no OpenMap code or data is copied.
 - Translations: the WoW Forever client's own texts per language (game data, read from wago.tools by build),
   QuestieDB's Forever translations (l10n/Forever, GPL-3.0) and pfQuest's (MIT).
+- Flight times (ftime, and the legs behind ftimeEst): InFlight Taxi Timer's built-in Classic Era and
+  WoW Forever times, https://github.com/LudiusMaximus/InFlight, MIT License, Copyright (c) 2009-2024
+  TotalPackage, 2022 Deranjata, 2025-2026 LudiusMaximus; full text in LICENSE-InFlight.txt. Only the
+  numbers are used (read from its Defaults.lua); none of its code is shipped. Times recorded in game
+  by Questicus replace them.
 - WoW Forever in-game recordings (Command Center's recorder).
 
 Wowhead is not scraped by this project.

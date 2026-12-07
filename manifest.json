@@ -21,7 +21,8 @@
   "fcost": 14,
   "fish": 0,
   "fpath": 1,
-  "ftime": 6,
+  "ftime": 924,
+  "ftimeEst": 257,
   "fvend": 347,
   "gevent": 99,
   "gofocus": 2805,
@@ -30,6 +31,7 @@
   "hol": 23,
   "idrop": 2750,
   "ieff": 9026,
+  "iflight": 2,
   "ind": 239,
   "iprice": 13978,
   "iset": 545,
@@ -111,13 +113,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796604475,
-  "kills": 86768,
+  "built": 1796607390,
+  "kills": 86936,
   "mobs": 3126,
-  "submissions": 72
+  "submissions": 73
  },
  "fixes": 7,
- "hash": "3a568ef494827c10",
+ "hash": "c02d7cbf342e0486",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -190,7 +192,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "3030a4e",
+   "ref": "668e6b5",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
@@ -201,6 +203,13 @@
    "ref": "",
    "repo": "wago.tools (client files by file ID)",
    "title": "WoW Forever client terrain (zone borders)"
+  },
+  {
+   "licence": "MIT",
+   "name": "inflight",
+   "ref": "38c6a71",
+   "repo": "LudiusMaximus/InFlight",
+   "title": "InFlight Taxi Timer - built-in flight times (Classic Era + WoW Forever)"
   }
  ],
  "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + WoW Forever in-game recordings",
