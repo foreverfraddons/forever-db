@@ -174,6 +174,7 @@ Tables:
 | `deskill` | `{up to item level: enchanting skill}` skill needed to disenchant (Classic Era rule) |
 | `iinfo` | `{item: [bonding, stack size, max count, bag slots, weapon speed ms, item set, lock, starts quest, bag family, PvP rank, description, material, time limit]}` from the newest Forever client's ItemSparse (Full) |
 | `qnoclient` | `{quest: 1}` quests in the database the newest Forever client doesn't know (QuestV2) - mostly Classic quests Forever removed; kept, only listed |
+| `qgone` | `{quest: 1}` quests confirmed deleted from WoW Forever and removed from every quest table: the client doesn't know them, no Forever source (QuestieDB Forever, AllTheThings Forever, client tables) has them, and nobody met them in game - only the Classic servers list them |
 | `rfaci` | `{faction: [side "a" / "h" / "b", parent faction, description]}` (Faction.db2; side = which races have the bar) |
 | `repitem` | `{faction: {standing: [items]}}` items that need a standing with the faction to buy / use (ItemSparse MinFactionID / MinReputation, newest client) - the reputation rewards, recipes included |
 | `repnpc` | `{faction: {"q": [quartermasters: vendors selling its reward items], "d": [vendors / trainers whose prices follow it]}}` |

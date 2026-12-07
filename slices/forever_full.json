@@ -70,7 +70,8 @@
     "drule",
     "deskill",
     "qnoclient",
-    "iinfo"
+    "iinfo",
+    "qgone"
   ],
   "prune": false
 }

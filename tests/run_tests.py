@@ -355,6 +355,13 @@ def main():
           sp["item"]["279981"][:8] == ["Basic Campfire Kit", 1, 0, 4, 0, 8, None, 7808148] and sp["iprice"]["279981"] == [5000, 0]
           and sp["qclient"] == {"1": 1, "50": 1} and sp["npc"]["7380"] == ["Siamese", None, None, None, 0] and "279981" in sp["iinfo"])
     fb["qclient"] = sp["qclient"]
+    fb["quest"] = dict(fb.get("quest") or {}, **{"60": ["Old Classic Quest", 10, 5], "61": ["Forever Repeatable", 10, 5],
+                                                   "62": ["Met In Game", 10, 5]})
+    fb["qg"] = dict(fb.get("qg") or {}, **{"60": ["c100"]})
+    fb["start"] = dict(fb.get("start") or {}, **{"7777": 60})
+    fb["src"] = {"_names": {"0": "questie", "1": "cmangos"},
+                 "quest": dict({q: 2 for q in fb["quest"]}, **{"61": 1, "60": 2, "62": 2})}
+
     check("disenchanting rules from the client", sp["drule"] == {"rules": [[2, -1, 2, 5, 15, 3, 0], [4, -1, 2, 5, 15, 4, 0]]})
     fb["drule"], fb["idis"], fb["dloot"] = sp["drule"], {"7000": 9, "7003": 9}, {"9": [[10940, 7500, 1, 2], [10938, 2500, 1, 1]]}
     fb["item"] = dict(fb["item"], **{"7001": ["Forever Sword", 2, 5, 12, 2, 7, 13], "7002": ["Grey Rag", 0, 1, 3, 4, 1, 5],
@@ -377,7 +384,7 @@ def main():
     ffx = os.path.join(tmp, "fx.json"); json.dump({"nyi": [3134], "dropnpc": [17078]}, open(ffx, "w"))
     fcol = os.path.join(tmp, "fcol"); os.makedirs(fcol)
     open(os.path.join(fcol, "rec-x.lua"), "w").write('CommandCenterCollect = {["item"] = {[2512] = {"Rough Arrow", 1}}}\n')
-    open(os.path.join(fcol, "qrec-x.lua"), "w").write('QuesticusCollect = {["de"] = {[7000] = {["n"] = 4, ["i"] = {[10940] = 3, [10938] = 1}, ["q"] = {[10940] = 5}}}}\n')
+    open(os.path.join(fcol, "qrec-x.lua"), "w").write('QuesticusCollect = {["qinfo"] = {[62] = {["lv"] = 10}}, ["de"] = {[7000] = {["n"] = 4, ["i"] = {[10940] = 3, [10938] = 1}, ["q"] = {[10940] = 5}}}}\n')
     run("tools/build.py", "--base", os.path.join(tmp, "base_f.json"), "--collected", fcol, "--fixes", ffx, "--out", os.path.join(tmp, "f.json"))
     fd = json.load(open(os.path.join(tmp, "f.json")))
     check("request 14: a recipe trainers teach knows the item it makes", fd["tspell"]["3279"].get("item") == 1251)
@@ -403,8 +410,10 @@ def main():
           fd["idis"] == {"7000": 9, "7003": 9, "7001": 9, "7004": 9} and fd["dloot"]["9"][0] == [10940, 7500, 1, 2])
     check("disenchanting recorded in game: chance and average amount", fd["dis"]["7000"] == {"n": 4, "r": [[10940, 7500, 167], [10938, 2500, 100]]})
     check("disenchanting: enchanting skill by item level", fd["deskill"]["20"] == 1 and fd["deskill"]["60"] == 200 and fd["drule"]["1"][5] == 3)
-    check("quests the newest client doesn't know are listed, not removed", "50" not in fd["qnoclient"]
-          and all(q in fd["quest"] for q in fd["qnoclient"]) and len(fd["qnoclient"]) == len(fd["quest"]) - ("50" in fd["quest"]))
+    check("quests deleted from Forever (client doesn't know, only Classic servers list it, never met in game) removed",
+          "60" in fd["qgone"] and "60" not in fd["quest"] and "60" not in fd["qg"] and "7777" not in fd["start"])
+    check("quests a Forever source still has, or met in game, are kept (only listed)", "61" in fd["quest"] and "61" in fd["qnoclient"]
+          and "62" in fd["quest"] and "62" not in fd["qgone"] and "50" not in fd["qnoclient"])
     check("request 16: lockpicking a chest needs (golock -> Lock), other locks left out", fd["oskill"] == {"178244": 175})
     check("request 15: flight cost on every TaxiPath the client prices", fd["spf"]["TaxiPaths"]["1"]["cost"] == 120
           and "cost" not in fd["spf"]["TaxiPaths"]["2"])

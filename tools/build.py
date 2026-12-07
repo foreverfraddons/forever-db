@@ -1631,6 +1631,34 @@ def more_tables(db, agg, recs=()):
         known = {str(k) for k in qc}
         db["qnoclient"] = {q: 1 for q in (db.get("quest") or {}) if str(q) not in known}
         print("quests the client doesn't know: %d of %d" % (len(db["qnoclient"]), len(db.get("quest") or {})))
+        # deleted from WoW Forever, confirmed: the client doesn't know it AND no Forever source has it (QuestieDB's
+        # Forever database, AllTheThings' Forever database, the client tables) AND nobody met it in game - only the
+        # Classic servers (VMaNGOS / cMaNGOS / pfQuest) still list it. Removed; qgone lists them. (Not knowing it is not
+        # enough on its own: the client leaves out repeatable quests and content that isn't out yet, and quests the
+        # user recorded in game are missing from it too.)
+        src = db.get("src") or {}
+        names = src.get("_names") or {}
+        fbits = 0
+        for i, n in names.items():
+            if n in ("questie", "att", "client", "spells", "clientloc", "legacy", "spf"):
+                fbits |= 1 << int(i)
+        qsrcm = src.get("quest") or {}
+        gone = sorted(q for q in db["qnoclient"]
+                      if names and not ((qsrcm.get(q) if q in qsrcm else qsrcm.get(str(q), 0)) or 0) & fbits and q not in recorded)
+        for q in gone:
+            for t in ("quest", "qg", "qe", "qtext", "qrw", "qwk", "qx", "qsp", "qsrc", "qrep", "qnoclient"):
+                (db.get(t) or {}).pop(q, None)
+                (db.get(t) or {}).pop(str(q), None)
+            for lang in (db.get("loc") or {}).values():
+                for t in ("quest", "qtext"):
+                    (lang.get(t) or {}).pop(q, None)
+                    (lang.get(t) or {}).pop(str(q), None)
+        gs = {str(q) for q in gone}
+        for it, q in list((db.get("start") or {}).items()):
+            if str(q) in gs:
+                db["start"].pop(it)
+        db["qgone"] = {q: 1 for q in gone}
+        print("quests deleted from WoW Forever (only Classic servers list them, never seen in game): %d removed" % len(gone))
     gone, named, nskt, ifill, old, nsfi = profession_spells(db)
     nr, rp = reputation_prices(db, db.pop("_fixes", None))
     print("reputation: %d vendors / trainers give a discount, %d items with their discounted prices" % (nr, rp))

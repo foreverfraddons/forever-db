@@ -246,6 +246,7 @@ def merge(sources):
                         dst.setdefault(k, v)
 
     rep["conflicts"] = dict(sorted(conflicts.items(), key=lambda kv: -kv[1]["count"]))
+    out["src"]["_names"] = {str(i): n for i, n in enumerate(NAMES)}     # which bit of a src mask is which source
     rep["merged"] = {t: len(v) for t, v in out.items() if t not in ("loc", "src")}
     rep["order"] = NAMES
     return out, rep

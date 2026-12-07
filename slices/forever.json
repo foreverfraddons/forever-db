@@ -113,7 +113,8 @@
     "dis",
     "drule",
     "deskill",
-    "qnoclient"
+    "qnoclient",
+    "qgone"
   ],
   "prune": false,
   "max_rows": {
