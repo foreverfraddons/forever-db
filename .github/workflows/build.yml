@@ -145,8 +145,10 @@ jobs:
             imp clientloc "$CB" sh -c "python tools/import_locales.py '$CB' work/locales work/cache/src-clientloc.json \
               --english work/src/att/.contrib/.db/forever/.config/.wago --spells work/cache/src-client.json"
             # the client's spells (cast / duration / range / cost / cooldown / reagents / focus), talents, item set bonuses
-            imp spells "$CB-$REF_VMANGOS-$REF_CMANGOS" sh -c "python tools/import_spells.py '$CB' work/locales work/cache/src-spells.json \
-              --english work/src/att/.contrib/.db/forever/.config/.wago \
+            # spells, recipes and skill lines from the NEWEST Forever client wago.tools has (ATT may ship an older build)
+            LB=$(curl -sSf -A "forever-db/1" https://wago.tools/api/builds | python -c "import json,sys; print(json.load(sys.stdin)['wowf'][0]['version'])" 2>/dev/null || echo "$CB")
+            echo "client build: ATT $CB, newest on wago.tools $LB"
+            imp spells "$LB-$REF_VMANGOS-$REF_CMANGOS" sh -c "python tools/import_spells.py '$LB' work/locales work/cache/src-spells.json \
               --spells work/cache/src-client.json,work/cache/src-vmangos.json,work/cache/src-cmangos.json"
           fi
           imp legacy "$REF_LEGACY" sh -c "lua5.1 tools/lua/export.lua ns work/cache/legacy.json work/src/legacy/Data/Legacy.lua work/src/legacy/Data/Explore.lua && python tools/import_extra.py legacy work/cache/legacy.json work/cache/src-legacy.json --locations work/src/legacy/tools/locations.json"

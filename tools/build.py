@@ -1171,6 +1171,59 @@ def side_at(db, mp, x, y):
     return "a" if side == 2 else "h" if side == 4 else ""
 
 
+PROF_SKILLS = {164: "Blacksmithing", 165: "Leatherworking", 171: "Alchemy", 182: "Herbalism", 185: "Cooking", 186: "Mining",
+               197: "Tailoring", 202: "Engineering", 333: "Enchanting", 356: "Fishing", 393: "Skinning", 129: "First Aid",
+               142: "Survival", 633: "Lockpicking", 755: "Jewelcrafting", 773: "Inscription"}
+
+
+def profession_spells(db):
+    """the newest client decides which profession a recipe belongs to and when it turns yellow / green / grey:
+    - recipes the client removed (slagone, e.g. the old Alchemy healing potions now made with First Aid) leave
+      sla / smake
+    - smake for a profession spell with no CREATE_ITEM effect: the item with exactly the spell's name (unique)
+    - skt[spell] = [skill line, learnable at, yellow at, green at, grey at] (SkillLineAbility: MinSkillLineRank or the
+      trainer's / recipe's requirement, TrivialSkillLineRankLow, (low + high) / 2, TrivialSkillLineRankHigh)"""
+    gone = {str(k) for k in (db.get("slagone") or {})}
+    sla, smake = db.get("sla") or {}, db.get("smake") or {}
+    for k in list(sla):
+        if str(k) in gone:
+            del sla[k]
+    for k in list(smake):
+        if str(k) in gone:
+            del smake[k]
+    names = {}
+    for i, r in (db.get("item") or {}).items():
+        if isinstance(r, list) and r and r[0]:
+            names.setdefault(r[0], []).append(i)
+    spells = db.get("spell") or {}
+    learn = {}
+    for tr in (db.get("trainer") or {}).values():
+        for sp, row in ((tr.get("s") or {}).items() if isinstance(tr, dict) else ()):
+            if isinstance(row, list) and len(row) > 2 and row[2]:
+                learn[str(sp)] = max(learn.get(str(sp), 0), row[2])
+    ts = db.get("tspell") or {}
+    for sp, v in ts.items():                       # a trainer spell teaches another: the learned one needs the rank too
+        if isinstance(v, dict) and v.get("learn") and str(sp) in learn:
+            learn.setdefault(str(v["learn"]), learn[str(sp)])
+    skt, named = {}, 0
+    for sp, rows in sla.items():
+        for row in rows or []:
+            if not isinstance(row, list) or len(row) < 4 or row[0] not in PROF_SKILLS:
+                continue
+            lo, hi = row[2] or 0, row[3] or 0
+            if hi:
+                skt[str(sp)] = [row[0], max(row[1] or 1, learn.get(str(sp), 0)) or 1, lo, (lo + hi) // 2, hi]
+            if str(sp) not in smake and int(sp) not in smake:
+                n = (spells.get(str(sp)) or spells.get(int(sp)) or {}).get("n") if isinstance(spells, dict) else None
+                if n and len(names.get(n, [])) == 1:
+                    smake[sp] = int(names[n][0])
+                    named += 1
+            break
+    db["skt"] = skt
+    db["smake"] = smake
+    return len(gone), named, len(skt)
+
+
 def flight_times(db, recorded):
     """every flight path travel time: ftime = measured whole trips ("from>to" = seconds; ours recorded in game win,
     then InFlight's Forever / Classic Era times, faction tables merged), ftimeEst = trips nobody timed yet, summed
@@ -1361,6 +1414,8 @@ def more_tables(db, agg, recs=()):
         if q in replaced:
             db["start"][it] = replaced[q]
     db["qreplaced"] = replaced
+    gone, named, nskt = profession_spells(db)
+    print("professions: %d recipes the client removed, %d made items found by name, %d skill thresholds" % (gone, named, nskt))
     # tspell[spell].item = the item a recipe makes (smake: the client's CREATE_ITEM effects)
     smake = db.get("smake") or {}
     made = 0

@@ -95,7 +95,9 @@
     "sfobj",
     "petstats",
     "iprice",
-    "avend"
+    "avend",
+    "skt",
+    "smake"
   ],
   "prune": false,
   "max_rows": {

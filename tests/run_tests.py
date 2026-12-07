@@ -326,7 +326,12 @@ def main():
           and sp["lockpick"] == {"5": 70, "7": 175} and sp["tcost"] == {"2>4": 120, "4>2": 120})
     fb = json.load(open(os.path.join(tmp, "base.json")))
     # requests 13-17 (Ineed): recipe items, chest lockpicking, flight costs, ammo vendors, full item rows, vendor prices
-    fb["smake"], fb["lockpick"], fb["tcost"] = sp["smake"], sp["lockpick"], sp["tcost"]
+    check("newest client: skill line spells, removed recipes listed", sp["sla"].get("1244433") == [[129, 1, 135, 175, 0, 0, 1, 0]]
+          and "2330" not in sp["sla"] and sp["slagone"] == {"2330": 1})
+    fb["smake"], fb["lockpick"], fb["tcost"] = dict(sp["smake"], **{"2330": 118}), sp["lockpick"], sp["tcost"]
+    fb["sla"], fb["slagone"] = dict(sp["sla"], **{"2330": [[171, 1, 55, 95, 3, 0, 1, 0]]}), sp["slagone"]
+    fb["spell"] = dict(fb.get("spell") or {}, **{"1244433": {"n": "Healing Potion"}})
+    fb["item"] = dict(fb.get("item") or {}, **{"929": ["Healing Potion", 1, 22, 32, 0, 0]})
     fb["golock"] = {"178244": 7, "300": 6}
     fb["tspell"] = dict(fb.get("tspell") or {}, **{"3279": {"n": "First Aid", "learn": 3275}})
     fb["spf"] = {"TaxiPaths": {"1": {"from": 2, "to": 4, "seconds": 78}, "2": {"from": 9, "to": 10}}}
@@ -345,6 +350,10 @@ def main():
     run("tools/build.py", "--base", os.path.join(tmp, "base_f.json"), "--collected", fcol, "--fixes", ffx, "--out", os.path.join(tmp, "f.json"))
     fd = json.load(open(os.path.join(tmp, "f.json")))
     check("request 14: a recipe trainers teach knows the item it makes", fd["tspell"]["3279"].get("item") == 1251)
+    check("professions: a recipe the newest client removed (old Alchemy healing potion) is gone, First Aid's is there",
+          "2330" not in fd["sla"] and "2330" not in fd["smake"] and fd["sla"]["1244433"][0][0] == 129)
+    check("professions: the item a recipe makes found by its unique name", fd["smake"].get("1244433") == 929)
+    check("professions: skill thresholds (skill, learn, yellow, green, grey)", fd["skt"]["1244433"] == [129, 1, 135, 155, 175])
     check("request 16: lockpicking a chest needs (golock -> Lock), other locks left out", fd["oskill"] == {"178244": 175})
     check("request 15: flight cost on every TaxiPath the client prices", fd["spf"]["TaxiPaths"]["1"]["cost"] == 120
           and "cost" not in fd["spf"]["TaxiPaths"]["2"])

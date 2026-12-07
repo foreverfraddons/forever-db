@@ -1,3 +1,5 @@
-ID,AbilityVerb_lang,SkillLine,Spell
-1,,593,686
-2,,171,17007
+ID,AbilityVerb_lang,SkillLine,Spell,MinSkillLineRank,TrivialSkillLineRankLow,TrivialSkillLineRankHigh,AcquireMethod,ClassMask,NumSkillUps,SupercedesSpell
+1,,593,686,1,0,0,0,0,1,0
+2,,171,17007,1,0,0,0,0,1,0
+3,,171,2330,1,55,95,0,0,1,0
+4,,129,1244433,1,135,175,0,0,1,0

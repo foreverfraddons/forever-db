@@ -47,7 +47,9 @@
     "tcost",
     "lockpick",
     "golock",
-    "avend"
+    "avend",
+    "skt",
+    "sla"
   ],
   "prune": false
 }

@@ -122,6 +122,17 @@ def main():
     # --- which spells
     sla = T("SkillLineAbility")
     want.update(num(r.get("Spell")) for r in sla if num(r.get("Spell")))
+    # sla from this build (the newest client on wago.tools): same row shape as import_client's, but only spells the
+    # client still names - Forever removed spells (e.g. the old Alchemy healing potions) but kept their rows
+    named = {num(r.get("ID")) for r in T("SpellName") if r.get("Name_lang")}
+    sla_out = {}
+    for r in sla:
+        sp = num(r.get("Spell"))
+        if sp and sp in named:
+            sla_out.setdefault(sp, []).append([num(r.get("SkillLine")), num(r.get("MinSkillLineRank")), num(r.get("TrivialSkillLineRankLow")),
+                                               num(r.get("TrivialSkillLineRankHigh")), num(r.get("AcquireMethod")), num(r.get("ClassMask")),
+                                               num(r.get("NumSkillUps")), num(r.get("SupercedesSpell"))])
+    sla_gone = sorted({num(r.get("Spell")) for r in sla if num(r.get("Spell")) and num(r.get("Spell")) not in named})
     for p in (a.spells or "").split(","):
         if p and os.path.exists(p):
             d = json.load(open(p, encoding="utf-8"))
@@ -241,12 +252,13 @@ def main():
         if f_ and t_ and c is not None:
             tcost["%d>%d" % (f_, t_)] = c
     print("spells: %d of %d wanted, talents %d in %d tabs, item sets %d (%d with bonuses), spell focuses %d, "
-          "spells that make an item %d, lockpicking locks %d, flight costs %d"
+          "spells that make an item %d, lockpicking locks %d, flight costs %d, skill line spells %d (%d removed from the client)"
           % (len(spell), len(want), len(talent), len(ttab), len(iset), sum(1 for v in iset.values() if v.get("bonus")), len(sfocus),
-             len(smake), len(lockpick), len(tcost)))
+             len(smake), len(lockpick), len(tcost), len(sla_out), len(sla_gone)))
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus,
-                   "smake": smake, "lockpick": lockpick, "tcost": tcost}, f,
+                   "smake": smake, "lockpick": lockpick, "tcost": tcost, "sla": sla_out,
+                   "slagone": {str(x): 1 for x in sla_gone}, "sbuild": {"build": a.build}}, f,
                   separators=(",", ":"), ensure_ascii=False)
 
 
