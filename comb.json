@@ -1,7 +1,47 @@
 {
  "blocked": [],
- "checked": 0,
- "combed": 0,
- "log": [],
- "stats": {}
+ "checked": 2,
+ "combed": 2,
+ "log": [
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "item",
+   "7355",
+   "name \"Elder's Bracers of the Prophet\", the database says \"Elder's Bracers\""
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "npc",
+   "275487",
+   "name 'Azurky', the database says 'Unknown'"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "sink",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "sink",
+   "*",
+   "not a DBCollector table"
+  ]
+ ],
+ "stats": {
+  "u673856c8f840xup6euf": {
+   "held": 2,
+   "ok": 17,
+   "removed": 1
+  },
+  "u93a104862ccexlvurli": {
+   "held": 0,
+   "ok": 1,
+   "removed": 1
+  }
+ }
 }
