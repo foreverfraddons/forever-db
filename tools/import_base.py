@@ -68,7 +68,7 @@ def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
     out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "qrw",
                            "qtext", "qgreet",
-                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "smake"]}
+                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "smake", "nftmpl"]}
 
     # --- creatures
     ct = T["creature_template"]
@@ -88,6 +88,12 @@ def build(tables):
             npc_loot[e] = e
         if c_vtpl is not None and r[c_vtpl]:
             npc_vtpl[e] = r[c_vtpl]
+    # its faction template (FactionTemplate.db2): whose reputation gives a discount at this vendor / trainer
+    c_fac = ct.col("faction", "factionalliance", "faction_a", "factiontemplate")
+    if c_fac is not None:
+        for r in ct:
+            if r[c_fac]:
+                out["nftmpl"][r[c_entry]] = r[c_fac]
     # what an NPC does, from npcflag: v vendor, r repairs, i innkeeper, t trainer, b banker, a auctioneer,
     # s stable master, f flight master, q quest giver
     c_nf = ct.col("npcflags", "npcflag", "npc_flags")

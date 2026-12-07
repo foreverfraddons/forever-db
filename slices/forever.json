@@ -99,7 +99,11 @@
     "skt",
     "smake",
     "sfitem",
-    "slaold"
+    "slaold",
+    "nrep",
+    "rdisc",
+    "rprice",
+    "rfac"
   ],
   "prune": false,
   "max_rows": {

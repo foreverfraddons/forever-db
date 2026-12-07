@@ -1283,6 +1283,41 @@ def profession_spells(db):
     return len(gone), named, len(skt), filled, len(slaold), sum(len(v) for v in sfitem.values())
 
 
+# reputation discount at a faction's vendors and trainers, by standing (0 Hated, 1 Hostile, 2 Unfriendly, 3 Neutral,
+# 4 Friendly, 5 Honored, 6 Revered, 7 Exalted - as in the item rows' required standing): WoW Forever follows Classic Era -
+# 10% from Honored on, nothing more at Revered / Exalted (what players confirm; later expansions had 5/10/15/20).
+# fixes.json "repdisc" can replace it, e.g. {"4": 5, "5": 10, "6": 15, "7": 20}
+REP_DISCOUNT = {"4": 0, "5": 10, "6": 10, "7": 10}
+
+
+def reputation_prices(db, fixes):
+    """nrep[npc] = reputation faction of a vendor / trainer (its faction template -> FactionTemplate -> Faction);
+    rdisc = {standing: % off}; rprice[item] = [base, Friendly, Honored, Revered, Exalted] buy price in copper for every
+    item a reputation vendor sells (the game rounds down)"""
+    disc = dict(REP_DISCOUNT)
+    disc.update({str(k): v for k, v in ((fixes or {}).get("repdisc") or {}).items()})
+    ftrep, tmpl = db.get("ftrep") or {}, db.get("nftmpl") or {}
+    svc = db.get("nsvc") or {}
+    get = lambda t, k: t.get(k) if k in t else t.get(str(k)) if str(k) in t else t.get(int(k)) if str(k).isdigit() else None
+    nrep = {}
+    for npc, ft in tmpl.items():
+        f = get(ftrep, ft)
+        s = get(svc, npc) or ""
+        if f and ("v" in s or "t" in s or "f" in s or "r" in s):
+            nrep[npc] = f
+    rprice, iprice = {}, db.get("iprice") or {}
+    for item, npcs in (db.get("vend") or {}).items():
+        if not any(get(nrep, n[0] if isinstance(n, list) else n) for n in npcs or []):
+            continue
+        p = get(iprice, item)
+        base = p[0] if isinstance(p, list) and p and p[0] else None
+        if base:
+            rprice[item] = [base] + [base * (100 - disc.get(st, 0)) // 100 for st in ("4", "5", "6", "7")]
+    db["nrep"], db["rdisc"], db["rprice"] = nrep, disc, rprice
+    db.pop("nftmpl", None), db.pop("ftrep", None)
+    return len(nrep), len(rprice)
+
+
 def flight_times(db, recorded):
     """every flight path travel time: ftime = measured whole trips ("from>to" = seconds; ours recorded in game win,
     then InFlight's Forever / Classic Era times, faction tables merged), ftimeEst = trips nobody timed yet, summed
@@ -1474,6 +1509,8 @@ def more_tables(db, agg, recs=()):
             db["start"][it] = replaced[q]
     db["qreplaced"] = replaced
     gone, named, nskt, ifill, old, nsfi = profession_spells(db)
+    nr, rp = reputation_prices(db, db.pop("_fixes", None))
+    print("reputation: %d vendors / trainers give a discount, %d items with their discounted prices" % (nr, rp))
     print("professions: %d recipes the client removed (%d old ones Forever replaced), %d made items found by name, %d skill "
           "thresholds, %d items completed from ItemSparse, %d items that put down a crafting spot" % (gone, old, named, nskt, ifill, nsfi))
     # tspell[spell].item = the item a recipe makes (smake: the client's CREATE_ITEM effects)
@@ -1647,6 +1684,7 @@ def main():
     recorded_npcs |= {k for k in agg.get("npc", {}) if isinstance(k, int)}
     recorded_npcs |= {k for t in ("trn", "vendx") for k in (db.get(t) or {}) if isinstance(k, int)}
     print("test creatures left out:", drop_test_npcs(db, recorded_npcs, [int(n) for n in fx.get("dropnpc") or []]))
+    db["_fixes"] = fx
     more_tables(db, agg, recs)
     fixed = apply_fixes(db, a.fixes, agg["sp"])
     h = digest(db)

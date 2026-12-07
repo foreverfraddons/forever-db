@@ -298,6 +298,15 @@ def main():
                           num(r.get("ItemLevel")), num(r.get("AllowableClass")), num(r.get("RequiredSkill")),
                           num(r.get("RequiredSkillRank")), num(r.get("BuyPrice")), num(r.get("SellPrice"))]
 
+    # reputation: FactionTemplate -> Faction; ftrep[template] = faction with a reputation bar, rfac[faction] = name
+    rfac, ftrep = {}, {}
+    for r in T("Faction"):
+        if num(r.get("ID")) and (num(r.get("ReputationIndex")) if r.get("ReputationIndex") not in (None, "") else -1) >= 0:
+            rfac[num(r["ID"])] = r.get("Name_lang") or ""
+    for r in T("FactionTemplate"):
+        if num(r.get("ID")) and num(r.get("Faction")) in rfac:
+            ftrep[num(r["ID"])] = num(r["Faction"])
+
     # locks: the lockpicking skill a lock asks for (Type 2 = lock type, Index 1 = Lockpicking)
     lockpick = {}
     for r in T("Lock"):
@@ -314,14 +323,14 @@ def main():
             tcost["%d>%d" % (f_, t_)] = c
     print("spells: %d of %d wanted, talents %d in %d tabs, item sets %d (%d with bonuses), spell focuses %d, "
           "spells that make an item %d, lockpicking locks %d, flight costs %d, skill line spells %d (%d removed from the client), "
-          "descriptions filled in %d, spells that place objects %d, items from ItemSparse %d"
+          "descriptions filled in %d, spells that place objects %d, items from ItemSparse %d, reputation factions %d"
           % (len(spell), len(want), len(talent), len(ttab), len(iset), sum(1 for v in iset.values() if v.get("bonus")), len(sfocus),
-             len(smake), len(lockpick), len(tcost), len(sla_out), len(sla_gone), filled, len(sobj), len(isparse)))
+             len(smake), len(lockpick), len(tcost), len(sla_out), len(sla_gone), filled, len(sobj), len(isparse), len(rfac)))
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus,
                    "smake": smake, "lockpick": lockpick, "tcost": tcost, "sla": sla_out,
                    "slagone": {str(x): 1 for x in sla_gone}, "sbuild": {"build": a.build},
-                   "sobj": sobj, "isparse": isparse}, f,
+                   "sobj": sobj, "isparse": isparse, "rfac": rfac, "ftrep": ftrep}, f,
                   separators=(",", ":"), ensure_ascii=False)
 
 

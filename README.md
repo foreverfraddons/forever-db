@@ -163,6 +163,10 @@ Tables:
 | `slaold` | `{old spell: Forever's spell}` old recipes Forever replaced with its own of the same name (the old one can't be learned, AcquireMethod 3) - e.g. Basic Campfire 818 → 1229737; the old one is left out of `sla` / `skt` / `smake` |
 | `sobj` | `{spell: [gameobject, ...]}` objects a spell puts down (campfires, camp features, ovens ...), from the client's SpellEffect (Full) |
 | `sfitem` | `{spell focus: [item, ...]}` items that put down a crafting spot: Campfire Kits → Cooking Fire (4), Iron Oven → Iron Oven (2257) |
+| `rdisc` | `{standing: % off}` reputation discount at a faction's vendors / trainers, standing 4 Friendly, 5 Honored, 6 Revered, 7 Exalted: WoW Forever follows Classic Era, 10% from Honored on (fixes.json `repdisc` overrides) |
+| `nrep` | `{npc: faction}` vendors / trainers / flight masters / repairers whose prices follow your reputation with that faction (creature faction template → FactionTemplate → Faction with a reputation bar) |
+| `rprice` | `{item: [base, Friendly, Honored, Revered, Exalted]}` buy price in copper at each standing, for every item a reputation vendor sells (rounded down as the game does) |
+| `rfac` | `{faction: name}` the factions you can have reputation with (newest client) |
 | `toy` | `{item: 1}` the client's toy list (Toy.db2), when the client has one |
 | `bpet` | `{species: [creature, summon spell, icon, pet type, flags, source type]}` battle pet species (BattlePetSpecies.db2) - [1] is the companion's creature, not an item; `bpitem = {species: {item, ...}}` the items that teach it (an item whose use spell is the summon spell) |
 | `qreplaced` | `{old quest: new quest}` older versions the game replaced (no quest details while a quest with the same title has them, and never met in game): left out of `quest` / `qg` / `qe` / `qtext` / `qrw` / `qwk`, `start` points to the new one |

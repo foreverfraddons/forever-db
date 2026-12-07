@@ -348,6 +348,9 @@ def main():
     fb["item"] = dict(fb.get("item") or {}, **{"2512": ["Rough Arrow", 1, 1, 5, 6, 2, 24], "2516": ["Light Shot", 1, 1, 5, 6, 3, 24]})
     fb["vend"] = dict(fb.get("vend") or {}, **{"2512": [1000, 1001], "2516": [1000]})
     fb["iprice"] = {"2512": [10, 0], "2516": [10, 0], "99999": [5, 1]}
+    check("reputation factions from the client", sp["rfac"] == {"76": "Orgrimmar"} and sp["ftrep"] == {"68": 76})
+    fb["rfac"], fb["ftrep"], fb["nftmpl"] = sp["rfac"], sp["ftrep"], {"1000": 68, "1001": 35}
+    fb["nsvc"] = dict(fb.get("nsvc") or {}, **{"1000": "vr", "1001": "v"})
     fb["sfocus"] = {"883": "Moonwell"}
     fb["gofocus"] = {"177272": 883}
     fb["obj"] = dict(fb.get("obj") or {}, **{"177272": ["Moonwell"], "400010": ["Moonwell"], "176184": ["Corrupt Jaedenar Moonwell"]})
@@ -370,6 +373,10 @@ def main():
           and fd["item"]["279981"][9:11] == [185, 1] and fd["iprice"]["279981"] == [5000, 0] and fd["item"]["273087"][1] == 2)
     check("campfire: a blueprint's skill rank is when its recipe can be learned", fd["skt"]["1283400"] == [185, 90, 95, 95, 95])
     check("campfire: campfire kits put down a Cooking Fire", fd["sfitem"] == {"4": [279981]})
+    check("reputation: Orgrimmar's vendor gives a discount, a factionless one doesn't", fd["nrep"] == {"1000": 76}
+          and fd["rdisc"] == {"4": 0, "5": 10, "6": 10, "7": 10})
+    check("reputation: prices at Friendly / Honored / Revered / Exalted for what rep vendors sell (rounded down)",
+          fd["rprice"]["2512"] == [10, 10, 9, 9, 9] and fd["rprice"]["2516"] == [10, 10, 9, 9, 9] and "nftmpl" not in fd)
     check("request 16: lockpicking a chest needs (golock -> Lock), other locks left out", fd["oskill"] == {"178244": 175})
     check("request 15: flight cost on every TaxiPath the client prices", fd["spf"]["TaxiPaths"]["1"]["cost"] == 120
           and "cost" not in fd["spf"]["TaxiPaths"]["2"])

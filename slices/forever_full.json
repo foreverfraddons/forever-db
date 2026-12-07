@@ -52,7 +52,11 @@
     "sla",
     "sfitem",
     "slaold",
-    "sobj"
+    "sobj",
+    "nrep",
+    "rdisc",
+    "rprice",
+    "rfac"
   ],
   "prune": false
 }
