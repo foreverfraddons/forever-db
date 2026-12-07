@@ -1,7 +1,7 @@
 {
  "build": "2026-12-07",
  "chainPrereqs": 160,
- "combed": 0,
+ "combed": 2,
  "counts": {
   "abord": 833,
   "ach": 493,
@@ -26,7 +26,7 @@
   "fvend": 347,
   "gevent": 99,
   "gofocus": 2805,
-  "gold": 1988,
+  "gold": 1990,
   "golock": 830,
   "hol": 23,
   "idrop": 2750,
@@ -47,7 +47,7 @@
   "nfac": 7418,
   "note": 3,
   "npc": 15013,
-  "nsvc": 3335,
+  "nsvc": 3336,
   "nyi": 501,
   "obj": 12126,
   "odrop": 3766,
@@ -86,7 +86,7 @@
   "smake": 3543,
   "spell": 32514,
   "spf": 33,
-  "spm": 5676,
+  "spm": 5677,
   "spw": 15876,
   "spz": 16539,
   "start": 830,
@@ -122,12 +122,12 @@
   "submissions": 75
  },
  "fixes": 7,
- "hash": "58210bebd87480af",
+ "hash": "f0e8908cd0d5429a",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
  },
- "recordings": 4,
+ "recordings": 6,
  "sourceList": [
   {
    "forever": true,
