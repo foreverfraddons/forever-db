@@ -167,6 +167,11 @@ Tables:
 | `nrep` | `{npc: faction}` vendors / trainers / flight masters / repairers whose prices follow your reputation with that faction (creature faction template → FactionTemplate → Faction with a reputation bar) |
 | `rprice` | `{item: [base, Friendly, Honored, Revered, Exalted]}` buy price in copper at each standing, for every item a reputation vendor sells (rounded down as the game does) |
 | `rfac` | `{faction: name}` the factions you can have reputation with (newest client) |
+| `idis` | `{item: disenchant loot id}`: the server's DisenchantID, else the newest client's ItemDisenchantLoot rule (class / sub class / quality / item level - covers Forever's new green / blue / purple items) |
+| `dloot` | `{loot id: [[result item, chance x100 (percent), min, max], ...]}` what a disenchant gives (server disenchant_loot_template) |
+| `dis` | `{item: {n = times disenchanted, r = [[result, chance x10000, average amount x100], ...]}}` disenchanting seen in game (DBCollector, combed) - use before `dloot` |
+| `drule` | `{n: [class, sub class, quality, min ilvl, max ilvl, loot id, skill]}` the client's disenchant rules |
+| `deskill` | `{up to item level: enchanting skill}` skill needed to disenchant (Classic Era rule) |
 | `rfaci` | `{faction: [side "a" / "h" / "b", parent faction, description]}` (Faction.db2; side = which races have the bar) |
 | `repitem` | `{faction: {standing: [items]}}` items that need a standing with the faction to buy / use (ItemSparse MinFactionID / MinReputation, newest client) - the reputation rewards, recipes included |
 | `repnpc` | `{faction: {"q": [quartermasters: vendors selling its reward items], "d": [vendors / trainers whose prices follow it]}}` |

@@ -59,8 +59,14 @@ function GetNumLootItems() return #loot end
 function GetLootSlotLink(i) return loot[i].link end
 function GetLootSlotType(i) return loot[i].money and 2 or 1 end
 function GetLootSlotInfo(i) return nil, loot[i].txt end
-function GetLootSourceInfo(i) return loot[i].guid, 1 end
-function GetSpellInfo(id) return id == 8613 and "Skinning" or "Other" end
+function GetLootSourceInfo(i) return loot[i].guid, loot[i].qty or 1 end
+function GetSpellInfo(id) return id == 8613 and "Skinning" or id == 13262 and "Disenchant" or "Other" end
+local bags, targeting = { [0] = { [1] = { itemID = 15253, hyperlink = "|cff1eff00|Hitem:15253::::|h[Beautiful Diamond Gemstone]|h|r" } } }, false
+function SpellIsTargeting() return targeting end
+local hooks = {}
+function hooksecurefunc(t, name, fn) hooks[name] = fn end
+C_Container = { GetContainerItemInfo = function(b, sl) return bags[b] and bags[b][sl] end,
+  UseContainerItem = function(b, sl) if hooks.UseContainerItem then hooks.UseContainerItem(b, sl) end end }
 local merch = {}
 function GetMerchantNumItems() return #merch end
 function GetMerchantItemLink(i) return merch[i].link end
@@ -122,6 +128,24 @@ fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613)
 loot = { { link = link(2318, "Light Leather"), guid = cguid(6, "B1") } }
 fire("LOOT_OPENED"); fire("LOOT_CLOSED")
 check("skinning separate", DBCollectorData.skinl[6].n == 1 and DBCollectorData.loot["c:6"].n == 1 and DBCollectorData.loot["c:6"].i[2318] == nil)
+advance(10)
+-- disenchanting: Disenchant waits for a target, the item is clicked, the cast succeeds, its loot window opens
+targeting = true
+C_Container.UseContainerItem(0, 1)
+targeting = false
+fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 13262)
+loot = { { link = link(10940, "Strange Dust"), guid = "Item-0-0-0-AB", qty = 2 }, { link = link(10938, "Lesser Magic Essence"), guid = "Item-0-0-0-AB" } }
+fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+local de = DBCollectorData.de[15253]
+check("disenchanting recorded by the item, with amounts", de and de.n == 1 and de.i[10940] == 1 and de.q[10940] == 2 and de.i[10938] == 1
+  and DBCollectorData.loot["i:15253"] == nil)
+local enc = DBCollector.Relay and DBCollector.Relay.Encode and DBCollector.Relay.Encode("d|15253") or nil
+check("disenchanting shared in game (d|item|n|result:times:amount)", enc ~= nil and (enc[1]:match("^d|15253|1|") and enc[1]:find("10940:1:2", 1, true)))
+-- an item opened without Disenchant stays a container
+advance(10)
+loot = { { link = link(10940, "Strange Dust"), guid = "Item-0-0-0-AC" } }
+fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+check("no disenchant without the cast", DBCollectorData.de[15253].n == 1)
 advance(10)
 -- new spot elsewhere
 POSX = 0.9

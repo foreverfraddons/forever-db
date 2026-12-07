@@ -63,7 +63,12 @@
     "repquest",
     "repkill",
     "qrep",
-    "krep"
+    "krep",
+    "idis",
+    "dloot",
+    "dis",
+    "drule",
+    "deskill"
   ],
   "prune": false
 }

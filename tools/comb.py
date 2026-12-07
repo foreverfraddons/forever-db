@@ -34,7 +34,7 @@ MAX_GOLD_AVG = 500000  # 50 gold per kill
 PRICE_GAP = 100       # vendor price this many times above / below the item's own price is unusual
 ILVL_GAP = 15          # item level this far above the creature's level is unusual for a drop
 SPOT_MAX = 400
-TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp")
+TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de")
 RELAY_Q = ("resp", "nspawn", "zcross", "osummon")       # Questicus relays
 
 TEST_NPC = re.compile(r"(^World .*Trainer$)|\[(UNUSED|PH)\]|\bUNUSED\b|Placeholder|\btest\b|\bDEBUG\b|\bDebug\b"
@@ -179,9 +179,9 @@ class Comb:
         return keep
 
     # ---- the tables
-    def t_loot(self, tbl, s, st, skin=False):
+    def t_loot(self, tbl, s, st, skin=False, what=None):
         out = {}
-        what = "skinl" if skin else "loot"
+        what = what or ("skinl" if skin else "loot")
         for k, e in tbl.items():
             e = as_dict(e)
             src = good_key(k) if not skin else (("c", good_id(k)) if good_id(k) else None)
@@ -220,6 +220,15 @@ class Comb:
 
     def t_skinl(self, tbl, s, st):
         return self.t_loot(tbl, s, st, skin=True)
+
+    def t_de(self, tbl, s, st):
+        """disenchanting: { [item] = { n, i = {result: times}, q = {result: amount} } } - keyed by the item, checked
+        like skinning loot; the amounts (q) stay with the results that passed, at most 10 per disenchant"""
+        out = self.t_loot({k: {"n": as_dict(v).get("n"), "i": as_dict(v).get("i")} for k, v in tbl.items()}, s, st, skin=True, what="de")
+        for k, e in out.items():
+            q = as_dict(as_dict(tbl.get(k, tbl.get(str(k)))).get("q"))
+            e["q"] = {i: int(c) for i, c in q.items() if str(i) in e["i"] and num(c) and 0 < c <= e["n"] * 10}
+        return out
 
     def t_gold(self, tbl, s, st):
         out = {}

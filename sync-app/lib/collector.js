@@ -5,10 +5,10 @@ const path = require("path");
 const crypto = require("crypto");
 const lua = require("./lua");
 
-const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp"];
+const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de"];
 const LABELS = {
   loot: "Loot sources", skinl: "Skinning", gold: "Money per kill", vend: "Vendors", svc: "NPC services", qst: "Quests",
-  npc: "NPCs", obj: "Objects", item: "Items", sp: "Map spots", relay: "Carried for others",
+  npc: "NPCs", obj: "Objects", item: "Items", sp: "Map spots", de: "Disenchanting", relay: "Carried for others",
 };
 const size = (t) => (t && typeof t === "object" ? Object.keys(t).length : 0);
 

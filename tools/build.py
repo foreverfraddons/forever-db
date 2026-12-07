@@ -39,7 +39,7 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de")   # DBCollectorData
 
 
 def keyed(d):
@@ -331,7 +331,7 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet")}
+                         "qtext", "qgreet", "de")}
     for _, _, r in recs:
         for npc, e in as_dict(r.get("gold")).items():
             e = as_dict(e)
@@ -348,6 +348,13 @@ def merge_extra(recs, agg):
                 a["n"] += int(e.get("n") or 0)
                 for it, c in as_dict(e.get("i")).items():
                     a["i"][int(it)] = a["i"].get(int(it), 0) + int(c or 0)
+        for key, e in as_dict(r.get("de")).items():       # disenchanted items: { n, i = {result: times}, q = {result: amount} }
+            e = as_dict(e)
+            a = x["de"].setdefault(int(key), {"n": 0, "i": {}, "q": {}})
+            a["n"] += int(e.get("n") or 0)
+            for f in ("i", "q"):
+                for it, c in as_dict(e.get(f)).items():
+                    a[f][int(it)] = a[f].get(int(it), 0) + int(c or 0)
         for npc, e in as_dict(r.get("taxi")).items():
             e = as_dict(e)
             cur = x["fcost"].get(int(npc))
@@ -1370,6 +1377,46 @@ def reputation_prices(db, fixes):
     return len(nrep), len(rprice)
 
 
+# Classic Era: the enchanting skill an item needs to be disenchanted, by item level (green / blue / purple
+# weapons and armour): [[up to item level, skill], ...]
+DE_SKILL = [[20, 1], [25, 25], [30, 50], [35, 75], [40, 100], [45, 125], [50, 150], [55, 175], [60, 200], [65, 225],
+            [70, 250], [80, 275], [999, 300]]
+
+
+def disenchanting(db, x):
+    """idis[item] = disenchant loot id: the server's DisenchantID, else the newest client's ItemDisenchantLoot rule
+    (class / sub class / quality / item level - covers Forever's new items); dloot[id] = [[result, chance x100, min, max]]
+    from the server; dis[item] = what disenchanting it gave in game ({n, r = [[result, chance x10000, avg amount x100]]},
+    wins over dloot); drule = {n: [class, sub class, quality, min ilvl, max ilvl, loot id, skill]} the client rules;
+    deskill = {up to item level: enchanting skill} (Classic Era rule)."""
+    items = db.get("item") or {}
+    idis = {str(k): v for k, v in (db.get("idis") or {}).items()}
+    rules = ((db.get("drule") or {}).get("rules") if isinstance(db.get("drule"), dict) else db.get("drule")) or []
+    by_rule = 0
+    for i, row in items.items():
+        if str(i) in idis or not isinstance(row, list) or len(row) < 6:
+            continue
+        q, ilvl, cls, sub = row[1], row[3], row[4], row[5]
+        if cls not in (2, 4) or q not in (2, 3, 4) or not ilvl:
+            continue
+        for r in rules:
+            if r[0] == cls and r[1] in (-1, sub) and r[2] == q and r[3] <= ilvl <= r[4]:
+                idis[str(i)] = r[5]
+                by_rule += 1
+                break
+    dis = {}
+    for item, e in ((x or {}).get("de") or {}).items():
+        if e["n"] >= 1:
+            dis[item] = {"n": e["n"], "r": sorted([[it, int(round(min(1.0, c / e["n"]) * 10000)),
+                                                     int(round(100.0 * e["q"].get(it, c) / max(1, c)))] for it, c in e["i"].items()],
+                                                   key=lambda p: -p[1])}
+    db["idis"], db["dis"] = idis, dis
+    db["drule"] = {str(n + 1): r for n, r in enumerate(rules)}             # tables are maps: {1 = rule, 2 = ...}
+    db["deskill"] = {str(lv): sk for lv, sk in DE_SKILL}                   # {up to item level: skill}
+    db.setdefault("dloot", {})
+    return len(idis), by_rule, len(db["dloot"]), len(dis)
+
+
 def flight_times(db, recorded):
     """every flight path travel time: ftime = measured whole trips ("from>to" = seconds; ours recorded in game win,
     then InFlight's Forever / Classic Era times, faction tables merged), ftimeEst = trips nobody timed yet, summed
@@ -1731,6 +1778,8 @@ def main():
     db = build(base, agg)
     droptables_tables(db, dt)
     extra = apply_extra(db, agg.get("x"))
+    nd, ndr, ndl, nds = disenchanting(db, agg.get("x"))
+    print("disenchanting: %d items (%d by the client's rules), %d loot tables, %d recorded in game" % (nd, ndr, ndl, nds))
     chained = chain_prereqs(db)
     recorded_npcs = {int(k.split(":")[1]) for k in list(agg["loot"]) + list(agg["sp"]) if str(k).startswith("c:") and str(k).split(":")[1].isdigit()}
     recorded_npcs |= {k for k in agg.get("npc", {}) if isinstance(k, int)}

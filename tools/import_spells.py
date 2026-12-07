@@ -315,6 +315,12 @@ def main():
         if num(r.get("ID")) and num(r.get("Faction")) in rfac:
             ftrep[num(r["ID"])] = num(r["Faction"])
 
+    # disenchanting rules (ItemDisenchantLoot): which loot an item gets by class (2 weapon, 4 armor), sub class
+    # (-1 any), quality and item level -> drule = [[class, sub class, quality, min ilvl, max ilvl, loot id, skill], ...]
+    drule = sorted([[num(r.get("Class")), num(r.get("Subclass")), num(r.get("Quality")), num(r.get("MinLevel")),
+                     num(r.get("MaxLevel")), num(r.get("ID")), num(r.get("SkillRequired")) or 0]
+                    for r in T("ItemDisenchantLoot") if num(r.get("ID"))], key=lambda x: (x[0] or 0, x[2] or 0, x[3] or 0))
+
     # locks: the lockpicking skill a lock asks for (Type 2 = lock type, Index 1 = Lockpicking)
     lockpick = {}
     for r in T("Lock"):
@@ -338,7 +344,8 @@ def main():
         json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus,
                    "smake": smake, "lockpick": lockpick, "tcost": tcost, "sla": sla_out,
                    "slagone": {str(x): 1 for x in sla_gone}, "sbuild": {"build": a.build},
-                   "sobj": sobj, "isparse": isparse, "rfac": rfac, "ftrep": ftrep, "rfaci": rfaci}, f,
+                   "sobj": sobj, "isparse": isparse, "rfac": rfac, "ftrep": ftrep, "rfaci": rfaci,
+                   "drule": {"rules": drule}}, f,
                   separators=(",", ":"), ensure_ascii=False)
 
 

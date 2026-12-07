@@ -107,7 +107,12 @@
     "rfaci",
     "repitem",
     "repnpc",
-    "krep"
+    "krep",
+    "idis",
+    "dloot",
+    "dis",
+    "drule",
+    "deskill"
   ],
   "prune": false,
   "max_rows": {

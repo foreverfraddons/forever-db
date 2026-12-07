@@ -30,6 +30,7 @@ from sqldump import read_tables, Table, find_dumps
 
 TABLES = ["creature_template", "creature", "gameobject_template", "gameobject", "item_template",
           "creature_loot_template", "gameobject_loot_template", "item_loot_template", "reference_loot_template",
+          "disenchant_loot_template",
           "npc_vendor", "npc_vendor_template", "quest_template", "creature_questrelation",
           "creature_involvedrelation", "gameobject_questrelation", "gameobject_involvedrelation",
           "quest_relations", "questgiver_greeting",
@@ -68,7 +69,7 @@ def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
     out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "qrw",
                            "qtext", "qgreet",
-                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "smake", "nftmpl", "qrepb", "krep"]}
+                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "smake", "nftmpl", "qrepb", "krep", "idis", "dloot"]}
 
     # --- creatures
     ct = T["creature_template"]
@@ -225,6 +226,26 @@ def build(tables):
     for f in ("drop", "odrop", "idrop"):
         for item in out[f]:
             out[f][item].sort(key=lambda p: -p[1])
+
+    # --- disenchanting: idis[item] = disenchant loot id (item_template DisenchantID),
+    # dloot[id] = [[result item, chance x100 (percent), min, max], ...] (disenchant_loot_template)
+    i_dis = it.col("disenchantid", "disenchant_id")
+    if i_dis is not None:
+        for r in it:
+            if r[i_dis]:
+                out["idis"][r[i_entry]] = r[i_dis]
+    dt = T["disenchant_loot_template"]
+    if dt.col("entry") is not None:
+        d_e, d_item, d_mc, d_mx = dt.col("entry"), dt.col("item"), dt.col("mincountorref", "mincount"), dt.col("maxcount")
+        counts = {}
+        for r in dt:
+            if r[d_item] and not (d_mc is not None and r[d_mc] is not None and r[d_mc] < 0):
+                counts[(r[d_e], r[d_item])] = (r[d_mc] if d_mc is not None else 1) or 1, (r[d_mx] if d_mx is not None else 1) or 1
+        for lid, rows in loot_map(dt).items():
+            sink = {}
+            expand(rows, 1.0, 0, sink)
+            out["dloot"][lid] = sorted([[item, int(round(min(100.0, c) * 100)), *counts.get((lid, item), (1, 1))]
+                                        for item, c in sink.items() if c > 0], key=lambda p: -p[1])
 
     # --- vendors
     def vend(t, owner_map=None):

@@ -2,6 +2,7 @@
 -- ForeverDB has it. It quietly notes what the game shows while you play and ForeverDB doesn't know yet:
 --   loot   ["c:npc" / "o:object" / "i:item"] = { n = times looted, i = { [item] = count } }
 --   skinl  [npc] = { n = skinned, i = { [item] = count } }        skinning loot (never mixed into kill loot)
+--   de     [item] = { n = disenchanted, i = { [result] = times }, q = { [result] = amount } }   disenchanting
 --   gold   [npc] = { n = corpses, c = copper, lo, hi }             money per kill
 --   vend   [npc] = { [item] = { price, stack, limited }, t }       vendor rows ForeverDB lacks or has differently
 --   svc    [npc] = "letters"   v vendor, r repairs, i innkeeper, t trainer, b banker, a auctioneer, s stable, f flights
@@ -25,7 +26,7 @@
 --
 -- Saved in DBCollectorData (account-wide). /dbc (or /dbcollector): status, on, off, hub on|off, ask.
 local ADDON = ...
-local VERSION = 2
+local VERSION = 3
 
 local old = rawget(_G, "DBCollector")
 if type(old) == "table" and (old.version or 0) >= VERSION then return end
@@ -34,7 +35,7 @@ if type(old) == "table" and old.frame then pcall(old.frame.UnregisterAllEvents, 
 local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
-local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp" }
+local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de" }
 local STATE = { "recent", "pend", "rpend", "relay" }
 local SPOT_NEAR, SPOT_MAX = 15, 40          -- 1.5% of a map = the same spot; spots kept per map
 local WORLD_NEAR = 60                       -- yards: a known spawn this close = the same spot
@@ -309,16 +310,28 @@ end
 ---------------------------------------------------------------------------
 local GATHER = { Skinning = "skin", ["Herb Gathering"] = "herb", Mining = "mine", Disenchant = "dis", Fishing = "fish" }
 local lastSpell, lastSpellAt = nil, 0
+-- disenchanting: the item clicked while Disenchant waits for a target, then the cast, then its loot window
+local DE_SPELL = 13262
+local deTarget, deTargetAt, deItem, deItemAt = nil, 0, nil, 0
 local function onCast(unit, _, spellID)
   if unit ~= "player" or not spellID or secret(spellID) then return end
   local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(spellID)) or (GetSpellInfo and GetSpellInfo(spellID))
   if nm and GATHER[nm] then lastSpell, lastSpellAt = GATHER[nm], GetTime() end
+  if spellID == DE_SPELL or (nm and GATHER[nm] == "dis") then
+    lastSpell, lastSpellAt = "dis", GetTime()
+    if deTarget and GetTime() - deTargetAt < 15 then deItem, deItemAt = deTarget, GetTime() end
+    deTarget = nil
+  end
 end
 local lastContainer, lastContainerAt = nil, 0
 if C_Container and C_Container.UseContainerItem and hooksecurefunc then
   hooksecurefunc(C_Container, "UseContainerItem", function(bag, slot)
     if rawget(_G, "DBCollector") ~= C then return end
     local ok, i = pcall(C_Container.GetContainerItemInfo, bag, slot)
+    if ok and type(i) == "table" and clean(i.itemID) and SpellIsTargeting and SpellIsTargeting() then
+      deTarget, deTargetAt = i.itemID, GetTime()          -- a spell waiting for an item: Disenchant if it's cast next
+      if i.hyperlink then noteItem(i.hyperlink) end
+    end
     if ok and type(i) == "table" and clean(i.hasLoot) and clean(i.itemID) then
       lastContainer, lastContainerAt = i.itemID, GetTime()
       if i.hyperlink then noteItem(i.hyperlink) end
@@ -341,7 +354,7 @@ local function onLoot()
   local n = GetNumLootItems() or 0
   if n == 0 or (IsFishingLoot and IsFishingLoot()) then return end
   local spell = (GetTime() - lastSpellAt < 4) and lastSpell or nil
-  local guids, copper, items = {}, {}, {}
+  local guids, copper, items, amounts = {}, {}, {}, {}
   for slot = 1, n do
     local id = noteItem(GetLootSlotLink and GetLootSlotLink(slot))
     local typ = GetLootSlotType and GetLootSlotType(slot)
@@ -356,6 +369,8 @@ local function onLoot()
           elseif id then
             items[guid] = items[guid] or {}
             items[guid][id] = (items[guid][id] or 0) + 1
+            amounts[guid] = amounts[guid] or {}
+            amounts[guid][id] = (amounts[guid][id] or 0) + (tonumber(qty) or 1)
           end
         end
       end
@@ -365,12 +380,27 @@ local function onLoot()
   for guid in pairs(guids) do
     local kind, sid = parseGUID(guid)
     local once = guid .. (spell or "")
+    local disenchanted = false
     if kind == "i" then
-      sid = (lastContainer and GetTime() - lastContainerAt < 5) and lastContainer or nil
+      if spell == "dis" and deItem and GetTime() - deItemAt < 8 then
+        sid, disenchanted, deItem = deItem, true, nil
+      else
+        sid = (lastContainer and GetTime() - lastContainerAt < 5) and lastContainer or nil
+      end
       once = guid .. tostring(GetTime())
     end
     if kind and sid and not seen(once) then
-      if kind == "c" and spell == "skin" then
+      if disenchanted then
+        if core then
+          local e = d.de[sid] or { n = 0, i = {}, q = {} }
+          e.q = e.q or {}
+          e.n = e.n + 1
+          for it, c in pairs(items[guid] or {}) do e.i[it] = (e.i[it] or 0) + c end
+          for it, c in pairs(amounts[guid] or {}) do e.q[it] = (e.q[it] or 0) + c end
+          d.de[sid] = e
+          mark("d", sid)
+        end
+      elseif kind == "c" and spell == "skin" then
         if extra then
           local e = d.skinl[sid] or { n = 0, i = {} }
           e.n = e.n + 1
@@ -587,11 +617,13 @@ local function encode(pk, d)
   if not kind then return nil end
   local nkey = tonumber(key)
   local function tb(name) return type(d[name]) == "table" and d[name] or {} end
-  if kind == "l" or kind == "k" then
-    local e = kind == "l" and tb("loot")[key] or tb("skinl")[nkey]
+  if kind == "l" or kind == "k" or kind == "d" then
+    local e = kind == "l" and tb("loot")[key] or kind == "k" and tb("skinl")[nkey] or kind == "d" and tb("de")[nkey] or nil
     if type(e) ~= "table" then return nil end
     local parts = {}
-    for it, c in pairs(e.i or {}) do parts[#parts + 1] = it .. ":" .. c end
+    for it, c in pairs(e.i or {}) do
+      parts[#parts + 1] = kind == "d" and (it .. ":" .. c .. ":" .. ((e.q or {})[it] or c)) or (it .. ":" .. c)
+    end
     return chunks(("%s|%s|%d|"):format(kind, key, e.n or 0), parts)
   elseif kind == "g" then
     local e = tb("gold")[nkey]
@@ -687,7 +719,7 @@ local function store(origin, body)
   local kind, rest = body:match("^(%a)|(.*)$")
   local function tbl(name) r[name] = r[name] or {}; return r[name] end
   local pk
-  if kind == "l" or kind == "k" then
+  if kind == "l" or kind == "k" or kind == "d" then
     local key, n, list = rest:match("^([%w:]+)|(%d+)|([%d:,]*)$")
     n = num(n, 0, 1000000)
     if not key or not n then return false end
@@ -695,14 +727,21 @@ local function store(origin, body)
     if kind == "l" then
       if not key:match("^[coi]:%d+$") then return false end
       e = tbl("loot")[key] or { n = 0, i = {} }; r.loot[key] = e
-    else
+    elseif kind == "k" then
       key = num(key, 1); if not key then return false end
       e = tbl("skinl")[key] or { n = 0, i = {} }; r.skinl[key] = e
+    else
+      key = num(key, 1); if not key then return false end
+      e = tbl("de")[key] or { n = 0, i = {}, q = {} }; r.de[key] = e
     end
     e.n = max(e.n, n)                              -- whole tallies: they only ever grow
-    for it, c in list:gmatch("(%d+):(%d+)") do
-      it, c = num(it, 1), num(c, 0, 10000000)
-      if it and c then e.i[it] = max(e.i[it] or 0, c) end
+    for part in list:gmatch("[^,]+") do
+      local it, c, q = part:match("^(%d+):(%d+):?(%d*)$")
+      it, c, q = num(it, 1), num(c, 0, 10000000), num(q, 0, 10000000)
+      if it and c then
+        e.i[it] = max(e.i[it] or 0, c)
+        if kind == "d" and q then e.q = e.q or {}; e.q[it] = max(e.q[it] or 0, q) end
+      end
     end
     pk = kind .. "|" .. key
   elseif kind == "g" then
@@ -784,7 +823,7 @@ local function store(origin, body)
 end
 R.Store = store
 -- a carried entry reached a sink: no need to keep it
-local FIELD = { l = "loot", k = "skinl", g = "gold", v = "vend", x = "svc", n = "npc", o = "obj", i = "item", q = "qst" }
+local FIELD = { l = "loot", k = "skinl", g = "gold", v = "vend", x = "svc", n = "npc", o = "obj", i = "item", q = "qst", d = "de" }
 local function forget(origin, pk)
   local r = D().relay[origin]
   if type(r) ~= "table" then return end
@@ -1036,8 +1075,8 @@ local function command(msg)
   elseif msg == "hub off" then d.hub = false; d.rpend, d.relay = {}, {}; say("this collector no longer takes other players' findings (its own are still shared).")
   else
     local s = C:Stats()
-    say(("recording is %s (batch %d). New to the database: %d loot sources, %d vendors, %d quests, %d NPCs, %d items, %d spots, %d services."):format(
-      C:Enabled() and "on" or "off", s.epoch, s.loot, s.vend, s.qst, s.npc, s.item, s.sp, s.svc))
+    say(("recording is %s (batch %d). New to the database: %d loot sources, %d vendors, %d quests, %d NPCs, %d items, %d spots, %d services, %d disenchanted items."):format(
+      C:Enabled() and "on" or "off", s.epoch, s.loot, s.vend, s.qst, s.npc, s.item, s.sp, s.svc, s.de or 0))
     if ccRecords() or qRecords() then
       say((ccRecords() and "Command Center" or "Questicus") .. " records loot, vendors and NPCs itself on this PC.")
     end

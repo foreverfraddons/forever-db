@@ -16,7 +16,7 @@ def comb_checks(tmp, check):
     os.makedirs(inc)
     db = {"meta": {"hash": "x"}, "nyi": {"i9999": 1}, "umap": {"1411": ["Durotar", 0, 3, 0]},
           "npc": {"100": ["Bristleback", None, 9, 10, 0], "200": ["Old Vendor", None, 20, 20, 0]},
-          "item": {"5523": ["Clam", 1, 0, 10], "8000": ["Doomblade", 4, 60, 70]},
+          "item": {"5523": ["Clam", 1, 0, 10], "8000": ["Doomblade", 4, 60, 70], "10940": ["Strange Dust", 1, 0, 10]},
           "obj": {"300": ["Chest"]}, "quest": {"50": ["Real Title", 5, 1]}, "iprice": {"5523": [100, 25]}, "drop": {}}
     json.dump(db, open(os.path.join(d, "db.json"), "w"))
     a = {"v": 1, "id": "aaaa", "epoch": 1,
@@ -27,7 +27,8 @@ def comb_checks(tmp, check):
          "vend": {"200": {"t": 5, "5523": [120, 1], "7777": [-5, 1]}},
          "sp": {"c:100": {"1411": [100, 200, 5000, 10], "99999": [1, 1]}},
          "qst": {"50": {"n": "Real Title", "lv": 5, "g": ["c:100", "<b>"]}},
-         "svc": {"200": "vr<"}, "obj": {"301": ["Bristleback"]}, "bogus": {"1": 2}}
+         "svc": {"200": "vr<"}, "obj": {"301": ["Bristleback"]}, "bogus": {"1": 2},
+         "de": {"5523": {"n": 2, "i": {"10940": 2, "9999": 1}, "q": {"10940": 3, "9999": 1}}}}
     a["sp"].update({"o:%d" % (500 + i): {"1411": [i, i]} for i in range(60)})     # plenty of good data too
     b = {"v": 1, "id": "bbbb", "npc": {"200": ["Fake Vendor Name", 20, 20, 0, 7]}}
     bad = {"npc": {str(1000 + i): ["http://spam%d.com" % i, 1, 1, 0, 0] for i in range(12)}}
@@ -51,6 +52,8 @@ def comb_checks(tmp, check):
           c["vend"]["200"].get("5523") == [120, 1] and "7777" not in c["vend"]["200"] and c["sp"]["c:100"] == {"1411": [100, 200]} and len(c["sp"]) == 61
           and c["qst"]["50"]["g"] == ["c:100"] and c["svc"]["200"] == "vr" and "bogus" not in c)
     check("comb: object named like a creature held", "301" not in c.get("obj", {}))
+    check("comb: disenchanting checked like loot, amounts kept for what passed",
+          c["de"]["5523"]["i"] == {"10940": 2} and c["de"]["5523"]["q"] == {"10940": 3})
     check("comb: a rename confirmed by 2 players is kept", c["npc"].get("200", [None])[0] == "Fake Vendor Name")
     check("comb: a sender sending mostly junk is blocked whole", "relay-evil" in r["blocked"]
           and not os.path.exists(os.path.join(out, "dbc-aaaa-e1-relay-evil.DBCollectorData.json")))
@@ -348,6 +351,10 @@ def main():
     fb["item"] = dict(fb.get("item") or {}, **{"2512": ["Rough Arrow", 1, 1, 5, 6, 2, 24], "2516": ["Light Shot", 1, 1, 5, 6, 3, 24]})
     fb["vend"] = dict(fb.get("vend") or {}, **{"2512": [1000, 1001], "2516": [1000]})
     fb["iprice"] = {"2512": [10, 0], "2516": [10, 0], "99999": [5, 1]}
+    check("disenchanting rules from the client", sp["drule"] == {"rules": [[2, -1, 2, 5, 15, 3, 0], [4, -1, 2, 5, 15, 4, 0]]})
+    fb["drule"], fb["idis"], fb["dloot"] = sp["drule"], {"7000": 9}, {"9": [[10940, 7500, 1, 2], [10938, 2500, 1, 1]]}
+    fb["item"] = dict(fb["item"], **{"7001": ["Forever Sword", 2, 5, 12, 2, 7, 13], "7002": ["Grey Rag", 0, 1, 3, 4, 1, 5],
+                                     "7000": ["Old Ring", 2, 10, 15, 4, 0, 11]})
     check("reputation factions from the client", sp["rfac"] == {"76": "Orgrimmar"} and sp["ftrep"] == {"68": 76})
     check("reputation: side, parent and description of a faction", sp["rfaci"]["76"][1:] == [1174, "Orgrimmar city."])
     fb["rfac"], fb["ftrep"], fb["nftmpl"] = sp["rfac"], sp["ftrep"], {"1000": 68, "1001": 35}
@@ -365,6 +372,7 @@ def main():
     ffx = os.path.join(tmp, "fx.json"); json.dump({"nyi": [3134], "dropnpc": [17078]}, open(ffx, "w"))
     fcol = os.path.join(tmp, "fcol"); os.makedirs(fcol)
     open(os.path.join(fcol, "rec-x.lua"), "w").write('CommandCenterCollect = {["item"] = {[2512] = {"Rough Arrow", 1}}}\n')
+    open(os.path.join(fcol, "qrec-x.lua"), "w").write('QuesticusCollect = {["de"] = {[7000] = {["n"] = 4, ["i"] = {[10940] = 3, [10938] = 1}, ["q"] = {[10940] = 5}}}}\n')
     run("tools/build.py", "--base", os.path.join(tmp, "base_f.json"), "--collected", fcol, "--fixes", ffx, "--out", os.path.join(tmp, "f.json"))
     fd = json.load(open(os.path.join(tmp, "f.json")))
     check("request 14: a recipe trainers teach knows the item it makes", fd["tspell"]["3279"].get("item") == 1251)
@@ -386,6 +394,10 @@ def main():
           fd["repitem"] == {"76": {"5": [2516]}} and fd["repnpc"]["76"] == {"q": [1000, 263569], "d": [1000]}
           and fd["repquest"] == {"76": [50]} and fd["repkill"] == {"76": [100]} and fd["qrep"]["50"] == {"76": 250})
     check("reputation: side from the parent chain (Orgrimmar -> Horde)", fd["rfaci"]["76"][0] == "h")
+    check("disenchanting: the server's loot id first, else the client's rule (green Forever sword), not grey items",
+          fd["idis"] == {"7000": 9, "7001": 3} and fd["dloot"]["9"][0] == [10940, 7500, 1, 2])
+    check("disenchanting recorded in game: chance and average amount", fd["dis"]["7000"] == {"n": 4, "r": [[10940, 7500, 167], [10938, 2500, 100]]})
+    check("disenchanting: enchanting skill by item level", fd["deskill"]["20"] == 1 and fd["deskill"]["60"] == 200 and fd["drule"]["1"][5] == 3)
     check("request 16: lockpicking a chest needs (golock -> Lock), other locks left out", fd["oskill"] == {"178244": 175})
     check("request 15: flight cost on every TaxiPath the client prices", fd["spf"]["TaxiPaths"]["1"]["cost"] == 120
           and "cost" not in fd["spf"]["TaxiPaths"]["2"])
