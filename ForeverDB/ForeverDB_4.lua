@@ -2486,6 +2486,61 @@ t[763]={at={{1435,639,206}},gap=nil,n=1}
 t[271080]={at={{1420,197,509},{1420,161,591}},gap=891,n=2}
 end)()
 D.oskill = D.oskill or {}
+;(function() local t = D.oskill
+t[74]=25
+t[2053]=175
+t[2851]=1
+t[2853]=25
+t[2854]=70
+t[2856]=125
+t[3239]=100
+t[3714]=1
+t[4095]=25
+t[4148]=175
+t[20691]=160
+t[74447]=25
+t[75295]=1
+t[75296]=70
+t[75297]=125
+t[103815]=1
+t[105176]=1
+t[105570]=70
+t[105577]=70
+t[105580]=125
+t[121263]=1
+t[121264]=25
+t[123214]=70
+t[123330]=1
+t[123331]=1
+t[123332]=1
+t[123333]=1
+t[129127]=70
+t[131978]=175
+t[153455]=225
+t[153457]=250
+t[153458]=275
+t[153465]=225
+t[153468]=250
+t[153469]=275
+t[178244]=1
+t[178245]=1
+t[178246]=1
+t[179486]=70
+t[179487]=70
+t[179488]=110
+t[179489]=110
+t[179490]=150
+t[179491]=150
+t[179492]=175
+t[179493]=175
+t[179494]=200
+t[179495]=200
+t[179496]=225
+t[179497]=225
+t[179498]=250
+t[181665]=1
+t[184304]=5000
+end)()
 D.ctype = D.ctype or {}
 ;(function() local t = D.ctype
 t[760]={"Humanoid"}
@@ -3520,7 +3575,7 @@ D.tspell = D.tspell or {}
 t[499]={learn=768,n="Cat Form"}
 t[519]={learn=5388,n="Ghost Wolf"}
 t[542]={learn=530,n="zzOLDLearn Nature Resistance"}
-t[607]={learn=17951,n="Create Firestone"}
+t[607]={item=13699,learn=17951,n="Create Firestone"}
 t[652]={learn=6770,n="Sap"}
 t[665]={learn=3561,n="Teleport: Stormwind"}
 t[685]={learn=2812,n="Holy Wrath"}
@@ -3540,19 +3595,19 @@ t[1176]={learn=475,n="Remove Lesser Curse"}
 t[1191]={learn=205,n="Frostbolt"}
 t[1194]={learn=122,n="Frost Nova"}
 t[1196]={learn=10,n="Blizzard"}
-t[1197]={learn=6366,n="Create Firestone (Lesser)"}
+t[1197]={item=1254,learn=6366,n="Create Firestone (Lesser)"}
 t[1198]={learn=145,n="Fireball"}
 t[1200]={learn=7301,n="Frost Armor"}
-t[1210]={learn=759,n="Conjure Mana Agate"}
+t[1210]={item=5514,learn=759,n="Conjure Mana Agate"}
 t[1211]={learn=837,n="Frostbolt"}
 t[1214]={learn=7302,n="Ice Armor"}
 t[1225]={learn=865,n="Frost Nova"}
 t[1228]={learn=7320,n="Ice Armor"}
 t[1229]={learn=877,n="Elemental Fury"}
 t[1241]={learn=120,n="Cone of Cold"}
-t[1249]={learn=587,n="Conjure Food"}
-t[1250]={learn=597,n="Conjure Food"}
-t[1251]={learn=990,n="Conjure Food"}
+t[1249]={item=5349,learn=587,n="Conjure Food"}
+t[1250]={item=1113,learn=597,n="Conjure Food"}
+t[1251]={item=1114,learn=990,n="Conjure Food"}
 t[1252]={learn=588,n="Inner Fire"}
 t[1253]={learn=602,n="Inner Fire"}
 t[1254]={learn=1006,n="Inner Fire"}
@@ -3612,7 +3667,7 @@ t[1369]={learn=709,n="Drain Life"}
 t[1374]={learn=348,n="Immolate"}
 t[1375]={learn=707,n="Immolate"}
 t[1376]={learn=1094,n="Immolate"}
-t[1377]={learn=693,n="Create Soulstone (Minor)"}
+t[1377]={item=5232,learn=693,n="Create Soulstone (Minor)"}
 t[1381]={learn=695,n="Shadow Bolt"}
 t[1382]={learn=705,n="Shadow Bolt"}
 t[1383]={learn=696,n="Demon Skin"}
@@ -3749,34 +3804,34 @@ t[2142]={learn=2137,n="Fire Blast"}
 t[2143]={learn=2138,n="Fire Blast"}
 t[2154]={learn=3104,n="Journeyman Leatherworking",skill=165,step=2}
 t[2155]={learn=2108,n="Apprentice Leatherworking",skill=165,step=1}
-t[2177]={learn=2161,n="Embossed Leather Boots"}
-t[2178]={learn=2162,n="Embossed Leather Cloak"}
-t[2179]={learn=2168,n="Dark Leather Cloak"}
-t[2180]={learn=2166,n="Toughened Leather Armor"}
-t[2181]={learn=2167,n="Dark Leather Boots"}
+t[2177]={item=2309,learn=2161,n="Embossed Leather Boots"}
+t[2178]={item=2310,learn=2162,n="Embossed Leather Cloak"}
+t[2179]={item=2316,learn=2168,n="Dark Leather Cloak"}
+t[2180]={item=2314,learn=2166,n="Toughened Leather Armor"}
+t[2181]={item=2315,learn=2167,n="Dark Leather Boots"}
 t[2275]={learn=2259,n="Apprentice Alchemist",skill=171,step=1}
 t[2280]={learn=3101,n="Journeyman Alchemist",skill=171,step=2}
-t[2338]={learn=2153,n="Handstitched Leather Pants"}
-t[2339]={learn=2331,n="Minor Mana Potion"}
-t[2340]={learn=2332,n="Minor Rejuvenation Potion"}
-t[2341]={learn=2337,n="Lesser Healing Potion"}
+t[2338]={item=2303,learn=2153,n="Handstitched Leather Pants"}
+t[2339]={item=2455,learn=2331,n="Minor Mana Potion"}
+t[2340]={item=2456,learn=2332,n="Minor Rejuvenation Potion"}
+t[2341]={item=858,learn=2337,n="Lesser Healing Potion"}
 t[2372]={learn=2366,n="Apprentice Herbalist",skill=182,step=1}
 t[2373]={learn=2368,n="Journeyman Herbalist",skill=182,step=2}
-t[2414]={learn=2392,n="Red Linen Shirt"}
-t[2415]={learn=2393,n="White Linen Shirt"}
-t[2416]={learn=2394,n="Blue Linen Shirt"}
-t[2417]={learn=2395,n="Barbaric Linen Vest"}
-t[2418]={learn=2396,n="Green Linen Shirt"}
-t[2419]={learn=2397,n="Reinforced Linen Cape"}
-t[2421]={learn=2399,n="Green Woolen Vest"}
-t[2422]={learn=2401,n="Woolen Boots"}
-t[2423]={learn=2402,n="Woolen Cape"}
-t[2424]={learn=2406,n="Gray Woolen Shirt"}
+t[2414]={item=2575,learn=2392,n="Red Linen Shirt"}
+t[2415]={item=2576,learn=2393,n="White Linen Shirt"}
+t[2416]={item=2577,learn=2394,n="Blue Linen Shirt"}
+t[2417]={item=2578,learn=2395,n="Barbaric Linen Vest"}
+t[2418]={item=2579,learn=2396,n="Green Linen Shirt"}
+t[2419]={item=2580,learn=2397,n="Reinforced Linen Cape"}
+t[2421]={item=2582,learn=2399,n="Green Woolen Vest"}
+t[2422]={item=2583,learn=2401,n="Woolen Boots"}
+t[2423]={item=2584,learn=2402,n="Woolen Cape"}
+t[2424]={item=2587,learn=2406,n="Gray Woolen Shirt"}
 t[2551]={learn=2550,n="Apprentice Cook",skill=185,step=1}
-t[2559]={learn=2539,n="Spiced Wolf Meat"}
-t[2561]={learn=2541,n="Coyote Steak"}
-t[2562]={learn=2544,n="Crab Cake"}
-t[2563]={learn=2546,n="Dry Pork Ribs"}
+t[2559]={item=2680,learn=2539,n="Spiced Wolf Meat"}
+t[2561]={item=2684,learn=2541,n="Coyote Steak"}
+t[2562]={item=2683,learn=2544,n="Crab Cake"}
+t[2563]={item=2687,learn=2546,n="Dry Pork Ribs"}
 t[2570]={learn=2565,n="Shield Block"}
 t[2581]={learn=2575,n="Apprentice Miner",skill=186,step=1}
 t[2582]={learn=2576,n="Journeyman Miner",skill=186,step=2}
@@ -3785,36 +3840,36 @@ t[2593]={learn=2589,n="Backstab"}
 t[2594]={learn=2590,n="Backstab"}
 t[2595]={learn=2591,n="Backstab"}
 t[2688]={learn=2687,n="Bloodrage"}
-t[2743]={learn=2662,n="Copper Chain Pants"}
-t[2744]={learn=2661,n="Copper Chain Belt"}
-t[2745]={learn=2664,n="Runed Copper Bracers"}
-t[2746]={learn=2665,n="Coarse Sharpening Stone"}
-t[2747]={learn=2666,n="Runed Copper Belt"}
-t[2749]={learn=2668,n="Rough Bronze Leggings"}
-t[2750]={learn=2670,n="Rough Bronze Cuirass"}
-t[2751]={learn=2672,n="Patterned Bronze Bracers"}
-t[2752]={learn=2674,n="Heavy Sharpening Stone"}
-t[2753]={learn=2675,n="Shining Silver Breastplate"}
-t[2754]={learn=2737,n="Copper Mace"}
-t[2755]={learn=2738,n="Copper Axe"}
-t[2756]={learn=2739,n="Copper Shortsword"}
-t[2757]={learn=2740,n="Bronze Mace"}
-t[2758]={learn=2741,n="Bronze Axe"}
-t[2759]={learn=2742,n="Bronze Shortsword"}
+t[2743]={item=2852,learn=2662,n="Copper Chain Pants"}
+t[2744]={item=2851,learn=2661,n="Copper Chain Belt"}
+t[2745]={item=2854,learn=2664,n="Runed Copper Bracers"}
+t[2746]={item=2863,learn=2665,n="Coarse Sharpening Stone"}
+t[2747]={item=2857,learn=2666,n="Runed Copper Belt"}
+t[2749]={item=2865,learn=2668,n="Rough Bronze Leggings"}
+t[2750]={item=2866,learn=2670,n="Rough Bronze Cuirass"}
+t[2751]={item=2868,learn=2672,n="Patterned Bronze Bracers"}
+t[2752]={item=2871,learn=2674,n="Heavy Sharpening Stone"}
+t[2753]={item=2870,learn=2675,n="Shining Silver Breastplate"}
+t[2754]={item=2844,learn=2737,n="Copper Mace"}
+t[2755]={item=2845,learn=2738,n="Copper Axe"}
+t[2756]={item=2847,learn=2739,n="Copper Shortsword"}
+t[2757]={item=2848,learn=2740,n="Bronze Mace"}
+t[2758]={item=2849,learn=2741,n="Bronze Axe"}
+t[2759]={item=2850,learn=2742,n="Bronze Shortsword"}
 t[2788]={learn=2782,n="Remove Curse"}
 t[2793]={learn=2791,n="Power Word: Fortitude"}
 t[2799]={learn=2767,n="Shadow Word: Pain"}
 t[2804]={learn=2800,n="Lay on Hands"}
-t[2843]={learn=2835,n="Deadly Poison"}
-t[2844]={learn=2837,n="Deadly Poison"}
+t[2843]={item=2892,learn=2835,n="Deadly Poison"}
+t[2844]={item=2893,learn=2837,n="Deadly Poison"}
 t[2851]={learn=17,n="Power Word: Shield"}
 t[2858]={learn=2855,n="Detect Magic"}
 t[2862]={learn=2860,n="Chain Lightning"}
 t[2863]={learn=10605,n="Chain Lightning"}
 t[2874]={learn=2870,n="Cure Disease"}
-t[2883]={learn=2160,n="Embossed Leather Vest"}
-t[2884]={learn=2165,n="Medium Armor Kit"}
-t[2886]={learn=2159,n="Fine Leather Cloak"}
+t[2883]={item=2300,learn=2160,n="Embossed Leather Vest"}
+t[2884]={item=2313,learn=2165,n="Medium Armor Kit"}
+t[2886]={item=2308,learn=2159,n="Fine Leather Cloak"}
 t[2889]={learn=9907,n="Faerie Fire"}
 t[2897]={learn=2893,n="Abolish Poison"}
 t[2898]={learn=3034,n="Viper Sting"}
@@ -3825,72 +3880,72 @@ t[2919]={learn=5195,n="Entangling Roots"}
 t[2920]={learn=5196,n="Entangling Roots"}
 t[2942]={learn=2941,n="Immolate"}
 t[2945]={learn=5676,n="Searing Pain"}
-t[2966]={learn=2964,n="Bolt of Woolen Cloth"}
-t[2967]={learn=2386,n="Linen Boots"}
+t[2966]={item=2997,learn=2964,n="Bolt of Woolen Cloth"}
+t[2967]={item=2569,learn=2386,n="Linen Boots"}
 t[2971]={learn=132,n="Detect Lesser Invisibility"}
 t[2972]={learn=2970,n="Detect Invisibility"}
 t[2979]={learn=2974,n="Wing Clip"}
 t[2984]={learn=2983,n="Sprint"}
-t[2996]={learn=2385,n="Brown Linen Vest"}
+t[2996]={item=2568,learn=2385,n="Brown Linen Vest"}
 t[3030]={learn=3029,n="Claw"}
 t[3046]={learn=15430,n="Holy Nova"}
 t[3047]={learn=3043,n="Scorpid Sting"}
 t[3048]={learn=3044,n="Arcane Shot"}
 t[3049]={learn=3045,n="Rapid Fire"}
 t[3061]={learn=17387,n="zzOLDFaerie Fire (Bear)"}
-t[3118]={learn=3116,n="Coarse Weightstone"}
-t[3119]={learn=3117,n="Heavy Weightstone"}
+t[3118]={item=3240,learn=3116,n="Coarse Weightstone"}
+t[3119]={item=3241,learn=3117,n="Heavy Weightstone"}
 t[3128]={learn=3127,n="Parry"}
 t[3139]={learn=779,n="Swipe"}
 t[3142]={learn=3140,n="Fireball"}
-t[3178]={learn=3450,n="Elixir of Fortitude"}
-t[3179]={learn=3171,n="Elixir of Wisdom"}
-t[3181]={learn=3173,n="Lesser Mana Potion"}
-t[3184]={learn=3170,n="Weak Troll's Blood Potion"}
-t[3185]={learn=3176,n="Strong Troll's Blood Potion"}
-t[3186]={learn=3177,n="Elixir of Defense"}
+t[3178]={item=3825,learn=3450,n="Elixir of Fortitude"}
+t[3179]={item=3383,learn=3171,n="Elixir of Wisdom"}
+t[3181]={item=3385,learn=3173,n="Lesser Mana Potion"}
+t[3184]={item=3382,learn=3170,n="Weak Troll's Blood Potion"}
+t[3185]={item=3388,learn=3176,n="Strong Troll's Blood Potion"}
+t[3186]={item=3389,learn=3177,n="Elixir of Defense"}
 t[3279]={learn=3273,n="Apprentice First Aid",skill=129,step=1}
 t[3280]={learn=3274,n="Journeyman First Aid",skill=129,step=2}
-t[3281]={learn=3276,n="Heavy Linen Bandage"}
-t[3282]={learn=3277,n="Wool Bandage"}
-t[3283]={learn=3278,n="Heavy Wool Bandage"}
-t[3298]={learn=3292,n="Heavy Copper Broadsword"}
-t[3299]={learn=3293,n="Copper Battle Axe"}
-t[3300]={learn=3294,n="Thick War Axe"}
-t[3301]={learn=3296,n="Heavy Bronze Mace"}
-t[3313]={learn=3304,n="Smelt Tin"}
-t[3314]={learn=2659,n="Smelt Bronze"}
-t[3315]={learn=3308,n="Smelt Gold"}
-t[3316]={learn=3307,n="Smelt Iron"}
-t[3317]={learn=2658,n="Smelt Silver"}
-t[3340]={learn=3319,n="Copper Chain Boots"}
-t[3341]={learn=3320,n="Rough Grinding Stone"}
-t[3342]={learn=3323,n="Runed Copper Gauntlets"}
-t[3343]={learn=3324,n="Runed Copper Pants"}
-t[3344]={learn=3326,n="Coarse Grinding Stone"}
-t[3345]={learn=3328,n="Rough Bronze Shoulders"}
-t[3346]={learn=3331,n="Silvered Bronze Boots"}
-t[3347]={learn=3333,n="Silvered Bronze Gauntlets"}
-t[3348]={learn=3337,n="Heavy Grinding Stone"}
-t[3383]={learn=4094,n="Recipe: Barbecued Buzzard Wing"}
+t[3281]={item=2581,learn=3276,n="Heavy Linen Bandage"}
+t[3282]={item=3530,learn=3277,n="Wool Bandage"}
+t[3283]={item=3531,learn=3278,n="Heavy Wool Bandage"}
+t[3298]={item=3487,learn=3292,n="Heavy Copper Broadsword"}
+t[3299]={item=3488,learn=3293,n="Copper Battle Axe"}
+t[3300]={item=3489,learn=3294,n="Thick War Axe"}
+t[3301]={item=3491,learn=3296,n="Heavy Bronze Mace"}
+t[3313]={item=3576,learn=3304,n="Smelt Tin"}
+t[3314]={item=2841,learn=2659,n="Smelt Bronze"}
+t[3315]={item=3577,learn=3308,n="Smelt Gold"}
+t[3316]={item=3575,learn=3307,n="Smelt Iron"}
+t[3317]={item=2842,learn=2658,n="Smelt Silver"}
+t[3340]={item=3469,learn=3319,n="Copper Chain Boots"}
+t[3341]={item=3470,learn=3320,n="Rough Grinding Stone"}
+t[3342]={item=3472,learn=3323,n="Runed Copper Gauntlets"}
+t[3343]={item=3473,learn=3324,n="Runed Copper Pants"}
+t[3344]={item=3478,learn=3326,n="Coarse Grinding Stone"}
+t[3345]={item=3480,learn=3328,n="Rough Bronze Shoulders"}
+t[3346]={item=3482,learn=3331,n="Silvered Bronze Boots"}
+t[3347]={item=3483,learn=3333,n="Silvered Bronze Gauntlets"}
+t[3348]={item=3486,learn=3337,n="Heavy Grinding Stone"}
+t[3383]={item=4457,learn=4094,n="Recipe: Barbecued Buzzard Wing"}
 t[3412]={learn=3102,n="Journeyman Cook",skill=185,step=2}
-t[3422]={learn=3420,n="Crippling Poison"}
-t[3423]={learn=3421,n="Crippling Poison"}
+t[3422]={item=3775,learn=3420,n="Crippling Poison"}
+t[3423]={item=3776,learn=3421,n="Crippling Poison"}
 t[3433]={learn=7369,n="Cleave"}
 t[3434]={learn=11608,n="Cleave"}
 t[3435]={learn=11609,n="Cleave"}
-t[3458]={learn=3447,n="Healing Potion"}
-t[3459]={learn=3448,n="Lesser Invisibility Potion"}
-t[3461]={learn=3452,n="Mana Potion"}
+t[3458]={item=929,learn=3447,n="Healing Potion"}
+t[3459]={item=3823,learn=3448,n="Lesser Invisibility Potion"}
+t[3461]={item=3827,learn=3452,n="Mana Potion"}
 t[3465]={learn=3464,n="Expert Alchemist",skill=171,step=3}
 t[3473]={learn=3472,n="Holy Light"}
-t[3516]={learn=3491,n="Big Bronze Knife"}
-t[3521]={learn=3501,n="Green Iron Bracers"}
-t[3522]={learn=3502,n="Green Iron Helm"}
-t[3524]={learn=3506,n="Green Iron Leggings"}
-t[3525]={learn=3508,n="Green Iron Hauberk"}
+t[3516]={item=3848,learn=3491,n="Big Bronze Knife"}
+t[3521]={item=3835,learn=3501,n="Green Iron Bracers"}
+t[3522]={item=3836,learn=3502,n="Green Iron Helm"}
+t[3524]={item=3842,learn=3506,n="Green Iron Leggings"}
+t[3525]={item=3844,learn=3508,n="Green Iron Hauberk"}
 t[3539]={learn=3538,n="Expert Blacksmith",skill=164,step=3}
-t[3553]={learn=3552,n="Conjure Mana Jade"}
+t[3553]={item=5513,learn=3552,n="Conjure Mana Jade"}
 t[3568]={learn=3564,n="Expert Miner",skill=186,step=3}
 t[3571]={learn=3570,n="Expert Herbalist",skill=182,step=3}
 t[3576]={learn=2139,n="Counterspell"}
@@ -3899,7 +3954,7 @@ t[3578]={learn=3565,n="Teleport: Darnassus"}
 t[3579]={learn=3566,n="Teleport: Thunder Bluff"}
 t[3580]={learn=3567,n="Teleport: Orgrimmar"}
 t[3581]={learn=3562,n="Teleport: Ironforge"}
-t[3596]={learn=3569,n="Smelt Steel"}
+t[3596]={item=3859,learn=3569,n="Smelt Steel"}
 t[3628]={learn=3627,n="Rejuvenation"}
 t[3663]={learn=3661,n="Mend Pet"}
 t[3664]={learn=3662,n="Mend Pet"}
@@ -3909,83 +3964,83 @@ t[3705]={learn=3698,n="Health Funnel"}
 t[3706]={learn=3699,n="Health Funnel"}
 t[3707]={learn=3700,n="Health Funnel"}
 t[3739]={learn=17390,n="Faerie Fire (Feral)"}
-t[3781]={learn=3780,n="Heavy Armor Kit"}
-t[3782]={learn=3753,n="Handstitched Leather Belt"}
-t[3783]={learn=3755,n="Linen Bag"}
-t[3784]={learn=3756,n="Embossed Leather Gloves"}
-t[3785]={learn=3757,n="Woolen Bag"}
-t[3786]={learn=3759,n="Embossed Leather Pants"}
-t[3787]={learn=3760,n="Hillman's Cloak"}
-t[3788]={learn=3761,n="Fine Leather Tunic"}
-t[3789]={learn=3763,n="Fine Leather Belt"}
-t[3790]={learn=3764,n="Hillman's Leather Gloves"}
-t[3792]={learn=3766,n="Dark Leather Belt"}
-t[3793]={learn=3768,n="Hillman's Shoulders"}
-t[3794]={learn=3770,n="Toughened Leather Gloves"}
-t[3795]={learn=3774,n="Green Leather Belt"}
-t[3797]={learn=3776,n="Green Leather Bracers"}
+t[3781]={item=4265,learn=3780,n="Heavy Armor Kit"}
+t[3782]={item=4237,learn=3753,n="Handstitched Leather Belt"}
+t[3783]={item=4238,learn=3755,n="Linen Bag"}
+t[3784]={item=4239,learn=3756,n="Embossed Leather Gloves"}
+t[3785]={item=4240,learn=3757,n="Woolen Bag"}
+t[3786]={item=4242,learn=3759,n="Embossed Leather Pants"}
+t[3787]={item=3719,learn=3760,n="Hillman's Cloak"}
+t[3788]={item=4243,learn=3761,n="Fine Leather Tunic"}
+t[3789]={item=4246,learn=3763,n="Fine Leather Belt"}
+t[3790]={item=4247,learn=3764,n="Hillman's Leather Gloves"}
+t[3792]={item=4249,learn=3766,n="Dark Leather Belt"}
+t[3793]={item=4251,learn=3768,n="Hillman's Shoulders"}
+t[3794]={item=4253,learn=3770,n="Toughened Leather Gloves"}
+t[3795]={item=4257,learn=3774,n="Green Leather Belt"}
+t[3797]={item=4259,learn=3776,n="Green Leather Bracers"}
 t[3812]={learn=3811,n="Expert Leatherworking",skill=165,step=3}
-t[3814]={learn=3813,n="Small Silk Pack"}
-t[3819]={learn=3817,n="Cured Medium Hide"}
-t[3820]={learn=3818,n="Cured Heavy Hide"}
-t[3821]={learn=3816,n="Cured Light Hide"}
-t[3874]={learn=3839,n="Bolt of Silk"}
-t[3875]={learn=3865,n="Bolt of Mageweave"}
-t[3876]={learn=3840,n="Heavy Linen Gloves"}
-t[3877]={learn=3841,n="Green Linen Bracers"}
-t[3878]={learn=3842,n="Handstitched Linen Britches"}
-t[3879]={learn=3843,n="Heavy Woolen Gloves"}
-t[3880]={learn=3845,n="Soft-soled Linen Boots"}
-t[3881]={learn=3848,n="Double-stitched Woolen Shoulders"}
-t[3882]={learn=3850,n="Heavy Woolen Pants"}
-t[3884]={learn=3852,n="Gloves of Meditation"}
-t[3886]={learn=3855,n="Spidersilk Boots"}
-t[3888]={learn=3859,n="Azure Silk Vest"}
-t[3889]={learn=3861,n="Long Silken Cloak"}
-t[3890]={learn=3866,n="Stylish Red Shirt"}
-t[3893]={learn=3871,n="Formal White Shirt"}
+t[3814]={item=4245,learn=3813,n="Small Silk Pack"}
+t[3819]={item=4233,learn=3817,n="Cured Medium Hide"}
+t[3820]={item=4236,learn=3818,n="Cured Heavy Hide"}
+t[3821]={item=4231,learn=3816,n="Cured Light Hide"}
+t[3874]={item=4305,learn=3839,n="Bolt of Silk"}
+t[3875]={item=4339,learn=3865,n="Bolt of Mageweave"}
+t[3876]={item=4307,learn=3840,n="Heavy Linen Gloves"}
+t[3877]={item=4308,learn=3841,n="Green Linen Bracers"}
+t[3878]={item=4309,learn=3842,n="Handstitched Linen Britches"}
+t[3879]={item=4310,learn=3843,n="Heavy Woolen Gloves"}
+t[3880]={item=4312,learn=3845,n="Soft-soled Linen Boots"}
+t[3881]={item=4314,learn=3848,n="Double-stitched Woolen Shoulders"}
+t[3882]={item=4316,learn=3850,n="Heavy Woolen Pants"}
+t[3884]={item=4318,learn=3852,n="Gloves of Meditation"}
+t[3886]={item=4320,learn=3855,n="Spidersilk Boots"}
+t[3888]={item=4324,learn=3859,n="Azure Silk Vest"}
+t[3889]={item=4326,learn=3861,n="Long Silken Cloak"}
+t[3890]={item=4330,learn=3866,n="Stylish Red Shirt"}
+t[3893]={item=4334,learn=3871,n="Formal White Shirt"}
 t[3911]={learn=3908,n="Apprentice Tailor",skill=197,step=1}
 t[3912]={learn=3909,n="Journeyman Tailor",skill=197,step=2}
 t[3913]={learn=3910,n="Expert Tailor",skill=197,step=3}
-t[3916]={learn=3914,n="Brown Linen Pants"}
-t[3917]={learn=3915,n="Brown Linen Shirt"}
-t[3984]={learn=3922,n="Handful of Copper Bolts"}
-t[3985]={learn=3923,n="Rough Copper Bomb"}
-t[3986]={learn=3924,n="Copper Tube"}
-t[3987]={learn=3925,n="Rough Boomstick"}
-t[3988]={learn=3977,n="Crude Scope"}
-t[3990]={learn=3973,n="Silver Contact"}
-t[3991]={learn=3926,n="Copper Modulator"}
-t[3992]={learn=3929,n="Coarse Blasting Powder"}
-t[3993]={learn=3930,n="Crafted Heavy Shot"}
-t[3994]={learn=3931,n="Coarse Dynamite"}
-t[3995]={learn=3932,n="Target Dummy"}
-t[3997]={learn=3934,n="Flying Tiger Goggles"}
-t[3998]={learn=3936,n="Deadly Blunderbuss"}
-t[3999]={learn=3937,n="Large Copper Bomb"}
-t[4000]={learn=3938,n="Bronze Tube"}
-t[4001]={learn=3978,n="Standard Scope"}
-t[4003]={learn=3941,n="Small Bronze Bomb"}
-t[4005]={learn=3942,n="Whirring Bronze Gizmo"}
-t[4006]={learn=3945,n="Heavy Blasting Powder"}
-t[4007]={learn=3946,n="Heavy Dynamite"}
-t[4008]={learn=3947,n="Crafted Solid Shot"}
-t[4009]={learn=3949,n="Silver-plated Shotgun"}
-t[4010]={learn=3950,n="Big Bronze Bomb"}
-t[4012]={learn=3953,n="Bronze Framework"}
-t[4013]={learn=3955,n="Explosive Sheep"}
-t[4014]={learn=3956,n="Green Tinted Goggles"}
-t[4016]={learn=3958,n="Iron Strut"}
-t[4017]={learn=3961,n="Gyrochronatom"}
-t[4018]={learn=3962,n="Iron Grenade"}
-t[4019]={learn=3963,n="Compact Harvest Reaper Kit"}
-t[4020]={learn=3964,n="BKP \"Impact\" Shot"}
-t[4022]={learn=3965,n="Advanced Target Dummy"}
-t[4023]={learn=3967,n="Big Iron Bomb"}
+t[3916]={item=4343,learn=3914,n="Brown Linen Pants"}
+t[3917]={item=4344,learn=3915,n="Brown Linen Shirt"}
+t[3984]={item=4359,learn=3922,n="Handful of Copper Bolts"}
+t[3985]={item=4360,learn=3923,n="Rough Copper Bomb"}
+t[3986]={item=4361,learn=3924,n="Copper Tube"}
+t[3987]={item=4362,learn=3925,n="Rough Boomstick"}
+t[3988]={item=4405,learn=3977,n="Crude Scope"}
+t[3990]={item=4404,learn=3973,n="Silver Contact"}
+t[3991]={item=4363,learn=3926,n="Copper Modulator"}
+t[3992]={item=4364,learn=3929,n="Coarse Blasting Powder"}
+t[3993]={item=8068,learn=3930,n="Crafted Heavy Shot"}
+t[3994]={item=4365,learn=3931,n="Coarse Dynamite"}
+t[3995]={item=4366,learn=3932,n="Target Dummy"}
+t[3997]={item=4368,learn=3934,n="Flying Tiger Goggles"}
+t[3998]={item=4369,learn=3936,n="Deadly Blunderbuss"}
+t[3999]={item=4370,learn=3937,n="Large Copper Bomb"}
+t[4000]={item=4371,learn=3938,n="Bronze Tube"}
+t[4001]={item=4406,learn=3978,n="Standard Scope"}
+t[4003]={item=4374,learn=3941,n="Small Bronze Bomb"}
+t[4005]={item=4375,learn=3942,n="Whirring Bronze Gizmo"}
+t[4006]={item=4377,learn=3945,n="Heavy Blasting Powder"}
+t[4007]={item=4378,learn=3946,n="Heavy Dynamite"}
+t[4008]={item=8069,learn=3947,n="Crafted Solid Shot"}
+t[4009]={item=4379,learn=3949,n="Silver-plated Shotgun"}
+t[4010]={item=4380,learn=3950,n="Big Bronze Bomb"}
+t[4012]={item=4382,learn=3953,n="Bronze Framework"}
+t[4013]={item=4384,learn=3955,n="Explosive Sheep"}
+t[4014]={item=4385,learn=3956,n="Green Tinted Goggles"}
+t[4016]={item=4387,learn=3958,n="Iron Strut"}
+t[4017]={item=4389,learn=3961,n="Gyrochronatom"}
+t[4018]={item=4390,learn=3962,n="Iron Grenade"}
+t[4019]={item=4391,learn=3963,n="Compact Harvest Reaper Kit"}
+t[4020]={item=3034,learn=3964,n="BKP \"Impact\" Shot"}
+t[4022]={item=4392,learn=3965,n="Advanced Target Dummy"}
+t[4023]={item=4394,learn=3967,n="Big Iron Bomb"}
 t[4039]={learn=4036,n="Apprentice Engineer",skill=202,step=1}
 t[4040]={learn=4037,n="Journeyman Engineer",skill=202,step=2}
 t[4041]={learn=4038,n="Expert Engineer",skill=202,step=3}
-t[4095]={learn=4094,n="Barbecued Buzzard Wing"}
+t[4095]={item=4457,learn=4094,n="Barbecued Buzzard Wing"}
 t[4990]={learn=4987,n="Cleanse"}
 t[5117]={learn=5116,n="Concussive Shot"}
 t[5131]={learn=5118,n="Aspect of the Cheetah"}
@@ -4031,9 +4086,9 @@ t[5387]={learn=2645,n="Ghost Wolf"}
 t[5486]={learn=5484,n="Howl of Terror"}
 t[5499]={learn=1953,n="Blink"}
 t[5501]={learn=5500,n="Sense Demons"}
-t[5507]={learn=5504,n="Conjure Water"}
-t[5565]={learn=5505,n="Conjure Water"}
-t[5566]={learn=5506,n="Conjure Water"}
+t[5507]={item=5350,learn=5504,n="Conjure Water"}
+t[5565]={item=2288,learn=5505,n="Conjure Water"}
+t[5566]={item=2136,learn=5506,n="Conjure Water"}
 t[5572]={learn=498,n="Divine Protection"}
 t[5574]={learn=5573,n="Divine Protection"}
 t[5584]={learn=853,n="Hammer of Justice"}
@@ -4052,7 +4107,7 @@ t[5709]={learn=1949,n="Hellfire"}
 t[5731]={learn=5730,n="Stoneclaw Totem"}
 t[5736]={learn=1714,n="Curse of Tongues"}
 t[5741]={learn=5740,n="Rain of Fire"}
-t[5768]={learn=5763,n="Mind-numbing Poison"}
+t[5768]={item=5237,learn=5763,n="Mind-numbing Poison"}
 t[5783]={learn=5782,n="Fear"}
 t[5949]={learn=4734,n="Toughen Hide"}
 t[5950]={learn=4735,n="Vital Wound"}
@@ -4072,8 +4127,8 @@ t[6082]={learn=6077,n="Renew"}
 t[6083]={learn=6078,n="Renew"}
 t[6116]={learn=168,n="Frost Armor"}
 t[6121]={learn=6117,n="Mage Armor"}
-t[6128]={learn=6127,n="Conjure Water"}
-t[6130]={learn=6129,n="Conjure Food"}
+t[6128]={item=3772,learn=6127,n="Conjure Water"}
+t[6130]={item=1487,learn=6129,n="Conjure Food"}
 t[6132]={learn=6131,n="Frost Nova"}
 t[6142]={learn=6141,n="Blizzard"}
 t[6144]={learn=6143,n="Frost Ward"}
@@ -4148,19 +4203,19 @@ t[6454]={learn=6450,n="Pet Resistance"}
 t[6455]={learn=6451,n="Pet Resistance"}
 t[6456]={learn=6452,n="Pet Resistance"}
 t[6457]={learn=6453,n="Pet Resistance"}
-t[6459]={learn=6458,n="Ornate Spyglass"}
+t[6459]={item=5507,learn=6458,n="Ornate Spyglass"}
 t[6460]={learn=6463,n="Lockpicking",skill=242,step=3}
 t[6480]={learn=1804,n="Pick Lock"}
-t[6485]={learn=2362,n="Create Spellstone"}
+t[6485]={item=5522,learn=2362,n="Create Spellstone"}
 t[6492]={learn=1706,n="Levitate"}
 t[6493]={learn=130,n="Slow Fall"}
 t[6496]={learn=6495,n="Sentry Totem"}
-t[6502]={learn=6499,n="Boiled Clams"}
-t[6503]={learn=6500,n="Goblin Deviled Clams"}
+t[6502]={item=5525,learn=6499,n="Boiled Clams"}
+t[6503]={item=5527,learn=6500,n="Goblin Deviled Clams"}
 t[6505]={learn=2094,n="Blind"}
-t[6511]={learn=6510,n="Blinding Powder"}
-t[6520]={learn=6517,n="Pearl-handled Dagger"}
-t[6522]={learn=6521,n="Pearl-clasped Cloak"}
+t[6511]={item=5530,learn=6510,n="Blinding Powder"}
+t[6520]={item=5540,learn=6517,n="Pearl-handled Dagger"}
+t[6522]={item=5542,learn=6521,n="Pearl-clasped Cloak"}
 t[6543]={learn=11549,n="Battle Shout"}
 t[6549]={learn=6546,n="Rend"}
 t[6550]={learn=6547,n="Rend"}
@@ -4170,10 +4225,10 @@ t[6556]={learn=6554,n="Pummel"}
 t[6573]={learn=6572,n="Revenge"}
 t[6575]={learn=6574,n="Revenge"}
 t[6579]={learn=6577,n="Intimidating Growl"}
-t[6662]={learn=6661,n="Barbaric Harness"}
+t[6662]={item=5739,learn=6661,n="Barbaric Harness"}
 t[6667]={learn=6666,n="Survival Instinct"}
 t[6674]={learn=6673,n="Battle Shout"}
-t[6691]={learn=6690,n="Lesser Wizard's Robe"}
+t[6691]={item=5766,learn=6690,n="Lesser Wizard's Robe"}
 t[6734]={learn=1966,n="Feint"}
 t[6735]={learn=408,n="Kidney Shot"}
 t[6736]={learn=1943,n="Rupture"}
@@ -4205,13 +4260,13 @@ t[6941]={learn=6940,n="Blessing of Sacrifice"}
 t[6999]={learn=14288,n="Multi-Shot"}
 t[7109]={learn=750,n="Plate Mail"}
 t[7130]={learn=7128,n="Inner Fire"}
-t[7146]={learn=7135,n="Dark Leather Pants"}
-t[7148]={learn=7147,n="Guardian Pants"}
-t[7152]={learn=7151,n="Barbaric Shoulders"}
-t[7157]={learn=7156,n="Guardian Gloves"}
-t[7180]={learn=7179,n="Elixir of Water Breathing"}
-t[7182]={learn=7181,n="Greater Healing Potion"}
-t[7225]={learn=7223,n="Golden Scale Bracers"}
+t[7146]={item=5961,learn=7135,n="Dark Leather Pants"}
+t[7148]={item=5962,learn=7147,n="Guardian Pants"}
+t[7152]={item=5964,learn=7151,n="Barbaric Shoulders"}
+t[7157]={item=5966,learn=7156,n="Guardian Gloves"}
+t[7180]={item=5996,learn=7179,n="Elixir of Water Breathing"}
+t[7182]={item=1710,learn=7181,n="Greater Healing Potion"}
+t[7225]={item=6040,learn=7223,n="Golden Scale Bracers"}
 t[7296]={learn=7294,n="Retribution Aura"}
 t[7323]={learn=7322,n="Frostbolt"}
 t[7374]={learn=7372,n="Hamstring"}
@@ -4223,18 +4278,18 @@ t[7385]={learn=7384,n="Overpower"}
 t[7401]={learn=7400,n="Mocking Blow"}
 t[7403]={learn=7402,n="Mocking Blow"}
 t[7406]={learn=7405,n="Sunder Armor"}
-t[7409]={learn=7408,n="Heavy Copper Maul"}
+t[7409]={item=6214,learn=7408,n="Heavy Copper Maul"}
 t[7414]={learn=7411,n="Apprentice Enchanting",skill=333,step=1}
 t[7415]={learn=7412,n="Journeyman Enchanting",skill=333,step=2}
 t[7416]={learn=7413,n="Expert Enchanting",skill=333,step=3}
 t[7422]={learn=7420,n="Enchant Chest - Minor Health"}
 t[7429]={learn=7428,n="Enchant Bracer - Minor Deflection"}
-t[7431]={learn=7430,n="Arclight Spanner"}
+t[7431]={item=6219,learn=7430,n="Arclight Spanner"}
 t[7441]={learn=7454,n="Enchant Cloak - Minor Resistance"}
 t[7459]={learn=7457,n="Enchant Bracer - Minor Stamina"}
 t[7461]={learn=7771,n="Enchant Cloak - Minor Protection"}
-t[7626]={learn=7623,n="Brown Linen Robe"}
-t[7627]={learn=7624,n="White Linen Robe"}
+t[7626]={item=6238,learn=7623,n="Brown Linen Robe"}
+t[7627]={item=6241,learn=7624,n="White Linen Robe"}
 t[7642]={learn=7641,n="Shadow Bolt"}
 t[7647]={learn=7646,n="Curse of Weakness"}
 t[7649]={learn=7648,n="Corruption"}
@@ -4253,18 +4308,18 @@ t[7746]={learn=7745,n="Enchant 2H Weapon - Minor Impact"}
 t[7749]={learn=7748,n="Enchant Chest - Lesser Health"}
 t[7789]={learn=7788,n="Enchant Weapon - Minor Striking"}
 t[7796]={learn=7779,n="Enchant Bracer - Minor Agility"}
-t[7797]={learn=7795,n="Runed Silver Rod"}
-t[7819]={learn=7817,n="Rough Bronze Boots"}
-t[7820]={learn=7818,n="Silver Rod"}
-t[7838]={learn=7836,n="Blackmouth Oil"}
-t[7839]={learn=7837,n="Fire Oil"}
-t[7842]={learn=7841,n="Swim Speed Potion"}
-t[7846]={learn=7845,n="Elixir of Firepower"}
+t[7797]={item=6339,learn=7795,n="Runed Silver Rod"}
+t[7819]={item=6350,learn=7817,n="Rough Bronze Boots"}
+t[7820]={item=6338,learn=7818,n="Silver Rod"}
+t[7838]={item=6370,learn=7836,n="Blackmouth Oil"}
+t[7839]={item=6371,learn=7837,n="Fire Oil"}
+t[7842]={item=6372,learn=7841,n="Swim Speed Potion"}
+t[7846]={item=6373,learn=7845,n="Elixir of Firepower"}
 t[7858]={learn=7857,n="Enchant Chest - Health"}
 t[7862]={learn=7861,n="Enchant Cloak - Lesser Fire Resistance"}
 t[7889]={learn=7887,n="Overpower"}
-t[7930]={learn=7928,n="Silk Bandage"}
-t[7936]={learn=7934,n="Anti-Venom"}
+t[7930]={item=6450,learn=7928,n="Silk Bandage"}
+t[7936]={item=6452,learn=7934,n="Anti-Venom"}
 t[8006]={learn=8005,n="Healing Wave"}
 t[8007]={learn=8004,n="Lesser Healing Wave"}
 t[8009]={learn=8008,n="Lesser Healing Wave"}
@@ -4321,7 +4376,7 @@ t[8237]={learn=8235,n="Windfury Weapon"}
 t[8252]={learn=8249,n="Flametongue Totem"}
 t[8290]={learn=8288,n="Drain Soul"}
 t[8291]={learn=8289,n="Drain Soul"}
-t[8336]={learn=8334,n="Practice Lock"}
+t[8336]={item=6712,learn=8334,n="Practice Lock"}
 t[8381]={learn=8380,n="Sunder Armor"}
 t[8403]={learn=8400,n="Fireball"}
 t[8404]={learn=8401,n="Fireball"}
@@ -4349,10 +4404,10 @@ t[8459]={learn=8457,n="Fire Ward"}
 t[8460]={learn=8458,n="Fire Ward"}
 t[8463]={learn=8461,n="Frost Ward"}
 t[8464]={learn=8462,n="Frost Ward"}
-t[8466]={learn=8465,n="Simple Dress"}
-t[8468]={learn=8467,n="White Woolen Dress"}
-t[8490]={learn=8483,n="White Swashbuckler's Shirt"}
-t[8491]={learn=8489,n="Red Swashbuckler's Shirt"}
+t[8466]={item=6786,learn=8465,n="Simple Dress"}
+t[8468]={item=6787,learn=8467,n="White Woolen Dress"}
+t[8490]={item=6795,learn=8483,n="White Swashbuckler's Shirt"}
+t[8491]={item=6796,learn=8489,n="Red Swashbuckler's Shirt"}
 t[8493]={learn=8492,n="Cone of Cold"}
 t[8496]={learn=8494,n="Mana Shield"}
 t[8497]={learn=8495,n="Mana Shield"}
@@ -4377,31 +4432,31 @@ t[8648]={learn=8647,n="Expose Armor"}
 t[8651]={learn=8649,n="Expose Armor"}
 t[8652]={learn=8650,n="Expose Armor"}
 t[8678]={learn=8676,n="Ambush"}
-t[8695]={learn=8694,n="Mind-numbing Poison"}
+t[8695]={item=6951,learn=8694,n="Mind-numbing Poison"}
 t[8697]={learn=8696,n="Sprint"}
-t[8701]={learn=8687,n="Instant Poison"}
+t[8701]={item=6949,learn=8687,n="Instant Poison"}
 t[8723]={learn=8721,n="Backstab"}
 t[8727]={learn=8724,n="Ambush"}
 t[8728]={learn=8725,n="Ambush"}
 t[8738]={learn=8737,n="Mail"}
-t[8759]={learn=8758,n="Azure Silk Pants"}
-t[8761]={learn=8760,n="Azure Silk Hood"}
-t[8763]={learn=8762,n="Silk Headband"}
-t[8765]={learn=8764,n="Earthen Vest"}
-t[8767]={learn=8766,n="Azure Silk Belt"}
-t[8769]={learn=8768,n="Iron Buckle"}
-t[8771]={learn=8770,n="Robe of Power"}
-t[8773]={learn=8772,n="Crimson Silk Belt"}
-t[8775]={learn=8774,n="Green Silken Shoulders"}
-t[8777]={learn=8776,n="Linen Belt"}
-t[8801]={learn=8799,n="Crimson Silk Pantaloons"}
-t[8805]={learn=8804,n="Crimson Silk Gloves"}
-t[8807]={learn=8791,n="Crimson Silk Vest"}
-t[8810]={learn=8691,n="Instant Poison"}
+t[8759]={item=7046,learn=8758,n="Azure Silk Pants"}
+t[8761]={item=7048,learn=8760,n="Azure Silk Hood"}
+t[8763]={item=7050,learn=8762,n="Silk Headband"}
+t[8765]={item=7051,learn=8764,n="Earthen Vest"}
+t[8767]={item=7052,learn=8766,n="Azure Silk Belt"}
+t[8769]={item=7071,learn=8768,n="Iron Buckle"}
+t[8771]={item=7054,learn=8770,n="Robe of Power"}
+t[8773]={item=7055,learn=8772,n="Crimson Silk Belt"}
+t[8775]={item=7057,learn=8774,n="Green Silken Shoulders"}
+t[8777]={item=7026,learn=8776,n="Linen Belt"}
+t[8801]={item=7062,learn=8799,n="Crimson Silk Pantaloons"}
+t[8805]={item=7064,learn=8804,n="Crimson Silk Gloves"}
+t[8807]={item=7058,learn=8791,n="Crimson Silk Vest"}
+t[8810]={item=6950,learn=8691,n="Instant Poison"}
 t[8821]={learn=8820,n="Slam"}
 t[8837]={learn=8835,n="Grace of Air Totem"}
-t[8881]={learn=8880,n="Copper Dagger"}
-t[8896]={learn=8895,n="Schematic: Goblin Rocket Boots"}
+t[8881]={item=7166,learn=8880,n="Copper Dagger"}
+t[8896]={item=7189,learn=8895,n="Schematic: Goblin Rocket Boots"}
 t[8904]={learn=8903,n="Healing Touch"}
 t[8906]={learn=8905,n="Wrath"}
 t[8908]={learn=8907,n="Mark of the Wild"}
@@ -4430,19 +4485,19 @@ t[8993]={learn=8992,n="Shred"}
 t[8999]={learn=8998,n="Cower"}
 t[9001]={learn=9000,n="Cower"}
 t[9006]={learn=9005,n="Pounce"}
-t[9061]={learn=9060,n="Light Leather Quiver"}
-t[9063]={learn=9062,n="Small Leather Ammo Pouch"}
-t[9066]={learn=9065,n="Light Leather Bracers"}
-t[9069]={learn=9068,n="Light Leather Pants"}
-t[9075]={learn=9074,n="Nimble Leather Gloves"}
-t[9150]={learn=9145,n="Fletcher's Gloves"}
-t[9209]={learn=9193,n="Heavy Quiver"}
-t[9210]={learn=9194,n="Heavy Leather Ammo Pouch"}
-t[9211]={learn=9196,n="Dusky Leather Armor"}
-t[9212]={learn=9198,n="Frost Leather Cloak"}
-t[9213]={learn=9201,n="Dusky Bracers"}
-t[9214]={learn=9206,n="Dusky Belt"}
-t[9272]={learn=9271,n="Aquadynamic Fish Attractor"}
+t[9061]={item=7278,learn=9060,n="Light Leather Quiver"}
+t[9063]={item=7279,learn=9062,n="Small Leather Ammo Pouch"}
+t[9066]={item=7281,learn=9065,n="Light Leather Bracers"}
+t[9069]={item=7282,learn=9068,n="Light Leather Pants"}
+t[9075]={item=7285,learn=9074,n="Nimble Leather Gloves"}
+t[9150]={item=7348,learn=9145,n="Fletcher's Gloves"}
+t[9209]={item=7371,learn=9193,n="Heavy Quiver"}
+t[9210]={item=7372,learn=9194,n="Heavy Leather Ammo Pouch"}
+t[9211]={item=7374,learn=9196,n="Dusky Leather Armor"}
+t[9212]={item=7377,learn=9198,n="Frost Leather Cloak"}
+t[9213]={item=7378,learn=9201,n="Dusky Bracers"}
+t[9214]={item=7387,learn=9206,n="Dusky Belt"}
+t[9272]={item=6533,learn=9271,n="Aquadynamic Fish Attractor"}
 t[9475]={learn=9472,n="Flash Heal"}
 t[9476]={learn=9473,n="Flash Heal"}
 t[9477]={learn=9474,n="Flash Heal"}
@@ -4501,37 +4556,37 @@ t[9905]={learn=9904,n="Rake"}
 t[9909]={learn=9908,n="Swipe"}
 t[9911]={learn=9912,n="Wrath"}
 t[9914]={learn=9913,n="Prowl"}
-t[9917]={learn=9916,n="Steel Breastplate"}
-t[9922]={learn=9920,n="Solid Grinding Stone"}
-t[9924]={learn=9918,n="Solid Sharpening Stone"}
-t[9925]={learn=9921,n="Solid Weightstone"}
-t[9927]={learn=9926,n="Heavy Mithril Shoulder"}
-t[9929]={learn=9928,n="Heavy Mithril Gauntlet"}
-t[9932]={learn=9931,n="Mithril Scale Pants"}
-t[9936]={learn=9935,n="Steel Plate Helm"}
-t[9955]={learn=9954,n="Truesilver Gauntlets"}
-t[9960]={learn=9959,n="Heavy Mithril Breastplate"}
-t[9962]={learn=9961,n="Mithril Coif"}
-t[9969]={learn=9968,n="Heavy Mithril Boots"}
-t[9978]={learn=9974,n="Truesilver Breastplate"}
-t[9984]={learn=9983,n="Copper Claymore"}
-t[9988]={learn=9985,n="Bronze Warhammer"}
-t[9989]={learn=9986,n="Bronze Greatsword"}
-t[9990]={learn=9987,n="Bronze Battle Axe"}
-t[9994]={learn=9993,n="Heavy Mithril Axe"}
-t[10002]={learn=10001,n="Big Black Mace"}
-t[10004]={learn=10003,n="The Shatterer"}
-t[10008]={learn=10007,n="Phantom Blade"}
-t[10012]={learn=10011,n="Blight"}
-t[10016]={learn=10015,n="Truesilver Champion"}
-t[10055]={learn=10053,n="Conjure Mana Citrine"}
-t[10056]={learn=10054,n="Conjure Mana Ruby"}
-t[10099]={learn=10097,n="Smelt Mithril"}
-t[10100]={learn=10098,n="Smelt Truesilver"}
-t[10141]={learn=10138,n="Conjure Water"}
-t[10142]={learn=10139,n="Conjure Water"}
-t[10146]={learn=10144,n="Conjure Food"}
-t[10147]={learn=10145,n="Conjure Food"}
+t[9917]={item=7963,learn=9916,n="Steel Breastplate"}
+t[9922]={item=7966,learn=9920,n="Solid Grinding Stone"}
+t[9924]={item=7964,learn=9918,n="Solid Sharpening Stone"}
+t[9925]={item=7965,learn=9921,n="Solid Weightstone"}
+t[9927]={item=7918,learn=9926,n="Heavy Mithril Shoulder"}
+t[9929]={item=7919,learn=9928,n="Heavy Mithril Gauntlet"}
+t[9932]={item=7920,learn=9931,n="Mithril Scale Pants"}
+t[9936]={item=7922,learn=9935,n="Steel Plate Helm"}
+t[9955]={item=7938,learn=9954,n="Truesilver Gauntlets"}
+t[9960]={item=7930,learn=9959,n="Heavy Mithril Breastplate"}
+t[9962]={item=7931,learn=9961,n="Mithril Coif"}
+t[9969]={item=7933,learn=9968,n="Heavy Mithril Boots"}
+t[9978]={item=7939,learn=9974,n="Truesilver Breastplate"}
+t[9984]={item=7955,learn=9983,n="Copper Claymore"}
+t[9988]={item=7956,learn=9985,n="Bronze Warhammer"}
+t[9989]={item=7957,learn=9986,n="Bronze Greatsword"}
+t[9990]={item=7958,learn=9987,n="Bronze Battle Axe"}
+t[9994]={item=7941,learn=9993,n="Heavy Mithril Axe"}
+t[10002]={item=7945,learn=10001,n="Big Black Mace"}
+t[10004]={item=7954,learn=10003,n="The Shatterer"}
+t[10008]={item=7961,learn=10007,n="Phantom Blade"}
+t[10012]={item=7959,learn=10011,n="Blight"}
+t[10016]={item=7960,learn=10015,n="Truesilver Champion"}
+t[10055]={item=8007,learn=10053,n="Conjure Mana Citrine"}
+t[10056]={item=8008,learn=10054,n="Conjure Mana Ruby"}
+t[10099]={item=3860,learn=10097,n="Smelt Mithril"}
+t[10100]={item=6037,learn=10098,n="Smelt Truesilver"}
+t[10141]={item=8077,learn=10138,n="Conjure Water"}
+t[10142]={item=8078,learn=10139,n="Conjure Water"}
+t[10146]={item=8075,learn=10144,n="Conjure Food"}
+t[10147]={item=8076,learn=10145,n="Conjure Food"}
 t[10152]={learn=10148,n="Fireball"}
 t[10153]={learn=10149,n="Fireball"}
 t[10154]={learn=10150,n="Fireball"}
@@ -4625,22 +4680,22 @@ t[10474]={learn=10472,n="Frost Shock"}
 t[10475]={learn=10473,n="Frost Shock"}
 t[10480]={learn=10478,n="Frost Resistance Totem"}
 t[10481]={learn=10479,n="Frost Resistance Totem"}
-t[10485]={learn=10482,n="Cured Thick Hide"}
+t[10485]={item=8172,learn=10482,n="Cured Thick Hide"}
 t[10488]={learn=10486,n="Windfury Weapon"}
-t[10500]={learn=10499,n="Nightscape Tunic"}
-t[10508]={learn=10507,n="Nightscape Headband"}
+t[10500]={item=8175,learn=10499,n="Nightscape Tunic"}
+t[10508]={item=8176,learn=10507,n="Nightscape Headband"}
 t[10512]={learn=10495,n="Mana Spring Totem"}
-t[10513]={learn=10511,n="Turtle Scale Breastplate"}
+t[10513]={item=8189,learn=10511,n="Turtle Scale Breastplate"}
 t[10514]={learn=10496,n="Mana Spring Totem"}
 t[10515]={learn=10497,n="Mana Spring Totem"}
-t[10519]={learn=10518,n="Turtle Scale Bracers"}
+t[10519]={item=8198,learn=10518,n="Turtle Scale Bracers"}
 t[10528]={learn=10526,n="Flametongue Totem"}
 t[10540]={learn=10537,n="Fire Resistance Totem"}
 t[10541]={learn=10538,n="Fire Resistance Totem"}
-t[10549]={learn=10548,n="Nightscape Pants"}
-t[10553]={learn=10552,n="Turtle Scale Helm"}
-t[10557]={learn=10556,n="Turtle Scale Leggings"}
-t[10559]={learn=10558,n="Nightscape Boots"}
+t[10549]={item=8193,learn=10548,n="Nightscape Pants"}
+t[10553]={item=8191,learn=10552,n="Turtle Scale Helm"}
+t[10557]={item=8185,learn=10556,n="Turtle Scale Leggings"}
+t[10559]={item=8197,learn=10558,n="Nightscape Boots"}
 t[10588]={learn=10585,n="Magma Totem"}
 t[10589]={learn=10586,n="Magma Totem"}
 t[10590]={learn=10587,n="Magma Totem"}
@@ -4649,19 +4704,19 @@ t[10602]={learn=10600,n="Nature Resistance Totem"}
 t[10603]={learn=10601,n="Nature Resistance Totem"}
 t[10615]={learn=10613,n="Windfury Totem"}
 t[10616]={learn=10614,n="Windfury Totem"}
-t[10620]={learn=10619,n="Dragonscale Gauntlets"}
+t[10620]={item=8347,learn=10619,n="Dragonscale Gauntlets"}
 t[10624]={learn=10622,n="Chain Heal"}
 t[10625]={learn=10623,n="Chain Heal"}
 t[10628]={learn=10627,n="Grace of Air Totem"}
-t[10629]={learn=10621,n="Wolfshead Helm"}
-t[10631]={learn=10630,n="Gauntlets of the Sea"}
-t[10633]={learn=10632,n="Helm of Fire"}
-t[10648]={learn=10647,n="Feathered Breastplate"}
-t[10652]={learn=10650,n="Dragonscale Breastplate"}
-t[10655]={learn=10487,n="Thick Armor Kit"}
+t[10629]={item=8345,learn=10621,n="Wolfshead Helm"}
+t[10631]={item=8346,learn=10630,n="Gauntlets of the Sea"}
+t[10633]={item=8348,learn=10632,n="Helm of Fire"}
+t[10648]={item=8349,learn=10647,n="Feathered Breastplate"}
+t[10652]={item=8367,learn=10650,n="Dragonscale Breastplate"}
+t[10655]={item=8173,learn=10487,n="Thick Armor Kit"}
 t[10663]={learn=10662,n="Artisan Leatherworking",skill=165,step=4}
 t[10769]={learn=10768,n="Artisan Skinning",skill=393,step=4}
-t[10843]={learn=10841,n="Heavy Mageweave Bandage"}
+t[10843]={item=8545,learn=10841,n="Heavy Mageweave Bandage"}
 t[10863]={learn=10861,n="Raptor Riding",skill=533,step=1}
 t[10877]={learn=10874,n="Mana Burn"}
 t[10878]={learn=10875,n="Mana Burn"}
@@ -4727,28 +4782,28 @@ t[11304]={learn=11303,n="Feint"}
 t[11316]={learn=11314,n="Fire Nova Totem"}
 t[11317]={learn=11315,n="Fire Nova Totem"}
 t[11318]={learn=11305,n="Sprint"}
-t[11344]={learn=11341,n="Instant Poison"}
-t[11345]={learn=11342,n="Instant Poison"}
-t[11346]={learn=11343,n="Instant Poison"}
-t[11360]={learn=11357,n="Deadly Poison"}
-t[11361]={learn=11358,n="Deadly Poison"}
-t[11401]={learn=11400,n="Mind-numbing Poison"}
+t[11344]={item=8926,learn=11341,n="Instant Poison"}
+t[11345]={item=8927,learn=11342,n="Instant Poison"}
+t[11346]={item=8928,learn=11343,n="Instant Poison"}
+t[11360]={item=8984,learn=11357,n="Deadly Poison"}
+t[11361]={item=8985,learn=11358,n="Deadly Poison"}
+t[11401]={item=9186,learn=11400,n="Mind-numbing Poison"}
 t[11421]={learn=11416,n="Portal: Ironforge"}
 t[11422]={learn=11419,n="Portal: Darnassus"}
 t[11423]={learn=11417,n="Portal: Orgrimmar"}
 t[11424]={learn=11420,n="Portal: Thunder Bluff"}
 t[11425]={learn=11418,n="Portal: Undercity"}
-t[11483]={learn=11449,n="Elixir of Agility"}
-t[11484]={learn=11450,n="Elixir of Greater Defense"}
-t[11486]={learn=11451,n="Oil of Immolation"}
-t[11488]={learn=11448,n="Greater Mana Potion"}
-t[11491]={learn=11457,n="Superior Healing Potion"}
-t[11495]={learn=11460,n="Elixir of Detect Undead"}
-t[11496]={learn=11461,n="Arcane Elixir"}
-t[11497]={learn=11465,n="Elixir of Greater Intellect"}
-t[11498]={learn=11467,n="Elixir of Greater Agility"}
-t[11501]={learn=11478,n="Elixir of Detect Demon"}
-t[11536]={learn=2334,n="Elixir of Minor Fortitude"}
+t[11483]={item=8949,learn=11449,n="Elixir of Agility"}
+t[11484]={item=8951,learn=11450,n="Elixir of Greater Defense"}
+t[11486]={item=8956,learn=11451,n="Oil of Immolation"}
+t[11488]={item=6149,learn=11448,n="Greater Mana Potion"}
+t[11491]={item=3928,learn=11457,n="Superior Healing Potion"}
+t[11495]={item=9154,learn=11460,n="Elixir of Detect Undead"}
+t[11496]={item=9155,learn=11461,n="Arcane Elixir"}
+t[11497]={item=9179,learn=11465,n="Elixir of Greater Intellect"}
+t[11498]={item=9187,learn=11467,n="Elixir of Greater Agility"}
+t[11501]={item=9233,learn=11478,n="Elixir of Detect Demon"}
+t[11536]={item=2458,learn=2334,n="Elixir of Minor Fortitude"}
 t[11552]={learn=11550,n="Battle Shout"}
 t[11553]={learn=11551,n="Battle Shout"}
 t[11557]={learn=11554,n="Demoralizing Shout"}
@@ -4814,70 +4869,70 @@ t[11741]={learn=11739,n="Shadow Ward"}
 t[11742]={learn=11740,n="Shadow Ward"}
 t[11788]={learn=11743,n="Detect Greater Invisibility"}
 t[11994]={learn=11993,n="Artisan Herbalist",skill=182,step=4}
-t[12100]={learn=12048,n="Black Mageweave Vest"}
-t[12101]={learn=12049,n="Black Mageweave Leggings"}
-t[12102]={learn=12050,n="Black Mageweave Robe"}
-t[12103]={learn=12052,n="Shadoweave Pants"}
-t[12104]={learn=12053,n="Black Mageweave Gloves"}
-t[12105]={learn=12055,n="Shadoweave Robe"}
-t[12106]={learn=12061,n="Orange Mageweave Shirt"}
-t[12110]={learn=12065,n="Mageweave Bag"}
-t[12111]={learn=12067,n="Dreamweave Gloves"}
-t[12112]={learn=12069,n="Cindercloth Robe"}
-t[12113]={learn=12070,n="Dreamweave Vest"}
-t[12114]={learn=12071,n="Shadoweave Gloves"}
-t[12115]={learn=12072,n="Black Mageweave Headband"}
-t[12116]={learn=12073,n="Black Mageweave Boots"}
-t[12117]={learn=12074,n="Black Mageweave Shoulders"}
-t[12118]={learn=12044,n="Simple Linen Pants"}
-t[12119]={learn=12045,n="Simple Linen Boots"}
-t[12120]={learn=12046,n="Simple Kilt"}
-t[12121]={learn=12076,n="Shadoweave Shoulders"}
-t[12122]={learn=12077,n="Simple Black Dress"}
-t[12123]={learn=12079,n="Red Mageweave Bag"}
-t[12126]={learn=12082,n="Shadoweave Boots"}
-t[12129]={learn=12088,n="Cindercloth Boots"}
-t[12132]={learn=12092,n="Dreamweave Circlet"}
+t[12100]={item=9998,learn=12048,n="Black Mageweave Vest"}
+t[12101]={item=9999,learn=12049,n="Black Mageweave Leggings"}
+t[12102]={item=10001,learn=12050,n="Black Mageweave Robe"}
+t[12103]={item=10002,learn=12052,n="Shadoweave Pants"}
+t[12104]={item=10003,learn=12053,n="Black Mageweave Gloves"}
+t[12105]={item=10004,learn=12055,n="Shadoweave Robe"}
+t[12106]={item=10056,learn=12061,n="Orange Mageweave Shirt"}
+t[12110]={item=10050,learn=12065,n="Mageweave Bag"}
+t[12111]={item=10019,learn=12067,n="Dreamweave Gloves"}
+t[12112]={item=10042,learn=12069,n="Cindercloth Robe"}
+t[12113]={item=10021,learn=12070,n="Dreamweave Vest"}
+t[12114]={item=10023,learn=12071,n="Shadoweave Gloves"}
+t[12115]={item=10024,learn=12072,n="Black Mageweave Headband"}
+t[12116]={item=10026,learn=12073,n="Black Mageweave Boots"}
+t[12117]={item=10027,learn=12074,n="Black Mageweave Shoulders"}
+t[12118]={item=10045,learn=12044,n="Simple Linen Pants"}
+t[12119]={item=10046,learn=12045,n="Simple Linen Boots"}
+t[12120]={item=10047,learn=12046,n="Simple Kilt"}
+t[12121]={item=10028,learn=12076,n="Shadoweave Shoulders"}
+t[12122]={item=10053,learn=12077,n="Simple Black Dress"}
+t[12123]={item=10051,learn=12079,n="Red Mageweave Bag"}
+t[12126]={item=10031,learn=12082,n="Shadoweave Boots"}
+t[12129]={item=10044,learn=12088,n="Cindercloth Boots"}
+t[12132]={item=10041,learn=12092,n="Dreamweave Circlet"}
 t[12181]={learn=12180,n="Artisan Tailor",skill=197,step=4}
-t[12610]={learn=12609,n="Catseye Elixir"}
-t[12628]={learn=12584,n="Gold Power Core"}
-t[12629]={learn=12585,n="Solid Blasting Powder"}
-t[12630]={learn=12586,n="Solid Dynamite"}
-t[12631]={learn=12590,n="Gyromatic Micro-Adjustor"}
-t[12632]={learn=12589,n="Mithril Tube"}
-t[12633]={learn=12591,n="Unstable Trigger"}
-t[12634]={learn=12594,n="Fire Goggles"}
-t[12635]={learn=12595,n="Mithril Blunderbuss"}
-t[12636]={learn=12596,n="Hi-Impact Mithril Slugs"}
-t[12637]={learn=12599,n="Mithril Casing"}
-t[12638]={learn=12603,n="Mithril Frag Bomb"}
-t[12640]={learn=12618,n="Rose Colored Goggles"}
-t[12641]={learn=12619,n="Hi-Explosive Bomb"}
-t[12643]={learn=12621,n="Mithril Gyro-Shot"}
-t[12644]={learn=12622,n="Green Lens"}
+t[12610]={item=10592,learn=12609,n="Catseye Elixir"}
+t[12628]={item=10558,learn=12584,n="Gold Power Core"}
+t[12629]={item=10505,learn=12585,n="Solid Blasting Powder"}
+t[12630]={item=10507,learn=12586,n="Solid Dynamite"}
+t[12631]={item=10498,learn=12590,n="Gyromatic Micro-Adjustor"}
+t[12632]={item=10559,learn=12589,n="Mithril Tube"}
+t[12633]={item=10560,learn=12591,n="Unstable Trigger"}
+t[12634]={item=10500,learn=12594,n="Fire Goggles"}
+t[12635]={item=10508,learn=12595,n="Mithril Blunderbuss"}
+t[12636]={item=10512,learn=12596,n="Hi-Impact Mithril Slugs"}
+t[12637]={item=10561,learn=12599,n="Mithril Casing"}
+t[12638]={item=10514,learn=12603,n="Mithril Frag Bomb"}
+t[12640]={item=10503,learn=12618,n="Rose Colored Goggles"}
+t[12641]={item=10562,learn=12619,n="Hi-Explosive Bomb"}
+t[12643]={item=10513,learn=12621,n="Mithril Gyro-Shot"}
+t[12644]={item=10504,learn=12622,n="Green Lens"}
 t[12657]={learn=12656,n="Artisan Engineer",skill=202,step=4}
-t[12767]={learn=12715,n="Goblin Rocket Fuel Recipe"}
-t[12768]={learn=13240,n="Goblin Mortar"}
-t[12769]={learn=12717,n="Goblin Mining Helmet"}
-t[12770]={learn=12718,n="Goblin Construction Helmet"}
-t[12771]={learn=12760,n="Goblin Sapper Charge"}
-t[12776]={learn=8895,n="Goblin Rocket Boots"}
-t[12777]={learn=12755,n="Goblin Bomb Dispenser"}
-t[12778]={learn=12754,n="The Big One"}
-t[12779]={learn=12759,n="Gnomish Death Ray"}
-t[12780]={learn=12758,n="Goblin Rocket Helmet"}
+t[12767]={item=10644,learn=12715,n="Goblin Rocket Fuel Recipe"}
+t[12768]={item=10577,learn=13240,n="Goblin Mortar"}
+t[12769]={item=10542,learn=12717,n="Goblin Mining Helmet"}
+t[12770]={item=10543,learn=12718,n="Goblin Construction Helmet"}
+t[12771]={item=10646,learn=12760,n="Goblin Sapper Charge"}
+t[12776]={item=7189,learn=8895,n="Goblin Rocket Boots"}
+t[12777]={item=10587,learn=12755,n="Goblin Bomb Dispenser"}
+t[12778]={item=10586,learn=12754,n="The Big One"}
+t[12779]={item=10645,learn=12759,n="Gnomish Death Ray"}
+t[12780]={item=10588,learn=12758,n="Goblin Rocket Helmet"}
 t[12827]={learn=12824,n="Polymorph"}
 t[12828]={learn=12825,n="Polymorph"}
 t[12829]={learn=12826,n="Polymorph"}
-t[12909]={learn=12895,n="Inlaid Mithril Cylinder"}
-t[12910]={learn=12897,n="Gnomish Goggles"}
-t[12911]={learn=12899,n="Gnomish Shrink Ray"}
-t[12913]={learn=12902,n="Gnomish Net-o-Matic Projector"}
-t[12914]={learn=12903,n="Gnomish Harm Prevention Belt"}
-t[12916]={learn=12905,n="Gnomish Rocket Boots"}
-t[12917]={learn=12906,n="Gnomish Battle Chicken"}
-t[12918]={learn=12907,n="Gnomish Mind Control Cap"}
-t[12919]={learn=12908,n="Goblin Dragon Gun"}
+t[12909]={item=10713,learn=12895,n="Inlaid Mithril Cylinder"}
+t[12910]={item=10545,learn=12897,n="Gnomish Goggles"}
+t[12911]={item=10716,learn=12899,n="Gnomish Shrink Ray"}
+t[12913]={item=10720,learn=12902,n="Gnomish Net-o-Matic Projector"}
+t[12914]={item=10721,learn=12903,n="Gnomish Harm Prevention Belt"}
+t[12916]={item=10724,learn=12905,n="Gnomish Rocket Boots"}
+t[12917]={item=10725,learn=12906,n="Gnomish Battle Chicken"}
+t[12918]={item=10726,learn=12907,n="Gnomish Mind Control Cap"}
+t[12919]={item=10727,learn=12908,n="Goblin Dragon Gun"}
 t[13011]={learn=12522,n="Pyroblast"}
 t[13012]={learn=12523,n="Pyroblast"}
 t[13014]={learn=12524,n="Pyroblast"}
@@ -4889,18 +4944,18 @@ t[13024]={learn=13019,n="Blast Wave"}
 t[13025]={learn=13020,n="Blast Wave"}
 t[13026]={learn=13021,n="Blast Wave"}
 t[13027]={learn=17348,n="Hemorrhage"}
-t[13029]={learn=13028,n="Goldthorn Tea"}
-t[13030]={learn=3451,n="Mighty Troll's Blood Potion"}
+t[13029]={item=10841,learn=13028,n="Goldthorn Tea"}
+t[13030]={item=3826,learn=3451,n="Mighty Troll's Blood Potion"}
 t[13037]={learn=13031,n="Ice Barrier"}
 t[13038]={learn=13032,n="Ice Barrier"}
 t[13039]={learn=13033,n="Ice Barrier"}
 t[13160]={learn=13159,n="Aspect of the Pack"}
 t[13162]={learn=13161,n="Aspect of the Beast"}
 t[13164]={learn=13163,n="Aspect of the Monkey"}
-t[13221]={learn=13220,n="Wound Poison"}
-t[13231]={learn=13228,n="Wound Poison"}
-t[13232]={learn=13229,n="Wound Poison"}
-t[13233]={learn=13230,n="Wound Poison"}
+t[13221]={item=10918,learn=13220,n="Wound Poison"}
+t[13231]={item=10920,learn=13228,n="Wound Poison"}
+t[13232]={item=10921,learn=13229,n="Wound Poison"}
+t[13233]={item=10922,learn=13230,n="Wound Poison"}
 t[13373]={learn=7426,n="Enchant Chest - Minor Absorption"}
 t[13391]={learn=7863,n="Enchant Boots - Minor Stamina"}
 t[13392]={learn=13378,n="Enchant Shield - Minor Stamina"}
@@ -4923,7 +4978,7 @@ t[13562]={learn=13555,n="Serpent Sting"}
 t[13609]={learn=13607,n="Enchant Chest - Mana"}
 t[13623]={learn=13622,n="Enchant Bracer - Lesser Intellect"}
 t[13627]={learn=13626,n="Enchant Chest - Minor Stats"}
-t[13629]={learn=13628,n="Runed Golden Rod"}
+t[13629]={item=11130,learn=13628,n="Runed Golden Rod"}
 t[13634]={learn=13631,n="Enchant Shield - Lesser Stamina"}
 t[13636]={learn=13635,n="Enchant Cloak - Defense"}
 t[13638]={learn=13637,n="Enchant Boots - Lesser Agility"}
@@ -4938,7 +4993,7 @@ t[13666]={learn=13663,n="Enchant Chest - Greater Mana"}
 t[13694]={learn=13693,n="Enchant Weapon - Striking"}
 t[13696]={learn=13695,n="Enchant 2H Weapon - Impact"}
 t[13701]={learn=13700,n="Enchant Chest - Lesser Stats"}
-t[13703]={learn=13702,n="Runed Truesilver Rod"}
+t[13703]={item=11145,learn=13702,n="Runed Truesilver Rod"}
 t[13749]={learn=13746,n="Enchant Cloak - Greater Defense"}
 t[13798]={learn=13794,n="Enchant Cloak - Resistance"}
 t[13799]={learn=13795,n="Immolation Trap"}
@@ -5003,21 +5058,21 @@ t[14375]={learn=14319,n="Aspect of the Hawk"}
 t[14376]={learn=14320,n="Aspect of the Hawk"}
 t[14377]={learn=14321,n="Aspect of the Hawk"}
 t[14378]={learn=14322,n="Aspect of the Hawk"}
-t[14381]={learn=14379,n="Golden Rod"}
-t[14382]={learn=14380,n="Truesilver Rod"}
+t[14381]={item=11128,learn=14379,n="Golden Rod"}
+t[14382]={item=11144,learn=14380,n="Truesilver Rod"}
 t[14431]={learn=14323,n="Hunter's Mark"}
 t[14432]={learn=14324,n="Hunter's Mark"}
 t[14434]={learn=14325,n="Hunter's Mark"}
 t[14445]={learn=14326,n="Scare Beast"}
 t[14446]={learn=14327,n="Scare Beast"}
-t[14805]={learn=14293,n="Lesser Magic Wand"}
-t[14808]={learn=14807,n="Greater Magic Wand"}
-t[14811]={learn=14809,n="Lesser Mystic Wand"}
-t[14812]={learn=14810,n="Greater Mystic Wand"}
+t[14805]={item=11287,learn=14293,n="Lesser Magic Wand"}
+t[14808]={item=11288,learn=14807,n="Greater Magic Wand"}
+t[14811]={item=11289,learn=14809,n="Lesser Mystic Wand"}
+t[14812]={item=11290,learn=14810,n="Greater Mystic Wand"}
 t[14820]={learn=14819,n="Divine Spirit"}
 t[14922]={learn=14916,n="Growl"}
-t[14931]={learn=14930,n="Quickdraw Quiver"}
-t[14933]={learn=14932,n="Thick Leather Ammo Pouch"}
+t[14931]={item=8217,learn=14930,n="Quickdraw Quiver"}
+t[14933]={item=8218,learn=14932,n="Thick Leather Ammo Pouch"}
 t[15113]={learn=15107,n="Windwall Totem"}
 t[15115]={learn=15111,n="Windwall Totem"}
 t[15116]={learn=15112,n="Windwall Totem"}
@@ -5028,7 +5083,7 @@ t[15150]={learn=14926,n="Growl"}
 t[15151]={learn=14927,n="Growl"}
 t[15209]={learn=15207,n="Lightning Bolt"}
 t[15210]={learn=15208,n="Lightning Bolt"}
-t[15256]={learn=15255,n="Mechanical Repair Kit"}
+t[15256]={item=11590,learn=15255,n="Mechanical Repair Kit"}
 t[15434]={learn=15431,n="Holy Nova"}
 t[15452]={learn=15262,n="Holy Fire"}
 t[15454]={learn=15263,n="Holy Fire"}
@@ -5040,8 +5095,8 @@ t[15637]={learn=15629,n="Distracting Shot"}
 t[15638]={learn=15630,n="Distracting Shot"}
 t[15639]={learn=15631,n="Distracting Shot"}
 t[15640]={learn=15632,n="Distracting Shot"}
-t[15834]={learn=15833,n="Dreamless Sleep Potion"}
-t[15974]={learn=15972,n="Glinting Steel Dagger"}
+t[15834]={item=12190,learn=15833,n="Dreamless Sleep Potion"}
+t[15974]={item=12259,learn=15972,n="Glinting Steel Dagger"}
 t[15983]={learn=202,n="Two-Handed Swords"}
 t[15984]={learn=196,n="One-Handed Axes"}
 t[15985]={learn=197,n="Two-Handed Axes"}
@@ -5055,7 +5110,7 @@ t[15994]={learn=264,n="Bows"}
 t[15995]={learn=5011,n="Crossbows"}
 t[15996]={learn=266,n="Guns"}
 t[15997]={learn=2567,n="Thrown"}
-t[16154]={learn=16153,n="Smelt Thorium"}
+t[16154]={item=12359,learn=16153,n="Smelt Thorium"}
 t[16317]={learn=16315,n="Rockbiter Weapon"}
 t[16318]={learn=16316,n="Rockbiter Weapon"}
 t[16347]={learn=16341,n="Flametongue Weapon"}
@@ -5064,12 +5119,12 @@ t[16357]={learn=16355,n="Frostbrand Weapon"}
 t[16358]={learn=16356,n="Frostbrand Weapon"}
 t[16363]={learn=16362,n="Windfury Weapon"}
 t[16394]={learn=16387,n="Flametongue Totem"}
-t[16668]={learn=16639,n="Dense Grinding Stone"}
-t[16669]={learn=16641,n="Dense Sharpening Stone"}
-t[16670]={learn=16640,n="Dense Weightstone"}
+t[16668]={item=12644,learn=16639,n="Dense Grinding Stone"}
+t[16669]={item=12404,learn=16641,n="Dense Sharpening Stone"}
+t[16670]={item=12643,learn=16640,n="Dense Weightstone"}
 t[16915]={learn=17401,n="Hurricane"}
-t[17182]={learn=17181,n="Enchanted Leather"}
-t[17184]={learn=17180,n="Enchanted Thorium"}
+t[17182]={item=12810,learn=17181,n="Enchanted Leather"}
+t[17184]={item=12655,learn=17180,n="Enchanted Thorium"}
 t[17316]={learn=17312,n="Mind Flay"}
 t[17317]={learn=17313,n="Mind Flay"}
 t[17318]={learn=17314,n="Mind Flay"}
@@ -5084,9 +5139,9 @@ t[17395]={learn=17389,n="zzOLDFaerie Fire (Bear)"}
 t[17396]={learn=17391,n="Faerie Fire (Feral)"}
 t[17397]={learn=17392,n="Faerie Fire (Feral)"}
 t[17406]={learn=17402,n="Hurricane"}
-t[17581]={learn=17551,n="Stonescale Oil"}
-t[17732]={learn=17727,n="Create Spellstone (Greater)"}
-t[17733]={learn=17728,n="Create Spellstone (Major)"}
+t[17581]={item=13423,learn=17551,n="Stonescale Oil"}
+t[17732]={item=13602,learn=17727,n="Create Spellstone (Greater)"}
+t[17733]={item=13603,learn=17728,n="Create Spellstone (Major)"}
 t[17865]={learn=17862,n="Curse of Shadow"}
 t[17938]={learn=17937,n="Curse of Shadow"}
 t[18154]={learn=17919,n="Searing Pain"}
@@ -5098,14 +5153,14 @@ t[18160]={learn=17924,n="Soul Fire"}
 t[18161]={learn=17925,n="Death Coil"}
 t[18162]={learn=17926,n="Death Coil"}
 t[18169]={learn=17928,n="Howl of Terror"}
-t[18170]={learn=17952,n="Create Firestone (Greater)"}
-t[18171]={learn=17953,n="Create Firestone (Major)"}
+t[18170]={item=13700,learn=17952,n="Create Firestone (Greater)"}
+t[18171]={item=13701,learn=17953,n="Create Firestone (Major)"}
 t[18249]={learn=18248,n="Artisan Fishing",skill=356,step=4}
-t[18470]={learn=18401,n="Bolt of Runecloth"}
-t[18471]={learn=18402,n="Runecloth Belt"}
+t[18470]={item=14048,learn=18401,n="Bolt of Runecloth"}
+t[18471]={item=13856,learn=18402,n="Runecloth Belt"}
 t[18556]={learn=18499,n="Berserker Rage"}
-t[18631]={learn=18629,n="Runecloth Bandage"}
-t[18632]={learn=18630,n="Heavy Runecloth Bandage"}
+t[18631]={item=14529,learn=18629,n="Runecloth Bandage"}
+t[18632]={item=14530,learn=18630,n="Heavy Runecloth Bandage"}
 t[18648]={learn=18647,n="Banish"}
 t[18659]={learn=18657,n="Hibernate"}
 t[18660]={learn=18658,n="Hibernate"}
@@ -5125,8 +5180,8 @@ t[18934]={learn=18931,n="Conflagrate"}
 t[18935]={learn=18932,n="Conflagrate"}
 t[18939]={learn=18937,n="Dark Pact"}
 t[18940]={learn=18938,n="Dark Pact"}
-t[19147]={learn=19047,n="Cured Rugged Hide"}
-t[19148]={learn=19058,n="Rugged Armor Kit"}
+t[19147]={item=15407,learn=19047,n="Cured Rugged Hide"}
+t[19148]={item=15564,learn=19058,n="Rugged Armor Kit"}
 t[19313]={learn=19276,n="Devouring Plague"}
 t[19314]={learn=19277,n="Devouring Plague"}
 t[19315]={learn=19278,n="Devouring Plague"}
@@ -5167,11 +5222,11 @@ t[19358]={learn=19289,n="Elune's Grace"}
 t[19359]={learn=19291,n="Elune's Grace"}
 t[19360]={learn=19292,n="Elune's Grace"}
 t[19361]={learn=19293,n="Elune's Grace"}
-t[19568]={learn=19567,n="Salt Shaker"}
-t[19670]={learn=19666,n="Silver Skeleton Key"}
-t[19671]={learn=19667,n="Golden Skeleton Key"}
-t[19672]={learn=19668,n="Truesilver Skeleton Key"}
-t[19673]={learn=19669,n="Arcanite Skeleton Key"}
+t[19568]={item=15846,learn=19567,n="Salt Shaker"}
+t[19670]={item=15869,learn=19666,n="Silver Skeleton Key"}
+t[19671]={item=15870,learn=19667,n="Golden Skeleton Key"}
+t[19672]={item=15871,learn=19668,n="Truesilver Skeleton Key"}
+t[19673]={item=15872,learn=19669,n="Arcanite Skeleton Key"}
 t[19741]={learn=19740,n="Blessing of Might"}
 t[19743]={learn=19742,n="Blessing of Wisdom"}
 t[19747]={learn=19746,n="Concentration Aura"}
@@ -5182,9 +5237,9 @@ t[19840]={learn=19835,n="Blessing of Might"}
 t[19841]={learn=19836,n="Blessing of Might"}
 t[19842]={learn=19837,n="Blessing of Might"}
 t[19843]={learn=19838,n="Blessing of Might"}
-t[19844]={learn=19788,n="Dense Blasting Powder"}
-t[19845]={learn=19790,n="Schematic: Thorium Grenade"}
-t[19846]={learn=19791,n="Schematic: Thorium Widget"}
+t[19844]={item=15992,learn=19788,n="Dense Blasting Powder"}
+t[19845]={item=15993,learn=19790,n="Schematic: Thorium Grenade"}
+t[19846]={item=15994,learn=19791,n="Schematic: Thorium Widget"}
 t[19855]={learn=19850,n="Blessing of Wisdom"}
 t[19856]={learn=19852,n="Blessing of Wisdom"}
 t[19857]={learn=19853,n="Blessing of Wisdom"}
@@ -5215,7 +5270,7 @@ t[20159]={learn=19885,n="Track Hidden"}
 t[20160]={learn=19883,n="Track Humanoids"}
 t[20161]={learn=19884,n="Track Undead"}
 t[20191]={learn=20190,n="Aspect of the Wild"}
-t[20202]={learn=20201,n="Arcanite Rod"}
+t[20202]={item=16206,learn=20201,n="Arcanite Rod"}
 t[20437]={learn=20287,n="Seal of Righteousness"}
 t[20438]={learn=20288,n="Seal of Righteousness"}
 t[20439]={learn=20289,n="Seal of Righteousness"}
@@ -5248,9 +5303,9 @@ t[20571]={learn=20569,n="Cleave"}
 t[20613]={learn=20608,n="Reincarnation"}
 t[20621]={learn=20616,n="Intercept"}
 t[20622]={learn=20617,n="Intercept"}
-t[20651]={learn=20648,n="Medium Leather"}
-t[20652]={learn=20649,n="Heavy Leather"}
-t[20653]={learn=20650,n="Thick Leather"}
+t[20651]={item=2319,learn=20648,n="Medium Leather"}
+t[20652]={item=4234,learn=20649,n="Heavy Leather"}
+t[20653]={item=4304,learn=20650,n="Thick Leather"}
 t[20703]={learn=20661,n="Execute"}
 t[20704]={learn=20662,n="Execute"}
 t[20722]={learn=20719,n="Feline Grace"}
@@ -5261,10 +5316,10 @@ t[20744]={learn=20739,n="Rebirth"}
 t[20745]={learn=20742,n="Rebirth"}
 t[20749]={learn=20747,n="Rebirth"}
 t[20750]={learn=20748,n="Rebirth"}
-t[20766]={learn=20752,n="Create Soulstone (Lesser)"}
-t[20767]={learn=20755,n="Create Soulstone"}
-t[20768]={learn=20756,n="Create Soulstone (Greater)"}
-t[20769]={learn=20757,n="Create Soulstone (Major)"}
+t[20766]={item=16892,learn=20752,n="Create Soulstone (Lesser)"}
+t[20767]={item=16893,learn=20755,n="Create Soulstone"}
+t[20768]={item=16895,learn=20756,n="Create Soulstone (Greater)"}
+t[20769]={item=16896,learn=20757,n="Create Soulstone (Major)"}
 t[20771]={learn=20770,n="Resurrection"}
 t[20774]={learn=20772,n="Redemption"}
 t[20775]={learn=20773,n="Redemption"}
@@ -5301,15 +5356,15 @@ t[20957]={learn=20928,n="Holy Shield"}
 t[20958]={learn=20929,n="Holy Shock"}
 t[20960]={learn=20930,n="Holy Shock"}
 t[21083]={learn=21082,n="Seal of the Crusader"}
-t[21176]={learn=21175,n="Spider Sausage"}
+t[21176]={item=17222,learn=21175,n="Spider Sausage"}
 t[21555]={learn=21551,n="Mortal Strike"}
 t[21557]={learn=21552,n="Mortal Strike"}
 t[21558]={learn=21553,n="Mortal Strike"}
-t[22332]={learn=22331,n="Rugged Leather"}
+t[22332]={item=8170,learn=22331,n="Rugged Leather"}
 t[22569]={learn=22568,n="Ferocious Bite"}
 t[22784]={learn=22782,n="Mage Armor"}
 t[22785]={learn=22783,n="Mage Armor"}
-t[22809]={learn=22808,n="Elixir of Greater Water Breathing"}
+t[22809]={item=18294,learn=22808,n="Elixir of Greater Water Breathing"}
 t[22826]={learn=22812,n="Barkskin"}
 t[22830]={learn=22827,n="Ferocious Bite"}
 t[22831]={learn=22828,n="Ferocious Bite"}
@@ -5317,10 +5372,10 @@ t[22832]={learn=22829,n="Ferocious Bite"}
 t[22894]={learn=22842,n="Frenzied Regeneration"}
 t[22897]={learn=22895,n="Frenzied Regeneration"}
 t[22898]={learn=22896,n="Frenzied Regeneration"}
-t[23088]={learn=23071,n="Schematic: Truesilver Transformer"}
-t[23095]={learn=23070,n="Dense Dynamite"}
-t[23490]={learn=23486,n="Dimension Ripper - Everlook"}
-t[23491]={learn=23489,n="Ultrasafe Transporter: Gadgetzan"}
+t[23088]={item=18631,learn=23071,n="Schematic: Truesilver Transformer"}
+t[23095]={item=18641,learn=23070,n="Dense Dynamite"}
+t[23490]={item=18984,learn=23486,n="Dimension Ripper - Everlook"}
+t[23491]={item=18986,learn=23489,n="Ultrasafe Transporter: Gadgetzan"}
 t[23898]={learn=23892,n="Bloodthirst"}
 t[23899]={learn=23893,n="Bloodthirst"}
 t[23900]={learn=23894,n="Bloodthirst"}
@@ -5370,8 +5425,8 @@ t[24570]={learn=24562,n="Natural Armor"}
 t[24633]={learn=24631,n="Natural Armor"}
 t[24634]={learn=24632,n="Natural Armor"}
 t[24636]={learn=5049,n="Great Stamina"}
-t[24656]={learn=24654,n="Blue Dragonscale Leggings"}
-t[24657]={learn=24655,n="Green Dragonscale Gauntlets"}
+t[24656]={item=20295,learn=24654,n="Blue Dragonscale Leggings"}
+t[24657]={item=20296,learn=24655,n="Green Dragonscale Gauntlets"}
 t[24922]={learn=16914,n="Hurricane"}
 t[24978]={learn=24974,n="Insect Swarm"}
 t[24979]={learn=24975,n="Insect Swarm"}
@@ -11762,106 +11817,108 @@ t[17252]={[1]={40,48,20,12,14,1,1,25},[2]={49,59,40,14,15,2,1,26},[3]={58,70,60,
 end)()
 D.iprice = D.iprice or {}
 ;(function() local t = D.iprice
-t[54]={3,1}
 t[85]={62,12}
 t[117]={25,1}
-t[151]={1,1}
-t[152]={3,1}
 t[159]={25,1}
 t[193]={48,9}
 t[194]={49,9}
 t[195]={36,7}
+t[200]={2270,454}
+t[201]={2278,455}
+t[202]={1714,342}
+t[203]={1147,229}
 t[209]={60,12}
 t[210]={45,9}
+t[236]={2795,559}
+t[237]={2805,561}
+t[238]={2112,422}
 t[239]={1413,282}
+t[285]={3555,711}
+t[286]={3229,645}
+t[287]={2441,488}
+t[414]={125,6}
+t[422]={500,25}
 t[711]={25,5}
 t[714]={32,6}
-t[777]={86,21}
-t[789]={9847,1969}
-t[790]={10101,2020}
-t[791]={35347,7069}
+t[718]={1614,322}
+t[728]={200,50}
+t[765]={40,10}
+t[785]={80,20}
+t[787]={25,1}
+t[792]={207,41}
 t[793]={139,27}
-t[836]={1250,312}
+t[794]={279,55}
+t[795]={280,56}
+t[796]={264,52}
+t[797]={176,35}
+t[798]={354,70}
+t[799]={355,71}
+t[837]={1124,224}
+t[838]={1128,225}
+t[839]={566,113}
+t[840]={853,170}
 t[843]={1077,215}
 t[844]={720,144}
+t[845]={1447,289}
+t[846]={1452,290}
+t[847]={1749,349}
+t[848]={1755,351}
+t[849]={1326,265}
+t[850]={883,176}
 t[851]={2023,404}
 t[852]={1739,347}
 t[853]={2409,481}
 t[854]={3022,604}
-t[894]={650,162}
-t[945]={17,3}
+t[858]={100,25}
+t[922]={12038,2407}
+t[923]={8743,1748}
+t[924]={10972,2194}
+t[925]={7797,1559}
+t[926]={9784,1956}
+t[927]={6953,1390}
+t[928]={9860,1972}
+t[929]={300,75}
 t[954]={200,50}
 t[955]={150,37}
-t[980]={3000,750}
-t[983]={108,21}
-t[989]={300,75}
-t[1149]={3000,750}
+t[1041]={100000,0}
+t[1132]={100000,0}
+t[1133]={100000,0}
+t[1134]={100000,0}
 t[1179]={125,6}
+t[1180]={150,37}
+t[1181]={100,25}
 t[1194]={104,20}
 t[1196]={2214,442}
 t[1197]={2666,533}
 t[1198]={2676,535}
 t[1200]={82,16}
+t[1201]={473,94}
+t[1202]={1839,367}
 t[1205]={500,25}
-t[1213]={437,87}
-t[1214]={4651,930}
-t[1238]={200,50}
-t[1243]={600,150}
-t[1250]={6700,1675}
-t[1263]={395323,79064}
-t[1273]={8282,1656}
-t[1275]={8342,1668}
-t[1287]={3518,703}
-t[1296]={8408,1681}
-t[1297]={10193,2038}
-t[1298]={445,89}
-t[1299]={1953,390}
-t[1302]={1312,262}
-t[1303]={2091,418}
-t[1304]={1398,279}
-t[1310]={3576,715}
-t[1311]={2714,542}
-t[1312]={2178,435}
-t[1313]={2186,437}
-t[1314]={1814,362}
-t[1315]={52000,13000}
-t[1318]={15332,3066}
-t[1319]={1850,462}
-t[1321]={210,52}
-t[1322]={275,68}
-t[1323]={4,1}
-t[1326]={40,10}
-t[1328]={2200,550}
-t[1339]={200,50}
-t[1341]={40,10}
-t[1350]={685,171}
-t[1351]={3843,768}
-t[1440]={6151,1230}
-t[1448]={2027,405}
-t[1450]={40,10}
-t[1454]={19689,3937}
-t[1457]={9251,1850}
-t[1459]={11902,2380}
-t[1460]={8842,1768}
-t[1461]={16936,3387}
-t[1462]={5225,1306}
-t[1464]={285,71}
-t[1465]={49124,9824}
-t[1469]={5900,1180}
+t[1262]={445,111}
+t[1477]={350,87}
+t[1478]={250,62}
 t[1645]={2000,100}
-t[1678]={22907,4581}
-t[1684]={11105,2221}
-t[1685]={25000,6250}
-t[1686]={2935,733}
-t[1687]={975,243}
-t[1690]={1325,331}
-t[1691]={950,237}
-t[1694]={280,70}
-t[1695]={300,75}
-t[1697]={1780,445}
+t[1707]={1000,62}
 t[1708]={1000,50}
+t[1710]={500,125}
+t[1711]={300,75}
+t[1712]={250,62}
 t[1835]={31,6}
 t[1836]={31,6}
+t[1839]={184,36}
+t[1840]={185,37}
+t[1843]={725,145}
+t[1844]={728,145}
+t[1845]={877,175}
+t[1846]={880,176}
+t[1849]={1388,277}
+t[1850]={1393,278}
+t[1852]={1684,336}
+t[1853]={1690,338}
+t[1939]={675,168}
+t[1941]={815,203}
+t[1942]={1265,316}
 t[2024]={6078,1215}
 t[2025]={5304,1060}
 t[2026]={6286,1257}
@@ -11869,9 +11926,9 @@ t[2027]={3815,763}
 t[2028]={5065,1013}
 t[2029]={4419,883}
 t[2030]={5544,1108}
-t[2046]={12307,2461}
-t[2084]={28547,5709}
-t[2115]={500,125}
+t[2070]={25,1}
+t[2101]={4,1}
+t[2102]={4,1}
 t[2117]={36,7}
 t[2119]={24,4}
 t[2120]={50,10}
@@ -11887,22 +11944,38 @@ t[2130]={54,10}
 t[2131]={54,10}
 t[2132]={102,20}
 t[2134]={82,16}
-t[2137]={124,24}
 t[2139]={57,11}
-t[2140]={1616,323}
+t[2141]={5223,1044}
+t[2142]={2620,524}
+t[2143]={3944,788}
+t[2144]={2639,527}
+t[2145]={2648,529}
+t[2146]={4809,961}
+t[2148]={2907,581}
+t[2149]={4397,879}
+t[2150]={2930,586}
+t[2151]={2941,588}
+t[2152]={5906,1181}
+t[2153]={5927,1185}
+t[2156]={3077,615}
+t[2158]={2066,413}
+t[2159]={4148,829}
+t[2160]={4163,832}
 t[2207]={2390,478}
 t[2208]={3650,730}
-t[2225]={916,183}
-t[2264]={9788,1957}
-t[2265]={2387,477}
-t[2277]={18104,3620}
+t[2209]={7115,1423}
 t[2287]={125,6}
-t[2303]={358,71}
+t[2289]={350,87}
+t[2290]={300,75}
+t[2319]={200,50}
 t[2320]={10,2}
 t[2321]={100,25}
 t[2324]={25,6}
+t[2325]={1000,250}
 t[2364]={296,59}
 t[2366]={298,59}
+t[2367]={223,44}
+t[2369]={150,30}
 t[2370]={377,75}
 t[2371]={189,37}
 t[2372]={343,68}
@@ -11922,8 +11995,11 @@ t[2388]={77,15}
 t[2389]={59,11}
 t[2390]={38,7}
 t[2391]={38,7}
+t[2392]={413,82}
 t[2393]={206,41}
 t[2394]={416,83}
+t[2395]={322,64}
+t[2396]={215,43}
 t[2397]={215,43}
 t[2398]={434,86}
 t[2399]={217,43}
@@ -11931,29 +12007,52 @@ t[2400]={437,87}
 t[2401]={330,66}
 t[2402]={219,43}
 t[2403]={220,44}
-t[2404]={100,25}
+t[2411]={100000,0}
+t[2413]={100000,0}
+t[2414]={100000,0}
+t[2415]={100000,0}
 t[2417]={15673,3134}
 t[2418]={15731,3146}
 t[2419]={7894,1578}
 t[2420]={11937,2387}
 t[2421]={7952,1590}
 t[2422]={7981,1596}
+t[2423]={42770,8554}
+t[2424]={21461,4292}
+t[2425]={43077,8615}
+t[2426]={32568,6513}
+t[2427]={20146,4029}
+t[2428]={20222,4044}
 t[2429]={10138,2027}
 t[2431]={10215,2043}
 t[2432]={7690,1538}
 t[2434]={5165,1033}
+t[2435]={27683,5536}
+t[2437]={27890,5578}
+t[2438]={20996,4199}
+t[2440]={14099,2819}
+t[2445]={3433,686}
+t[2446]={6182,1236}
+t[2447]={40,10}
 t[2448]={16158,3231}
+t[2449]={80,20}
+t[2451]={43629,8725}
+t[2453]={100,25}
+t[2455]={40,10}
 t[2463]={13695,2739}
 t[2464]={6871,1374}
 t[2465]={12477,2495}
 t[2467]={9430,1886}
 t[2468]={6310,1262}
 t[2469]={6334,1266}
+t[2470]={33952,6790}
+t[2471]={17040,3408}
+t[2472]={34211,6842}
+t[2473]={25753,5150}
+t[2474]={17233,3446}
+t[2475]={17298,3459}
 t[2479]={107,21}
 t[2480]={72,14}
-t[2481]={86,17}
-t[2482]={58,11}
-t[2483]={73,14}
 t[2488]={536,107}
 t[2489]={342,68}
 t[2490]={540,108}
@@ -11962,9 +12061,13 @@ t[2492]={284,56}
 t[2493]={701,140}
 t[2494]={401,80}
 t[2495]={504,100}
+t[2504]={29,5}
+t[2505]={60,12}
 t[2506]={285,57}
 t[2507]={1751,350}
+t[2508]={27,5}
 t[2509]={414,82}
+t[2510]={41,8}
 t[2511]={1324,264}
 t[2512]={10,0}
 t[2515]={50,0}
@@ -11986,184 +12089,72 @@ t[2532]={52608,10521}
 t[2533]={61107,12221}
 t[2534]={45431,9086}
 t[2535]={61556,12311}
+t[2593]={150,37}
+t[2594]={1500,375}
+t[2595]={2000,500}
+t[2596]={120,30}
 t[2604]={50,12}
 t[2605]={100,25}
-t[2622]={13015,2603}
-t[2663]={35000,8750}
-t[2664]={5369,1073}
-t[2672]={16,4}
+t[2612]={163,32}
+t[2613]={607,121}
+t[2614]={1161,232}
+t[2615]={5091,1018}
+t[2616]={2659,531}
+t[2617]={10991,2198}
+t[2618]={26639,5327}
+t[2665]={20,5}
 t[2678]={10,0}
-t[2679]={20,5}
-t[2682]={100,25}
-t[2683]={100,25}
-t[2684]={80,20}
-t[2685]={300,75}
-t[2687]={100,25}
-t[2688]={50,12}
+t[2686]={50,12}
 t[2692]={40,10}
 t[2697]={400,100}
 t[2698]={400,100}
 t[2699]={800,200}
-t[2803]={3000,750}
-t[2805]={11762,2352}
-t[2808]={11820,2364}
-t[2810]={17,3}
-t[2812]={12001,2400}
-t[2814]={15520,3104}
-t[2816]={36620,7324}
-t[2819]={19152,3830}
-t[2820]={18650,4662}
-t[2821]={5589,1117}
-t[2838]={240,60}
-t[2840]={40,10}
-t[2842]={400,100}
-t[2844]={530,106}
-t[2845]={546,109}
-t[2847]={551,110}
-t[2848]={5595,1119}
-t[2849]={6345,1269}
+t[2700]={400,100}
+t[2701]={1600,400}
+t[2723]={50,12}
 t[2880]={100,25}
+t[2889]={240,60}
+t[2892]={120,30}
+t[2893]={220,55}
+t[2894]={50,12}
 t[2901]={81,16}
-t[2908]={7048,1409}
-t[2910]={6286,1257}
 t[2928]={20,5}
 t[2930]={50,12}
 t[2946]={30,0}
 t[2947]={15,0}
-t[2997]={400,100}
-t[3000]={596,119}
-t[3002]={4000,1000}
-t[3003]={200,50}
-t[3005]={1000,250}
-t[3010]={405,101}
 t[3012]={200,50}
-t[3015]={3250,812}
-t[3018]={3906,781}
-t[3019]={2115,423}
-t[3020]={13279,2655}
-t[3021]={12105,2421}
-t[3022]={5427,1085}
+t[3013]={100,25}
 t[3023]={3771,754}
 t[3024]={7098,1419}
 t[3025]={18478,3695}
 t[3026]={3812,762}
 t[3027]={6349,1269}
-t[3029]={200,0}
 t[3030]={300,0}
 t[3033]={300,0}
-t[3044]={18,3}
-t[3053]={10703,2140}
-t[3072]={6036,1207}
-t[3073]={6059,1211}
-t[3074]={2380,476}
-t[3075]={75368,15073}
-t[3076]={3184,636}
-t[3077]={1844,368}
-t[3078]={11572,2314}
-t[3079]={1486,297}
-t[3088]={4200,1050}
-t[3089]={1300,325}
-t[3090]={40,10}
-t[3091]={900,225}
-t[3092]={11000,2750}
-t[3093]={5300,1325}
-t[3095]={4200,1050}
-t[3096]={600,150}
-t[3097]={300,75}
 t[3107]={75,0}
 t[3108]={200,0}
 t[3111]={15,0}
 t[3131]={30,0}
-t[3133]={8000,2000}
-t[3134]={80,20}
 t[3135]={75,0}
 t[3137]={200,0}
-t[3138]={2900,725}
-t[3158]={303,60}
-t[3159]={661,132}
-t[3160]={2351,470}
-t[3161]={1474,294}
-t[3164]={135,33}
-t[3166]={2039,407}
-t[3167]={275,68}
-t[3168]={22,5}
-t[3177]={200,50}
-t[3180]={675,168}
-t[3186]={22180,4436}
-t[3187]={74353,14870}
-t[3291]={1013,202}
-t[3298]={300,75}
-t[3312]={353,70}
-t[3313]={2595,519}
-t[3314]={856,171}
-t[3315]={2274,454}
-t[3319]={550,110}
-t[3321]={207,41}
-t[3322]={55,11}
-t[3323]={79,15}
-t[3329]={896,179}
-t[3330]={1405,281}
-t[3331]={509,101}
-t[3333]={411,82}
-t[3334]={343,68}
-t[3335]={230,46}
-t[3342]={550,137}
-t[3343]={1800,450}
-t[3346]={15,3}
-t[3350]={11,2}
-t[3351]={11,2}
+t[3277]={150,30}
+t[3355]={200,50}
 t[3356]={120,30}
+t[3357]={300,75}
 t[3358]={700,175}
-t[3360]={2500,625}
-t[3361]={18,3}
-t[3362]={12,2}
-t[3364]={18,3}
-t[3366]={18,3}
-t[3367]={15,3}
-t[3368]={12,2}
-t[3369]={100,25}
 t[3371]={20,1}
 t[3372]={200,10}
-t[3400]={13806,2761}
-t[3413]={16147,3229}
+t[3385]={120,30}
+t[3419]={500,125}
+t[3420]={5000,1250}
+t[3421]={200,50}
+t[3422]={2000,500}
+t[3423]={20000,5000}
+t[3424]={500000,125000}
+t[3426]={4000,1000}
+t[3427]={6000,1500}
+t[3428]={400,100}
 t[3466]={2000,500}
-t[3480]={2660,532}
-t[3481]={6422,1284}
-t[3482]={6588,1317}
-t[3483]={4828,965}
-t[3485]={6477,1295}
-t[3486]={400,100}
-t[3487]={7490,1498}
-t[3488]={3066,613}
-t[3489]={4688,937}
-t[3490]={13658,2731}
-t[3491]={13709,2741}
-t[3492]={22764,4552}
-t[3493]={17133,3426}
-t[3500]={250,62}
-t[3522]={10,2}
-t[3528]={8,1}
-t[3530]={115,28}
-t[3532]={9,1}
-t[3534]={4,1}
-t[3536]={7,1}
-t[3537]={8,1}
-t[3539]={8,1}
-t[3540]={8,1}
-t[3541]={6,1}
-t[3542]={6,1}
-t[3543]={3,1}
-t[3544]={3,1}
-t[3546]={3,1}
-t[3547]={8,1}
-t[3548]={8,1}
-t[3556]={6429,1285}
-t[3559]={2368,473}
-t[3561]={4475,895}
-t[3562]={4117,823}
-t[3572]={4861,972}
-t[3577]={2400,600}
-t[3578]={1699,339}
 t[3587]={14314,2862}
 t[3588]={14365,2873}
 t[3589]={576,115}
@@ -12174,486 +12165,1381 @@ t[3593]={5477,1095}
 t[3594]={5497,1099}
 t[3595]={23,4}
 t[3596]={23,4}
+t[3597]={1081,216}
+t[3598]={1085,217}
 t[3599]={24,4}
 t[3600]={24,4}
-t[3605]={2000,500}
-t[3608]={2000,500}
-t[3609]={100,25}
-t[3610]={200,50}
-t[3611]={2000,500}
-t[3612]={2000,500}
+t[3602]={145,29}
+t[3603]={145,29}
+t[3606]={147,29}
+t[3607]={148,29}
+t[3678]={400,100}
+t[3679]={400,100}
+t[3680]={1600,400}
+t[3681]={1600,400}
 t[3682]={1600,400}
 t[3683]={1600,400}
-t[3685]={285,71}
-t[3705]={2910,727}
+t[3703]={145,36}
 t[3713]={160,40}
+t[3734]={1600,400}
+t[3735]={1800,450}
 t[3770]={500,25}
 t[3771]={1000,50}
-t[3779]={14175,2835}
+t[3775]={52,13}
+t[3776]={700,175}
+t[3777]={40,10}
+t[3827]={480,120}
 t[3857]={500,125}
-t[3882]={55,13}
-t[3883]={1665,333}
-t[3884]={2090,418}
 t[3889]={7922,1584}
 t[3890]={10201,2040}
 t[3891]={12284,2456}
-t[3933]={13353,2670}
-t[3934]={13699,2739}
-t[3937]={10092,2018}
-t[3948]={15463,3092}
-t[3951]={29487,5897}
-t[3952]={25547,5109}
-t[3953]={31635,6327}
-t[3954]={20665,4133}
-t[3955]={26879,5375}
-t[3956]={18884,3776}
-t[3957]={46082,9216}
-t[3958]={38247,7649}
-t[3959]={44216,8843}
-t[3961]={7518,1503}
-t[3962]={15399,3079}
-t[3969]={16283,3256}
-t[3970]={21481,4296}
-t[4043]={9790,1958}
-t[4047]={19799,3959}
-t[4082]={58495,11699}
-t[4083]={21644,4328}
-t[4084]={50681,10136}
-t[4086]={31934,6386}
-t[4164]={9700,2425}
-t[4165]={18000,4500}
-t[4167]={20000,5000}
-t[4168]={1800,450}
-t[4169]={5000,1250}
-t[4170]={8000,2000}
-t[4171]={7000,1750}
-t[4172]={15000,3750}
-t[4173]={7000,1750}
-t[4175]={11000,2750}
-t[4176]={15000,3750}
-t[4177]={10000,2500}
-t[4178]={13000,3250}
-t[4179]={10000,2500}
-t[4180]={12000,3000}
-t[4181]={17000,4250}
-t[4182]={17000,4250}
-t[4183]={15000,3750}
-t[4184]={18000,4500}
-t[4185]={20000,5000}
-t[4186]={10000,2500}
-t[4187]={20000,5000}
-t[4188]={20000,5000}
-t[4189]={11000,2750}
-t[4190]={5129,1025}
-t[4191]={5148,1029}
-t[4192]={2583,516}
-t[4194]={2601,520}
-t[4195]={3636,727}
-t[4200]={4200,1050}
-t[4203]={6000,1500}
-t[4216]={20000,5000}
-t[4217]={15000,3750}
-t[4220]={8000,2000}
-t[4221]={20000,5000}
-t[4222]={10000,2500}
-t[4223]={15000,3750}
-t[4225]={8100,2025}
-t[4226]={18000,4500}
-t[4228]={4200,1050}
-t[4229]={20000,5000}
-t[4230]={11000,2750}
-t[4231]={440,110}
-t[4232]={500,125}
-t[4233]={800,200}
+t[3892]={21940,4388}
+t[3893]={27523,5504}
+t[3894]={29986,5997}
+t[3927]={2000,150}
+t[3928]={1000,250}
 t[4234]={600,150}
-t[4235]={800,200}
-t[4236]={900,225}
-t[4237]={174,34}
-t[4239]={357,71}
-t[4240]={1200,300}
-t[4241]={1800,450}
-t[4255]={11830,2366}
-t[4256]={17387,3477}
-t[4257]={6556,1311}
-t[4259]={9672,1934}
-t[4265]={2600,650}
-t[4266]={2900,725}
 t[4289]={50,12}
 t[4291]={500,125}
-t[4305]={2400,600}
-t[4307]={149,29}
+t[4304]={1200,300}
+t[4340]={350,87}
+t[4341]={500,125}
+t[4342]={2500,625}
+t[4355]={1500,375}
+t[4357]={16,4}
+t[4361]={480,120}
+t[4363]={200,50}
+t[4364]={48,12}
+t[4371]={800,200}
+t[4378]={1400,350}
+t[4382]={2400,600}
+t[4384]={4000,1000}
+t[4389]={3000,750}
 t[4399]={200,50}
 t[4400]={2000,500}
-t[4443]={17360,3472}
+t[4404]={100,25}
+t[4419]={450,112}
+t[4421]={400,100}
+t[4422]={450,112}
+t[4424]={400,100}
+t[4425]={500,125}
+t[4426]={500,125}
 t[4470]={38,9}
 t[4471]={135,33}
 t[4496]={500,125}
 t[4497]={20000,5000}
 t[4498]={2500,625}
+t[4499]={100000,25000}
 t[4536]={25,1}
+t[4537]={125,6}
+t[4538]={500,25}
+t[4539]={1000,50}
 t[4540]={25,1}
 t[4541]={125,6}
 t[4542]={500,25}
 t[4544]={1000,50}
-t[4553]={1645,411}
-t[4554]={2835,708}
-t[4555]={620,155}
-t[4556]={3615,903}
-t[4557]={900,225}
-t[4558]={6260,1565}
-t[4560]={185,37}
-t[4561]={1546,309}
-t[4562]={1491,298}
-t[4569]={3063,612}
-t[4570]={4611,922}
-t[4571]={4896,979}
-t[4575]={7435,1487}
-t[4577]={1784,356}
-t[4580]={3150,787}
-t[4581]={3450,862}
-t[4585]={2335,583}
-t[4587]={3230,807}
-t[4589]={2120,530}
-t[4590]={2620,655}
+t[4565]={193,38}
 t[4592]={20,1}
-t[4597]={1000,250}
+t[4593]={500,4}
+t[4594]={1000,6}
+t[4595]={300,75}
 t[4599]={2000,100}
 t[4600]={340,85}
 t[4601]={2000,100}
 t[4602]={2000,100}
-t[4603]={80,4}
 t[4604]={25,1}
-t[4730]={46,9}
-t[4731]={19122,3824}
-t[4775]={115,28}
+t[4605]={125,6}
+t[4606]={500,25}
+t[4607]={1000,50}
+t[4608]={2000,100}
+t[4609]={1000,250}
+t[4765]={2877,575}
+t[4766]={2407,481}
+t[4777]={7040,1408}
+t[4778]={7350,1470}
+t[4781]={2735,547}
 t[4782]={2076,415}
-t[4875]={55,13}
-t[4876]={315,78}
-t[4877]={40,10}
-t[4878]={225,56}
-t[4879]={30,7}
-t[4899]={3990,798}
-t[4954]={30,6}
-t[4963]={152,30}
-t[4981]={20000,5000}
+t[4786]={1393,278}
+t[4788]={2633,526}
+t[4789]={1998,399}
+t[4790]={4158,831}
+t[4792]={3279,655}
+t[4793]={3720,744}
+t[4794]={3515,703}
+t[4795]={3528,705}
+t[4796]={3540,708}
+t[4797]={4262,852}
+t[4798]={5832,1166}
+t[4799]={3042,608}
+t[4800]={6109,1221}
+t[4816]={7518,1503}
+t[4817]={12311,2462}
+t[4818]={14273,2854}
+t[4820]={8320,1664}
+t[4821]={6541,1308}
+t[4822]={6746,1349}
+t[4824]={16856,3371}
+t[4825]={20472,4094}
+t[4826]={15436,3087}
+t[4827]={3748,749}
+t[4828]={3420,684}
+t[4829]={4153,830}
+t[4830]={9474,1894}
+t[4831]={7858,1571}
+t[4832]={10497,2099}
+t[4833]={8658,1731}
+t[4835]={10550,2110}
+t[4836]={8002,2000}
+t[4837]={8002,2000}
+t[4838]={8002,2000}
 t[5042]={50,12}
-t[5049]={50,12}
+t[5048]={50,12}
 t[5060]={1500,0}
-t[5105]={100,25}
-t[5106]={417,83}
-t[5107]={698,139}
-t[5108]={8081,1616}
-t[5109]={1116,223}
-t[5110]={1289,257}
-t[5111]={1601,320}
-t[5112]={3651,730}
-t[5119]={475,118}
-t[5120]={775,193}
-t[5121]={650,162}
-t[5122]={1150,287}
-t[5123]={470,117}
-t[5124]={470,117}
-t[5125]={620,155}
-t[5126]={650,162}
-t[5128]={810,202}
-t[5129]={650,162}
-t[5132]={650,162}
-t[5133]={1200,300}
-t[5134]={370,92}
-t[5135]={570,142}
-t[5139]={80,20}
 t[5140]={25,6}
-t[5151]={4200,1050}
-t[5152]={2900,725}
-t[5154]={5300,1325}
-t[5155]={300,75}
-t[5156]={9700,2425}
-t[5158]={9700,2425}
-t[5160]={6700,1675}
-t[5162]={20000,5000}
-t[5163]={2900,725}
 t[5173]={100,25}
-t[5191]={14822,2964}
-t[5193]={4700,940}
-t[5398]={65,13}
+t[5208]={3340,668}
+t[5209]={3855,771}
+t[5210]={5808,1161}
+t[5211]={5830,1166}
+t[5236]={14394,2878}
+t[5237]={72,18}
+t[5238]={35727,7145}
+t[5239]={38731,7746}
+t[5347]={15713,3142}
 t[5439]={100,25}
 t[5441]={1000,250}
 t[5483]={140,35}
-t[5503]={65,16}
+t[5484]={240,60}
+t[5485]={400,100}
+t[5486]={440,110}
+t[5488]={400,100}
+t[5489]={1200,300}
+t[5528]={800,200}
 t[5565]={5000,1250}
-t[5569]={815,203}
-t[5611]={1810,452}
-t[5698]={200,50}
-t[5748]={3046,609}
-t[5749]={13321,2664}
-t[5750]={3208,641}
-t[5753]={9423,1884}
-t[5754]={10155,2538}
-t[5757]={6816,1363}
-t[5758]={1000,250}
-t[5783]={11581,2316}
+t[5640]={100,25}
+t[5642]={1800,450}
+t[5643]={2000,500}
+t[5655]={100000,0}
+t[5656]={100000,0}
+t[5663]={1000000,0}
+t[5665]={100000,0}
+t[5668]={100000,0}
+t[5740]={100,25}
+t[5771]={200,50}
+t[5772]={500,125}
+t[5786]={550,137}
+t[5787]={600,150}
 t[5788]={650,162}
-t[5812]={5645,1129}
-t[5814]={11756,2351}
-t[5815]={29355,5871}
-t[5816]={1620,405}
-t[5817]={16134,3226}
-t[5819]={16009,3201}
-t[5820]={8114,1622}
-t[5821]={4500,900}
-t[5870]={15,3}
-t[5871]={1275,318}
-t[5940]={769,153}
-t[5944]={1655,331}
+t[5789]={2800,700}
+t[5828]={3350,837}
+t[5864]={100000,0}
+t[5872]={100000,0}
+t[5873]={100000,0}
+t[5874]={100000,0}
+t[5875]={100000,0}
 t[5956]={18,3}
+t[5973]={650,162}
+t[5976]={10000,2500}
+t[6039]={5000,1250}
+t[6047]={4400,1100}
+t[6053]={800,200}
 t[6054]={900,225}
+t[6055]={1500,375}
+t[6056]={2000,500}
+t[6057]={2000,500}
+t[6068]={1500,375}
+t[6149]={480,120}
 t[6217]={124,24}
 t[6256]={23,4}
 t[6260]={50,12}
+t[6261]={1000,250}
+t[6270]={200,50}
 t[6272]={300,75}
-t[6298]={520,130}
-t[6300]={1775,443}
-t[6301]={80,20}
+t[6274]={400,100}
+t[6275]={800,200}
+t[6325]={40,10}
+t[6326]={40,10}
 t[6328]={400,100}
+t[6329]={400,100}
 t[6330]={1200,300}
-t[6367]={16892,3378}
+t[6342]={300,75}
+t[6346]={400,100}
+t[6349]={500,125}
+t[6365]={901,180}
 t[6368]={400,100}
-t[6373]={140,35}
-t[6374]={500,125}
-t[6376]={1000,250}
-t[6382]={2616,523}
+t[6369]={2200,550}
+t[6377]={1000,250}
+t[6401]={1100,275}
+t[6474]={550,137}
+t[6475]={1500,375}
+t[6523]={1422,284}
+t[6524]={2870,574}
+t[6525]={5167,1033}
+t[6526]={12487,2497}
 t[6529]={50,12}
 t[6530]={100,25}
 t[6532]={250,62}
-t[6548]={1169,233}
-t[6567]={5182,1036}
-t[6568]={4603,920}
-t[6574]={2840,568}
-t[6576]={2861,572}
-t[6727]={14982,2996}
-t[6730]={2482,496}
-t[6731]={4358,871}
-t[6734]={250,62}
-t[6735]={600,150}
-t[6736]={1800,450}
-t[6737]={14027,2805}
-t[6738]={35203,7040}
-t[6739]={14958,2991}
-t[6740]={5004,1000}
-t[6741]={15072,3014}
-t[6746]={35379,7075}
-t[6747]={25076,5015}
-t[6790]={6160,1540}
-t[6791]={17321,3464}
-t[6807]={1250,62}
+t[6533]={250,62}
+t[6887]={2000,5}
+t[6892]={250,62}
+t[6947]={22,5}
+t[6949]={80,20}
+t[6950]={120,30}
 t[7005]={82,16}
-t[7166]={973,194}
-t[7485]={15367,3073}
-t[7683]={19792,3958}
-t[7714]={19175,3835}
-t[7731]={13930,3482}
-t[7736]={59854,11970}
-t[7747]={38774,7754}
-t[7748]={54312,10862}
-t[7941]={62601,12520}
-t[7942]={73296,14659}
-t[7943]={79459,15891}
-t[7945]={86455,17291}
-t[7947]={124460,24892}
-t[7952]={15126,3025}
-t[7955]={1208,241}
-t[7976]={8000,2000}
-t[7978]={3000,750}
-t[8116]={23160,4632}
-t[8117]={35808,7161}
-t[8118]={22184,4436}
-t[8121]={24219,4843}
-t[8122]={39377,7875}
-t[8125]={31837,6367}
-t[8129]={31269,6253}
-t[8131]={50576,10115}
-t[8137]={14035,2807}
-t[8139]={15269,3053}
-t[8143]={36135,7227}
-t[8148]={1500,375}
-t[8150]={1000,250}
-t[8152]={2000,500}
-t[8157]={25989,5197}
-t[8158]={11181,2236}
-t[8159]={11221,2244}
-t[8160]={16893,3378}
-t[8161]={16954,3390}
-t[8176]={22475,4495}
-t[8177]={358,71}
-t[8178]={1531,306}
-t[8305]={58718,11743}
-t[8307]={93586,18717}
-t[8364]={1250,6}
-t[8398]={4500,1125}
-t[8401]={5500,1375}
-t[8508]={715,178}
+t[7087]={1200,300}
+t[7088]={5000,1250}
+t[7089]={1500,375}
+t[7114]={1000,250}
+t[7228]={500,25}
+t[7289]={650,162}
+t[7290]={1600,400}
+t[7337]={1000000,250000}
+t[7338]={10000,2500}
+t[7339]={250000,62500}
+t[7340]={500000,125000}
+t[7341]={50000,12500}
+t[7342]={100000,25000}
+t[7361]={1800,450}
+t[7362]={2000,500}
+t[7371]={2000,500}
+t[7451]={2800,700}
+t[7560]={1200,300}
+t[7561]={2000,500}
+t[7613]={2000,500}
+t[7742]={2400,600}
+t[7995]={6000,1500}
+t[8030]={10000,2500}
+t[8088]={13335,2667}
+t[8089]={20081,4016}
+t[8090]={13439,2687}
+t[8091]={13489,2697}
+t[8092]={20312,4062}
+t[8093]={27186,5437}
+t[8094]={27290,5458}
+t[8170]={2000,500}
+t[8343]={2000,500}
+t[8385]={3500,875}
+t[8409]={4000,1000}
+t[8485]={4000,1000}
+t[8486]={4000,1000}
+t[8487]={4000,1000}
+t[8488]={4000,1000}
+t[8489]={6000,1500}
+t[8495]={4000,1000}
+t[8496]={4000,1000}
+t[8497]={2000,500}
+t[8500]={5000,1250}
+t[8501]={5000,1250}
+t[8523]={1000,0}
+t[8529]={3500,175}
+t[8563]={100000,0}
+t[8583]={100000,0}
+t[8586]={1000000,0}
+t[8588]={100000,0}
+t[8589]={100000,0}
+t[8590]={100000,0}
+t[8591]={100000,0}
+t[8592]={100000,0}
+t[8595]={100000,0}
+t[8624]={1000,250}
+t[8625]={1000,250}
+t[8626]={1000,250}
+t[8627]={100000,0}
+t[8629]={100000,0}
+t[8630]={100000,0}
+t[8631]={100000,0}
+t[8632]={100000,0}
+t[8633]={100000,0}
 t[8766]={4000,200}
-t[8878]={44000,11000}
+t[8845]={1500,375}
+t[8846]={1000,250}
 t[8923]={200,50}
 t[8924]={100,25}
 t[8925]={2500,125}
-t[8931]={28000,7000}
-t[8934]={31000,7750}
+t[8926]={300,75}
+t[8927]={400,100}
+t[8928]={500,125}
+t[8932]={4000,200}
+t[8948]={4000,200}
 t[8950]={4000,200}
 t[8952]={4000,200}
-t[9087]={11000,2750}
-t[9099]={18000,4500}
-t[9179]={4000,1000}
-t[9356]={870,217}
-t[9636]={15772,3154}
-t[10118]={116909,23381}
-t[10216]={35901,7180}
+t[8953]={4000,200}
+t[8957]={4000,200}
+t[8984]={400,100}
+t[8985]={600,150}
+t[9186]={700,175}
+t[9260]={1600,400}
+t[9300]={10000,2500}
+t[9301]={10000,2500}
+t[9302]={9000,2250}
+t[9303]={8000,2000}
+t[9304]={8000,2000}
+t[9305]={8000,2000}
+t[9312]={20,5}
+t[9313]={20,5}
+t[9314]={50,12}
+t[9315]={40,10}
+t[9317]={100,25}
+t[9318]={20,5}
+t[10290]={2500,625}
+t[10305]={550,100}
+t[10306]={550,100}
+t[10307]={600,112}
+t[10308]={600,112}
+t[10309]={650,125}
+t[10310]={650,125}
+t[10311]={3000,750}
+t[10314]={4000,1000}
+t[10317]={4000,1000}
+t[10318]={7000,1750}
+t[10321]={4500,1125}
+t[10323]={4500,1125}
+t[10325]={10000,2500}
+t[10326]={5000,1250}
+t[10360]={5000,1250}
 t[10361]={5000,1250}
-t[10364]={124692,24938}
-t[10367]={164856,32971}
-t[10369]={36886,7377}
-t[10379]={66454,13290}
-t[10380]={42342,8468}
-t[10508]={44794,8958}
-t[10618]={11,2}
-t[11038]={800,200}
-t[11118]={43180,10795}
-t[11137]={4000,0}
-t[11187]={25,5}
-t[11189]={52,10}
+t[10392]={5000,1250}
+t[10393]={5000,1250}
+t[10394]={5000,1250}
+t[10555]={6530,1632}
+t[10602]={3000,750}
+t[10607]={3600,900}
+t[10609]={4000,1000}
+t[10647]={2000,500}
+t[10648]={500,125}
+t[10684]={2000,500}
+t[10728]={1500,375}
+t[10858]={3000,750}
+t[10918]={170,42}
+t[10920]={270,67}
+t[10921]={500,125}
+t[10922]={700,175}
+t[10938]={800,0}
+t[10940]={800,0}
+t[11020]={10000,0}
+t[11022]={1000,250}
+t[11023]={10000,2500}
+t[11026]={10000,2500}
+t[11027]={10000,2500}
+t[11039]={800,200}
+t[11101]={2500,625}
+t[11109]={25,6}
+t[11141]={2000,0}
+t[11163]={3000,750}
+t[11223]={5800,1450}
 t[11284]={1000,1}
 t[11285]={1000,2}
-t[11287]={2544,508}
 t[11291]={4500,1125}
+t[11303]={3184,636}
+t[11304]={4861,972}
+t[11305]={25814,5162}
+t[11306]={19467,3893}
+t[11307]={67952,13590}
+t[11308]={78828,15765}
+t[11325]={600,150}
 t[11362]={1000,250}
-t[11703]={36892,7378}
-t[11874]={60620,12124}
-t[12019]={16881,4220}
-t[12021]={46636,9327}
-t[12022]={18875,4718}
-t[12023]={19885,4971}
-t[12024]={21587,5396}
-t[12026]={31030,7757}
-t[12027]={25030,6257}
-t[12028]={16030,4007}
-t[12029]={21581,5395}
-t[12031]={31578,7894}
-t[12036]={23930,5982}
-t[12039]={16899,4224}
-t[12043]={21587,5396}
-t[12044]={20581,5145}
-t[12045]={31068,7767}
+t[11444]={4000,200}
+t[12162]={3000,750}
 t[12163]={4400,1100}
+t[12164]={4400,1100}
 t[12226]={25,6}
-t[12245]={47443,9488}
-t[12776]={240624,48124}
-t[12777]={193242,38648}
-t[12781]={213605,42721}
-t[12782]={284042,56808}
-t[12783]={291079,58215}
-t[12784]={365181,73036}
-t[12792]={196279,39255}
-t[12793]={99230,19846}
-t[12794]={281520,56304}
-t[12795]={244108,48821}
-t[12796]={354564,70912}
-t[12799]={28000,7000}
-t[12805]={15950,3987}
-t[12862]={11,2}
-t[12863]={12,2}
-t[12864]={11,2}
-t[12941]={8,1}
-t[12943]={14,2}
-t[12944]={11,2}
+t[12227]={1600,400}
+t[12228]={5000,1250}
+t[12229]={5000,1250}
+t[12231]={3000,750}
+t[12232]={5000,1250}
+t[12233]={3000,750}
+t[12239]={7000,1750}
+t[12240]={7000,1750}
+t[12247]={28372,5674}
+t[12248]={32029,6405}
+t[12249]={30195,6039}
+t[12250]={40341,8068}
+t[12251]={53896,10779}
+t[12252]={63095,12619}
+t[12253]={17728,3545}
+t[12254]={22416,4483}
+t[12255]={34987,6997}
+t[12256]={43828,8765}
+t[12257]={19429,3885}
+t[12302]={1000000,0}
+t[12303]={1000000,0}
+t[12325]={100000,0}
+t[12326]={100000,0}
+t[12327]={100000,0}
+t[12330]={1000000,0}
+t[12351]={1000000,0}
+t[12353]={1000000,0}
+t[12354]={1000000,0}
+t[12703]={40000,10000}
+t[12810]={2000,500}
+t[12819]={16000,4000}
+t[12823]={20000,5000}
 t[12958]={50000,12500}
-t[12959]={15,3}
-t[12960]={88761,17752}
-t[12962]={3,1}
-t[13018]={159835,31967}
-t[13216]={66252,13250}
-t[13217]={35258,8814}
-t[13218]={266942,53388}
-t[13476]={12000,3000}
-t[14301]={27257,5451}
-t[14322]={68563,13712}
-t[14337]={42731,8546}
-t[14371]={4079,815}
-t[14437]={60014,12002}
-t[14450]={36824,7364}
-t[14480]={16000,4000}
+t[13086]={1000000,0}
+t[13287]={2500,625}
+t[13288]={2500,625}
+t[13308]={1800,450}
+t[13309]={1000,250}
+t[13310]={2000,500}
+t[13311]={10000,2500}
+t[13317]={1000000,0}
+t[13320]={5000,0}
+t[13321]={100000,0}
+t[13322]={100000,0}
+t[13323]={100000,0}
+t[13324]={100000,0}
+t[13325]={100000,0}
+t[13326]={1000000,0}
+t[13327]={1000000,0}
+t[13328]={1000000,0}
+t[13329]={1000000,0}
+t[13331]={100000,0}
+t[13332]={100000,0}
+t[13333]={100000,0}
+t[13334]={1000000,0}
+t[13335]={1000000,250000}
+t[13443]={1600,400}
+t[13444]={6000,1500}
+t[13446]={4000,1000}
+t[13463]={400,100}
+t[13464]={400,100}
+t[13477]={12000,3000}
+t[13478]={13000,3250}
+t[13480]={15000,3750}
+t[13482]={15000,0}
+t[13483]={15000,0}
+t[13484]={15000,0}
+t[13485]={15000,0}
+t[13501]={30000,7500}
+t[13724]={6000,300}
+t[13810]={6000,300}
+t[13813]={6000,300}
+t[13895]={506622,101324}
+t[13896]={55103,11020}
+t[13897]={2976,595}
+t[13898]={288699,57739}
+t[13899]={17641,3528}
+t[13900]={137214,27442}
+t[13939]={16000,4000}
+t[13940]={16000,4000}
+t[13941]={16000,4000}
+t[13942]={16000,4000}
+t[13943]={16000,4000}
+t[13945]={20000,5000}
+t[13946]={20000,5000}
+t[13947]={20000,5000}
+t[13948]={20000,5000}
+t[13949]={20000,5000}
+t[14062]={800000,0}
+t[14256]={8000,2000}
+t[14341]={5000,1250}
+t[14468]={12000,3000}
+t[14469]={12000,3000}
+t[14472]={12000,3000}
 t[14481]={16000,4000}
-t[14522]={156591,31318}
-t[14581]={14562,2912}
-t[14624]={102891,20578}
-t[14637]={125244,25048}
-t[14753]={13052,2610}
-t[14754]={5965,1193}
-t[14828]={18864,3772}
-t[14844]={57358,11471}
-t[14845]={14,2}
-t[14846]={22673,4534}
-t[14847]={21272,4254}
-t[14860]={52616,10523}
-t[14921]={32036,6407}
-t[14961]={46295,9259}
-t[14962]={58454,11690}
-t[14963]={41509,8301}
-t[14964]={108705,21741}
-t[15006]={364,72}
-t[15011]={919,183}
-t[15012]={1480,296}
-t[15078]={48245,9649}
-t[15124]={4237,847}
-t[15125]={4954,990}
-t[15126]={9947,1989}
-t[15127]={8237,1647}
-t[15165]={18723,3744}
-t[15174]={30087,6017}
-t[15175]={48462,9692}
-t[15176]={60606,12121}
-t[15179]={92965,18593}
-t[15192]={52979,10595}
-t[15197]={10000,2500}
+t[14483]={16000,4000}
+t[14488]={20000,5000}
+t[14526]={20000,5000}
+t[14530]={4000,1000}
+t[14627]={800,200}
+t[14630]={1000,250}
+t[14634]={2500,625}
+t[14635]={3000,750}
+t[14639]={1500,375}
 t[15199]={40000,10000}
-t[15282]={153143,30628}
+t[15277]={100000,0}
+t[15290]={100000,0}
+t[15292]={1000000,0}
 t[15293]={1000000,0}
 t[15326]={800,1}
 t[15327]={800,1}
-t[15353]={17337,3467}
-t[15354]={8003,1600}
-t[15419]={2400,600}
-t[15471]={10172,2034}
+t[15724]={12000,3000}
+t[15725]={12000,3000}
+t[15726]={12000,3000}
+t[15729]={12000,3000}
 t[15734]={14000,3500}
-t[16023]={40000,10000}
+t[15735]={14000,3500}
+t[15740]={16000,4000}
+t[15741]={16000,4000}
+t[15742]={16000,4000}
+t[15751]={20000,5000}
+t[15754]={20000,5000}
+t[15756]={22000,5500}
+t[15758]={22000,5500}
+t[15759]={22000,5500}
+t[15762]={25000,6250}
+t[15807]={294,58}
+t[15808]={3640,728}
+t[15809]={14691,2938}
+t[15810]={10145,2029}
+t[15811]={27132,5426}
+t[15902]={80000,20000}
+t[15903]={8117,1623}
+t[15904]={21708,4341}
+t[15905]={2130,426}
+t[15906]={2138,427}
+t[15907]={8237,1647}
+t[15909]={22107,4421}
+t[15997]={4000,10}
+t[16041]={12000,3000}
+t[16042]={12000,3000}
+t[16046]={16000,4000}
+t[16047]={16000,4000}
+t[16050]={20000,5000}
+t[16059]={400,100}
+t[16060]={400,100}
+t[16072]={10000,2500}
+t[16083]={10000,2500}
+t[16084]={10000,2500}
+t[16110]={12000,3000}
+t[16111]={12000,3000}
+t[16112]={2200,550}
+t[16113]={5000,1250}
+t[16166]={25,1}
+t[16167]={125,6}
+t[16168]={2000,100}
+t[16169]={1000,62}
+t[16170]={500,25}
+t[16171]={4000,200}
+t[16217]={12000,3000}
+t[16221]={16000,4000}
+t[16224]={20000,5000}
+t[16243]={22000,5500}
+t[16302]={100,25}
+t[16316]={1500,375}
+t[16317]={5000,1250}
+t[16318]={10000,2500}
+t[16319]={14000,3500}
+t[16320]={24000,6000}
+t[16321]={100,25}
+t[16322]={900,225}
+t[16323]={4000,1000}
+t[16324]={10000,2500}
+t[16325]={15000,3750}
+t[16326]={900,225}
+t[16327]={3000,750}
+t[16328]={8000,2000}
+t[16329]={12000,3000}
+t[16330]={20000,5000}
+t[16331]={600,150}
+t[16338]={400000,0}
+t[16339]={1000000,0}
+t[16346]={2000,500}
+t[16347]={6000,1500}
+t[16348]={11000,2750}
+t[16349]={15000,3750}
+t[16350]={26000,6500}
+t[16351]={1200,300}
+t[16352]={3000,750}
+t[16353]={7000,1750}
+t[16354]={11000,2750}
+t[16355]={14000,3500}
+t[16356]={22000,5500}
+t[16357]={1500,375}
+t[16358]={4000,1000}
+t[16359]={8000,2000}
+t[16360]={11000,2750}
+t[16361]={15000,3750}
+t[16362]={24000,6000}
+t[16363]={3000,750}
+t[16364]={9000,2250}
+t[16365]={14000,3500}
+t[16366]={26000,6500}
+t[16368]={5000,1250}
+t[16369]={42081,8416}
+t[16371]={9000,2250}
+t[16372]={12000,3000}
+t[16373]={18000,4500}
+t[16374]={26000,6500}
+t[16375]={2500,625}
 t[16376]={8000,2000}
-t[16458]={54670,10934}
-t[16543]={113910,22782}
-t[17068]={674164,134832}
-t[17070]={546537,109307}
+t[16377]={13000,3250}
+t[16378]={24000,6000}
+t[16379]={4000,1000}
+t[16380]={7000,1750}
+t[16381]={10000,2500}
+t[16382]={13000,3250}
+t[16383]={20000,5000}
+t[16384]={7000,1750}
+t[16385]={11000,2750}
+t[16386]={14000,3500}
+t[16387]={22000,5500}
+t[16388]={9000,2250}
+t[16389]={18000,4500}
+t[16390]={11000,2750}
+t[16391]={28261,5652}
+t[16392]={53190,10638}
+t[16393]={53384,10676}
+t[16396]={36942,7388}
+t[16397]={37072,7414}
+t[16401]={67983,13596}
+t[16403]={41118,8223}
+t[16405]={41433,8286}
+t[16406]={27728,5545}
+t[16409]={42068,8413}
+t[16410]={28152,5630}
+t[16413]={58463,11692}
+t[16414]={58676,11735}
+t[16415]={44167,8833}
+t[16416]={44322,8864}
+t[16417]={74137,14827}
+t[16418]={55802,11160}
+t[16419]={74670,14934}
+t[16420]={56197,11239}
+t[16421]={75195,15039}
+t[16422]={75461,15092}
+t[16423]={51392,10278}
+t[16424]={51586,10317}
+t[16425]={82858,16571}
+t[16426]={83178,16635}
+t[16427]={64619,12923}
+t[16428]={64573,12914}
+t[16429]={43208,8641}
+t[16430]={57824,11564}
+t[16431]={58031,11606}
+t[16432]={43683,8736}
+t[16433]={58457,11691}
+t[16434]={44003,8800}
+t[16435]={58878,11775}
+t[16436]={44318,8863}
+t[16583]={10000,2500}
+t[16767]={3000,750}
+t[16768]={150000,37500}
+t[16769]={133081,26616}
+t[17017]={180000,45000}
+t[17018]={80000,20000}
+t[17019]={700,175}
+t[17020]={1000,250}
+t[17021]={700,175}
+t[17022]={150000,37500}
+t[17023]={160000,40000}
+t[17025]={160000,40000}
+t[17026]={1000,250}
+t[17028]={700,175}
+t[17029]={1000,250}
+t[17030]={2000,500}
+t[17031]={1000,250}
+t[17032]={2000,500}
+t[17033]={2000,500}
+t[17034]={200,50}
+t[17035]={400,100}
+t[17036]={800,200}
+t[17037]={1400,350}
+t[17038]={2000,500}
+t[17049]={90000,22500}
+t[17051]={70000,17500}
+t[17052]={180000,45000}
+t[17053]={200000,50000}
+t[17059]={220000,55000}
+t[17060]={220000,55000}
+t[17062]={2200,550}
+t[17119]={125,6}
 t[17183]={34,6}
 t[17184]={34,6}
 t[17185]={243,48}
+t[17186]={243,48}
+t[17187]={1078,215}
+t[17188]={2265,453}
 t[17189]={12043,2408}
+t[17190]={34609,6921}
+t[17192]={4399,879}
+t[17194]={10,0}
+t[17195]={10,0}
+t[17196]={50,12}
+t[17200]={25,6}
+t[17201]={240,60}
+t[17202]={10,0}
+t[17303]={10,2}
+t[17304]={10,2}
+t[17307]={10,2}
+t[17344]={25,1}
+t[17348]={1000,250}
+t[17349]={500,125}
+t[17351]={1000,250}
+t[17352]={500,125}
+t[17402]={2000,500}
+t[17403]={150,37}
+t[17404]={125,6}
+t[17405]={1000,50}
+t[17406]={125,6}
+t[17407]={1000,50}
+t[17408]={2000,100}
+t[17562]={43683,8736}
+t[17564]={29332,5866}
+t[17566]={44318,8863}
+t[17567]={59304,11860}
+t[17568]={55273,11054}
+t[17569]={41614,8322}
+t[17594]={42405,8481}
+t[17596]={28480,5696}
 t[17598]={43035,8607}
+t[17599]={57594,11518}
+t[17600]={59333,11866}
+t[17601]={44659,8931}
+t[18042]={4000,10}
 t[18046]={12000,3000}
+t[18160]={200,50}
+t[18169]={100000,25000}
+t[18170]={100000,25000}
+t[18171]={100000,25000}
+t[18172]={100000,25000}
+t[18173]={100000,25000}
+t[18182]={400000,100000}
+t[18239]={3500,875}
+t[18241]={100000,0}
+t[18242]={100000,0}
+t[18243]={100000,0}
+t[18244]={100000,0}
+t[18245]={100000,0}
+t[18246]={100000,0}
+t[18247]={100000,0}
+t[18248]={100000,0}
+t[18256]={30000,1500}
+t[18269]={1500,375}
+t[18284]={1500,375}
+t[18287]={200,50}
+t[18288]={1000,250}
+t[18487]={40000,10000}
 t[18567]={150000,37500}
+t[18606]={50000,12500}
+t[18607]={50000,12500}
+t[18629]={500000,0}
+t[18632]={1000,50}
+t[18633]={125,6}
+t[18635]={2000,100}
+t[18647]={1800,450}
+t[18648]={1800,450}
+t[18649]={1800,450}
 t[18650]={5000,1250}
+t[18651]={12000,3000}
+t[18652]={12000,3000}
+t[18656]={16000,4000}
+t[18662]={20,5}
+t[18663]={1500000,0}
+t[18670]={500000,0}
+t[18675]={100,25}
+t[18687]={1500000,0}
+t[18731]={2000,500}
+t[18766]={1000000,0}
+t[18767]={1000000,0}
+t[18768]={1000000,0}
+t[18772]={1000000,0}
+t[18773]={1000000,0}
+t[18774]={1000000,0}
+t[18776]={1000000,0}
+t[18777]={1000000,0}
+t[18778]={1000000,0}
+t[18785]={1000000,0}
+t[18786]={1000000,0}
+t[18787]={1000000,0}
+t[18788]={1000000,0}
+t[18789]={1000000,0}
+t[18790]={1000000,0}
+t[18791]={1000000,0}
+t[18793]={1000000,0}
+t[18794]={1000000,0}
+t[18795]={1000000,0}
+t[18796]={1000000,0}
+t[18797]={1000000,0}
+t[18798]={1000000,0}
+t[18802]={60000,5000}
+t[18839]={1000,250}
+t[18841]={1100,275}
+t[18902]={1000000,0}
+t[18949]={2000,500}
+t[19027]={5000,1250}
+t[19029]={100000,0}
+t[19030]={100000,0}
+t[19031]={10000,2500}
+t[19032]={10000,2500}
+t[19045]={50000,12500}
+t[19046]={50000,12500}
+t[19060]={2000,100}
+t[19061]={1500,75}
+t[19062]={1000,50}
+t[19066]={2000,100}
+t[19067]={1500,75}
+t[19068]={1000,50}
+t[19083]={75224,15044}
+t[19084]={75500,15100}
+t[19085]={75776,15155}
+t[19086]={76045,15209}
+t[19087]={50881,10176}
+t[19088]={76597,15319}
+t[19089]={59304,11860}
+t[19090]={51428,10285}
+t[19091]={47443,9488}
+t[19092]={71165,14233}
+t[19093]={59304,11860}
+t[19094]={47443,9488}
+t[19095]={71648,17912}
+t[19096]={71648,17912}
+t[19097]={71648,17912}
+t[19098]={71648,17912}
+t[19099]={315329,63065}
+t[19100]={316503,63300}
+t[19101]={397057,79411}
+t[19102]={398525,79705}
+t[19103]={319995,63999}
+t[19104]={321137,64227}
+t[19202]={22000,5500}
+t[19203]={22000,5500}
+t[19204]={40000,10000}
+t[19205]={40000,10000}
+t[19206]={60000,15000}
+t[19207]={80000,20000}
+t[19208]={70000,17500}
+t[19209]={70000,17500}
+t[19210]={120000,30000}
+t[19211]={120000,30000}
+t[19212]={120000,30000}
+t[19215]={22000,5500}
+t[19216]={22000,5500}
+t[19217]={40000,10000}
+t[19218]={40000,10000}
+t[19219]={60000,15000}
+t[19220]={90000,22500}
+t[19221]={50,12}
+t[19222]={10,2}
+t[19223]={25,1}
+t[19224]={1000,50}
+t[19225]={4000,200}
+t[19291]={100000,25000}
+t[19292]={20113,4022}
+t[19293]={96881,19376}
+t[19295]={3000,750}
+t[19296]={1000,250}
+t[19297]={440,110}
+t[19298]={200,50}
+t[19299]={500,25}
+t[19300]={2000,100}
+t[19301]={7000,350}
+t[19302]={50000,12500}
+t[19303]={50000,12500}
+t[19304]={125,6}
+t[19305]={500,25}
+t[19306]={2000,100}
+t[19307]={8000,100}
+t[19308]={500000,125000}
+t[19309]={500000,125000}
+t[19310]={500000,125000}
+t[19311]={500000,125000}
+t[19312]={500000,125000}
+t[19315]={500000,125000}
+t[19316]={6000,7}
+t[19317]={6000,7}
+t[19318]={5000,250}
+t[19319]={350000,87500}
+t[19320]={350000,87500}
+t[19321]={795297,159059}
+t[19323]={1564900,312980}
+t[19324]={1256618,251323}
+t[19325]={755555,188888}
+t[19326]={22000,5500}
+t[19327]={40000,10000}
+t[19328]={22000,5500}
+t[19329]={40000,10000}
+t[19330]={60000,15000}
+t[19331]={90000,22500}
+t[19332]={90000,22500}
+t[19333]={90000,22500}
+t[19426]={100000,25000}
+t[19442]={100000,25000}
+t[19444]={30000,7500}
+t[19445]={30000,7500}
+t[19446]={30000,7500}
+t[19447]={60000,15000}
+t[19448]={80000,20000}
+t[19449]={100000,25000}
+t[19491]={100000,25000}
+t[19505]={50000,12500}
+t[19506]={50000,12500}
+t[19510]={75000,18750}
+t[19511]={60000,15000}
+t[19512]={45000,11250}
+t[19513]={20000,5000}
+t[19514]={75000,18750}
+t[19515]={45000,11250}
+t[19516]={60000,15000}
+t[19517]={20000,5000}
+t[19518]={75000,18750}
+t[19519]={60000,15000}
+t[19520]={45000,11250}
+t[19521]={20000,5000}
+t[19522]={75000,18750}
+t[19523]={60000,15000}
+t[19524]={45000,11250}
+t[19525]={20000,5000}
+t[19526]={90580,18116}
+t[19527]={48159,9631}
+t[19528]={23904,4780}
+t[19529]={10613,2122}
+t[19530]={85492,17098}
+t[19531]={50242,10048}
+t[19532]={24934,4986}
+t[19533]={10772,2154}
+t[19534]={75000,18750}
+t[19535]={60000,15000}
+t[19536]={45000,11250}
+t[19537]={20000,5000}
+t[19538]={75000,18750}
+t[19539]={60000,15000}
+t[19540]={45000,11250}
+t[19541]={20000,5000}
+t[19542]={297673,59534}
+t[19543]={174910,34982}
+t[19544]={86791,17358}
+t[19545]={34845,6969}
+t[19546]={280715,56143}
+t[19547]={164981,32996}
+t[19548]={81882,16376}
+t[19549]={35372,7074}
+t[19550]={274611,54922}
+t[19551]={160783,32156}
+t[19552]={79498,15899}
+t[19553]={34217,6843}
+t[19554]={274611,54922}
+t[19555]={160783,32156}
+t[19556]={79498,15899}
+t[19557]={36427,7285}
+t[19558]={220059,44011}
+t[19559]={120587,24117}
+t[19560]={59624,11924}
+t[19561]={25663,5132}
+t[19562]={205958,41191}
+t[19563]={120587,24117}
+t[19564]={59624,11924}
+t[19565]={25663,5132}
+t[19566]={350857,70171}
+t[19567]={200979,40195}
+t[19568]={99373,19874}
+t[19569]={42771,8554}
+t[19570]={356148,71229}
+t[19571]={209282,41856}
+t[19572]={103864,20772}
+t[19573]={44870,8974}
+t[19578]={88497,17699}
+t[19580]={48175,9635}
+t[19581]={24727,4945}
+t[19582]={121103,24220}
+t[19583]={72262,14452}
+t[19584]={37090,7418}
+t[19587]={100919,20183}
+t[19589]={60218,12043}
+t[19590]={30909,6181}
+t[19595]={87549,17509}
+t[19596]={52427,10485}
+t[19597]={27006,5401}
+t[19764]={50000,12500}
+t[19765]={50000,12500}
+t[19766]={50000,12500}
+t[19769]={50000,12500}
+t[19770]={50000,12500}
+t[19771]={50000,12500}
+t[19772]={50000,12500}
+t[19773]={50000,12500}
+t[19776]={50000,12500}
+t[19777]={50000,12500}
+t[19778]={50000,12500}
+t[19779]={50000,12500}
+t[19780]={50000,12500}
+t[19781]={50000,12500}
+t[19974]={10000,2500}
+t[19979]={100000,25000}
+t[20000]={120000,30000}
+t[20001]={50000,12500}
+t[20011]={50000,12500}
+t[20012]={50000,12500}
+t[20013]={50000,12500}
+t[20014]={50000,12500}
+t[20040]={80000,20000}
+t[20041]={56764,11352}
+t[20042]={56972,11394}
+t[20043]={88066,17613}
+t[20044]={88386,17677}
+t[20045]={73921,14784}
+t[20046]={74180,14836}
+t[20047]={59557,11911}
+t[20048]={89656,17931}
+t[20049]={89975,17995}
+t[20050]={136031,27206}
+t[20051]={136513,27302}
+t[20052]={102849,20569}
+t[20053]={103238,20647}
+t[20054]={82910,16582}
+t[20055]={184337,36867}
+t[20056]={185045,37009}
+t[20057]={123274,24654}
+t[20058]={123744,24748}
+t[20059]={159473,31894}
+t[20060]={160061,32012}
+t[20061]={128505,25701}
+t[20068]={131769,26353}
+t[20069]={550995,110199}
+t[20070]={442362,88472}
+t[20071]={41230,10307}
+t[20072]={41230,10307}
+t[20073]={121395,24279}
+t[20075]={2000,500}
+t[20088]={52478,10495}
+t[20089]={26040,5208}
+t[20090]={9373,1874}
+t[20091]={74297,14859}
+t[20092]={36875,7375}
+t[20093]={13217,2643}
+t[20094]={49873,9974}
+t[20095]={24749,4949}
+t[20096]={10692,2138}
+t[20097]={33619,6723}
+t[20098]={16684,3336}
+t[20099]={7207,1441}
+t[20100]={63732,12746}
+t[20101]={31628,6325}
+t[20102]={13661,2732}
+t[20103]={42952,8590}
+t[20104]={21314,4262}
+t[20105]={9207,1841}
+t[20106]={34732,6946}
+t[20107]={16008,3201}
+t[20108]={10375,2075}
+t[20109]={48938,9787}
+t[20110]={24287,4857}
+t[20111]={15810,3162}
+t[20112]={61868,12373}
+t[20113]={30705,6141}
+t[20114]={13264,2652}
+t[20115]={41708,8341}
+t[20116]={20699,4139}
+t[20117]={8941,1788}
+t[20118]={50606,10121}
+t[20119]={25114,5022}
+t[20120]={9041,1808}
+t[20121]={77086,15417}
+t[20122]={38254,7650}
+t[20123]={13710,2742}
+t[20124]={35376,7075}
+t[20125]={15883,3176}
+t[20126]={10294,2058}
+t[20127]={48558,9711}
+t[20128]={24102,4820}
+t[20129]={15688,3137}
+t[20150]={83877,16775}
+t[20151]={49292,9858}
+t[20152]={8774,1754}
+t[20153]={24557,4911}
+t[20154]={128288,25657}
+t[20155]={75386,15077}
+t[20156]={38412,7682}
+t[20157]={13766,2753}
+t[20158]={196466,39293}
+t[20159]={89016,17803}
+t[20160]={52306,10461}
+t[20161]={25955,5191}
+t[20162]={11211,2242}
+t[20163]={60191,12038}
+t[20164]={7526,1505}
+t[20165]={32116,6423}
+t[20166]={15939,3187}
+t[20167]={103637,20727}
+t[20168]={30118,6023}
+t[20169]={13013,2602}
+t[20170]={61374,12274}
+t[20171]={70149,14029}
+t[20172]={9011,1802}
+t[20173]={21014,4202}
+t[20174]={42652,8530}
+t[20175]={161219,32243}
+t[20176]={129445,25889}
+t[20186]={103227,20645}
+t[20187]={29999,5999}
+t[20188]={13318,2663}
+t[20189]={62809,12561}
+t[20190]={71783,14356}
+t[20191]={8977,1795}
+t[20192]={20935,4187}
+t[20193]={42492,8498}
+t[20194]={160616,32123}
+t[20195]={87729,17545}
+t[20196]={51547,10309}
+t[20197]={9174,1834}
+t[20198]={25672,5134}
+t[20199]={134092,26818}
+t[20200]={38954,7790}
+t[20201]={13960,2792}
+t[20202]={79348,15869}
+t[20203]={199928,39985}
+t[20204]={56148,11229}
+t[20205]={32999,6599}
+t[20206]={16378,3275}
+t[20207]={10613,2122}
+t[20208]={85492,17098}
+t[20209]={24842,4968}
+t[20210]={16170,3234}
+t[20211]={50612,10122}
+t[20212]={127540,25508}
+t[20214]={428268,85653}
+t[20220]={504598,100919}
+t[20221]={10000000,0}
+t[20222]={2000,100}
+t[20223]={1000,50}
+t[20224]={1500,75}
+t[20225]={2000,100}
+t[20226]={1000,50}
+t[20227]={1500,75}
+t[20232]={1500,75}
+t[20234]={2000,100}
+t[20235]={1000,50}
+t[20237]={1500,75}
+t[20243]={2000,100}
+t[20244]={1000,50}
+t[20253]={16000,4000}
+t[20254]={20000,5000}
+t[20382]={60000,15000}
+t[20387]={1000,0}
+t[20425]={15211,3042}
+t[20426]={20000,5000}
+t[20427]={3650,730}
+t[20428]={3650,730}
+t[20429]={20000,5000}
+t[20430]={12169,2433}
+t[20431]={20000,5000}
+t[20434]={15211,3042}
+t[20437]={9126,1825}
+t[20438]={9126,1825}
+t[20439]={20000,5000}
+t[20440]={12910,2582}
+t[20441]={12169,2433}
+t[20442]={20000,5000}
+t[20443]={13050,2610}
+t[20444]={20000,5000}
+t[20506]={40000,10000}
+t[20507]={40000,10000}
+t[20508]={40000,10000}
+t[20509]={40000,10000}
+t[20510]={40000,10000}
+t[20511]={40000,10000}
+t[20557]={3500,175}
+t[20576]={1400,350}
+t[20604]={500,0}
+t[20732]={100000,25000}
+t[20733]={100000,25000}
+t[20752]={3000,750}
+t[20753]={4000,1000}
+t[20754]={10000,2500}
+t[20755]={20000,5000}
+t[20756]={40000,10000}
+t[20757]={40000,10000}
+t[20758]={500,125}
+t[20761]={120000,30000}
+t[20844]={600,150}
+t[21030]={2000,100}
+t[21031]={4000,200}
+t[21033]={4000,200}
+t[21044]={1250,250}
 t[21099]={500,125}
+t[21115]={28230,7057}
+t[21116]={15230,3807}
+t[21117]={28230,7057}
+t[21118]={15230,3807}
+t[21119]={7230,1807}
+t[21120]={7230,1807}
+t[21176]={1000000,0}
+t[21177]={3000,37}
 t[21219]={5000,1250}
+t[21358]={12000,3000}
+t[21552]={2000,5}
+t[21557]={25,6}
+t[21558]={25,6}
+t[21559]={25,6}
+t[21563]={755555,188888}
+t[21565]={40000,10000}
+t[21566]={20000,5000}
+t[21567]={40000,10000}
+t[21568]={20000,5000}
+t[21571]={100,25}
+t[21574]={100,25}
+t[21576]={100,25}
+t[21721]={15,3}
+t[21747]={300,75}
+t[21815]={10,0}
+t[21829]={100,25}
+t[21833]={100,25}
+t[21939]={400000,100000}
+t[22014]={1333333,333333}
+t[22209]={50000,12500}
+t[22214]={50000,12500}
+t[22219]={50000,12500}
+t[22221]={80000,20000}
+t[22250]={1000,250}
+t[22307]={6000,1500}
+t[22308]={20000,5000}
+t[22310]={20000,5000}
+t[22312]={50000,12500}
+t[22324]={4000,200}
+t[22392]={25000,6250}
+t[22651]={165737,33147}
+t[22672]={166347,33269}
+t[22673]={250460,50092}
+t[22676]={253253,50650}
+t[22683]={90000,22500}
+t[22729]={8000,2000}
+t[22740]={219678,43935}
+t[22741]={220461,44092}
+t[22747]={167633,33526}
+t[22748]={242207,48441}
+t[22749]={211086,42217}
+t[22750]={211869,42373}
+t[22752]={170748,34149}
+t[22753]={171358,34271}
+t[22766]={50000,12500}
+t[22767]={50000,12500}
+t[22768]={50000,12500}
+t[22769]={50000,12500}
+t[22770]={50000,12500}
+t[22771]={50000,12500}
+t[22772]={50000,12500}
+t[22773]={50000,12500}
+t[22774]={50000,12500}
+t[23160]={4000,200}
+t[23161]={4000,200}
+t[23193]={1000000,250000}
 end)()
 D.avend = D.avend or {}
 ;(function() local t = D.avend
+t[151]="ab"
+t[152]="ab"
+t[227]="ab"
+t[228]="a"
+t[491]="ab"
+t[734]="ab"
+t[789]="a"
+t[791]="ab"
+t[829]="ab"
+t[1149]="ab"
+t[1198]="a"
+t[1243]="b"
+t[1250]="ab"
+t[1285]="ab"
+t[1287]="a"
+t[1297]="ab"
+t[1298]="a"
+t[1448]="ab"
+t[1452]="ab"
+t[1459]="a"
+t[1461]="b"
+t[1462]="a"
+t[1469]="b"
+t[1668]="a"
+t[1682]="ab"
+t[1685]="ab"
+t[1686]="b"
+t[1687]="a"
+t[1691]="ab"
+t[2084]="ab"
+t[2115]="ab"
+t[2134]="ab"
+t[2140]="ab"
+t[2286]="a"
+t[2401]="ab"
+t[2685]="b"
+t[2803]="ab"
+t[2806]="ab"
+t[2808]="ab"
+t[2820]="ab"
+t[2839]="a"
+t[2908]="ab"
+t[2997]="b"
+t[3015]="a"
+t[3018]="b"
+t[3053]="b"
+t[3072]="ab"
+t[3076]="ab"
+t[3078]="b"
+t[3088]="b"
+t[3158]="ab"
+t[3164]="ab"
+t[3165]="a"
+t[3186]="ab"
+t[3313]="ab"
 t[3322]="b"
+t[3350]="ab"
+t[3409]="a"
+t[3410]="a"
+t[3481]="ab"
+t[3488]="ab"
+t[3498]="ab"
+t[3541]="ab"
+t[3587]="ab"
 t[3589]="a"
-t[6256]="a"
-t[6325]="a"
-t[6330]="a"
-t[6365]="a"
-t[6529]="a"
-t[6530]="a"
-t[6532]="a"
-t[6533]="a"
-t[270312]="b"
-t[270313]="b"
-t[273636]="a"
+t[3608]="ab"
+t[3610]="a"
+t[3625]="ab"
+t[3951]="a"
+t[3962]="ab"
+t[4082]="ab"
+t[4084]="ab"
+t[4170]="ab"
+t[4173]="a"
+t[4182]="ab"
+t[4203]="a"
+t[4241]="ab"
+t[4555]="ab"
+t[4602]="a"
+t[4603]="b"
+t[4604]="a"
+t[4876]="ab"
+t[4889]="b"
+t[4892]="a"
+t[4896]="ab"
+t[5101]="ab"
+t[5122]="a"
+t[5123]="b"
+t[5134]="ab"
+t[5510]="b"
+t[6028]="ab"
+t[7942]="ab"
+t[7976]="ab"
+t[8131]="b"
+t[8139]="ab"
+t[8362]="ab"
+t[9548]="ab"
+t[9549]="a"
+t[9551]="ab"
+t[9552]="a"
+t[9553]="a"
+t[9555]="a"
+t[10369]="a"
+t[11038]="ab"
+t[11184]="b"
+t[11555]="ab"
+t[12021]="ab"
+t[12027]="ab"
+t[12029]="a"
+t[12036]="ab"
+t[12246]="ab"
+t[12959]="ab"
+t[12960]="ab"
+t[13216]="ab"
+t[13217]="ab"
+t[13218]="ab"
+t[13219]="ab"
+t[14301]="a"
+t[14624]="ab"
+t[15174]="ab"
+t[17598]="a"
+t[28989]="a"
+t[43411]="ab"
+t[244512]="ab"
+t[251537]="ab"
+t[252390]="ab"
+t[254358]="ab"
+t[255895]="ab"
+t[255897]="ab"
+t[257421]="a"
+t[258380]="ab"
+t[259860]="ab"
+t[260343]="ab"
+t[260566]="b"
+t[268238]="ab"
 end)()

@@ -3725,7 +3725,7 @@ D.tspell = D.tspell or {}
 t[499]={learn=768,n="Cat Form"}
 t[519]={learn=5388,n="Ghost Wolf"}
 t[542]={learn=530,n="zzOLDLearn Nature Resistance"}
-t[607]={learn=17951,n="Create Firestone"}
+t[607]={item=13699,learn=17951,n="Create Firestone"}
 t[652]={learn=6770,n="Sap"}
 t[665]={learn=3561,n="Teleport: Stormwind"}
 t[685]={learn=2812,n="Holy Wrath"}
@@ -3745,19 +3745,19 @@ t[1176]={learn=475,n="Remove Lesser Curse"}
 t[1191]={learn=205,n="Frostbolt"}
 t[1194]={learn=122,n="Frost Nova"}
 t[1196]={learn=10,n="Blizzard"}
-t[1197]={learn=6366,n="Create Firestone (Lesser)"}
+t[1197]={item=1254,learn=6366,n="Create Firestone (Lesser)"}
 t[1198]={learn=145,n="Fireball"}
 t[1200]={learn=7301,n="Frost Armor"}
-t[1210]={learn=759,n="Conjure Mana Agate"}
+t[1210]={item=5514,learn=759,n="Conjure Mana Agate"}
 t[1211]={learn=837,n="Frostbolt"}
 t[1214]={learn=7302,n="Ice Armor"}
 t[1225]={learn=865,n="Frost Nova"}
 t[1228]={learn=7320,n="Ice Armor"}
 t[1229]={learn=877,n="Elemental Fury"}
 t[1241]={learn=120,n="Cone of Cold"}
-t[1249]={learn=587,n="Conjure Food"}
-t[1250]={learn=597,n="Conjure Food"}
-t[1251]={learn=990,n="Conjure Food"}
+t[1249]={item=5349,learn=587,n="Conjure Food"}
+t[1250]={item=1113,learn=597,n="Conjure Food"}
+t[1251]={item=1114,learn=990,n="Conjure Food"}
 t[1252]={learn=588,n="Inner Fire"}
 t[1253]={learn=602,n="Inner Fire"}
 t[1254]={learn=1006,n="Inner Fire"}
@@ -3817,7 +3817,7 @@ t[1369]={learn=709,n="Drain Life"}
 t[1374]={learn=348,n="Immolate"}
 t[1375]={learn=707,n="Immolate"}
 t[1376]={learn=1094,n="Immolate"}
-t[1377]={learn=693,n="Create Soulstone (Minor)"}
+t[1377]={item=5232,learn=693,n="Create Soulstone (Minor)"}
 t[1381]={learn=695,n="Shadow Bolt"}
 t[1382]={learn=705,n="Shadow Bolt"}
 t[1383]={learn=696,n="Demon Skin"}
@@ -3954,34 +3954,34 @@ t[2142]={learn=2137,n="Fire Blast"}
 t[2143]={learn=2138,n="Fire Blast"}
 t[2154]={learn=3104,n="Journeyman Leatherworking",skill=165,step=2}
 t[2155]={learn=2108,n="Apprentice Leatherworking",skill=165,step=1}
-t[2177]={learn=2161,n="Embossed Leather Boots"}
-t[2178]={learn=2162,n="Embossed Leather Cloak"}
-t[2179]={learn=2168,n="Dark Leather Cloak"}
-t[2180]={learn=2166,n="Toughened Leather Armor"}
-t[2181]={learn=2167,n="Dark Leather Boots"}
+t[2177]={item=2309,learn=2161,n="Embossed Leather Boots"}
+t[2178]={item=2310,learn=2162,n="Embossed Leather Cloak"}
+t[2179]={item=2316,learn=2168,n="Dark Leather Cloak"}
+t[2180]={item=2314,learn=2166,n="Toughened Leather Armor"}
+t[2181]={item=2315,learn=2167,n="Dark Leather Boots"}
 t[2275]={learn=2259,n="Apprentice Alchemist",skill=171,step=1}
 t[2280]={learn=3101,n="Journeyman Alchemist",skill=171,step=2}
-t[2338]={learn=2153,n="Handstitched Leather Pants"}
-t[2339]={learn=2331,n="Minor Mana Potion"}
-t[2340]={learn=2332,n="Minor Rejuvenation Potion"}
-t[2341]={learn=2337,n="Lesser Healing Potion"}
+t[2338]={item=2303,learn=2153,n="Handstitched Leather Pants"}
+t[2339]={item=2455,learn=2331,n="Minor Mana Potion"}
+t[2340]={item=2456,learn=2332,n="Minor Rejuvenation Potion"}
+t[2341]={item=858,learn=2337,n="Lesser Healing Potion"}
 t[2372]={learn=2366,n="Apprentice Herbalist",skill=182,step=1}
 t[2373]={learn=2368,n="Journeyman Herbalist",skill=182,step=2}
-t[2414]={learn=2392,n="Red Linen Shirt"}
-t[2415]={learn=2393,n="White Linen Shirt"}
-t[2416]={learn=2394,n="Blue Linen Shirt"}
-t[2417]={learn=2395,n="Barbaric Linen Vest"}
-t[2418]={learn=2396,n="Green Linen Shirt"}
-t[2419]={learn=2397,n="Reinforced Linen Cape"}
-t[2421]={learn=2399,n="Green Woolen Vest"}
-t[2422]={learn=2401,n="Woolen Boots"}
-t[2423]={learn=2402,n="Woolen Cape"}
-t[2424]={learn=2406,n="Gray Woolen Shirt"}
+t[2414]={item=2575,learn=2392,n="Red Linen Shirt"}
+t[2415]={item=2576,learn=2393,n="White Linen Shirt"}
+t[2416]={item=2577,learn=2394,n="Blue Linen Shirt"}
+t[2417]={item=2578,learn=2395,n="Barbaric Linen Vest"}
+t[2418]={item=2579,learn=2396,n="Green Linen Shirt"}
+t[2419]={item=2580,learn=2397,n="Reinforced Linen Cape"}
+t[2421]={item=2582,learn=2399,n="Green Woolen Vest"}
+t[2422]={item=2583,learn=2401,n="Woolen Boots"}
+t[2423]={item=2584,learn=2402,n="Woolen Cape"}
+t[2424]={item=2587,learn=2406,n="Gray Woolen Shirt"}
 t[2551]={learn=2550,n="Apprentice Cook",skill=185,step=1}
-t[2559]={learn=2539,n="Spiced Wolf Meat"}
-t[2561]={learn=2541,n="Coyote Steak"}
-t[2562]={learn=2544,n="Crab Cake"}
-t[2563]={learn=2546,n="Dry Pork Ribs"}
+t[2559]={item=2680,learn=2539,n="Spiced Wolf Meat"}
+t[2561]={item=2684,learn=2541,n="Coyote Steak"}
+t[2562]={item=2683,learn=2544,n="Crab Cake"}
+t[2563]={item=2687,learn=2546,n="Dry Pork Ribs"}
 t[2570]={learn=2565,n="Shield Block"}
 t[2581]={learn=2575,n="Apprentice Miner",skill=186,step=1}
 t[2582]={learn=2576,n="Journeyman Miner",skill=186,step=2}
@@ -3990,36 +3990,36 @@ t[2593]={learn=2589,n="Backstab"}
 t[2594]={learn=2590,n="Backstab"}
 t[2595]={learn=2591,n="Backstab"}
 t[2688]={learn=2687,n="Bloodrage"}
-t[2743]={learn=2662,n="Copper Chain Pants"}
-t[2744]={learn=2661,n="Copper Chain Belt"}
-t[2745]={learn=2664,n="Runed Copper Bracers"}
-t[2746]={learn=2665,n="Coarse Sharpening Stone"}
-t[2747]={learn=2666,n="Runed Copper Belt"}
-t[2749]={learn=2668,n="Rough Bronze Leggings"}
-t[2750]={learn=2670,n="Rough Bronze Cuirass"}
-t[2751]={learn=2672,n="Patterned Bronze Bracers"}
-t[2752]={learn=2674,n="Heavy Sharpening Stone"}
-t[2753]={learn=2675,n="Shining Silver Breastplate"}
-t[2754]={learn=2737,n="Copper Mace"}
-t[2755]={learn=2738,n="Copper Axe"}
-t[2756]={learn=2739,n="Copper Shortsword"}
-t[2757]={learn=2740,n="Bronze Mace"}
-t[2758]={learn=2741,n="Bronze Axe"}
-t[2759]={learn=2742,n="Bronze Shortsword"}
+t[2743]={item=2852,learn=2662,n="Copper Chain Pants"}
+t[2744]={item=2851,learn=2661,n="Copper Chain Belt"}
+t[2745]={item=2854,learn=2664,n="Runed Copper Bracers"}
+t[2746]={item=2863,learn=2665,n="Coarse Sharpening Stone"}
+t[2747]={item=2857,learn=2666,n="Runed Copper Belt"}
+t[2749]={item=2865,learn=2668,n="Rough Bronze Leggings"}
+t[2750]={item=2866,learn=2670,n="Rough Bronze Cuirass"}
+t[2751]={item=2868,learn=2672,n="Patterned Bronze Bracers"}
+t[2752]={item=2871,learn=2674,n="Heavy Sharpening Stone"}
+t[2753]={item=2870,learn=2675,n="Shining Silver Breastplate"}
+t[2754]={item=2844,learn=2737,n="Copper Mace"}
+t[2755]={item=2845,learn=2738,n="Copper Axe"}
+t[2756]={item=2847,learn=2739,n="Copper Shortsword"}
+t[2757]={item=2848,learn=2740,n="Bronze Mace"}
+t[2758]={item=2849,learn=2741,n="Bronze Axe"}
+t[2759]={item=2850,learn=2742,n="Bronze Shortsword"}
 t[2788]={learn=2782,n="Remove Curse"}
 t[2793]={learn=2791,n="Power Word: Fortitude"}
 t[2799]={learn=2767,n="Shadow Word: Pain"}
 t[2804]={learn=2800,n="Lay on Hands"}
-t[2843]={learn=2835,n="Deadly Poison"}
-t[2844]={learn=2837,n="Deadly Poison"}
+t[2843]={item=2892,learn=2835,n="Deadly Poison"}
+t[2844]={item=2893,learn=2837,n="Deadly Poison"}
 t[2851]={learn=17,n="Power Word: Shield"}
 t[2858]={learn=2855,n="Detect Magic"}
 t[2862]={learn=2860,n="Chain Lightning"}
 t[2863]={learn=10605,n="Chain Lightning"}
 t[2874]={learn=2870,n="Cure Disease"}
-t[2883]={learn=2160,n="Embossed Leather Vest"}
-t[2884]={learn=2165,n="Medium Armor Kit"}
-t[2886]={learn=2159,n="Fine Leather Cloak"}
+t[2883]={item=2300,learn=2160,n="Embossed Leather Vest"}
+t[2884]={item=2313,learn=2165,n="Medium Armor Kit"}
+t[2886]={item=2308,learn=2159,n="Fine Leather Cloak"}
 t[2889]={learn=9907,n="Faerie Fire"}
 t[2897]={learn=2893,n="Abolish Poison"}
 t[2898]={learn=3034,n="Viper Sting"}
@@ -4030,72 +4030,72 @@ t[2919]={learn=5195,n="Entangling Roots"}
 t[2920]={learn=5196,n="Entangling Roots"}
 t[2942]={learn=2941,n="Immolate"}
 t[2945]={learn=5676,n="Searing Pain"}
-t[2966]={learn=2964,n="Bolt of Woolen Cloth"}
-t[2967]={learn=2386,n="Linen Boots"}
+t[2966]={item=2997,learn=2964,n="Bolt of Woolen Cloth"}
+t[2967]={item=2569,learn=2386,n="Linen Boots"}
 t[2971]={learn=132,n="Detect Lesser Invisibility"}
 t[2972]={learn=2970,n="Detect Invisibility"}
 t[2979]={learn=2974,n="Wing Clip"}
 t[2984]={learn=2983,n="Sprint"}
-t[2996]={learn=2385,n="Brown Linen Vest"}
+t[2996]={item=2568,learn=2385,n="Brown Linen Vest"}
 t[3030]={learn=3029,n="Claw"}
 t[3046]={learn=15430,n="Holy Nova"}
 t[3047]={learn=3043,n="Scorpid Sting"}
 t[3048]={learn=3044,n="Arcane Shot"}
 t[3049]={learn=3045,n="Rapid Fire"}
 t[3061]={learn=17387,n="zzOLDFaerie Fire (Bear)"}
-t[3118]={learn=3116,n="Coarse Weightstone"}
-t[3119]={learn=3117,n="Heavy Weightstone"}
+t[3118]={item=3240,learn=3116,n="Coarse Weightstone"}
+t[3119]={item=3241,learn=3117,n="Heavy Weightstone"}
 t[3128]={learn=3127,n="Parry"}
 t[3139]={learn=779,n="Swipe"}
 t[3142]={learn=3140,n="Fireball"}
-t[3178]={learn=3450,n="Elixir of Fortitude"}
-t[3179]={learn=3171,n="Elixir of Wisdom"}
-t[3181]={learn=3173,n="Lesser Mana Potion"}
-t[3184]={learn=3170,n="Weak Troll's Blood Potion"}
-t[3185]={learn=3176,n="Strong Troll's Blood Potion"}
-t[3186]={learn=3177,n="Elixir of Defense"}
+t[3178]={item=3825,learn=3450,n="Elixir of Fortitude"}
+t[3179]={item=3383,learn=3171,n="Elixir of Wisdom"}
+t[3181]={item=3385,learn=3173,n="Lesser Mana Potion"}
+t[3184]={item=3382,learn=3170,n="Weak Troll's Blood Potion"}
+t[3185]={item=3388,learn=3176,n="Strong Troll's Blood Potion"}
+t[3186]={item=3389,learn=3177,n="Elixir of Defense"}
 t[3279]={learn=3273,n="Apprentice First Aid",skill=129,step=1}
 t[3280]={learn=3274,n="Journeyman First Aid",skill=129,step=2}
-t[3281]={learn=3276,n="Heavy Linen Bandage"}
-t[3282]={learn=3277,n="Wool Bandage"}
-t[3283]={learn=3278,n="Heavy Wool Bandage"}
-t[3298]={learn=3292,n="Heavy Copper Broadsword"}
-t[3299]={learn=3293,n="Copper Battle Axe"}
-t[3300]={learn=3294,n="Thick War Axe"}
-t[3301]={learn=3296,n="Heavy Bronze Mace"}
-t[3313]={learn=3304,n="Smelt Tin"}
-t[3314]={learn=2659,n="Smelt Bronze"}
-t[3315]={learn=3308,n="Smelt Gold"}
-t[3316]={learn=3307,n="Smelt Iron"}
-t[3317]={learn=2658,n="Smelt Silver"}
-t[3340]={learn=3319,n="Copper Chain Boots"}
-t[3341]={learn=3320,n="Rough Grinding Stone"}
-t[3342]={learn=3323,n="Runed Copper Gauntlets"}
-t[3343]={learn=3324,n="Runed Copper Pants"}
-t[3344]={learn=3326,n="Coarse Grinding Stone"}
-t[3345]={learn=3328,n="Rough Bronze Shoulders"}
-t[3346]={learn=3331,n="Silvered Bronze Boots"}
-t[3347]={learn=3333,n="Silvered Bronze Gauntlets"}
-t[3348]={learn=3337,n="Heavy Grinding Stone"}
-t[3383]={learn=4094,n="Recipe: Barbecued Buzzard Wing"}
+t[3281]={item=2581,learn=3276,n="Heavy Linen Bandage"}
+t[3282]={item=3530,learn=3277,n="Wool Bandage"}
+t[3283]={item=3531,learn=3278,n="Heavy Wool Bandage"}
+t[3298]={item=3487,learn=3292,n="Heavy Copper Broadsword"}
+t[3299]={item=3488,learn=3293,n="Copper Battle Axe"}
+t[3300]={item=3489,learn=3294,n="Thick War Axe"}
+t[3301]={item=3491,learn=3296,n="Heavy Bronze Mace"}
+t[3313]={item=3576,learn=3304,n="Smelt Tin"}
+t[3314]={item=2841,learn=2659,n="Smelt Bronze"}
+t[3315]={item=3577,learn=3308,n="Smelt Gold"}
+t[3316]={item=3575,learn=3307,n="Smelt Iron"}
+t[3317]={item=2842,learn=2658,n="Smelt Silver"}
+t[3340]={item=3469,learn=3319,n="Copper Chain Boots"}
+t[3341]={item=3470,learn=3320,n="Rough Grinding Stone"}
+t[3342]={item=3472,learn=3323,n="Runed Copper Gauntlets"}
+t[3343]={item=3473,learn=3324,n="Runed Copper Pants"}
+t[3344]={item=3478,learn=3326,n="Coarse Grinding Stone"}
+t[3345]={item=3480,learn=3328,n="Rough Bronze Shoulders"}
+t[3346]={item=3482,learn=3331,n="Silvered Bronze Boots"}
+t[3347]={item=3483,learn=3333,n="Silvered Bronze Gauntlets"}
+t[3348]={item=3486,learn=3337,n="Heavy Grinding Stone"}
+t[3383]={item=4457,learn=4094,n="Recipe: Barbecued Buzzard Wing"}
 t[3412]={learn=3102,n="Journeyman Cook",skill=185,step=2}
-t[3422]={learn=3420,n="Crippling Poison"}
-t[3423]={learn=3421,n="Crippling Poison"}
+t[3422]={item=3775,learn=3420,n="Crippling Poison"}
+t[3423]={item=3776,learn=3421,n="Crippling Poison"}
 t[3433]={learn=7369,n="Cleave"}
 t[3434]={learn=11608,n="Cleave"}
 t[3435]={learn=11609,n="Cleave"}
-t[3458]={learn=3447,n="Healing Potion"}
-t[3459]={learn=3448,n="Lesser Invisibility Potion"}
-t[3461]={learn=3452,n="Mana Potion"}
+t[3458]={item=929,learn=3447,n="Healing Potion"}
+t[3459]={item=3823,learn=3448,n="Lesser Invisibility Potion"}
+t[3461]={item=3827,learn=3452,n="Mana Potion"}
 t[3465]={learn=3464,n="Expert Alchemist",skill=171,step=3}
 t[3473]={learn=3472,n="Holy Light"}
-t[3516]={learn=3491,n="Big Bronze Knife"}
-t[3521]={learn=3501,n="Green Iron Bracers"}
-t[3522]={learn=3502,n="Green Iron Helm"}
-t[3524]={learn=3506,n="Green Iron Leggings"}
-t[3525]={learn=3508,n="Green Iron Hauberk"}
+t[3516]={item=3848,learn=3491,n="Big Bronze Knife"}
+t[3521]={item=3835,learn=3501,n="Green Iron Bracers"}
+t[3522]={item=3836,learn=3502,n="Green Iron Helm"}
+t[3524]={item=3842,learn=3506,n="Green Iron Leggings"}
+t[3525]={item=3844,learn=3508,n="Green Iron Hauberk"}
 t[3539]={learn=3538,n="Expert Blacksmith",skill=164,step=3}
-t[3553]={learn=3552,n="Conjure Mana Jade"}
+t[3553]={item=5513,learn=3552,n="Conjure Mana Jade"}
 t[3568]={learn=3564,n="Expert Miner",skill=186,step=3}
 t[3571]={learn=3570,n="Expert Herbalist",skill=182,step=3}
 t[3576]={learn=2139,n="Counterspell"}
@@ -4104,7 +4104,7 @@ t[3578]={learn=3565,n="Teleport: Darnassus"}
 t[3579]={learn=3566,n="Teleport: Thunder Bluff"}
 t[3580]={learn=3567,n="Teleport: Orgrimmar"}
 t[3581]={learn=3562,n="Teleport: Ironforge"}
-t[3596]={learn=3569,n="Smelt Steel"}
+t[3596]={item=3859,learn=3569,n="Smelt Steel"}
 t[3628]={learn=3627,n="Rejuvenation"}
 t[3663]={learn=3661,n="Mend Pet"}
 t[3664]={learn=3662,n="Mend Pet"}
@@ -4114,83 +4114,83 @@ t[3705]={learn=3698,n="Health Funnel"}
 t[3706]={learn=3699,n="Health Funnel"}
 t[3707]={learn=3700,n="Health Funnel"}
 t[3739]={learn=17390,n="Faerie Fire (Feral)"}
-t[3781]={learn=3780,n="Heavy Armor Kit"}
-t[3782]={learn=3753,n="Handstitched Leather Belt"}
-t[3783]={learn=3755,n="Linen Bag"}
-t[3784]={learn=3756,n="Embossed Leather Gloves"}
-t[3785]={learn=3757,n="Woolen Bag"}
-t[3786]={learn=3759,n="Embossed Leather Pants"}
-t[3787]={learn=3760,n="Hillman's Cloak"}
-t[3788]={learn=3761,n="Fine Leather Tunic"}
-t[3789]={learn=3763,n="Fine Leather Belt"}
-t[3790]={learn=3764,n="Hillman's Leather Gloves"}
-t[3792]={learn=3766,n="Dark Leather Belt"}
-t[3793]={learn=3768,n="Hillman's Shoulders"}
-t[3794]={learn=3770,n="Toughened Leather Gloves"}
-t[3795]={learn=3774,n="Green Leather Belt"}
-t[3797]={learn=3776,n="Green Leather Bracers"}
+t[3781]={item=4265,learn=3780,n="Heavy Armor Kit"}
+t[3782]={item=4237,learn=3753,n="Handstitched Leather Belt"}
+t[3783]={item=4238,learn=3755,n="Linen Bag"}
+t[3784]={item=4239,learn=3756,n="Embossed Leather Gloves"}
+t[3785]={item=4240,learn=3757,n="Woolen Bag"}
+t[3786]={item=4242,learn=3759,n="Embossed Leather Pants"}
+t[3787]={item=3719,learn=3760,n="Hillman's Cloak"}
+t[3788]={item=4243,learn=3761,n="Fine Leather Tunic"}
+t[3789]={item=4246,learn=3763,n="Fine Leather Belt"}
+t[3790]={item=4247,learn=3764,n="Hillman's Leather Gloves"}
+t[3792]={item=4249,learn=3766,n="Dark Leather Belt"}
+t[3793]={item=4251,learn=3768,n="Hillman's Shoulders"}
+t[3794]={item=4253,learn=3770,n="Toughened Leather Gloves"}
+t[3795]={item=4257,learn=3774,n="Green Leather Belt"}
+t[3797]={item=4259,learn=3776,n="Green Leather Bracers"}
 t[3812]={learn=3811,n="Expert Leatherworking",skill=165,step=3}
-t[3814]={learn=3813,n="Small Silk Pack"}
-t[3819]={learn=3817,n="Cured Medium Hide"}
-t[3820]={learn=3818,n="Cured Heavy Hide"}
-t[3821]={learn=3816,n="Cured Light Hide"}
-t[3874]={learn=3839,n="Bolt of Silk"}
-t[3875]={learn=3865,n="Bolt of Mageweave"}
-t[3876]={learn=3840,n="Heavy Linen Gloves"}
-t[3877]={learn=3841,n="Green Linen Bracers"}
-t[3878]={learn=3842,n="Handstitched Linen Britches"}
-t[3879]={learn=3843,n="Heavy Woolen Gloves"}
-t[3880]={learn=3845,n="Soft-soled Linen Boots"}
-t[3881]={learn=3848,n="Double-stitched Woolen Shoulders"}
-t[3882]={learn=3850,n="Heavy Woolen Pants"}
-t[3884]={learn=3852,n="Gloves of Meditation"}
-t[3886]={learn=3855,n="Spidersilk Boots"}
-t[3888]={learn=3859,n="Azure Silk Vest"}
-t[3889]={learn=3861,n="Long Silken Cloak"}
-t[3890]={learn=3866,n="Stylish Red Shirt"}
-t[3893]={learn=3871,n="Formal White Shirt"}
+t[3814]={item=4245,learn=3813,n="Small Silk Pack"}
+t[3819]={item=4233,learn=3817,n="Cured Medium Hide"}
+t[3820]={item=4236,learn=3818,n="Cured Heavy Hide"}
+t[3821]={item=4231,learn=3816,n="Cured Light Hide"}
+t[3874]={item=4305,learn=3839,n="Bolt of Silk"}
+t[3875]={item=4339,learn=3865,n="Bolt of Mageweave"}
+t[3876]={item=4307,learn=3840,n="Heavy Linen Gloves"}
+t[3877]={item=4308,learn=3841,n="Green Linen Bracers"}
+t[3878]={item=4309,learn=3842,n="Handstitched Linen Britches"}
+t[3879]={item=4310,learn=3843,n="Heavy Woolen Gloves"}
+t[3880]={item=4312,learn=3845,n="Soft-soled Linen Boots"}
+t[3881]={item=4314,learn=3848,n="Double-stitched Woolen Shoulders"}
+t[3882]={item=4316,learn=3850,n="Heavy Woolen Pants"}
+t[3884]={item=4318,learn=3852,n="Gloves of Meditation"}
+t[3886]={item=4320,learn=3855,n="Spidersilk Boots"}
+t[3888]={item=4324,learn=3859,n="Azure Silk Vest"}
+t[3889]={item=4326,learn=3861,n="Long Silken Cloak"}
+t[3890]={item=4330,learn=3866,n="Stylish Red Shirt"}
+t[3893]={item=4334,learn=3871,n="Formal White Shirt"}
 t[3911]={learn=3908,n="Apprentice Tailor",skill=197,step=1}
 t[3912]={learn=3909,n="Journeyman Tailor",skill=197,step=2}
 t[3913]={learn=3910,n="Expert Tailor",skill=197,step=3}
-t[3916]={learn=3914,n="Brown Linen Pants"}
-t[3917]={learn=3915,n="Brown Linen Shirt"}
-t[3984]={learn=3922,n="Handful of Copper Bolts"}
-t[3985]={learn=3923,n="Rough Copper Bomb"}
-t[3986]={learn=3924,n="Copper Tube"}
-t[3987]={learn=3925,n="Rough Boomstick"}
-t[3988]={learn=3977,n="Crude Scope"}
-t[3990]={learn=3973,n="Silver Contact"}
-t[3991]={learn=3926,n="Copper Modulator"}
-t[3992]={learn=3929,n="Coarse Blasting Powder"}
-t[3993]={learn=3930,n="Crafted Heavy Shot"}
-t[3994]={learn=3931,n="Coarse Dynamite"}
-t[3995]={learn=3932,n="Target Dummy"}
-t[3997]={learn=3934,n="Flying Tiger Goggles"}
-t[3998]={learn=3936,n="Deadly Blunderbuss"}
-t[3999]={learn=3937,n="Large Copper Bomb"}
-t[4000]={learn=3938,n="Bronze Tube"}
-t[4001]={learn=3978,n="Standard Scope"}
-t[4003]={learn=3941,n="Small Bronze Bomb"}
-t[4005]={learn=3942,n="Whirring Bronze Gizmo"}
-t[4006]={learn=3945,n="Heavy Blasting Powder"}
-t[4007]={learn=3946,n="Heavy Dynamite"}
-t[4008]={learn=3947,n="Crafted Solid Shot"}
-t[4009]={learn=3949,n="Silver-plated Shotgun"}
-t[4010]={learn=3950,n="Big Bronze Bomb"}
-t[4012]={learn=3953,n="Bronze Framework"}
-t[4013]={learn=3955,n="Explosive Sheep"}
-t[4014]={learn=3956,n="Green Tinted Goggles"}
-t[4016]={learn=3958,n="Iron Strut"}
-t[4017]={learn=3961,n="Gyrochronatom"}
-t[4018]={learn=3962,n="Iron Grenade"}
-t[4019]={learn=3963,n="Compact Harvest Reaper Kit"}
-t[4020]={learn=3964,n="BKP \"Impact\" Shot"}
-t[4022]={learn=3965,n="Advanced Target Dummy"}
-t[4023]={learn=3967,n="Big Iron Bomb"}
+t[3916]={item=4343,learn=3914,n="Brown Linen Pants"}
+t[3917]={item=4344,learn=3915,n="Brown Linen Shirt"}
+t[3984]={item=4359,learn=3922,n="Handful of Copper Bolts"}
+t[3985]={item=4360,learn=3923,n="Rough Copper Bomb"}
+t[3986]={item=4361,learn=3924,n="Copper Tube"}
+t[3987]={item=4362,learn=3925,n="Rough Boomstick"}
+t[3988]={item=4405,learn=3977,n="Crude Scope"}
+t[3990]={item=4404,learn=3973,n="Silver Contact"}
+t[3991]={item=4363,learn=3926,n="Copper Modulator"}
+t[3992]={item=4364,learn=3929,n="Coarse Blasting Powder"}
+t[3993]={item=8068,learn=3930,n="Crafted Heavy Shot"}
+t[3994]={item=4365,learn=3931,n="Coarse Dynamite"}
+t[3995]={item=4366,learn=3932,n="Target Dummy"}
+t[3997]={item=4368,learn=3934,n="Flying Tiger Goggles"}
+t[3998]={item=4369,learn=3936,n="Deadly Blunderbuss"}
+t[3999]={item=4370,learn=3937,n="Large Copper Bomb"}
+t[4000]={item=4371,learn=3938,n="Bronze Tube"}
+t[4001]={item=4406,learn=3978,n="Standard Scope"}
+t[4003]={item=4374,learn=3941,n="Small Bronze Bomb"}
+t[4005]={item=4375,learn=3942,n="Whirring Bronze Gizmo"}
+t[4006]={item=4377,learn=3945,n="Heavy Blasting Powder"}
+t[4007]={item=4378,learn=3946,n="Heavy Dynamite"}
+t[4008]={item=8069,learn=3947,n="Crafted Solid Shot"}
+t[4009]={item=4379,learn=3949,n="Silver-plated Shotgun"}
+t[4010]={item=4380,learn=3950,n="Big Bronze Bomb"}
+t[4012]={item=4382,learn=3953,n="Bronze Framework"}
+t[4013]={item=4384,learn=3955,n="Explosive Sheep"}
+t[4014]={item=4385,learn=3956,n="Green Tinted Goggles"}
+t[4016]={item=4387,learn=3958,n="Iron Strut"}
+t[4017]={item=4389,learn=3961,n="Gyrochronatom"}
+t[4018]={item=4390,learn=3962,n="Iron Grenade"}
+t[4019]={item=4391,learn=3963,n="Compact Harvest Reaper Kit"}
+t[4020]={item=3034,learn=3964,n="BKP \"Impact\" Shot"}
+t[4022]={item=4392,learn=3965,n="Advanced Target Dummy"}
+t[4023]={item=4394,learn=3967,n="Big Iron Bomb"}
 t[4039]={learn=4036,n="Apprentice Engineer",skill=202,step=1}
 t[4040]={learn=4037,n="Journeyman Engineer",skill=202,step=2}
 t[4041]={learn=4038,n="Expert Engineer",skill=202,step=3}
-t[4095]={learn=4094,n="Barbecued Buzzard Wing"}
+t[4095]={item=4457,learn=4094,n="Barbecued Buzzard Wing"}
 t[4990]={learn=4987,n="Cleanse"}
 t[5117]={learn=5116,n="Concussive Shot"}
 t[5131]={learn=5118,n="Aspect of the Cheetah"}
@@ -4236,9 +4236,9 @@ t[5387]={learn=2645,n="Ghost Wolf"}
 t[5486]={learn=5484,n="Howl of Terror"}
 t[5499]={learn=1953,n="Blink"}
 t[5501]={learn=5500,n="Sense Demons"}
-t[5507]={learn=5504,n="Conjure Water"}
-t[5565]={learn=5505,n="Conjure Water"}
-t[5566]={learn=5506,n="Conjure Water"}
+t[5507]={item=5350,learn=5504,n="Conjure Water"}
+t[5565]={item=2288,learn=5505,n="Conjure Water"}
+t[5566]={item=2136,learn=5506,n="Conjure Water"}
 t[5572]={learn=498,n="Divine Protection"}
 t[5574]={learn=5573,n="Divine Protection"}
 t[5584]={learn=853,n="Hammer of Justice"}
@@ -4257,7 +4257,7 @@ t[5709]={learn=1949,n="Hellfire"}
 t[5731]={learn=5730,n="Stoneclaw Totem"}
 t[5736]={learn=1714,n="Curse of Tongues"}
 t[5741]={learn=5740,n="Rain of Fire"}
-t[5768]={learn=5763,n="Mind-numbing Poison"}
+t[5768]={item=5237,learn=5763,n="Mind-numbing Poison"}
 t[5783]={learn=5782,n="Fear"}
 t[5949]={learn=4734,n="Toughen Hide"}
 t[5950]={learn=4735,n="Vital Wound"}
@@ -4277,8 +4277,8 @@ t[6082]={learn=6077,n="Renew"}
 t[6083]={learn=6078,n="Renew"}
 t[6116]={learn=168,n="Frost Armor"}
 t[6121]={learn=6117,n="Mage Armor"}
-t[6128]={learn=6127,n="Conjure Water"}
-t[6130]={learn=6129,n="Conjure Food"}
+t[6128]={item=3772,learn=6127,n="Conjure Water"}
+t[6130]={item=1487,learn=6129,n="Conjure Food"}
 t[6132]={learn=6131,n="Frost Nova"}
 t[6142]={learn=6141,n="Blizzard"}
 t[6144]={learn=6143,n="Frost Ward"}
@@ -4353,19 +4353,19 @@ t[6454]={learn=6450,n="Pet Resistance"}
 t[6455]={learn=6451,n="Pet Resistance"}
 t[6456]={learn=6452,n="Pet Resistance"}
 t[6457]={learn=6453,n="Pet Resistance"}
-t[6459]={learn=6458,n="Ornate Spyglass"}
+t[6459]={item=5507,learn=6458,n="Ornate Spyglass"}
 t[6460]={learn=6463,n="Lockpicking",skill=242,step=3}
 t[6480]={learn=1804,n="Pick Lock"}
-t[6485]={learn=2362,n="Create Spellstone"}
+t[6485]={item=5522,learn=2362,n="Create Spellstone"}
 t[6492]={learn=1706,n="Levitate"}
 t[6493]={learn=130,n="Slow Fall"}
 t[6496]={learn=6495,n="Sentry Totem"}
-t[6502]={learn=6499,n="Boiled Clams"}
-t[6503]={learn=6500,n="Goblin Deviled Clams"}
+t[6502]={item=5525,learn=6499,n="Boiled Clams"}
+t[6503]={item=5527,learn=6500,n="Goblin Deviled Clams"}
 t[6505]={learn=2094,n="Blind"}
-t[6511]={learn=6510,n="Blinding Powder"}
-t[6520]={learn=6517,n="Pearl-handled Dagger"}
-t[6522]={learn=6521,n="Pearl-clasped Cloak"}
+t[6511]={item=5530,learn=6510,n="Blinding Powder"}
+t[6520]={item=5540,learn=6517,n="Pearl-handled Dagger"}
+t[6522]={item=5542,learn=6521,n="Pearl-clasped Cloak"}
 t[6543]={learn=11549,n="Battle Shout"}
 t[6549]={learn=6546,n="Rend"}
 t[6550]={learn=6547,n="Rend"}
@@ -4375,10 +4375,10 @@ t[6556]={learn=6554,n="Pummel"}
 t[6573]={learn=6572,n="Revenge"}
 t[6575]={learn=6574,n="Revenge"}
 t[6579]={learn=6577,n="Intimidating Growl"}
-t[6662]={learn=6661,n="Barbaric Harness"}
+t[6662]={item=5739,learn=6661,n="Barbaric Harness"}
 t[6667]={learn=6666,n="Survival Instinct"}
 t[6674]={learn=6673,n="Battle Shout"}
-t[6691]={learn=6690,n="Lesser Wizard's Robe"}
+t[6691]={item=5766,learn=6690,n="Lesser Wizard's Robe"}
 t[6734]={learn=1966,n="Feint"}
 t[6735]={learn=408,n="Kidney Shot"}
 t[6736]={learn=1943,n="Rupture"}
@@ -4410,13 +4410,13 @@ t[6941]={learn=6940,n="Blessing of Sacrifice"}
 t[6999]={learn=14288,n="Multi-Shot"}
 t[7109]={learn=750,n="Plate Mail"}
 t[7130]={learn=7128,n="Inner Fire"}
-t[7146]={learn=7135,n="Dark Leather Pants"}
-t[7148]={learn=7147,n="Guardian Pants"}
-t[7152]={learn=7151,n="Barbaric Shoulders"}
-t[7157]={learn=7156,n="Guardian Gloves"}
-t[7180]={learn=7179,n="Elixir of Water Breathing"}
-t[7182]={learn=7181,n="Greater Healing Potion"}
-t[7225]={learn=7223,n="Golden Scale Bracers"}
+t[7146]={item=5961,learn=7135,n="Dark Leather Pants"}
+t[7148]={item=5962,learn=7147,n="Guardian Pants"}
+t[7152]={item=5964,learn=7151,n="Barbaric Shoulders"}
+t[7157]={item=5966,learn=7156,n="Guardian Gloves"}
+t[7180]={item=5996,learn=7179,n="Elixir of Water Breathing"}
+t[7182]={item=1710,learn=7181,n="Greater Healing Potion"}
+t[7225]={item=6040,learn=7223,n="Golden Scale Bracers"}
 t[7296]={learn=7294,n="Retribution Aura"}
 t[7323]={learn=7322,n="Frostbolt"}
 t[7374]={learn=7372,n="Hamstring"}
@@ -4428,18 +4428,18 @@ t[7385]={learn=7384,n="Overpower"}
 t[7401]={learn=7400,n="Mocking Blow"}
 t[7403]={learn=7402,n="Mocking Blow"}
 t[7406]={learn=7405,n="Sunder Armor"}
-t[7409]={learn=7408,n="Heavy Copper Maul"}
+t[7409]={item=6214,learn=7408,n="Heavy Copper Maul"}
 t[7414]={learn=7411,n="Apprentice Enchanting",skill=333,step=1}
 t[7415]={learn=7412,n="Journeyman Enchanting",skill=333,step=2}
 t[7416]={learn=7413,n="Expert Enchanting",skill=333,step=3}
 t[7422]={learn=7420,n="Enchant Chest - Minor Health"}
 t[7429]={learn=7428,n="Enchant Bracer - Minor Deflection"}
-t[7431]={learn=7430,n="Arclight Spanner"}
+t[7431]={item=6219,learn=7430,n="Arclight Spanner"}
 t[7441]={learn=7454,n="Enchant Cloak - Minor Resistance"}
 t[7459]={learn=7457,n="Enchant Bracer - Minor Stamina"}
 t[7461]={learn=7771,n="Enchant Cloak - Minor Protection"}
-t[7626]={learn=7623,n="Brown Linen Robe"}
-t[7627]={learn=7624,n="White Linen Robe"}
+t[7626]={item=6238,learn=7623,n="Brown Linen Robe"}
+t[7627]={item=6241,learn=7624,n="White Linen Robe"}
 t[7642]={learn=7641,n="Shadow Bolt"}
 t[7647]={learn=7646,n="Curse of Weakness"}
 t[7649]={learn=7648,n="Corruption"}
@@ -4458,18 +4458,18 @@ t[7746]={learn=7745,n="Enchant 2H Weapon - Minor Impact"}
 t[7749]={learn=7748,n="Enchant Chest - Lesser Health"}
 t[7789]={learn=7788,n="Enchant Weapon - Minor Striking"}
 t[7796]={learn=7779,n="Enchant Bracer - Minor Agility"}
-t[7797]={learn=7795,n="Runed Silver Rod"}
-t[7819]={learn=7817,n="Rough Bronze Boots"}
-t[7820]={learn=7818,n="Silver Rod"}
-t[7838]={learn=7836,n="Blackmouth Oil"}
-t[7839]={learn=7837,n="Fire Oil"}
-t[7842]={learn=7841,n="Swim Speed Potion"}
-t[7846]={learn=7845,n="Elixir of Firepower"}
+t[7797]={item=6339,learn=7795,n="Runed Silver Rod"}
+t[7819]={item=6350,learn=7817,n="Rough Bronze Boots"}
+t[7820]={item=6338,learn=7818,n="Silver Rod"}
+t[7838]={item=6370,learn=7836,n="Blackmouth Oil"}
+t[7839]={item=6371,learn=7837,n="Fire Oil"}
+t[7842]={item=6372,learn=7841,n="Swim Speed Potion"}
+t[7846]={item=6373,learn=7845,n="Elixir of Firepower"}
 t[7858]={learn=7857,n="Enchant Chest - Health"}
 t[7862]={learn=7861,n="Enchant Cloak - Lesser Fire Resistance"}
 t[7889]={learn=7887,n="Overpower"}
-t[7930]={learn=7928,n="Silk Bandage"}
-t[7936]={learn=7934,n="Anti-Venom"}
+t[7930]={item=6450,learn=7928,n="Silk Bandage"}
+t[7936]={item=6452,learn=7934,n="Anti-Venom"}
 t[8006]={learn=8005,n="Healing Wave"}
 t[8007]={learn=8004,n="Lesser Healing Wave"}
 t[8009]={learn=8008,n="Lesser Healing Wave"}
@@ -4526,7 +4526,7 @@ t[8237]={learn=8235,n="Windfury Weapon"}
 t[8252]={learn=8249,n="Flametongue Totem"}
 t[8290]={learn=8288,n="Drain Soul"}
 t[8291]={learn=8289,n="Drain Soul"}
-t[8336]={learn=8334,n="Practice Lock"}
+t[8336]={item=6712,learn=8334,n="Practice Lock"}
 t[8381]={learn=8380,n="Sunder Armor"}
 t[8403]={learn=8400,n="Fireball"}
 t[8404]={learn=8401,n="Fireball"}
@@ -4554,10 +4554,10 @@ t[8459]={learn=8457,n="Fire Ward"}
 t[8460]={learn=8458,n="Fire Ward"}
 t[8463]={learn=8461,n="Frost Ward"}
 t[8464]={learn=8462,n="Frost Ward"}
-t[8466]={learn=8465,n="Simple Dress"}
-t[8468]={learn=8467,n="White Woolen Dress"}
-t[8490]={learn=8483,n="White Swashbuckler's Shirt"}
-t[8491]={learn=8489,n="Red Swashbuckler's Shirt"}
+t[8466]={item=6786,learn=8465,n="Simple Dress"}
+t[8468]={item=6787,learn=8467,n="White Woolen Dress"}
+t[8490]={item=6795,learn=8483,n="White Swashbuckler's Shirt"}
+t[8491]={item=6796,learn=8489,n="Red Swashbuckler's Shirt"}
 t[8493]={learn=8492,n="Cone of Cold"}
 t[8496]={learn=8494,n="Mana Shield"}
 t[8497]={learn=8495,n="Mana Shield"}
@@ -4582,31 +4582,31 @@ t[8648]={learn=8647,n="Expose Armor"}
 t[8651]={learn=8649,n="Expose Armor"}
 t[8652]={learn=8650,n="Expose Armor"}
 t[8678]={learn=8676,n="Ambush"}
-t[8695]={learn=8694,n="Mind-numbing Poison"}
+t[8695]={item=6951,learn=8694,n="Mind-numbing Poison"}
 t[8697]={learn=8696,n="Sprint"}
-t[8701]={learn=8687,n="Instant Poison"}
+t[8701]={item=6949,learn=8687,n="Instant Poison"}
 t[8723]={learn=8721,n="Backstab"}
 t[8727]={learn=8724,n="Ambush"}
 t[8728]={learn=8725,n="Ambush"}
 t[8738]={learn=8737,n="Mail"}
-t[8759]={learn=8758,n="Azure Silk Pants"}
-t[8761]={learn=8760,n="Azure Silk Hood"}
-t[8763]={learn=8762,n="Silk Headband"}
-t[8765]={learn=8764,n="Earthen Vest"}
-t[8767]={learn=8766,n="Azure Silk Belt"}
-t[8769]={learn=8768,n="Iron Buckle"}
-t[8771]={learn=8770,n="Robe of Power"}
-t[8773]={learn=8772,n="Crimson Silk Belt"}
-t[8775]={learn=8774,n="Green Silken Shoulders"}
-t[8777]={learn=8776,n="Linen Belt"}
-t[8801]={learn=8799,n="Crimson Silk Pantaloons"}
-t[8805]={learn=8804,n="Crimson Silk Gloves"}
-t[8807]={learn=8791,n="Crimson Silk Vest"}
-t[8810]={learn=8691,n="Instant Poison"}
+t[8759]={item=7046,learn=8758,n="Azure Silk Pants"}
+t[8761]={item=7048,learn=8760,n="Azure Silk Hood"}
+t[8763]={item=7050,learn=8762,n="Silk Headband"}
+t[8765]={item=7051,learn=8764,n="Earthen Vest"}
+t[8767]={item=7052,learn=8766,n="Azure Silk Belt"}
+t[8769]={item=7071,learn=8768,n="Iron Buckle"}
+t[8771]={item=7054,learn=8770,n="Robe of Power"}
+t[8773]={item=7055,learn=8772,n="Crimson Silk Belt"}
+t[8775]={item=7057,learn=8774,n="Green Silken Shoulders"}
+t[8777]={item=7026,learn=8776,n="Linen Belt"}
+t[8801]={item=7062,learn=8799,n="Crimson Silk Pantaloons"}
+t[8805]={item=7064,learn=8804,n="Crimson Silk Gloves"}
+t[8807]={item=7058,learn=8791,n="Crimson Silk Vest"}
+t[8810]={item=6950,learn=8691,n="Instant Poison"}
 t[8821]={learn=8820,n="Slam"}
 t[8837]={learn=8835,n="Grace of Air Totem"}
-t[8881]={learn=8880,n="Copper Dagger"}
-t[8896]={learn=8895,n="Schematic: Goblin Rocket Boots"}
+t[8881]={item=7166,learn=8880,n="Copper Dagger"}
+t[8896]={item=7189,learn=8895,n="Schematic: Goblin Rocket Boots"}
 t[8904]={learn=8903,n="Healing Touch"}
 t[8906]={learn=8905,n="Wrath"}
 t[8908]={learn=8907,n="Mark of the Wild"}
@@ -4635,19 +4635,19 @@ t[8993]={learn=8992,n="Shred"}
 t[8999]={learn=8998,n="Cower"}
 t[9001]={learn=9000,n="Cower"}
 t[9006]={learn=9005,n="Pounce"}
-t[9061]={learn=9060,n="Light Leather Quiver"}
-t[9063]={learn=9062,n="Small Leather Ammo Pouch"}
-t[9066]={learn=9065,n="Light Leather Bracers"}
-t[9069]={learn=9068,n="Light Leather Pants"}
-t[9075]={learn=9074,n="Nimble Leather Gloves"}
-t[9150]={learn=9145,n="Fletcher's Gloves"}
-t[9209]={learn=9193,n="Heavy Quiver"}
-t[9210]={learn=9194,n="Heavy Leather Ammo Pouch"}
-t[9211]={learn=9196,n="Dusky Leather Armor"}
-t[9212]={learn=9198,n="Frost Leather Cloak"}
-t[9213]={learn=9201,n="Dusky Bracers"}
-t[9214]={learn=9206,n="Dusky Belt"}
-t[9272]={learn=9271,n="Aquadynamic Fish Attractor"}
+t[9061]={item=7278,learn=9060,n="Light Leather Quiver"}
+t[9063]={item=7279,learn=9062,n="Small Leather Ammo Pouch"}
+t[9066]={item=7281,learn=9065,n="Light Leather Bracers"}
+t[9069]={item=7282,learn=9068,n="Light Leather Pants"}
+t[9075]={item=7285,learn=9074,n="Nimble Leather Gloves"}
+t[9150]={item=7348,learn=9145,n="Fletcher's Gloves"}
+t[9209]={item=7371,learn=9193,n="Heavy Quiver"}
+t[9210]={item=7372,learn=9194,n="Heavy Leather Ammo Pouch"}
+t[9211]={item=7374,learn=9196,n="Dusky Leather Armor"}
+t[9212]={item=7377,learn=9198,n="Frost Leather Cloak"}
+t[9213]={item=7378,learn=9201,n="Dusky Bracers"}
+t[9214]={item=7387,learn=9206,n="Dusky Belt"}
+t[9272]={item=6533,learn=9271,n="Aquadynamic Fish Attractor"}
 t[9475]={learn=9472,n="Flash Heal"}
 t[9476]={learn=9473,n="Flash Heal"}
 t[9477]={learn=9474,n="Flash Heal"}
@@ -4706,37 +4706,37 @@ t[9905]={learn=9904,n="Rake"}
 t[9909]={learn=9908,n="Swipe"}
 t[9911]={learn=9912,n="Wrath"}
 t[9914]={learn=9913,n="Prowl"}
-t[9917]={learn=9916,n="Steel Breastplate"}
-t[9922]={learn=9920,n="Solid Grinding Stone"}
-t[9924]={learn=9918,n="Solid Sharpening Stone"}
-t[9925]={learn=9921,n="Solid Weightstone"}
-t[9927]={learn=9926,n="Heavy Mithril Shoulder"}
-t[9929]={learn=9928,n="Heavy Mithril Gauntlet"}
-t[9932]={learn=9931,n="Mithril Scale Pants"}
-t[9936]={learn=9935,n="Steel Plate Helm"}
-t[9955]={learn=9954,n="Truesilver Gauntlets"}
-t[9960]={learn=9959,n="Heavy Mithril Breastplate"}
-t[9962]={learn=9961,n="Mithril Coif"}
-t[9969]={learn=9968,n="Heavy Mithril Boots"}
-t[9978]={learn=9974,n="Truesilver Breastplate"}
-t[9984]={learn=9983,n="Copper Claymore"}
-t[9988]={learn=9985,n="Bronze Warhammer"}
-t[9989]={learn=9986,n="Bronze Greatsword"}
-t[9990]={learn=9987,n="Bronze Battle Axe"}
-t[9994]={learn=9993,n="Heavy Mithril Axe"}
-t[10002]={learn=10001,n="Big Black Mace"}
-t[10004]={learn=10003,n="The Shatterer"}
-t[10008]={learn=10007,n="Phantom Blade"}
-t[10012]={learn=10011,n="Blight"}
-t[10016]={learn=10015,n="Truesilver Champion"}
-t[10055]={learn=10053,n="Conjure Mana Citrine"}
-t[10056]={learn=10054,n="Conjure Mana Ruby"}
-t[10099]={learn=10097,n="Smelt Mithril"}
-t[10100]={learn=10098,n="Smelt Truesilver"}
-t[10141]={learn=10138,n="Conjure Water"}
-t[10142]={learn=10139,n="Conjure Water"}
-t[10146]={learn=10144,n="Conjure Food"}
-t[10147]={learn=10145,n="Conjure Food"}
+t[9917]={item=7963,learn=9916,n="Steel Breastplate"}
+t[9922]={item=7966,learn=9920,n="Solid Grinding Stone"}
+t[9924]={item=7964,learn=9918,n="Solid Sharpening Stone"}
+t[9925]={item=7965,learn=9921,n="Solid Weightstone"}
+t[9927]={item=7918,learn=9926,n="Heavy Mithril Shoulder"}
+t[9929]={item=7919,learn=9928,n="Heavy Mithril Gauntlet"}
+t[9932]={item=7920,learn=9931,n="Mithril Scale Pants"}
+t[9936]={item=7922,learn=9935,n="Steel Plate Helm"}
+t[9955]={item=7938,learn=9954,n="Truesilver Gauntlets"}
+t[9960]={item=7930,learn=9959,n="Heavy Mithril Breastplate"}
+t[9962]={item=7931,learn=9961,n="Mithril Coif"}
+t[9969]={item=7933,learn=9968,n="Heavy Mithril Boots"}
+t[9978]={item=7939,learn=9974,n="Truesilver Breastplate"}
+t[9984]={item=7955,learn=9983,n="Copper Claymore"}
+t[9988]={item=7956,learn=9985,n="Bronze Warhammer"}
+t[9989]={item=7957,learn=9986,n="Bronze Greatsword"}
+t[9990]={item=7958,learn=9987,n="Bronze Battle Axe"}
+t[9994]={item=7941,learn=9993,n="Heavy Mithril Axe"}
+t[10002]={item=7945,learn=10001,n="Big Black Mace"}
+t[10004]={item=7954,learn=10003,n="The Shatterer"}
+t[10008]={item=7961,learn=10007,n="Phantom Blade"}
+t[10012]={item=7959,learn=10011,n="Blight"}
+t[10016]={item=7960,learn=10015,n="Truesilver Champion"}
+t[10055]={item=8007,learn=10053,n="Conjure Mana Citrine"}
+t[10056]={item=8008,learn=10054,n="Conjure Mana Ruby"}
+t[10099]={item=3860,learn=10097,n="Smelt Mithril"}
+t[10100]={item=6037,learn=10098,n="Smelt Truesilver"}
+t[10141]={item=8077,learn=10138,n="Conjure Water"}
+t[10142]={item=8078,learn=10139,n="Conjure Water"}
+t[10146]={item=8075,learn=10144,n="Conjure Food"}
+t[10147]={item=8076,learn=10145,n="Conjure Food"}
 t[10152]={learn=10148,n="Fireball"}
 t[10153]={learn=10149,n="Fireball"}
 t[10154]={learn=10150,n="Fireball"}
@@ -4830,22 +4830,22 @@ t[10474]={learn=10472,n="Frost Shock"}
 t[10475]={learn=10473,n="Frost Shock"}
 t[10480]={learn=10478,n="Frost Resistance Totem"}
 t[10481]={learn=10479,n="Frost Resistance Totem"}
-t[10485]={learn=10482,n="Cured Thick Hide"}
+t[10485]={item=8172,learn=10482,n="Cured Thick Hide"}
 t[10488]={learn=10486,n="Windfury Weapon"}
-t[10500]={learn=10499,n="Nightscape Tunic"}
-t[10508]={learn=10507,n="Nightscape Headband"}
+t[10500]={item=8175,learn=10499,n="Nightscape Tunic"}
+t[10508]={item=8176,learn=10507,n="Nightscape Headband"}
 t[10512]={learn=10495,n="Mana Spring Totem"}
-t[10513]={learn=10511,n="Turtle Scale Breastplate"}
+t[10513]={item=8189,learn=10511,n="Turtle Scale Breastplate"}
 t[10514]={learn=10496,n="Mana Spring Totem"}
 t[10515]={learn=10497,n="Mana Spring Totem"}
-t[10519]={learn=10518,n="Turtle Scale Bracers"}
+t[10519]={item=8198,learn=10518,n="Turtle Scale Bracers"}
 t[10528]={learn=10526,n="Flametongue Totem"}
 t[10540]={learn=10537,n="Fire Resistance Totem"}
 t[10541]={learn=10538,n="Fire Resistance Totem"}
-t[10549]={learn=10548,n="Nightscape Pants"}
-t[10553]={learn=10552,n="Turtle Scale Helm"}
-t[10557]={learn=10556,n="Turtle Scale Leggings"}
-t[10559]={learn=10558,n="Nightscape Boots"}
+t[10549]={item=8193,learn=10548,n="Nightscape Pants"}
+t[10553]={item=8191,learn=10552,n="Turtle Scale Helm"}
+t[10557]={item=8185,learn=10556,n="Turtle Scale Leggings"}
+t[10559]={item=8197,learn=10558,n="Nightscape Boots"}
 t[10588]={learn=10585,n="Magma Totem"}
 t[10589]={learn=10586,n="Magma Totem"}
 t[10590]={learn=10587,n="Magma Totem"}
@@ -4854,19 +4854,19 @@ t[10602]={learn=10600,n="Nature Resistance Totem"}
 t[10603]={learn=10601,n="Nature Resistance Totem"}
 t[10615]={learn=10613,n="Windfury Totem"}
 t[10616]={learn=10614,n="Windfury Totem"}
-t[10620]={learn=10619,n="Dragonscale Gauntlets"}
+t[10620]={item=8347,learn=10619,n="Dragonscale Gauntlets"}
 t[10624]={learn=10622,n="Chain Heal"}
 t[10625]={learn=10623,n="Chain Heal"}
 t[10628]={learn=10627,n="Grace of Air Totem"}
-t[10629]={learn=10621,n="Wolfshead Helm"}
-t[10631]={learn=10630,n="Gauntlets of the Sea"}
-t[10633]={learn=10632,n="Helm of Fire"}
-t[10648]={learn=10647,n="Feathered Breastplate"}
-t[10652]={learn=10650,n="Dragonscale Breastplate"}
-t[10655]={learn=10487,n="Thick Armor Kit"}
+t[10629]={item=8345,learn=10621,n="Wolfshead Helm"}
+t[10631]={item=8346,learn=10630,n="Gauntlets of the Sea"}
+t[10633]={item=8348,learn=10632,n="Helm of Fire"}
+t[10648]={item=8349,learn=10647,n="Feathered Breastplate"}
+t[10652]={item=8367,learn=10650,n="Dragonscale Breastplate"}
+t[10655]={item=8173,learn=10487,n="Thick Armor Kit"}
 t[10663]={learn=10662,n="Artisan Leatherworking",skill=165,step=4}
 t[10769]={learn=10768,n="Artisan Skinning",skill=393,step=4}
-t[10843]={learn=10841,n="Heavy Mageweave Bandage"}
+t[10843]={item=8545,learn=10841,n="Heavy Mageweave Bandage"}
 t[10863]={learn=10861,n="Raptor Riding",skill=533,step=1}
 t[10877]={learn=10874,n="Mana Burn"}
 t[10878]={learn=10875,n="Mana Burn"}
@@ -4932,28 +4932,28 @@ t[11304]={learn=11303,n="Feint"}
 t[11316]={learn=11314,n="Fire Nova Totem"}
 t[11317]={learn=11315,n="Fire Nova Totem"}
 t[11318]={learn=11305,n="Sprint"}
-t[11344]={learn=11341,n="Instant Poison"}
-t[11345]={learn=11342,n="Instant Poison"}
-t[11346]={learn=11343,n="Instant Poison"}
-t[11360]={learn=11357,n="Deadly Poison"}
-t[11361]={learn=11358,n="Deadly Poison"}
-t[11401]={learn=11400,n="Mind-numbing Poison"}
+t[11344]={item=8926,learn=11341,n="Instant Poison"}
+t[11345]={item=8927,learn=11342,n="Instant Poison"}
+t[11346]={item=8928,learn=11343,n="Instant Poison"}
+t[11360]={item=8984,learn=11357,n="Deadly Poison"}
+t[11361]={item=8985,learn=11358,n="Deadly Poison"}
+t[11401]={item=9186,learn=11400,n="Mind-numbing Poison"}
 t[11421]={learn=11416,n="Portal: Ironforge"}
 t[11422]={learn=11419,n="Portal: Darnassus"}
 t[11423]={learn=11417,n="Portal: Orgrimmar"}
 t[11424]={learn=11420,n="Portal: Thunder Bluff"}
 t[11425]={learn=11418,n="Portal: Undercity"}
-t[11483]={learn=11449,n="Elixir of Agility"}
-t[11484]={learn=11450,n="Elixir of Greater Defense"}
-t[11486]={learn=11451,n="Oil of Immolation"}
-t[11488]={learn=11448,n="Greater Mana Potion"}
-t[11491]={learn=11457,n="Superior Healing Potion"}
-t[11495]={learn=11460,n="Elixir of Detect Undead"}
-t[11496]={learn=11461,n="Arcane Elixir"}
-t[11497]={learn=11465,n="Elixir of Greater Intellect"}
-t[11498]={learn=11467,n="Elixir of Greater Agility"}
-t[11501]={learn=11478,n="Elixir of Detect Demon"}
-t[11536]={learn=2334,n="Elixir of Minor Fortitude"}
+t[11483]={item=8949,learn=11449,n="Elixir of Agility"}
+t[11484]={item=8951,learn=11450,n="Elixir of Greater Defense"}
+t[11486]={item=8956,learn=11451,n="Oil of Immolation"}
+t[11488]={item=6149,learn=11448,n="Greater Mana Potion"}
+t[11491]={item=3928,learn=11457,n="Superior Healing Potion"}
+t[11495]={item=9154,learn=11460,n="Elixir of Detect Undead"}
+t[11496]={item=9155,learn=11461,n="Arcane Elixir"}
+t[11497]={item=9179,learn=11465,n="Elixir of Greater Intellect"}
+t[11498]={item=9187,learn=11467,n="Elixir of Greater Agility"}
+t[11501]={item=9233,learn=11478,n="Elixir of Detect Demon"}
+t[11536]={item=2458,learn=2334,n="Elixir of Minor Fortitude"}
 t[11552]={learn=11550,n="Battle Shout"}
 t[11553]={learn=11551,n="Battle Shout"}
 t[11557]={learn=11554,n="Demoralizing Shout"}
@@ -5019,70 +5019,70 @@ t[11741]={learn=11739,n="Shadow Ward"}
 t[11742]={learn=11740,n="Shadow Ward"}
 t[11788]={learn=11743,n="Detect Greater Invisibility"}
 t[11994]={learn=11993,n="Artisan Herbalist",skill=182,step=4}
-t[12100]={learn=12048,n="Black Mageweave Vest"}
-t[12101]={learn=12049,n="Black Mageweave Leggings"}
-t[12102]={learn=12050,n="Black Mageweave Robe"}
-t[12103]={learn=12052,n="Shadoweave Pants"}
-t[12104]={learn=12053,n="Black Mageweave Gloves"}
-t[12105]={learn=12055,n="Shadoweave Robe"}
-t[12106]={learn=12061,n="Orange Mageweave Shirt"}
-t[12110]={learn=12065,n="Mageweave Bag"}
-t[12111]={learn=12067,n="Dreamweave Gloves"}
-t[12112]={learn=12069,n="Cindercloth Robe"}
-t[12113]={learn=12070,n="Dreamweave Vest"}
-t[12114]={learn=12071,n="Shadoweave Gloves"}
-t[12115]={learn=12072,n="Black Mageweave Headband"}
-t[12116]={learn=12073,n="Black Mageweave Boots"}
-t[12117]={learn=12074,n="Black Mageweave Shoulders"}
-t[12118]={learn=12044,n="Simple Linen Pants"}
-t[12119]={learn=12045,n="Simple Linen Boots"}
-t[12120]={learn=12046,n="Simple Kilt"}
-t[12121]={learn=12076,n="Shadoweave Shoulders"}
-t[12122]={learn=12077,n="Simple Black Dress"}
-t[12123]={learn=12079,n="Red Mageweave Bag"}
-t[12126]={learn=12082,n="Shadoweave Boots"}
-t[12129]={learn=12088,n="Cindercloth Boots"}
-t[12132]={learn=12092,n="Dreamweave Circlet"}
+t[12100]={item=9998,learn=12048,n="Black Mageweave Vest"}
+t[12101]={item=9999,learn=12049,n="Black Mageweave Leggings"}
+t[12102]={item=10001,learn=12050,n="Black Mageweave Robe"}
+t[12103]={item=10002,learn=12052,n="Shadoweave Pants"}
+t[12104]={item=10003,learn=12053,n="Black Mageweave Gloves"}
+t[12105]={item=10004,learn=12055,n="Shadoweave Robe"}
+t[12106]={item=10056,learn=12061,n="Orange Mageweave Shirt"}
+t[12110]={item=10050,learn=12065,n="Mageweave Bag"}
+t[12111]={item=10019,learn=12067,n="Dreamweave Gloves"}
+t[12112]={item=10042,learn=12069,n="Cindercloth Robe"}
+t[12113]={item=10021,learn=12070,n="Dreamweave Vest"}
+t[12114]={item=10023,learn=12071,n="Shadoweave Gloves"}
+t[12115]={item=10024,learn=12072,n="Black Mageweave Headband"}
+t[12116]={item=10026,learn=12073,n="Black Mageweave Boots"}
+t[12117]={item=10027,learn=12074,n="Black Mageweave Shoulders"}
+t[12118]={item=10045,learn=12044,n="Simple Linen Pants"}
+t[12119]={item=10046,learn=12045,n="Simple Linen Boots"}
+t[12120]={item=10047,learn=12046,n="Simple Kilt"}
+t[12121]={item=10028,learn=12076,n="Shadoweave Shoulders"}
+t[12122]={item=10053,learn=12077,n="Simple Black Dress"}
+t[12123]={item=10051,learn=12079,n="Red Mageweave Bag"}
+t[12126]={item=10031,learn=12082,n="Shadoweave Boots"}
+t[12129]={item=10044,learn=12088,n="Cindercloth Boots"}
+t[12132]={item=10041,learn=12092,n="Dreamweave Circlet"}
 t[12181]={learn=12180,n="Artisan Tailor",skill=197,step=4}
-t[12610]={learn=12609,n="Catseye Elixir"}
-t[12628]={learn=12584,n="Gold Power Core"}
-t[12629]={learn=12585,n="Solid Blasting Powder"}
-t[12630]={learn=12586,n="Solid Dynamite"}
-t[12631]={learn=12590,n="Gyromatic Micro-Adjustor"}
-t[12632]={learn=12589,n="Mithril Tube"}
-t[12633]={learn=12591,n="Unstable Trigger"}
-t[12634]={learn=12594,n="Fire Goggles"}
-t[12635]={learn=12595,n="Mithril Blunderbuss"}
-t[12636]={learn=12596,n="Hi-Impact Mithril Slugs"}
-t[12637]={learn=12599,n="Mithril Casing"}
-t[12638]={learn=12603,n="Mithril Frag Bomb"}
-t[12640]={learn=12618,n="Rose Colored Goggles"}
-t[12641]={learn=12619,n="Hi-Explosive Bomb"}
-t[12643]={learn=12621,n="Mithril Gyro-Shot"}
-t[12644]={learn=12622,n="Green Lens"}
+t[12610]={item=10592,learn=12609,n="Catseye Elixir"}
+t[12628]={item=10558,learn=12584,n="Gold Power Core"}
+t[12629]={item=10505,learn=12585,n="Solid Blasting Powder"}
+t[12630]={item=10507,learn=12586,n="Solid Dynamite"}
+t[12631]={item=10498,learn=12590,n="Gyromatic Micro-Adjustor"}
+t[12632]={item=10559,learn=12589,n="Mithril Tube"}
+t[12633]={item=10560,learn=12591,n="Unstable Trigger"}
+t[12634]={item=10500,learn=12594,n="Fire Goggles"}
+t[12635]={item=10508,learn=12595,n="Mithril Blunderbuss"}
+t[12636]={item=10512,learn=12596,n="Hi-Impact Mithril Slugs"}
+t[12637]={item=10561,learn=12599,n="Mithril Casing"}
+t[12638]={item=10514,learn=12603,n="Mithril Frag Bomb"}
+t[12640]={item=10503,learn=12618,n="Rose Colored Goggles"}
+t[12641]={item=10562,learn=12619,n="Hi-Explosive Bomb"}
+t[12643]={item=10513,learn=12621,n="Mithril Gyro-Shot"}
+t[12644]={item=10504,learn=12622,n="Green Lens"}
 t[12657]={learn=12656,n="Artisan Engineer",skill=202,step=4}
-t[12767]={learn=12715,n="Goblin Rocket Fuel Recipe"}
-t[12768]={learn=13240,n="Goblin Mortar"}
-t[12769]={learn=12717,n="Goblin Mining Helmet"}
-t[12770]={learn=12718,n="Goblin Construction Helmet"}
-t[12771]={learn=12760,n="Goblin Sapper Charge"}
-t[12776]={learn=8895,n="Goblin Rocket Boots"}
-t[12777]={learn=12755,n="Goblin Bomb Dispenser"}
-t[12778]={learn=12754,n="The Big One"}
-t[12779]={learn=12759,n="Gnomish Death Ray"}
-t[12780]={learn=12758,n="Goblin Rocket Helmet"}
+t[12767]={item=10644,learn=12715,n="Goblin Rocket Fuel Recipe"}
+t[12768]={item=10577,learn=13240,n="Goblin Mortar"}
+t[12769]={item=10542,learn=12717,n="Goblin Mining Helmet"}
+t[12770]={item=10543,learn=12718,n="Goblin Construction Helmet"}
+t[12771]={item=10646,learn=12760,n="Goblin Sapper Charge"}
+t[12776]={item=7189,learn=8895,n="Goblin Rocket Boots"}
+t[12777]={item=10587,learn=12755,n="Goblin Bomb Dispenser"}
+t[12778]={item=10586,learn=12754,n="The Big One"}
+t[12779]={item=10645,learn=12759,n="Gnomish Death Ray"}
+t[12780]={item=10588,learn=12758,n="Goblin Rocket Helmet"}
 t[12827]={learn=12824,n="Polymorph"}
 t[12828]={learn=12825,n="Polymorph"}
 t[12829]={learn=12826,n="Polymorph"}
-t[12909]={learn=12895,n="Inlaid Mithril Cylinder"}
-t[12910]={learn=12897,n="Gnomish Goggles"}
-t[12911]={learn=12899,n="Gnomish Shrink Ray"}
-t[12913]={learn=12902,n="Gnomish Net-o-Matic Projector"}
-t[12914]={learn=12903,n="Gnomish Harm Prevention Belt"}
-t[12916]={learn=12905,n="Gnomish Rocket Boots"}
-t[12917]={learn=12906,n="Gnomish Battle Chicken"}
-t[12918]={learn=12907,n="Gnomish Mind Control Cap"}
-t[12919]={learn=12908,n="Goblin Dragon Gun"}
+t[12909]={item=10713,learn=12895,n="Inlaid Mithril Cylinder"}
+t[12910]={item=10545,learn=12897,n="Gnomish Goggles"}
+t[12911]={item=10716,learn=12899,n="Gnomish Shrink Ray"}
+t[12913]={item=10720,learn=12902,n="Gnomish Net-o-Matic Projector"}
+t[12914]={item=10721,learn=12903,n="Gnomish Harm Prevention Belt"}
+t[12916]={item=10724,learn=12905,n="Gnomish Rocket Boots"}
+t[12917]={item=10725,learn=12906,n="Gnomish Battle Chicken"}
+t[12918]={item=10726,learn=12907,n="Gnomish Mind Control Cap"}
+t[12919]={item=10727,learn=12908,n="Goblin Dragon Gun"}
 t[13011]={learn=12522,n="Pyroblast"}
 t[13012]={learn=12523,n="Pyroblast"}
 t[13014]={learn=12524,n="Pyroblast"}
@@ -5094,18 +5094,18 @@ t[13024]={learn=13019,n="Blast Wave"}
 t[13025]={learn=13020,n="Blast Wave"}
 t[13026]={learn=13021,n="Blast Wave"}
 t[13027]={learn=17348,n="Hemorrhage"}
-t[13029]={learn=13028,n="Goldthorn Tea"}
-t[13030]={learn=3451,n="Mighty Troll's Blood Potion"}
+t[13029]={item=10841,learn=13028,n="Goldthorn Tea"}
+t[13030]={item=3826,learn=3451,n="Mighty Troll's Blood Potion"}
 t[13037]={learn=13031,n="Ice Barrier"}
 t[13038]={learn=13032,n="Ice Barrier"}
 t[13039]={learn=13033,n="Ice Barrier"}
 t[13160]={learn=13159,n="Aspect of the Pack"}
 t[13162]={learn=13161,n="Aspect of the Beast"}
 t[13164]={learn=13163,n="Aspect of the Monkey"}
-t[13221]={learn=13220,n="Wound Poison"}
-t[13231]={learn=13228,n="Wound Poison"}
-t[13232]={learn=13229,n="Wound Poison"}
-t[13233]={learn=13230,n="Wound Poison"}
+t[13221]={item=10918,learn=13220,n="Wound Poison"}
+t[13231]={item=10920,learn=13228,n="Wound Poison"}
+t[13232]={item=10921,learn=13229,n="Wound Poison"}
+t[13233]={item=10922,learn=13230,n="Wound Poison"}
 t[13373]={learn=7426,n="Enchant Chest - Minor Absorption"}
 t[13391]={learn=7863,n="Enchant Boots - Minor Stamina"}
 t[13392]={learn=13378,n="Enchant Shield - Minor Stamina"}
@@ -5128,7 +5128,7 @@ t[13562]={learn=13555,n="Serpent Sting"}
 t[13609]={learn=13607,n="Enchant Chest - Mana"}
 t[13623]={learn=13622,n="Enchant Bracer - Lesser Intellect"}
 t[13627]={learn=13626,n="Enchant Chest - Minor Stats"}
-t[13629]={learn=13628,n="Runed Golden Rod"}
+t[13629]={item=11130,learn=13628,n="Runed Golden Rod"}
 t[13634]={learn=13631,n="Enchant Shield - Lesser Stamina"}
 t[13636]={learn=13635,n="Enchant Cloak - Defense"}
 t[13638]={learn=13637,n="Enchant Boots - Lesser Agility"}
@@ -5143,7 +5143,7 @@ t[13666]={learn=13663,n="Enchant Chest - Greater Mana"}
 t[13694]={learn=13693,n="Enchant Weapon - Striking"}
 t[13696]={learn=13695,n="Enchant 2H Weapon - Impact"}
 t[13701]={learn=13700,n="Enchant Chest - Lesser Stats"}
-t[13703]={learn=13702,n="Runed Truesilver Rod"}
+t[13703]={item=11145,learn=13702,n="Runed Truesilver Rod"}
 t[13749]={learn=13746,n="Enchant Cloak - Greater Defense"}
 t[13798]={learn=13794,n="Enchant Cloak - Resistance"}
 t[13799]={learn=13795,n="Immolation Trap"}
@@ -5208,21 +5208,21 @@ t[14375]={learn=14319,n="Aspect of the Hawk"}
 t[14376]={learn=14320,n="Aspect of the Hawk"}
 t[14377]={learn=14321,n="Aspect of the Hawk"}
 t[14378]={learn=14322,n="Aspect of the Hawk"}
-t[14381]={learn=14379,n="Golden Rod"}
-t[14382]={learn=14380,n="Truesilver Rod"}
+t[14381]={item=11128,learn=14379,n="Golden Rod"}
+t[14382]={item=11144,learn=14380,n="Truesilver Rod"}
 t[14431]={learn=14323,n="Hunter's Mark"}
 t[14432]={learn=14324,n="Hunter's Mark"}
 t[14434]={learn=14325,n="Hunter's Mark"}
 t[14445]={learn=14326,n="Scare Beast"}
 t[14446]={learn=14327,n="Scare Beast"}
-t[14805]={learn=14293,n="Lesser Magic Wand"}
-t[14808]={learn=14807,n="Greater Magic Wand"}
-t[14811]={learn=14809,n="Lesser Mystic Wand"}
-t[14812]={learn=14810,n="Greater Mystic Wand"}
+t[14805]={item=11287,learn=14293,n="Lesser Magic Wand"}
+t[14808]={item=11288,learn=14807,n="Greater Magic Wand"}
+t[14811]={item=11289,learn=14809,n="Lesser Mystic Wand"}
+t[14812]={item=11290,learn=14810,n="Greater Mystic Wand"}
 t[14820]={learn=14819,n="Divine Spirit"}
 t[14922]={learn=14916,n="Growl"}
-t[14931]={learn=14930,n="Quickdraw Quiver"}
-t[14933]={learn=14932,n="Thick Leather Ammo Pouch"}
+t[14931]={item=8217,learn=14930,n="Quickdraw Quiver"}
+t[14933]={item=8218,learn=14932,n="Thick Leather Ammo Pouch"}
 t[15113]={learn=15107,n="Windwall Totem"}
 t[15115]={learn=15111,n="Windwall Totem"}
 t[15116]={learn=15112,n="Windwall Totem"}
@@ -5233,7 +5233,7 @@ t[15150]={learn=14926,n="Growl"}
 t[15151]={learn=14927,n="Growl"}
 t[15209]={learn=15207,n="Lightning Bolt"}
 t[15210]={learn=15208,n="Lightning Bolt"}
-t[15256]={learn=15255,n="Mechanical Repair Kit"}
+t[15256]={item=11590,learn=15255,n="Mechanical Repair Kit"}
 t[15434]={learn=15431,n="Holy Nova"}
 t[15452]={learn=15262,n="Holy Fire"}
 t[15454]={learn=15263,n="Holy Fire"}
@@ -5245,8 +5245,8 @@ t[15637]={learn=15629,n="Distracting Shot"}
 t[15638]={learn=15630,n="Distracting Shot"}
 t[15639]={learn=15631,n="Distracting Shot"}
 t[15640]={learn=15632,n="Distracting Shot"}
-t[15834]={learn=15833,n="Dreamless Sleep Potion"}
-t[15974]={learn=15972,n="Glinting Steel Dagger"}
+t[15834]={item=12190,learn=15833,n="Dreamless Sleep Potion"}
+t[15974]={item=12259,learn=15972,n="Glinting Steel Dagger"}
 t[15983]={learn=202,n="Two-Handed Swords"}
 t[15984]={learn=196,n="One-Handed Axes"}
 t[15985]={learn=197,n="Two-Handed Axes"}
@@ -5260,7 +5260,7 @@ t[15994]={learn=264,n="Bows"}
 t[15995]={learn=5011,n="Crossbows"}
 t[15996]={learn=266,n="Guns"}
 t[15997]={learn=2567,n="Thrown"}
-t[16154]={learn=16153,n="Smelt Thorium"}
+t[16154]={item=12359,learn=16153,n="Smelt Thorium"}
 t[16317]={learn=16315,n="Rockbiter Weapon"}
 t[16318]={learn=16316,n="Rockbiter Weapon"}
 t[16347]={learn=16341,n="Flametongue Weapon"}
@@ -5269,12 +5269,12 @@ t[16357]={learn=16355,n="Frostbrand Weapon"}
 t[16358]={learn=16356,n="Frostbrand Weapon"}
 t[16363]={learn=16362,n="Windfury Weapon"}
 t[16394]={learn=16387,n="Flametongue Totem"}
-t[16668]={learn=16639,n="Dense Grinding Stone"}
-t[16669]={learn=16641,n="Dense Sharpening Stone"}
-t[16670]={learn=16640,n="Dense Weightstone"}
+t[16668]={item=12644,learn=16639,n="Dense Grinding Stone"}
+t[16669]={item=12404,learn=16641,n="Dense Sharpening Stone"}
+t[16670]={item=12643,learn=16640,n="Dense Weightstone"}
 t[16915]={learn=17401,n="Hurricane"}
-t[17182]={learn=17181,n="Enchanted Leather"}
-t[17184]={learn=17180,n="Enchanted Thorium"}
+t[17182]={item=12810,learn=17181,n="Enchanted Leather"}
+t[17184]={item=12655,learn=17180,n="Enchanted Thorium"}
 t[17316]={learn=17312,n="Mind Flay"}
 t[17317]={learn=17313,n="Mind Flay"}
 t[17318]={learn=17314,n="Mind Flay"}
@@ -5289,9 +5289,9 @@ t[17395]={learn=17389,n="zzOLDFaerie Fire (Bear)"}
 t[17396]={learn=17391,n="Faerie Fire (Feral)"}
 t[17397]={learn=17392,n="Faerie Fire (Feral)"}
 t[17406]={learn=17402,n="Hurricane"}
-t[17581]={learn=17551,n="Stonescale Oil"}
-t[17732]={learn=17727,n="Create Spellstone (Greater)"}
-t[17733]={learn=17728,n="Create Spellstone (Major)"}
+t[17581]={item=13423,learn=17551,n="Stonescale Oil"}
+t[17732]={item=13602,learn=17727,n="Create Spellstone (Greater)"}
+t[17733]={item=13603,learn=17728,n="Create Spellstone (Major)"}
 t[17865]={learn=17862,n="Curse of Shadow"}
 t[17938]={learn=17937,n="Curse of Shadow"}
 t[18154]={learn=17919,n="Searing Pain"}
@@ -5303,14 +5303,14 @@ t[18160]={learn=17924,n="Soul Fire"}
 t[18161]={learn=17925,n="Death Coil"}
 t[18162]={learn=17926,n="Death Coil"}
 t[18169]={learn=17928,n="Howl of Terror"}
-t[18170]={learn=17952,n="Create Firestone (Greater)"}
-t[18171]={learn=17953,n="Create Firestone (Major)"}
+t[18170]={item=13700,learn=17952,n="Create Firestone (Greater)"}
+t[18171]={item=13701,learn=17953,n="Create Firestone (Major)"}
 t[18249]={learn=18248,n="Artisan Fishing",skill=356,step=4}
-t[18470]={learn=18401,n="Bolt of Runecloth"}
-t[18471]={learn=18402,n="Runecloth Belt"}
+t[18470]={item=14048,learn=18401,n="Bolt of Runecloth"}
+t[18471]={item=13856,learn=18402,n="Runecloth Belt"}
 t[18556]={learn=18499,n="Berserker Rage"}
-t[18631]={learn=18629,n="Runecloth Bandage"}
-t[18632]={learn=18630,n="Heavy Runecloth Bandage"}
+t[18631]={item=14529,learn=18629,n="Runecloth Bandage"}
+t[18632]={item=14530,learn=18630,n="Heavy Runecloth Bandage"}
 t[18648]={learn=18647,n="Banish"}
 t[18659]={learn=18657,n="Hibernate"}
 t[18660]={learn=18658,n="Hibernate"}
@@ -5330,8 +5330,8 @@ t[18934]={learn=18931,n="Conflagrate"}
 t[18935]={learn=18932,n="Conflagrate"}
 t[18939]={learn=18937,n="Dark Pact"}
 t[18940]={learn=18938,n="Dark Pact"}
-t[19147]={learn=19047,n="Cured Rugged Hide"}
-t[19148]={learn=19058,n="Rugged Armor Kit"}
+t[19147]={item=15407,learn=19047,n="Cured Rugged Hide"}
+t[19148]={item=15564,learn=19058,n="Rugged Armor Kit"}
 t[19313]={learn=19276,n="Devouring Plague"}
 t[19314]={learn=19277,n="Devouring Plague"}
 t[19315]={learn=19278,n="Devouring Plague"}
@@ -5372,11 +5372,11 @@ t[19358]={learn=19289,n="Elune's Grace"}
 t[19359]={learn=19291,n="Elune's Grace"}
 t[19360]={learn=19292,n="Elune's Grace"}
 t[19361]={learn=19293,n="Elune's Grace"}
-t[19568]={learn=19567,n="Salt Shaker"}
-t[19670]={learn=19666,n="Silver Skeleton Key"}
-t[19671]={learn=19667,n="Golden Skeleton Key"}
-t[19672]={learn=19668,n="Truesilver Skeleton Key"}
-t[19673]={learn=19669,n="Arcanite Skeleton Key"}
+t[19568]={item=15846,learn=19567,n="Salt Shaker"}
+t[19670]={item=15869,learn=19666,n="Silver Skeleton Key"}
+t[19671]={item=15870,learn=19667,n="Golden Skeleton Key"}
+t[19672]={item=15871,learn=19668,n="Truesilver Skeleton Key"}
+t[19673]={item=15872,learn=19669,n="Arcanite Skeleton Key"}
 t[19741]={learn=19740,n="Blessing of Might"}
 t[19743]={learn=19742,n="Blessing of Wisdom"}
 t[19747]={learn=19746,n="Concentration Aura"}
@@ -5387,9 +5387,9 @@ t[19840]={learn=19835,n="Blessing of Might"}
 t[19841]={learn=19836,n="Blessing of Might"}
 t[19842]={learn=19837,n="Blessing of Might"}
 t[19843]={learn=19838,n="Blessing of Might"}
-t[19844]={learn=19788,n="Dense Blasting Powder"}
-t[19845]={learn=19790,n="Schematic: Thorium Grenade"}
-t[19846]={learn=19791,n="Schematic: Thorium Widget"}
+t[19844]={item=15992,learn=19788,n="Dense Blasting Powder"}
+t[19845]={item=15993,learn=19790,n="Schematic: Thorium Grenade"}
+t[19846]={item=15994,learn=19791,n="Schematic: Thorium Widget"}
 t[19855]={learn=19850,n="Blessing of Wisdom"}
 t[19856]={learn=19852,n="Blessing of Wisdom"}
 t[19857]={learn=19853,n="Blessing of Wisdom"}
@@ -5420,7 +5420,7 @@ t[20159]={learn=19885,n="Track Hidden"}
 t[20160]={learn=19883,n="Track Humanoids"}
 t[20161]={learn=19884,n="Track Undead"}
 t[20191]={learn=20190,n="Aspect of the Wild"}
-t[20202]={learn=20201,n="Arcanite Rod"}
+t[20202]={item=16206,learn=20201,n="Arcanite Rod"}
 t[20437]={learn=20287,n="Seal of Righteousness"}
 t[20438]={learn=20288,n="Seal of Righteousness"}
 t[20439]={learn=20289,n="Seal of Righteousness"}
@@ -5453,9 +5453,9 @@ t[20571]={learn=20569,n="Cleave"}
 t[20613]={learn=20608,n="Reincarnation"}
 t[20621]={learn=20616,n="Intercept"}
 t[20622]={learn=20617,n="Intercept"}
-t[20651]={learn=20648,n="Medium Leather"}
-t[20652]={learn=20649,n="Heavy Leather"}
-t[20653]={learn=20650,n="Thick Leather"}
+t[20651]={item=2319,learn=20648,n="Medium Leather"}
+t[20652]={item=4234,learn=20649,n="Heavy Leather"}
+t[20653]={item=4304,learn=20650,n="Thick Leather"}
 t[20703]={learn=20661,n="Execute"}
 t[20704]={learn=20662,n="Execute"}
 t[20722]={learn=20719,n="Feline Grace"}
@@ -5466,10 +5466,10 @@ t[20744]={learn=20739,n="Rebirth"}
 t[20745]={learn=20742,n="Rebirth"}
 t[20749]={learn=20747,n="Rebirth"}
 t[20750]={learn=20748,n="Rebirth"}
-t[20766]={learn=20752,n="Create Soulstone (Lesser)"}
-t[20767]={learn=20755,n="Create Soulstone"}
-t[20768]={learn=20756,n="Create Soulstone (Greater)"}
-t[20769]={learn=20757,n="Create Soulstone (Major)"}
+t[20766]={item=16892,learn=20752,n="Create Soulstone (Lesser)"}
+t[20767]={item=16893,learn=20755,n="Create Soulstone"}
+t[20768]={item=16895,learn=20756,n="Create Soulstone (Greater)"}
+t[20769]={item=16896,learn=20757,n="Create Soulstone (Major)"}
 t[20771]={learn=20770,n="Resurrection"}
 t[20774]={learn=20772,n="Redemption"}
 t[20775]={learn=20773,n="Redemption"}
@@ -5506,15 +5506,15 @@ t[20957]={learn=20928,n="Holy Shield"}
 t[20958]={learn=20929,n="Holy Shock"}
 t[20960]={learn=20930,n="Holy Shock"}
 t[21083]={learn=21082,n="Seal of the Crusader"}
-t[21176]={learn=21175,n="Spider Sausage"}
+t[21176]={item=17222,learn=21175,n="Spider Sausage"}
 t[21555]={learn=21551,n="Mortal Strike"}
 t[21557]={learn=21552,n="Mortal Strike"}
 t[21558]={learn=21553,n="Mortal Strike"}
-t[22332]={learn=22331,n="Rugged Leather"}
+t[22332]={item=8170,learn=22331,n="Rugged Leather"}
 t[22569]={learn=22568,n="Ferocious Bite"}
 t[22784]={learn=22782,n="Mage Armor"}
 t[22785]={learn=22783,n="Mage Armor"}
-t[22809]={learn=22808,n="Elixir of Greater Water Breathing"}
+t[22809]={item=18294,learn=22808,n="Elixir of Greater Water Breathing"}
 t[22826]={learn=22812,n="Barkskin"}
 t[22830]={learn=22827,n="Ferocious Bite"}
 t[22831]={learn=22828,n="Ferocious Bite"}
@@ -5522,10 +5522,10 @@ t[22832]={learn=22829,n="Ferocious Bite"}
 t[22894]={learn=22842,n="Frenzied Regeneration"}
 t[22897]={learn=22895,n="Frenzied Regeneration"}
 t[22898]={learn=22896,n="Frenzied Regeneration"}
-t[23088]={learn=23071,n="Schematic: Truesilver Transformer"}
-t[23095]={learn=23070,n="Dense Dynamite"}
-t[23490]={learn=23486,n="Dimension Ripper - Everlook"}
-t[23491]={learn=23489,n="Ultrasafe Transporter: Gadgetzan"}
+t[23088]={item=18631,learn=23071,n="Schematic: Truesilver Transformer"}
+t[23095]={item=18641,learn=23070,n="Dense Dynamite"}
+t[23490]={item=18984,learn=23486,n="Dimension Ripper - Everlook"}
+t[23491]={item=18986,learn=23489,n="Ultrasafe Transporter: Gadgetzan"}
 t[23898]={learn=23892,n="Bloodthirst"}
 t[23899]={learn=23893,n="Bloodthirst"}
 t[23900]={learn=23894,n="Bloodthirst"}
@@ -5575,8 +5575,8 @@ t[24570]={learn=24562,n="Natural Armor"}
 t[24633]={learn=24631,n="Natural Armor"}
 t[24634]={learn=24632,n="Natural Armor"}
 t[24636]={learn=5049,n="Great Stamina"}
-t[24656]={learn=24654,n="Blue Dragonscale Leggings"}
-t[24657]={learn=24655,n="Green Dragonscale Gauntlets"}
+t[24656]={item=20295,learn=24654,n="Blue Dragonscale Leggings"}
+t[24657]={item=20296,learn=24655,n="Green Dragonscale Gauntlets"}
 t[24922]={learn=16914,n="Hurricane"}
 t[24978]={learn=24974,n="Insect Swarm"}
 t[24979]={learn=24975,n="Insect Swarm"}
