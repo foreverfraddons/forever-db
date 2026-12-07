@@ -1,7 +1,7 @@
 {
  "build": "2026-12-07",
  "chainPrereqs": 160,
- "combed": 5,
+ "combed": 6,
  "counts": {
   "abord": 833,
   "ach": 493,
@@ -31,7 +31,7 @@
   "fvend": 347,
   "gevent": 99,
   "gofocus": 2805,
-  "gold": 2069,
+  "gold": 2074,
   "golock": 830,
   "hol": 23,
   "idis": 11708,
@@ -96,7 +96,7 @@
   "rfaci": 75,
   "rprice": 1472,
   "sbuild": 1,
-  "seen": 3240,
+  "seen": 3246,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -110,7 +110,7 @@
   "sobj": 435,
   "spell": 32514,
   "spf": 33,
-  "spm": 5838,
+  "spm": 5842,
   "spw": 15878,
   "spz": 16539,
   "start": 830,
@@ -129,7 +129,7 @@
   "vend": 3606,
   "vendx": 10,
   "vlim": 295,
-  "vp": 52,
+  "vp": 53,
   "walls": 2,
   "wmo": 1081,
   "world": 3136,
@@ -140,18 +140,18 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796665805,
-  "kills": 105980,
-  "mobs": 3211,
+  "built": 1796678860,
+  "kills": 106428,
+  "mobs": 3216,
   "submissions": 86
  },
  "fixes": 8,
- "hash": "80f1ba2359b2eafd",
+ "hash": "6586518e9c1e3428",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
  },
- "recordings": 9,
+ "recordings": 10,
  "sourceList": [
   {
    "forever": true,
@@ -195,7 +195,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "e9368e6",
+   "ref": "446b23a",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -219,7 +219,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "418fe32",
+   "ref": "d0e030c",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
@@ -240,5 +240,5 @@
   }
  ],
  "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + WoW Forever in-game recordings",
- "waitingForComb": 5
+ "waitingForComb": 6
 }
