@@ -14,6 +14,13 @@
    "held",
    "u6f984c61879dx6f4kza",
    "npc",
+   "416",
+   "name 'Piploz', the database says 'Pagmat'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "npc",
    "5858",
    "name 'Searing Lava Spider', the database says 'Greater Lava Spider'"
   ],
@@ -23,35 +30,28 @@
    "npc",
    "8479",
    "name 'Velarok Windblade', the database says 'Kalaran Windblade'"
-  ],
-  [
-   "removed",
-   "u93a104862ccexlvurli",
-   "nav",
-   "*",
-   "not a DBCollector table"
   ]
  ],
  "stats": {
   "u673856c8f840xup6euf": {
    "held": 1,
-   "ok": 32,
+   "ok": 34,
    "removed": 0
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 0,
-   "ok": 30,
+   "ok": 46,
    "removed": 0
   },
   "u6f984c61879dx6f4kza": {
-   "held": 2,
-   "ok": 91,
+   "held": 3,
+   "ok": 157,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
    "held": 0,
-   "ok": 3,
-   "removed": 1
+   "ok": 70,
+   "removed": 0
   }
  }
 }
