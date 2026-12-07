@@ -1682,6 +1682,11 @@ def more_tables(db, agg, recs=()):
     for oid, v in (db.get("oskill") or {}).items():
         osk[oid] = v
     db["oskill"] = osk
+    # clearer names for the Lockpicking tables (user, 2026-12-07); the old names stay as copies so addons that
+    # read them keep working: lockpicking = oskill, lockpickingByLock = lockpick, chestLock = golock
+    db["lockpicking"] = dict(osk)
+    db["lockpickingByLock"] = dict(db.get("lockpick") or {})
+    db["chestLock"] = dict(db.get("golock") or {})
     # spf.TaxiPaths[n].cost = copper (TaxiPath.db2)
     tc, costs = db.get("tcost") or {}, 0
     for p_ in ((db.get("spf") or {}).get("TaxiPaths") or {}).values():

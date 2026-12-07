@@ -114,7 +114,8 @@
     "drule",
     "deskill",
     "qnoclient",
-    "qgone"
+    "qgone",
+    "lockpicking"
   ],
   "prune": false,
   "max_rows": {

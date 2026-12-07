@@ -415,6 +415,8 @@ def main():
     check("quests a Forever source still has, or met in game, are kept (only listed)", "61" in fd["quest"] and "61" in fd["qnoclient"]
           and "62" in fd["quest"] and "62" not in fd["qgone"] and "50" not in fd["qnoclient"])
     check("request 16: lockpicking a chest needs (golock -> Lock), other locks left out", fd["oskill"] == {"178244": 175})
+    check("lockpicking tables under clear names (old names kept)", fd["lockpicking"] == {"178244": 175}
+          and fd["lockpickingByLock"] == {"5": 70, "7": 175} and fd["chestLock"] == {"178244": 7, "300": 6})
     check("request 15: flight cost on every TaxiPath the client prices", fd["spf"]["TaxiPaths"]["1"]["cost"] == 120
           and "cost" not in fd["spf"]["TaxiPaths"]["2"])
     check("request 17: an item seen in game keeps class / sub class; ammo vendors", fd["item"]["2512"][4:6] == [6, 2]

@@ -71,7 +71,10 @@
     "deskill",
     "qnoclient",
     "iinfo",
-    "qgone"
+    "qgone",
+    "lockpicking",
+    "lockpickingByLock",
+    "chestLock"
   ],
   "prune": false
 }

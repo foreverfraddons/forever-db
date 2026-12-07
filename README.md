@@ -252,3 +252,6 @@ the build only stamps its version.
 - **Build:** `tools/build.py` reads `DBCollectorData` like the other recordings (tables loot, skinl, gold, vend, svc,
   qst, npc, obj, item, sp). Vendor rows are merged per item; `svc` letters are added to `nsvc`.
 - **Tests:** `tests/collector_test.lua` (a mock of the game: recording, the database check, sharing, clearing).
+| `lockpicking` | `{object: Lockpicking skill needed}` every chest / lockbox you can pick and the skill it needs (Forever client locks; opened in game wins). Same data as the old name `oskill`, kept for older addons |
+| `lockpickingByLock` | `{lock id: Lockpicking skill}` every lock the client says Lockpicking opens (Full; old name `lockpick`) |
+| `chestLock` | `{object: lock id}` which lock a chest has (Full; old name `golock`) |
