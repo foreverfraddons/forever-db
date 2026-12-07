@@ -9,18 +9,25 @@
    "item",
    "7355",
    "name \"Elder's Bracers of the Prophet\", the database says \"Elder's Bracers\""
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "nav",
+   "*",
+   "not a DBCollector table"
   ]
  ],
  "stats": {
   "u673856c8f840xup6euf": {
    "held": 1,
-   "ok": 18,
+   "ok": 24,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
    "held": 0,
-   "ok": 1,
-   "removed": 0
+   "ok": 3,
+   "removed": 1
   }
  }
 }
