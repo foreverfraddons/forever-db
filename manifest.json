@@ -1,7 +1,7 @@
 {
  "build": "2026-12-08",
  "chainPrereqs": 160,
- "combed": 7,
+ "combed": 8,
  "counts": {
   "abord": 833,
   "ach": 493,
@@ -110,7 +110,7 @@
   "sobj": 435,
   "spell": 32514,
   "spf": 33,
-  "spm": 5860,
+  "spm": 5861,
   "spw": 15878,
   "spz": 16539,
   "start": 830,
@@ -129,7 +129,7 @@
   "vend": 3606,
   "vendx": 10,
   "vlim": 295,
-  "vp": 63,
+  "vp": 64,
   "walls": 2,
   "wmo": 1081,
   "world": 3136,
@@ -146,12 +146,12 @@
   "submissions": 89
  },
  "fixes": 8,
- "hash": "e010f7d32b6ec3bc",
+ "hash": "ec51d92308bf4de8",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
  },
- "recordings": 11,
+ "recordings": 12,
  "sourceList": [
   {
    "forever": true,
@@ -195,7 +195,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "02de065",
+   "ref": "0261405",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -240,5 +240,5 @@
   }
  ],
  "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + WoW Forever in-game recordings",
- "waitingForComb": 7
+ "waitingForComb": 8
 }
