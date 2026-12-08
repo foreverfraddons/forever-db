@@ -49,6 +49,13 @@
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
+   "12926",
+   "name 'Flaming Band of the Owl', the database says 'Flaming Band'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
    "12953",
    "name 'Dragoneye Coif of Frost Resistance', the database says 'Dragoneye Coif'"
   ],
@@ -235,8 +242,8 @@
    "removed": 0
   },
   "u291dfdc68f12x45yfhg": {
-   "held": 10,
-   "ok": 428,
+   "held": 11,
+   "ok": 443,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
@@ -256,7 +263,7 @@
   },
   "u6f984c61879dx6f4kza": {
    "held": 3,
-   "ok": 275,
+   "ok": 276,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
@@ -266,7 +273,7 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 1,
-   "ok": 151,
+   "ok": 152,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
