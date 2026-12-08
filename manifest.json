@@ -31,7 +31,7 @@
   "fvend": 347,
   "gevent": 99,
   "gofocus": 2805,
-  "gold": 2131,
+  "gold": 2145,
   "golock": 830,
   "hol": 23,
   "idis": 11708,
@@ -96,7 +96,7 @@
   "rfaci": 75,
   "rprice": 1473,
   "sbuild": 1,
-  "seen": 3289,
+  "seen": 3294,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -110,7 +110,7 @@
   "sobj": 435,
   "spell": 32514,
   "spf": 33,
-  "spm": 5924,
+  "spm": 5937,
   "spw": 15878,
   "spz": 16539,
   "start": 829,
@@ -129,7 +129,7 @@
   "vend": 3607,
   "vendx": 10,
   "vlim": 295,
-  "vp": 77,
+  "vp": 79,
   "walls": 2,
   "wmo": 1081,
   "world": 3136,
@@ -140,13 +140,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796727904,
-  "kills": 110377,
-  "mobs": 3242,
-  "submissions": 93
+  "built": 1796730547,
+  "kills": 111256,
+  "mobs": 3247,
+  "submissions": 94
  },
  "fixes": 8,
- "hash": "961acd4d42121c58",
+ "hash": "5c92ef3bdb2d2265",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -219,7 +219,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "b2c297d",
+   "ref": "0cca626",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
