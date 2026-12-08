@@ -31,7 +31,7 @@
   "fvend": 347,
   "gevent": 99,
   "gofocus": 2805,
-  "gold": 2081,
+  "gold": 2093,
   "golock": 830,
   "hol": 23,
   "idis": 11708,
@@ -96,7 +96,7 @@
   "rfaci": 75,
   "rprice": 1472,
   "sbuild": 1,
-  "seen": 3247,
+  "seen": 3259,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -110,7 +110,7 @@
   "sobj": 435,
   "spell": 32514,
   "spf": 33,
-  "spm": 5852,
+  "spm": 5860,
   "spw": 15878,
   "spz": 16539,
   "start": 830,
@@ -129,7 +129,7 @@
   "vend": 3606,
   "vendx": 10,
   "vlim": 295,
-  "vp": 61,
+  "vp": 63,
   "walls": 2,
   "wmo": 1081,
   "world": 3136,
@@ -146,7 +146,7 @@
   "submissions": 88
  },
  "fixes": 8,
- "hash": "d690d958d4a2de1e",
+ "hash": "4349702fd588c1a1",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -195,7 +195,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "1e03362",
+   "ref": "b820921",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
