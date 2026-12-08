@@ -35,10 +35,10 @@ PRICE_GAP = 100       # vendor price this many times above / below the item's ow
 ILVL_GAP = 15          # item level this far above the creature's level is unusual for a drop
 SPOT_MAX = 400
 TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de",
-          "ftime", "zcross", "walls", "fpath", "zbord", "zcrossDel")     # the last six: EverArrow's pathing ("nav")
-NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime")      # what EverArrow's nav shares (avoid / pathk /
-                                                                       # trail are personal learning - not used)
-OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel")   # can block or bend roads: only from the user's own accounts
+          "ftime", "zcross", "walls", "fpath", "zbord", "zcrossDel", "floors", "links", "resp")   # EverArrow's ("nav")
+NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp")   # what EverArrow's nav
+                                                                       # shares (avoid / pathk / trail are personal)
+OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel", "floors", "links")   # bend roads: only from the user's accounts
 RELAY_Q = ("resp", "nspawn", "zcross", "osummon")       # Questicus relays
 
 TEST_NPC = re.compile(r"(^World .*Trainer$)|\[(UNUSED|PH)\]|\bUNUSED\b|Placeholder|\btest\b|\bDEBUG\b|\bDebug\b"
@@ -212,6 +212,35 @@ class Comb:
 
     def t_zcrossDel(self, tbl, s, st):
         return self.own("zcrossDel", tbl, s, st)
+
+    def t_floors(self, tbl, s, st):
+        return self.own("floors", tbl, s, st)
+
+    def t_links(self, tbl, s, st):
+        return self.own("links", tbl, s, st)
+
+    def t_resp(self, tbl, s, st):
+        """respawn times {"c123" / "o456": {s = sum of seconds, n = measurements, t}} - from anyone: 10-3600 s on
+        average; a stranger's needs 3+ measurements, or to be within 50% of the database's, or a second player"""
+        out = {}
+        known = self.db.get("resp") or {}
+        for k, e in tbl.items():
+            e = as_dict(e)
+            n, tot = e.get("n"), e.get("s")
+            if not re.fullmatch(r"[co]\d+", str(k)) or not num(n) or not num(tot) or not 1 <= n <= 1000 \
+                    or not 10 <= tot / n <= 3600:
+                self.note("removed", s, "resp", k, "impossible respawn %r" % (e,), st)
+                continue
+            avg = tot / n
+            ref = known.get(str(k))
+            if not self.trusted(s) and n < 3 and not (num(ref) and abs(avg - ref) <= 0.5 * ref):
+                vk = self.unusual("resp", k, int(round(avg / 30.0)), s)          # ~30 s buckets
+                if not self.ok_vote(vk, s):
+                    self.note("held", s, "resp", k, "%d s from %d timing(s) (needs 3, or %d players)" % (avg, n, CONFIRM), st)
+                    continue
+            out[str(k)] = {"s": float(tot), "n": int(n)}
+            self.note("ok", s, "resp", k, "", st)
+        return out
 
     def t_zcross(self, tbl, s, st):
         """zone crossings {continent: {"lo-hi": [x, y, ...]}} - world yards, from anyone"""

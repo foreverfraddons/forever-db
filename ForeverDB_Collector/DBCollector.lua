@@ -156,7 +156,7 @@ function C:Flight(from, to, secs)
 end
 
 -- EverArrow's pathing: it hands over its live tables; kept as one state block (DBCollectorData.nav).
-local NAV = { "walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime" }
+local NAV = { "walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp" }
 function C:Nav(nav)
   if type(nav) ~= "table" or not C:Enabled() then return false end
   local d = D()

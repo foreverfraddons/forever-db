@@ -281,3 +281,6 @@ Every auction house scan players' collectors make is kept, with its date and tim
 
 **In the addon (ForeverDB_Full):** `ahhouse = {house: {ruleset, realm, realmId, side, first, last, firstDay, lastDay, scans, days}}`, `ahprice = {house: {item: [last day, median, min, qty, median 7 days, median 30 days, days seen in 30]}}`, `ahsales = {rules: {item: [sold items, median unit price, last day]}}` (last 30 days). Pick the house of the player's own rule set - `DBCollector:AuctionHouseKey(auctioneer)` / `DBCollector:RulesKey()` give the keys.
 
+### EverArrow floors, ways between floors and respawn times (2026-12-08, request 20)
+`DBCollector:Nav` keeps `floors`, `links` and `resp` too. The checkup takes floors / links (and walls) only from the user's own accounts; respawn timings from anyone (10-3600 s; a stranger's needs 3 timings, a value within 50% of the database's, or a second player). Shipped: `walls[cont][id].f` (`"*"` = a wall on every floor, `"<area>:<n>"` = that floor's; none = ground), `floors = {cont: {area: {name, f = {[n] = {name, o = outline}}}}}`, `links = {cont: {id: {a = area, lo, hi, n = {x1, y1, x2, y2}}}}` (stairs / ramp / ladder / lift between floor lo and hi); EverArrow's timings join `resp` like Questicus' (`{s = sum, n = count}` -> seconds).
+

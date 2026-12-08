@@ -33,7 +33,11 @@ def comb_checks(tmp, check):
          "de": {"5523": {"n": 2, "i": {"10940": 2, "9999": 1}, "q": {"10940": 3, "9999": 1}}}}
     a["sp"].update({"o:%d" % (500 + i): {"1411": [i, i]} for i in range(60)})     # plenty of good data too
     a["nav"] = {"by": "EverArrow", "walls": {"0": {"w1": {"n": [1, 2, 3, 4], "t": 5}}}, "trail": {"0": {"1": 1}},
-                "ftime": {"23>40": {"s": 417, "at": 1}, "1>2": {"s": 2}}, "zcross": {"0": {"10-40": [-10865, 634]}}}
+                "ftime": {"23>40": {"s": 417, "at": 1}, "1>2": {"s": 2}}, "zcross": {"0": {"10-40": [-10865, 634]}},
+                "floors": {"0": {"1519": {"name": "Stormwind", "t": 5, "f": {"2": {"name": "Walls"}}}}},
+                "links": {"0": {"l1": {"a": 1519, "lo": 1, "hi": 2, "n": [1, 2, 3, 4], "t": 5}}},
+                "resp": {"c100": {"s": 900, "n": 3, "t": 5}, "c101": {"s": 60, "n": 1}, "c102": {"s": 2, "n": 1}}}
+    a["nav"]["walls"]["0"]["w2"] = {"n": [5, 6, 7, 8], "t": 5, "f": "1519:2"}
     b = {"v": 1, "id": "bbbb", "npc": {"200": ["Fake Vendor Name", 20, 20, 0, 7]}}
     bad = {"npc": {str(1000 + i): ["http://spam%d.com" % i, 1, 1, 0, 0] for i in range(12)}}
     for n, v in (("dbc-aaaa-e1", a), ("dbc-bbbb-e1", b), ("dbc-aaaa-e1-relay-evil", bad)):
@@ -60,6 +64,9 @@ def comb_checks(tmp, check):
           "walls" not in c and "nav" not in c and "trail" not in c and c["zcross"] == {"0": {"10-40": [-10865, 634]}}
           and "1>2" not in c.get("ftime", {}))
     check("comb: a stranger's new flight time waits for a second player", "23>40" not in c.get("ftime", {}))
+    check("comb: EverArrow's floors / links only from the user's accounts; respawns from 3 timings kept, 1 timing held, impossible removed",
+          "floors" not in c and "links" not in c and "c100" in c.get("resp", {}) and "c101" not in c.get("resp", {})
+          and "c102" not in c.get("resp", {}))
     check("comb: disenchanting checked like loot, amounts kept for what passed",
           c["de"]["5523"]["i"] == {"10940": 2} and c["de"]["5523"]["q"] == {"10940": 3})
     check("comb: a rename confirmed by 2 players is kept", c["npc"].get("200", [None])[0] == "Fake Vendor Name")
@@ -69,8 +76,23 @@ def comb_checks(tmp, check):
     check("comb: a rename by one player waits", "200" not in comb()["npc"])
     json.dump({"combtrust": ["aaaa"]}, open(os.path.join(d, "fixes.json"), "w"))
     c = comb()
-    check("comb: the user's own walls and flight times go in", c.get("walls") == {"0": {"w1": {"n": [1, 2, 3, 4], "t": 5}}}
-          and c["ftime"]["23>40"]["s"] == 417)
+    check("comb: the user's own walls (with their floor), floors, links and flight times go in",
+          c.get("walls", {}).get("0", {}).get("w1") == {"n": [1, 2, 3, 4], "t": 5} and c["walls"]["0"]["w2"]["f"] == "1519:2"
+          and c["floors"]["0"]["1519"]["name"] == "Stormwind" and c["links"]["0"]["l1"]["hi"] == 2
+          and c["ftime"]["23>40"]["s"] == 417 and "c101" in c["resp"])
+    # the build keeps the wall's floor, the floors and the links
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import build as _bb
+    agg = _bb.merge_recordings([("dbc-aaaa-e1", "DBCollectorData", c)])
+    x = _bb.merge_extra([("dbc-aaaa-e1", "DBCollectorData", c)], agg)
+    db = {"zbord": {}, "npc": {}, "spw": {}, "spm": {}}
+    try:
+        _bb.apply_extra(db, x)
+    except Exception as e:                       # (apply_extra needs more of a real database; only the parts below count)
+        print("  apply_extra:", type(e).__name__, e)
+    check("build: walls keep their floor, floors and links are shipped, EverArrow's respawns in resp",
+          db.get("walls", {}).get("0", {}).get("w2", {}).get("f") == "1519:2" and db.get("floors", {}).get("0", {}).get("1519", {}).get("name") == "Stormwind"
+          and db.get("links", {}).get("0", {}).get("l1", {}).get("lo") == 1 and db.get("resp", {}).get("c100") == 300)
     check("comb: trusted sender's held entries pass, junk still removed", c["npc"].get("200") and "8000" in c["loot"]["c:100"]["i"]
           and "101" not in c["npc"])
     check("comb: report written", "Weekly checkup" in open(os.path.join(d, "COMB.md")).read())

@@ -72,6 +72,8 @@
     "zcrossDel",
     "zbordEd",
     "walls",
+    "floors",
+    "links",
     "fpath",
     "trainer",
     "tspell",

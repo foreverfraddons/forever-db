@@ -341,7 +341,7 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de")}
+                         "qtext", "qgreet", "de", "floors", "links")}
     for _, _, r in recs:
         for npc, e in as_dict(r.get("gold")).items():
             e = as_dict(e)
@@ -473,7 +473,19 @@ def merge_extra(recs, agg):
                 n = e.get("n")
                 n = n if isinstance(n, list) else list(as_dict(n).values())
                 x["walls"][k] = {"t": float(e.get("t") or 0), "del": bool(e.get("del")),
-                                 "n": [int(round(float(v))) for v in n] if not e.get("del") else []}
+                                 "n": [int(round(float(v))) for v in n] if not e.get("del") else [],
+                                 "f": str(e["f"]) if isinstance(e.get("f"), (str, int)) and e.get("f") != "" else None}
+        # EverArrow's floors (levels drawn for multi-level places) and the ways between them (stairs / ramps /
+        # ladders / lifts): newest per place / way wins, removed ones go
+        for t in ("floors", "links"):
+            for cont, es in as_dict(r.get(t)).items():
+                for eid, e in as_dict(es).items():
+                    e = as_dict(e)
+                    k = (str(cont), str(eid))
+                    cur = x[t].get(k)
+                    if cur is not None and float(e.get("t") or 0) < float(cur.get("t") or 0):
+                        continue
+                    x[t][k] = e
         # crossings the author removed and zone outlines redrawn by hand (Questicus dev tools)
         for cont, prs in as_dict(r.get("zcrossDel")).items():
             for pk, pts in as_dict(prs).items():
@@ -799,8 +811,21 @@ def apply_extra(db, x):
     walls = {}
     for (cont, wid), e in sorted(x["walls"].items()):
         if not e["del"] and len(e["n"]) >= 4:
-            walls.setdefault(str(cont), {})[wid] = {"n": e["n"]}
+            w = walls.setdefault(str(cont), {})[wid] = {"n": e["n"]}
+            if e.get("f"):
+                w["f"] = e["f"]          # "*" = a wall on every floor, "<area>:<n>" = that floor's (EverArrow)
     db["walls"] = walls
+    # EverArrow: floors[cont][area] = {name, f = {[n] = {name, o = outline}}}, links[cont][id] = {a, lo, hi, n}
+    def plain(v):
+        if isinstance(v, dict):
+            return {str(k): plain(e) for k, e in v.items() if k != "t"}
+        return [plain(e) for e in v] if isinstance(v, list) else v
+    for t in ("floors", "links"):
+        out = {}
+        for (cont, eid), e in sorted(x[t].items()):
+            if not e.get("del"):
+                out.setdefault(cont, {})[eid] = plain(e)
+        db[t] = out
     # an object reported as "appears on a kill / item use" never gets a respawn time
     db["osummon"] = {k: 1 for k, n in x["osummon"].items() if n >= 2}
     for k in db["osummon"]:
