@@ -1,19 +1,20 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-08 05:37 UTC against the published database (data ec51d92308bf4de8). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-08 06:37 UTC against the published database (data 7f51bd0c15f60d20). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 1118 |
-| held (waiting for 2 players) | 22 |
+| kept | 1481 |
+| held (waiting for 2 players) | 29 |
 | removed (junk / fake) | 0 |
-| recordings checked | 8 |
+| recordings checked | 9 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 20 | 0 | 0 |  |
+| u291dfdc68f12x45yfhg | 363 | 7 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 117 | 8 | 0 |  |
 | u673856c8f840xup6euf | 157 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 137 | 3 | 0 |  |
@@ -25,8 +26,15 @@ Checked 2026-12-08 05:37 UTC against the published database (data ec51d92308bf4d
 ## Removed (0)
 
 
-## Held (22)
+## Held (29)
 
+- `u291dfdc68f12x45yfhg` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
+- `u291dfdc68f12x45yfhg` item 10222 - name 'Nightshade Boots of the Champion', the database says 'Nightshade Boots'
+- `u291dfdc68f12x45yfhg` item 10380 - name "Commander's Gauntlets of the Hierophant", the database says "Commander's Gauntlets"
+- `u291dfdc68f12x45yfhg` item 12953 - name 'Dragoneye Coif of Frost Resistance', the database says 'Dragoneye Coif'
+- `u291dfdc68f12x45yfhg` item 15276 - name 'Magus Long Staff of the Sorcerer', the database says 'Magus Long Staff'
+- `u291dfdc68f12x45yfhg` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
+- `u291dfdc68f12x45yfhg` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
 - `u4f815cc1a4b6xhjt8yf` item 10210 - name 'Elegant Mantle of Spirit', the database says 'Elegant Mantle'
 - `u4f815cc1a4b6xhjt8yf` item 10225 - name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'
 - `u4f815cc1a4b6xhjt8yf` item 10248 - name "Master's Bracers of Nature Protection", the database says "Master's Bracers"

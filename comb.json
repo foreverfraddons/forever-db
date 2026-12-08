@@ -1,8 +1,57 @@
 {
  "blocked": [],
- "checked": 8,
- "combed": 8,
+ "checked": 9,
+ "combed": 9,
  "log": [
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "10220",
+   "name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "10222",
+   "name 'Nightshade Boots of the Champion', the database says 'Nightshade Boots'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "10380",
+   "name \"Commander's Gauntlets of the Hierophant\", the database says \"Commander's Gauntlets\""
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "12953",
+   "name 'Dragoneye Coif of Frost Resistance', the database says 'Dragoneye Coif'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "15276",
+   "name 'Magus Long Staff of the Sorcerer', the database says 'Magus Long Staff'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "3192",
+   "name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "6547",
+   "name \"Soldier's Gauntlets of the Falcon\", the database says \"Soldier's Gauntlets\""
+  ],
   [
    "held",
    "u4f815cc1a4b6xhjt8yf",
@@ -162,6 +211,11 @@
   "relay-kzlo9t3xyoef": {
    "held": 0,
    "ok": 20,
+   "removed": 0
+  },
+  "u291dfdc68f12x45yfhg": {
+   "held": 7,
+   "ok": 363,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
