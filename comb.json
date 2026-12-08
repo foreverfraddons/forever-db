@@ -250,6 +250,20 @@
   ],
   [
    "held",
+   "ua33bbe570418xqmtcxw",
+   "npc",
+   "416",
+   "name 'Volrot', the database says 'Pagmat'"
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
+   "10278",
+   "name 'Emerald Girdle of the Bear', the database says 'Emerald Girdle'"
+  ],
+  [
+   "held",
    "udee98454002dxa6ptna",
    "item",
    "10366",
@@ -268,6 +282,13 @@
    "item",
    "10377",
    "name \"Commander's Vambraces of the Monkey\", the database says \"Commander's Vambraces\""
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
+   "11766",
+   "name 'Flameweave Cuffs of Spirit', the database says 'Flameweave Cuffs'"
   ],
   [
    "held",
@@ -300,12 +321,12 @@
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 3,
-   "ok": 154,
+   "ok": 161,
    "removed": 0
   },
   "u6f984c61879dx6f4kza": {
    "held": 3,
-   "ok": 277,
+   "ok": 328,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
@@ -314,13 +335,13 @@
    "removed": 0
   },
   "ua33bbe570418xqmtcxw": {
-   "held": 7,
-   "ok": 344,
+   "held": 8,
+   "ok": 382,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
-   "held": 4,
-   "ok": 189,
+   "held": 6,
+   "ok": 412,
    "removed": 0
   }
  }
