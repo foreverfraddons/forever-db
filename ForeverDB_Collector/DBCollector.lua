@@ -4,6 +4,10 @@
 --   skinl  [npc] = { n = skinned, i = { [item] = count } }        skinning loot (never mixed into kill loot)
 --   de     [item] = { n = disenchanted, i = { [result] = times }, q = { [result] = amount } }   disenchanting
 --   ftime  ["from>to"] = { s = seconds, at = time() }               a flight ForeverDB has no measured time for
+--   ah     [house] = { realm, side, rules, days = { [day] = { t, by, n, rows = "item:min:median:qty:auctions,..." } } }
+--            auction house prices, one full scan a day per house (the day's newest), sorted by item; a house =
+--            realm + the house's side (Alliance / Horde / Neutral) + the realm's rules, so each rule set gets its
+--            own economic history. Gathered by the collector itself or handed in by EyeKneed (C:Auction).
 --   nav    = { by, ver, at, walls, fpath, zbord, zcross, zcrossDel, ftime, ... }   EverArrow's pathing (state,
 --            not a tally: the newest copy is the whole truth, never cleared after sending)
 --   gold   [npc] = { n = corpses, c = copper, lo, hi }             money per kill
@@ -29,7 +33,7 @@
 --
 -- Saved in DBCollectorData (account-wide). /dbc (or /dbcollector): status, on, off, hub on|off, ask.
 local ADDON = ...
-local VERSION = 3
+local VERSION = 4
 
 local old = rawget(_G, "DBCollector")
 if type(old) == "table" and (old.version or 0) >= VERSION then return end
@@ -38,7 +42,7 @@ if type(old) == "table" and old.frame then pcall(old.frame.UnregisterAllEvents, 
 local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
-local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime" }
+local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah" }
 local STATE = { "recent", "pend", "rpend", "relay" }
 local SPOT_NEAR, SPOT_MAX = 15, 40          -- 1.5% of a map = the same spot; spots kept per map
 local WORLD_NEAR = 60                       -- yards: a known spawn this close = the same spot
@@ -89,7 +93,13 @@ local function loaded(name)
   if C_AddOns and C_AddOns.IsAddOnLoaded then return C_AddOns.IsAddOnLoaded(name) and true or false end
   return IsAddOnLoaded and IsAddOnLoaded(name) and true or false
 end
-function C:TakeOver(who) self.takeover[who] = true end
+-- (active: optional function - while it answers false the collector does that job again itself)
+function C:TakeOver(who, active) self.takeover[who] = type(active) == "function" and active or true end
+local function taken(who)
+  local t = C.takeover[who]
+  if type(t) == "function" then local ok, v = pcall(t); return ok and v and true or false end
+  return t and true or false
+end
 local function ccRecords()
   return not C.takeover.cc and loaded("CommandCenter") and type(rawget(_G, "CommandCenterCollect")) == "table"
 end
@@ -136,6 +146,78 @@ function C:Nav(nav)
     if type(nav[t]) == "table" then keep[t] = nav[t] end
   end
   d.nav = keep
+  return true
+end
+---------------------------------------------------------------------------
+-- Auction house prices (an economic history per rule set)
+---------------------------------------------------------------------------
+local AH_DAYS = 60
+-- what the game says about the realm's rules (kept with every scan so the database can tell rule sets apart)
+function C:AuctionRules()
+  local r = {}
+  local function try(k, fn, ...)
+    if type(fn) ~= "function" then return end
+    local ok, v = pcall(fn, ...)
+    if ok and v ~= nil and not secret(v) and type(v) ~= "table" then r[k] = v end
+  end
+  try("realm", GetRealmName)
+  try("region", GetCurrentRegion)
+  if C_GameRules then
+    try("hardcore", C_GameRules.IsHardcoreActive)
+    try("mode", C_GameRules.GetActiveGameMode)
+    try("selfFound", C_GameRules.IsSelfFoundAllowed)
+  end
+  if C_Seasons then try("season", C_Seasons.GetActiveSeason) end
+  try("build", function() return (GetBuildInfo()) end)
+  return r
+end
+-- which house: realm | side | rules. side = the auctioneer's (ForeverDB nfac with both A and H = neutral), else yours
+function C:AuctionHouseKey(npc)
+  local rules = C:AuctionRules()
+  local side
+  local f = FDB()
+  local fac = npc and f and type(f.nfac) == "table" and f.nfac[npc]
+  if type(fac) == "string" and fac:find("A", 1, true) and fac:find("H", 1, true) then side = "Neutral" end
+  if not side then
+    local mine = UnitFactionGroup and clean(UnitFactionGroup("player"))
+    side = type(mine) == "string" and mine or "?"
+  end
+  local bits = { rules.realm or "?", side }
+  if rules.hardcore then bits[#bits + 1] = "hc" end
+  if rules.season then bits[#bits + 1] = "s" .. tostring(rules.season) end
+  if rules.mode then bits[#bits + 1] = "m" .. tostring(rules.mode) end
+  return table.concat(bits, "|"), rules.realm, side, rules
+end
+-- a finished full scan: snap = { key, realm, side, rules, t, by, rows = { { item, min, median, qty, auctions }, ... } }
+-- (EyeKneed hands its scans in here; the collector's own scan does too)
+function C:Auction(snap)
+  if type(snap) ~= "table" or type(snap.rows) ~= "table" or type(snap.key) ~= "string" or not C:Enabled() then return false end
+  local rows = {}
+  for _, r in ipairs(snap.rows) do
+    local id, lo, med, qty, n = tonumber(r[1]), tonumber(r[2]), tonumber(r[3]), tonumber(r[4]), tonumber(r[5])
+    if id and lo and lo > 0 and lo < 1e10 then
+      rows[#rows + 1] = { id, floor(lo), floor(med or lo), floor(qty or 1), floor(n or 1) }
+    end
+  end
+  if #rows == 0 then return false end
+  table.sort(rows, function(a, b) return a[1] < b[1] end)
+  local parts = {}
+  for i, r in ipairs(rows) do parts[i] = table.concat(r, ":") end
+  local d = D()
+  local h = d.ah[snap.key]
+  if type(h) ~= "table" then h = { days = {} }; d.ah[snap.key] = h end
+  h.realm, h.side = snap.realm or h.realm, snap.side or h.side
+  if type(snap.rules) == "table" then h.rules = snap.rules end
+  h.days = type(h.days) == "table" and h.days or {}
+  local t = tonumber(snap.t) or now()
+  local day = floor(t / 86400)
+  h.days[day] = { t = t, by = type(snap.by) == "string" and snap.by or "?", n = #rows, rows = table.concat(parts, ",") }
+  h.last = t
+  -- (60 days at most wait for the sync tool)
+  local list = {}
+  for k in pairs(h.days) do list[#list + 1] = k end
+  table.sort(list)
+  for i = 1, #list - AH_DAYS do h.days[list[i]] = nil end
   return true
 end
 function K.npc(id, name, lvl, rank)
@@ -1102,6 +1184,8 @@ local function command(msg)
   elseif msg == "help" or msg == "sync" then
     showHelp()
     for _, l in ipairs(C.LINKS) do say(l[1] .. ": " .. l[2]) end
+  elseif msg == "ah on" then d.ahscan = nil; say("auction house prices are gathered again when you open an auction house.")
+  elseif msg == "ah off" then d.ahscan = false; say("auction house prices are no longer gathered.")
   elseif msg == "hub on" then d.hub = nil; say("sharing is on: this collector takes other players' findings and passes them on.")
   elseif msg == "hub off" then d.hub = false; d.rpend, d.relay = {}, {}; say("this collector no longer takes other players' findings (its own are still shared).")
   else
@@ -1114,9 +1198,58 @@ local function command(msg)
     if isSink() then say(("this PC uploads to ForeverDB (sync tool). Carrying %d other collectors' findings."):format(s.senders))
     else say(("%d of your findings wait for a collector that uploads. Carrying %d other collectors' findings%s."):format(s.pending, s.senders,
       C:IsHub() and "" or " (taking new ones is off)")) end
-    say("/dbc on | off | ask | help | hub on | hub off")
+    local houses, days = 0, 0
+    for _, h in pairs(d.ah) do houses = houses + 1; if type(h.days) == "table" then for _ in pairs(h.days) do days = days + 1 end end end
+    say(("auction house prices: %s, %d scans of %d houses waiting to be sent%s."):format(d.ahscan == false and "off" or "on", days, houses,
+      taken("ah") and " (EyeKneed scans and hands them in)" or ""))
+    say("/dbc on | off | ask | help | hub on | hub off | ah on | ah off")
   end
 end
+
+---------------------------------------------------------------------------
+-- The collector's own auction house scan (when no addon does it - EyeKneed scans and hands its scans in)
+---------------------------------------------------------------------------
+local AH_COOLDOWN, AH_PER_FRAME = 15 * 60, 2500
+local ahScan, ahHouse
+local ahWorker = CreateFrame("Frame")
+ahWorker:Hide()
+local function ahFinish(s)
+  local rows = {}
+  for id, e in pairs(s.items) do
+    table.sort(e.p)
+    local n = #e.p
+    local med = n % 2 == 1 and e.p[(n + 1) / 2] or floor((e.p[n / 2] + e.p[n / 2 + 1]) / 2)
+    rows[#rows + 1] = { id, e.p[1], med, e.qty, n }
+  end
+  C:Auction({ key = s.house[1], realm = s.house[2], side = s.house[3], rules = s.house[4], t = now(), by = "DBCollector", rows = rows })
+end
+ahWorker:SetScript("OnUpdate", function(self)
+  local s = ahScan
+  if not s then self:Hide() return end
+  local last = min(s.n - 1, s.i + AH_PER_FRAME - 1)
+  for i = s.i, last do
+    local ok, _, _, count, _, _, _, _, _, _, buyout, _, _, _, _, _, _, itemID = pcall(C_AuctionHouse.GetReplicateItemInfo, i)
+    if ok and type(itemID) == "number" and not secret(itemID) and type(buyout) == "number" and not secret(buyout) and buyout > 0 then
+      count = (type(count) == "number" and not secret(count) and count > 0) and count or 1
+      local e = s.items[itemID]
+      if not e then e = { p = {}, qty = 0 }; s.items[itemID] = e end
+      e.p[#e.p + 1] = floor(buyout / count)
+      e.qty = e.qty + count
+    end
+  end
+  s.i = last + 1
+  if s.i >= s.n then ahScan = nil; self:Hide(); pcall(ahFinish, s) end
+end)
+local function ahOn() return C:Enabled() and D().ahscan ~= false and not taken("ah") end
+local function ahStart()
+  if not (ahHouse and ahOn() and not ahScan and C_AuctionHouse and C_AuctionHouse.ReplicateItems and C_AuctionHouse.GetReplicateItemInfo) then return end
+  local h = D().ah[ahHouse[1]]
+  if type(h) == "table" and h.last and now() - h.last < AH_COOLDOWN then return end
+  ahScan = { house = ahHouse, items = {}, waiting = true }
+  if not pcall(C_AuctionHouse.ReplicateItems) then ahScan = nil return end
+  if C_Timer and C_Timer.After then C_Timer.After(60, function() if ahScan and ahScan.waiting then ahScan = nil end end) end
+end
+C.AuctionScanning = function() return ahScan ~= nil end
 
 ---------------------------------------------------------------------------
 -- Events
@@ -1144,7 +1277,24 @@ end
 H.TRAINER_SHOW = function() noteSvc("npc", "t") end
 H.TAXIMAP_OPENED = function() noteSvc("npc", "f") end
 H.BANKFRAME_OPENED = function() noteSvc("npc", "b") end
-H.AUCTION_HOUSE_SHOW = function() noteSvc("npc", "a") end
+H.AUCTION_HOUSE_SHOW = function()
+  pcall(noteSvc, "npc", "a")
+  local g = UnitGUID and clean(UnitGUID("npc"))
+  local kind, id = g and parseGUID(g)
+  ahHouse = { C:AuctionHouseKey(kind == "c" and id or nil) }
+  if C_Timer and C_Timer.After then C_Timer.After(3, function() pcall(ahStart) end) end
+end
+H.AUCTION_HOUSE_CLOSED = function() ahHouse = nil end
+H.REPLICATE_ITEM_LIST_UPDATE = function()
+  local s = ahScan
+  if not (s and s.waiting) then return end
+  s.waiting = nil
+  local ok, n = pcall(C_AuctionHouse.GetNumReplicateItems)
+  s.n = (ok and type(n) == "number" and not secret(n)) and n or 0
+  s.i = 0
+  if s.n == 0 then ahScan = nil return end
+  ahWorker:Show()
+end
 H.PET_STABLE_SHOW = function() noteSvc("npc", "s") end
 H.CONFIRM_BINDER = function() noteSvc("npc", "i") end
 H.CHAT_MSG_ADDON = function(...) R.OnMessage(...) end
