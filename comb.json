@@ -98,8 +98,22 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "10234",
+   "name 'Engraved Boots of Magic', the database says 'Engraved Boots'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "10248",
    "name \"Master's Bracers of Nature Protection\", the database says \"Master's Bracers\""
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "14315",
+   "name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'"
   ],
   [
    "held",
@@ -114,6 +128,13 @@
    "item",
    "15276",
    "name 'Magus Long Staff of Magic', the database says 'Magus Long Staff'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "15325",
+   "name 'Sharpshooter Harquebus of the Bear', the database says 'Sharpshooter Harquebus'"
   ],
   [
    "held",
@@ -170,6 +191,13 @@
    "item",
    "22403",
    "name 'Nacreous Shell Necklace', the database says \"Diana's Pearl Necklace\""
+  ],
+  [
+   "held",
+   "u6dc422ef42baxwfb8tw",
+   "npc",
+   "1863",
+   "name 'Fierlia', the database says 'Bronriel'"
   ],
   [
    "held",
@@ -310,8 +338,8 @@
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 8,
-   "ok": 117,
+   "held": 11,
+   "ok": 244,
    "removed": 0
   },
   "u673856c8f840xup6euf": {
@@ -320,8 +348,8 @@
    "removed": 0
   },
   "u6dc422ef42baxwfb8tw": {
-   "held": 3,
-   "ok": 163,
+   "held": 4,
+   "ok": 166,
    "removed": 0
   },
   "u6f984c61879dx6f4kza": {

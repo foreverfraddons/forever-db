@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-08 20:13 UTC against the published database (data 30001d12a586f080). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-08 21:30 UTC against the published database (data 1be189d805529cea). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 2099 |
-| held (waiting for 2 players) | 42 |
+| kept | 2229 |
+| held (waiting for 2 players) | 46 |
 | removed (junk / fake) | 0 |
 | recordings checked | 9 |
 
@@ -15,9 +15,9 @@ Checked 2026-12-08 20:13 UTC against the published database (data 30001d12a586f0
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 20 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 443 | 11 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 117 | 8 | 0 |  |
+| u4f815cc1a4b6xhjt8yf | 244 | 11 | 0 |  |
 | u673856c8f840xup6euf | 161 | 3 | 0 |  |
-| u6dc422ef42baxwfb8tw | 163 | 3 | 0 |  |
+| u6dc422ef42baxwfb8tw | 166 | 4 | 0 |  |
 | u6f984c61879dx6f4kza | 328 | 3 | 0 |  |
 | u93a104862ccexlvurli | 73 | 0 | 0 |  |
 | ua33bbe570418xqmtcxw | 382 | 8 | 0 |  |
@@ -26,7 +26,7 @@ Checked 2026-12-08 20:13 UTC against the published database (data 30001d12a586f0
 ## Removed (0)
 
 
-## Held (42)
+## Held (46)
 
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12x45yfhg` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
@@ -41,9 +41,12 @@ Checked 2026-12-08 20:13 UTC against the published database (data 30001d12a586f0
 - `u291dfdc68f12x45yfhg` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
 - `u4f815cc1a4b6xhjt8yf` item 10210 - name 'Elegant Mantle of Spirit', the database says 'Elegant Mantle'
 - `u4f815cc1a4b6xhjt8yf` item 10225 - name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'
+- `u4f815cc1a4b6xhjt8yf` item 10234 - name 'Engraved Boots of Magic', the database says 'Engraved Boots'
 - `u4f815cc1a4b6xhjt8yf` item 10248 - name "Master's Bracers of Nature Protection", the database says "Master's Bracers"
+- `u4f815cc1a4b6xhjt8yf` item 14315 - name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'
 - `u4f815cc1a4b6xhjt8yf` item 15272 - name 'Razor Axe of Intellect', the database says 'Razor Axe'
 - `u4f815cc1a4b6xhjt8yf` item 15276 - name 'Magus Long Staff of Magic', the database says 'Magus Long Staff'
+- `u4f815cc1a4b6xhjt8yf` item 15325 - name 'Sharpshooter Harquebus of the Bear', the database says 'Sharpshooter Harquebus'
 - `u4f815cc1a4b6xhjt8yf` item 15431 - name 'Peerless Leggings of Strength', the database says 'Peerless Leggings'
 - `u4f815cc1a4b6xhjt8yf` item 15432 - name 'Peerless Shoulders of the Monkey', the database says 'Peerless Shoulders'
 - `u4f815cc1a4b6xhjt8yf` item 15693 - name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'
@@ -52,6 +55,7 @@ Checked 2026-12-08 20:13 UTC against the published database (data 30001d12a586f0
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
 - `u6dc422ef42baxwfb8tw` item 10121 - name 'Ornate Gauntlets of the Tiger', the database says 'Ornate Gauntlets'
 - `u6dc422ef42baxwfb8tw` item 22403 - name 'Nacreous Shell Necklace', the database says "Diana's Pearl Necklace"
+- `u6dc422ef42baxwfb8tw` npc 1863 - name 'Fierlia', the database says 'Bronriel'
 - `u6dc422ef42baxwfb8tw` obj 176215 - name 'Mock Me', the database says 'Cannonball Stack'
 - `u6f984c61879dx6f4kza` item 4562 - name 'Severing Axe of the Eagle', the database says 'Severing Axe'
 - `u6f984c61879dx6f4kza` npc 416 - name 'Piploz', the database says 'Pagmat'
