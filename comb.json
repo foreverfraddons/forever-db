@@ -202,6 +202,41 @@
   [
    "held",
    "ua33bbe570418xqmtcxw",
+   "item",
+   "4570",
+   "name 'Birchwood Maul of Spirit', the database says 'Birchwood Maul'"
+  ],
+  [
+   "held",
+   "ua33bbe570418xqmtcxw",
+   "item",
+   "6558",
+   "name \"Bard's Belt of the Owl\", the database says \"Bard's Belt\""
+  ],
+  [
+   "held",
+   "ua33bbe570418xqmtcxw",
+   "item",
+   "9747",
+   "name 'Simple Britches of Fire Protection', the database says 'Simple Britches'"
+  ],
+  [
+   "held",
+   "ua33bbe570418xqmtcxw",
+   "item",
+   "9756",
+   "name 'Nomad Trousers of Arcane Protection', the database says 'Nomad Trousers'"
+  ],
+  [
+   "held",
+   "ua33bbe570418xqmtcxw",
+   "item",
+   "9763",
+   "name 'Cadet Leggings of the Falcon', the database says 'Cadet Leggings'"
+  ],
+  [
+   "held",
+   "ua33bbe570418xqmtcxw",
    "npc",
    "13016",
    "name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'"
@@ -253,7 +288,7 @@
   },
   "u673856c8f840xup6euf": {
    "held": 3,
-   "ok": 157,
+   "ok": 161,
    "removed": 0
   },
   "u6dc422ef42baxwfb8tw": {
@@ -263,7 +298,7 @@
   },
   "u6f984c61879dx6f4kza": {
    "held": 3,
-   "ok": 276,
+   "ok": 277,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
@@ -272,8 +307,8 @@
    "removed": 0
   },
   "ua33bbe570418xqmtcxw": {
-   "held": 1,
-   "ok": 152,
+   "held": 6,
+   "ok": 200,
    "removed": 0
   },
   "udee98454002dxa6ptna": {

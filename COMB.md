@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-08 11:39 UTC against the published database (data 6ad1ca2b2a59a55f). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-08 12:46 UTC against the published database (data 961acd4d42121c58). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 1564 |
-| held (waiting for 2 players) | 33 |
+| kept | 1617 |
+| held (waiting for 2 players) | 38 |
 | removed (junk / fake) | 0 |
 | recordings checked | 9 |
 
@@ -16,17 +16,17 @@ Checked 2026-12-08 11:39 UTC against the published database (data 6ad1ca2b2a59a5
 | relay-kzlo9t3xyoef | 20 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 443 | 11 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 117 | 8 | 0 |  |
-| u673856c8f840xup6euf | 157 | 3 | 0 |  |
+| u673856c8f840xup6euf | 161 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 137 | 3 | 0 |  |
-| u6f984c61879dx6f4kza | 276 | 3 | 0 |  |
+| u6f984c61879dx6f4kza | 277 | 3 | 0 |  |
 | u93a104862ccexlvurli | 73 | 0 | 0 |  |
-| ua33bbe570418xqmtcxw | 152 | 1 | 0 |  |
+| ua33bbe570418xqmtcxw | 200 | 6 | 0 |  |
 | udee98454002dxa6ptna | 189 | 4 | 0 |  |
 
 ## Removed (0)
 
 
-## Held (33)
+## Held (38)
 
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12x45yfhg` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
@@ -56,6 +56,11 @@ Checked 2026-12-08 11:39 UTC against the published database (data 6ad1ca2b2a59a5
 - `u6f984c61879dx6f4kza` item 4562 - name 'Severing Axe of the Eagle', the database says 'Severing Axe'
 - `u6f984c61879dx6f4kza` npc 416 - name 'Piploz', the database says 'Pagmat'
 - `u6f984c61879dx6f4kza` npc 8479 - name 'Velarok Windblade', the database says 'Kalaran Windblade'
+- `ua33bbe570418xqmtcxw` item 4570 - name 'Birchwood Maul of Spirit', the database says 'Birchwood Maul'
+- `ua33bbe570418xqmtcxw` item 6558 - name "Bard's Belt of the Owl", the database says "Bard's Belt"
+- `ua33bbe570418xqmtcxw` item 9747 - name 'Simple Britches of Fire Protection', the database says 'Simple Britches'
+- `ua33bbe570418xqmtcxw` item 9756 - name 'Nomad Trousers of Arcane Protection', the database says 'Nomad Trousers'
+- `ua33bbe570418xqmtcxw` item 9763 - name 'Cadet Leggings of the Falcon', the database says 'Cadet Leggings'
 - `ua33bbe570418xqmtcxw` npc 13016 - name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'
 - `udee98454002dxa6ptna` item 10366 - name 'Demon Guard of the Whale', the database says 'Demon Guard'
 - `udee98454002dxa6ptna` item 10376 - name "Commander's Boots of the Beast", the database says "Commander's Boots"
