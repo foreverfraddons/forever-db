@@ -1,29 +1,30 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-07 22:07 UTC against the published database (data 80f1ba2359b2eafd). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-08 00:31 UTC against the published database (data 6586518e9c1e3428). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 706 |
-| held (waiting for 2 players) | 13 |
+| kept | 1013 |
+| held (waiting for 2 players) | 18 |
 | removed (junk / fake) | 0 |
-| recordings checked | 6 |
+| recordings checked | 7 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | u4f815cc1a4b6xhjt8yf | 71 | 4 | 0 |  |
-| u673856c8f840xup6euf | 117 | 3 | 0 |  |
+| u673856c8f840xup6euf | 120 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 137 | 3 | 0 |  |
-| u6f984c61879dx6f4kza | 160 | 2 | 0 |  |
+| u6f984c61879dx6f4kza | 275 | 3 | 0 |  |
 | u93a104862ccexlvurli | 71 | 0 | 0 |  |
 | ua33bbe570418xqmtcxw | 150 | 1 | 0 |  |
+| udee98454002dxa6ptna | 189 | 4 | 0 |  |
 
 ## Removed (0)
 
 
-## Held (13)
+## Held (18)
 
 - `u4f815cc1a4b6xhjt8yf` item 10210 - name 'Elegant Mantle of Spirit', the database says 'Elegant Mantle'
 - `u4f815cc1a4b6xhjt8yf` item 10225 - name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'
@@ -35,6 +36,11 @@ Checked 2026-12-07 22:07 UTC against the published database (data 80f1ba2359b2ea
 - `u6dc422ef42baxwfb8tw` item 10121 - name 'Ornate Gauntlets of the Tiger', the database says 'Ornate Gauntlets'
 - `u6dc422ef42baxwfb8tw` item 22403 - name 'Nacreous Shell Necklace', the database says "Diana's Pearl Necklace"
 - `u6dc422ef42baxwfb8tw` obj 176215 - name 'Mock Me', the database says 'Cannonball Stack'
+- `u6f984c61879dx6f4kza` item 4562 - name 'Severing Axe of the Eagle', the database says 'Severing Axe'
 - `u6f984c61879dx6f4kza` npc 416 - name 'Piploz', the database says 'Pagmat'
 - `u6f984c61879dx6f4kza` npc 8479 - name 'Velarok Windblade', the database says 'Kalaran Windblade'
 - `ua33bbe570418xqmtcxw` npc 13016 - name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'
+- `udee98454002dxa6ptna` item 10366 - name 'Demon Guard of the Whale', the database says 'Demon Guard'
+- `udee98454002dxa6ptna` item 10376 - name "Commander's Boots of the Beast", the database says "Commander's Boots"
+- `udee98454002dxa6ptna` item 10377 - name "Commander's Vambraces of the Monkey", the database says "Commander's Vambraces"
+- `udee98454002dxa6ptna` item 12960 - name 'Tribal War Feathers of Shadow Resistance', the database says 'Tribal War Feathers'

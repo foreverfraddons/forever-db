@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 6,
- "combed": 6,
+ "checked": 7,
+ "combed": 7,
  "log": [
   [
    "held",
@@ -76,6 +76,13 @@
   [
    "held",
    "u6f984c61879dx6f4kza",
+   "item",
+   "4562",
+   "name 'Severing Axe of the Eagle', the database says 'Severing Axe'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
    "npc",
    "416",
    "name 'Piploz', the database says 'Pagmat'"
@@ -93,6 +100,34 @@
    "npc",
    "13016",
    "name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'"
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
+   "10366",
+   "name 'Demon Guard of the Whale', the database says 'Demon Guard'"
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
+   "10376",
+   "name \"Commander's Boots of the Beast\", the database says \"Commander's Boots\""
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
+   "10377",
+   "name \"Commander's Vambraces of the Monkey\", the database says \"Commander's Vambraces\""
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
+   "12960",
+   "name 'Tribal War Feathers of Shadow Resistance', the database says 'Tribal War Feathers'"
   ]
  ],
  "stats": {
@@ -103,7 +138,7 @@
   },
   "u673856c8f840xup6euf": {
    "held": 3,
-   "ok": 117,
+   "ok": 120,
    "removed": 0
   },
   "u6dc422ef42baxwfb8tw": {
@@ -112,8 +147,8 @@
    "removed": 0
   },
   "u6f984c61879dx6f4kza": {
-   "held": 2,
-   "ok": 160,
+   "held": 3,
+   "ok": 275,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
@@ -124,6 +159,11 @@
   "ua33bbe570418xqmtcxw": {
    "held": 1,
    "ok": 150,
+   "removed": 0
+  },
+  "udee98454002dxa6ptna": {
+   "held": 4,
+   "ok": 189,
    "removed": 0
   }
  }
