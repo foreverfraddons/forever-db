@@ -9,8 +9,8 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | clientloc | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | spells | 189 (3 only here) | 0 (0 only here) | 19403 (0 only here) | 0 (0 only here) |
 | client | 0 (0 only here) | 0 (0 only here) | 32011 (5273 only here) | 0 (0 only here) |
-| questie | 15571 (5076 only here) | 7498 (757 only here) | 24227 (246 only here) | 6107 (167 only here) |
-| att | 1746 (0 only here) | 253 (2 only here) | 14585 (3 only here) | 5185 (104 only here) |
+| questie | 15571 (5076 only here) | 7498 (757 only here) | 24227 (246 only here) | 6107 (166 only here) |
+| att | 1746 (0 only here) | 253 (2 only here) | 14585 (3 only here) | 5186 (104 only here) |
 | vmangos | 10381 (0 only here) | 9368 (507 only here) | 17707 (0 only here) | 4433 (0 only here) |
 | cmangos | 10384 (0 only here) | 10743 (650 only here) | 17718 (0 only here) | 4245 (0 only here) |
 | pfquest | 10385 (4 only here) | 8985 (19 only here) | 17712 (0 only here) | 4433 (0 only here) |
@@ -21,7 +21,7 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 
 Merged: npc 15840, obj 12129, item 32280, quest 6392, qg 5706, qe 6073, vend 3937, rew 3207, drop 11054, odrop 3766, idrop 2750, qx 6107, nfac 7651, dng 237, ind 258, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3407, mtree 2883, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 103, wmo 1081, legacy 6, lcrit 6, explore 43, spf 33, zbord 58, abord 833, agrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 487, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, toy 22, spell 32514, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17607, golock 830, smake 3371, lockpick 49, tcost 313, iflight 2, slagone 1127, sbuild 1, sobj 435, isparse 19403, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19403, qclient 6627, start 829, world 3136, spw 15879, spz 16545, qtext 6059
 
-Forever-only entries (only the Forever source has them): npc 5079, obj 759, item 5522, quest 271
+Forever-only entries (only the Forever source has them): npc 5079, obj 759, item 5522, quest 270
 
 ## Disagreements
 

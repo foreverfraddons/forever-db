@@ -31,7 +31,7 @@
   "fvend": 347,
   "gevent": 99,
   "gofocus": 2805,
-  "gold": 2173,
+  "gold": 2196,
   "golock": 830,
   "hol": 23,
   "idis": 11708,
@@ -97,7 +97,7 @@
   "rfaci": 75,
   "rprice": 1501,
   "sbuild": 1,
-  "seen": 3318,
+  "seen": 3347,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -111,7 +111,7 @@
   "sobj": 435,
   "spell": 32514,
   "spf": 33,
-  "spm": 6021,
+  "spm": 6033,
   "spw": 15878,
   "spz": 16541,
   "start": 829,
@@ -141,13 +141,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796762131,
-  "kills": 114470,
-  "mobs": 3261,
-  "submissions": 101
+  "built": 1796767615,
+  "kills": 114950,
+  "mobs": 3299,
+  "submissions": 102
  },
  "fixes": 8,
- "hash": "8b3a105829a795f3",
+ "hash": "bbd47c95ea993714",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -173,7 +173,7 @@
   {
    "licence": "GPL-3.0",
    "name": "cmangos",
-   "ref": "fd8d07c",
+   "ref": "87453fa",
    "repo": "cmangos/classic-db",
    "title": "cMaNGOS classic-db"
   },
@@ -196,7 +196,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "640ac03",
+   "ref": "118db08",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -212,7 +212,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "bc41bbe",
+   "ref": "0f21930",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
@@ -220,7 +220,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "514966d",
+   "ref": "bf0bb0b",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
