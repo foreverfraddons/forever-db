@@ -266,6 +266,80 @@ check("Command Center records: collector stands down", DBCollectorData.npc[888] 
 C:TakeOver("cc"); fire("PLAYER_TARGET_CHANGED")
 check("after hand-over it records", DBCollectorData.npc[888] ~= nil)
 
+-- auction house: ruleset in the house key, every auction detail, scans kept with their time, sold auctions from mail
+do
+  Enum = { GameRule = { PvPRuleset = 1, RPRuleset = 2 } }
+  local rules = { [1] = 1, [2] = 1 }                       -- RP-PvP
+  C_GameRules = { GetGameRuleAsFloat = function(k) return rules[k] end, IsHardcoreActive = function() return false end }
+  GetRealmName = function() return "Forever" end
+  UnitFactionGroup = function() return "Horde" end
+  local oldGUID = UnitGUID
+  UnitGUID = function(u) if u == "player" then return "Player-6936-0A1B2C3D" end
+    if u == "npc" then return "Creature-0-1-1-1-8661-0000000001" end return oldGUID(u) end
+  ForeverDB = ForeverDB or {}; ForeverDB.nfac = { [8661] = "AH" }
+  -- three auctions of item 2589 (one random-suffix variant), one bid-only auction of 2592
+  local list = {
+    { count = 5, minBid = 400, buyout = 500, bid = 0, owner = "Ann", item = 2589, tl = 4, link = "|Hitem:2589::::::::60|h" },
+    { count = 1, minBid = 90, buyout = 120, bid = 100, owner = "Bob", item = 2589, tl = 2, link = "|Hitem:2589::::::::60|h" },
+    { count = 2, minBid = 300, buyout = 400, bid = 0, owner = "Ann", item = 2589, tl = 3, link = "|Hitem:2589::::::::60|h" },
+    { count = 1, minBid = 5000, buyout = 9000, bid = 0, owner = "Cy", item = 15210, tl = 1, link = "|Hitem:15210::::::1017::60|h" },
+    { count = 1, minBid = 70, buyout = 0, bid = 0, owner = "Dee", item = 2592, tl = 2, link = "|Hitem:2592::::::::60|h" },
+  }
+  local asked = 0
+  C_AuctionHouse = {
+    ReplicateItems = function() asked = asked + 1 end,
+    GetNumReplicateItems = function() return #list end,
+    GetReplicateItemInfo = function(i) local a = list[i + 1]
+      return "x", 1, a.count, 1, true, 1, 0, a.minBid, 1, a.buyout, a.bid, false, nil, a.owner, a.owner .. "-Forever", 0, a.item, true end,
+    GetReplicateItemLink = function(i) return list[i + 1].link end,
+    GetReplicateItemTimeLeft = function(i) return list[i + 1].tl end,
+  }
+  local C = DBCollector
+  check("ah: ruleset read from the game rules", C:AuctionRules().ruleset == "RP-PvP" and C:AuctionRules().realmId == 6936)
+  units.npc = { guid = "Creature-0-1-1-1-8661-0000000001" }
+  fire("AUCTION_HOUSE_SHOW"); advance(4)
+  check("ah: the collector asks for the house itself", asked == 1)
+  fire("REPLICATE_ITEM_LIST_UPDATE"); advance(2)
+  local key = "RP-PvP|Forever|6936|Neutral"
+  local h = DBCollectorData.ah[key]
+  local scan = h and h.scans and select(2, next(h.scans))
+  check("ah: house key = ruleset | realm | realm id | side (goblin auctioneer = Neutral)", scan ~= nil)
+  local rows = {}
+  for r in (scan and scan.rows or ""):gmatch("[^,]+") do local f = {} for v in r:gmatch("[^:]+") do f[#f + 1] = v end rows[f[1]] = f end
+  local r = rows["2589"]
+  check("ah: per item min / median / qty / auctions / mean / max (per one item)", r and r[2] == "100" and r[3] == "120" and r[4] == "8"
+    and r[5] == "3" and r[6] == tostring(math.floor(1020 / 8)) and r[7] == "200")
+  check("ah: lowest bid, bid-only, bidded, sellers counted (names never kept), time left", r and r[10] == "80" and r[11] == "0"
+    and r[12] == "1" and r[13] == "2" and r[14] == "0.1.1.1" and not (scan.rows:find("Ann") or scan.rows:find("Bob")))
+  check("ah: random-suffix variants apart", rows["15210.1017"] ~= nil and rows["15210"] == nil)
+  check("ah: bid-only auctions kept", rows["2592"] and rows["2592"][2] == "70" and rows["2592"][11] == "1")
+  check("ah: scan carries version, row and auction counts", scan.v == 2 and scan.n == 3 and scan.a == 5)
+  -- EyeKneed's hand-in right after the collector's own reading is not kept twice
+  check("ah: EyeKneed's copy of the same scan skipped", C:Auction({ key = key, t = time(), by = "EyeKneed", rows = { { 2589, 100, 120, 8, 3 } } }) == false)
+  -- another addon asks the game (EyeKneed's own scan) 4 h later: the collector reads that list too
+  advance(4 * 3600); C:TakeOver("ah", function() return true end); asked = 0
+  fire("AUCTION_HOUSE_SHOW"); advance(4)
+  check("ah: with EyeKneed scanning the collector doesn't ask", asked == 0)
+  fire("REPLICATE_ITEM_LIST_UPDATE"); advance(2)
+  local n = 0 for _ in pairs(h.scans) do n = n + 1 end
+  check("ah: reads EyeKneed's list too; both scans kept with their times", n == 2)
+  -- a different rule set never shares a house
+  rules[1], rules[2] = 0, 0
+  check("ah: Normal realm = another house", select(1, C:AuctionHouseKey(8661)) == "Normal|Forever|6936|Neutral")
+  C.takeover.ah = nil
+  -- finished auctions from the mailbox
+  GetInboxNumItems = function() return 2 end
+  GetInboxInvoiceInfo = function(i) if i == 1 then return "seller", "Copper Bar", "Zed", 4500, 5000, 120, 225, 0, 0, 0, 20 end
+    return "buyer", "Linen Cloth", "Ann", 300, 300, 0, 0, 0, 0, 0, 10 end
+  GetInboxHeaderInfo = function() return nil, nil, "Auction House", "x", 0, 0, 29.5 end
+  fire("MAIL_INBOX_UPDATE"); fire("MAIL_INBOX_UPDATE")
+  local sold = DBCollectorData.ahsold["Normal|Forever|6936"]
+  local m = 0 for _, e in pairs(sold or {}) do m = m + 1 end
+  check("ah: sold / won auctions from mail, once each, buyer / seller names not kept", m == 2
+    and not (function() for _, e in pairs(sold) do if e.name == "Zed" or e.who then return true end end end)())
+  AUCTION_DONE = true
+end
+
 -- receipt: clear after sending
 fire("PLAYER_LOGOUT")
 local d = DBCollectorData

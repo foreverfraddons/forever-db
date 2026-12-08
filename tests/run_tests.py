@@ -1,5 +1,5 @@
 """End-to-end check of the pipeline on the tiny sample dump + sample recording."""
-import json, os, shutil, subprocess, sys, tempfile
+import datetime, json, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -120,6 +120,48 @@ def main():
           and 5523 in db["vend"]["9999"])
     check("objects that appear on a kill have no respawn time", db["osummon"].get("o4444") == 1)
     check("respawn between 'not back after' and 'back by'", db["resp"].get("c5555") == 150)
+    # auction house history (tools/economy.py): per rule set, every scan archived with its time, junk out
+    eco = os.path.join(tmp, "eco")
+    os.makedirs(os.path.join(eco, "rec"), exist_ok=True)
+    import time as _time
+    t0 = int(_time.time()) // 86400 * 86400 - 86400 + 43200      # yesterday noon UTC
+    row = lambda i, lo, med: "%s:%d:%d:20:4:%d:%d:%d:%d:%d:0:1:3:0.1.1.2" % (i, lo, med, med, med * 2, lo, med, lo // 2)
+    with open(os.path.join(eco, "rec", "dbc-abc123def456-e3.lua"), "w") as f:
+        f.write('DBCollectorData = { ["id"] = "abc123def456", ["epoch"] = 3, ["ah"] = {'
+                ' ["RP-PvP|Forever|6936|Neutral"] = { ["rules"] = { ["ruleset"] = "RP-PvP", ["realmId"] = 6936 }, ["scans"] = {'
+                ' [%d] = { ["by"] = "DBCollector", ["v"] = 2, ["rows"] = "%s,%s" },'
+                ' [%d] = { ["v"] = 2, ["rows"] = "%s" } } },'
+                ' ["Normal|Forever|6933|Neutral"] = { ["scans"] = { [%d] = { ["rows"] = "%s" } } },'
+                ' ["Normal|Forever|6933|Horde"] = { ["rules"] = { ["ruleset"] = "PvP" }, ["scans"] = { [%d] = { ["rows"] = "2589:5:5:1:1" } } },'
+                ' ["Forever|Horde"] = { ["days"] = { [%d] = { ["t"] = %d, ["rows"] = "2589:300:310:5:2" } } } },'
+                ' ["ahsold"] = { ["RP-PvP|Forever|6936"] = { ["s1"] = { ["t"] = %d, ["k"] = "seller", ["name"] = "x", ["c"] = 10, ["p"] = 300 } } } }'
+                % (t0, row(2589, 100, 120), row("15210.1017", 5000, 9000), t0 - 4 * 3600, row(2589, 90, 125),
+                   t0, row(2589, 1000, 1200), t0, t0 // 86400, t0, t0))
+    run("tools/economy.py", "--recordings", os.path.join(eco, "rec"), "--store", os.path.join(eco, "store"))
+    idx = json.load(open(os.path.join(eco, "store", "economy", "index.json")))
+    check("economy: houses per rule set, never mixed (RP-PvP, Normal, pre-ruleset scans apart)",
+          set(idx["houses"]) == {"RP-PvP|Forever|6936|Neutral", "Normal|Forever|6933|Neutral", "?|Forever|?|Horde"})
+    check("economy: a house that doesn't match its recorded rules is dropped", "Normal|Forever|6933|Horde" not in idx["houses"])
+    import gzip as _gz
+    hist = json.loads(_gz.decompress(open(os.path.join(eco, "store", "economy", "history-RP-PvP_Forever_6936_Neutral.json.gz"), "rb").read()))
+    day = datetime.datetime.fromtimestamp(t0, datetime.timezone.utc).strftime("%Y-%m-%d")
+    check("economy: daily history = min / median ... over the day's scans, with scan times",
+          hist["2589"][day][0] == 90 and hist["2589"][day][12] == 2 and hist["2589"][day][13] == t0 - 4 * 3600 and "15210.1017" in hist)
+    raw = _gz.decompress(open(os.path.join(eco, "store", "economy-" + day[:7], "ah-%s.jsonl.gz" % day), "rb").read()).decode()
+    check("economy: every scan archived raw with its time and sender", raw.count('"type":"scan"') == 4 and '"t":%d' % t0 in raw and "abc123def456" in raw)
+    run("tools/economy.py", "--recordings", os.path.join(eco, "rec"), "--store", os.path.join(eco, "store"))
+    raw2 = _gz.decompress(open(os.path.join(eco, "store", "economy-" + day[:7], "ah-%s.jsonl.gz" % day), "rb").read()).decode()
+    check("economy: a second run adds nothing twice", raw2.count('"type":"scan"') == 4)
+    ing = json.loads(_gz.decompress(open(os.path.join(eco, "store", "economy", "ingame.json.gz"), "rb").read()))
+    check("economy: ingame ahprice / ahhouse / ahsales", ing["ahprice"]["RP-PvP|Forever|6936|Neutral"]["2589"][2] == 90
+          and ing["ahhouse"]["RP-PvP|Forever|6936|Neutral"]["ruleset"] == "RP-PvP" and "RP-PvP|Forever|6936" in ing["ahsales"])
+    # auction house tables never go into incoming/ (git)
+    kept_dir = os.path.join(tmp, "eco-incoming")
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import build as _b
+    _b.keep_recordings([(os.path.join(eco, "rec", "dbc-abc123def456-e3.lua"), "DBCollectorData", {"id": "x", "ah": {"a": 1}, "ahsold": {}, "loot": {}})], kept_dir)
+    kj2 = json.load(open(os.path.join(kept_dir, "dbc-abc123def456-e3.DBCollectorData.json")))
+    check("economy: auction house tables are not kept in incoming/", "ah" not in kj2 and "ahsold" not in kj2 and "loot" in kj2)
     # Kovarel's reputation reference (used with permission): parsed from saved pages, fills gaps only
     kv = os.path.join(tmp, "kovarel.json")
     run("tools/import_kovarel.py", kv, "--files", os.path.join(HERE, "fixtures", "kovarel"))
@@ -175,6 +217,7 @@ def main():
     check("Questicus patrol path kept in walking order", db["ptl"]["c263380"]["2548"] == [100, 100, 120, 110, 140, 130, 160, 150])
     check("Questicus real quest time (active seconds, runs)", db["qwk"]["50001"] == [300, 2])
     check("spot a player removed in game is gone, the other stays", db["spm"]["c888"]["1429"] == [300, 300])
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import build as _b
     t = {"qx": {1: [0, 0, None, None, None, None, 3], 2: [0, 0, None, None, None, None, 3], 3: [0], 4: [0, 0, [9], None, None, None, 5], 5: [0, 0, [7]]}}

@@ -5,12 +5,16 @@ const path = require("path");
 const crypto = require("crypto");
 const lua = require("./lua");
 
-const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de"];
+const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold"];
 const LABELS = {
   loot: "Loot sources", skinl: "Skinning", gold: "Money per kill", vend: "Vendors", svc: "NPC services", qst: "Quests",
-  npc: "NPCs", obj: "Objects", item: "Items", sp: "Map spots", de: "Disenchanting", relay: "Carried for others",
+  npc: "NPCs", obj: "Objects", item: "Items", sp: "Map spots", de: "Disenchanting", ftime: "Flight times", ah: "Auction house scans",
+  ahsold: "Finished auctions", relay: "Carried for others",
 };
 const size = (t) => (t && typeof t === "object" ? Object.keys(t).length : 0);
+// auction house tables count what's inside each house / rule set (scans, finished auctions), not the houses
+const deep = (t, k) => Object.values(t && typeof t === "object" ? t : {}).reduce((n, h) => n + size(k ? h && h[k] : h), 0);
+const count = (t, v) => (t === "ah" ? deep(v, "scans") + deep(v, "days") : t === "ahsold" ? deep(v) : size(v));
 
 function guessWowPaths() {
   const out = [];
@@ -39,12 +43,12 @@ function readBatch(file, account) {
   if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
   let block = lua.block(text, "DBCollectorData");
   if (!block) return null;
-  for (const k of ["recent", "pend", "rpend"]) block = lua.dropKey(block, k);
+  for (const k of ["recent", "pend", "rpend", "ahseen"]) block = lua.dropKey(block, k);
   const data = lua.parse(block.slice(block.indexOf("{")));
   if (!data || typeof data.id !== "string" || !/^[0-9a-z]{12}$/.test(data.id)) return null;
   const counts = {};
   let entries = 0;
-  for (const t of TABLES) { const n = size(data[t]); if (n) { counts[t] = n; entries += n; } }
+  for (const t of TABLES) { const n = count(t, data[t]); if (n) { counts[t] = n; entries += n; } }
   let carried = 0;
   for (const r of Object.values(data.relay && typeof data.relay === "object" ? data.relay : {})) {
     for (const t of TABLES) carried += size(r && r[t]);

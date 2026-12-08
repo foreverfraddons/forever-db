@@ -28,7 +28,7 @@ spw / spm points of that npc / object after the recordings are merged.
   meta {build, sources, counts}
 """
 import re
-import argparse, glob, json, os, sys, hashlib, datetime
+import argparse, gzip, glob, json, os, sys, hashlib, datetime
 
 sys.path.insert(0, os.path.dirname(__file__))
 from luatable import load_var
@@ -159,6 +159,9 @@ def json_keys(v):
     return v
 
 
+AH_TABLES = ("ah", "ahsold", "ahseen")
+
+
 def keep_recordings(recs, folder):
     """Merge every recording into folder/<file>.<var>.json and return the kept copies (all of them, also the
     ones whose recording file is gone)."""
@@ -173,6 +176,9 @@ def keep_recordings(recs, folder):
     for path, var, v in recs:
         name = "%s.%s" % (os.path.splitext(os.path.basename(path))[0], var)
         v = json_keys(v)
+        if isinstance(v, dict) and any(k in v for k in AH_TABLES):
+            # auction house scans are archived by tools/economy.py (GitHub releases), never kept in git
+            v = {k: x for k, x in v.items() if k not in AH_TABLES}
         merged = high_water(kept[name], v) if name in kept else v
         if kept.get(name) != merged:
             kept[name] = merged
@@ -1919,6 +1925,7 @@ def main():
     ap.add_argument("--sources-json", help="JSON list of {name, repo, ref, licence} for meta.sourceList")
     ap.add_argument("--fixes", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fixes.json"),
                     help="hand-checked corrections (default: fixes.json in the repo)")
+    ap.add_argument("--economy", help="tools/economy.py's ingame.json.gz (auction house prices per rule set)")
     ap.add_argument("--kovarel", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kovarel", "kovarel.json"),
                     help="Kovarel's reputation reference (tools/import_kovarel.py, used with permission)")
     a = ap.parse_args()
@@ -1951,6 +1958,17 @@ def main():
     print("test creatures left out:", drop_test_npcs(db, recorded_npcs, [int(n) for n in fx.get("dropnpc") or []]))
     db["_fixes"] = fx
     db["_kovarel"] = json.load(open(a.kovarel, encoding="utf-8")) if a.kovarel and os.path.exists(a.kovarel) else None
+    if a.economy and os.path.exists(a.economy):
+        # auction house: ahhouse (every house = rule set | realm | realm id | side), ahprice (latest prices per
+        # house), ahsales (finished auctions per rule set) - from tools/economy.py's archive, never mixed
+        op = gzip.open if a.economy.endswith(".gz") else open
+        with op(a.economy, "rt", encoding="utf-8") as f:
+            eco = json.load(f)
+        for k in ("ahhouse", "ahprice", "ahsales"):
+            if isinstance(eco.get(k), dict):
+                db[k] = eco[k]
+        print("auction house history: %d houses, %d prices" % (len(db.get("ahhouse") or {}),
+              sum(len(v) for v in (db.get("ahprice") or {}).values())))
     more_tables(db, agg, recs)
     fixed = apply_fixes(db, a.fixes, agg["sp"])
     h = digest(db)

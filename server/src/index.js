@@ -12,12 +12,12 @@
 // no character names. Uploaded files are named by that hash, never by anything the client sends.
 import { DurableObject } from "cloudflare:workers";
 
-const MAX_UPLOAD = 4 * 1024 * 1024;       // bytes per upload
+const MAX_UPLOAD = 32 * 1024 * 1024;      // bytes per upload (auction house scans make batches big)
 const CHUNK = 900 * 1024;                  // a SQLite row may hold 2 MB
 const UPLOADS_PER_DAY = 40;
 const CHAT_KEEP = 500;
 const CHAT_GAP_MS = 1500;
-const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "relay"];
+const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "relay"];
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 const fail = (status, error) => json({ error }, status);

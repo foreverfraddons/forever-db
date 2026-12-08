@@ -57,6 +57,20 @@ jobs:
           mkdir -p addon-src/collected
           python tools/fetch_uploads.py "${{ vars.SYNC_URL }}" app-uploads collected addon-src/collected || echo "::warning::could not fetch the sync app's uploads"
 
+      - name: Auction house history (archived in releases, not in git)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p addon-src/collected app-uploads
+          # every scan / finished auction checked and archived per rule set; a new ingame.json.gz for the next build
+          before=$(gh release view economy -R "${{ github.repository }}" --json assets --jq '[.assets[] | select(.name=="ingame.json.gz") | .updatedAt][0]' 2>/dev/null || true)
+          python tools/economy.py --recordings collected addon-src/collected app-uploads --db forever.json.gz \
+            --fixes fixes.json --comb-json comb.json --repo "${{ github.repository }}" --report ECONOMY.md \
+            || echo "::warning::auction house history could not be updated"
+          [ -f ECONOMY.md ] && cat ECONOMY.md >> "$GITHUB_STEP_SUMMARY"
+          after=$(gh release view economy -R "${{ github.repository }}" --json assets --jq '[.assets[] | select(.name=="ingame.json.gz") | .updatedAt][0]' 2>/dev/null || true)
+          if [ -n "$after" ] && [ "$before" != "$after" ]; then echo "ECONOMY_CHANGED=true" >> "$GITHUB_ENV"; fi
+
       - name: Keep what arrived in incoming/
         run: |
           mkdir -p addon-src/collected app-uploads incoming
@@ -94,7 +108,7 @@ jobs:
           git push origin HEAD:main
 
       - name: Build with the combed data
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.changed == 'true' || env.ECONOMY_CHANGED == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -171,7 +171,9 @@ class Comb:
         keep = {}
         relay_q = var == "QuesticusCollect"
         for t, v in data.items():
-            if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink"):   # the collector's own state, never data
+            if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink", "ahseen"):   # the collector's own state
+                continue
+            if t in ("ah", "ahsold", "ahscan"):         # auction house: checked and archived by tools/economy.py
                 continue
             if t in ("v", "id", "epoch", "saved", "build", "t", "on", "asked", "hub"):
                 keep[t] = v

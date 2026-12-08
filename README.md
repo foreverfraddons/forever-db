@@ -266,3 +266,18 @@ EverArrow hands its pathing to the collector (`DBCollector:Nav(nav)` / `DBCollec
 - A zone outline redrawn in game (`zbordEd`) now gets its map loops `m` again, worked out from the zone's `umaa` placement (before, `m` was dropped).
 - Some objects have no spawn source at all (e.g. Copper Vein 103714 / 181248, Tin Vein 103709 / 181249, Iron Deposit 103710 / 103712, Rich Thorium Vein 176644, Ooze Covered Iron Deposit 73939, Spectral Iron Deposit 613761 / 613764, Blindweed 183046, Obsidian Chunks 181068 / 181069): none of the open databases spawns them. They fill in from players' recordings (DBCollector `sp`).
 
+### Auction house history - one economy per rule set (2026-12-08)
+Every auction house scan players' collectors make is kept, with its date and time, and **never mixed across rule sets**: a house is `<ruleset>|<realm>|<realm id>|<side>` (ruleset = Normal / PvP / Roleplay / RP-PvP / Hardcore, read from the game's rules, `+SF` self-found, `+S<n>` seasons; side = Alliance / Horde / Neutral for the goblin houses). Scans from before the collector knew the ruleset are filed as `?|<realm>|?|<side>`.
+
+**What a scan holds** (DBCollector v5; EyeKneed's scans add to the same history): per item - and per random-suffix variant `item.suffix` - lowest buyout, median, mean, highest, 25th / 75th percentile (copper per one item), items listed, auctions, lowest bid, bid-only auctions, auctions with a bid, how many different sellers (never who), and the time-left mix (short / medium / long / very long). Up to 4 scans a day (3 h apart) wait for the sync tool, 30 days at most. **Finished auctions** from the mailbox invoices (sold / won, count, price, deposit, cut - no names) per rule set.
+
+**Where it goes:** the data checkup (`comb.yml`) checks and archives it with `tools/economy.py` - not in git, in GitHub releases:
+| Release / file | What |
+| --- | --- |
+| `economy-YYYY-MM` / `ah-YYYY-MM-DD.jsonl.gz` | every scan and finished auction of the day, raw: `{"type":"scan","house","t","sender","by","v","rules","rows":["item:min:median:qty:auctions:mean:max:p25:p75:minbid:bidonly:bidded:sellers:tl", ...]}` / `{"type":"sold","rules","t","k","name","item","c","p","b","dep","cut","sender"}` |
+| `economy` / `index.json` | every house: ruleset, realm, realm id, side, first / last scan, scans, days, senders |
+| `economy` / `history-<house>.json.gz` | `{item: {"YYYY-MM-DD": [min, median, mean, max, p25, p75, qty, auctions, minbid, bidonly, bidded, sellers, scans, first t, last t]}}` (a scan whose price is 10x off the day's other scans is left out) |
+| `economy` / `sold.json.gz` | `{rules: {item: {"YYYY-MM-DD": [sold, sold auctions, copper, min unit, max unit, won, won copper]}}}` |
+
+**In the addon (ForeverDB_Full):** `ahhouse = {house: {ruleset, realm, realmId, side, first, last, firstDay, lastDay, scans, days}}`, `ahprice = {house: {item: [last day, median, min, qty, median 7 days, median 30 days, days seen in 30]}}`, `ahsales = {rules: {item: [sold items, median unit price, last day]}}` (last 30 days). Pick the house of the player's own rule set - `DBCollector:AuctionHouseKey(auctioneer)` / `DBCollector:RulesKey()` give the keys.
+
