@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 7,
- "combed": 7,
+ "checked": 8,
+ "combed": 8,
  "log": [
   [
    "held",
@@ -159,6 +159,11 @@
   ]
  ],
  "stats": {
+  "relay-kzlo9t3xyoef": {
+   "held": 0,
+   "ok": 20,
+   "removed": 0
+  },
   "u4f815cc1a4b6xhjt8yf": {
    "held": 8,
    "ok": 117,
