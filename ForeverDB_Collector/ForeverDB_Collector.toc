@@ -4,7 +4,7 @@
 ## Group: ForeverDB
 ## Notes: DBCollector - notes game data ForeverDB doesn't have yet (loot, vendors, quest givers, NPCs, map spots) while you play, so the database keeps growing. Game data only; asks once, off any time with /dbc.
 ## Author: Fatedfr
-## Version: 2026.12.08.125
+## Version: 2026.12.08.126
 ## SavedVariables: DBCollectorData
 ## OptionalDeps: ForeverDB
 ## X-License: GPL-3.0

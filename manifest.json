@@ -44,6 +44,7 @@
   "iset": 545,
   "item": 32280,
   "itemx": 0,
+  "kovrep": 40,
   "krep": 626,
   "lcrit": 6,
   "legacy": 6,
@@ -75,7 +76,7 @@
   "qinfo": 267,
   "qmiss": 13,
   "qnoclient": 762,
-  "qrep": 2684,
+  "qrep": 3655,
   "qreplaced": 17,
   "qrw": 4208,
   "qsp": 145,
@@ -86,15 +87,15 @@
   "qx": 6106,
   "rare": 2,
   "rdisc": 4,
-  "repitem": 25,
+  "repitem": 42,
   "repkill": 15,
-  "repnpc": 38,
-  "repquest": 55,
+  "repnpc": 41,
+  "repquest": 71,
   "resp": 10,
   "rew": 3213,
   "rfac": 75,
   "rfaci": 75,
-  "rprice": 1473,
+  "rprice": 1501,
   "sbuild": 1,
   "seen": 3294,
   "seff": 3931,
@@ -126,7 +127,7 @@
   "ttab": 27,
   "umaa": 61,
   "umap": 60,
-  "vend": 3607,
+  "vend": 3725,
   "vendx": 10,
   "vlim": 295,
   "vp": 79,
@@ -140,13 +141,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796730547,
-  "kills": 111256,
+  "built": 1796738385,
+  "kills": 111365,
   "mobs": 3247,
-  "submissions": 94
+  "submissions": 96
  },
  "fixes": 8,
- "hash": "5c92ef3bdb2d2265",
+ "hash": "6d805ef99287fe77",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -157,7 +158,7 @@
    "forever": true,
    "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
    "name": "questie",
-   "ref": "83878a6",
+   "ref": "feb4b59",
    "repo": "Questie/QuestieDB",
    "title": "QuestieDB (WoW Forever)"
   },
@@ -219,7 +220,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "0cca626",
+   "ref": "9bedadf",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
@@ -237,8 +238,16 @@
    "ref": "38c6a71",
    "repo": "LudiusMaximus/InFlight",
    "title": "InFlight Taxi Timer - built-in flight times (Classic Era + WoW Forever)"
+  },
+  {
+   "forever": true,
+   "licence": "used with Kovarel's permission; game facts are Blizzard's",
+   "name": "kovarel",
+   "ref": "",
+   "repo": "https://kovarel.com/wow-forever/factions",
+   "title": "Kovarel - WoW Forever reputation reference (used with permission)"
   }
  ],
- "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + WoW Forever in-game recordings",
+ "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings",
  "waitingForComb": 9
 }
