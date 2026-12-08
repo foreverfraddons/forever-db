@@ -7,6 +7,19 @@ if not L or ForeverDBLocaleAll then W = setmetatable({}, { __index = function() 
 D.loc = D.loc or {}
 if W["frFR"] then D.loc["frFR"] = D.loc["frFR"] or {}; D.loc["frFR"]["item"] = D.loc["frFR"]["item"] or {} end
 ;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["item"]
+t[6072]="Tête du khan Jehn"
+t[6073]="Tête du khan Shaka"
+t[6074]="Embouchure de cor de guerre"
+t[6075]="Rapport de Vimaire"
+t[6076]="Pantalon moulant"
+t[6077]="Fragment de clé des Maraudine"
+t[6078]="Bouclier du lancier"
+t[6079]="Charme brut"
+t[6080]="Coeur de panthère des ombres"
+t[6081]="Champignon de Boueux"
+t[6082]="Tumeur d'Arpentefonds"
+t[6083]="Larmes brisées"
+t[6084]="Jambières de garde de Hurlevent"
 t[6085]="Tunique de fantassin"
 t[6086]="Sérum de vérité de Faustin"
 t[6087]="Chausses de la marche de l'Ouest"
@@ -156,10 +169,10 @@ t[6262]="Journal de Galen"
 t[6263]="Salopette bleue"
 t[6264]="Robe d'adepte supérieur"
 t[6265]="Fragment d'âme"
-t[6266]="Gilet de disciple d’esprit"
-t[6267]="Pantalon de disciple de protection contre la nature"
-t[6268]="Tunique de pionnier de la chouette"
-t[6269]="Pantalon de pionnier de la chouette"
+t[6266]="Gilet de disciple d’endurance"
+t[6267]="Pantalon de disciple de la baleine"
+t[6268]="Tunique de pionnier d’agilité"
+t[6269]="Pantalon de pionnier du gorille"
 t[6270]="Patron : Gilet bleu en lin"
 t[6271]="Patron : Gilet rouge en lin"
 t[6272]="Patron : Robe bleue en lin"
@@ -226,8 +239,8 @@ t[6332]="Anneau à la perle noire"
 t[6333]="Dague des piques"
 t[6334]="Monstre - Masse, Verte"
 t[6335]="Bottes grisonnante"
-t[6336]="Tunique d'infanterie d’agilité"
-t[6337]="Jambières d'infanterie de défense"
+t[6336]="Tunique d'infanterie du loup"
+t[6337]="Jambières d'infanterie de l’épervier"
 t[6338]="Bâtonnet en argent"
 t[6339]="Bâtonnet runique en argent"
 t[6340]="Peau de Fenrus"
@@ -400,7 +413,7 @@ t[6508]="Cape d'infanterie"
 t[6509]="Ceinture d'infanterie"
 t[6510]="Gantelets d'infanterie"
 t[6511]="Robe de compagnon"
-t[6512]="Robe de disciple du singe"
+t[6512]="Robe de disciple du loup"
 t[6513]="Echarpe de disciple"
 t[6514]="Cape de disciple"
 t[6515]="Gants de disciple"
@@ -424,88 +437,88 @@ t[6532]="Verroterie"
 t[6533]="Attracteur de poissons aquadynamique"
 t[6534]="Barres d'acier forgé"
 t[6535]="Tablette de Verga"
-t[6536]="Gilet du saule de courroux sacré"
-t[6537]="Bottes du saule de courroux ténébreux"
+t[6536]="Gilet du saule d’endurance"
+t[6537]="Bottes du saule de protection contre le givre"
 t[6538]="Robe du saule de défense"
-t[6539]="Ceinture du saule de l’aigle"
-t[6540]="Pantalon du saule d’endurance"
-t[6541]="Gants du saule d’endurance"
-t[6542]="Cape du saule de colère des arcanes"
-t[6543]="Brassards du saule de la baleine"
+t[6539]="Ceinture du saule de magie"
+t[6540]="Pantalon du saule de la baleine"
+t[6541]="Gants du saule de l’aigle"
+t[6542]="Cape du saule d’endurance"
+t[6543]="Brassards du saule d’esprit"
 t[6544]="Parchemin d'invocation de marcheur du Vide"
-t[6545]="Armure de soldat d’intelligence"
-t[6546]="Jambières de soldat d’intelligence"
+t[6545]="Armure de soldat de protection contre le givre"
+t[6546]="Jambières de soldat de magie"
 t[6547]="Gantelets de soldat du singe"
-t[6548]="Ceinturon de soldat de défense"
+t[6548]="Ceinturon de soldat d’esprit"
 t[6549]="Cape de soldat"
-t[6550]="Garde-poignets de soldat de la chouette"
-t[6551]="Bottes de soldat de l’aigle"
-t[6552]="Tunique de barde de magie"
+t[6550]="Garde-poignets de soldat de l’épervier"
+t[6551]="Bottes de soldat de guérison"
+t[6552]="Tunique de barde d’intelligence"
 t[6553]="Pantalon de barde de colère des arcanes"
-t[6554]="Gants de barde du sanglier"
+t[6554]="Gants de barde de protection contre le feu"
 t[6555]="Cape de barde"
-t[6556]="Brassards de barde de force"
-t[6557]="Bottes de barde d’esprit"
-t[6558]="Ceinture de barde de courroux de la nature"
-t[6559]="Targe de barde de prophétie"
-t[6560]="Bouclier de soldat de héraut"
+t[6556]="Brassards de barde d’esprit"
+t[6557]="Bottes de barde de la baleine"
+t[6558]="Ceinture de barde de l’aigle"
+t[6559]="Targe de barde d’ancienneté"
+t[6560]="Bouclier de soldat de défense"
 t[6561]="Gambison de prophète"
-t[6562]="Bottes chatoyantes de courroux ardent"
-t[6563]="Brassards chatoyants de courroux ténébreux"
-t[6564]="Cape chatoyante de magie"
-t[6565]="Gants chatoyants de guérison"
+t[6562]="Bottes chatoyantes de l’aigle"
+t[6563]="Brassards chatoyants de la baleine"
+t[6564]="Cape chatoyante d’intelligence"
+t[6565]="Gants chatoyants d’endurance"
 t[6566]="Amict chatoyant"
-t[6567]="Armure chatoyante d’intelligence"
-t[6568]="Pantalon chatoyant de la baleine"
-t[6569]="Robe chatoyante du tigre"
-t[6570]="Echarpe chatoyante de magie"
+t[6567]="Armure chatoyante de la baleine"
+t[6568]="Pantalon chatoyant de protection contre la nature"
+t[6569]="Robe chatoyante de l’ours"
+t[6570]="Echarpe chatoyante de la chouette"
 t[6571]="Targe de l'éclaireur du loup"
-t[6572]="Bouclier de défenseur de canalisation"
-t[6573]="Bottes de défenseur d’intelligence"
-t[6574]="Brassards de défenseur de la baleine"
-t[6575]="Cape de défenseur de l’aigle"
+t[6572]="Bouclier de défenseur de courroux de la nature"
+t[6573]="Bottes de défenseur d’endurance"
+t[6574]="Brassards de défenseur de guérison"
+t[6575]="Cape de défenseur de guérison"
 t[6576]="Ceinturon de défenseur de la chouette"
-t[6577]="Gantelets de défenseur d’intelligence"
-t[6578]="Jambières de défenseur du gorille"
+t[6577]="Gantelets de défenseur de protection contre le feu"
+t[6578]="Jambières de défenseur d’agilité"
 t[6579]="Spallières de défenseur"
-t[6580]="Tunique de défenseur d’intelligence"
-t[6581]="Ceinture de l'éclaireur de l’épervier"
-t[6582]="Bottes de l'éclaireur d’intelligence"
-t[6583]="Brassards de l'éclaireur de force"
-t[6584]="Tunique de l'éclaireur d’agilité"
-t[6585]="Cape de l'éclaireur de l’ours"
-t[6586]="Gants de l'éclaireur de protection contre l’ombre"
-t[6587]="Pantalon de l'éclaireur du sanglier"
+t[6580]="Tunique de défenseur du gorille"
+t[6581]="Ceinture de l'éclaireur du tigre"
+t[6582]="Bottes de l'éclaireur de magie"
+t[6583]="Brassards de l'éclaireur du sanglier"
+t[6584]="Tunique de l'éclaireur du gorille"
+t[6585]="Cape de l'éclaireur de force"
+t[6586]="Gants de l'éclaireur de l’aigle"
+t[6587]="Pantalon de l'éclaireur de l’épervier"
 t[6588]="Spallières de l'éclaireur"
 t[6589]="Anneau viridien"
-t[6590]="Bottes de forgeguerre d’intelligence"
-t[6591]="Garde-poignets de forgeguerre du loup"
-t[6592]="Armure de forgeguerre d’intelligence"
-t[6593]="Cape de forgeguerre de sorcellerie"
-t[6594]="Ceinturon de forgeguerre d’endurance"
-t[6595]="Gantelets de forgeguerre d’agilité"
-t[6596]="Cuissards de forgeguerre de guérison"
-t[6597]="Garde-épaules de forgeguerre de puissance"
-t[6598]="Targe de derviche de médecine"
-t[6599]="Bouclier de forgeguerre de force"
-t[6600]="Ceinture de derviche de brigandage"
+t[6590]="Bottes de forgeguerre du singe"
+t[6591]="Garde-poignets de forgeguerre de l’épervier"
+t[6592]="Armure de forgeguerre du loup"
+t[6593]="Cape de forgeguerre d’esprit"
+t[6594]="Ceinturon de forgeguerre de protection contre le givre"
+t[6595]="Gantelets de forgeguerre de l’épervier"
+t[6596]="Cuissards de forgeguerre de la bête"
+t[6597]="Garde-épaules de forgeguerre de prophétie"
+t[6598]="Targe de derviche de force"
+t[6599]="Bouclier de forgeguerre de la chouette"
+t[6600]="Ceinture de derviche du loup"
 t[6601]="Bottes de derviche de brigandage"
-t[6602]="Brassards de derviche de puissance"
-t[6603]="Tunique de derviche d’ancienneté"
-t[6604]="Cape de derviche de la baleine"
-t[6605]="Gants de derviche de l’aigle"
+t[6602]="Brassards de derviche de la chouette"
+t[6603]="Tunique de derviche de brigandage"
+t[6604]="Cape de derviche du singe"
+t[6605]="Gants de derviche d’agilité"
 t[6606]="Mantelet de derviche"
 t[6607]="Jambières de derviche de brigandage"
 t[6608]="Armure éclatante"
-t[6609]="Défroque de sage de l’aigle"
+t[6609]="Défroque de sage de protection contre la nature"
 t[6610]="Robe de sage de sorcellerie"
-t[6611]="Echarpe de sage de l’aigle"
-t[6612]="Bottes de sage de l’aigle"
-t[6613]="Brassards de sage d’endurance"
-t[6614]="Cape de sage de l’épervier"
-t[6615]="Gants de sage d’intelligence"
-t[6616]="Pantalon de sage de la chouette"
-t[6617]="Mantelet de sage d’intelligence"
+t[6611]="Echarpe de sage de protection contre le feu"
+t[6612]="Bottes de sage d’ancienneté"
+t[6613]="Brassards de sage de la baleine"
+t[6614]="Cape de sage de brigandage"
+t[6615]="Gants de sage de la chouette"
+t[6616]="Pantalon de sage de sorcellerie"
+t[6617]="Mantelet de sage de protection contre le feu"
 t[6618]="Monstre - Orbe"
 t[6619]="Manuel : La voie de la défense"
 t[6620]="Parchemin élaboré"
@@ -856,7 +869,7 @@ t[7100]="Ichor gluant"
 t[7101]="Oeil de bestiole"
 t[7106]="Gants du zodiaque"
 t[7107]="Ceinture des étoiles"
-t[7108]="Bouclier d'infanterie de l’aigle"
+t[7108]="Bouclier d'infanterie de prophétie"
 t[7109]="Targe de pionnier"
 t[711]="Gants en étoffe rapiécés"
 t[7110]="Armure brochée d'argent"
@@ -962,9 +975,9 @@ t[7327]="Dague de Thun'grim"
 t[7328]="Masse de Thun'grim"
 t[7329]="Epée de Thun'grim"
 t[733]="Ragoût de la marche de l'Ouest"
-t[7330]="Targe d'infiltrateur de courroux sacré"
-t[7331]="Bouclier de la phalange de prophétie"
-t[7332]="Armure régalienne de la baleine"
+t[7330]="Targe d'infiltrateur de défense"
+t[7331]="Bouclier de la phalange de protection contre les arcanes"
+t[7332]="Armure régalienne d’endurance"
 t[7333]="Sifflet de surveillant"
 t[7334]="Robe efflorescente"
 t[7335]="Tunique du grizzly"
@@ -987,11 +1000,11 @@ t[735]="Médaillons de Rolf et Malakai"
 t[7350]="Brassards de disciple"
 t[7351]="Bottes de disciple"
 t[7352]="Epaulières terrestres en cuir"
-t[7353]="Gambison de doyen de la baleine"
-t[7354]="Bottes de doyen d’ancienneté"
-t[7355]="Brassards de doyen d’hiérophante"
-t[7356]="Cape de doyen du tigre"
-t[7357]="Chapeau de doyen de la chouette"
+t[7353]="Gambison de doyen de protection contre le givre"
+t[7354]="Bottes de doyen de protection contre l’ombre"
+t[7355]="Brassards de doyen de l’aigle"
+t[7356]="Cape de doyen de courroux sacré"
+t[7357]="Chapeau de doyen d’ancienneté"
 t[7358]="Gants de chapardeur"
 t[7359]="Gants terrestres lourds"
 t[7360]="Patron : Gants noirs en cuir"
@@ -1000,12 +1013,12 @@ t[7362]="Patron : Epaulières terrestres en cuir"
 t[7363]="Patron : Gants de chapardeur"
 t[7364]="Patron : Gants terrestres lourds"
 t[7365]="Indicateur Gnoam"
-t[7366]="Gants de doyen d’esprit"
-t[7367]="Mantelet de doyen d’intelligence"
-t[7368]="Pantalon de doyen d’ancienneté"
+t[7366]="Gants de doyen de la baleine"
+t[7367]="Mantelet de doyen de la chouette"
+t[7368]="Pantalon de doyen d’esprit"
 t[7369]="Robe de doyen de sorcellerie"
 t[737]="Eau de la source sacrée"
-t[7370]="Echarpe de doyen d’intelligence"
+t[7370]="Echarpe de doyen de sorcellerie"
 t[7371]="Carquois lourd"
 t[7372]="Giberne en cuir lourd"
 t[7373]="Jambières en cuir mat"
@@ -1024,106 +1037,106 @@ t[7390]="Bottes mattes"
 t[7391]="Bottes de rapidité"
 t[7392]="Ecaille de dragonnet vert"
 t[740]="Sac de seigle"
-t[7406]="Corde d'infiltrateur du singe"
-t[7407]="Armure d'infiltrateur de la baleine"
-t[7408]="Epaulières d'infiltrateur du sanglier"
-t[7409]="Bottes d'infiltrateur du sanglier"
+t[7406]="Corde d'infiltrateur du loup"
+t[7407]="Armure d'infiltrateur de chevalerie"
+t[7408]="Epaulières d'infiltrateur de héraut"
+t[7409]="Bottes d'infiltrateur de colère des arcanes"
 t[741]="[PÉRIMÉ] Lingot de cuivre"
-t[7410]="Brassards d'infiltrateur de l’aigle"
-t[7411]="Cape d'infiltrateur de l’aigle"
-t[7412]="Gants d'infiltrateur de brigandage"
-t[7413]="Coiffe d'infiltrateur de brigandage"
-t[7414]="Pantalon d'infiltrateur d’esprit"
+t[7410]="Brassards d'infiltrateur de courroux de la nature"
+t[7411]="Cape d'infiltrateur de brigandage"
+t[7412]="Gants d'infiltrateur d’esprit"
+t[7413]="Coiffe d'infiltrateur de l’ours"
+t[7414]="Pantalon d'infiltrateur de brigandage"
 t[7415]="Spallières de derviche d’intelligence"
-t[7416]="Brassards de la phalange de l’aigle"
-t[7417]="Bottes de la phalange de protection contre les arcanes"
-t[7418]="Cuirasse de la phalange de la bête"
+t[7416]="Brassards de la phalange de la bête"
+t[7417]="Bottes de la phalange de la bête"
+t[7418]="Cuirasse de la phalange du singe"
 t[7419]="Cape de la phalange de magie"
 t[742]="Une branche de sycomore"
-t[7420]="Protège-front de la phalange de la bête"
-t[7421]="Gantelets de la phalange de défense"
-t[7422]="Ceinturon de la phalange du gorille"
-t[7423]="Jambières de la phalange de chevalerie"
-t[7424]="Spallières de la phalange de la bête"
+t[7420]="Protège-front de la phalange de puissance"
+t[7421]="Gantelets de la phalange de la bête"
+t[7422]="Ceinturon de la phalange de la baleine"
+t[7423]="Jambières de la phalange de prophétie"
+t[7424]="Spallières de la phalange de défense"
 t[7425]="Tête de Cyrik"
 t[7426]="Anneau céruléen"
 t[7427]="Talisman céruléen"
 t[7428]="Peau de félin des ombres"
-t[7429]="Armure du crépuscule de sorcellerie"
+t[7429]="Armure du crépuscule de la chouette"
 t[743]="Fagot de chêne"
-t[7430]="Robe du crépuscule de sorcellerie"
-t[7431]="Pantalon du crépuscule de la chouette"
-t[7432]="Capuche du crépuscule de la chouette"
-t[7433]="Gants du crépuscule de canalisation"
-t[7434]="Bottes du crépuscule d’intelligence"
-t[7435]="Mantelet du crépuscule de la baleine"
-t[7436]="Cape du crépuscule de la baleine"
-t[7437]="Crispins du crépuscule d’esprit"
-t[7438]="Ceinture du crépuscule de canalisation"
-t[7439]="Harnais de sentinelle de magie"
+t[7430]="Robe du crépuscule d’intelligence"
+t[7431]="Pantalon du crépuscule d’esprit"
+t[7432]="Capuche du crépuscule d’intelligence"
+t[7433]="Gants du crépuscule d’esprit"
+t[7434]="Bottes du crépuscule de sorcellerie"
+t[7435]="Mantelet du crépuscule de sorcellerie"
+t[7436]="Cape du crépuscule du singe"
+t[7437]="Crispins du crépuscule de l’aigle"
+t[7438]="Ceinture du crépuscule d’ancienneté"
+t[7439]="Harnais de sentinelle d’intelligence"
 t[744]="Flacon de botte de Thunderbrew"
 t[7440]="Pantalon de sentinelle de brigandage"
-t[7441]="Coiffe de sentinelle de courroux de la nature"
+t[7441]="Coiffe de sentinelle du sanglier"
 t[7442]="Clé de Gyromast"
-t[7443]="Gants de sentinelle de chevalerie"
-t[7444]="Bottes de sentinelle de l’aigle"
-t[7445]="Epaulières de sentinelle de brigandage"
-t[7446]="Cape de sentinelle de brigandage"
+t[7443]="Gants de sentinelle de médecine"
+t[7444]="Bottes de sentinelle de la baleine"
+t[7445]="Epaulières de sentinelle de prophétie"
+t[7446]="Cape de sentinelle de protection contre le givre"
 t[7447]="Brassards de sentinelle de brigandage"
-t[7448]="Ceinturon de sentinelle du singe"
+t[7448]="Ceinturon de sentinelle de guérison"
 t[7449]="Patron : Jambières en cuir mat"
 t[745]="Documents du maréchal McBride"
 t[7450]="Patron : Armure de dragonnet vert"
 t[7451]="Patron : Brassards de dragonnet vert"
 t[7452]="Patron : Bottes mattes"
 t[7453]="Patron : Bottes de rapidité"
-t[7454]="Cuirasse de chevalier de courroux sacré"
-t[7455]="Cuissards de chevalier d’agilité"
-t[7456]="Protège-front de chevalier de la bête"
-t[7457]="Gantelets de chevalier de la bête"
-t[7458]="Bottes de chevalier de force"
-t[7459]="Espauliers de chevalier de protection contre les arcanes"
+t[7454]="Cuirasse de chevalier d’intelligence"
+t[7455]="Cuissards de chevalier de la chouette"
+t[7456]="Protège-front de chevalier de héraut"
+t[7457]="Gantelets de chevalier d’endurance"
+t[7458]="Bottes de chevalier de puissance"
+t[7459]="Espauliers de chevalier du singe"
 t[746]="Tabard du seigneur Brandon (Test)"
-t[7460]="Cape de chevalier de protection contre les arcanes"
-t[7461]="Brassards de chevalier de protection contre le feu"
+t[7460]="Cape de chevalier de héraut"
+t[7461]="Brassards de chevalier de la bête"
 t[74610]="Lanterne lunaire"
 t[74611]="Lanterne de festival"
-t[7462]="Ceinturon de chevalier de héraut"
-t[7463]="Targe de sentinelle de la chouette"
+t[7462]="Ceinturon de chevalier de l’épervier"
+t[7463]="Targe de sentinelle du sanglier"
 t[7464]="Glyphes d'invocation"
-t[7465]="Cimier de chevalier d’intelligence"
+t[7465]="Cimier de chevalier de héraut"
 t[7466]="Anneau vermeil"
 t[7467]="Collier vermeil"
-t[7468]="Robe régalienne de la chouette"
-t[7469]="Jambières régaliennes de protection contre le feu"
-t[7470]="Chapeau de sorcier régalien d’intelligence"
-t[7471]="Gants régaliens d’esprit"
-t[7472]="Bottes régaliennes de prophétie"
-t[7473]="Mantelet régalien d’esprit"
-t[7474]="Cape régalienne de protection contre les arcanes"
-t[7475]="Crispins régaliens de l’aigle"
-t[7476]="Echarpe régalienne de médecine"
-t[7477]="Tunique de forestier de puissance"
-t[7478]="Jambières de forestier de l’épervier"
-t[7479]="Casque de forestier de brigandage"
+t[7468]="Robe régalienne de l’aigle"
+t[7469]="Jambières régaliennes de la baleine"
+t[7470]="Chapeau de sorcier régalien de l’aigle"
+t[7471]="Gants régaliens de canalisation"
+t[7472]="Bottes régaliennes de guérison"
+t[7473]="Mantelet régalien de canalisation"
+t[7474]="Cape régalienne de la bête"
+t[7475]="Crispins régaliens de sorcellerie"
+t[7476]="Echarpe régalienne de protection contre le feu"
+t[7477]="Tunique de forestier de brigandage"
+t[7478]="Jambières de forestier d’intelligence"
+t[7479]="Casque de forestier de la baleine"
 t[748]="Bon pour une pièce d'armure de Hurlevent"
 t[7480]="Gants de forestier de la bête"
-t[7481]="Bottes de forestier du singe"
-t[7482]="Epaulières de forestier de la bête"
-t[7483]="Cape de forestier du loup"
-t[7484]="Garde-poignets de forestier d’agilité"
-t[7485]="Corde de forestier du gorille"
-t[7486]="Cuirasse de capitaine de protection contre les arcanes"
-t[7487]="Jambières de capitaine de protection contre l’ombre"
+t[7481]="Bottes de forestier d’hiérophante"
+t[7482]="Epaulières de forestier de l’épervier"
+t[7483]="Cape de forestier d’endurance"
+t[7484]="Garde-poignets de forestier de protection contre le feu"
+t[7485]="Corde de forestier du sanglier"
+t[7486]="Cuirasse de capitaine de l’épervier"
+t[7487]="Jambières de capitaine de force"
 t[7488]="Diadème de capitaine de l’aigle"
 t[7489]="Gantelets de capitaine de brigandage"
-t[7490]="Bottes de capitaine d’agilité"
-t[7491]="Garde-épaules de capitaine de guérison"
-t[7492]="Cape de capitaine d’hiérophante"
-t[7493]="Brassards de capitaine de brigandage"
-t[7494]="Sangle de capitaine de brigandage"
-t[7495]="Targe de capitaine de héraut"
-t[7496]="Bouclier de guerre en plaques de défense"
+t[7490]="Bottes de capitaine de prophétie"
+t[7491]="Garde-épaules de capitaine de magie"
+t[7492]="Cape de capitaine du singe"
+t[7493]="Brassards de capitaine d’ancienneté"
+t[7494]="Sangle de capitaine du sanglier"
+t[7495]="Targe de capitaine d’esprit"
+t[7496]="Bouclier de guerre en plaques de sorcellerie"
 t[7497]="Anneau d'ivoire"
 t[7498]="Clé supérieure de Gelkak"
 t[7499]="Clé médiane de Gelkak"
@@ -1141,17 +1154,17 @@ t[7513]="Baguette de Ragefire"
 t[7514]="Baguette d'Icefury"
 t[7515]="Orbe céleste"
 t[7516]="Instructions de Tabetha"
-t[7517]="Tunique de tulle d’endurance"
+t[7517]="Tunique de tulle de colère des arcanes"
 t[7518]="Robe de tulle de la chouette"
 t[7519]="Pantalon de tulle d’ancienneté"
 t[752]="Masque rouge"
-t[7520]="Couvre-chef de tulle de la chouette"
+t[7520]="Couvre-chef de tulle d’esprit"
 t[7521]="Gants de tulle d’esprit"
-t[7522]="Bottes de tulle de la chouette"
-t[7523]="Protège-épaules de tulle d’endurance"
-t[7524]="Cape de tulle de la chouette"
-t[7525]="Brassards de tulle de courroux glacial"
-t[7526]="Ceinture de tulle de prophétie"
+t[7522]="Bottes de tulle d’endurance"
+t[7523]="Protège-épaules de tulle d’esprit"
+t[7524]="Cape de tulle de puissance"
+t[7525]="Brassards de tulle d’ancienneté"
+t[7526]="Ceinture de tulle de courroux sacré"
 t[7527]="Plastron de cabaliste de protection contre la nature"
 t[7528]="Jambières de cabaliste de protection contre l’ombre"
 t[7529]="Casque de cabaliste du tigre"
@@ -1159,19 +1172,19 @@ t[753]="Epée courte de Dragonmaw"
 t[7530]="Gants de cabaliste de la bête"
 t[7531]="Bottes de cabaliste de protection contre la nature"
 t[7532]="Spallières de cabaliste du loup"
-t[7533]="Cape de cabaliste de médecine"
-t[7534]="Brassards de cabaliste de protection contre le givre"
-t[7535]="Ceinture de cabaliste de brigandage"
+t[7533]="Cape de cabaliste d’hiérophante"
+t[7534]="Brassards de cabaliste d’endurance"
+t[7535]="Ceinture de cabaliste du tigre"
 t[7536]="Pavois de champion de la baleine"
 t[7537]="Bouclier gothique de prophétie"
 t[7538]="Armure de champion de brigandage"
-t[7539]="Jambières de champion de brigandage"
+t[7539]="Jambières de champion du gorille"
 t[754]="Epée courte de vengeance"
 t[7540]="Heaume de champion de brigandage"
 t[7541]="Gantelets de champion d’agilité"
-t[7542]="Grèves de champion de brigandage"
-t[7543]="Espauliers de champion de brigandage"
-t[7544]="Cape de champion de brigandage"
+t[7542]="Grèves de champion d’intelligence"
+t[7543]="Espauliers de champion de la bête"
+t[7544]="Cape de champion de puissance"
 t[7545]="Brassards de champion de brigandage"
 t[7546]="Ceinturon de champion de brigandage"
 t[7547]="Anneau d'onyx"
@@ -1185,7 +1198,7 @@ t[7553]="Anneau de la licorne"
 t[7554]="Branche de saule"
 t[7555]="Etoile régalienne"
 t[7556]="Orbe du crépuscule"
-t[7557]="Bâtonnet de tulle d’ancienneté"
+t[7557]="Bâtonnet de tulle de puissance"
 t[7558]="Douve chatoyante"
 t[7559]="Canne runique"
 t[756]="Pioche de tunnelier"
@@ -1344,9 +1357,9 @@ t[788]="Test Epée de feu"
 t[7886]="Journal non traduit"
 t[7887]="Les gemmes et le collier récupérés"
 t[7888]="Collier d'amélioration de Jarkal"
-t[789]="Marteau de guerre du tigre"
+t[789]="Marteau de guerre de protection contre le feu"
 t[79]="Chausses naines en tissu"
-t[790]="Hache de forestier du sanglier"
+t[790]="Hache de forestier de la baleine"
 t[7906]="Cornes de Nez'ra"
 t[7907]="Certificat des voleurs"
 t[7908]="Journal de Klaven Mortwake"
@@ -1594,12 +1607,12 @@ t[8190]="Epée Hanzo"
 t[8191]="Casque en écailles de tortue"
 t[8192]="Epaulières de la nuit"
 t[8193]="Pantalon de la nuit"
-t[8194]="Casse-noisettes gobelin de la bête"
+t[8194]="Casse-noisettes gobelin de brigandage"
 t[8195]="Cape de la nuit"
-t[8196]="Cimeterre d'ébène du singe"
+t[8196]="Cimeterre d'ébène de l’ours"
 t[8197]="Bottes de la nuit"
 t[8198]="Brassards en écailles de tortue"
-t[8199]="Trancheuse de guerre de puissance"
+t[8199]="Trancheuse de guerre de la chouette"
 t[820]="Trancheuse"
 t[8200]="Robe du grand vaudou"
 t[8201]="Masque du grand vaudou"
@@ -1858,7 +1871,7 @@ t[8626]="Cierge magique bleu"
 t[8627]="Rênes de sabre-de-nuit"
 t[8628]="Rênes de sabre-de-nuit tacheté"
 t[8629]="Rênes de sabre-de-nuit rayé"
-t[863]="Faucheuse sombre de l’aigle"
+t[863]="Faucheuse sombre de la bête"
 t[8630]="Rênes de tigre du Bengale"
 t[8631]="Rênes de sabre-de-givre rayé"
 t[8632]="Rênes de sabre-de-givre tacheté"
@@ -1869,8 +1882,8 @@ t[8644]="Bel oeuf"
 t[8645]="Oeuf ordinaire"
 t[8646]="Oeuf pourri"
 t[8647]="Caisse d'oeufs"
-t[865]="Masse plombée de puissance"
-t[866]="Bâton de moine d’ancienneté"
+t[865]="Masse plombée de l’ours"
+t[866]="Bâton de moine d’hiérophante"
 t[8663]="Insigne en mithril"
 t[867]="Gants de puissance sacrée"
 t[868]="Protectrice ardente"
@@ -2448,15 +2461,15 @@ t[9281]="Carte perforée rouge"
 t[9282]="Carte perforée bleue"
 t[9283]="Flasque plombée vide"
 t[9284]="Flasque plombée lourde remplie"
-t[9285]="Protège-bras de guerre en plaques de défense"
-t[9286]="Armure de plaques de guerre du loup"
-t[9287]="Gantelets de guerre en plaques d’esprit"
-t[9288]="Ceinturon de guerre en plaques d’hiérophante"
-t[9289]="Bottes de guerre en plaques d’esprit"
+t[9285]="Protège-bras de guerre en plaques de médecine"
+t[9286]="Armure de plaques de guerre de défense"
+t[9287]="Gantelets de guerre en plaques de force"
+t[9288]="Ceinturon de guerre en plaques de guérison"
+t[9289]="Bottes de guerre en plaques de l’aigle"
 t[929]="Potion de soins"
-t[9290]="Heaume de guerre en plaques de la bête"
-t[9291]="Jambières de guerre en plaques de magie"
-t[9292]="Espauliers de guerre en plaques de protection contre le feu"
+t[9290]="Heaume de guerre en plaques d’esprit"
+t[9291]="Jambières de guerre en plaques de médecine"
+t[9292]="Espauliers de guerre en plaques de protection contre les arcanes"
 t[9293]="Recette : Potion de résistance à la magie"
 t[9294]="Recette : Potion de sauvageonne"
 t[9295]="Recette : Potion d'invisibilité"
@@ -2540,9 +2553,9 @@ t[9383]="Fendeuse en obsidienne"
 t[9384]="Kriss cavepierre"
 t[9385]="Protectrice archaïque"
 t[9386]="Torche d'excavateur"
-t[9387]="Bottes de Revelosh de protection contre la nature"
-t[9388]="Garde-bras de Revelosh de brigandage"
-t[9389]="Spallières de Revelosh de la bête"
+t[9387]="Bottes de Revelosh de l’aigle"
+t[9388]="Garde-bras de Revelosh de la baleine"
+t[9389]="Spallières de Revelosh de brigandage"
 t[939]="Une page de journal maculée de sang"
 t[9390]="Gants de Revelosh de sorcellerie"
 t[9391]="La Tunneleuse"
@@ -2565,9 +2578,9 @@ t[9405]="Ceinturon de force de golem"
 t[9406]="Fers du vent des cimes"
 t[9407]="Pantalon Stoneweaver"
 t[9408]="Bâton ferré"
-t[9409]="Brassards d'Ironaya de l’épervier"
+t[9409]="Brassards d'Ironaya de prophétie"
 t[941]="[PÉRIMÉ] Pierre de vitesse"
-t[9410]="Poings de la combe de la baleine"
+t[9410]="Poings de la combe de l’ours"
 t[9411]="Espauliers Rockshard"
 t[9412]="Crache-flammes de Galgann"
 t[9413]="Frappe-roche"
@@ -2586,7 +2599,7 @@ t[9424]="Epée Ginn-su"
 t[9425]="Pendule de damnation"
 t[9426]="Arc monolithique"
 t[9427]="Brise-os cavepierre"
-t[9428]="Poignets déterrés de la baleine"
+t[9428]="Poignets déterrés de l’épervier"
 t[9429]="Casque de mineur de fond"
 t[943]="Bâton de geôlier"
 t[9430]="Spallières d'un autre temps"
@@ -2622,7 +2635,7 @@ t[9457]="Sceptre diplomatique royal"
 t[9458]="Noyau central de Thermaplugg"
 t[9459]="Bras gauche de Thermojoncteur"
 t[9460]="Corne de Totem sinistre"
-t[9461]="Boulon chargé de canalisation"
+t[9461]="Boulon chargé de la bête"
 t[9462]="Caisse de cornes de Totem sinistre"
 t[9463]="Cobalt Gordunni"
 t[9464]="[PÉRIMÉ] Pelle d'Orwin"
@@ -2782,7 +2795,7 @@ t[9637]="Bottes Shinkicker"
 t[9638]="Crispins chéloniens"
 t[9639]="La main d'Antu'sul"
 t[964]="[PÉRIMÉ] Chemise rouge en lin"
-t[9640]="Poignes de fer de défense"
+t[9640]="Poignes de fer de l’ours"
 t[9641]="Amulette vampire"
 t[9642]="Anneau de la grande tortue"
 t[9643]="Déflecteur optomatique"
@@ -2846,250 +2859,250 @@ t[9743]="Chaussures simples"
 t[9744]="Poignets simples"
 t[9745]="Cape simple"
 t[9746]="Gants simples"
-t[9747]="Pantalon simple de protection contre les arcanes"
-t[9748]="Robe simple du gorille"
-t[9749]="Chemisette simple de l’aigle"
+t[9747]="Pantalon simple de l’aigle"
+t[9748]="Robe simple de puissance"
+t[9749]="Chemisette simple de colère des arcanes"
 t[975]="Tome d'Entraves de glace"
 t[9750]="Écharpe de nomade"
 t[9751]="Sandales de nomade"
 t[9752]="Poignets de nomade"
-t[9753]="Targe de nomade de puissance"
+t[9753]="Targe de nomade de l’ours"
 t[9754]="Cape de nomade"
 t[9755]="Gants de nomade"
-t[9756]="Chausses de nomade de protection contre les arcanes"
-t[9757]="Tunique de nomade du loup"
+t[9756]="Chausses de nomade de l’ours"
+t[9757]="Tunique de nomade d’intelligence"
 t[9758]="Ceinture de cadet"
 t[9759]="Bottes de cadet"
 t[976]="Tome de Délivrance de la malédiction"
 t[9760]="Brassards de cadet"
 t[9761]="Cape de cadet"
 t[9762]="Gantelets de cadet"
-t[9763]="Jambières de cadet d’agilité"
-t[9764]="Bouclier de cadet de défense"
-t[9765]="Broigne de cadet d’esprit"
-t[9766]="Echarpe en tisse-vert d’intelligence"
-t[9767]="Sandales en tisse-vert de la baleine"
-t[9768]="Brassards en tisse-vert de protection contre l’ombre"
+t[9763]="Jambières de cadet du singe"
+t[9764]="Bouclier de cadet du loup"
+t[9765]="Broigne de cadet de magie"
+t[9766]="Echarpe en tisse-vert de courroux glacial"
+t[9767]="Sandales en tisse-vert de protection contre le feu"
+t[9768]="Brassards en tisse-vert de courroux ténébreux"
 t[9769]="Branche en tisse-vert"
-t[9770]="Cape en tisse-vert du loup"
-t[9771]="Gants en tisse-vert d’endurance"
+t[9770]="Cape en tisse-vert du singe"
+t[9771]="Gants en tisse-vert d’intelligence"
 t[9772]="Pantalon en tisse-vert de sorcellerie"
-t[9773]="Robe en tisse-vert de protection contre les arcanes"
-t[9774]="Gilet en tisse-vert d’esprit"
-t[9775]="Cordelière de bandit de la baleine"
-t[9776]="Bottes de bandit d’esprit"
-t[9777]="Brassards de bandit de protection contre le givre"
-t[9778]="Targe de bandit d’endurance"
-t[9779]="Cape de bandit de la chouette"
-t[9780]="Gants de bandit de colère des arcanes"
-t[9781]="Pantalon de bandit de protection contre le feu"
-t[9782]="Harnais de bandit de force"
-t[9783]="Plastron d'écumeur de magie"
-t[9784]="Bottes d'écumeur du loup"
-t[9785]="Brassards d'écumeur de l’ours"
-t[9786]="Cape d'écumeur d’agilité"
-t[9787]="Gantelets d'écumeur de protection contre les arcanes"
-t[9788]="Ceinture d'écumeur de protection contre le feu"
-t[9789]="Cuissards d'écumeur du singe"
-t[9790]="Bouclier d'écumeur de protection contre les arcanes"
-t[9791]="Tunique en étoffe de lierre tressé de guérison"
-t[9792]="Bottes en étoffe de lierre tressé de l’aigle"
-t[9793]="Bracelets en étoffe de lierre tressé de protection contre le givre"
-t[9794]="Cape en étoffe de lierre tressé du singe"
-t[9795]="Gants en étoffe de lierre tressé de la baleine"
+t[9773]="Robe en tisse-vert d’ancienneté"
+t[9774]="Gilet en tisse-vert d’ancienneté"
+t[9775]="Cordelière de bandit du singe"
+t[9776]="Bottes de bandit du gorille"
+t[9777]="Brassards de bandit de protection contre les arcanes"
+t[9778]="Targe de bandit de protection contre la nature"
+t[9779]="Cape de bandit de protection contre le feu"
+t[9780]="Gants de bandit du tigre"
+t[9781]="Pantalon de bandit de courroux de la nature"
+t[9782]="Harnais de bandit du sanglier"
+t[9783]="Plastron d'écumeur de la baleine"
+t[9784]="Bottes d'écumeur de l’ours"
+t[9785]="Brassards d'écumeur de force"
+t[9786]="Cape d'écumeur de force"
+t[9787]="Gantelets d'écumeur du sanglier"
+t[9788]="Ceinture d'écumeur de magie"
+t[9789]="Cuissards d'écumeur d’intelligence"
+t[9790]="Bouclier d'écumeur d’agilité"
+t[9791]="Tunique en étoffe de lierre tressé d’ancienneté"
+t[9792]="Bottes en étoffe de lierre tressé d’esprit"
+t[9793]="Bracelets en étoffe de lierre tressé de la baleine"
+t[9794]="Cape en étoffe de lierre tressé de force"
+t[9795]="Gants en étoffe de lierre tressé d’endurance"
 t[9796]="Mantelet en étoffe de lierre tressé d’ancienneté"
-t[9797]="Pantalon en étoffe de lierre tressé de la baleine"
+t[9797]="Pantalon en étoffe de lierre tressé d’intelligence"
 t[9798]="Robe en étoffe de lierre tressé de l’aigle"
-t[9799]="Echarpe en étoffe de lierre tressé de protection contre le feu"
+t[9799]="Echarpe en étoffe de lierre tressé de la baleine"
 t[98]="[PÉRIMÉ] Ceinture d'écuyer nain"
 t[980]="Tome de Bouclier de givre II"
 t[9800]="Orbe sylvestre"
-t[9801]="Ceinture excellente d’intelligence"
-t[9802]="Bottes excellente de médecine"
-t[9803]="Brassards excellents de héraut"
-t[9804]="Targe excellente de héraut"
-t[9805]="Cape excellente de l’aigle"
-t[9806]="Gants excellents de brigandage"
-t[9807]="Epaulières excellentes du singe"
-t[9808]="Jambières excellentes de la chouette"
-t[9809]="Tunique excellente d’endurance"
+t[9801]="Ceinture excellente de la baleine"
+t[9802]="Bottes excellente de brigandage"
+t[9803]="Brassards excellents d’agilité"
+t[9804]="Targe excellente du tigre"
+t[9805]="Cape excellente de protection contre la nature"
+t[9806]="Gants excellents de puissance"
+t[9807]="Epaulières excellentes de brigandage"
+t[9808]="Jambières excellentes de héraut"
+t[9809]="Tunique excellente de force"
 t[981]="Collier de Bernice"
-t[9810]="Bottes fortifiées de magie"
-t[9811]="Brassards fortifiés de puissance"
-t[9812]="Cape fortifiée de courroux ténébreux"
-t[9813]="Gantelets fortifiés du gorille"
-t[9814]="Ceinture fortifiée d’intelligence"
-t[9815]="Jambières fortifiées d’intelligence"
-t[9816]="Bouclier fortifié d’endurance"
-t[9817]="Spallières fortifiées de prophétie"
-t[9818]="Cotte d'anneaux fortifiée de l’ours"
-t[9819]="Tunique solide de la baleine"
+t[9810]="Bottes fortifiées de la chouette"
+t[9811]="Brassards fortifiés de protection contre les arcanes"
+t[9812]="Cape fortifiée d’endurance"
+t[9813]="Gantelets fortifiés de défense"
+t[9814]="Ceinture fortifiée de l’aigle"
+t[9815]="Jambières fortifiées de guérison"
+t[9816]="Bouclier fortifié de héraut"
+t[9817]="Spallières fortifiées de la baleine"
+t[9818]="Cotte d'anneaux fortifiée de puissance"
+t[9819]="Tunique solide d’intelligence"
 t[9820]="Bottes solides de la baleine"
-t[9821]="Brassards solides de protection contre la nature"
-t[9822]="Cape solide de médecine"
-t[9823]="Gants solides de la chouette"
+t[9821]="Brassards solides de courroux ténébreux"
+t[9822]="Cape solide d’esprit"
+t[9823]="Gants solides de courroux ardent"
 t[9824]="Epaulières solides de la chouette"
-t[9825]="Pantalon solide de sorcellerie"
-t[9826]="Robe solide d’endurance"
-t[9827]="Ceinture en cuir écaillé de l’aigle"
-t[9828]="Bottes en cuir écaillé de puissance"
-t[9829]="Brassards en cuir écaillé de canalisation"
+t[9825]="Pantalon solide de protection contre le feu"
+t[9826]="Robe solide d’ancienneté"
+t[9827]="Ceinture en cuir écaillé d’hiérophante"
+t[9828]="Bottes en cuir écaillé de brigandage"
+t[9829]="Brassards en cuir écaillé d’endurance"
 t[983]="Echarpe rouge en lin"
 t[9830]="Bouclier écaillé du loup"
-t[9831]="Cape en cuir écaillé de sorcellerie"
-t[9832]="Gants en cuir écaillé d’intelligence"
-t[9833]="Jambières en cuir écaillé de brigandage"
-t[9834]="Epaulières en cuir écaillé de canalisation"
-t[9835]="Tunique en cuir écaillé de médecine"
+t[9831]="Cape en cuir écaillé de la chouette"
+t[9832]="Gants en cuir écaillé de l’aigle"
+t[9833]="Jambières en cuir écaillé du loup"
+t[9834]="Epaulières en cuir écaillé de brigandage"
+t[9835]="Tunique en cuir écaillé de force"
 t[9836]="Armure cerclée de courroux sacré"
-t[9837]="Brassards cerclés de héraut"
-t[9838]="Cape cerclée d’agilité"
-t[9839]="Gantelets cerclés du loup"
-t[9840]="Ceinturon cerclé de chevalerie"
-t[9841]="Jambières cerclées de puissance"
-t[9842]="Espauliers cerclés de héraut"
-t[9843]="Bouclier cerclé de prophétie"
-t[9844]="Gilet d'invocateur d’endurance"
-t[9845]="Chaussures d'invocateur de sorcellerie"
-t[9846]="Brassards d'invocateur d’endurance"
-t[9847]="Cape d'invocateur de chevalerie"
-t[9848]="Gants d'invocateur de médecine"
-t[9849]="Chaperon d'invocateur de la baleine"
+t[9837]="Brassards cerclés de guérison"
+t[9838]="Cape cerclée du gorille"
+t[9839]="Gantelets cerclés de l’épervier"
+t[9840]="Ceinturon cerclé de défense"
+t[9841]="Jambières cerclées de l’aigle"
+t[9842]="Espauliers cerclés de l’ours"
+t[9843]="Bouclier cerclé d’agilité"
+t[9844]="Gilet d'invocateur de canalisation"
+t[9845]="Chaussures d'invocateur de médecine"
+t[9846]="Brassards d'invocateur d’intelligence"
+t[9847]="Cape d'invocateur de sorcellerie"
+t[9848]="Gants d'invocateur de la chouette"
+t[9849]="Chaperon d'invocateur de la chouette"
 t[985]="Tome de Déverrouillage de Khadgar"
-t[9850]="Mantelet d'invocateur de protection contre le givre"
-t[9851]="Chausses d'invocateur de sorcellerie"
-t[9852]="Robe d'invocateur de sorcellerie"
-t[9853]="Cordelière d'invocateur de protection contre les arcanes"
-t[9854]="Pourpoint d'archer de guérison"
-t[9855]="Ceinture d'archer du loup"
+t[9850]="Mantelet d'invocateur de la chouette"
+t[9851]="Chausses d'invocateur de protection contre le givre"
+t[9852]="Robe d'invocateur d’ancienneté"
+t[9853]="Cordelière d'invocateur d’intelligence"
+t[9854]="Pourpoint d'archer de la baleine"
+t[9855]="Ceinture d'archer de la chouette"
 t[98550]="Ancien en fleurs"
-t[9856]="Bottes d'archer de protection contre l’ombre"
+t[9856]="Bottes d'archer d’agilité"
 t[9857]="Brassards d'archer du singe"
-t[9858]="Targe d'archer de l’ours"
-t[9859]="Coiffe d'archer d’intelligence"
+t[9858]="Targe d'archer de l’épervier"
+t[9859]="Coiffe d'archer de brigandage"
 t[986]="Tome d'Eclair de givre II"
-t[9860]="Cape d'archer de protection contre le feu"
-t[9861]="Gants d'archer d’agilité"
+t[9860]="Cape d'archer de l’aigle"
+t[9861]="Gants d'archer de brigandage"
 t[9862]="Pantalon d'archer de brigandage"
-t[9863]="Protège-épaules d'archer du singe"
-t[9864]="Bottes de renégat de protection contre l’ombre"
-t[9865]="Brassards de renégat de la bête"
-t[9866]="Corselet de renégat de médecine"
+t[9863]="Protège-épaules d'archer de l’épervier"
+t[9864]="Bottes de renégat de la bête"
+t[9865]="Brassards de renégat d’agilité"
+t[9866]="Corselet de renégat d’endurance"
 t[9867]="Cape de renégat de puissance"
-t[9868]="Gantelets de renégat d’agilité"
-t[9869]="Ceinture de renégat de chevalerie"
-t[9870]="Diadème de renégat de chevalerie"
-t[9871]="Jambières de renégat de l’épervier"
-t[9872]="Espauliers de renégat de l’épervier"
-t[9873]="Bouclier de renégat d’hiérophante"
-t[9874]="Drapé de sorcier d’esprit"
-t[9875]="Echarpe de sorcier de la chouette"
-t[9876]="Mules de sorcier d’esprit"
-t[9877]="Cape de sorcier de protection contre la nature"
-t[9878]="Chapeau de sorcier de l’aigle"
-t[9879]="Bracelets de sorcier de l’aigle"
-t[9880]="Gants de sorcier de sorcellerie"
+t[9868]="Gantelets de renégat du loup"
+t[9869]="Ceinture de renégat de la bête"
+t[9870]="Diadème de renégat de la bête"
+t[9871]="Jambières de renégat d’endurance"
+t[9872]="Espauliers de renégat de la chouette"
+t[9873]="Bouclier de renégat du tigre"
+t[9874]="Drapé de sorcier de la baleine"
+t[9875]="Echarpe de sorcier de canalisation"
+t[9876]="Mules de sorcier de protection contre le givre"
+t[9877]="Cape de sorcier du sanglier"
+t[9878]="Chapeau de sorcier d’esprit"
+t[9879]="Bracelets de sorcier de guérison"
+t[9880]="Gants de sorcier d’intelligence"
 t[9881]="Mantelet de sorcier d’esprit"
 t[9882]="Sphère de sorcier"
-t[9883]="Pantalon de sorcier de sorcellerie"
+t[9883]="Pantalon de sorcier de protection contre le givre"
 t[9884]="Robe de sorcier de canalisation"
-t[9885]="Bottes de veneur de brigandage"
-t[9886]="Poignets de veneur de brigandage"
-t[9887]="Armure de veneur de protection contre la nature"
+t[9885]="Bottes de veneur de l’aigle"
+end)()
+;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["item"]
+t[9886]="Poignets de veneur du sanglier"
+t[9887]="Armure de veneur de la bête"
 t[9888]="[PÉRIMÉ] Protecteur elfique"
-t[9889]="Bandeau de veneur de la bête"
+t[9889]="Bandeau de veneur de brigandage"
 t[989]="Tome de Nova de givre"
 t[9890]="Cape de veneur du tigre"
 t[9891]="Ceinture de veneur de brigandage"
-t[9892]="Gants de veneur de la bête"
-t[9893]="Jambières de veneur d’esprit"
-t[9894]="Epaulières de veneur d’endurance"
-t[9895]="Bottes jazeran de protection contre l’ombre"
-t[9896]="Brassards jazeran de héraut"
-t[9897]="Corselet jazeran de médecine"
-end)()
-;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["item"]
-t[9898]="Cape jazeran de brigandage"
-t[9899]="Bouclier jazeran du sanglier"
+t[9892]="Gants de veneur de la chouette"
+t[9893]="Jambières de veneur de prophétie"
+t[9894]="Epaulières de veneur de prophétie"
+t[9895]="Bottes jazeran du gorille"
+t[9896]="Brassards jazeran de la chouette"
+t[9897]="Corselet jazeran de sorcellerie"
+t[9898]="Cape jazeran du singe"
+t[9899]="Bouclier jazeran de protection contre le givre"
 t[99]="[PÉRIMÉ] Bottes d'écuyer nain"
-t[9900]="Gantelets jazeran de chevalerie"
-t[9901]="Ceinture jazeran de protection contre les arcanes"
-t[9902]="Casque jazeran de l’épervier"
-t[9903]="Jambières jazeran de protection contre l’ombre"
-t[9904]="Espauliers jazeran du gorille"
-t[9905]="Chemisette royale de courroux ténébreux"
-t[9906]="Echarpe royale de médecine"
-t[9907]="Bottes royales de médecine"
-t[9908]="Cape royale de la bête"
+t[9900]="Gantelets jazeran de sorcellerie"
+t[9901]="Ceinture jazeran du tigre"
+t[9902]="Casque jazeran de protection contre la nature"
+t[9903]="Jambières jazeran d’agilité"
+t[9904]="Espauliers jazeran de brigandage"
+t[9905]="Chemisette royale d’hiérophante"
+t[9906]="Echarpe royale de canalisation"
+t[9907]="Bottes royales de la chouette"
+t[9908]="Cape royale de brigandage"
 t[9909]="Poignets royaux de l’aigle"
-t[9910]="Gants royaux de canalisation"
-t[9911]="Pantalon royal de sorcellerie"
-t[9912]="Amict royal de la chouette"
+t[9910]="Gants royaux d’hiérophante"
+t[9911]="Pantalon royal de canalisation"
+t[9912]="Amict royal d’intelligence"
 t[9913]="Robe royale de l’aigle"
 t[9914]="Sceptre royal"
-t[9915]="Bandeau royal d’esprit"
+t[9915]="Bandeau royal d’endurance"
 t[9916]="Ceinture de pisteur d’agilité"
-t[9917]="Bottes de pisteur de brigandage"
+t[9917]="Bottes de pisteur du tigre"
 t[9918]="Pavois brigadier de médecine"
 t[9919]="Cape de pisteur de l’épervier"
 t[992]="Tome de Boule de feu III"
-t[9920]="Gants de pisteur de courroux de la nature"
-t[9921]="Bandeau de pisteur de la chouette"
-t[9922]="Jambières de pisteur de la bête"
-t[9923]="Protège-épaules de pisteur de héraut"
+t[9920]="Gants de pisteur de brigandage"
+t[9921]="Bandeau de pisteur d’esprit"
+t[9922]="Jambières de pisteur d’intelligence"
+t[9923]="Protège-épaules de pisteur de la baleine"
 t[9924]="Tunique de pisteur de héraut"
-t[9925]="Garde-poignets de pisteur de prophétie"
-t[9926]="Bottes de la brigade de puissance"
-t[9927]="Brassards de la brigade de magie"
-t[9928]="Cuirasse de la brigade d’agilité"
+t[9925]="Garde-poignets de pisteur d’esprit"
+t[9926]="Bottes de la brigade de brigandage"
+t[9927]="Brassards de la brigade de brigandage"
+t[9928]="Cuirasse de la brigade de brigandage"
 t[9929]="Cape de la brigade du gorille"
 t[9930]="Gantelets de la brigade de guérison"
-t[9931]="Ceinturon de la brigade de brigandage"
-t[9932]="Diadème de la brigade de brigandage"
-t[9933]="Jambières de la brigade d’esprit"
-t[9934]="Espauliers de la brigade de brigandage"
-t[9935]="Bouclier en plaques estampées de défense"
-t[9936]="Bottes d'abjurateur d’esprit"
+t[9931]="Ceinturon de la brigade d’endurance"
+t[9932]="Diadème de la brigade de courroux de la nature"
+t[9933]="Jambières de la brigade de guérison"
+t[9934]="Espauliers de la brigade d’agilité"
+t[9935]="Bouclier en plaques estampées d’ancienneté"
+t[9936]="Bottes d'abjurateur de l’aigle"
 t[9937]="Poignets d'abjurateur de la chouette"
-t[9938]="Cape d'abjurateur de brigandage"
-t[9939]="Gants d'abjurateur d’endurance"
+t[9938]="Cape d'abjurateur de la bête"
+t[9939]="Gants d'abjurateur de sorcellerie"
 t[994]="Tome d'Armure de glace"
 t[9940]="Cagoule d'abjurateur de l’aigle"
-t[9941]="Mantelet d'abjurateur de la baleine"
-t[9942]="Pantalon d'abjurateur de sorcellerie"
+t[9941]="Mantelet d'abjurateur d’esprit"
+t[9942]="Pantalon d'abjurateur d’ancienneté"
 t[9943]="Robe d'abjurateur d’intelligence"
 t[9944]="Cristal d'abjurateur de la chouette"
-t[9945]="Echarpe d'abjurateur d’intelligence"
+t[9945]="Echarpe d'abjurateur d’endurance"
 t[9946]="Tunique d'abjurateur d’ancienneté"
-t[9947]="Ceinture de chef du tigre"
+t[9947]="Ceinture de chef d’endurance"
 t[9948]="Bottes de chef de la bête"
 t[9949]="Brassards de chef de l’ours"
 t[9950]="Cuirasse de chef d’intelligence"
 t[9951]="Cape de chef du loup"
-t[9952]="Gants de chef d’esprit"
-t[9953]="Coiffure de chef de la bête"
+t[9952]="Gants de chef de brigandage"
+t[9953]="Coiffure de chef de protection contre le feu"
 t[9954]="Jambières de chef de brigandage"
-t[9955]="Epaulières de chef de brigandage"
-t[9956]="Brassards de belliciste de l’ours"
-t[9957]="Plastron de belliciste de brigandage"
+t[9955]="Epaulières de chef de la bête"
+t[9956]="Brassards de belliciste d’hiérophante"
+t[9957]="Plastron de belliciste d’agilité"
 t[9958]="Targe de belliciste d’hiérophante"
-t[9959]="Cape de belliciste de protection contre les arcanes"
+t[9959]="Cape de belliciste de prophétie"
 t[996]="Ring of Righteous Flame (TEST)"
-t[9960]="Gantelets de belliciste de prophétie"
-t[9961]="Ceinture de belliciste d’endurance"
-t[9962]="Bottes de belliciste de protection contre le feu"
+t[9960]="Gantelets de belliciste de protection contre la nature"
+t[9961]="Ceinture de belliciste du tigre"
+t[9962]="Bottes de belliciste de l’aigle"
 t[9963]="Diadème de belliciste de brigandage"
-t[9964]="Jambières de belliciste de brigandage"
-t[9965]="Espauliers de belliciste de l’épervier"
-t[9966]="Armure de plaques estampée de la bête"
-t[9967]="Gantelets en plaques estampées d’intelligence"
-t[9968]="Ceinturon en plaques estampées de défense"
-t[9969]="Heaume en plaques estampées du singe"
+t[9964]="Jambières de belliciste de protection contre les arcanes"
+t[9965]="Espauliers de belliciste de chevalerie"
+t[9966]="Armure de plaques estampée d’endurance"
+t[9967]="Gantelets en plaques estampées du sanglier"
+t[9968]="Ceinturon en plaques estampées de la bête"
+t[9969]="Heaume en plaques estampées de médecine"
 t[997]="Epée flamboyante de faiblesse"
-t[9970]="Jambières en plaques estampées d’esprit"
-t[9971]="Espauliers en plaques estampées de chevalerie"
-t[9972]="Brassards en plaques estampées de l’épervier"
-t[9973]="Bottes en plaques estampées de la bête"
+t[9970]="Jambières en plaques estampées de l’épervier"
+t[9971]="Espauliers en plaques estampées du singe"
+t[9972]="Brassards en plaques estampées d’intelligence"
+t[9973]="Bottes en plaques estampées de l’ours"
 t[9974]="Bouclier de suzerain de l’aigle"
 t[9978]="Détecteur Gahz'ridian"
 t[9998]="Gilet noir en tisse-mage"
@@ -8319,7 +8332,7 @@ t[10648]="Xavaric"
 t[1065]="Chaman Rivepatte"
 t[10656]="Chasseur corrompu de garde"
 t[10657]="Félin corrompu"
-t[10658]="Chaton de Winna"
+t[10658]="Félin corrompu"
 t[10659]="Dragonnet cobalt"
 t[1066]="Arracheur tacheté"
 t[10660]="Rejeton de cobalt"
@@ -8371,7 +8384,7 @@ t[10758]="Bandit du Totem sinistre"
 t[10759]="Marteleur du Totem sinistre"
 t[1076]="Merrin Rockweaver"
 t[10760]="Géomancien du Totem sinistre"
-t[10761]="Saccageuse du Totem-sinistre"
+t[10761]="Ravageur du Totem sinistre"
 t[10762]="Nervi Blackhand"
 t[1077]="Prospecteur Whelgar"
 t[10776]="Pépin Preste-Jugeote"
@@ -8574,7 +8587,7 @@ t[11057]="Apothicaire Dithers"
 t[11058]="Ezra Grimm"
 t[1106]="Cuisinier perdu"
 t[11063]="Carlin Redpath"
-t[11064]="Esprit de Darrowshire"
+t[11064]="Esprit de Comté-de-Darrow"
 t[11065]="Thonys Pillarstone"
 t[11066]="Jhag"
 t[11067]="Malcomb Wynn"
@@ -8664,7 +8677,7 @@ t[11190]="Cogneur de Long-guet"
 t[11191]="Lilith l'Agile"
 t[11192]="Kilram"
 t[11193]="Seril Scourgebane"
-t[11194]="Défenseur d'argent"
+t[11194]="Défenseur de l'Aube d'argent"
 t[11195]="Cheval de guerre squelette noir"
 t[11196]="Tambour Shatterspear"
 t[11197]="Squelette lunatique"
@@ -9150,7 +9163,7 @@ t[11878]="Nathanos le Flétrisseur"
 t[1188]="Vieil ours noir"
 t[11880]="Vengeur du crépuscule"
 t[11881]="Géoseigneur du crépuscule"
-t[11882]="Invocatrice des pierres du crépuscule"
+t[11882]="Invocateur des pierres du crépuscule"
 t[11883]="Maître du crépuscule"
 t[11884]="Obi"
 t[11885]="Chien chancreux"
@@ -9177,7 +9190,7 @@ t[1191]="Sanglier des montagnes galeux"
 t[11910]="Ruffian du Totem-sinistre"
 t[11911]="Mercenaire du Totem sinistre"
 t[11912]="Brute du Totem sinistre"
-t[11913]="Ensorceleuse du Totem-sinistre"
+t[11913]="Sorcier du Totem sinistre"
 t[11914]="Gorehoof le Noir"
 t[11915]="Gardien des rochers de Gogger"
 t[11916]="Imelda"
@@ -9697,7 +9710,7 @@ t[1301]="Julia Gallina"
 t[13016]="Rat des profondeurs"
 t[13017]="Rat des profondeurs (ensorcelé)"
 t[13018]="Nipsy"
-t[13019]="Prophète de la Lame ardente"
+t[13019]="Prophétesse de la Lame ardente"
 t[1302]="Bernard Gump"
 t[13020]="Vaelastrasz le Corrompu"
 t[13021]="Cogneur Crochebois"
@@ -10532,7 +10545,7 @@ t[14742]="Zap Farflinger"
 t[14743]="Jhordy Lapforge"
 t[14744]="Loup Frostwolf"
 t[14745]="Bélier Stormpike"
-t[14748]="Kidnapper Vilebranch"
+t[14748]="Kidnappeuse Vilebranche"
 t[1475]="Garde de Menethil"
 t[14750]="Chevaucheur de sanguinaire"
 t[14751]="Etendard de bataille Frostwolf"
@@ -11959,7 +11972,7 @@ t[1746]="Garde noir Cyrus"
 t[17466]="Esprit de Lordaeron"
 t[1747]="Anduin Wrynn"
 t[1748]="Généralissime Bolvar Fordragon"
-t[1749]="Dame Katrana Prestor"
+t[1749]="Dame Onyxia"
 t[1750]="Grand amiral Jes-Tereth"
 t[1751]="Mithras Ironhill"
 t[1752]="Caledra Dawnbreeze"
@@ -12234,7 +12247,7 @@ t[1945]="Forme d'arbre 0.33"
 t[1946]="Lillith Nefara"
 t[1947]="Thule Ravenclaw"
 t[1948]="Snarlmane"
-t[1949]="Servante d'Azora"
+t[1949]="Serviteur d’Azora"
 t[1950]="Rane Yorick"
 t[1951]="Quinn Yorick"
 t[1952]="Grand exécuteur Hadrec"
@@ -12571,7 +12584,7 @@ t[2238]="Tog'thar"
 t[2239]="Drull"
 t[224]="Zek Marston"
 t[2240]="Détrousseur du Syndicat"
-t[2241]="Larronnesse du Syndicat"
+t[2241]="Larron du Syndicat"
 t[2242]="Espion du Syndicat"
 t[2243]="Sentinelle du Syndicat"
 t[2244]="Mage de l'ombre du Syndicat"
@@ -12643,7 +12656,7 @@ t[2291]="Corbin Halman"
 t[2292]="Reginald Berry"
 t[2294]="Jaynice Sillestan"
 t[229631]="Coupe-gorge des mers du Sud"
-t[229632]="Boucanier des mers du Sud"
+t[229632]="Boucanière des mers du Sud"
 t[2298]="Dolthar Stonefoot"
 t[2299]="Borgus Stoutarm"
 t[230]="Thornton Fellwood"
@@ -12815,7 +12828,7 @@ t[243090]="Lapin elfique"
 t[2431]="Geôlier Borhuin"
 t[2432]="Darla Harris"
 t[2433]="Cadavre d'Helcular"
-t[2434]="Assassin des ténèbres"
+t[2434]="Assassin ténébreux"
 t[2435]="Crieur d'Austrivage"
 t[243509]="Gelée nocive"
 t[2436]="Kent le fermier"
@@ -12977,7 +12990,7 @@ t[2495]="Drizzlik"
 t[249518]="Morqhan Arkanev"
 t[249549]="Fenwick Changeressort"
 t[249550]="Wennzut Changeressort"
-t[249551]="Sectateur noirépine"
+t[249551]="Sectatrice noirépine"
 t[2496]="Baron Revilgaz"
 t[249698]="Flagellin givré"
 t[249699]="Flagellin viridien"
@@ -13156,6 +13169,7 @@ t[252172]="Danarii Soufflevoile"
 t[2522]="Traqueur jaguero"
 t[2523]="Totem incendiaire"
 t[252355]="Lily"
+t[252356]="Roger"
 t[252357]="Tipoulet"
 t[252359]="Lotheluum Brise-Stellaire"
 t[252362]="Toby"
@@ -13173,6 +13187,7 @@ t[252389]="Quel'ana Vent-Vif"
 t[252390]="Antelariaa Mirenuée"
 t[252392]="Orsaan Venduval"
 t[2524]="Montagnard Haggis"
+t[252424]="Tara"
 t[252425]="Copain"
 t[252428]="Fringale"
 t[252429]="Chien de prairie"
@@ -13183,6 +13198,7 @@ t[252448]="Alvarion Champ-des-Vents"
 t[252449]="Iallion Pluie-de-Plumes"
 t[252457]="Mazzotripe"
 t[252464]="Aleister"
+t[252468]="Patapouf"
 t[252475]="Elaadrin Trombecalme"
 t[252476]="Talaanis Chantelombre"
 t[252477]="Garde-paix d'élite"
@@ -13315,6 +13331,7 @@ t[254411]="Quel'dora Vent-Vif"
 t[254490]="Ver des ossements de Désolace"
 t[2545]="Duncan \"le Beau garçon\""
 t[254501]="Branche d'arbre"
+t[254508]="Kit de survie personnel"
 t[254560]="Ténébromancien du Crépuscule"
 t[254566]="Rose rebelle"
 t[254567]="Tulipe terrible"
@@ -13350,7 +13367,7 @@ t[255151]="Rhylin Pierrépine"
 t[255174]="Hurleur aveugle"
 t[255183]="Jezerelle l'Endiablée"
 t[255191]="Vétéran de la Troisième guerre"
-t[2552]="Troll Witherbark"
+t[2552]="Trollesse Fânécorce"
 t[255207]="Rôdeur"
 t[255238]="Estafette magram"
 t[255247]="Diablotin grouillant"
@@ -13362,8 +13379,9 @@ t[255347]="Tueur legashi"
 t[255385]="Liranne"
 t[255394]="Champion noiregueule"
 t[2554]="Lanceuse de haches Fânécorce"
+t[255429]="Infernal d'Outreterre"
 t[255486]="Historien Biraxas"
-t[2555]="Sorcier-docteur Fânécorce"
+t[2555]="Sorcier-docteur Witherbark"
 t[255534]="Bennic « Mauvais vent »"
 t[255560]="Gardien magram"
 t[255561]="Gardien gelkis"
@@ -13678,6 +13696,7 @@ t[258697]="Fermier Elbrim"
 t[2587]="Eclaireur du Syndicat"
 t[258785]="Grande prêtresse Mims"
 t[2588]="Rôdeur du Syndicat"
+t[258804]="Ensorceleuse écaille-de-mer"
 t[258878]="Commissaire-priseur Vitesous"
 t[258879]="Messager de Gentepression"
 t[258880]="Cargaison non inspectée"
@@ -13794,6 +13813,7 @@ t[260066]="Factionnaire Gellin"
 t[260067]="Factionnaire Kalis"
 t[260068]="Factionnaire Drevan"
 t[260070]="Bertrand Front-de-fer"
+t[260079]="Factionnaire Wolthrup"
 t[260080]="Amber Murmelame"
 t[260093]="Garen Largo"
 t[2601]="Foulbelly"
@@ -13865,6 +13885,7 @@ t[260808]="Horreur des hautes-terres"
 t[260809]="Tortue des hautes-terres"
 t[260818]="Frezzlie Popsiffle"
 t[260822]="Marcheur du bosquet corrompu"
+t[260823]="Surveillant Myoleth"
 t[260825]="Phoebe Hauteplume"
 t[260826]="Zarrat Aile-de-ver"
 t[260857]="Tazzik"
@@ -13939,6 +13960,8 @@ t[2624]="Gazban"
 t[262469]="Tuu'li"
 t[262471]="Xaphod Bizznox"
 t[262473]="Dragonnet cendrécaille"
+end)()
+;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["npc"]
 t[262477]="Guerrier cendrécaille"
 t[262492]="Rimblat Brise-terre"
 t[2625]="Viznik Goldgrubber"
@@ -13947,8 +13970,6 @@ t[262504]="Chaman du Cercle terrestre"
 t[262523]="Trotteur des trombes"
 t[262558]="Palah Sabot-Tonnerre"
 t[262560]="Hana Sabot-Léger"
-end)()
-;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["npc"]
 t[2626]="Vieil Heming"
 t[2627]="Grarnik Goodstitch"
 t[2628]="Ouvrier de Dalaran"
@@ -13974,7 +13995,7 @@ t[263367]="Slibo Bekdanlo"
 t[263369]="S4C-D3-G45"
 t[263380]="Gueule-Fantôme"
 t[263384]="Monsieur Graph"
-t[263394]="Bethra'zel l'Affaibli"
+t[263394]="Bethra'zel"
 t[263399]="Sam Salsepareille"
 t[2634]="Princesse Poobah"
 t[263406]="Elaena Murmelune"
@@ -14044,22 +14065,22 @@ t[264797]="Aisarra Noctepré"
 t[2648]="Garde Aman'zasi Vilebranch"
 t[264850]="Inconnu"
 t[264867]="Ghansurok"
-t[2649]="Scalpeur Witherbark"
+t[2649]="Scalpeuse Fânécorce"
 t[264936]="Terre-voyant Farsen"
 t[264937]="Totem de Farsen"
 t[264943]="Afadra Mur-de-Dun"
 t[265]="Madame Eva"
-t[2650]="Zélote Fânécorce"
+t[2650]="Zélote Witherbark"
 t[265003]="Thom Filch"
 t[265026]="Elémentaire bourbe-né"
 t[2651]="Ecorcheur Witherbark"
-t[2652]="Venimeux Witherbark"
-t[2653]="Sadique Fânécorce"
+t[2652]="Sang-venin Fânécorce"
+t[2653]="Sadique Witherbark"
 t[265346]="Aurian Haut-bosquet"
 t[265347]="Bhalir Brassefeu"
 t[265348]="Agriel Brassefeu"
 t[265375]="Vétéran de la Troisième guerre"
-t[2654]="Implorateur Witherbark"
+t[2654]="Imploratrice Fânécorce"
 t[265472]="Sabre-de-l'aube rayé"
 t[2655]="Limace verte"
 t[265574]="Clignétincelle"
@@ -14080,6 +14101,7 @@ t[265760]="Trotteur des trombes ombreux rapide"
 t[265761]="Trotteur des trombes tempêtueux rapide"
 t[265762]="Trotteur des trombes empyréen rapide"
 t[265788]="Kal'tinzan"
+t[265796]="Poule sauvage"
 t[265797]="Poule sauvage"
 t[2658]="Gryphon Bec-rasoir"
 t[265809]="Brakk"
@@ -14258,6 +14280,7 @@ t[268684]="Thra"
 t[268685]="Mogra"
 t[268686]="Puk"
 t[2687]="Gnaz Blunderflame"
+t[268700]="Tycho"
 t[268701]="Thatog"
 t[268705]="Aka'rai"
 t[268707]="Louveteau des prairies"
@@ -14381,7 +14404,7 @@ t[270780]="Qujo"
 t[2708]="Archimage Malin"
 t[270807]="Larve maléficiée"
 t[270844]="Sylessa Murmesoir"
-t[270846]="Ténébromancienne du Crépuscule"
+t[270846]="Ténébromancien du Crépuscule"
 t[270847]="Néophyte du Crépuscule"
 t[270892]="Gardien de Goaz"
 t[2709]="Maître des diablotins"
@@ -14420,7 +14443,7 @@ t[271462]="Golm"
 t[271465]="Falfaan Demivent"
 t[271478]="Elaria Ventclume"
 t[271480]="Taliaa Brilleciel"
-t[271481]="Elémentaire de feu renégat"
+t[271481]="Elémentaire de feu captif"
 t[271483]="Ergaan Vent-de-l'Est"
 t[271486]="Wendigo chaman"
 t[2715]="Brute Crache-poussières"
@@ -14602,6 +14625,7 @@ t[274405]="Protecteur d'Hyjal"
 t[2745]="Ambassadeur Infernus"
 t[2746]="Garde Cavepierre"
 t[274669]="Comtesse Philappine"
+t[274671]="Comte Jean-Philappin"
 t[274672]="Duchesse Lièvrine"
 t[274673]="Baron von Lièvrustin"
 t[274675]="Nyx"
@@ -14657,9 +14681,10 @@ t[274940]="Annabella Lumidor"
 t[274941]="Rayla"
 t[274942]="Bob McNaught"
 t[274944]="Zeth Sombrefeuille"
+t[274962]="Xaya"
 t[274965]="Défenseur de l'Alliance de Sylvancienne"
 t[274974]="Grunt d'Orgrimmar enragée"
-t[274978]="Garde vengeresse"
+t[274978]="Garde vengeur"
 t[274990]="Ysa'bel Brillevent"
 t[274991]="La'tanja Briseclaire"
 t[274992]="Kae'la Brillechant"
@@ -14673,7 +14698,8 @@ t[275027]="Sentinelle de Darnassus furieuse"
 t[275030]="Archiviste Delv Portechance"
 t[275031]="Adepte de Dalaran"
 t[275035]="Massacreur de Baie-du-Butin"
-t[275042]="Brave furieux"
+t[275038]="Fracasseur de Mur-de-Fougères"
+t[275042]="Brave furieuse"
 t[275055]="Massacreuse de Long-Guet"
 t[275062]="Massacreuse de Librevent"
 t[275067]="Massacreuse de Gadgetzan"
@@ -14683,6 +14709,7 @@ t[275077]="Massacreur de Cabestan"
 t[275078]="Inconnu"
 t[275080]="Grunt de Rog'mar enragée"
 t[275086]="Défenseur d'Austrivage"
+t[275087]="Massacreur de Gentepression"
 t[275088]="Grunt de Pierrêche enragé"
 t[275089]="Elite de Moulin-de-Tarren"
 t[275090]="Défenseure de Theramore"
@@ -15621,7 +15648,7 @@ t[3452]="Serena Plumesang"
 t[3453]="Maître des quais Dizzywig"
 t[3454]="Canonnier Smythe"
 t[3455]="Canonnier Whessan"
-t[3456]="Guide Tranchecrin"
+t[3456]="Inconnu"
 t[3457]="Traqueur Tranchecrin"
 t[3458]="Prophète Tranchecrin"
 t[3459]="Frénétique Tranchecrin"
@@ -15671,7 +15698,7 @@ t[3498]="Jazzik"
 t[3499]="Ranik"
 t[3500]="Tarhus"
 t[3501]="Garde de la Horde"
-t[3502]="Cogneur de Ratchet"
+t[3502]="Cogneuse de Cabestan"
 t[3503]="Protecteur silithide"
 t[3504]="Gil"
 t[3505]="Pat"
@@ -15878,11 +15905,11 @@ t[3717]="Ensorceleuse Irequeue"
 t[372]="Karm Ironquill"
 t[3721]="Hydre Fouettebrume"
 t[3722]="Ecorcheuse Fouettebrume"
-t[3725]="Sectatrice de la Rive noire"
+t[3725]="Sectateur de la Rive noire"
 t[3727]="Massacreur de la Rive noire"
 t[3728]="Adepte de la Rive noire"
 t[373]="Murak Winterborn"
-t[3730]="Excavatrice de la Rive noire"
+t[3730]="Excavateur de la Rive noire"
 t[3732]="Chercheur Réprouvé"
 t[3733]="Herboriste Réprouvé"
 t[3734]="Nervi Réprouvé"
@@ -15933,14 +15960,14 @@ t[3793]="Initiate Druid"
 t[3794]="Druide de la Serre"
 t[3795]="Druide de la Griffe"
 t[3796]="Druide des Fauves"
-t[3797]="Protectrice cénarienne"
+t[3797]="Protecteur cénarien"
 t[3799]="Druide austère"
 t[38]="Nervi défias"
 t[3801]="Dormeur austère"
 t[3802]="Rêveur austère"
 t[3803]="Gardien austère"
 t[3804]="Intrus Réprouvé"
-t[3806]="Infiltrateur Réprouvé"
+t[3806]="Infiltratrice réprouvée"
 t[3807]="Assassin Réprouvé"
 t[3808]="Traqueur noir Réprouvé"
 t[3809]="Ours d’Ashenvale"
@@ -16768,7 +16795,7 @@ t[4664]="Saccageur de la Lame ardente"
 t[4665]="Adepte de la Lame ardente"
 t[4666]="Lige de la corruption de la Lame ardente"
 t[4667]="Ombremage de la Lame ardente"
-t[4668]="Invocatrice de la Lame ardente"
+t[4668]="Invocateur de la Lame ardente"
 t[4669]="Conjurateur de la Lame ardente"
 t[467]="Le traître défias"
 t[4670]="Voleur Fielfurie"
@@ -16803,7 +16830,7 @@ t[4696]="Scorpashi mordeur"
 t[4697]="Flagellant scorpashi"
 t[4699]="Empoisonneur scorpashi"
 t[4700]="Vieux kodo"
-t[4701]="Kodo mourant"
+t[4701]="Kodo dompté"
 t[4702]="Ancien kodo"
 t[4703]="Kodo enragé"
 t[4704]="Coursier maraudine"
@@ -16838,7 +16865,7 @@ t[473]="Morgan le collecteur"
 t[4730]="Lelanai"
 t[4731]="Zachariah Post"
 t[4732]="Randal Hunter"
-t[474]="Sorcier-voleur défias"
+t[474]="Sorcière-voleuse défias"
 t[475]="Tunnelier kobold"
 t[4752]="Kildar"
 t[4753]="Jartsam"
@@ -16935,6 +16962,8 @@ t[4885]="Gregor MacVince"
 t[4886]="Hans Weston"
 t[4887]="Ghamoo-ra"
 t[4888]="Marie Holdston"
+end)()
+;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["npc"]
 t[4889]="Torq Ironblast"
 t[489]="Protecteur Dutfield"
 t[4890]="Piter Verance"
@@ -16949,8 +16978,6 @@ t[4898]="Brant Jasperbloom"
 t[4899]="Uma Bartulm"
 t[49]="Succube inférieure"
 t[490]="Protecteur Gariel"
-end)()
-;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["npc"]
 t[4900]="Alchimiste Narett"
 t[4901]="Sara Pierce"
 t[4902]="Mikal Pierce"
@@ -17257,7 +17284,7 @@ t[5356]="Grogneur"
 t[5357]="Marcheur des terres"
 t[5358]="Géant des falaises"
 t[5359]="Marcheur des rivages"
-t[5360]="Marcheur des profondeurs zappé"
+t[5360]="Marcheur des profondeurs"
 t[5361]="Marcheur des vagues"
 t[5362]="Harpie Ruissenord"
 t[5363]="Volplume Ruissenord"
@@ -17446,7 +17473,7 @@ t[5612]="Gimrizz Shadowcog"
 t[5613]="Doyo'da"
 t[5614]="Sarok"
 t[5615]="Voleur Bat-le-désert"
-t[5616]="Larronnesse Bat-le-désert"
+t[5616]="Larron Bat-le-désert"
 t[5617]="Mage de l'ombre Bat-le-désert"
 t[5618]="Bandit Bat-le-désert"
 t[5620]="Wental le tavernier"
@@ -17753,7 +17780,7 @@ t[5916]="Sentinelle Amarassan"
 t[5917]="Clara Charles"
 t[5918]="Forme de Hibou"
 t[5919]="Totem de Peau de pierre II"
-t[5920]="Totem de Peau de pierre III"
+t[5920]="Inconnu"
 t[5921]="Totem de Force de la Terre II"
 t[5922]="Inconnu"
 t[5923]="Totem de Purification du poison"
@@ -18009,7 +18036,7 @@ t[6245]="Anathera"
 t[6246]="Latherion"
 t[6247]="Doan Karhan"
 t[6248]="Twiggy Flathead"
-t[6249]="Spectatrice de la Dispute"
+t[6249]="Spectateur de la Dispute"
 t[625]="Dynamiteur mort-vivant"
 t[6250]="Clampant"
 t[6251]="Strahad Farsan"
@@ -18264,7 +18291,7 @@ t[6789]="Jeune chardon"
 t[679]="Chaman Mosh'Ogg"
 t[6790]="Trelayne l'aubergiste"
 t[6791]="Wiley l'aubergiste"
-t[68]="Guet de Hurlevent"
+t[68]="Garde de Hurlevent"
 t[680]="Seigneur Mosh'Ogg"
 t[6806]="Tannok Frosthammer"
 t[6807]="Skindle l'aubergiste"
@@ -18907,7 +18934,7 @@ t[7899]="Pirate chasseur de trésor"
 t[79]="Narg le Sous-chef"
 t[790]="Karen Taylor"
 t[7900]="Angelas Moonbreeze"
-t[7901]="Bretteur chasseur de trésor"
+t[7901]="Bretteuse chasseuse de trésor"
 t[7902]="Boucanier chasseur de trésor"
 t[7903]="Joyau"
 t[7904]="Jacob"
@@ -18963,7 +18990,7 @@ t[800]="Kyle"
 t[801]="Eric"
 t[8015]="Sentinelle d'Ashenvale"
 t[8016]="Garde des Tarides"
-t[8017]="Gardien de Sen'jin"
+t[8017]="Gardienne de Sen'jin"
 t[8018]="Guthrum Thunderfist"
 t[8019]="Fyldren Moonfeather"
 t[802]="Jay"
@@ -18983,7 +19010,7 @@ t[807]="Lisa"
 t[8075]="Edana Hatetalon"
 t[808]="Grik'nir le Froid"
 t[8095]="Rampeur de Sul'lithuz"
-t[8096]="Protecteur du Peuple"
+t[8096]="Protectrice du Peuple"
 t[810]="Aaron"
 t[811]="Jose"
 t[8115]="Sorcier-docteur Uzer'i"
@@ -19251,9 +19278,9 @@ t[8557]="Horreur des cryptes"
 t[8558]="Pourfendeur des cryptes"
 t[8559]="Nérubien mort-vivant"
 t[856]="Jeune raptor flagellant"
-t[8560]="Eclaireuse Ecorchemousse"
+t[8560]="Eclaireur Mossflayer"
 t[8561]="Chasseur des ténèbres Mossflayer"
-t[8562]="Cannibale Mossflayer"
+t[8562]="Cannibale Ecorchemousse"
 t[8563]="Bûcheron"
 t[8564]="Forestier"
 t[8565]="Eclaireur"
@@ -19296,11 +19323,11 @@ t[8613]="Ozzie"
 t[8615]="Petit dragon mécanique en mithril"
 t[8616]="Serviteur Infernal"
 t[8617]="Zalashji"
-t[862]="Explorateur de Pierrêche"
+t[862]="Exploratrice de Pierrêche"
 t[863]="Chasseur de Pierrêche"
 t[8636]="Morta'gya la Gardienne"
 t[8637]="Garde Sombrefer"
-t[864]="Orc de Pierrêche"
+t[864]="Orque de Pierrêche"
 t[865]="Pisteur de Pierrêche"
 t[8656]="Marcheur du Vide d'Hukku"
 t[8657]="Succube d'Hukku"
@@ -19647,7 +19674,7 @@ t[9449]="Clerc écarlate"
 t[945]="Rybrad Coldbank"
 t[9450]="Vicaire écarlate"
 t[9451]="Archimage écarlate"
-t[9452]="Enchanteresse écarlate"
+t[9452]="Enchanteur écarlate"
 t[9453]="Aquementas"
 t[9454]="Xavathras"
 t[9456]="Chef de guerre Krom'zar"
@@ -20187,7 +20214,7 @@ t[12944]="La Confrérie du thorium"
 t[1295]="Marchand d'armures de cuir"
 t[12956]="Fournitures d'artisan du cuir"
 t[12957]="Fournitures d'artisanat"
-t[12958]="Fournitures d'artisanat"
+t[12958]="Fournitures d'artisanat"
 t[12959]="Marchand de fournitures générales"
 t[1296]="Marchand d'armes"
 t[12960]="Fournitures générales"
@@ -20408,7 +20435,7 @@ t[15209]="Conseil abyssal"
 t[15211]="Conseil abyssal"
 t[15212]="Conseil abyssal"
 t[15213]="Marteau du crépuscule"
-t[15215]="Grande prêtresse de C'Thun"
+t[15215]="Grande prêtresse de C'Thun"
 t[15220]="Conseil abyssal"
 t[15286]="Suzerain de la Ruche'Regal"
 t[15288]="Suzerain de la Ruche'Ashi"
@@ -20744,6 +20771,7 @@ t[2492]="Maître des portails"
 t[249235]="Cercle cénarien"
 t[2493]="Ecumeurs des Flots noirs"
 t[249549]="Plane-fusée en herbe"
+t[249550]="Expert en fusées"
 t[249551]="Pacte noirépine"
 t[2504]="Bibliothécaire"
 t[250448]="Gardien de la forteresse de Bandarion"
@@ -21032,6 +21060,7 @@ t[2606]="Chef de bande"
 t[260626]="Maîtresse de vol"
 t[260628]="Capitaine garde-paix"
 t[260818]="Surveillant récemment promu des expériences sur les gelées"
+t[260823]="Culte du Règne des cendres"
 t[2610]="Ecumeurs des Flots noirs"
 t[261313]="Boucher"
 t[261366]="Tanneur"
@@ -21148,7 +21177,7 @@ t[268605]="Esprit de malice"
 t[268663]="Marchande de fruits"
 t[2687]="Fournitures d'ingénieur"
 t[268745]="Jeune fille aux chiots"
-t[2688]="Fournitures d'ingénieur"
+t[2688]="Fournitures d'ingénieur"
 t[269]="Maire-adjoint de Darkshire"
 t[269068]="Prêtresse du soleil d'An'she"
 t[269152]="Montures kodo"
@@ -21707,7 +21736,7 @@ t[4090]="Maître des prêtres"
 t[4091]="Maître des prêtres"
 t[4092]="Maître des prêtres"
 t[412]="Cadeau de l'Embaumeur"
-t[4138]="Maître des chasseurs"
+t[4138]="Maître des chasseurs"
 t[4146]="Maître des chasseurs"
 t[4155]="Banquier"
 t[4156]="Maître des pêcheurs"
@@ -26137,7 +26166,7 @@ t[176201]="Feu de camp"
 t[176202]="Feu de camp"
 t[176203]="Feu de camp"
 t[176204]="Feu de camp"
-t[176206]="Libram de Davil"
+t[176206]="Chaise"
 t[176207]="Bouclier de Redpath"
 t[176208]="Crâne d'Horgus"
 t[176209]="Epée brisée de Marduk"
@@ -27239,7 +27268,7 @@ t[179006]="Les documents de Vanndar"
 t[179007]="Les documents de Vanndar"
 t[179008]="Les documents de Vanndar"
 t[179024]="Bannière Foudrepique"
-t[179025]="Bannière Frostwolf"
+t[179025]="Bannière loup-de-givre"
 t[179044]="[PH] Alliance Graveyard Mid Banner BIG"
 t[179064]="[PH] Horde Graveyard Banner BIG"
 t[179065]="Piège de flammes"
@@ -29132,10 +29161,10 @@ t[21121]="Feu d'Aku'mai"
 t[21127]="Feu de camp"
 t[21128]="Rapport de l'espion orc"
 t[2113]="Vieille ville"
-t[21145]="Sanglier de festin"
+t[21145]="Feast Boar"
 t[21146]="Feast Fish"
 t[21147]="Feast Fruit"
-t[21148]="Chaise en bois"
+t[21148]="Feast Goblet"
 t[2115]="Quartier commerçant"
 t[2116]="Place de la cathédrale"
 t[2117]="Donjon de Hurlevent"
@@ -30904,6 +30933,7 @@ t[424265]="Sépulture"
 t[424266]="Sépulture"
 t[424267]="Sépulture"
 t[424373]="Bannière écarlate"
+t[425896]="Archivistes du monastère"
 t[425897]="Archivistes du monastère"
 t[43116]="Feu de joie"
 t[43117]="Feu de joie"
@@ -31313,7 +31343,7 @@ t[508813]="Comté-de-l’Or"
 t[50910]="Feu de joie"
 t[50935]="Sac de maïs"
 t[50936]="Sac d'orge"
-t[50937]="Sac de seigle"
+t[50937]="Feu de camp"
 t[50961]="Coffre de Malem"
 t[50982]="Le chêne carbonisé"
 t[50983]="Forge vive"
@@ -31532,9 +31562,9 @@ t[556656]="Forêt des Pins-Argentés"
 t[556657]="Moulin-de-Tarren"
 t[556658]="Austrivage"
 t[556661]="Montagnes d’Alterac"
-t[556662]="Alterac"
 end)()
 ;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["obj"]
+t[556662]="Alterac"
 t[556663]="Hautebrande"
 t[556664]="Strahnbrande"
 t[556665]="Montagnes d’Alterac"
@@ -31759,7 +31789,6 @@ t[580074]="Débarcadère de Newman"
 t[580100]="Heaume de conquérant"
 t[581734]="Ossement de la vallée"
 t[581737]="Ossement de la vallée"
-t[581738]="Ossements de la vallée"
 t[581739]="Ossements de la vallée"
 t[581777]="Caisse suspecte"
 t[581796]="Pic des Serres-Rocheuses"
@@ -32177,7 +32206,6 @@ t[644440]="Boîte aux lettres"
 t[644441]="Boîte aux lettres"
 t[644442]="Ci-gît le roi Terenas Menethil II"
 t[644488]="Boîte aux lettres"
-t[644820]="Œuf de chouette d’Hyjal"
 t[644938]="Chaise"
 t[644940]="Chaise"
 t[645153]="Pierre à offrandes"
@@ -32215,7 +32243,9 @@ t[650227]="Cadavre d’Azgalor"
 t[650234]="Rouage détaché"
 t[650428]="Boîte aux lettres"
 t[650518]="Le crâne de Tyrannistrasz"
+t[650519]="Œuf fossilisé"
 t[650520]="Serre de Roc"
+t[650522]="Squelette de Grincedents"
 t[650525]="Astrolabe des bien-nés"
 t[650577]="Boîte aux lettres"
 t[650593]="Boîte aux lettres"
@@ -32278,6 +32308,7 @@ t[65407]="Machine de Graznab"
 t[654121]="Fourreau brodé"
 t[654126]="Ancre érodée"
 t[654150]="Nasse brisée"
+t[654504]="Œuf de poule sauvage"
 t[654507]="Coffre de documents"
 t[654508]="Coffre de documents"
 t[654509]="Buisson à baies particulièrement goûteuses"
@@ -32346,7 +32377,9 @@ t[657458]="Terrestrine"
 t[657459]="Mage royal"
 t[657460]="Églantine"
 t[657461]="Doulourante"
+t[657463]="Gromsang"
 t[657465]="Feuillerêve"
+t[657467]="Fleur de peste"
 t[657468]="Larmes d'Arthas"
 t[657727]="Amiral Barean Ponevent"
 t[657736]="Yana Lance-de-sang"
@@ -32464,6 +32497,7 @@ t[6752]="Plantes aux feuilles étranges"
 t[676051]="Héritage antique"
 t[676059]="Garde antique"
 t[676349]="Coffre de Narassin"
+t[676819]="Coffre abyssal"
 t[676839]="Étoile d’Élune"
 t[677339]="Lettre de Dragha"
 t[678602]="Livre"
@@ -32524,6 +32558,8 @@ t[696280]="Boîte aux lettres"
 t[696281]="Boîte aux lettres"
 t[696295]="Kurdran Marteau-Hardi"
 t[696296]="Général Turalyon"
+t[696297]="Capitaine des forestiers Alleria Coursevent"
+t[696298]="Danath Trollemort"
 t[696374]="Boîte aux lettres"
 t[696434]="Boîte aux lettres"
 t[696607]="Boîte aux lettres"
@@ -35402,10 +35438,10 @@ t[764]={d="Ceci explique l'accroissement des effectifs et des équipements de la
 t[7640]={d="J’ai ajouté dans l’encensoir une pincée de la terre du sol corrompu de Val-Terreur, dans les Maleterres de l’est. Vous vous en servirez pour repérer les régions qui montrent des signes de troubles et de perturbations spirituelles. Cherchez les auras vertes qui imprègnent le sol là où le monde physique ploie sous les souffrances du monde des esprits. Puis servez-vous de l’encensoir pour chasser les esprits mauvais.$B$BLorsque vous aurez jugé assez d’esprits, nous serons prêts à continuer.",o="Servez-vous de l’Encensoir d’exorcisme pour chasser les esprits qui tourmentent Val-Terreur. Lorsque vous aurez tué 25 Esprits de Val-Terreur, retournez voir le seigneur Grayson Shadowbreaker dans le Quartier de la cathédrale de Hurlevent."}
 t[7641]={d="Sans un caparaçon correct, un destrier de paladin n'est qu'un animal de bât. Pour créer un caparaçon, il faut les matériaux les plus précieux possibles. Le processus impose qu'il soit également harmonisé avec le monde des esprits.$B$BPour commencer, $N, nous allons nous occuper de sa fabrication. L'un des plus grands artisans vivants habite dans le Quartier des nains de Hurlevent. Il s'appelle Grimand Elmore. Son travail n'est pas bon marché, mais il est à la hauteur de cette tâche. Allez lui parler.",o="Parlez à Grimand Elmore dans le Quartier des nains de Hurlevent."}
 t[7642]={d="Vous aurez besoin de quatre choses pour le caparaçon : de l’étoffe runique pour la doublure, des barres d’arcanite pour l’armure, des larmes d’Arthas pour l’accord spirituel et de l’eau sacrée de Stratholme pour l’imprégnation spirituelle. Ah, non, en fait, cinq choses… Et de l’or pour me payer. Il couvrira les dépenses pour mon travail, une selle et des étriers faits main.$B$BQuand vous aurez tout cela, je pourrai finir le caparaçon. En attendant, voilà quelques petites choses que je peux faire en attendant, pendant que vous vous chargez de récupérer le matériel.",o="Apporter 40 Etoffes runiques, 6 Barres d’arcanite, 10 Larmes d’Arthas, 5 Fioles d’eau sacrée de Stratholme, et 150 pièces d’or à Grimand Elmore, au Quartier des nains de Hurlevent."}
-t[7643]={d="Votre caparaçon aura besoin d’une bénédiction particulière, prononcée par un esprit approprié. Hache-tripes abrite une telle entité, un Ancien esprit équin. Malheureusement, il est entre les mains d’un tréant corrompu, Tendris Crochebois. Jugez cet être infâme, $N.$B$BEt sachez que la liberté ne suffira pas à l’esprit équin. Vous devrez l’apaiser, avant de recevoir sa bénédiction. Pour cela, vous aurez besoin d’une nourriture très particulière. Allez à Austrivage et parlez-en à Merideth Carlson… et préparez-vous à d’autres sacrifices.",o="Procurez-vous un aliment pour chevaux capable de nourrir un esprit équin. Il semble que Merideth Carlson, à Southshore, sache en fabriquer. Ensuite, rendez-vous au donjon de Hache-tripes en Feralas, et tuez Tendris Crochebois. Sa mort libérera l’Ancien esprit équin. Nourrissez-le avec l’aliment spécial afin de l’apaiser. Enfin, donnez-lui le Caparaçon d’arcanite pour qu’il le bénisse."}
-t[7644]={d="Une fois posé sur le dos de l’Ancien esprit équin, le caparaçon se met à luire faiblement. L’air se charge de puissance pendant un bref instant, puis le caparaçon se téléporte, en toute sécurité, dans votre sac.$B$BIl semble qu’il ait été béni. Il ne vous reste plus qu’à suivre les instructions du seigneur Brisombre : retourner le voir à Hurlevent.",o="Retourner dans le quartier de la cathédrale de Stormwind avec le Caparaçon d’arcanite béni pour voir le seigneur Grayson Shadowbreaker."}
+t[7643]={d="Votre caparaçon aura besoin d’une bénédiction particulière, prononcée par un esprit approprié. Hache-tripes abrite une telle entité, un Ancien esprit équin. Malheureusement, il est entre les mains d’un tréant corrompu, Tendris Crochebois. Jugez cet être infâme, $N.$B$BEt sachez que la liberté ne suffira pas à l’esprit équin. Vous devrez l’apaiser, avant de recevoir sa bénédiction. Pour cela, vous aurez besoin d’une nourriture très particulière. Allez à Austrivage et parlez-en à Merideth Carlson… et préparez-vous à d’autres sacrifices.",o="Procurez-vous un aliment pour chevaux capable de nourrir un esprit équin. Il semble que Merideth Carlson, à Austrivage, sache en fabriquer. Ensuite, rendez-vous au donjon de Hache-tripes en Feralas, et tuez Tendris Crochebois. Sa mort libérera l’Ancien esprit équin. Nourrissez-le avec l’aliment spécial afin de l’apaiser. Enfin, donnez-lui le Caparaçon d’arcanite pour qu’il le bénisse."}
+t[7644]={d="Une fois posé sur le dos de l’Ancien esprit équin, le caparaçon se met à luire faiblement. L’air se charge de puissance pendant un bref instant, puis le caparaçon se téléporte, en toute sécurité, dans votre sac.$B$BIl semble qu’il ait été béni. Il ne vous reste plus qu’à suivre les instructions du seigneur Brisombre : retourner le voir à Hurlevent.",o="Retourner dans le quartier de la cathédrale de Hurlevent avec le Caparaçon d’arcanite béni pour voir le seigneur Grayson Shadowbreaker."}
 t[7645]={d="À la Main d'argent, ils ont dit que j'étais FOLLE lorsque j'ai dit que je pouvais préparer un fourrage qui pourrait nourrir des esprits de chevaux. Ils ont TOUS pensé que j'avais perdu la tête !$B$BMais maintenant, je tiens ma revanche !$B$BJe ferais ce que vous me demandez, PALADIN… soi-disant CHAMPION… mais cela va vous coûter cher. J'ai besoin de biscuit spéciaux… Des Biscuits enrichis en manne qui ne sont vendus que par l'Aube d'argent. Et pour cette fois, j'exige – parfaitement, j'EXIGE de l'or en compensation des souffrances que j'ai endurées !$B$BVous n'arrêtez pas de vous gargariser de votre sens du sacrifice, PALADIN ? Il est temps maintenant de le mettre en pratique !",o="Récupérer 20 Biscuits enrichis en manne, l’ingrédient vital qui permet de préparer du Fourrage enrichi en manne, pour le compte de Merideth Carlson de Southore dans les contreforts d’Hillsbrad. L’Aube d’argent est la seule à fabriquer ces biscuits. Vous devrez également lui donner 50 pièces d’or pour apaiser sa susceptibilité."}
-t[7646]={d="L’épreuve qui vous permettra de sauver le destrier déchu commence par l’assemblage d’un Clairvoyant. En fait, le vôtre est pratiquement prêt. L’Encensoir d’exorcisme que vous avez utilisé à Val-Terreur en sera le catalyseur, et je vais lui fabriquer un réceptacle.$B$BIl nous faut néanmoins nous procurer deux composants : deux diamants. Ils doivent tous deux être d’une eau bien précise – un diamant d’Azeroth et un diamant noir en parfait état. Tous deux formeront le phare grâce auquel le Clairvoyant percera les ombres !",o="Apportez un Diamant d’Azeroth et un Diamant noir en parfait état au seigneur Grayson Shadowbreaker dans le Quartier de la cathédrale de Stormwind."}
+t[7646]={d="L’épreuve qui vous permettra de sauver le destrier déchu commence par l’assemblage d’un Clairvoyant. En fait, le vôtre est pratiquement prêt. L’Encensoir d’exorcisme que vous avez utilisé à Val-Terreur en sera le catalyseur, et je vais lui fabriquer un réceptacle.$B$BIl nous faut néanmoins nous procurer deux composants : deux diamants. Ils doivent tous deux être d’une eau bien précise – un diamant d’Azeroth et un diamant noir en parfait état. Tous deux formeront le phare grâce auquel le Clairvoyant percera les ombres !",o="Apportez un Diamant d’Azeroth et un Diamant noir en parfait état au seigneur Grayson Shadowbreaker dans le Quartier de la cathédrale de Hurlevent."}
 t[7647]={d="Prenez ce paquet, il contient tous les objets dont vous aurez besoin.$B$BServez-vous du Clairvoyant au centre des fondations du Grand ossuaire, afin d’attirer les esprits maudits qui doivent être jugés. Utilisez vos jugements avec sagesse au cours de cette épreuve, car les esprits risquent d’être plus puissants que vous ne le croyez. Lorsque ce sera terminé, le chevalier de la mort apparaîtra. Tuez-le et récupérez l’âme de son destrier. Lorsque ce sera fait, vous pourrez la purifier et placer votre caparaçon sur votre nouveau destrier.$B$BBonne chance, $N !",o="Utilisez le Clairvoyant au coeur du sous-sol du Grand ossuaire, dans la Scholomance. Cela attirera des esprits que vous devrez juger. Lorsqu’ils seront vaincus, le Chevalier de la mort Ravassombre apparaîtra. Vainquez-le et purifiez l’âme du destrier déchu. Ensuite, donnez l’Ame rachetée du destrier et le Caparaçon enchanté et béni au Destrier déchu de Ravassombre."}
 t[7648]={d="<Grimand s’essuie le front. Il irradie la satisfaction.>$B$BNous y voilà, $gmon ami:mon amie;. C’est une pièce particulièrement réussie, aussi bonne que le caparaçon que j’ai fait pour le seigneur Brisombre lorsqu’il est parti en quête de son destrier. Je vous remercie de m’avoir honoré de votre confiance.$B$BGrayson voudra certainement le voir par lui-même. Portez-lui ce caparaçon, et transmettez-lui mes remerciements pour la tâche honorable qu’il accomplit.",o="Présentez le Caparaçon d’arcanite au seigneur Grayson Shadowbreaker dans le Quartier de la cathédrale de Hurlevent, pour inspection."}
 t[7649]={d="Ce livre porte la marque de l’Athenaeum.",o="Rendez ce livre à ses légitimes propriétaires."}
@@ -35839,6 +35875,7 @@ t[8415]={d="Le commandant Ashlam Vaillepoing a demandé qu’un paladin de votre
 t[84150]={o="Procurez-vous 15 échantillons de sang du Berceau-de-l’Hiver et 20 pièces d’or, et apportez-les avec une paire de brassards de Sancteforge à Deliana, à Forgefer."}
 t[84151]={o="Procurez-vous 15 échantillons de sang du Berceau-de-l’Hiver et 20 pièces d’or, et apportez-les avec une paire de brassards de dévot à Deliana, à Forgefer."}
 t[84152]={o="Procurez-vous 15 échantillons de sang du Berceau-de-l’Hiver et 20 pièces d’or, et apportez-les avec une paire de brassards Sombreruse à Deliana, à Forgefer."}
+t[84153]={o="Procurez-vous 15 échantillons de sang du Berceau-de-l’Hiver et 20 pièces d’or, et apportez-les avec une paire de brassards de Brume-funeste à Deliana, à Forgefer."}
 t[84154]={o="Procurez-vous 15 échantillons de sang du Berceau-de-l’Hiver et 20 pièces d’or, et apportez-les avec une paire de brassards de vaillance à Deliana, à Forgefer."}
 t[84155]={o="Procurez-vous 15 échantillons de venin de Silithus et 20 pièces d’or, et apportez-les avec une paire de brassards du Cœur-sauvage à Mokvar, à Orgrimmar."}
 t[84156]={o="Procurez-vous 15 échantillons de venin de Silithus et 20 pièces d’or, et apportez-les avec une paire de manchettes de bestiaire à Mokvar, à Orgrimmar."}
@@ -35854,11 +35891,18 @@ t[84165]={o="Apportez une ceinture de magistère et une paire de gants de magist
 t[84167]={o="Apportez une ceinture de dévot et une paire de gants de dévot à Deliana, à Forgefer."}
 t[84168]={o="Apportez une ceinture Sombreruse et une paire de gants Sombreruse à Deliana, à Forgefer."}
 t[8417]={d="Dans les Terres foudroyées se trouve un esprit troublé qui fut autrefois un grand héros de la Horde. L'honneur d'un guerrier ne meurt pas avec son corps. Vous feriez bien d'aller lui parler.",o="Parler au Héros déchu de la Horde à l'entrée des Terres foudroyées."}
+t[84170]={o="Apportez une ceinture de vaillance et une paire de gantelets de vaillance à Deliana, à Forgefer."}
 t[84171]={o="Apportez une ceinture du Cœur-sauvage et une paire de gants du Cœur-sauvage à Mokvar, à Orgrimmar."}
+t[84173]={o="Apportez une ceinture de magistère et une paire de gants de magistère à Mokvar, à Orgrimmar."}
+t[84174]={o="Apportez une ceinture de dévot et une paire de gants de dévot à Mokvar, à Orgrimmar."}
 t[84176]={o="Apportez une corde des éléments et une paire de gantelets des éléments à Mokvar, à Orgrimmar."}
 t[84177]={o="Apportez une ceinture de Brume-funeste et des protège-mains de Brume-funeste à Mokvar, à Orgrimmar."}
+t[84178]={o="Apportez une ceinture de vaillance et une paire de gantelets de vaillance à Mokvar, à Orgrimmar."}
 t[8418]={d="Nous devons à présent combiner les pierres du Fléau inertes et créer une arme capable de briser les rangs des morts-vivants. Ce ne sera guère une tâche facile, $n. Seuls les trolls du temple englouti détiennent la magie rare qui permet de retourner le mal contenu en une chose contre le mal lui-même.$b$bÀ l'intérieur du temple, les trolls sont connus sous les noms de Balafreur, Mijan, Zolo, Hukku, Zul'lor et Loro. N'éprouvez pas de remords envers leurs âmes corrompues... Ce sont des êtres malfaisants.",o="Apporter les plumes vaudou à Ashlam Valorfist."}
+t[84181]={o="Retournez voir Deliana à Forgefer avec des bottes de magistère, des jambières de magistère et un mantelet de magistère."}
+t[84187]={o="Retournez voir Mokvar à Orgrimmar avec des bottes du Cœur-sauvage, un kilt du Cœur-sauvage et des spallières du Cœur-sauvage."}
 t[8419]={d="$N, un diablotin de Gangrebois nommé Démonet a exigé votre présence. Sa requête est assez spéciale, car il a demandé que vous lui apportiez un morceau de gangrétoffe en gage de « bonne volonté ». Vous êtes un démoniste déjà très puissant et je suppose que vous savez que les satyres de Gangrebois portent de cette étoffe.$B$BVous pourrez trouver Démonet juste au nord des chutes de la Vénéneuse qui, d’après ce que j’ai entendu dire, sont assez belles en cette période de l’année.",o="Apportez un morceau de Gangrétoffe à Démonet à Gangrebois."}
+t[84197]={o="Donnez votre collerette de magistère et votre robe de magistère à Deliana."}
 t[842]={d="Apportez cette lettre de recrutement signée à la Croisée.$b$bSergra Darkthorn, que sa peau soit maudite, est la responsable là-bas. C'est une affreuse chaman qui vous saoulera de paroles avant de vous laisser faire quoi que ce soit d'utile. Thrall est convaincu qu'elle est spéciale, mais je n'en suis pas si sûr.$b$bVous aurez à vous faire votre propre opinion, $gmorveux:morveuse;...",o="Suivre la route à l'ouest à partir du Poste de garde extérieur de Kargal. A l'intersection en T, tourner à gauche et suivre la route vers le sud. Trouver Sergra Darkthorn où les routes se croisent à l'intérieur de la Croisée."}
 t[8420]={d="Peut-être que cela vous semblera bizarre, venant d’un diablotin, mais j’aimerais bien avoir un familier rien qu’à moi. Vraiment. Ce n’est pas juste… Niby m’a moi, et moi, je n’ai personne !$B$BEn fait, il n’est même pas nécessaire qu’il soit vivant. Pour commencer à en fabriquer un, il me faudrait quelque chose comme de la gangrétoffe. Les satyres ici à Gangrebois en ont parfois, il suffirait donc que vous en tuiez assez jusqu'à ce que vous en trouviez. Voilà qui ne devrait pas vous donner trop de mal...",o="Apportez un morceau de gangrétoffe à Démonet à Gangrebois."}
 t[8421]={d="Maintenant que j’ai la gangrétoffe, je peux enfin commencer à fabriquer *mon* familier.$B$BMais… je crois que je vais avoir besoin d’yeux. Peut-être que vous pourriez arracher un peu de bois pourri aux gens d’Arbrefer, pour que je puisse lui sculpter des yeux adorables. Ils sont au nord, dans le bois d'Arbrefer.$B$BJ’aurai aussi besoin d’essence de Vénéneuse pour lui donner cette nouvelle odeur démoniaque. Les limons corrompus en possèdent, et on en trouve juste à côté, près de Niby et moi.",o="Apporter 10 morceaux de Bois pourri et 4 Essences de Vénéneuse à Démonet, en Gangrebois."}
@@ -35887,7 +35931,7 @@ t[8435]={d="La bataille continue de faire rage dans le goulet des Warsong, $n. �
 t[8436]={d="Notre conflit contre l'Alliance est devenu une véritable guerre. Plus personne n'a besoin de faux prétextes pour aller au combat, ni l'Alliance, ni la Horde.$B$BLa bataille pour le bassin d'Arathi est une guerre économique, ni plus ni moins. Soit l'Alliance obtient ces ressources et les utilise contre nous, soit nous nous en emparons pour soutenir notre effort de guerre. Aidez les Profanateurs à assurer notre approvisionnement, $N !",o="Apportez 3 marques d’honneur du bassin Arathi à un porteguerre de la Horde devant les champs de bataille."}
 t[8437]={d="Notre conflit contre l'Alliance est devenu une véritable guerre. Plus personne n'a besoin de faux prétextes pour aller au combat, ni l'Alliance, ni la Horde.$B$BLa bataille pour le bassin d'Arathi est une guerre économique, ni plus ni moins. Soit l'Alliance obtient ces ressources et les utilise contre nous, soit nous nous en emparons pour soutenir notre effort de guerre. Aidez les Profanateurs à assurer notre approvisionnement, $N !",o="Apportez 3 marques d’honneur du bassin Arathi à un porteguerre de la Horde devant les champs de bataille."}
 t[84377]={o="Apportez la Tête de Rend Main-noire à Maître Mathias Shaw à Hurlevent."}
-t[8438]={d="Notre conflit contre l'Alliance est devenu une véritable guerre. Plus personne n'a besoin de faux prétextes pour aller au combat, ni l'Alliance, ni la Horde.$B$BLa bataille pour le bassin d'Arathi est une guerre économique, ni plus ni moins. Soit l'Alliance obtient ces ressources et les utilise contre nous, soit nous nous en emparons pour soutenir notre effort de guerre. Aidez les Profanateurs à assurer notre approvisionnement, $N !",o="Apportez 3 Marques d’honneur du bassin d’Arathi à l’un des porteguerres de la Horde, devant les champs de bataille."}
+t[8438]={d="Notre conflit contre l'Alliance est devenu une véritable guerre. Plus personne n'a besoin de faux prétextes pour aller au combat, ni l'Alliance, ni la Horde.$B$BLa bataille pour le bassin d'Arathi est une guerre économique, ni plus ni moins. Soit l'Alliance obtient ces ressources et les utilise contre nous, soit nous nous en emparons pour soutenir notre effort de guerre. Aidez les Profanateurs à assurer notre approvisionnement, $N !",o="Apportez 3 marques d’honneur du bassin Arathi à un porteguerre de la Horde devant les champs de bataille."}
 t[8439]={d="Notre conflit contre l'Alliance est devenu une véritable guerre. Plus personne n'a besoin de faux prétextes pour aller au combat, ni l'Alliance, ni la Horde.$B$BLa bataille pour le bassin d'Arathi est une guerre économique, ni plus ni moins. Soit l'Alliance obtient ces ressources et les utilise contre nous, soit nous nous en emparons pour soutenir notre effort de guerre. Aidez les Profanateurs à assurer notre approvisionnement, $N !",o="Apportez 3 marques d’honneur du bassin Arathi à un porteguerre de la Horde devant les champs de bataille."}
 t[844]={d="Votre première proie sera une proie facile.$B$BLes trotteurs des plaines, à l'est, attaquent constamment nos réserves de nourriture et sont devenus une véritable nuisance.$B$BAbattez-les et revenez me voir avec leurs becs.",o="Collecter 7 Becs de trotteurs des plaines et les apporter à Sergra Darkthorn à la Croisée."}
 t[8440]={d="La guerre contre la racaille de l'Alliance exige des ressources, $n ! Nous ne pouvons pas nous permettre de laisser tarir nos réserves au beau milieu de la lutte.  Continuez à faire en sorte que le bassin d'Arathi reste entre nos mains !",o="La guerre contre la racaille de l'Alliance exige des ressources, $n ! Nous ne pouvons pas nous permettre de laisser tarir nos réserves au beau milieu de la lutte.  Continuez à faire en sorte que le bassin d'Arathi reste entre nos mains !"}
@@ -36315,9 +36359,9 @@ t[8946]={d="Un destin cruel a voulu que mon bien-aimé périsse en tentant de me
 t[8947]={d="Nous n’avons pas réalisé l’importance du médaillon de Valthalak. Nous l’avons donc partagé comme le reste des dépouilles. Le premier morceau a été pris par un nain, un certain Theldren. Lorsque j’ai essayé de le lui reprendre, il bien failli me tuer. Vous devrez récupérer ce fragment par la force.$B$BAux dernières nouvelles, Theldren s'était fait gladiateur chez les nains Sombrefer. Vous risquez d’avoir un peu de mal à le pousser à vous affronter.$B$BJe vais avoir besoin des matériaux suivants… En fait, non, vous allez en avoir besoin.",o="Remettre 3 Barres de sombre fer, 20 Cuirs enchantés, 3 Etoffes lunaires et 4 Peaux robustes traitées à Anthion Harmon dans les Maleterres de l’est."}
 t[89470]={o="Apportez le sac à dos de Saria à la commandante Chantevrai à la halte de Talrendis."}
 t[8948]={d="Theldren n'est pas du genre à participer de son plein gré à un combat honnête. J'ai donc fabriqué cette bannière aux couleurs de sa famille.$B$BMoyennant une petite touche de magie supplémentaire, il sera incapable de résister à cette provocation.$B$BFalrin, l'une de mes vieilles connaissances, connaît la marche à suivre. Vous le trouverez dans la bibliothèque de Hache-tripes.",o="Apportez la Bannière de défi incomplète à Farlin Treeshaper, dans la bibliothèque de Hache-tripes."}
-t[8949]={d="En effet, je connais l’enchantement dont vous avez besoin, $C. Mais je ne suis pas de ceux qui distribuent des faveurs gratuitement, même si vous m’avez été $genvoyé:envoyée; par un vieil ami.$B$BJe hais mes voisins ogres, ces brutes méprisables. J’exècre les séides d’Omokk autant que les sujets du roi Gordok.$B$BTuez-les ! Tuez-en beaucoup ! Ramenez-moi les perles qu’ils portent autour du cou comme preuve de vos actions. Lorsque vous m’en aurez rapporté assez, nous reparlerons de votre requête.",o="Collecter 25 Perles de guerre ogres à l’intérieur de Hache-Tripes ou du Pic Rochenoire, puis revenir voir Falrin Sculpteflore, à l'intérieur de l'Athenaeum à Hache-Tripes."}
+t[8949]={d="En effet, je connais l’enchantement dont vous avez besoin, $C. Mais je ne suis pas de ceux qui distribuent des faveurs gratuitement, même si vous m’avez été $genvoyé:envoyée; par un vieil ami.$B$BJe hais mes voisins ogres, ces brutes méprisables. J’exècre les séides d’Omokk autant que les sujets du roi Gordok.$B$BTuez-les ! Tuez-en beaucoup ! Ramenez-moi les perles qu’ils portent autour du cou comme preuve de vos actions. Lorsque vous m’en aurez rapporté assez, nous reparlerons de votre requête.",o="Collecter 25 Perles de guerre ogres à l’intérieur de Hache-tripes ou du pic Rochenoire, puis revenir voir Falrin Treeshaper, à l'intérieur de l'Athenaeum à Hache-tripes."}
 t[895]={d="ON RECHERCHE !$b$bBaron de Longrivage, capitaine de \"l'Insouciant\".$b$bLe capitaine Longrivage de Gilnéas commande des navires pour le compte des Flibustiers des Mers du sud, il est recherché pour actes de piraterie. Ses restes doivent être identifiables !$b$bGazlowe",o="Apporter la tête du baron de Longrivage à Gazlowe à Ratchet."}
-t[8950]={d="Enchanter la bannière ne sera pas bien compliqué, $N. Malheureusement, je n’ai pas les matériaux nécessaires. Entre nous, les gens demandent rarement des charmes de ce genre.$B$BIl va me falloir l’essence de l’un des fantômes d’Eldreth qui hantent ces salles, une poignée de runes ténébreuses de la Scholomance et quelques grands éclats brillants. Ramenez-moi ces composants, je m’occuperai du reste.",o="Apportez les choses suivantes à Falrin Sculpteflore dans Hache-Tripes : 1 Essence de spectre railleur, 4 Runes ténébreuses et 8 Grands éclats brillants."}
+t[8950]={d="Enchanter la bannière ne sera pas bien compliqué, $N. Malheureusement, je n’ai pas les matériaux nécessaires. Entre nous, les gens demandent rarement des charmes de ce genre.$B$BIl va me falloir l’essence de l’un des fantômes d’Eldreth qui hantent ces salles, une poignée de runes ténébreuses de la Scholomance et quelques grands éclats brillants. Ramenez-moi ces composants, je m’occuperai du reste.",o="Apportez les choses suivantes à Falrin Treeshaper dans Hache-tripes : 1 Essence de spectre railleur, 4 Runes ténébreuses et 8 Grands éclats brillants."}
 t[8951]={d="L'âme de Valthalak était conservée dans cette amulette.$B$BAveuglés par la cupidité, nous l'avons brisée en trois, sans savoir que nous allions être maudits pour cela.$B$BLe seul moyen d'arrêter le sort lancé par Valthalak est de réunir le médaillon. Retournez voir Deliana et dites-lui que Bodley est sa seule chance de retrouver les morceaux manquants. Voyez avec elle pour les récompenses.$B$BQuant à moi, pour une fois, je vais reposer en paix. Je vous souhaite bonne chance, vous en aurez bien besoin !",o="Retournez voir Deliana à Ironforge avec des bottes du Cœur-sauvage, un Kilt du Cœur-sauvage et des Spallières du Cœur-sauvage."}
 t[8952]={d="L'âme de Valthalak était conservée dans cette amulette.$B$BAveuglés par la cupidité, nous l'avons brisée en trois, sans savoir que nous allions être maudits pour cela.$B$BLe seul moyen d'arrêter le sort lancé par Valthalak est de réunir le médaillon. Retournez voir Deliana et dites-lui que Bodley est sa seule chance de retrouver les morceaux manquants. Voyez avec elle pour les récompenses.$B$BQuant à moi, pour une fois, je vais reposer en paix. Je vous souhaite bonne chance, vous en aurez bien besoin !",o="Retournez voir Deliana à Ironforge avec des Bottes de bestiaire, un Pantalon de bestiaire et un Mantelet de bestiaire."}
 t[8953]={d="L'âme de Valthalak était conservée dans cette amulette.$B$BAveuglés par la cupidité, nous l'avons brisée en trois, sans savoir que nous allions être maudits pour cela.$B$BLe seul moyen d'arrêter le sort lancé par Valthalak est de réunir le médaillon. Retournez voir Deliana et dites-lui que Bodley est sa seule chance de retrouver les morceaux manquants. Voyez avec elle pour les récompenses.$B$BQuant à moi, pour une fois, je vais reposer en paix. Je vous souhaite bonne chance, vous en aurez bien besoin !",o="Retournez voir Deliana à Ironforge avec des Bottes de magistère, des Jambières de magistère et un Mantelet de magistère."}
@@ -36334,7 +36378,7 @@ t[8962]={d="Écoutez-moi attentivement, $C. Maintenant que nous avons le brasero
 t[8963]={d="Écoutez-moi attentivement, $C. Maintenant que nous avons le brasero et le moyen de l’allumer, il ne nous manque plus qu’un composant pour l’alimenter ; quelque chose qui soit assez puissant pour attirer l’esprit de mon ancienne camarade décédée.$B$BIsalien, notre prêtresse, a grandi au Berceau-de-l’Hiver, à Brise-stellaire. J’ai besoin que vous alliez chercher une relique de Brise-stellaire auprès des géants Cognegivre de la gorge du Blanc murmure, au sud de Berceau-de-l’Hiver. Ils sont célèbres pour les raids qu’ils lancent de temps en temps dans le nord.",o="Procurez-vous une Relique de Brise-Stellaire et rapportez-la à Bodley, à l’intérieur du Mont Rochenoire."}
 t[8964]={d="Écoutez-moi attentivement, $C. Maintenant que nous avons le brasero et le moyen de l'allumer, il ne nous manque plus qu'un composant pour l'alimenter ; quelque chose qui nous fournisse un point focal assez puissant pour attirer l'esprit de mes anciens camarades décédés.$B$BJarien et Sothos croyaient aux idéaux de la Croisade écarlate. Ils souhaitaient devenir chevaliers au sein de cette vile organisation. Rendez-vous à la Main de Tyr, dans les Maleterres de l'est, et récupérez une Epée brillante de fanatisme sur les prétoriens qui y sont cantonnés.",o="Procurez-vous une Épée brillante de fanatisme, puis rapportez-la à Bodley, à l’intérieur du mont Rochenoire."}
 t[8965]={d="Écoutez-moi attentivement, $C. Maintenant que nous avons le brasero et le moyen de l'allumer, il ne nous manque plus qu'un composant pour l'alimenter ; quelque chose qui soit assez puissant pour attirer l'esprit de mon ancien camarade décédé.$B$BUn nécromancien ogre qui voyageait avec nous, Kormok, adorait invoquer les âmes des morts bannis sur l'Île de la purification, près de la côte méridionale des contreforts de Hautebrande. Rendez-vous là-bas et récupérez un peu de cendres d'âme de banni sur leurs restes…",o="Prélevez des Cendres d’âme de banni, puis retournez voir Bodley à l’intérieur du mont Rochenoire."}
-t[8966]={d="Mon ami, Mor Grayhoof, a été le premier à être possédé par un morceau de l'amulette du seigneur Valthalak, la première victime du fragment d'esprit corrupteur qu'elle renferme. Après avoir dérobé l'amulette et le livre de sorts du seigneur Valthalak, nous avons fui le sommet du pic Blackrock pour sauver nos vies. Mor s'est égaré et est tombé dans les profondeurs du pic.$B$BPar la suite, nous avons découvert qu'il avait survécu à sa chute, mais qu'il avait été capturé et torturé par le maître de guerre Voone. Quelques assassins spectraux se sont faufilés dans les profondeurs et l'ont tué sous les yeux de Voone.",o="Utilisez le Brasero de signal pour invoquer l’esprit de Mor Sabot-gris, puis tuez-le. Ensuite, retournez voir Bodley à l'intérieur du mont Rochenoire avec le Morceau gauche de l'amulette du seigneur Valthalak et le Brasero de signal."}
+t[8966]={d="Mon ami, Mor Grayhoof, a été le premier à être possédé par un morceau de l'amulette du seigneur Valthalak, la première victime du fragment d'esprit corrupteur qu'elle renferme. Après avoir dérobé l'amulette et le livre de sorts du seigneur Valthalak, nous avons fui le sommet du pic Blackrock pour sauver nos vies. Mor s'est égaré et est tombé dans les profondeurs du pic.$B$BPar la suite, nous avons découvert qu'il avait survécu à sa chute, mais qu'il avait été capturé et torturé par le maître de guerre Voone. Quelques assassins spectraux se sont faufilés dans les profondeurs et l'ont tué sous les yeux de Voone.",o="Utilisez le Brasero de signal pour invoquer l’esprit de Mor Grayhoof, puis tuez-le. Ensuite, retournez voir Bodley à l'intérieur du mont Rochenoire avec le Morceau gauche de l'amulette du seigneur Valthalak et le Brasero de signal."}
 t[8967]={d="Sur la fin, alors que nous faisions notre possible pour rester en vie, nous avons appris que la prêtresse elfe de la nuit de notre compagnie, Isalien, s’était rendue dans une antique cité de son peuple, la ville que nous connaissons sous le nom de « Hache-tripes ». D’après ce que nous avons compris, elle avait des raisons personnelles pour s’y installer, mais elle voulait aussi découvrir les secrets du morceau d’amulette qu’elle détenait.$B$BElle n’y est pas parvenue. Nous avons entendu dire qu’elle avait été victime d’une embuscade tendue par Alzzin le Modeleur et ses forces au sanctuaire d’Eldretharr.",o="Utilisez le Brasero de signal pour invoquer l’esprit d’Isalien, puis tuez-le. Retournez voir Bodley, à l'intérieur du mont Rochenoire, avec le Morceau gauche de l’amulette du seigneur Valthalak et le Brasero de signal."}
 t[8968]={d="Lorsque notre compagnie de mercenaires a éclaté, Sothos et Jarien, un frère et une sœur, ont decidé de rejoindre la Croisade écarlate. Ils ont emmené le Morceau gauche de l'amulette du seigneur Valthalak avec eux. C'était plutôt un bon débarras… sauf qu'il nous faut ce morceau.$B$BÀ ce que j'ai compris, ils ont échoué lors de leur initiation, et ont été tués par le Grand croisé Dathrohan en personne dans ses appartements du Bastion écarlate.$B$BQue ce soit vrai ou non, nous devons… je veux dire, vous devez, récupérer ce morceau d'amulette.",o="Utilisez le Brasero de signal pour invoquer Jarien et Sothos et les tuer. Retournez voir Bodley, à l'intérieur du mont Rochenoire, avec le Morceau gauche de l’amulette du seigneur Valthalak et le Brasero de signal."}
 t[8969]={d="Maintenant que nous avons tout ce qu'il nous faut, il est temps que nous parlions de notre prochaine invocation.$B$BPour un ogre, Kormok n'était pas désagréable, jusqu'à ce qu'il se mette à la nécromancie. Après… après, il donnait la chair de poule à tous les membres de la compagnie. Personne n'a été étonné qu'il emmène son morceau d'amulette dans son nouveau foyer, la Scholomance. Même là, ou peut-être « surtout là », il n'était pas à l'abri des assassins spectraux. Ils l'ont tué devant son maître, Ras Murmegivre.",o="Utilisez le Brasero de signal pour invoquer l’esprit de Kormok, puis tuez-le. Retournez voir Bodley, à l'intérieur du mont Rochenoire, avec le Morceau gauche de l'amulette du seigneur Valthalak et le Brasero de signal."}
@@ -36350,17 +36394,17 @@ t[8983]={d="Un problème avec mes produits ? Vous plaisantez, tout le monde se 
 t[8984]={d="Écoutez, les faits et gestes d’un apothicaire renégat ne me concernent en rien. S’il nuit à notre cause, au contraire, je tiens à vous orienter dans la bonne direction.$B$BS’il est innocent, il n’a rien à cacher, n’est-ce pas ?$B$BJ’ai acheté ces marchandises à l’apothicaire Staffron Lerent. Il travaille dans un coin perdu au-delà du manoir de Ravenholdt dans les collines au-dessus de Hautebrande. Pour être honnête, je l’ai trouvé un peu bizarre…",o="Trouver l’apothicaire Staffron Lerent dans les contreforts de Hautebrande, au-delà du manoir de Ravenholdt."}
 t[8985]={d="Écoutez-moi attentivement, $C. Nous savons où se trouve le dernier morceau de l'amulette, mais il nous faut encore un composant que nous utiliserons pour imprégner le brasero, quelque chose qui nous fournisse un point focal assez puissant pour attirer l'esprit de mon ancienne associée.$B$BIsalien, notre prêtresse, a grandi au Berceau-de-l'hiver, dans le village de Brise-stellaire. J'ai besoin que vous récupériez une Relique de Brise-stellaire sur les géants Cognegivre de la gorge du Blanc murmure, dans le sud du Berceau-de-l'hiver. Ils font régulièrement des raids dans le nord.",o="Procurez-vous une Relique de Brise-Stellaire et rapportez-la à Bodley, à l’intérieur du Mont Rochenoire."}
 t[8986]={d="Écoutez-moi attentivement, $C. Nous savons où se trouve le dernier morceau de l'amulette, mais il nous faut encore un composant que nous utiliserons pour imprégner le brasero, quelque chose qui nous fournisse un point focal assez puissant pour attirer l'esprit de mon ancien camarade.$B$BMor Grayhoof, notre meilleur druide, avait de nombreux amis dans le Cercle cénarien. Certains ont été dévorés par les silithides. Je vous demande de reprendre des Restes druidiques aux silithides qui vivent dans les environs de Ruche'Regal, dans le sud-est de Silithus.",o="Procurez-vous des Restes druidiques et rapportez-les à Bodley, à l’intérieur du mont Rochenoire."}
-t[8987]={d="Écoutez-moi attentivement, $C. Maintenant que nous savons où se trouve le dernier morceau de l'amulette, il nous faut encore un composant que nous utiliserons pour imprégner le brasero, quelque chose qui nous fournisse un point focal assez puissant pour attirer l'esprit de mes anciens camarades.$B$BJarien et Sothos croyaient aux idéaux de la Croisade écarlate. Ils souhaitaient devenir chevaliers au sein de cette vile organisation. Rendez-vous à la Main de Tyr, dans les Maleterres de l'est, et récupérez une Epée brillante de fanatisme sur les prétoriens qui y sont cantonnés.",o="Procurez-vous une Épée brillante de fanatisme, puis rapportez-la à Bodley, à l’intérieur du mont Rochenoire."}
+t[8987]={d="Écoutez-moi attentivement, $C. Maintenant que nous savons où se trouve le dernier morceau de l'amulette, il nous faut encore un composant que nous utiliserons pour imprégner le brasero, quelque chose qui nous fournisse un point focal assez puissant pour attirer l'esprit de mes anciens camarades.$B$BJarien et Sothos croyaient aux idéaux de la Croisade écarlate. Ils souhaitaient devenir chevaliers au sein de cette vile organisation. Rendez-vous à la Main de Tyr, dans les Maleterres de l'est, et récupérez une Epée brillante de fanatisme sur les prétoriens qui y sont cantonnés.",o="Procurez-vous une Epée brillante de fanatisme, puis rapportez-la à Bodley, à l’intérieur du mont Rochenoire."}
 t[8988]={d="Écoutez-moi attentivement, $C. Nous savons où se trouve le dernier morceau de l'amulette, mais il nous faut encore un composant que nous utiliserons pour imprégner le brasero, quelque chose qui nous fournisse un point focal assez puissant pour attirer l'esprit de mon ancien camarade.$B$Bun nécromancien ogre nommé Kormok voyageait avec nous. Il prenait beaucoup de plaisir à faire apparaître les âmes des morts bannis de l'île de la purification, au sud des contreforts d'Hillsbrad. Allez là-bas et récupérez des Cendres d'âme de banni sur leurs restes.",o="Prélevez des Cendres d’âme de banni, puis retournez voir Bodley à l’intérieur du mont Rochenoire."}
 t[8989]={d="Mon ami, Mor Grayhoof, a été le premier à être possédé par un morceau de l'amulette du seigneur Valthalak, la première victime du fragment d'esprit corrupteur qu'elle renferme. Après avoir dérobé l'amulette et le livre de sorts du seigneur Valthalak, nous avons fui le sommet du pic Blackrock pour sauver nos vies. Mor s'est égaré et est tombé dans les profondeurs du pic.$B$BPar la suite, nous avons découvert qu'il avait survécu à sa chute, mais qu'il avait été capturé et torturé par le maître de guerre Voone. Quelques assassins spectraux se sont faufilés dans les profondeurs et l'ont tué sous les yeux de Voone.",o="Utilisez le Brasero de signal pour invoquer l’esprit de Mor Sabot-gris, puis tuez-le. Ensuite, retournez voir Bodley, à l'intérieur du mont Rochenoire, avec l’Amulette du seigneur Valthalak reconstituée et le Brasero de signal."}
 t[899]={d="Connaissez-vous l’affliction du doute, $c ? Sachez seulement que je suis là toute la journée à scruter l’horizon pour repérer ces monstres. J’ai tué chaque homme-sanglier que j’ai rencontré depuis, mais ma soif de sang est loin d’être étanchée. Peut-être qu’au lieu d’aller au nord, vers la Croisée, j’aurais dû me diriger sur Taurajo.$B$BVous, $c, vous pourriez m’aider.$B$BTuez-en autant que vous pourrez. Apportez-moi leurs défenses et nous boirons ensemble à leur destruction.",o="Apporter 60 Défenses de huran Dos-hirsute à Mankrik, à la Croisée."}
 t[8990]={d="Sur la fin, alors que nous faisions notre possible pour rester en vie, nous avons appris que la prêtresse elfe de la nuit de notre compagnie, Isalien, s'était rendue dans une antique cité de son peuple, la ville que nous connaissons sous le nom de « Hache-tripes ». D'après ce que nous avons compris, elle avait des raisons personnelles pour s'y installer, mais elle voulait aussi découvrir les secrets du morceau d'amulette qu'elle détenait.$B$BElle n'y est pas parvenue. Nous avons entendu dire qu'elle avait été victime d'une embuscade tendue par Alzzin le Modeleur et ses forces au sanctuaire d'Eldretharr.",o="Utilisez le Brasero de signal pour invoquer l’esprit d’Isalien, puis tuez-le. Retournez voir Bodley, à l'intérieur du mont Rochenoire, avec l’Amulette du seigneur Valthalak reconstituée et le Brasero de signal."}
-t[8991]={d="Lorsque notre compagnie de mercenaires a éclaté, Sothos et Jarien, un frère et une sœur, ont decidé de rejoindre la Croisade écarlate. Ils ont emmené le Morceau gauche de l'amulette du seigneur Valthalak avec eux. C'était plutôt un bon débarras… sauf qu'il nous faut ce morceau.$B$BÀ ce que j'ai compris, ils ont échoué lors de leur initiation, et ont été tués par le Grand croisé Dathrohan en personne dans ses appartements du Bastion écarlate.$B$BQue ce soit vrai ou non, nous devons… je veux dire, vous devez, récupérer ce morceau d'amulette.",o="Utilisez le Brasero de signal pour invoquer Jarien et Sothos, puis tuez-les. Retournez voir Bodley, à l'intérieur du mont Blackrock, avec l’Amulette du seigneur Valthalak reconstituée et le Brasero de signal."}
+t[8991]={d="Lorsque notre compagnie de mercenaires a éclaté, Sothos et Jarien, un frère et une sœur, ont decidé de rejoindre la Croisade écarlate. Ils ont emmené le Morceau gauche de l'amulette du seigneur Valthalak avec eux. C'était plutôt un bon débarras… sauf qu'il nous faut ce morceau.$B$BÀ ce que j'ai compris, ils ont échoué lors de leur initiation, et ont été tués par le Grand croisé Dathrohan en personne dans ses appartements du Bastion écarlate.$B$BQue ce soit vrai ou non, nous devons… je veux dire, vous devez, récupérer ce morceau d'amulette.",o="Utilisez le Brasero de signal pour invoquer Jarien et Sothos, puis tuez-les. Retournez voir Bodley, à l'intérieur du mont Rochenoire, avec l’Amulette du seigneur Valthalak reconstituée et le Brasero de signal."}
 t[8992]={d="Maintenant que nous avons tout ce qu'il nous faut, il est temps que nous parlions de notre prochaine invocation.$B$BPour un ogre, Kormok n'était pas désagréable, jusqu'à ce qu'il se mette à la nécromancie. Après… après, il donnait la chair de poule à tous les membres de la compagnie. Personne n'a été étonné qu'il emmène son morceau d'amulette dans son nouveau foyer, la Scholomance. Même là, ou peut-être « surtout là », il n'était pas à l'abri des assassins spectraux. Ils l'ont tué devant son maître, Ras Murmegivre.",o="Utilisez le Brasero de signal pour invoquer l’esprit de Kormok, puis tuez-le. Retournez voir Bodley, à l'intérieur du mont Rochenoire, avec l’Amulette du seigneur Valthalak reconstituée et le Brasero de signal."}
-t[8994]={d="Nous sommes presque prêts, $C. Il ne nous reste plus qu'à récupérer quelques composants pour modifier le brasero et lui permettre de faire apparaître le seigneur Valthalak.$B$BPour commencer, je vous demande de vous rendre au pic Rochenoire et d'y tuer des orcs. Ils portent des brassards qui contiennent de très faibles quantités du métal dont j'ai besoin. Pour que je puisse en extraire suffisamment, il va m'en falloir beaucoup. Ensuite, pour achever le processus d'imprégnation, il me faudra un Flacon de pouvoir suprême.$B$BBonne chance, $N.",o="Collectez 40 Brassards rochenoire et un Flacon de pouvoir suprême. Ensuite, retournez voir Bodley au mont Rochenoire."}
+t[8994]={d="Nous sommes presque prêts, $C. Il ne nous reste plus qu'à récupérer quelques composants pour modifier le brasero et lui permettre de faire apparaître le seigneur Valthalak.$B$BPour commencer, je vous demande de vous rendre au pic Rochenoire et d'y tuer des orcs. Ils portent des brassards qui contiennent de très faibles quantités du métal dont j'ai besoin. Pour que je puisse en extraire suffisamment, il va m'en falloir beaucoup. Ensuite, pour achever le processus d'imprégnation, il me faudra un Flacon de pouvoir suprême.$B$BBonne chance, $N.",o="Collectez 40 Brassards rochenoires et un Flacon de pouvoir suprême. Ensuite, retournez voir Bodley au mont Rochenoire."}
 t[8995]={d="Tout est prêt, $N.$B$BLes appartements du seigneur Valthalak se trouvaient dans ce qui est devenu depuis la chambre de la Bête. Allez-y et servez-vous du Brasero de signal pour faire apparaître le seigneur Valthalak. Lorsqu’il redeviendra matériel, vous devrez le tuer une nouvelle fois. Si j’étais vous, je commencerais par m’occuper de la Bête, et je veillerais à emmener assez d’ami pour survivre aux dangers du sommet du pic Rochenoire.$B$BLorsque vous aurez réglé son compte à Valthalak, utilisez l’amulette sur son cadavre. Lorsque son esprit sera réunifié, il voudra probablement la récupérer.$B$BBonne chance !",o="Utilisez le Brasero de signal pour invoquer le seigneur Valthalak. Tuez-le, puis utilisez l’Amulette du seigneur Valthalak sur le corps. Ensuite, rendez l’amulette à l’Esprit du seigneur Valthalak."}
 t[8996]={d="Je vais ignorer votre impertinence pour cette fois, $c, car en me rendant la part de mon esprit qui m’avait été dérobée, vous avez accompli quelque chose de noble. Malgré votre nature faible, $r, vous avez fait preuve de courage, là où ceux qui m’ont volé en ont manqué. Le courage est certainement une notion qui les dépasse !$B$BRetournez les voir, avant que je ne change d’avis et que je ne vous abatte sur place. Allez, et dites-leur qu’ils sont en sécurité… pour l’instant.",o="Retournez voir Bodley à l'intérieur du mont Rochenoire et donnez-lui le Brasero de signal."}
-t[8997]={d="Je suppose qu'il est temps de se dire au revoir, $gmon ami:mon amie;. Si vous avez envie de revenir me voir pour bavarder, je serai toujours là. Je vous reverrai sans doute la prochaine fois que vous ne saurez pas trop quoi faire en attendant que vos amis vous rejoignent pour un raid sur le pic Rochenoire.$B$BBon, allez-vous en avant que je ne me mette à pleurer. Retournez voir Deliana à Forgefer, et racontez-lui ce qui s'est passé.",o="Parlez à Deliana au Haut Siège d'Ironforge."}
+t[8997]={d="Je suppose qu'il est temps de se dire au revoir, $gmon ami:mon amie;. Si vous avez envie de revenir me voir pour bavarder, je serai toujours là. Je vous reverrai sans doute la prochaine fois que vous ne saurez pas trop quoi faire en attendant que vos amis vous rejoignent pour un raid sur le pic Rochenoire.$B$BBon, allez-vous en avant que je ne me mette à pleurer. Retournez voir Deliana à Forgefer, et racontez-lui ce qui s'est passé.",o="Parlez à Deliana au Haut Siège de Forgefer."}
 t[8998]={d="Je suppose qu’il est temps de se dire au revoir, $gmon ami:mon amie;. Si vous avez envie de revenir me voir pour bavarder, je serai toujours là. Je vous reverrai sans doute la prochaine fois que vous ne saurez pas trop quoi faire en attendant que vos amis vous rejoignent pour un raid sur le pic Rochenoire.$B$BBon, allez-vous en avant que je ne me mette à pleurer. Retournez voir Mokvar à Orgrimmar, et racontez-lui ce qui s’est passé.",o="Parlez à Mokvar au Fort Grommash, dans la Vallée de la Sagesse d'Orgrimmar."}
 t[8999]={d="C'est une histoire stupéfiante, $N ! Je vous remercie sincèrement. Tous ceux qui ont participé à cette affaire vous expriment leur gratitude. Je dormirai peut-être mieux la nuit, maintenant.$B$BQuant à votre récompense… Je crois que j'ai quelques trucs qui devraient beaucoup vous plaire.",o="Donnez votre Coiffe du Coeur-sauvage et votre Gilet du Coeur-sauvage à Deliana."}
 t[9]={d="Regardez ce qu'il s'est passé ici ! Ces terres étaient autrefois habitées par de braves fermiers. Mais ces maudits voleurs les ont tous chassés. Pas moi, pour sûr ! Mais il semble que quelques Gardiens des moissons ont pris possession des champs.$b$bSi vous êtes d'accord, j'aimerais que vous y alliez et que vous en détruisiez une vingtaine. Revenez quand vous aurez fini pour recevoir votre dû. Une fois que vous aurez débarrassé ceux de mon champ, occupez-vous des champs alentours.",o="Le Fermier Saldean veut que vous tuiez 20 Gardiens des moissons."}
@@ -36382,7 +36426,7 @@ t[9011]={d="Une histoire extraordinaire, $N ! Je vous remercie, et tous ceux qui
 t[9012]={d="Une histoire extraordinaire, $N ! Je vous remercie, et tous ceux qui ont été impliqués dans cette affaire vous expriment leur gratitude. Grâce à vos efforts, nous sommes libérés de nos erreurs passées.$B$BQuant à votre récompense, j’ai quelques trucs ici. Ils devraient vous plaire, et vous les avez bien mérités.",o="Donnez votre Masque de Brume-funeste et votre Robe de Brume-funeste à Mokvar."}
 t[9013]={d="Une histoire extraordinaire, $N ! Je vous remercie, et tous ceux qui ont été impliqués dans cette affaire vous expriment leur gratitude. Grâce à vos efforts, nous sommes libérés de nos erreurs passées.$B$BQuant à votre récompense, j'ai quelques trucs ici. Ils devraient vous plaire, et vous les avez bien mérités.",o="Donnez votre Casque de vaillance et votre Cuirasse de vaillance à Mokvar."}
 t[9014]={d="Une histoire extraordinaire, $N ! Je vous remercie, et tous ceux qui ont été impliqués dans cette affaire vous expriment leur gratitude. Grâce à vos efforts, nous sommes libérés de nos erreurs passées.$B$BQuant à votre récompense, j'ai quelques trucs ici. Ils devraient vous plaire, et vous les avez bien mérités.",o="Donnez votre Collerette de magistère et votre Robe de magistère à Mokvar."}
-t[9015]={d="Écoutez-moi bien, $N. Si vous voulez que la bannière fonctionne comme vous le désirez, vous devez pénétrer dans le Cercle de la loi, dans les profondeurs de Rochenoire. Laissez-vous condamner par le Juge supérieur Mornepierre et plantez la bannière dans le sol de l’arène, en signe de défi.$B$BVotre victime sera incapable de se maîtriser, elle sera consumée par le désir de vous affronter. Lorsque vous aurez ce que vous voulez, retournez voir Anthion.",o="Rendez-vous dans le Cercle de la loi, dans les profondeurs de Rochenoire, et placez la Bannière de provocation en son centre lorsque vous serez <condamné/condamnée> par le Juge supérieur Mornepierre. Tuez Theldren et ses gladiateurs, puis retournez voir Anthion Harmon dans les Maleterres de l’Est avec le premier morceau de l’amulette du seigneur Valthalak."}
+t[9015]={d="Écoutez-moi bien, $N. Si vous voulez que la bannière fonctionne comme vous le désirez, vous devez pénétrer dans le Cercle de la loi, dans les profondeurs de Rochenoire. Laissez-vous condamner par le Juge supérieur Mornepierre et plantez la bannière dans le sol de l’arène, en signe de défi.$B$BVotre victime sera incapable de se maîtriser, elle sera consumée par le désir de vous affronter. Lorsque vous aurez ce que vous voulez, retournez voir Anthion.",o="Rendez-vous dans le Cercle de la loi, dans les profondeurs de Rochenoire, et placez la Bannière de provocation en son centre lorsque vous serez condamnée par le Juge supérieur Grimstone. Tuez Theldren et ses gladiateurs, puis retournez voir Anthion Harmon dans les Maleterres de l’est avec le premier morceau de l’amulette du seigneur Valthalak."}
 t[9016]={d="L'âme de Valthalak était conservée dans cette amulette.$B$BAveuglés par la cupidité, nous l'avons brisée en trois, sans savoir que nous allions être maudits pour cela.$B$BLe seul moyen d'arrêter le sort lancé par Valthalak est de réunir le médaillon. Retournez voir Mokvar et dites-lui que Bodley est sa seule chance de retrouver les morceaux manquants. Voyez avec lui pour les récompenses.$B$BQuant à moi, pour une fois, je vais reposer en paix. Je vous souhaite bonne chance, vous en aurez bien besoin !",o="Retournez voir Mokvar à Orgrimmar avec des bottes du Cœur-sauvage, un Kilt du Cœur-sauvage et des Spallières du Cœur-sauvage."}
 t[9017]={d="L’âme de Valthalak était conservée dans cette amulette.$B$BAveuglés par la cupidité, nous l’avons brisée en trois, sans savoir que nous allions être maudits pour cela.$B$BLe seul moyen d’arrêter le sort lancé par Valthalak est de réunir le médaillon. Retournez voir Mokvar et dites-lui que Bodley est sa seule chance de retrouver les morceaux manquants. Voyez avec lui pour les récompenses.$B$BQuant à moi, pour une fois, je vais reposer en paix. Je vous souhaite bonne chance, vous en aurez bien besoin !",o="Retournez voir Mokvar à Orgrimmar avec des Bottes de bestiaire, un Pantalon de bestiaire et un Mantelet de bestiaire."}
 t[9018]={d="L'âme de Valthalak était conservée dans cette amulette.$B$BAveuglés par la cupidité, nous l'avons brisée en trois, sans savoir que nous allions être maudits pour cela.$B$BLe seul moyen d'arrêter le sort lancé par Valthalak est de réunir le médaillon. Retournez voir Mokvar et dites-lui que Bodley est sa seule chance de retrouver les morceaux manquants. Voyez avec lui pour les récompenses.$B$BQuant à moi, pour une fois, je vais reposer en paix. Je vous souhaite bonne chance, vous en aurez bien besoin !",o="Retournez voir Mokvar à Orgrimmar avec des Bottes de magistère, des Jambières de magistère et un Mantelet de magistère."}
@@ -36440,1630 +36484,4 @@ t[9070]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont
 t[90702]={o="Fouillez les environs à la recherche du contenu de la sépulture."}
 t[9071]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'Est vous fabriquera des spallières de Brise-terre si vous lui apportez les objets suivants : 1 paire de Spallières désacralisées, 12 Débris d'armure en mailles, 2 Barres d'arcanite et 2 Etoffes lunaires."}
 t[9072]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera des bottes de Brise-terre si vous lui apportez les objets suivants : 1 paire de Bottes désacralisées, 12 Débris d'armure en mailles, 1 Barre d'arcanite et 3 Cristaux de nexus."}
-t[9073]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera des garde-mains de Brise-terre si vous lui apportez les objets suivants : 1 paire de Garde-mains désacralisés, 8 Débris d'armure en mailles, 1 Barre d'arcanite et 5 Peaux robustes traitées."}
 end)()
-;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["qtext"]
-t[9074]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera un ceinturon de Brise-terre si vous lui apportez les objets suivants : 1 Ceinturon désacralisé, 8 Débris d'armure en mailles, 1 Barre d'arcanite et 3 Cristaux de nexus."}
-t[9075]={d="Me ferez-vous l’honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d’autres débris d’armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d’armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l’armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera des protège-poignets de Brise-terre si vous lui apportez les objets suivants : 1 paire de Protège-poignets désacralisés, 6 Débris d'armure en mailles, 1 Barre d'arcanite et 2 Peaux robustes traitées."}
-t[90750]={o="Allez dire au paysan que le travail est fait."}
-t[9077]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une cuirasse de la faucheuse d’os si vous lui apportez les éléments suivants : 1 Cuirasse désacralisée, 25 Débris d'armure en cuir, 2 Barres d'arcanite et 6 Peaux robustes traitées."}
-t[9078]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des cuissards de la faucheuse d’os si vous lui apportez les éléments suivants : 1 paire de Cuissards désacralisés, 20 Débris d'armure en cuir, 1 Barre d’arcanite, 8 Peaux robustes traitées et 100 pièces d’or."}
-t[90789]={o="Récupérez la coquille prismatique pour l’archimage Xylem. L’archimage réside dans une tour au sommet des falaises d’Azshara."}
-t[9079]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera un casque de la faucheuse d’os si vous lui apportez les éléments suivants : 1 Heaume désacralisé, 15 Débris d'armure en cuir, 8 Peaux robustes traitées, 1 Cristal de nexus et 75 pièces d'or."}
-t[9080]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des espauliers de la faucheuse d’os si vous lui apportez les éléments suivants : 1 paire d'Espauliers désacralisés, 12 Débris d'armure en cuir, 5 Peaux robustes traitées, 1 Cristal de nexus et 50 pièces d’or."}
-t[9081]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des solerets de la faucheuse d’os si vous lui apportez les éléments suivants : 1 paire de Solerets désacralisés, 12 Débris d'armure en cuir, 3 Peaux robustes traitées, 2 Cristaux de nexus et 25 pièces d’or."}
-t[90813]={o="Trouvez quelqu’un capable d’estimer la valeur du cristal colossal."}
-t[9082]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des gantelets de la faucheuse d’os si vous lui apportez les éléments suivants : 1 paire de Gantelets désacralisés, 8 Débris d'armure en cuir, 1 Barre d'arcanite et 5 Peaux robustes traitées."}
-t[9083]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une sangle de la faucheuse d’os si vous lui apportez les éléments suivants : 1 Sangle désacralisée, 8 Débris d'armure en cuir, 5 Peaux robustes traitées, 1 Cristal de nexus et 15 pièces d’or."}
-t[9084]={d="Si vous voulez que je fabrique de la faucheuse d’os, vous allez devoir me fournir les ingrédients.$B$BEntrez dans Naxxramas, la grande nécropole flottante qu’on voit là-haut dans le ciel, et trouvez des débris d’armures détruites pendant la guerre et des morceaux d’armures désacralisées. Ramenez-moi ça avec les ingrédients pour les assembler et vous aurez votre faucheuse d’os. Au fait, il faudra aussi me payer pour le dérangement... c’est moi qui fournit les os.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des brassards de la faucheuse d’os si vous lui apportez les éléments suivants : 1 paire de Brassards désacralisés, 6 Débris d'armure en cuir, 1 Barre d'arcanite, 2 Peaux robustes traitées et 10 pièces d'or."}
-t[9085]={d="Lorsque vous aurez anéanti les défenses des cercles d'invocation du Fléau, vous devrez affronter les acolytes qui les protègent.$b$bCe ne sont pas des hommes en réalité. Ce sont des Ombres, qui comptent parmi les créatures les plus terrifiantes du roi-liche. Elles peuvent être démasquées à l'aide des runes nécrotiques qu'elles portent, puis détruites par la magie ou la force des armes.",o="Rendez-vous sur un cercle d'invocation et tuez une Ombre funeste, puis retournez auprès du commandant Thomas Helleran, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[90854]={o="Apportez 2 renforts d’armure robustes et 1 $lpeau robuste traitée:peaux robustes traitées; à Zet’gan à Sylvancienne, sur le mont Hyjal."}
-t[9086]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera une tunique de marcherêve si vous lui apportez les choses suivantes : 1 Tunique désacralisée, 25 Débris d’armure en cuir, 6 Peaux robustes traitées et 2 Cristaux de nexus."}
-t[90865]={o="Récupérez 8 yeux guetteurs pour Eluneth."}
-t[9087]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera des garde-jambes de marcherêve si vous lui apportez les choses suivantes : 1 paire de Garde-jambes désacralisés, 20 Débris d’armure en cuir, 8 Peaux robustes traitées et 1 Cristal de nexus."}
-t[9088]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera un chapel de marcherêve si vous lui apportez les choses suivantes : 1 Couvre-chef désacralisé, 15 Débris d’armure en cuir, 6 Peaux robustes traitées et 2 Cristaux de nexus."}
-t[9089]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera des spallières de marcherêve si vous lui apportez les choses suivantes : 1 paire de Spallières désacralisées, 12 Débris d’armure en cuir, 5 Peaux robustes traitées et 1 Cristal de nexus."}
-t[9090]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera des bottes de marcherêve si vous lui apportez les choses suivantes : 1 paire de Bottes désacralisées, 12 Débris d’armure en cuir, 3 Etoffes lunaires et 2 Peaux robustes traitées."}
-t[90902]={o="Soignez 5 nécrogardes blessés avec votre technique Lumière sacrée."}
-t[9091]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera des garde-mains de marcherêve si vous lui apportez les choses suivantes : 1 paire de Garde-mains désacralisés, 8 Débris d’armure en cuir, 5 Peaux robustes traitées et 1 Cristal de nexus."}
-t[9092]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d'armures, fournissez-moi les autres ingrédients dont j'ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera un ceinturon de marcherêve si vous lui apportez les choses suivantes : 1 Ceinturon désacralisé, 8 Débris d’armure en cuir, 3 Etoffes lunaires et 2 Peaux robustes traitées."}
-t[9093]={d="Bien des héros sont tombés pendant la dernière guerre, et nombreux sont ceux qui ont péri depuis face au Fléau. Les armures arrachées à leurs cadavres ont été emportées à Naxxramas dans un but qui nous échappe.$B$BRécupérez les armures désacralisées et autres débris d’armures, fournissez-moi les autres ingrédients dont j’ai besoin, et je vous confectionnerai une armure de marcherêve.",o="Rayne, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous confectionnera des Garde-poignets de marcherêve si vous lui apportez les choses suivantes : 1 paire de Protège-poignets désacralisés, 6 Débris d’armure en cuir, 1 Cristal arcanique et 2 Peaux robustes traitées."}
-t[9095]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une robe de givrefeu si vous lui apportez les ingrédients suivants : 1 Robe désacralisée, 25 Débris d'armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9096]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des jambières de givrefeu si vous lui apportez les ingrédients suivants : 1 paire de Jambières désacralisées, 20 Débris d'armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9097]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera un diadème de givrefeu si vous lui apportez les ingrédients suivants : 1 Diadème désacralisé, 15 Débris d'armure en tissu, 3 Etoffes lunaires et 3 Cristaux de nexus."}
-t[9098]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des protège-épaules de givrefeu si vous lui apportez les ingrédients suivants : 1 paire de Protège-épaules désacralisés, 12 Débris d'armure en tissu, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[9099]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des sandales de givrefeu si vous lui apportez les ingrédients suivants : 1 paire de Sandales désacralisées, 12 Débris d'armure en tissu, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[91]={d="Un ennemi de Stormwind s'est installé dans les collines à l’est des Carmines. D’infâmes voleurs utilisent les Arcanes pour répandre la terreur et la misère sur notre ville et ses habitants. Derrière cela, il y a une personne, Morganth ; c'est lui qui dirige cette entreprise maléfique.$b$bMorganth contrôle maintenant le clan des gnolls Sombrepoil, qu’il utilise pour ses exactions. De par la loi de Lakeshire, aider un ennemi du royaume est passible de la peine de mort.$b$bCes infâmes gnolls doivent être tués !$b$bRapportez-moi 10 pendentifs sombrepoil, et vous serez $grécompensé:récompensée;.",o="Apporter 10 Pendentifs sombrepoil au Bailli Conacher à l'Hôtel de ville de Comté-du-Lac."}
-t[910]={d="J'ai entendu parler des grands bateaux qui naviguent entre Cabestan et Baie-du-Butin ! C'est génial de voyager sur l'océan et de faire de grandes batailles navales. Peut-être que je serai un puissant marin de la Horde quand je serai grand ! Ouais !$B$BVous voulez bien m'emmener voir les quais de Cabestan, s'il vous plaît ? Je vous promets que je sauterai pas dans l'eau et que je ne ferai pas de bêtise. Je veux juste voir les grands bateaux et sentir l'eau salée de la mer ! Ouais !",o="Emmenez votre protégé sur les quais de Cabestan, dans les Tarides."}
-t[9100]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des gants de givrefeu si vous lui apportez les ingrédients suivants : 1 paire de Gants désacralisés, 8 Débris d'armure en tissu et 4 Etoffes lunaires."}
-t[9101]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une ceinture de givrefeu si vous lui apportez les ingrédients suivants : 1 Ceinture désacralisée, 8 Débris d'armure en tissu, 2 Cristaux des arcanes et 2 Etoffes lunaires."}
-t[9102]={d="Ma fonction de gardienne m’a permis d’avoir accès à de nombreux effets personnels de Medivh. Ce sont ses livres qui m’ont appris le plus. Même si, disons-le franchement, la plupart d’entre eux étaient remplis de bêtises, il y avait quelques joyaux. L’un de ces ouvrages détaillait la création d’une tenue de protection digne d’un archimage : Givrefeu.$B$B<Angela se tapote le front>$B$BTout est là-dedans, et je suis prête à partager les fruits de cette connaissance avec vous, du moment que vous pouvez me fournir les ingrédients nécessaires.",o="L’archimage Angela Dosantos, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des manchettes de givrefeu si vous lui apportez les ingrédients suivants : 1 paire de Manchettes désacralisées, 6 Débris d'armure en tissu, 1 Cristal arcanique et 1 Cristal de nexus."}
-t[9103]={d="Ce n’est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C’est pour ça qu’ils sont si chers. Tant qu’à mourir, autant que ce soit dans la peau d’un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j’ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une Robe de pestecœur si vous lui ramenez 1 Robe désacralisée, 25 Débris d’armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9104]={d="Ce n’est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C’est pour ça qu’ils sont si chers. Tant qu’à mourir, autant que ce soit dans la peau d’un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j’ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Jambières de pestecœur si vous lui ramenez 1 paire de Jambières désacralisées, 20 Débris d’armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9105]={d="Ce n’est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C’est pour ça qu’ils sont si chers. Tant qu’à mourir, autant que ce soit dans la peau d’un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j’ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera un Diadème de pestecœur si vous lui ramenez 1 Diadème désacralisé, 15 Débris d’armure en tissu, 3 Etoffes lunaires et 3 Cristaux de nexus."}
-t[9106]={d="Ce n’est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C’est pour ça qu’ils sont si chers. Tant qu’à mourir, autant que ce soit dans la peau d’un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j’ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Protège-épaules de pestecœur si vous lui ramenez 1 paire de Protège-épaules désacralisés, 12 Débris d’armure en tissu, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[9107]={d="Ce n’est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C’est pour ça qu’ils sont si chers. Tant qu’à mourir, autant que ce soit dans la peau d’un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j’ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Sandales de pestecœur si vous lui ramenez 1 paire de Sandales désacralisées, 12 Débris d’armure en tissu, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[9108]={d="Ce n'est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C'est pour ça qu'ils sont si chers. Tant qu'à mourir, autant que ce soit dans la peau d'un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j'ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Gants de pestecœur si vous lui ramenez 1 paire de Gants désacralisés, 8 Débris d’armure en tissu et 4 Etoffes lunaires."}
-t[9109]={d="Ce n'est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C'est pour ça qu'ils sont si chers. Tant qu'à mourir, autant que ce soit dans la peau d'un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j'ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une Ceinture de pestecœur si vous lui ramenez 1 Ceinture désacralisée, 8 Débris d’armure en tissu, 2 Cristaux des arcanes et 2 Etoffes lunaires."}
-t[911]={d="Ils disent qu'Orneval est la nouvelle frontière, et que le Rempart de Mor'shan dans les Tarides est à sa porte. Ça doit être génial d'être un pionnier, de trouver tout ce dont on a besoin dans la nature sauvage ! Ils disent que c'est là que la Horde et l'Alliance se battront le plus dans l'avenir, et je veux y être, $N !$B$BVous voulez bien m'emmener au Rempart de Mor'shan pour que je puisse voir à quoi ressemble la frontière, s'il vous plaît ? Je veux voir l'endroit où la Horde chasse ces sales elfes de la nuit puants !",o="Emmenez votre protégé au Rempart de Mor'shan dans la région nord des Tarides, juste à l'entrée d'Ashenvale."}
-t[9110]={d="Ce n'est pas pour rire, espèce de ver de terre ! Les objets pestecoeur renferment des ténèbres susceptibles de nous détruire tous les deux. C'est pour ça qu'ils sont si chers. Tant qu'à mourir, autant que ce soit dans la peau d'un homme riche, pas vrai ?$B$BHonnêtement, je ne donnerai pas une goutte de bave de gnoll pour savoir comment vous mourrez, je veux juste que vous exécutiez mes ordres. Ramenez-moi ce dont j'ai besoin et nous en profiterons tous les deux. Ou mourez en essayant, mais il me semble que je vous ai déjà expliqué ça…",o="Mataus la Voix du courroux, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Manchettes de pestecœur si vous lui ramenez 1 paire de Manchettes désacralisées, 6 Débris d’armure en tissu, 1 Cristal arcanique et 1 Cristal de nexus."}
-t[9111]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une Robe de foi si vous lui ramenez 1 Robe désacralisée, 25 Débris d’armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9112]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Jambières de foi si vous lui ramenez 1 paire de Jambières désacralisées, 20 Débris d’armure en tissu, 4 Etoffes lunaires et 2 Cristaux de nexus."}
-t[9113]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, vous fabriquera un Diadème de foi si vous lui ramenez 1 Diadème désacralisé, 15 Débris d’armure en tissu, 3 Etoffes lunaires et 3 Cristaux de nexus."}
-t[9114]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Protège-épaules de foi si vous lui ramenez 1 paire de Protège-épaules désacralisés, 12 Débris d’armure en tissu, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[9115]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Sandales de foi si vous lui ramenez 1 paire de Sandales désacralisées, 12 Débris d’armure en étoffe, 2 Etoffes lunaires et 3 Peaux robustes traitées."}
-t[9116]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Gants de foi si vous lui ramenez 1 paire de Gants désacralisés, 8 Débris d’armure en tissu et 4 Etoffes lunaires."}
-t[9117]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera une Ceinture de foi si vous lui ramenez 1 Ceinture désacralisée, 8 Débris d'armure en tissu, 2 Cristaux des arcanes et 2 Etoffes lunaires."}
-t[9118]={d="<Le père Montoy fait quelques gestes étranges dans l'air, devant vous.>$B$BSoyez $gbéni mon fils:bénie ma fille; ! Avez-vous trouvé les habits des défunts ? Les pauvres âmes qui ont rendu leur dernier souffle sur le champ de bataille ont tout perdu, sauf leur dignité.$B$BRamenez-moi les restes désacralisés des trépassés avec des composants de purification et vous connaîtrez la foi.",o="Le père Inigo Montoy, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, vous fabriquera des Manchettes de foi si vous lui ramenez 1 paire de Manchettes désacralisées, 6 Débris d’armure en tissu, 1 Cristal arcanique et 1 Cristal de nexus."}
-t[9120]={d="Le phylactère est tout ce qui reste du maître de Naxxramas. Votre bon sens vous souffle de le détruire, afin que la liche ne puisse plus jamais se reformer. Heureusement, vous avez appris à faire taire la petite voix de la raison.$B$BIl y a aura bien quelqu'un, à la chapelle de l'Espoir de Lumière, qui sera disposé à vous payer grassement pour cet objet.",o="Apportez le Phylactère de Kel’Thuzad à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91208]={o="Trouvez la paladine effrayée au Glas."}
-t[91209]={o="Suivez la route vers l’est à la sortie du Glas pour rejoindre le village de Brill. Présentez-vous à Shari Morpuits afin de poursuivre votre entraînement."}
-t[9121]={d="Dans les profondeurs de Pestebois se trouve l'entrée de la citadelle de l'effroi, Naxxramas. Toutes les tentatives pour y pénétrer ont échoué en raison des balises magiques placées sur le portail runique - jusqu'à présent.$B$BNous avons mis au point un moyen d'entrer grâce à l'occultation arcanique - un vieux sortilège du Kirin Tor avec quelques modifications personnelles. Comme votre dévouement à la cause de l'Aube laisse encore un peu à désirer, $N, le prix en sera élevé. Peut-être préférerez-vous renoncer pour l'instant et revenir lorsque vous serez $grévéré:révérée; ou $gexalté:exaltée; afin de bénéficier d'une remise.",o="L'archimage Angela Dosantos à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est veut 5 Cristaux des arcanes, 2 Cristaux de nexus, 1 Orbe de piété et 60 pièces d'or. Vous devez aussi être <Honoré/Honorée> auprès de l'Aube d'argent."}
-t[9122]={d="Dans les profondeurs de Pestebois se trouve l'entrée de la citadelle de l'effroi, Naxxramas. Toutes les tentatives pour y pénétrer ont échoué en raison des balises magiques placées sur le portail runique - jusqu'à présent.$B$BNous avons mis au point un moyen d'entrer grâce à une sorte d'occultation arcanique permanente, un vieux sortilège du Kirin Tor avec quelques modifications personnelles. Cela étant dit, l'occultation est coûteuse. Mais puisque votre dévouement à la cause de l'Aube est admirable, nous sommes prêts à prendre en charge un partie des dépenses.",o="L'archimage Angela Dosantos à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est veut 2 Cristaux des arcanes, 1 Cristal de nexus et 30 pièces d'or. Vous devez aussi être <Révéré/Révérée> auprès de l'Aube d'argent."}
-t[9123]={d="Dans les profondeurs de Pestebois se trouve l'entrée de la citadelle de l'effroi, Naxxramas. Toutes les tentatives pour y pénétrer ont échoué en raison des balises magiques placées sur le portail runique - jusqu'à présent.$B$BNous avons mis au point un moyen d'entrer grâce à une sorte d'occultation arcanique permanente, un vieux sortilège du Kirin Tor avec quelques modifications personnelles. Cela étant dit, l'occultation est coûteuse. Cependant, votre dévouement à la cause de l'Aube est indéfectible ! Nous prendrons en charge toutes les dépenses.",o="L'archimage Angela Dosantos à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous accordera gratuitement l'Occultation arcanique. Vous devez être <Exalté/Exaltée> auprès de l'Aube d'argent."}
-t[9124]={d="Ça vous dirait de gagner une de ces jolies pièces ?$B$B<Leopold vous montre un insigne de la Croisade.>$B$BJ’ai un petit souci et vous pourriez peut-être m’aider à le résoudre, $N. Je fabrique des armures de traqueur des cryptes pour ceux qui sont assez fous pour s’aventurer dans Naxxramas. Bien qu’ils me fournissent l’essentiel du matériau de base pour réaliser ces armures, je manque continuellement de morceaux de démon des cryptes. Apportez-moi un bon paquet de ces morceaux et je vous les paierai avec un insigne, utilisable auprès des intendants.",o="Le veneur Leopold, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, veut que vous lui apportiez 30 Morceaux de démon des cryptes."}
-t[9126]={d="D’après les indications de don Julio, il faut des fragments d’os pour fabriquer l’armure de la faucheuse d’os. Beaucoup de fragments. Même si ceux qui sont assez cinglés pour s’aventurer dans Naxxramas me fournissent suffisamment de matériau de base pour réaliser l’armure, je n’ai jamais assez de fragments d’os du Fléau.$B$BAlors, qu’est-ce que vous en pensez ? Ça vous dirait de vous salir les mains et de détruire quelques bestioles du Fléau en même temps ? C’est du gagnant-gagnant.",o="Rohan l’assassin, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, veut 30 Fragments d’os."}
-t[9128]={d="Salutations, $gaventurier:aventurière; ! Cherchez-vous du travail ? Je paye mes employés par le moyen d'insignes. Ces insignes peuvent être utilisés auprès de l'Intendant pour acheter des objets de puissance.$B$BIl vous suffit de m'apporter autant de noyaux des éléments que vous pouvez en porter. Le plus sera le mieux !$B$BVous les trouverez sur les élémentaires de formes et de tailles variées qui existent de par le monde.",o="L'archimage Angela Dosantos à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est veut 30 Noyaux des éléments."}
-t[91282]={o="Trouvez la forteresse de Bandarion et présentez-vous devant Breton Samuels."}
-t[91285]={o="Tuez 8 attaquants aileron noir et 8 oracles aileron noir, puis retournez voir Breton Samuels une fois que c’est fait."}
-t[91294]={o="Parlez aux habitants la forteresse de Bandarion."}
-t[913]={d="Le faucon-tonnerre, $N, est une bête féroce. Il est temps pour vous d'en affronter. Vous devez trouver où il rôde, puis m'apporter ses ailes comme preuve de votre chasse fructueuse.$B$BParvenez-y, et l'heure de notre séparation sonnera bientôt.",o="Trouver et tuer un faucon-tonnerre, et rapporter ses ailes à Jorn Skyseer, au Camp Taurajo."}
-t[9131]={d="Avez-vous déjà vu une armure de cuirassier, $c ? Non, bien sûr que non, vous n’êtes encore $gqu’un gamin:qu’une gamine;, un vulgaire moutard. Alors, laissez-moi vous dire une chose : c’est magnifique.$B$BVous vous demandez ce que cela à voir avec vous, hein ? Je vais vous le dire, $gle:la; môme. J’ai besoin de très nombreux morceaux de sombre fer, et je suis prêt à les payer.$B$BIls me serviront à créer des ensembles d’armures de cuirassier pour nos champions. Alors, ramenez-moi des morceaux et passez à la caisse.",o="Korfax, de la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, veut 30 Morceaux de sombre fer."}
-t[91316]={o="Récupérez 12 morceaux de bois solides à Ombreval, dans les clairières de Tirisfal."}
-t[91317]={o="Tuez 8 manœuvres ternis et 6 zélotes ternis, puis récupérez la tête du commandant Rudolph Gelhardt dans les clairières de Tirisfal."}
-t[9136]={d="Je fabrique un type d’armure spéciale, appelée marcherêve, pour les héros courageux qui entrent dans Naxxramas. Ils parviennent à me fournir la plupart des matériaux nécessaires, mais je suis toujours à l’affût de personnes capables de dénicher des palmes sauvages dans la flore de notre monde.$B$BVous penserez peut-être que ce travail est indigne de vous, mais sans ces palmes, il m’est impossible de fabriquer l’armure.$B$BJe suis aussi en mesure de vous rétribuer en vous remettant l’insigne de votre choix, car l’Aube et la Croisade me subventionnent.",o="Rayne de la chapelle de l’Espoir de Lumière dans les Maleterres de l’est veut 30 Palmes sauvages."}
-t[914]={d="Les druides des Cavernes des lamentations, les druides du Croc, sont une aberration. Ils appartenaient à un ordre de druides nobles voulant soigner les Tarides, mais ils tentent maintenant de plier cette terre à leurs fantasmes.$B$BIls ont quatre chefs, et chacun possède une gemme de rêve. Même à présent, leurs visages me hantent ! Vous devez les tuer et m'apporter les gemmes. Ces terres pourront peut-être ainsi connaître à nouveau la paix.$B$BAllez, $N. Vous les trouverez, tapis, au fond des Cavernes des lamentations.",o="Apporter les Gemmes de Cobrahn, d'Anacondra, de Pythas et de Serpentis à Nara Wildmane à Thunder Bluff."}
-t[9141]={d="Vous voulez une commission d'artisan ? Quoi ? Vous vous imaginez que je vais vous donner une de ces commissions si vivement recherchées juste parce que vous vous êtes $gmontré:montrée; ici ? Sûrement pas, feignasse. Des artisans du monde entier cherchent du travail ici sur le front.$B$BSi vous voulez une commission, vous allez devoir me montrer que vous êtes $gprêt:prête; à verser du sang pour la cause. Apportez-moi une marque de valeur et nous reparlerons.$B$BEt pour mettre vos petites mains poisseuses de $gbon à rien:bonne à rien; sur une de ces marques, vous n'avez qu'une chose à faire - commencez le carnage.",o="Le commandant d'ordonnance Metz, à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est, veut une Marque de valeur de l'Aube d'argent."}
-t[9142]={d="Vous savez comment ça se passe, mon petit. Pour une marque de valeur, vous recevez une commission d'artisan."}
-t[91488]={o="Apportez 5 peaux de sabot-de-mousse à Kurll à Valormok, en Azshara."}
-t[91497]={o="Apportez le sceau des gardiens, le sceau des guerriers et le sceau des Forestiers au tome d’invocation sin’dorei."}
-t[915]={d="DE LA GLACE ! Oh, s'il vous plaaaaîîîîîît, je peux avoir de la glace ?! La glace à la fraise est ma glace préférée, et la meilleure glace à la fraise du monde, c'est celle d'Aguilor & Dagharn ! C'est ma glace préférée dans le monde entier !$B$BJ'en ai mangé il y a longtemps aux courses des Salines, mais il paraît qu'ils en vendent en ville ! S'il vous plaît ? S'il vous plaaaaîîîîîît ? Avec une deuxième boule sur le dessus ??!?!",o="Aller chercher de la glace à la fraise pour votre protégé. Le gamin semble préférer la marque de glace Aguilor."}
-t[91500]={o="Détruisez les sceaux des Sin’dorei, puis apportez la tête de la magus Rimtori à Ag’tor Poing-de-Sang en Azshara."}
-t[9153]={d="Les nécropoles volantes du Fléau hantent les territoires de la Horde comme de l’Alliance. Les Terres foudroyées, Berceau-de-l’Hiver, les Steppes ardentes et Tanaris sont sillonnés par les ombres de ces forteresses aériennes.$B$BSeuls nos efforts coordonnés nous permettront de les repousser.$B$BLes nécropoles sont soutenues par des cercles magiques à proximité et dans chaque cercle, grouille une multitude de créatures mortes-vivantes. Nous avons découvert que nous pouvons détruire leurs défenses en abattant les hordes de créatures décérébrées qui entourent ces cercles.",o="Surveillez votre carte pour trouver une région subissant une attaque du Fléau. Allez-y et endommagez une nécropole en exterminant les créatures du Fléau aux alentours. Rapportez ensuite 10 de leurs Runes nécrotiques au commandant Thomas Helleran, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91531]={o="Apportez la tête du magus Rimtori à Belgrom Cogneroche à Orgrimmar."}
-t[91538]={o="Rapportez le tome d’invocation sin’dorei à Jediga, à Valormok."}
-t[9154]={d="Le Fléau est revenu, et ses serviteurs sont plus nombreux que jamais. L’Aube d’argent recrute tous les hommes et femmes ayant l’envie et les moyens de défendre nos contrées.$B$BSi vous souhaitez partager notre cause, apportez ce document au gardien des registres, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.",o="Apportez l’Annonce de l’appel aux armes au gardien des registres, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91547]={o="Apportez le tome d’invocation sin’dorei à Zevrost, à Orgrimmar."}
-t[91548]={o="Utilisez le tome d’invocation sin’dorei pour invoquer Vek’zol à l’autel des tempêtes dans les terres Foudroyées. Apportez le cœur de Vek’zol à Zevrost, à Orgrimmar."}
-t[91564]={o="Apportez 2 caisses en mithril et 1 $ltrousse:trousses; de réparation mécanique à Hnaz Bourdeflame."}
-t[91568]={o="Déterrez 10 fragments de trésors de Bien-nés à l’aide de la Pelle à trésor 3000. Apportez-les ensuite à Izvi Buldor, à Valormok."}
-t[91569]={o="Apportez une baguette de siphonnage de mana à Izvi Buldor à Valormok."}
-t[916]={d="Je suis venu à Sombrevallon pour observer les araignées Tissebois qui vivent dans la grotte de Sombrefil. Elles sont cousines d'une variété bien plus petite. Je pense que l'arbre-monde a eu un profond effet sur elles, et j'aimerais des spécimens à étudier pour confirmer cette hypothèse.$b$bD'abord, j'aimerais un peu de leur venin. Prélevez des glandes à venin de Tissebois sur les araignées à l'intérieur et autour de la grotte de Sombrefil, au nord. Je pourrai alors étudier les similitudes avec le venin de leurs cousines plus petites.",o="Apporter 10 Glandes à venin Tissebois à Gilshalan Windwalker, à Aldrassil."}
-t[91607]={o="Trouvez quelqu’un capable d’estimer la valeur du cristal colossal."}
-t[91608]={o="Collectez 5 bouteilles de miel sauvage dans des nids de guêpes à l’aide du pistolet à plombs de Kurll."}
-t[91610]={o="Pêchez 10 calmars hivernaux pour Kurll à Valormok."}
-t[91611]={o="Apportez un steak de requin mammouth à Kurll à Valormok."}
-t[9165]={d="Sans l’aide des aventuriers, ma caravane y serait restée, et moi avec ! Des créatures du Fléau surgissaient de toutes parts pour essayer de nous empêcher d’arriver jusqu’ici.$B$B<Le garde Didier s'éponge le front.>$B$BMaintenant il faut qu’on attende ici le grand maréchal Chambers. Il signera votre sauf-conduit à rapporter au commandant d’ordonnance Metz à la chapelle de l’Espoir de Lumière.$B$BAu fait $N, surveillez vos propos en présence de Chambers. C’est le genre d’officier qui vous arrache la tête pour mieux vous souffler dans les bronches, sauf qu’avec lui c’est pas une image...",o="Apportez le Sauf-conduit signé au commandant d'ordonnance Metz à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[91685]={o="Utilisez la baguette de siphonnage de mana sur la faille de ligne tellurique du lac Mennar. Ensuite, retournez voir Izvi Buldor avec la larme de Mennar."}
-t[91688]={o="Rendez-vous au sommet d’Éternité et parlez du village de survivants aux druides."}
-t[91696]={o="Escortez la matriarche peau-d’écorce hors de la tanière des Mort-bois et retournez au terrier des Peau-d’écorce."}
-t[91697]={o="Trouvez et parlez à l’ancienne Patte-de-brume et l’ancien Parlepin dans le terrier des Peau-d’écorce"}
-t[91698]={o="Récupérez une clé mort-bois sur un gardien mort-bois et retournez à la cage des Peau-d’écorce."}
-t[917]={d="À présent que j'ai le venin de ces araignées, j'aimerais étudier des spécimens vivants. Malheureusement, capturer une araignée géante est plus que je ne peux vous demander, jeune $c. Et je ne pourrais pas moi non plus maîtriser une araignée géante.$b$bSi vous pouvez trouver un œuf non encore éclos, alors il sera plus facile de posséder des spécimens, et je peux organiser les choses pour les enfermer avant que les araignées ne sortent.$b$bIl doit y avoir un nid, au plus profond de la grotte de Sombrefil. S'il vous plaît, partez chercher un œuf dans ce nid et rapportez-le-moi.",o="Apporter un Œuf d'araignée Tissebois à Gilshalan à Aldrassil."}
-t[91723]={o="Tuez 8 géomanciens kobolds à la mine Veine-de-jaspe, puis retournez voir Hamish Bergwort à la tour d’Azora."}
-t[91724]={o="Tuez 8 sorciers-voleurs défias au lac du Cairn, puis retournez voir Hamish Bergwort à la tour d’Azora."}
-t[91725]={o="Récupérez 5 fournitures d’enchantement volées dans les camps gnolls autour du lac du Cairn, puis allez voir Blixie Fitznicte près de la tour d’Azora."}
-t[91732]={o="Collectez 4 outils de minage dans la mine Veine-de-jaspe, puis retournez voir Hagar Lowe au camp de bûcherons du val d’Est."}
-t[91733]={o="Collectez la hache détrempée, la scie détrempée et la boîte à outils détrempée échouées en aval du camp de bûcherons du val d’Est, puis retournez voir Ormin Pelford."}
-t[91734]={o="Parlez à Jediga en Azshara."}
-t[91735]={o="Parlez à Jediga en Azshara."}
-t[91737]={o="Parlez à Jediga en Azshara."}
-t[91740]={o="Apportez la tête de Coassie à Merell Ross à la tour de la Crête."}
-t[91741]={o="Rapportez le livre au frère Paxton."}
-t[91743]={o="Récupérez 8 livres dérobés sur des Kobolds de la vallée de Comté-du-Nord et rapportez-les au frère Paxton."}
-t[91745]={o="Allez voir Kelsey Fond devant la mine de la Crête aux échos, dans la vallée de Comté-du-Nord."}
-t[91746]={o="Apportez la tête d’Ormepatte à Helene Tannepeau non loin de Comté-de-l’Or."}
-t[91751]={o="Dépecez des loups dans la forêt d’Elwynn jusqu’à obtenir 7 peaux de loups rugueuses et apportez-les à Helene Tannepeau non loin de Comté-de-l’Or."}
-t[91752]={o="Récupérez un sac de livres « d’images » auprès du trouve-qui-brille Narf et rapportez-le au maréchal McBride, devant l’abbaye de Comté-du-Nord."}
-t[91753]={o="Kitta Ventefeu de la tour d’Azora vous demande de récupérer 3 résidus lumineux. Vous pourrez obtenir des résidus lumineux en désenchantant les effigies en cire rudimentaires abandonnées par les géomanciens kobolds."}
-t[91754]={o="Récupérez 6 échantillons de sol non corrompu autour des contreforts du mont Hyjal."}
-t[91755]={o="Récupérez 12 feuilles verdoyantes sur des massifs corrompus dans les contreforts du mont Hyjal."}
-t[91758]={o="Allez voir Tordrin Tigelame près de l’écurie derrière l’abbaye de Comté-du-Nord."}
-t[91770]={o="Appliquez le cataplasme sur Fraxinus."}
-t[91772]={o="Suivez les traces des Kobolds avec le kit de pistage et allez avertir le maréchal Dughan, à Comté-de-l’Or."}
-t[91775]={o="Trouvez 6 livres perdus et « Les Joyeux Élémentaires », et rapportez-les au maréchal Dughan."}
-t[91777]={o="Récupérez « La Géomancie pour les jeunes sorciers curieux » et « Petit manuel des arcanes : La Magie en toute simplicité », puis rapportez-les au frère Paxton, à l’abbaye de Comté-du-Nord."}
-t[9178]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande FG-091 :$B$B120 cailloux denses.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 120 Cailloux denses et la Commission d’artisan - Cailloux denses au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9179]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande FG-428 :$B$B3 pansières impériales.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 3 Pansières impériales et la Commission d’artisan - Pansières impériales au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91794]={o="Récupérez 1 drapeau de la Horde et 3 morceaux de blason de la Horde pour Kal’tinzan à Sylvancienne."}
-t[918]={d="Les sylvains de Teldrassil sont des élémentaires de la Nature. D'une certaine manière, ils reflètent l'ordre naturel des plantes et des animaux sur notre Grand Arbre.$b$bAussi est-ce inquiétant de voir les sylvains devenir furieux.$b$bJe pense que cela a quelque chose à voir avec la terre. J'ai travaillé à différentes méthodes pour alimenter les plantes et aimerais les essayer sur des graines de sylvains. S'il vous plaît, pouvez-vous collecter des graines de sylvain autour du lac Al'Ameth et me les apporter ?",o="Apporter 8 Graines de sylvain à Denalan au lac Al'Ameth."}
-t[9181]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande FG-697 :$B$B3 marteaux volcaniques.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 3 Marteaux volcaniques et la Commission d’artisan - Marteaux volcaniques au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9182]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande FG-6020 :$B$B3 grandes haches en thorium.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 3 Grandes haches en thorium et la Commission d’artisan - Grandes haches en thorium au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9183]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande FG-80 :$B$B3 diadèmes radieux.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 3 Diadèmes radieux et la Commission d’artisan - Diadèmes radieux au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9184]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande TC-971 :$B$B10 bandeaux corrompus en cuir.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 10 Bandeaux corrompus en cuir et la Commission d’artisan - Bandeaux corrompus en cuir au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9185]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande TC-448 :$B$B25 renforts d'armure robustes.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 25 Renforts d'armure robustes et la Commission d’artisan - Renforts d'armure robustes au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91858]={o="Rendez-vous au Sépulcre dans la forêt des Pins-Argentés et parlez à Trevan Rol des voyageurs disparus du Cercle terrestre."}
-t[91859]={o="Parlez au nécrogarde Baldren à propos des mystérieux voyageurs du Cercle terrestre récemment passés au Sépulcre."}
-t[9186]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande TC-736 :$B$B9 ceintures corrompues en cuir.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 9 Ceintures corrompues en cuir et la Commission d’artisan - Ceintures corrompues en cuir au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91860]={o="Fouillez l’île de Fenris à l’est pour apprendre le sort des voyageurs du Cercle terrestre."}
-t[91861]={o="Inspectez le donjon de Fenris, au nord, et tentez de localiser le membre disparu du groupe du Cercle terrestre."}
-t[91862]={o="Récupérez la clé de l’île de Fenris sur des Gnolls poil-putride et utilisez-la pour libérer Lumina Chantelevent."}
-t[9187]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande TC-8485 :$B$B4 pantalons runiques en cuir.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 4 Pantalons runiques en cuir et la Commission d’artisan - Pantalons runiques en cuir au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91877]={o="Retrouvez Maerion Thaelemaches quelque part au mont Hyjal."}
-t[9188]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande CT-95 :$B$B6 pantalons en étoffe lumineuse.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 6 Pantalons en étoffe lumineuse et la Commission d’artisan - Pantalons en étoffe lumineuse au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91881]={o="Rencontrez Sefira Semperéclat à l’avant-poste."}
-t[91882]={o="Fouillez le mont Hyjal à la recherche de vestiges de la Grande Alliance."}
-t[91883]={o="Tuez Zarrat Aile-de-ver et rendez sa lance à Omnuron."}
-t[919]={d="De petits sylvains poussent près des eaux du lac Al'Ameth. J'ai bien peur que nous ne puissions plus rien faire pour ces jeunes sujets. Nous devons les arracher avant qu'ils ne grandissent trop et causent des problèmes.$B$BLorsque vous serez près du lac, arrachez les pousses de sylvains que vous verrez. Aidez-nous à garder une terre propre !",o="Apporter 12 Pousses de sylvain à Denalan au lac Al'Ameth."}
-t[9190]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande CT-635 :$B$B8 bottes en étoffe runique.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 8 Bottes en étoffe runique et la Commission d’artisan - Bottes en étoffe runique au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9191]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande CT-9999 :$B$B8 sacs en étoffe runique.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 8 Sacs en étoffe runique et la Commission d’artisan - Sacs en étoffe runique au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91920]={o="Récupérez 3 yeux de Murlocs et apportez-les à l’apothicaire Renferrel au Sépulcre."}
-t[91921]={o="Apporter la potion de Quinn à Quinn Yorick au lopin d’Ivar, au nord du Sépulcre."}
-t[91923]={o="Trouvez Celastrus l’Amer et détruisez-le, puis retournez voir Thylaen avec sa fronde brisée."}
-t[9194]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande CT-7229 :$B$B8 robes en étoffe runique.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 8 Robes en étoffe runique et la Commission d’artisan - Robes en étoffe runique au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9195]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande IN-11 :$B$B20 charges de sapeur gobelin.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 20 Charges de sapeur gobelin et la Commission d’artisan - Charges de sapeur gobelin au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[91952]={o="Trouvez l’ermite Ketharas au mont Hyjal."}
-t[9196]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande IN-7 :$B$B20 grenades en thorium.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 20 Grenades en thorium et la Commission d’artisan - Grenades en thorium au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9197]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande IN-0 :$B$B4 coqs de combat gnome.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 4 Coqs de combat gnome et la Commission d’artisan - Coqs de combat gnome au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9198]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande IN-558 :$B$B14 tubes en thorium.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 14 Tubes en thorium et la Commission d’artisan - Tubes en thorium au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92]={d="Rien ne me ferait plus plaisir que de vous faire du goulash des Carmines. Mais il y a un petit problème. Lors la dernière attaque des orcs, j'ai dû nourrir la totalité des troupes de Stormwind. Mon garde-manger est complètement vide. Mais si vous me ramenez les ingrédients, je me ferai un plaisir de vous en préparer.$b$bIl me faut seulement 5 morceaux de Viande de condor coriace, 5 Groins de grands Broche-tripes et 5 portions de Chair croustillante d'araignée.",o="Le chef Breanna de Comté-du-Lac veut 5 morceaux de Viande de condor coriace, 5 Groins de grands Broche-tripes et 5 portions de Chair croustillante d'araignée."}
-t[920]={d="$n, n'est-ce pas ? J'ai entendu dire que Tenaron vous cherchait. Vous le trouverez à l'endroit le plus haut d'Aldrassil.$b$bIl se peut que nous vivions longtemps encore, mais ce serait mieux de ne pas le faire attendre trop longtemps.",o="Parler à Tenaron Stormgrip au sommet d'Aldrassil à Sombrevallon."}
-t[9200]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande AL-473 :$B$B10 potions de mana majeure.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 10 Potions de mana majeure et la Commission d’artisan - Potions de mana majeures au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92008]={o="Récupérez la commande de pièces détachées de Kaylaena Murmeprintemps auprès de Numi, à Long-Guet."}
-t[92009]={o="Transportez délicatement la caisse de pièces et de babioles jusqu’à Kaylaena Murmeprintemps au mont Hyjal."}
-t[9201]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande AL-1420 :$B$B15 potions de protection contre les Arcanes supérieure.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 15 Potions de protection contre les Arcanes supérieure et la Commission d’artisan - Potions de protection contre les Arcanes supérieures au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92011]={o="Fouillez les restes de la base de la Horde et récupérez 5 câbles effilochés, 5 morceaux de ferraille et 5 excréments calcifiés pour Kaylaena."}
-t[92014]={o="Rapportez 9 queues de renards feuillerousses à Johun « Uppercut » Dillas sur Hyjal."}
-t[92015]={o="Chassez les mouffettes autour de l’équipement de Johun sans les tuer."}
-t[92016]={o="Entrez dans le Puits d’éternité et examinez les racines de Nordrassil."}
-t[92017]={o="Obtenez 5 grandes plumes d’hippogriffe et 3 poils de chimère huileux pour Marn."}
-t[9202]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande AL-169110 :$B$B20 potions de soins majeure.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 20 Potions de soins majeure et la Commission d’artisan - Potions de soins majeures au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92020]={o="Apportez Le Grand Livre des gros lézards d’Hol’anyee à un druide au sommet du mont Hyjal."}
-t[9203]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande AL-90 :$B$B1 flacon de pétrification.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 1 Flacon de pétrification et la Commission d’artisan - Flacon de pétrification au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9204]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande PC-5 :$B$B40 anguilles pierre-écaille.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 40 Anguilles pierre-écaille et la Commission d’artisan - Anguilles pierre-écaille au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9205]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande PC-12 :$B$B30 poissons cuirassés.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 30 Poissons cuirassés et la Commission d’artisan - Poissons cuirassés au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[9206]={d="Le porteur de la présente commission est en droit de recevoir comme payement l’insigne de son choix à la livraison des articles ci-dessous.$B$BBon de commande PC-9 :$B$B30 anguilles électriques.$B$BToute commission honorée doit être livrée au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est.$B$BLe présent contrat est nul et non avenu s’il est modifié ou endommagé.$B$B-Commandant d’ordonnance Metz, Aube d’argent",o="Livrer 30 Anguilles électriques et la Commission d’artisan - Anguilles électriques au maître-fourrier Stonebruiser, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92064]={o="Cassez la branche pour libérer Fenwick Changeressort."}
-t[92065]={o="Apportez la tête de Varrox Mornesabot au portier Hurlerage à Ursolan."}
-t[92066]={o="Trouvez le totem d’Ursoc et le totem d’Ursol dans le repaire des Noiregueules, puis retournez voir le gardien du savoir Nok à Ursolan."}
-t[92069]={o="Apportez les griffes du Grand ours et les défenses de l’Indompté à Ogtinc en Azshara."}
-t[92070]={o="Trouvez le propriétaire du collier de charmes ornés de plumes."}
-t[9208]={d="Avec les bons ingrédients, Zanza peut créer beaucoup de vieux enchantements trolls ! Vous connaissez la Garde sauvage ? Non, bien sûr que non. Votre cerveau est tout enfumé par la magie mineure des elfes.$B$BApportez-moi un arcanum de facture elfique que je puisse détruire cette aberration. Faites ça et vous aurez la Garde sauvage.",o="Zanza le Sans-Repos, de Zul'Gurub, veut un Arcanum de protection."}
-t[9209]={d="Avec les bons ingrédients, Zanza peut créer beaucoup de vieux enchantements trolls ! Vous connaissez la Garde sauvage ? Non, bien sûr que non. Votre cerveau est tout enfumé par la magie mineure des elfes.$B$BApportez-moi un arcanum de facture elfique que je puisse détruire cette aberration. Faites ça et vous aurez la Garde sauvage.",o="Zanza le Sans-Repos, de Zul'Gurub, veut un Arcanum de rapidité."}
-t[921]={d="Il est temps pour vous de partir en quête de votre destinée, $n. Mais avant que vous ne soyez $gprêt:prête; à vous aventurer au-delà de nos forêts enchantées, il y a beaucoup à apprendre de notre histoire récente.$b$bNotre peuple a beaucoup changé depuis la Bataille du mont Hyjal. Nordrassil n'est plus que l'ombre pâle de ce qu'il était autrefois... Son pouvoir avait battu Archimonde et repoussé la Légion ardente...$b$bIl y a une tâche que vous devez accomplir. Partez pour le Puits de lune au nord d'Aldrassil et apportez-moi une fiole de son eau.",o="Remplir la Fiole de cristal et la rapporter à Tenaron Stormgrip au sommet d'Aldrassil."}
-t[9210]={d="Avec les bons ingrédients, Zanza peut créer beaucoup de vieux enchantements trolls ! Vous connaissez la Garde sauvage ? Non, bien sûr que non. Votre cerveau est tout enfumé par la magie mineure des elfes.$B$BApportez-moi un arcanum de facture elfique que je puisse détruire cette aberration. Faites ça et vous aurez la Garde sauvage.",o="Zanza le Sans-Repos, de Zul'Gurub, veut un Arcanum de focalisation."}
-t[92100]={o="Trouvez le fourreau du vétéran de la Troisième guerre près de Sylvancienne."}
-t[92101]={o="Trouvez les marques laissées par le vétéran de la Troisième guerre au pied de la Grande élévation."}
-t[92102]={o="Utilisez le fourreau brodé pour retrouver le vétéran de la Troisième guerre au mont Hyjal, près du canon brisé du Repos du deuil."}
-t[92109]={o="Apportez 5 fioles vides, 5 brins de feuillargent et 5 pacifiques à la jeune alchimiste en herbe devant la grange de Ruisselune dans la marche de l’Ouest."}
-t[9211]={d="Ah, la Garde-glace. C’est une fine couche de magie protectrice qui recouvre certaines pièces d’équipement. Ceux qui se battent contre les créatures de glace ou de givre gagnent une protection améliorée contre leurs attaques en utilisant la Garde-glace.$B$BComme pour chaque chose que fabrique la Voix du courroux, il y a un prix à payer... Un prix qui ne baissera pas, même si vous passez la journée à geindre ! Alors, ça vous intéresse ?",o="Mataus la Voix du courroux, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, veut 10 Insignes de la Croisade et 30 pièces d’or."}
-t[92110]={o="Collectez 3 yeux de Murloc pour la jeune alchimiste en herbe devant la grange de Ruisselune dans la marche de l’Ouest."}
-t[92111]={o="Entrez dans le terrier des Peau-d’écorce et trouvez la Furbolg qu’ils nomment Osi."}
-t[92124]={o="Allez voir Daniel, l’assistant du frère Paxton à la bibliothèque."}
-t[9213]={d="Une idée de génie ! Suivant le même principe que la Garde-glace, l’Ombregarde se présente comme une fine couche de magie protectrice qui recouvre certaines pièces d’équipement. Et comme la Garde-glace, elle va vous coûter un gros paquet de fric.$B$B<Mataus tend la main et se frotte les doigts.>$B$BÇa vous intéresse ?",o="Mataus la Voix du courroux, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, veut 10 Insignes de la Croisade et 30 pièces d’or."}
-t[92147]={o="Tuez 18 harpies ailes-de-ver sur le mont Hyjal et rapportez leurs plumes à Phoebe Hauteplume."}
-t[92169]={o="Utilisez le bâton de la montagne sur 10 membres du Pacte noirépine au sommet d’Éternité afin de lever leurs protections, puis éliminez-les."}
-t[92171]={o="Rendez-vous au sanctuaire d’Aviana au mont Hyjal et cherchez le seigneur du ciel Omnuron pour lui demander de l’aide."}
-t[92189]={o="Apportez 2 pierres à aiguiser denses et 2 silex à aiguiser denses à Trigg Main-de-fer, à Sylvancienne, sur le mont Hyjal."}
-t[922]={d="$N, pouvez-vous apporter l'une des graines que vous avez trouvées à mon ami, Rellian Greenspyre ? Il est druide à Darnassus, et la dernière fois que nous avons parlé il m'a révélé son intérêt concernant mes travaux sur les sylvains. Il avait quelques idées de son côté et il appréciera d'avoir une graine comme spécimen à étudier.$B$BMerci, $N. Vous m'avez été d'un grand secours. J'espère qu'un jour, vous verrez les fruits de mon labeur.$B$BRellian parcourt souvent les chemins de l'Enclave cénarienne à Darnassus.",o="Apporter une Graine de sylvain à Rellian Greenspyre à Darnassus."}
-t[9221]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets puissants ?$B$BIl faut que je vous prévienne : si vous faites un achat alors que votre niveau de réputation auprès de l'Aube est Amical, vous paierez un gros supplément. Je vous conseille d'améliorer votre réputation auprès de l'Aube avant d'aller plus avant dans vos projets.",o="En échange de 30 Insignes de l'Aube et 30 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9222]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets d'une grande puissance ?$B$BIl faut que je vous prévienne : si vous faites un achat alors que votre niveau de réputation auprès de l'Aube est Amical, vous paierez un très gros supplément. Je vous conseille d'améliorer votre réputation auprès de l'Aube avant d'aller plus avant dans vos projets.",o="En échange de 110 Insignes de l'Aube et 110 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9223]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets puissants ?$B$BIl faut que je vous prévienne : si vous faites un achat alors que votre niveau de réputation auprès de l'Aube est Honoré, vous paierez un supplément que je qualifierais de prohibitif. Je vous conseille d'améliorer votre réputation auprès de l'Aube avant d'aller plus avant dans vos projets.",o="En échange de 20 Insignes de l'Aube et 20 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9224]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets d'une grande puissance ?$B$BIl faut que je vous prévienne : si vous faites un achat alors que votre niveau de réputation auprès de l'Aube est Honoré, vous paierez un très gros supplément. Je vous conseille d'améliorer votre réputation auprès de l'Aube avant d'aller plus avant dans vos projets.",o="En échange de 75 Insignes de l'Aube et 75 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9225]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets d'une grande puissance ?$B$BIl faut que je vous prévienne : les articles épiques achetés lorsqu'on est révéré auprès de l'Aube sont encore très chers. Je vous conseille d'améliorer votre réputation auprès de l'Aube avant d'aller plus avant dans vos projets.",o="En échange de 45 Insignes de l'Aube et 45 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9226]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets puissants ?$B$BLes objets proposés à ceux qui sont révérés auprès de l'Aube ont un prix tout à fait raisonnable. Je vous encourage à faire un achat !",o="En échange de 7 Insignes de l'Aube et 7 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9227]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets puissants ?$B$BVous bénéficiez d'une remise sur les objets proposés à ceux qui sont exaltés auprès de l'Aube. Je vous encourage à faire un achat !",o="En échange de 6 Insignes de l'Aube et 6 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9228]={d="Salutations, $gami:amie;. Avez-vous des insignes de l'Aube ou de la Croisade que vous aimeriez échanger contre des objets d'une grande puissance ?$B$BCeux qui sont exaltés auprès de l'Aube bénéficient de nos meilleures offres ! Je vous encourage à faire un achat.",o="En échange de 27 Insignes de l'Aube et 27 Insignes de la Croisade, vous pouvez choisir un objet du trésor de guerre de l'Aube d'argent."}
-t[9229]={d="Ramaladni était un guerrier de la Confrérie, et un élève du généralissime Mograine avant même la création de l’Aube ! Quand il a appris la nouvelle de la mort de Mograine, il a été submergé par la colère et la haine.$B$BComprenez-moi bien, $N, quand on laisse la rage et la vengeance prendre les rênes, on cesse d’être un être humain. On devient la personnification des émotions qui nous contrôlent. Et c’est ainsi que Ramaladni, esprit du châtiment, est entré dans Naxxramas pour satisfaire sa vengeance... et n’est jamais revenu.$B$BAllez dans Naxxramas et découvrez ce qui est arrivé à Ramaldani.",o="Entrez dans Naxxramas et découvrez le Destin de Ramaladni."}
-t[923]={d="Une maladie décime les sylvains. Nous essayons d'en trouver la cause, mais tant que nous n’y parvenons pas nous devons arracher les sylvains contaminés, pour la sécurité de Teldrassil. Ceux qui poussent près du lac d'Aigue-vive, au nord de Teldrassil, sont les plus atteints. Nous devons les arracher !$b$bDétruisez les sylvains que vous trouvez, et prélevez la Tumeur moussue qui se développe sur eux. Apportez-moi les tumeurs afin qu'elles soient brûlées.",o="Apporter 5 Tumeurs moussues à Rellian Greenspyre à Darnassus."}
-t[9230]={d="Réparer cet anneau pourrait bien être un vrai défi, $N. Il a été fabriqué à partir des runes que l’on trouve sur les bâtiments du Fléau, comme Naxxramas. D’autres objets sont nécessaires, mais votre premier souci doit être de récupérer ces runes de givre. Si vous me fournissez ce dont j’ai besoin, cet anneau retrouvera sa gloire première.",o="Korfax, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’Est, veut que vous lui rameniez 1 Rune de givre, 1 Saphir bleu et 1 Barre d’arcanite."}
-t[92317]={o="Obtenez une goutte de vie volée sur des créatures du Fléau dans les ruines du mont Hyjal, puis retournez voir Ketharas."}
-t[9232]={d="Vous vous imaginez être $gun héros:une héroïne; de l’Aube, pas vrai ? J’ai vu nos plus grands soldats submergés par la racaille de Kel’Thuzad ! Après ça, combien pensez-vous que je vais parier sur $gun ahuri fraîchement débarqué:une ahurie fraîchement débarquée; ?$B$B<Wilheim soupire.>$B$BM’enfin, c’est pas comme si j’avais le choix. Y’a personne d’autre, alors autant vous aider.$B$BOmarion m’a laissé avec un seul patron. C’est tout ce que j’ai à mon répertoire... Je peux faire quelques variations sur ce thème de pantalon, il faudra juste que vous me trouviez les matériaux.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 2 Runes de givre, 2 Essences d'eau, 2 Saphirs bleus et 30 pièces d’or."}
-t[92328]={o="Tournez les deux engrenages et connectez les deux terminaux de batterie de chaque côté du lanceur de glaives de Kaylaena."}
-t[92329]={o="Allez à la crête au sud de l’atelier de Kaylaena et trouvez un moyen bruyant d’attirer Ghansurok la chimère pour l’attaquer."}
-t[9233]={d="Wilhelm,$B$BSi vous lisez ceci, c’est que je suis enfin mort. Je tiens à ce que vous sachiez que mes dernières pensées ont été pour vous et pour votre complète incompétence en matière d’artisanat. Malheureusement, $gle porteur:la porteuse; de ce recueil est encore pire que vous dans ce domaine.$B$BCe livre contient le reste de mes recettes. Fabriquez ce $gqu’il:qu’elle; vous demandera. Je suis certain que vous allez lui faire payer une fortune parce qu’au fond de vous, vous n’êtes qu’un misérable.$B$BAvec tout mon mépris,$B$BOmarion",o="Remettre le Recueil d’Omarion à l’artisan Wilhelm à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92335]={o="Allez chercher une pincée de cendres d’Azgalor dans les ruines de Dae’gun, au mont Hyjal."}
-t[9234]={d="Grâce à vous et Omarion (qu’il repose en paix), je suis maintenant capable de forger des gantelets plaie-de-glace. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 5 Runes de givre, 12 barres de thorium, 2 barres d'arcanite, 2 Essences d'eau et 200 pièces d’or."}
-t[92343]={o="Récoltez 10 coiffes racinaires de Nordrassil dans le repaire des Noiregueules pour Nara Crin-Sauvage aux Pitons-du-Tonnerre."}
-t[92344]={o="Récoltez 10 coiffes racinaires de Nordrassil dans le repaire des Noiregueules pour Mathrengyl Pasdelours à Darnassus."}
-t[92345]={o="Parlez à Mathrengyl Pasdelours à l’enclave Cénarienne, à Darnassus."}
-t[92346]={o="Parlez à Nara Crin-Sauvage à la cime des Anciens, aux Pitons-du-Tonnerre."}
-t[9235]={d="Grâce à vous et Omarion (qu’il repose en paix), je suis maintenant capable de forger des brassards plaie-de-glace. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 4 Runes de givre, 12 barres de thorium, 2 barres d'arcanite, 2 Essences d'eau et 200 pièces d’or."}
-t[9236]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de forger la cuirasse plaie-de-glace. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 8 Runes de givre, 16 barres de thorium, 2 barres d'arcanite, 4 Essences d'eau et 300 pièces d’or. Vous devez aussi être <Exalté/Exaltée> par l’Aube d’argent."}
-t[9237]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de coudre une cape glaciaire. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 5 Runes de givre, 4 Rouleaux d’étoffe runique, 2 Essences d’eau, 4 Soies d’araignée toilacier et 200 pièces d’or. Vous devez aussi être <Exalté/Exaltée> par l’Aube d’argent."}
-t[9238]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de coudre des poignets glaciaires. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 4 Runes de givre, 2 Rouleaux d’étoffe runique, 2 Essences d’eau, 2 Soies d’araignée toilacier et 200 pièces d’or."}
-t[9239]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de coudre des gants glaciaires. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 5 Runes de givre, 4 Rouleaux d’étoffe runique, 4 Essences d’eau, 2 Soies d’araignée toilacier et 200 pièces d’or."}
-t[924]={d="La Graine démoniaque est un outil puissant au service de la Légion ardente. Elle repose dans une caverne du pic de Brume-funeste, au-dessus d'un diabolique autel de feu.$b$bJ'ai préparé des Pierres de puissance qui, lorsqu'elles seront placées près de la graine, couperont sa connexion avec la Légion.$b$bPrenez une pierre sur la table et portez-la à l'autel de feu au sommet du pic de Brume-funeste. Voyagez à l'ouest, puis au nord lorsque la route se divise. Le pic sera sur votre gauche. L'escalade la plus sûre s'effectue par la face nord.$b$bEt faites vite, le pouvoir de la pierre faiblit avec le temps.",o="Prendre une Pierre de puissance imparfaite. L'apporter à l'autel de feu avant que le pouvoir de la pierre n'expire, puis revenir à Ak'Zeloth."}
-t[9240]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de coudre un gilet glaciaire. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 8 Runes de givre, 8 Rouleaux d’étoffe runique, 6 Essences d’eau, 4 Soies d’araignée toilacier et 300 pièces d’or. Vous devez aussi être <Exalté/Exaltée> par l’Aube d’argent."}
-t[92401]={o="Enquêtez sur la disparition d’Edward Tissecœur dans les ruines de Lordaeron."}
-t[9241]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner des brassards polaires. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 4 Runes de givre, 12 Cuirs enchantés, 3 Essences d'eau, 3 Peaux robustes traitées et 200 pièces d’or."}
-t[92415]={o="Apportez la lettre tachée de sang à la directrice de l’orphelinat Rossignol, à Hurlevent."}
-t[9242]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner des gants polaires. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 5 Runes de givre, 12 Cuirs enchantés, 3 Essences d'eau, 3 Peaux robustes traitées et 200 pièces d’or."}
-t[92421]={o="Récupérez 25 membres intacts dans les ruines de Lordaeron pour Morbin Plaie-lumineuse, à Fossoyeuse."}
-t[92422]={o="Tuez Rath’mael, dans les ruines de Lordaeron, pour le nécrogarde Kristof, à Brill."}
-t[9243]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner des jambières polaires. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 8 Runes de givre, 16 Cuirs enchantés, 5 Essences d'eau, 5 Peaux robustes traitées et 300 pièces d’or. Vous devez aussi être <Exalté/Exaltée> par l’Aube d’argent."}
-t[92432]={o="Allez voir l’image de l’archimage Modera près de la cité de Dalaran."}
-t[92433]={o="Apportez 6 mini-burgers de cerf savoureux à Hnaz Bourdeflame, à Sylvancienne."}
-t[92434]={o="Trouvez un moyen d’entrer dans Dalaran sur les rives du lac Lordamere."}
-t[9244]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner des brassards glacécaille. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 4 Runes de givre, 16 Ecailles de scorpide épaisses, 5 Essences d'eau, 3 Peaux robustes traitées et 200 pièces d’or."}
-t[92446]={o="Apportez la carcasse de lapin dans les bois au sud, attirez Gratte-tête, éliminez-le et rapportez ses griffes à Zet’gan."}
-t[92449]={o="Éliminez 3 soldats oubliés et 12 voraces écorcheurs."}
-t[9245]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner des gantelets glacécaille. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 5 Runes de givre, 16 Ecailles de scorpide épaisses, 5 Essences d'eau, 3 Peaux robustes traitées et 200 pièces d’or."}
-t[92456]={o="Récupérez une floraison gangrimprégnée de la cité de Dalaran pour Shylamiir à Hurlevent."}
-t[92457]={o="Éliminez 8 vestiges en chasse, 8 vestiges saturés et 8 échos de mana dans Dalaran pour l’archimage Modera, qui se tient devant la cité."}
-t[92458]={o="Collectez le granule arcanique pour l’image de l’archimage Modera, près de la cité de Dalaran."}
-t[92459]={o="Parlez à l’archimage Célindra, dans la cité de Dalaran."}
-t[9246]={d="Grâce à vous et Omarion (qu'il repose en paix), je suis maintenant capable de confectionner une cuirasse glacécaille. Vous n'avez plus qu'à m'apporter les matériaux... et à me verser une modeste rétribution.",o="L’artisan Wilhelm de la chapelle de l’Espoir de Lumière, dans les Maleterres de l’Est, veut 8 Runes de givre, 24 Ecailles de scorpide épaisses, 7 Essences d'eau, 5 Peaux robustes traitées et 300 pièces d’or. Vous devez aussi être <Exalté/Exaltée> par l’Aube d’argent."}
-t[92460]={o="Parlez à Rorian le Cherchejour dans le bosquet de Thendal."}
-t[92461]={o="Éliminez 8 jeunes vuldrènes dans le bosquet de Thendal."}
-t[92462]={o="Éliminez 8 mouches-cirrus agaçantes dans le bosquet de Thendal."}
-t[92463]={o="Détruisez la reine mouche-cirrus dans le bosquet de Thendal."}
-t[92464]={o="Parlez à Yala Veillevent dans le bosquet de Thendal."}
-t[92465]={o="Tuez 6 vents tourbillonnants et 7 convertis al’aketh dans le bosquet de Thendal."}
-t[92466]={o="Apportez une chevalière d’Akir au sculpte-vent Boro."}
-t[92467]={o="Trouvez la cime des esprits et buvez le sapta de terre."}
-t[92468]={o="Apportez le quartz brut au sculpte-vent Boro dans le bosquet de Thendal."}
-t[92469]={o="Signalez la présence des Al’Aketh à Rorian le Cherchejour dans le bosquet de Thendal."}
-t[9247]={d="$N,$B$BVous avez déjà servi les intérêts de l’Aube d’argent dans le passé, et toujours au meilleur de vos capacités. L’appel du clairon retentit une fois de plus, comme aux heures les plus noires de notre histoire.$B$B$N, veuillez vous présenter au gardien des registres, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est, si vous êtes $gprêt:prête; à nous aider encore une fois.",o="Rapportez cette lettre au gardien des registres, à la chapelle de l’Espoir de Lumière dans les Maleterres de l’est."}
-t[92470]={o="Tuez 8 charognards urseras et récupérez la tête d’Urs’anah, la mère de la tanière, dans le bosquet de Thendal."}
-t[92471]={o="Parlez à Aetheen des Trombes dans le bosquet de Thendal."}
-t[92472]={o="Présentez-vous à la connétable Aonda à Shen’dar."}
-t[92473]={o="Récupérez 6 griffes d’urseras faméliques sur les urseras faméliques dans le bosquet de Thendal."}
-t[92474]={o="Sautez du haut de la tour de guet du bosquet de Thendal et utilisez votre compétence Marche sur l’air pour ralentir votre chute."}
-t[92479]={o="Lisez la lettre écrite à la hâte et parlez à Tordrin Tigelame à l’abbaye de Comté-du-Nord."}
-t[9248]={d="Ishnu-alah, $R. Montrez-moi une preuve de la mort d’un seigneur du Conseil abyssal, et je vous récompenserai avec un objet qui devrait vous aider dans vos combats contre les Qiraji.",o="Aurel Feuilledor du Fort cénarien, en Silithus, veut que vous lui apportiez 1 Sceptre abyssal. Vous devez également être Honoré par le Cercle cénarien."}
-t[92481]={o="Examinez le cristal de rappel luminescent, puis parlez à Dorii Murméclat dans le bosquet de Thendal."}
-t[92482]={o="Lisez la note gribouillée, puis parlez à Tai’ree Doublevue dans le bosquet de Thendal."}
-t[92483]={o="Lisez la note simple, puis parlez à Akeri Lamebrune dans la tour de guet, dans le bosquet de Thendal."}
-t[92484]={o="Examinez le cristal de rappel bourdonnant, puis parlez au sculpte-vent Boro dans le bosquet de Thendal."}
-t[92485]={o="Lisez le parchemin plié, puis parlez à Xyton Vent-argent dans le bosquet de Thendal."}
-t[92489]={o="Tuez l’élémentaire de mana pour le grand sorcier Andromath à Hurlevent."}
-t[925]={d="On dit que Cairne Sabot-de-sang est l'un des plus grands héros de la Horde de tous les temps. Quand je serai grand, je veux être un héros de la Horde, moi aussi !$B$BVous connaissez Cairne, $N ? Vous pouvez me faire une faveur, s'il vous plaît ? Vous pouvez avoir son empreinte de sabot pour moi ? Je sais pas comment lui demander, et c'est sans doute une personne bien trop occupée pour s'occuper de quelqu'un comme moi... Mais pas vous ! Vous êtes $gun aventurier:une aventurière;, comme lui ! Je parie qu'il vous donnerait facilement son empreinte de sabot !$B$BS'il vous plaît ?",o="Allez aux Pitons-du-Tonnerre pour tenter d'obtenir l'empreinte de sabot de Cairne pour votre protégé."}
-t[9250]={d="Avec la hampe reconstituée, Atiesh est presque entièrement réparé. Il ne manque plus maintenant que la tête et le talon. Bon, il restera aussi un problème mineur à régler, le bâton servant de canal au maléfique Sargeras.$B$BTrouvez quelqu'un pour vous aider à retrouver les parties manquantes du bâton et pour l'exorciser.",o="Trouvez quelqu’un pour vous aider à récupérer les deux dernières parties du bâton, et pour le débarrasser du mal qui l’habite."}
-t[92500]={o="Trouvez le Joyau de l’horizon dans les nids de harpie aile-de-ver au mont Hyjal et apportez-le à Ketharas."}
-t[9251]={d="Vous vous demandez pourquoi vous êtes encore en vie. Après tout, vous avez en votre possession un objet hautement maléfique. La réponse est incertaine, $N. Je ne fais que ce que je dois.$B$BKel'Thuzad trône à Naxxramas, d'où il tisse ses complots... Il recherche ce que vous possédez et il possède ce que vous recherchez.$B$BEn ce qui concerne le talon du bâton, le nain Brann Barbe-de-bronze le détenait quand il est entré dans Ahn'Qiraj. Il n'y est plus mais le talon du bâton y est resté.$B$BSi vous parvenez à en récupérer les morceaux, rapportez-les-moi.",o="Anachronos, aux Grottes du temps en Tanaris, veut la Tête d’Atiesh et le Talon d’Atiesh."}
-t[92514]={o="Parlez à Illaya Ambrevent et Coriella Calmebrise à Shen’dar."}
-t[92515]={o="Collectez 10 fourrures de fièregriffe sur les fièregriffes des hautes-terres de Shen’dar."}
-t[92516]={o="Tuez 8 jeunes hippogriffes, 6 protecteurs hippogriffes et une matriarche hippogriffe dans les hautes-terres de Shen’dar."}
-t[92517]={o="Tuez 10 bandits des hautes-terres et leur chef, Bennic « Mauvais vent », dans les hautes-terres de Shen’dar."}
-t[92519]={o="Récupérez une caisse de toniques empaquetés au laboratoire de Jorell, à la ferme de Go’shek, puis retournez voir le docteur Gregory Victor au Trépas-d’Orgrim."}
-t[92528]={o="Fouillez Falaath pour tenter de percer à jour les intentions de la secte dans les hautes-terres de Shen’dar."}
-t[92529]={o="Présentez-vous au missionnaire Jasaan près de l’entrée de Falaath. Si vous perdez votre marque d’Akir, retournez voir Sania Flot-d’Argent à Shen’dar pour la récupérer."}
-t[92532]={o="Lisez la note chiffonnée qu’on vous a donnée, puis cherchez la maître-lame Ren dans la tour de guet de Thendal."}
-t[92533]={o="Récupérez un kriss de ritualiste maléfique ainsi qu’un bâton en écorce noueuse recourbé des sectateurs noirépines."}
-t[92544]={o="Tuez 6 brutes al’aketh, 4 néophytes al’aketh et Malduko Fracasse-nuage dans le bosquet de Thendal."}
-t[92550]={o="Rendez-vous dans les ruines de Falaath et tuez 6 mande-foudre al’aketh et 4 foudres vivantes et rapportez la tête du commandant Cyclas."}
-t[92551]={o="Récupérez 10 paquets de fournitures de Shen’dar volées à Falaath, dans les hautes-terres de Shen’dar."}
-t[92553]={o="Collectez 3 petits œufs et 8 morceaux de viande de trotteur sur les créatures des hautes-terres de Shen’dar."}
-t[9257]={d="Cette dernière besogne sera la plus difficile de toutes, $N. Vous avez déjà affronté et vaincu un Dieu très ancien et le général du roi-liche, mais vous devez maintenant faire face à la main de Sargeras.$B$BApportez le bâton à Stratholme. C'est là-bas que vous trouverez une étendue de terre consacrée : le sol sur lequel les plus grands chevaliers du Lordaeron ont été abattus. Placez le bâton souillé sur le sol sacré et préparez-vous à ce qu'une entité au pouvoir immense s'en échappe... Exécutez l'être démoniaque qui contrôle le bâton, puis revenez me trouver.",o="Anachronos, aux Grottes du temps en Tanaris, veut que vous emportiez Atiesh, le grand bâton du Gardien, à Stratholme et que vous le placiez sur la Terre consacrée. Abattez l'entité qui sera extraite du bâton et retournez le voir."}
-t[92579]={o="Apportez le rapport écrit d’Aonda à Valennia Poing-Tempête, à Valanaar."}
-t[92591]={o="Utilisez la torche de survivant sur le tas d’os, puis récupérez l’amulette de réanimation."}
-t[92592]={o="Utilisez la torche de survivant sur le tas d’os, puis récupérez l’amulette de réanimation."}
-t[92593]={o="Entrez dans Dae’gun et localisez un poste d’observation en hauteur, puis retournez faire votre rapport à Johun."}
-t[92594]={o="Détruisez 15 massifs corrompus pour Kaylaena Murmeprintemps à l’atelier des contreforts Souillés."}
-t[92595]={o="Écoutez ce qu’Illaya Ambrevent a à dire."}
-t[92596]={o="Asseyez-vous et discutez avec Rathiril Lance-Solaire."}
-t[92597]={o="Utilisez votre compétence raciale Lecture de ligne tellurique à la ligne tellurique dans le bosquet de Thendal."}
-t[92598]={o="Utilisez votre compétence raciale Vue céleste à la convergence élémentaire dans le bosquet de Thendal."}
-t[9260]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Stormwind de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certain, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur de Stormwind et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[92609]={o="Collectez 9 plumes de chouettes d’Hyjal pour Zet’gan."}
-t[9261]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Ironforge de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certain, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur d'Ironforge et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[92612]={o="Rendez-vous à Havrenuit à Reflet-de-Lune et demandez l’aide de Dendrite Brasétoile de la part de Ketharas."}
-t[9262]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Darnassus de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certaine, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur de Darnassus et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[9263]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Orgrimmar de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certain, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur d'Orgrimmar et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[9264]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Thunder Bluff de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certaine, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur de Thunder Bluff et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[92640]={o="Parlez à Valennia Poing-Tempête à Valanaar et suivez ses instructions."}
-t[92642]={o="Éliminez 4 soigneurs al’aketh et 8 bagarreurs al’aketh dans les plaines Aérelles."}
-t[92643]={o="Trouvez le transfuge de la secte à la maison dans les hautes-terres, au nord-ouest de Valanaar."}
-t[92644]={o="Apportez le cristal luminescent à Talaanis Chantelombre, à Valaanar."}
-t[92645]={o="Tuez la commandante Belguilos dans les plaines Aérelles."}
-t[92646]={o="Prenez le portail vers les hauteurs des flèches Rohashi et rejoignez Elaadrin Trombecalme et Ayessa Chantelaube dans leur confrontation avec la grande prêtresse Lorthuna."}
-t[9265]={d="Le Fléau est à notre porte. Nous ne pouvons pas rester là à ne rien faire ! Vous allez sûrement agir pour défendre Undercity de ces maudits envahisseurs, n'est-ce pas ?$B$BDehors se trouvent d'étranges cercles runiques, d'où émane une énergie pareille à celle qui entoure les morts-vivants et la nécropole. Ils signifient quelque chose, j'en suis certain, et je veux savoir quoi. Réduisez le nombre de ces aberrations pendant que vous y êtes. Apportez-moi la preuve de leur mort avec vos conclusions, et je vous récompenserai. Allez !",o="Se procurer trois Pierres nécrotiques pâles du Fléau à l'extérieur d'Undercity et enquêter au sujet des cercles runiques lumineux près du campement."}
-t[92679]={o="Écoutez ce qu’Alvarion Champ-des-Vents a à dire et trouvez Aamelia Champ-des-Vents au verger Champ-des-Vents."}
-t[92682]={o="Collectez 10 pommes d’orage mûres et tuez 5 bandits affamés au verger Champ-des-Vents."}
-t[92683]={o="Récupérez 5 tas de poussière de voltemouche sur des voltemouches dans les plaines Aérelles."}
-t[92684]={o="Récupérez 7 filets de trotteur des trombes des plaines sur des trotteurs des trombes hargneux dans les plaines Aérelles."}
-t[92685]={o="Récupérez 7 masques de bandit tachés de sang sur des bandits de grand chemin dans les plaines Aérelles."}
-t[9269]={d="Cette dernière besogne sera la plus difficile de toutes, $N. Vous avez déjà affronté et vaincu un Dieu très ancien et le général du roi-liche, mais vous devez maintenant faire face à la main de Sargeras.$B$BApportez le bâton à Stratholme. C’est là-bas que vous trouverez une étendue de terre consacrée : le sol sur lequel les plus grands chevaliers du Lordaeron ont été abattus. Placez le bâton souillé sur le sol sacré et préparez-vous à ce qu’une entité au pouvoir immense s’en échappe... Exécutez l’être démoniaque qui contrôle le bâton, puis revenez me trouver.",o="Anachronos, aux Grottes du temps en Tanaris, veut que vous emportiez Atiesh, le grand bâton du Gardien, à Stratholme et que vous le placiez sur la Terre consacrée. Abattez l’entité qui sera extraite du bâton et retournez le voir."}
-t[92693]={o="Parlez à Aamelia Champ-des-Vents quand serez prête à affronter le chef des bandits."}
-t[92698]={o="Parlez de l’assemblage du cyclone défectueux à Aamelia Champ-des-Vents."}
-t[92699]={o="Allez voir Elaadrin Trombecalme à Valanaar."}
-t[927]={d="Le cœur de Noiremousse le Fétide est couvert d'une mousse sombre et huileuse. En fait, ce qui permet d’identifier ce cœur, c’est sa pulsation, lente et rythmée.$b$bPeut-être que Denalan voudra voir ce cœur ?",o="Apporter le Cœur moussu à Denalan au lac Al'Ameth."}
-t[9270]={d="Cette dernière besogne sera la plus difficile de toutes, $N. Vous avez déjà affronté et vaincu un Dieu très ancien et le général du roi-liche, mais vous devez maintenant faire face à la main de Sargeras.$B$BApportez le bâton à Stratholme. C’est là-bas que vous trouverez une étendue de terre consacrée : le sol sur lequel les plus grands chevaliers du Lordaeron ont été abattus. Placez le bâton souillé sur le sol sacré et préparez-vous à ce qu’une entité au pouvoir immense s’en échappe... Exécutez l’être démoniaque qui contrôle le bâton, puis revenez me trouver.",o="Anachronos, aux Grottes du temps en Tanaris, veut que vous emportiez Atiesh, le grand bâton du Gardien, à Stratholme et que vous le placiez sur la Terre consacrée. Abattez l’entité qui sera extraite du bâton et retournez le voir."}
-t[92700]={o="Allez voir Ayessa Chantelaube à Valanaar."}
-t[92701]={o="Apportez le rapport écrit d’Aonda à Valennia Poing-Tempête, à Valanaar."}
-t[92702]={o="Trouvez une branche assez solide pour pouvoir atteindre Fenwick Changeressort."}
-t[92703]={o="Parlez à Alvarion Champ-des-Vents à Valanaar."}
-t[92706]={o="Apportez la nageoire dorsale de Bruuz à Gazleu, à Cabestan."}
-t[92707]={o="Apportez les garde-poignets de goliath à Drum Lagangrène à Trépas-d’Orgrim."}
-t[92708]={o="Écoutez ce qu’Ayessa Chantelaube a à dire."}
-t[92709]={o="Écoutez ce qu’Elaadrin Trombecalme a à dire."}
-t[9271]={d="Cette dernière besogne sera la plus difficile de toutes, $N. Vous avez déjà affronté et vaincu un Dieu très ancien et le général du roi-liche, mais vous devez maintenant faire face à la main de Sargeras.$B$BApportez le bâton à Stratholme. C’est là-bas que vous trouverez une étendue de terre consacrée : le sol sur lequel les plus grands chevaliers du Lordaeron ont été abattus. Placez le bâton souillé sur le sol sacré et préparez-vous à ce qu’une entité au pouvoir immense s’en échappe... Exécutez l’être démoniaque qui contrôle le bâton, puis revenez me trouver.",o="Anachronos, aux Grottes du temps en Tanaris, veut que vous emportiez Atiesh, le grand bâton du Gardien, à Stratholme et que vous le placiez sur la Terre consacrée. Abattez l’entité qui sera extraite du bâton et retournez le voir."}
-t[92727]={o="Découvrez ce qui est arrivé à Fillion Flammebrise."}
-t[92741]={o="Rendez-vous dans la forêt de Trombenoire et récupérez 8 serres de criailleuses pour Iaadaria Vent-Amer à Valanaar."}
-t[92742]={o="Utilisez le kit d’échantillonnage d’eau de puits pour collecter des échantillons dans les puits de la ferme des Jansen et de la ferme des Molsen."}
-t[92743]={o="Maintenez votre réputation auprès des Magram et rapportez une couronne de conquérant trouvée dans les terres Ingrates à Warug au village des Magram."}
-t[92744]={o="Alba Lunepâle vous demande de récupérer 7 branchies de Murloc de Longrivage sur les côtes de la marche de l’Ouest."}
-t[92745]={o="Tuez 4 terrassiers kobold à la mine Veine-de-Jango et 6 mineurs Rivepatte à la carrière de la côte de l’Or."}
-t[92747]={o="Récupérez 8 fournitures d’ingénierie suspectes à Ruisselune."}
-t[92748]={o="Rendez-vous au quartier des Nains à Hurlevent et cherchez un ingénieur pour vous aider."}
-t[92749]={o="Obtenez 10 bâtons de dynamite basique en les fabriquant, en les échangeant ou à l’hôtel des ventes, puis retournez voir Fée Dérailleur dans le quartier des Nains, à Hurlevent."}
-t[92750]={o="Parlez à une personne du renseignement de Hurlevent pour obtenir un détonateur à distance."}
-t[92751]={o="Apportez le kit de détonateur à distance à Fée Dérailleur, au quartier des Nains de Hurlevent."}
-t[92752]={o="Retournez voir Alba Lunepâle à la marche de l’Ouest."}
-t[92753]={o="Trouvez la forge cachée dans les Mortemines et placez les explosifs de destruction ultime à proximité. Rejoignez ensuite Alba Lunepâle à la sortie des Mortemines."}
-t[92754]={o="Maintenez votre réputation auprès des Magram et rapportez 3 potions de protection contre l’Ombre supérieures à Mirda, au village des Magram, en Désolace."}
-t[92755]={o="Maintenez votre réputation auprès des Gelkis et rapportez 3 essences mystiques supérieures à Haléa au village des Gelkis, en Désolace."}
-t[928]={d="Bien que je puisse vous entretenir encore longtemps des Puits de lune et de Teldrassil, je dois vous faire partir. Corithras Moonrage va vous attendre. J'ai versé l'eau de la fiole que vous m'avez apportée dans ce récipient que vous devez lui remettre.$b$bCherchez Corithras. Vous le trouverez au Puits de lune à Dolanaar. Suivez la route vers le sud à partir d'Aldrassil et vers Sombrevallon, et continuez à suivre les pavés ronds lorsque la route se dirige vers l'ouest.$b$bAttention, restez toujours sur la route, $n. Il y a de dangereuses bêtes, le soir, dans les forêts.",o="Apporter le Récipient à moitié plein à Corithras Moonrage à Dolanaar."}
-t[92814]={o="Maintenez votre réputation auprès des Gelkis et rapportez un masque blanc de bandit à Molkar au village des Gelkis, en Désolace."}
-t[92817]={o="Maintenez votre réputation auprès des Gelkis et rapportez un harnais barbare à Talra au village des Gelkis, en Désolace."}
-t[92818]={o="Maintenez votre réputation auprès des Magram et rapportez 2 haches massives en fer à Grolkar au village des Magram, en Désolace."}
-t[92819]={o="Utilisez le détonateur."}
-t[92833]={o="Utilisez le bâton de la montagne pour priver Ve’han Poigneserre du pouvoir qu’il a volé, puis éliminez-le."}
-t[92834]={o="Récupérez 10 charmes de pierre de vent al’aketh sur des sectateurs al’aketh au nord de Valanaar, dans les plaines Aérelles ou au sanctuaire d’Akir."}
-t[92840]={o="Emportez l’Index Esoteria aux pierres dressées surplombantes, dans les hautes-terres de Shen’dar, et utilisez-le sur les formations de pierre des vents de la zone pour collecter des données."}
-t[92841]={o="Améliorez votre réputation auprès des Magram et localisez Orgrul près de la vallée des Ossements, au sud du village des Magram."}
-t[92842]={o="Retrouvez le cousin disparu quelque part sur le mont Hyjal."}
-t[92844]={o="Maintenez votre réputation auprès des Magram et rapportez 426 os à la malédiction bénigne à Orgrul au sud du village des Magram, en Désolace."}
-t[92846]={o="Maintenez votre réputation auprès des Magram et tuez des nécromanciens renégats dans la vallée des Ossements."}
-t[92847]={o="Maintenez votre réputation auprès des Magram et rapportez 3 morceaux d’écorce pétrifiée et 3 larmes imprégnées à Orgrul."}
-t[92849]={o="Continuez à chercher Fillion Flammebrise."}
-t[92850]={o="Tuez la matriarche criailleuse dans la tanière des Criailleuses, puis rapportez sa tête à Fillion Flammebrise à Valanaar."}
-t[92858]={o="Apportez le bâton d’Ohk’zi à Latronicus Lancelune au bastion de Pennelune."}
-t[92859]={o="Rapportez 5 fourrures de chimère du Berceau-de-l’Hiver et 5 plumes de chouette du Berceau-de-l’Hiver à Evie Tourbouillon."}
-t[92860]={o="Allez voir Valennia Poing-Tempête et faites-lui savoir que l’Ordre suprême soutiendra son camp dans sa lutte contre les Al’Aketh."}
-t[92867]={o="Éliminez les Rochepoings, le Syndicat et les Fânécorces qui se sont introduits dans le donjon de Stromgarde, puis retournez auprès du paysagiste Lomar."}
-t[92871]={o="Allez voir Valennia Poing-Tempête et faites-lui savoir que les Sculpte-vents soutiendront son camp dans sa lutte contre les Al’Aketh."}
-t[92872]={o="Jetez la bourse de poussière tombale dans la Grande mer, puis retournez auprès du conservateur Alaric dans la crypte du donjon de Stromgarde."}
-t[92873]={o="Maintenez votre réputation auprès des Magram et rapportez à Orgrul 426 os à la malédiction grave à l’issue d’un rituel réussi."}
-t[92878]={o="Apportez une preuve de la mort de Namida Totem-sinistre à Blaise Montgomery, au camp Mojache."}
-t[92880]={o="Apportez le rapport de Yorana à Valennia Poing-Tempête à Valanaar."}
-t[92881]={o="Parlez à Talaanis Chantelombre à Valanaar."}
-t[92893]={o="Maintenez votre réputation auprès du clan Magram et tuez 5 captifs gelkis disséminés dans la vallée des Ossements. Retournez voir Orgrul une fois cette tâche terminée."}
-t[92894]={o="Maintenez votre réputation auprès du clan Magram et utilisez le bâton de nécromancie amélioré pour relever complètement des morts-vivants qui luttent pour émerger du sol un peu partout dans la vallée des Ossements. Retournez voir Orgrul une fois que l’armée des Magram aura grandi."}
-t[929]={d="Tout d'abord, laissez-moi vous en dire plus à propos de la quête que vous devez accomplir. Les druides de Darnassus utilisent l'eau des Puits de lune de Teldrassil, et leurs Puits de lune doivent être remplis de temps en temps. En utilisant ces fioles spécialement conçues, vous pouvez collecter l'eau des Puits de lune.$b$bApportez ce récipient jusqu'au Puits de lune à l’extérieur du village de Brise-stellaire à l'est, et remplissez-le d'un peu de ses eaux. Puis revenez me voir. Lorsque vous aurez accompli votre tâche, je reprendrai l'histoire là où Tenaron s’est arrêté.",o="Remplir la Fiole de jade et la rapporter à Corithras Moonrage à Dolanaar."}
-t[92909]={o="Ozwin Pignondefer, à la ferme des Saldean, veut que vous lui rapportiez 14 isoressorts de golem et 5 gyrostabiliseurs de moissonneur."}
-t[92910]={o="Apportez l’assemblage autocognitif de précision à Ozwin Pignondefer, à la ferme des Saldean."}
-t[92911]={o="Ozwin Pignondefer, à la ferme des Saldean, veut que vous lui rapportiez 8 isoressorts de golem, 4 modulateurs en cuivre et une lunette basique."}
-t[92914]={o="Explorez Shen’dralas pour trouver d’autres pylônes semblables à celui que vous avez découvert."}
-t[9292]={d="Sur le cadavre de l'abomination, vous découvrez un cristal lézardé, animé d'une lente pulsation d'énergie nécrotique.",o="Apportez le Cristal nécrotique lézardé au lieutenant Orrin à l'extérieur des portes de Stormwind."}
-t[92947]={o="Tuez 7 gardiens al’aketh, 7 mande-esprit al’aketh et 7 maîtres-lame al’aketh, puis faites votre rapport à Hyusaa Vivebrise au sanctuaire d’Akir."}
-t[9295]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez la Lettre déchirée au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[92959]={o="Traquez et abattez l’ancien corrompu Fracécorce, puis plantez une graine dans ses restes."}
-t[92960]={o="Récupérez 6 essences éphémères pour Elaena Murmevent."}
-t[9299]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez la Note détériorée au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[93]={d="Je vais vous confier un petit secret : mon gâteau au \"crabe\" brun est en réalité fait de pattes d'araignée ! C'est vrai que cela semble un peu répugnant, mais leur goût est merveilleux ! Apportez-moi des Pattes d'araignées fondantes et je vous en préparerai quelques-uns.$B$BVous en trouverez sur les araignées Tisse-venin qui nichent au nord, entre les collines et la rivière.",o="Récupérer 6 Pattes d'araignée fondantes et les porter au chef Grual de Darkshire."}
-t[930]={d="Pendu à cette plante, sous ses feuilles, se trouve un grand fruit rond.$B$BDenalan voudra étudier ce fruit, c'est certain.",o="Apporter le Fruit luminescent à Denalan au lac Al'Ameth."}
-t[9300]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez la Page abîmée au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[9301]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez l'Enveloppe tachée de sang au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[93016]={o="Parlez à Mordent Ombrégale, à Shen’dralas, pour obtenir des informations sur les cristaux que vous avez réparés."}
-t[9302]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez la Missive froissée au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[93030]={o="Parlez au chevalier du deuil pour en apprendre davantage sur sa quête inachevée."}
-t[93034]={o="Améliorez votre réputation auprès des Gelkis et localisez Nerlokh près de la vallée des Ossements, loin à l’est du village des Gelkis."}
-t[93035]={o="Maintenez votre réputation auprès des Gelkis et éliminez 6 ravageurs morts-vivants, puis retournez voir Nerlokh à l’entrée sud de la vallée des Ossements."}
-t[93036]={o="Allez voir Sania Flot-d’Argent à Shen’dar."}
-t[93037]={o="Maintenez votre réputation auprès du clan Gelkis et rapportez 1 atours nécromantiques à Nerlokh, à l’entrée de la vallée des Ossements."}
-t[9304]={d="Vous avez trouvé cette lettre sur l'un des nombreux serviteurs du Fléau que vous avez tués. À en juger par son apparence et son odeur, elle a longtemps été en la possession de morts-vivants. Peut-être que quelqu'un à la chapelle de l'Espoir de Lumière souhaiterait l'examiner plus attentivement...",o="Apportez le Document taché au gardien des registres à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est."}
-t[93041]={o="Maintenez votre réputation auprès du clan Gelkis et rapportez le crâne maudit et les atours nécromantiques gelkis à Uthek la Sage au village des Gelkis."}
-t[93044]={o="Maintenez votre réputation auprès des Gelkis et rapportez les larmes de Theradras à Uthek la Sage au village des Gelkis."}
-t[93045]={o="Maintenez votre réputation auprès des Gelkis et dissipez la malédiction nécromantique présente sur le crâne maudit. Retournez ensuite faire votre rapport à Nerlokh, près de la vallée des Ossements."}
-t[93058]={o="Maintenez votre réputation auprès du clan Gelkis et sauvez 5 captifs gelkis dans la vallée des Ossements. Retournez voir Nerlokh lorsque vous aurez terminé."}
-t[93062]={o="Maintenez votre réputation auprès du clan Gelkis et dissipez la malédiction de 8 invocations échouées un peu partout dans la vallée des Ossements."}
-t[93065]={o="Parlez à Valennia Poing-Tempête dans les plaines Aérelles."}
-t[93066]={o="Maintenez votre réputation auprès des Magram et tuez des Hurans dans la retraite des Dos-hirsute. Retournez ensuite voir Hagiak sur le front des Magram de l’autre côté de la vallée des Ossements, en Désolace."}
-t[93072]={o="Maintenez votre réputation auprès du clan Magram et tuez 2 éclaireurs renégats, 6 maraudeurs renégats et 8 nécromanciens renégats avant de retourner voir Hagiak sur le front des Magram."}
-t[93089]={o="Parlez à Elaadrin Trombecalme lorsque vous serez prête à quitter l’île de Zéphras."}
-t[93090]={o="Parlez à Ayessa Chantelaube lorsque vous serez prête à quitter l’île de Zéphras."}
-t[931]={d="Les feuilles de la plante flamboient dans la lumière de la forêt, lui donnant une aura pulsante et sinueuse.$B$BVous pensez que Denalan en souhaiterait un spécimen.",o="Apporter les Racines flamboyantes à Denalan au lac Al'Ameth."}
-t[9310]={d="Sur le cadavre de la créature, vous découvrez un cristal qui émet faiblement de l'énergie nécrotique.",o="Apportez le Cristal nécrotique voilé au lieutenant Rukag dans la cour de Fossoyeuse."}
-t[93122]={o="Maintenez votre réputation auprès des Gelkis et inspectez les points d’intérêt des Centaures dans Shen’dralas. Retournez ensuite voir Nerlokh à l’entrée de la vallée des Ossements pour lui faire part de mes découvertes."}
-t[93125]={o="Améliorez votre réputation auprès des Gelkis et escortez Rokren hors de la planque des renégats. Retrouvez ensuite Nerlokh près de la vallée des Ossements pour l’informer de ce qui s’est passé."}
-t[93127]={o="Réactivez les pierres sentinelles au nord, à l’ouest et au sud de la zone occupée par les adeptes de la secte noirépine."}
-t[93128]={o="Maintenez votre réputation auprès des Gelkis et tuez le khan Jehn au village des Magram. Retournez voir Uthek la Sage au village des Gelkis lorsque vous aurez réussi."}
-t[93129]={o="Maintenez votre réputation auprès des Magram et rapportez 6 fournitures volées à Hagiak sur le front des Magram."}
-t[93159]={o="Allez parler à l’étrange ermite de la forêt de Trombenoire pour en savoir plus à son sujet."}
-t[93160]={o="Collectez 8 glands de Trombenoire dans la forêt de Trombenoire."}
-t[93161]={o="Trouvez quelqu’un qui serait intéressé par la garde antique que vous avez trouvée dans les ruines de Ban’aethal."}
-t[93165]={o="Récupérez 5 oreilles de sectateurs al’aketh sur les sectateurs al’aketh dans la forêt de Trombenoire, au sanctuaire d’Akir ou dans les plaines Aérelles."}
-t[93172]={o="Détruisez 10 creux du vent dans la forêt de Trombenoire."}
-t[93176]={o="Utilisez les objets du kit d’entomologiste novice pour trouver et attraper une tarentule arborescente, un spécimen de charançon des foins et un pique-chair."}
-t[93188]={o="Maintenez votre réputation auprès des Magram et retournez voir Orgul près de l’entrée nord de la vallée des Ossements."}
-t[9319]={d="Nous ne sommes pas les seuls à célébrer cette fête, $N. Toutes les créatures, toutes les cultures, sont touchées par les flammes. Même dans les lieux les plus sombres, des feux sont allumés.$B$BSi vous souhaitez le vérifier par vous-même, voyagez dans les profondeurs. Cherchez les feux de joie qui brûlent dans Stratholme, dans la Scholomance, parmi les ogres de Hache-tripes et dans les salles du pic Rochenoire lui-même ; j'attendrai votre retour.",o="Trouvez et touchez les feux de joie situés au pic Blackrock, à Hache-tripes, dans la Scholomance et à Stratholme. Puis retournez voir le gardien des flammes de la fête."}
-t[93196]={o="Maintenez votre réputation auprès des Magram et exécutez un rituel de nécromancie pour ressusciter le khan Jehn. Vous trouverez le site rituel dans une tente du lac situé au centre du village Magram."}
-t[93197]={o="Remettez les paquets de lettres de Sebelia du camp du sommet du mont Hyjal à l’aubergiste Vizzie à Long-Guet."}
-t[932]={d="Je vous avertis, $N, cette affaire doit rester entre nous. Les satyres nous embarrassent déjà suffisamment, et celui-ci est beaucoup trop proche.$B$BIl s'appelle le seigneur Melenas. Il réside dans la caverne proche de Gangreroche où il a rassemblé de nombreux guerriers grells. Son cœur est aussi noir que la nuit, et il prépare quelque chose d'abominable.$B$BVous devez le trouver à l'intérieur de sa caverne proche juste au nord d'ici, et m'apporter sa tête.",o="Tuer le seigneur Melenas et apporter sa tête à Tallonkai Swiftroot à Dolanaar."}
-t[9322]={d="La fête du Feu du solstice d'été est célébrée partout en Azeroth, et les terres contrastées de Kalimdor ne font guère exception. À vous voir, un voyage ne vous ferait pas de mal.$B$BLe solstice d'été ne peut être pleinement apprécié que si vous voyez les grands feux bleutés de par le monde. Les célébrants ont allumé des feux dans l'ouest de la froide région de Berceau-de-l'hiver, dans le nord-est d'Azshara, près du Repos des Vaillants dans les terres désolées de Silithus, et près de l'entrée de la luxuriante contrée d'Un'Goro. Revenez quand vous aurez achevé votre voyage.",o="Visitez les campements du solstice d'été en Azshara, en Silithus, au cratère d'Un'Goro et à Berceau-de-l'Hiver, puis revenez voir le Gardien des flammes."}
-t[93224]={o="Récupérez 5 totems centaures sculptés en tuant des Centaures de n’importe quel clan un peu partout en Désolace, puis rapportez-les au capitaine Pentigast à la combe de Nijel."}
-t[93225]={o="Récupérez 5 totems centaures sculptés en tuant des Centaures de n’importe quel clan un peu partout en Désolace, puis rapportez-les à Gurda Crin-Sauvage au poste de Rôdeur-fantôme."}
-t[93226]={o="Apportez le sac totémique à l’intendant du village des Magram en Désolace, afin d’augmenter considérablement votre réputation auprès de ce clan. Vous devez avoir un niveau de réputation Neutre ou supérieur auprès des Centaures du clan Magram."}
-t[93227]={o="Apportez le sac totémique à l’intendant du village des Gelkis en Désolace, afin d’augmenter considérablement votre réputation auprès de ce clan. Vous devez avoir un niveau de réputation Neutre ou supérieur auprès des Centaures du clan Gelkis."}
-t[9323]={d="Notre célébration de la flamme se répand à travers les territoires, $c. Aucun lieu n’est assez éloigné pour ne pas ressentir la chaleur de notre fête, et les plus grands feux brillent de flammes d’un bleu intense. Allez les voir.$b$bVous en trouverez un juste au nord du pic Blackrock. Les autres sont près d’une ville en ruine au cœur des Maleterres de l’est, le long de la route des falaises dans les montagneuses Hinterlands, et sur la voie de la Porte des ténèbres dans les Terres foudroyées.$b$bRevenez une fois que votre voyage sera terminé.",o="Rendez visite aux campements de la fête du Feu situés dans les Terres foudroyées, les Maleterres de l’est, les Hinterlands, et la gorge des Vents brûlants, puis allez parler au gardien des flammes de la fête."}
-t[9324]={d="Cette flamme, dérobée au cœur même d'Orgrimmar, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Maître des traditions saura sûrement vous en dire plus...",o="Rapportez la Flamme d'Orgrimmar au Maître des traditions."}
-t[9325]={d="Cette flamme, dérobée aux chamans des Pitons du Tonnerre, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Maître des traditions saura sûrement vous en dire plus...",o="Rapportez la flamme de Thunder Bluff au Maître des traditions."}
-t[9326]={d="Cette flamme, dérobée dans les ruines au-dessus de Fossoyeuse, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Maître des traditions saura sûrement vous en dire plus...",o="Rapportez la flamme d'Undercity au Maître des traditions."}
-t[93269]={o="Apportez le courrier de Long-Guet à l’aubergiste Sebelia au sommet du mont Hyjal."}
-t[933]={d="Il y a un autre Puits de lune au sud-est de l'entrée vers Darnassus, sur les rives des bassins d'Arlithrien. Les Sentinelles ont des problèmes lors de leurs patrouilles dans ce secteur. Ils sont attaqués par les furbolgs du clan Pin-tordu, de plus en plus sauvages.$b$bSoyez $gprudent:prudente; quand vous chercherez le Puits, et gardez la main près de vos armes.",o="Remplir la Fiole de tourmaline et la rapporter à Corithras Moonrage à Dolanaar."}
-t[9330]={d="Cette flamme, dérobée au cœur même de Hurlevent, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Conteur de la fête saura sûrement vous en dire plus...",o="Rapportez la flamme de Stormwind au Conteur de la fête."}
-t[9331]={d="Cette flamme, dérobée au cœur même de Forgefer, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Conteur de la fête saura sûrement vous en dire plus...",o="Rapportez la flamme d'Ironforge au Conteur de la fête."}
-t[93317]={o="Récupérez 6 morceaux de viande de clampant chantevent."}
-t[93318]={o="Tuez Vulgara l’Insatiable dans les hautes-terres de Shen’dar et rapportez sa tête à Danarii Soufflevoile."}
-t[93319]={o="Collectez 10 pierres de vent chapardées sur des bandits des hautes-terres, dans les hautes-terres de Shen’dar."}
-t[9332]={d="Cette flamme, dérobée sur les côtes de Teldrassil, vous inonde de chaleur. Ce pouvoir brut vous est étranger, mais le Conteur de la fête saura sûrement vous en dire plus...",o="Rapportez la flamme de Darnassus au Conteur de la fête."}
-t[93320]={o="Allez voir Yorana Roseauvent à la tour de guet orientale dans les plaines Aérelles."}
-t[93341]={o="Inspectez les jardins Lugubres près de Shen’dralas, puis retournez voir Mithéra au temple des environs."}
-t[93362]={o="Abattez des plantes dans les jardins Lugubres, puis retournez voir Mithéra, à Shen’dralas."}
-t[93383]={o="Patientez pour ouvrir le kit de survie personnel en toute sécurité."}
-t[93394]={o="Trouvez le magistère Kirandis à l’intérieur du temple de Shen’dralas."}
-t[934]={d="Cependant, tout n'était pas parfait sur Teldrassil. Les plans soigneusement conçus de Staghelm pour le nouvel Arbre Monde s'étaient déroulés comme il l'avait espéré. Mais il y eut un petit problème, un problème sans doute à l'origine des nombreuses difficultés rencontrées sur Teldrassil.$B$B. Mais je ne vais pas m'étendre maintenant sur ce sujet. Vous devez vous rendre au dernier puits de lune, au nord-ouest, dans la clairière de l'Oracle. Sous les branches de l'arbre-oracle se trouve le premier et le plus puissant de nos puits. Remplissez un flacon de son eau et revenez me voir.",o="Remplir la Fiole d'améthyste et la rapporter à Corithras Moonrage à Dolanaar."}
-t[93404]={o="Rendez-vous à Maraudon, récupérez une fiole d’eau de Chanteterre et apportez-la à Astrebois, aux jardins Lugubres, en Désolace."}
-t[93406]={o="Trouvez 4 lettres manquantes dans les collines au nord de Long-Guet et rapportez-les à l’aubergiste Vizzie."}
-t[93407]={o="Trouvez des graines d’épineux dans les forêts du sommet du mont Hyjal et rapportez-les à Tiala Blanchetête."}
-t[93422]={o="Tuez la messagère noirépine et emparez-vous du message qu’elle porte."}
-t[93429]={o="Tuez 10 Perdus dans le sanctuaire des Friches."}
-t[93430]={o="Trouvez le pêcheur perdu qui a volé l’appât de Pelluk et récupérez ce dernier."}
-t[93443]={o="Rapportez la caisse perdue à Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[93444]={o="Tuez un sabre-de-nuit gardien. Avec sa carcasse, appâtez Ghansurok vers l’extrémité nord du pic et abattez-la. Revenez avec le cœur de la chimère."}
-t[93450]={o="Prenez l’épée inachevée de Vindael et trouvez le moyen de la convoyer dans le monde des esprits. Ensuite, rapportez-lui la lame fantasmatique, à Shen’dralas."}
-t[93461]={o="Parlez à Rathiril Lance-Solaire et Coriella Calmebrise à Shen’dar."}
-t[93464]={o="En Désolace, trouvez le mage qui connaît le pouvoir de la draenéthyste."}
-t[93465]={o="Emparez-vous des notes de Gimashi sur la draenéthyste et rapportez-les à Azore Aldamort."}
-t[935]={d="Sans la bénédiction d'Alexstrasza la Lieuse de vie et celle de Nozdormu l'Éternel, la croissance de Teldrassil ne fut pas parfaite. On rapporte que des bêtes étranges sortaient de ses racines et que des furbolgs enragés attaquaient des voyageurs.$b$bJe ne peux qu'espérer que l'archidruide trouvera rapidement la solution. Je vais verser le contenu de toutes les fioles que vous m'avez amenées dans ce récipient, pour que vous l'apportiez à Darnassus.$b$bApportez-le à Fandral Staghelm, vous le trouverez dans le bosquet des druides.",o="Apporter le Récipient plein à l'archidruide Fandral Staghelm à Darnassus."}
-t[93510]={o="Trouvez l’ancre du lac Placide, évoquée dans les souvenirs d’enfance du vétéran."}
-t[93521]={o="Rapportez les notes de recherche de Ve’han à Tiala Blanchetête."}
-t[93546]={o="Cherchez des gisements de fer spectral à Shen’dralas et collectez 10 morceaux de minerai de fer spectral. Retournez voir Vindael, à Shen’dralas, quand vous en aurez suffisamment."}
-t[93547]={o="Semez des graines d’épineux près de l’auberge, de la tour de stockage et du groupe d’arbres du camp des druides loyalistes."}
-t[93551]={o="Utilisez le fourreau brodé pour retrouver le vétéran de la Troisième guerre au mont Hyjal, près du canon brisé du Repos du deuil."}
-t[93552]={o="Récupérez 15 blocs de pierres de vent sur des pierres de vent brutes dans le bosquet de Thendal."}
-t[93567]={o="Écoutez l’histoire du vétéran de la Troisième guerre au canon brisé de Repos du deuil."}
-t[93568]={o="Rapportez le collier partiellement digéré à quelqu’un qui le reconnaît. Vous trouverez sans doute son propriétaire à l’intérieur ou dans les environs de Shen’dralas, en Désolace."}
-t[93574]={o="Trouvez quelqu’un intéressé par la carapace de Nécrobi."}
-t[93584]={o="Tuez 10 adeptes noirépines et 10 sectateurs marqués par la nature."}
-t[93585]={o="Escortez le père Tuttle jusqu’au havre Boueux."}
-t[93594]={o="Trouvez Astrebois dans les jardins Lugubres, à Shen’dralas, en Désolace."}
-t[936]={d="Pardonnez-moi, $c, mais j'aimerais prendre quelques instants de votre temps, si cela est possible.$B$BLe Cercle cénarien de Thunder Bluff est très intéressé par des $gaventuriers aguerris tels:aventurières aguerries telles; que vous pour lui prêter main-forte dans un projet crucial. Bien que je n’en connaisse pas les détails, je peux vous dire que Hamuul Runetotem lui-même mène ce projet.$B$BJe vous en prie, si cela vous intéresse, allez lui parler en personne à la Cime des Anciens dans Thunder Bluff.",o="Parler à l'archidruide Hamuul Runetotem à Thunder Bluff."}
-t[93601]={o="Cherchez un Huran important dans la retraite de Dos-hirsute."}
-t[93604]={o="Rendez-vous aux souilles de Tranchebauge, récupérez du sang virulent d’Agamaggan, puis apportez-le à Kog’thug le Brave à la retraite des Dos-hirsute, en Désolace. Kog’thug a jugé nécessaire de vous rappeler que le simple sang d’Agamaggan du kraal de Tranchebauge ne serait pas suffisant."}
-t[93606]={o="Apaisez le conflit entre les Hurans en apportant un bouquet de bienfaisance et le sang virulent d’Agamaggan à Quolga. Vous trouverez de quoi faire un bouquet de fleurs dans les jardins Lugubres, près de Shen’dralas, en Désolace."}
-t[93609]={o="Apportez le collier de la mélancolie à Mithéra, au temple de Shen’dralas, en Désolace."}
-t[93615]={o="Trouvez les chatons de Shalla’kal sur les terres du mont Hyjal."}
-t[93617]={o="Dissuadez les cerfs d’agir en prédateurs."}
-t[9362]={d="Nous n'avons pas beaucoup de temps, $n ! Mes sorts de divination m'ont révélé une puissante source de magie. Je ne peux pas quitter la tour, et je souhaiterais vous demander de tuer la vile créature en possession de cet artefact.$b$bCe minable petit imbécile est connu sous le nom de seigneur de guerre Krellian, il se cache derrière ses gardes dans le temple de Zin-Malor. Réduisez-le en cendres et prenez cette coquille prismatique à laquelle il tient tant.",o="Récupérez la Coquille prismatique pour l'archimage Xylem. L'archimage réside dans une tour au sommet des falaises d'Azshara."}
-t[9364]={d="Mes recherches m'ont révélé une propriété unique de la coquille prismatique.$B$BEmportez-la et lancez votre sort de métamorphose sur les Fouette-bile en Azshara. Si vous attendez un peu, l'aura chaotique de la coquille les fera se scinder en plusieurs clones plus petits pendant quelques instants. Tuez ces clones aussi vite que possible, et la coquille absorbera leur essence.$B$BUne fois la coquille pleine, revenez me trouver.",o="Métamorphosez les Fouette-bile d’Azshara, puis tuez les clones qui apparaissent quelques instants plus tard. Quand vous aurez tué 50 clones de métamorphose, retournez voir l’archimage Xylem en Azshara."}
-t[93644]={o="Le texte semble suggérer que l’auteur du journal se trouve quelque part à Shen’dralas."}
-t[93663]={o="Trouvez le messager disparu et faites en sorte de livrer l’envoi de Dar au havre Boueux."}
-t[9367]={d="Le solstice d'été est à nouveau là !$B$BChaque année, comme le veut la tradition, des Gardiens des flammes sont choisis pour entretenir les feux de joie dans nos capitales. Des feux brûlent dans tout Azeroth, mais il faut absolument que les nôtres soient les plus chauds et les plus vifs pour rendre l'hommage qui convient à la saison.$B$BEn fait, j'ai une tâche à vous confier, si vous voulez bien. On ne m'a pas encore dit si les feux de toutes les capitales brûlaient correctement. Allez-y vous-même, réchauffez-vous et vérifiez que les feux sont bien chauds !",o="Touchez les feux de joie à l'intérieur de Stormwind, Ironforge et Darnassus, puis parlez à n'importe quel Maître des traditions de la fête dans une des capitales."}
-t[93678]={o="Apportez la transcription des notes d’Azore à Magtoor au havre Boueux dans le marais des Chagrins."}
-t[93679]={o="Observez la vision d’Onku avec Magtoor."}
-t[9368]={d="Le solstice d'été est à nouveau là !$b$bChaque année, comme le veut la tradition, des Gardiens des flammes sont choisis pour entretenir les feux de joie dans nos capitales. Des feux brûlent dans tout Azeroth, mais il faut absolument que les nôtres soient les plus chauds et les plus vifs pour rendre l'hommage qui convient à la saison.$b$bEn fait, j'ai une tâche à vous confier, si vous voulez bien. On ne m'a pas encore dit si les feux de toutes les capitales brûlaient correctement. Allez-y vous-même, réchauffez-vous et vérifiez que les feux sont bien chauds !",o="Touchez les feux de joie à l'intérieur d'Orgrimmar, Thunder Bluff et Undercity, puis parlez à n'importe quel Maître des traditions de la fête dans une des capitales."}
-t[93680]={o="Récupérez la clé des égouts de Dalaran pour le magus Wordeen Toisevide à Moulin-de-Tarren."}
-t[93684]={o="Trouvez le Draeneï qui recherche de la draenéthyste dans les terres Foudroyées."}
-t[93685]={o="Trouvez une sphère de draenéthyste sans défaut dans les terres Foudroyées, puis apportez-la à Kum’isha le Collecteur. Mais attention, cette gemme, l’une des plus rares sur Azeroth, peut être détenue par n’importe laquelle des créatures peuplant cette région."}
-t[937]={d="On m'a envoyée ici avec un petit groupe de Sentinelles pour protéger l'arbre-oracle des harpies qui ont construit leurs nids tout autour de la clairière. Nous essayons de les repousser petit à petit.$b$bLorsque l'arbre-oracle a tenté d'envoyer un messager avec un rapport, il a été attaqué par un groupe de harpies et tué.$b$bSi vous vous sentez suffisamment $gpréparé:préparée; pour cette tâche, allez à leurs nids, tuez-les et rapportez-moi leurs ceintures en guise de preuves de vos exploits.",o="Acquérir 6 Ceintures plumesang et les apporter à la Sentinelle Arynia Cloudsbreak à la clairière de l'Oracle."}
-t[93735]={o="Trouvez Riaani Ventenuit dans la partie ouest de Valanaar."}
-t[93736]={o="Récupérez 10 essences de creux du vent sur les creux du vent de la forêt de Trombenoire."}
-t[93737]={o="Parlez à Riaani Ventenuit et écoutez ce qu’il a à dire."}
-t[93738]={o="Faites votre rapport à Ayessa Chantelaube à Valanaar."}
-t[93739]={o="Allez trouver Nazgrel au fort Grommash afin de recevoir de nouvelles instructions. Suivez ses indications pour retrouver Vol’jin, Cairne Sabot-de-Sang et dame Sylvanas Coursevent, puis entretenez-vous avec chacun d’eux."}
-t[93740]={o="Récupérez 10 charmes de pierre de vent sur les cadavres de sectateurs al’aketh dans les plaines Aérelles."}
-t[93746]={o="Confrontez Belathaan Voeu-Radieux sur la route qui mène au sanctuaire d’Akir."}
-t[93747]={o="Plantez les graines enchantées près de la baliste abîmée, de la catapulte abîmée et de la machine volante abîmée."}
-t[93759]={o="Récupérez 2 tranches de venaison d’Hyjal sur des cerfs d’Hyjal non corrompus et 6 tubercules-flèches écarlates pour le ragoût de l’ermite."}
-t[93773]={o="Faites votre rapport à Ketharas, au mont Hyjal."}
-t[9378]={d="Dans les profondeurs de Pestebois se trouve l'entrée de la citadelle de l'effroi, Naxxramas. Toutes les tentatives pour y pénétrer ont échoué en raison des balises magiques placées sur le portail runique - jusqu'à présent.$B$BNous avons mis au point un moyen d'entrer grâce à une sorte d'occultation arcanique permanente, un vieux sortilège du Kirin Tor avec quelques modifications personnelles. Cela étant dit, l'occultation est coûteuse. Cependant, votre dévouement à la cause de l'Aube est indéfectible ! Nous prendrons en charge toutes les dépenses.",o="L'archimage Angela Dosantos à la chapelle de l'Espoir de Lumière dans les Maleterres de l'Est vous accordera gratuitement l'Occultation arcanique. Vous devez être $GExalté:Exaltée; auprès de l'Aube d'argent."}
-t[93786]={o="Terrassez 12 journaliers de Ruissepré et retournez voir Krom’rosh pour l’informer de votre succès."}
-t[93787]={o="Volez 6 sacoches de nourriture à la ferme de l’Alliance à Ruissepré et retournez voir Krom’rosh."}
-t[93788]={o="Récupérez 10 haches d’abattage sur les bûcherons du camp de bûcherons de Turner pour Kreza Sombreronce, à Rog’mar."}
-t[93791]={o="Parlez à Belann Vif-Bois à Valanaar."}
-t[93797]={o="Apportez un rameau imprégné de vent à Belann Vif-Bois, à Valanaar."}
-t[938]={d="La fourrure du tigre à dents de sabre est d'un gris particulier, tranchant avec les couleurs de la forêt environnante. Tandis qu'elle repose là, vous remarquez qu'elle est gravement blessée, de profondes lacérations déchirent son dos et son ventre.$b$bElle lève la tête et vous regarde, ses yeux bleus brillant d'intelligence. Elle a l'air de souhaiter vous suivre.",o="Escorter Brume vers la Sentinelle Arynia Cloudsbreak au puits de lune, près de l'arbre-oracle."}
-t[93825]={o="Récoltez 12 touffes de mousse voile-de-lune et retournez voir Suma Crin-de-mousse."}
-t[93826]={o="Triomphez de 8 totémiques mort-bois et de 8 soigne-gangrène mort-bois avant de retourner voir l’ancien Parlepin."}
-t[93827]={o="Récupérez 16 amulette enchantée de harpie et retournez voir Thobon Griffesève."}
-t[93828]={o="Récoltez 10 lots d’herbes séchées suspendues dans la tanière des Peau-d’écorce et rapportez-les à Fennar Crin-de-mousse."}
-t[93830]={o="Remplissez l’outre que vous a donné Fennar Crin-de-mousse à la mare devant la tanière des Furbolgs mort-bois."}
-t[93831]={o="Cueillez 30 baies des ours sur le mont Hyjal et retournez voir Osi Patte-de-brume."}
-t[93832]={o="Détruisez 6 gargouilles factionnaires éternels dans la base de l’Alliance en ruines dans les niveaux supérieurs d’Hyjal, puis retournez voir l’ancienne Patte-de-brume."}
-t[93833]={o="Rapportez 5 corps de chouette à l’ancien Parlepin dans le terrier des Peau-d’écorce sur Hyjal."}
-t[93834]={o="Rapportez 10 morceaux de hannetons fouisseurs à Dala Clairegueule."}
-t[93835]={o="Prenez le portail vers les hauteurs des flèches Rohashi et rejoignez Elaadrin Trombecalme et Ayessa Chantelaube dans leur confrontation avec la grande prêtresse Lorthuna."}
-t[93836]={o="Parlez à Talaanis Chantelombre à Valanaar."}
-t[93848]={o="Retournez voir Ketharas et informez-le de ce qui s’est passé au sommet d’Éternité."}
-t[9386]={d="Vous ne manquez pas de passion ni d'enthousiasme ? Si vous êtes $gpartant:partante; pour retourner dans les profondeurs, je vous récompenserai bien volontiers.$B$BCherchez les feux de joie qui brûlent dans Stratholme, dans la Scholomance, dans Hache-tripes et dans les murs du pic Rochenoire lui-même ; j'attendrai votre retour avec impatience, $N.",o="Trouvez et touchez les feux de joie situés au pic Rochenoire, à Hache-Tripes, dans la Scholomance et à Stratholme, puis parlez au gardien des flammes de la fête."}
-t[9388]={d="En ce jour, $n, de nombreuses flammes brûlent de par le monde. Les plus délicates à entretenir sont vertes. Sans supervision, elles ne brûlent pas longtemps. Soyez <gentil/gentille>, faites en sorte que les feux d’émeraude continuent à brûler pour notre Gardien des flammes, d’accord ?$B$BVous les trouverez près de Ratchet dans les Tarides, non loin du Glaive du maître à Sombrivage, dans la forêt d’Ashenvale, à côté du pont de l’avant-poste d’Aile-argent, et près du chemin de la combe des Cisailles, le long de la grand-route des Serres-Rocheuses.",o="Rendez-vous aux feux de joie d’Ashenvale, des Tarides, de Sombrivage et des Serres-Rocheuses, puis parlez au Gardien des flammes de la fête."}
-t[9389]={d="Lors de la fête du solstice d’été, il est de tradition d’illuminer le pays en allumant une multitude de flammes. Certains disent que les feux verts sont les plus raffinés. En tout cas, ce sont les plus compliqués à entretenir.$B$BAssurez-vous qu’ils brûlent toujours dans les Royaumes de l’est pour le compte de notre Gardien des flammes. Vous les trouverez près de Dun Modr dans les Paluns, non loin du village de Bois-du-Bûcher dans la forêt des Pins argentés, sur les falaises qui dominent le phare de la Marche de l’ouest, et à côté de la tour en ruine des contreforts d’Hillsbrad.",o="Rendez-vous aux feux de joie des contreforts d’Hillsbrad, de la forêt des Pins argentés, de la Marche de l’ouest et des Paluns, puis parlez au Gardien des flammes de la fête."}
-t[939]={d="Vous étudiez la simple flûte de bois que vous avez récupérée après avoir vaincu Xavaric.$B$BLe bois noueux semble solide mais les spirales et les motifs de sa surface semblent se mouvoir quand vous tournez l’instrument entre vos mains. Soudain, vous êtes pris d’un sentiment d’appréhension...$B$BVous vous ébrouez, pensant que votre esprit vous joue des tours.$B$BIl est possible de trouver auprès d'autres satyres des indices relatifs à ce que vous avez trouvé. Apportez vos découvertes au druide Eridan Bluewind qui vit dans la partie sud de Gangrebois.",o="Apporter la Flûte de Xavaric et 5 échantillons de Lien maudit Jadefeu à Eridan Bluewind, dans le sud de Gangrebois."}
-t[93926]={o="Trouvez le garde-paix Vaaniel à la tour de guet occidentale."}
-t[93927]={o="Récupérez la note trouvée à proximité de la dépouille du garde-paix et lisez-la pour décider d’un plan d’action."}
-t[93948]={o="Apportez la chevalière de la famille Chantelombre à Talaanis Chantelombre, à Valaanar."}
-t[93949]={o="Tuez des sauteciels à Valanaar jusqu’à avoir éliminé 8 sauteciels enchantés."}
-t[93951]={o="Collectez 8 plumes de duvet d’hippogriffe dans les hautes-terres de Shen’dar."}
-t[93952]={o="Éliminez 9 garde-tanière mort-bois et retournez voir Brerufa"}
-t[93958]={o="Parlez à Valennia Poing-Tempête dans le sanctum intérieur du sanctuaire d’Akir."}
-t[93963]={o="Allez trouver Randal Emerson au donjon de Hurlevent afin de recevoir de nouvelles instructions. Suivez ses indications pour retrouver le roi Magni Barbe-de-Bronze, le Grand Bricoleur Mekkanivelle et Tyrande Murmevent, puis entretenez-vous avec chacun d’eux."}
-t[93976]={o="Livrez la lame à la connaissance de Kreza Sombreronce sur les quais à l’est de Rog’mar."}
-t[94]={d="Mon adversaire, Morganth, est un puissant mage vicieux qui vit dans la Tour d'Ilgalar dans les Carmines. J'ai élaboré un moyen pour l'espionner, l'Œil d'Azora, et je peux maintenant l'observer de loin.$B$BMais pour connaître ses pensées, j'ai besoin d'assistance.$B$BSi vous le voulez, portez mon Glyphe d'Azora à la Tour d'Ilgalar. Placez-le sur la Statue de lion près de la tour.$B$BLorsque cela sera fait, j'aurai une vision des plans futurs de Morganth.",o="Placer le Glyphe d'Azora sur la Statue de lion près de la Tour d'Ilgalar dans les Carmines."}
-t[940]={d="On entend murmurer la forêt qui loue vos grandes prouesses, $n. Les harpies une fois délogées de leurs nids, un grand calme s'est répandu sur la forêt, ses créatures se sentant à nouveau en sécurité. J'ai eu peur d'envoyer un autre messager à l'archidruide, mais je sais que vous, vous parviendrez à lui remettre un message.$b$bApportez-lui ceci et sachez que la forêt veillera à votre sécurité le long du chemin menant à la Forêt de pierre.",o="Apportez l’écorce gravée à l’archidruide Fandral Forteramure à Darnassus."}
-t[94003]={o="Reprenez le Rempart des Briseciel à Zaal Pare-tempête au sanctuaire d’Akir."}
-t[94004]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94006]={o="Parlez avec Urs’endris près de la cascade au nord-est de Valanaar."}
-t[94007]={o="Présentez-vous à Quel’ana Vent-Vif à Valanaar."}
-t[94013]={o="Utilisez le bâtonnet de domptage pour dompter une alpha vuldrène des plaines Aérelles. Entraînez-vous à combattre à ses côtés, puis rapportez le bâtonnet de domptage à Quel’ana Vent-Vif à Valanaar."}
-t[94050]={o="Parlez à Quel’dora Vent-Vif à Valanaar."}
-t[941]={d="J'ai débarrassé le cœur de cette ignoble mousse, mais il reste contaminé…$b$bEssayez de placer le cœur dans ce pot. Il est rempli d’un terreau spécial qui pourrait le nettoyer et le guérir.",o="Planter le Cœur corrompu dans le Pot de Denalan."}
-t[9415]={d="Vous êtes les nouvelles recrues du maréchal Bluewall ? Évidemment que c’est vous.$B$BQu’est-ce que vous attendez ? De bons soldats meurent dans le désert. N’êtes-vous pas contents de les rejoindre ?$B$BAllez, bougez-vous, et tâchez de ne pas mourir d’insolation en route.",o="Parlez au maréchal Bluewall au campement de l’Alliance, près de Ruche’Zora."}
-t[9416]={d="Vous devez être l’une des nouvelles recrues du général Kirika. Il était temps que vous vous pointiez. On s’use vite, dans le désert.$B$BLes nains reçoivent des renforts tous les jours, et nous ne pouvons pas nous permettre de perdre du terrain dans notre combat pour les ressources de Silithus.$B$BLe général vous donnera vos instructions. Moi, je n’ai pas à vous former, j’avais juste à vous trouver.",o="Parlez au général Kirika au campement de la Horde, près de Ruche’Regal."}
-t[9419]={d="Nous nous sommes aperçus il y a peu que la Horde exploitait les ressources du désert de Silithus, mais nous ne nous en sommes pas préoccupés. Nous estimions qu’il n’était pas utile de cantonner un grand nombre de soldats dans ce désert étouffant.$B$BMais nous avons réalisé que ces ressources étaient précieuses, et nous faisons l’impossible pour rattraper notre retard.$B$BSi vous acceptez de nous aider, allez dans le désert, récupérez la silithyste et revenez ici.",o="Trouver de la Silithyste et la livrer à l’ Extracteur de silithyste, puis parler au maréchal Bluewall au campement de l'Alliance près de Ruche'Zora."}
-t[942]={d="Le fossile ressemble de manière frappante à un autre que j'ai vu une fois à Ironforge. Un Archéologue du nom de Flagongut l'avait apporté à notre conférence annuelle de la Ligue des Explorateurs. Il croyait que le fossile détenait un pouvoir que l'on aurait pu réveiller d'une certaine façon.$b$bLa dernière fois que j'ai entendu parler de lui, Flagongut s'était installé à la taverne de l'Eau-profonde, au Port de Menethil, attendant une escorte pour le mener à l'Excavation de Whelgar. Recherchez-le et montrez-lui le Fossile de Remtravel. Peut-être pourra-t-il révéler les secrets du passé.$b$bLe bateau pour le Port de Menethil part d'Auberdine.",o="Apporter le mystérieux Fossile à l'Archéologue Flagongut au Port de Menethil."}
-t[94212]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94213]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94214]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94215]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94216]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94217]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94218]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94219]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[9422]={d="Depuis quelque temps, nous exploitons les cristaux du désert de Silithus. Ses seuls dangers étaient la chaleur étouffante, la poussière et la faune locale.$B$BMais l’Alliance semble avoir compris ce que nous avons découvert ici. Désormais, c’est la course à qui s’emparera de ces ressources… et empêchera l’autre de l’avoir.$B$BJ’ai besoin de tous les bras disponibles. Puis-je compter sur les vôtres ?",o="Trouver de la Silithyste et la livrer à un Extracteur de silithyste, puis parler au général Kirika au campement de la Horde près de Ruche’Regal."}
-t[94220]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94221]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94222]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94223]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94224]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94225]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94226]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94227]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94228]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94229]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94230]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94231]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94232]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94233]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94234]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94235]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94236]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94237]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94238]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94239]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94240]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94241]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94242]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94243]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94244]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94245]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94246]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94247]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94248]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94249]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94250]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94251]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94252]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94253]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94254]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94255]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94256]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94257]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94258]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94259]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94260]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94261]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94262]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94263]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94264]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94265]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94266]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94267]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94268]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94269]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94270]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94271]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94272]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94273]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94274]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94275]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94276]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94277]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94278]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94279]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94280]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94281]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94282]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94283]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94284]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94285]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94286]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94287]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94288]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94289]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94290]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94291]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94292]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94293]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94294]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94295]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94296]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94297]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94298]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94299]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[943]={d="Le Prospecteur Whelgar détient à présent le fossile original, en son site des marécages. Quand j'ai découvert la Pierre de Relu, j'ai cru y voir la solution à l'énigme du fossile.$b$bAlors que je taillais la route pour aller à la rencontre de Whelgar, j'ai subi une attaque de raptors et la relique fut perdue. J'ignore laquelle des ces créatures chamarrées a bien pu l'avaler, mais si vous pouvez la retrouver, je peux libérer le pouvoir de ces artefacts.$B$BApportez-moi donc la Pierre de Relu, et le fossile original que Whelgar possède.",o="L'archéologue Flagongut au Port de Menethil veut que vous lui apportiez la Pierre de Relu et le Fossile de Flagongut."}
-t[94300]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94301]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94302]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94303]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94304]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94305]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94306]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94307]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94308]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94309]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94310]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94311]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94312]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94313]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94314]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94315]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94316]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94317]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94318]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94319]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94320]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94321]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94322]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94323]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94324]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94325]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94326]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94327]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94328]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94329]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94330]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94331]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94332]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94333]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94334]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94335]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94336]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94337]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94338]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94339]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94340]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94341]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94342]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94343]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94344]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94345]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94346]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94347]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94348]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94349]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94350]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94351]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94352]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94353]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94354]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94355]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94356]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94357]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94358]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94359]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94360]={o="Obtenez les objets demandés par le client et apportez-les à l’endroit indiqué sur votre carte. Ce document doit être en votre possession pour que la transaction soit validée."}
-t[94369]={o="Parlez à Talaanis Chantelombre à Valanaar."}
-t[94373]={o="Apportez 2 pendentifs d’ours crins-de-givre à Teo Martel-tempête, à Courbenclume."}
-t[94374]={o="Trouvez la pierre d’esprit et buvez le sapta de terre."}
-t[94375]={o="Apportez le quartz brut à Teo Martel-tempête, à Courbenclume."}
-t[94399]={o="Rapportez 5 morceaux de viande de dimeurtrodon et 5 morceaux de viande de pterreurdactyle à Mor’vek, dans le cratère d’Un’Goro."}
-t[944]={d="C'est étrange que des nagas soient là, à Sombrivage. Mais... la présence du Marteau du crépuscule l'est encore plus. Ce culte vénère de très anciens seigneurs de la terre. Des seigneurs vaincus il y a longtemps de cela.$b$bLe Glaive du Maître, au sud, est un endroit où est tombé l'un de ces anciens seigneurs.$b$bAllez-y et cherchez d'autres sectateurs du Marteau du crépuscule.$b$bPrenez cette fiole de divination. Utilisez-la pour créer une coupe de divination après avoir enquêté au Glaive du Maître. Puis parlez-moi par l'intermédiaire de cette coupe.",o="Trouver des informations, puis utiliser la Fiole de divination pour créer une Coupe de divination. Utiliser la coupe pour parler à Onu."}
-t[94411]={o="Tuez 6 apprentis de l’Ordre suprême dans les hautes-terres de Shen’dar."}
-t[94413]={o="Tuez 6 voyants novices des Sculpte-vents dans les hautes-terres de Shen’dar."}
-t[94414]={o="Parlez à Halaan Œil-de-Faucon et empruntez son don pour observer le pylône d’ancrage au loin."}
-t[94427]={o="Parlez à Tanis Aulnebois, à Fossoyeuse."}
-t[94434]={o="Apporter 10 morceaux d’étoffe de lin à Tanis Aulnebois, à Fossoyeuse."}
-t[94435]={o="Retournez voir Danitha Morr, à la forteresse de Bandarion."}
-t[94436]={o="Parlez au nécrogarde Billmuth, à la forteresse de Bandarion . Si vous égarez votre Symbole de vie, retournez voir Danitha Morr pour en obtenir un autre."}
-t[94438]={o="Prenez le Symbole de vie et utilisez-le pour ressusciter le nécrogarde Falgan dans la vallée de Tissevenin. Si vous égarez votre Symbole de vie, retournez voir Danitha Morr pour en obtenir un autre."}
-t[94440]={o="Dérobez les plans d’attaque de la Croisade écarlate aux croisés écarlates de la vallée de Tissevenin, puis retrouvez le nécrogarde Billmuth à la forteresse de Bandarion."}
-t[94441]={o="Parlez à Danitha Morr au donjon de la forteresse de Bandarion."}
-t[94449]={o="Trouvez Bruegs Flammené en Dun Morogh."}
-t[94465]={o="Apportez la torche de la flamme dormante à Braldir Houppecendre au Loch Modan."}
-t[94466]={o="Apportez 1 échantillon de goudron de feu et 1 bourse de réactifs à Braldir Houppecendre au Loch Modan."}
-t[94467]={o="Éliminez la manifestation de feu mineure, et placez sa braise rougeoyante dans le brasero, en haut de l’Autel de la flamme éternelle."}
-t[94468]={o="Apportez la torche de la flamme éternelle à Bruegs Flammené en Dun Morogh."}
-t[94479]={o="Arpentez les contreforts Souillés à la recherche d’une personne intéressée par la pièce métallique que vous avez trouvée."}
-t[94480]={o="Apportez la nourriture volée à Gorg à Rog’mar."}
-t[94481]={o="Nourrissez 8 recrues de Rog’mar au terrain d’entraînement."}
-t[94483]={o="Tuez 8 prêtres de Fort-Lointain et 12 éclaireurs de Fort-Lointain au sud de la rivière."}
-t[94484]={o="Trouvez Elegael Piquepatte dans la partie nord-est de la forêt de Trombenoire et parlez-lui."}
-t[94485]={o="Récupérez 8 morceaux de mousse des larmes de la Dame."}
-t[94486]={o="Collectez 20 plumes sur des criailleuses trombenoire dans la forêt de Trombenoire."}
-t[94487]={o="Collectez 10 possessions ensanglantées sur des fantassins al’aketh et des chasse-tempêtes al’aketh dans la forêt de Trombenoire."}
-t[94488]={o="Tuez le commandant Haalien et apportez sa tête à Elegael Piquepatte dans la forêt de Trombenoire."}
-t[94489]={o="Entrez dans la tanière de la Noctegriffe et soignez 7 druides, puis trouvez Jorel Chantelevent dans la forêt de Trombenoire."}
-t[94490]={o="Apportez la missive déchirée à Elegael Piquepatte dans la forêt de Trombenoire."}
-t[94491]={o="Apportez la missive à Lotheluum, à Valanaar, et informez-le de la situation."}
-t[94493]={o="Parlez à Elegael Piquepatte dans la partie nord-est de la forêt de Trombenoire."}
-t[94494]={o="Trouvez Norric Lochthane au Loch Modan."}
-t[94495]={o="Trouvez Hervdana Saegrund dans les Paluns."}
-t[94497]={o="Remplissez l’outre marron vide au pied de la cascade, sous la grotte de Herdvana, et rapportez-la-lui dans les Paluns."}
-t[94499]={o="Remplissez l’outre rouge vide aux chutes de Guet-de-Pierre près des Murlocs marcheurs de l’ombre et retournez voir Hervdana Saegrund dans les Paluns."}
-t[945]={d="Au secours !$b$bJe me promenais autour du Glaive du Maître, et ces infâmes sectateurs m'ont entourée. Encore heureux que je sois douée pour me cacher !$b$bPouvez-vous m'aider à m'échapper ? Et j'aurais aussi besoin de dire à ma sœur Therysil que je vais bien. Elle est à Ashenvale au sud, au sanctuaire d'Aessina.",o="Aider Therylune à s'échapper, puis dire à Therysil au Sanctuaire d'Aessina que sa sœur est saine et sauve."}
-t[94500]={o="Remplissez l’outre bleue vide dans les eaux d’Astranaar en Orneval et rapportez-la à Hervdana Saegrund dans les Paluns."}
-t[94501]={o="Apportez la fiole d’eau la plus pure à Norric Lochthane au Loch Modan."}
-t[94502]={o="Buvez le sapta d’eau et purifiez la corruption de l’étang de Stendel dans la marche de l’Ouest. Retournez voir Norric au Loch Modan une fois votre tâche terminée."}
-t[94503]={o="Parlez à la manifestation d’eau mineure dans la marche de l’Ouest."}
-t[94504]={o="Améliorez votre réputation auprès du terrier des Peau-d’écorce jusqu’au niveau Neutre."}
-t[94505]={o="Rapportez l’éclat d’eau à Norric Lochthane au Loch Modan."}
-t[94532]={o="Tuez 8 mystiques des Carmines, 8 trappeurs des Carmines et 6 brutes des Carmines pour Neza Flaire-Sang à Rog’mar."}
-t[94533]={o="Trouvez Snargl dans les collines Hirsutes, tuez-le, et rapportez son groin à Neza Flaire-Sang."}
-t[94535]={o="Collectez 40 échantillons de minerai volé sur les Gnolls des collines Hirsutes pour Kreza Sombreronce."}
-t[94556]={o="Escortez Jom-jom jusqu’à Poing-Serré, à Bolder’ok."}
-t[94568]={o="Parlez à Talaanis Chantelombre et assistez à la conversation."}
-t[94613]={o="Rendez-vous à la grange des Charron pour enquêter sur les chevaux disparus."}
-t[94614]={o="Tuez 8 oracles aileron-fangeux et 8 guerriers aileron-fangeux le long de la rivière à proximité de la grange des Charron."}
-t[94615]={o="Cherchez des indices concernant la disparition des chevaux près des écuries de la grange des Charron."}
-t[94617]={o="Tuez le coyote nommé Fourre-Suie et rapportez sa fourrure à Benjy Charron."}
-t[94618]={o="Trouvez l’un des chevaux qui ont fui la grange des Charron après l’attaque des coyotes et donnez-lui un peu de fourrage."}
-t[94638]={o="Trouvez Ur’endra dans les hautes-terres de Shen’dar et tuez-la."}
-t[94668]={o="Allez voir Jezap à l’arène du maître du sang."}
-t[94669]={o="Versez le dépôt de garantie pour vous qualifier pour l’arène du maître du sang."}
-t[94670]={o="Terrassez Buz’bec dans l’arène du maître du sang."}
-t[94672]={o="Terrassez 8 écumeurs du Crépuscule et 8 néophytes du Crépuscule à Clairsoleil pour Tran’gul, à Rog’mar."}
-t[94678]={o="Tuez 8 mystiques des Carmines, 8 trappeurs des Carmines et 6 brutes des Carmines pour Cédric Dalton, à la garde du Sud."}
-t[94679]={o="Repérez Snargl dans les collines Hirsutes, tuez-le et apportez son museau à Cédric Dalton, à la garde du Sud."}
-t[94680]={o="Récupérez 3 missives du Crépuscule sur les ténébromanciens du Crépuscule à Clairsoleil pour Tran’gul, à Rog’mar."}
-t[947]={d="Je prépare une potion qui nécessite des champignons rares, des champignons qui ne poussent que dans une certaine caverne. La caverne en question se trouve au-delà des Chutes de la Bondissante, à l'est et légèrement au nord le long des montagnes.$b$bJ'irais bien moi-même, mais le Bosquet des Anciens m'a conseillé de me tenir à l'écart de cet endroit. Nos vénérables alliés pressentent que cette caverne est l'antre d'une nouvelle créature maléfique, ici à Sombrivage.$b$bS'il vous plaît, $n, ramassez ces champignons pour moi. Et pendant que vous y êtes, explorez la caverne pour confirmer le pressentiment des Anciens.",o="Apporter 5 Pédoncules d'Amanite et 1 Amanite phalloïde à Barithras Moonshade à Auberdine."}
-t[94727]={o="Convainquez un mineur du Marteau du crépuscule de Clairsoleil de livrer ses secrets."}
-t[94733]={o="Repérez Fé’bam à Bolder’ok."}
-t[94734]={o="Ramassez 8 doucebaies et 12 olalgue:algues;  de rivière pour Fé’bam."}
-t[94737]={o="Apportez le paquet de friandises à Jezap Clicabrac, à Bolder’ok."}
-t[94739]={o="Terrassez Kronk dans l’arène du maître du sang."}
-t[94744]={o="Trouvez Da’grosh dans les collines à l’ouest de Rog’mar."}
-t[94745]={o="Éliminez 8 fanatiques du Crépuscule, 8 corrupteurs du crépuscule et 8 champions du Crépuscule au Suaire du Crépuscule pour Da’grosh."}
-t[94748]={o="Sauvez 5 éclaireurs de Rog’mar au Suaire du Crépuscule pour Da’grosh."}
-t[94768]={o="Terrassez le suzerain Kilgar dans le Suaire du Crépuscule et rapportez sa tête à Da’grosh."}
-t[94774]={o="Parlez à la grande prêtresse Laurena à Hurlevent."}
-t[94775]={o="Parlez à la grande prêtresse Laurena à Hurlevent."}
-t[94776]={o="Parlez à la grande prêtresse Laurena à Hurlevent."}
-t[94782]={o="Allez voir Zet’gan à l’avant-poste."}
-t[94789]={o="Trouvez Veyric Hametonne dans les hautes-terres Arathies."}
-t[94792]={o="Utilisez le bâtonnet de domptage pour dompter un sanglier Rochecuir. Entraînez-vous à ses côtés, puis rapportez le bâtonnet de domptage à Joséphine Carson."}
-t[94793]={o="Parlez à Isaac Chan à Comté-de-l’Or."}
-t[948]={d="Onu, un Ancien du savoir au Bosquet des Anciens, est au courant de votre voyage vers les Chutes de la Bondissante et souhaite vous parler. Le bosquet se trouve au sud, blotti près des montagnes.$b$bLes Anciens sont patients et sages, $n. Mais si Onu souhaite votre conseil à propos de ce que vous avez vu aux chutes, alors j'ai peur que ce soit urgent.",o="Parler à Onu au Bosquet des Anciens."}
-t[94819]={o="Parlez à la grande prêtresse Mims à Forgefer."}
-t[94820]={o="Parlez à la grande prêtresse Mims à Forgefer."}
-t[94821]={o="Parlez à la grande prêtresse Mims à Forgefer."}
-t[94824]={o="Parlez à la grande prêtresse Mims à Forgefer."}
-t[94829]={o="Récupérez 5 souvenirs des fermiers sur les écumeurs du Crépuscule et déposez-les sur les tombes à l’ouest de la ferme d’Elbrim."}
-t[94832]={o="Montrez l’anneau à Daythor Brellan."}
-t[94841]={o="Rapportez la caisse perdue à Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[94842]={o="Rassemblez 4 carapaces d’écrevisse géante, 4 parts de purin frais et 8 têtes de Murlocs aileron-fangeux pour Halligan Turner."}
-t[94843]={o="Plantez 5 arbrisseaux autour du camp de bûcherons grâce au kit de plantation de Halligan Turner."}
-t[94857]={o="Allez chercher de l’aide au camp de bûcherons de Turner."}
-t[94858]={o="Trouvez les affaires de la famille du fermier Elbrim dans la grange voisine et rapportez-les-lui."}
-t[94861]={o="Partez avec Hurley pour aider Kurty."}
-t[94863]={o="Utilisez le bâtonnet de domptage pour dompter un loup forestier gris. Entraînez-vous à ses côtés, puis rapportez le bâtonnet de domptage à Joséphine Carson."}
-t[94864]={o="Utilisez le bâtonnet de domptage pour dompter un jeune ours des forêts. Entraînez-vous à ses côtés, puis rapportez le bâtonnet de domptage à Joséphine Carson."}
-t[94872]={o="Apportez le sac totémique à l’intendant du village des Magram en Désolace, afin d’augmenter considérablement votre réputation auprès de ce clan. Vous devez avoir un niveau de réputation Neutre ou supérieur auprès des Centaures du clan Magram."}
-t[94873]={o="Apportez le sac totémique à l’intendant du village des Gelkis en Désolace, afin d’augmenter considérablement votre réputation auprès de ce clan. Vous devez avoir un niveau de réputation Neutre ou supérieur auprès des Centaures du clan Gelkis."}
-t[94877]={o="Terrassez 8 écumeurs du Crépuscule, 8 ténébromanciens du Crépuscule et 8 néophytes du Crépuscule à Clairsoleil, pour Demar Brant."}
-t[94879]={o="Récupérez 5 pages du Crépuscule à Clairsoleil pour Ashe Ambrehall, au donjon de Fort-Lointain."}
-t[94881]={o="Récupérez 25 charmes du Crépuscule sur les ténébromanciens du Crépuscule et sur les néophytes du Crépuscule à Clairsoleil pour Ashe Ambrehall, au donjon de Fort-Lointain."}
-t[94884]={o="Apportez le catalyseur de cristal rempli à Ashe Ambrehall, au donjon de Fort-Lointain."}
-t[94885]={o="Livrez le registre du grand maréchal à Demar Brant, au donjon de Fort-Lointain."}
-t[94886]={o="Trouvez le sergent Faillan près du Suaire du Crépuscule, à l’ouest."}
-t[94887]={o="Trouvez le maréchal Ryan au Suaire du Crépuscule."}
-t[94888]={o="Secourez 5 éclaireurs de Fort-Lointain au Suaire du Crépuscule pour le sergent Faillan."}
-t[94889]={o="Éliminez 8 fanatiques du Crépuscule, 8 corrupteurs du crépuscule et 8 champions du Crépuscule au Suaire du Crépuscule pour le sergent Faillan."}
-t[94890]={o="Terrassez le suzerain Kilgar dans le Suaire du Crépuscule et rapportez sa tête au sergent Faillan."}
-t[94891]={o="Retournez voir Ashe Ambrehall au donjon de Fort-Lointain."}
-t[94892]={o="Apportez l’écu du maréchal Ryan au chevalier-commandant Demar Brant au donjon de Fort-Lointain."}
-t[94893]={o="Apportez l’écu du maréchal Ryan à Abigail Lawson, à la place de la Cathédrale de Hurlevent."}
-t[94894]={o="Apportez la tête de Kilgar à Bolvar Fordragon au donjon de Hurlevent, à Hurlevent."}
-t[94895]={o="Rapportez la caisse perdue à Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[94896]={o="Récupérez 8 effets abandonnés dans les ruines de Ban’aethal."}
-t[94897]={o="Trouvez Resaan dans les ruines de Ban’aethal."}
-t[949]={d="Nous ne connaissons pas le but du Marteau du crépuscule au Glaive du Maître.$b$bFouillez leur camp au Glaive… Essayez de trouver quelque chose qui puisse nous indiquer leurs intentions.$b$bCar nous devons les connaître avant d'établir un plan.",o="Trouver un indice au Camp du Marteau du crépuscule au Glaive du Maître."}
-t[94907]={o="Invoquez un esclave du Crépuscule depuis un conduit du Suaire du Crépuscule et capturez-le à l’aide de la pierre d’âme d’Ambrehall."}
-t[94911]={o="Parlez à Turak Totem-Runique aux Pitons du Tonnerre."}
-t[94912]={o="Parlez à Sheldras Arbrelune à Hurlevent."}
-t[94913]={o="Utilisez le sort Téléportation : Reflet-de-Lune pour vous rendre à Reflet-de-Lune. Une fois sur place, allez parler à Dendrite Brasétoile au village de Havrenuit."}
-t[94914]={o="Utilisez le sort Téléportation : Reflet-de-Lune pour vous rendre à Reflet-de-Lune. Une fois sur place, allez parler à Dendrite Brasétoile au village de Havrenuit."}
-t[94923]={o="Trouvez le chapeau de Robbie au bord de la rivière, près des Murlocs."}
-t[94924]={o="Tuez 12 braconniers de Rog’mar pour le guetteur Cornélius."}
-t[94925]={o="Rapportez 8 peaux de lion prisées au guet de Terral."}
-t[94926]={o="Apportez le maillet de Komuk au donjon de Fort-Lointain pour prouver que l’Ogre a été vaincu."}
-t[94927]={o="Aidez Dunston à s’évader de Bolder’ok et retournez voir le guetteur Cornélius."}
-t[94928]={o="Livrez le paquet de peaux de lions à Friz Faiblétincelle au port de Poudremèche."}
-t[94929]={o="Apportez la cargaison à Demar Brant au donjon de Fort-Lointain, sur les rives Claires."}
-t[94930]={o="Rapportez la caisse perdue à Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[94931]={o="Récupérez 8 lames de scie dans les camps de Gnolls des collines Hirsutes pour Halligan Turner, à la scierie."}
-t[94946]={o="Embarquez à bord d’un perceciel au départ de l’île de Zéphras pour vous rendre à Dalaran, puis parlez à Denaaris Trombétoile à votre arrivée."}
-t[94947]={o="Empruntez le portail éolide vers Hurlevent et présentez-vous à Bolvar Fordragon dans le donjon de Hurlevent."}
-t[94961]={o="Apportez 20 os de doigt du Crépuscule à Fuzzle."}
-t[94962]={o="Terrassez Ronge-Os dans l’arène du maître du sang."}
-t[94963]={o="<Fuzzle grogne.>"}
-t[94964]={o="Terrassez Mog’thar dans l’arène du maître du sang."}
-t[94965]={o="Terrassez Sniffegroin dans l’arène du maître du sang."}
-t[94968]={o="Infiltrez-vous dans le bastion Krol’dok et retournez à Krom’rosh avec la preuve de la mort de son chef."}
-t[94971]={o="Parlez à Danitha Morr pour apprendre à invoquer votre cheval de guerre."}
-t[94972]={o="Récupérez le tome du Crépuscule au bastion Krol’dok."}
-t[94973]={o="Trouvez quelqu’un à Rog’mar qui pourrait s’y connaître en matière de moule."}
-t[94974]={o="Apportez 4 échantillons de cuir épais et 12 barres de fer à Kreza Sombreronce."}
-t[94975]={o="Récupérez 15 oreilles de sectateurs auprès du Marteau du crépuscule dans le bastion Krol’dok."}
-t[94978]={o="Utilisez le bâtonnet de domptage pour dompter un clampant chantevent près d’un point d’eau. Entraînez-vous à combattre à ses côtés, puis rapportez le bâtonnet de domptage à Quel’ana Vent-Vif à Valanaar."}
-t[94979]={o="Utilisez le bâtonnet de domptage pour dompter un trotteur des trombes hargneux des plaines Aérelles. Entraînez-vous à combattre à ses côtés, puis rapportez le bâtonnet de domptage à Quel’ana Vent-Vif à Valanaar."}
-t[94980]={o="Trouvez quelqu’un au donjon de Fort-Lointain qui pourrait s’y connaître en matière de moule."}
-t[94981]={o="Apportez 4 échantillons de cuir épais et 12 barres de fer à Alphonse Dumas."}
-t[94982]={o="Infiltrez le bastion Krol’dok et rapportez au commandant Brant la preuve de la mort de son chef."}
-t[94983]={o="Récupérez 8 bracelets de sectateurs auprès du Marteau du crépuscule dans le bastion Krol’dok."}
-t[94984]={o="Tuez Nar’gurk au bastion Krol’dok et récupérez toute information de valeur."}
-t[94992]={o="Ramenez le cheval perdu à la grange des Charron."}
-t[94997]={o="Apportez la sacoche de souvenirs maudits à Ashe Ambrehall au donjon de Fort-Lointain."}
-t[94998]={o="Apportez la sacoche de souvenirs maudits à Mélanie Sable."}
-t[94999]={o="Livrez le colis surprise d’Eleanor au gardien Fredericks, à la garde du Sud."}
-t[95]={d="Je travaillais dans une ferme, au sud-est... Des cavaliers noirs du défilé de Deuillevent sont venus dans ma ferme et ont massacré toute ma famille alors que j'étais absent !$B$BQuand je suis rentré, j'ai vu une silhouette indistincte rôder près de ma grange, en train d'enterrer quelque chose. Il s'est enfui avant que j'aie pu l'attraper, et je n'ai pas pu m'attarder, car je suis parti aussitôt à sa poursuite. Du coup, je n'ai pas vu ce qu'il avait caché.$B$BSi vous pouviez découvrir ce qu'a enterré le cavalier noir, je vous en serai reconnaissant. L'endroit exact est derrière la vieille souche d'arbre près de la grange.",o="Aller à la ferme de Sven et trouver ce qui a été enterré derrière la vieille souche d'arbre."}
-t[950]={d="Consulter le Tome du crépuscule rend fou. Au premier regard, le texte commence à flotter et danser ; images et enluminures s'entremêlent pour créer des formes grotesques.$b$bVous arrivez tout juste à déchirer une page de ces gribouillages déments avant qu'un vertige ne vous submerge.",o="Apporter les Gribouillages déments à Onu."}
-t[95006]={o="Quand vous le souhaiterez, parlez à Orokai afin de découvrir ce qu’il a appris grâce à la branche diffusant une faible lueur."}
-t[95026]={o="Éliminez 3 soldats oubliés et 12 voraces écorcheurs."}
-t[95027]={o="Rendez-vous au sud dans la vallée et collectez des plumes de chouettes dans leurs nids."}
-t[95033]={o="Tan’jani vous demande d’aller voir le féticheur Uzer’i au camp Mojache, en Féralas."}
-t[95034]={o="Parlez avec Lumina Chantelevent, au Sépulcre."}
-t[95036]={o="Allez voir Trevan Rol, au Sépulcre, et apportez-lui les matériaux nécessaires."}
-t[95041]={o="Récupérez 7 cartes de données des archives de Gnomeregan aux alentours de Gnomeregan, puis rapportez-les à Jemma Coupecircuit à Forgefer."}
-t[95042]={o="Apportez une gemme de Kor à Ulric Voile-de-givre, en Orneval."}
-t[95059]={o="Livrez la caisse de Faiblétincelle au chevalier-commandant Demar Brant, à Fort-Lointain."}
-t[95062]={o="Livrez la caisse de Faiblétincelle à Krom’rosh, à Rog’mar."}
-t[95063]={o="Terrassez Chub’chob, maître du sang de Bolder’ok, dans l’arène du maître du sang, puis allez à Bolder’ok pour annoncer à Poing-Serré que vous avez triomphé des épreuves de l’arène du maître du sang."}
-t[95064]={o="Tuez 12 recrues de Rog’mar pour le guetteur Cornélius, au guet de Terral."}
-t[95065]={o="Rapportez 1 verroterie rutilante et 3 poignée d’asticots à Gilbert Gray au port de Hurlevent."}
-t[95066]={o="Apportez le rapport à Demar Brant au donjon de Fort-Lointain."}
-t[951]={d="Le parchemin que vous avez découvert au Glaive du Maître est la page d'un texte ancien… écrit par des elfes ! Il est souillé de la corruption du Marteau du crépuscule. Ainsi, le culte utilise l'ancienne magie des elfes pour ramener ses vieux maîtres dans notre monde.$b$bVoyagez jusqu'aux ruines de Mathystra au nord-est, et cherchez d'anciennes reliques, dans l'herbe et parmi les pierres brisées. En les étudiant, il se peut que nous comprenions comment le Marteau du crépuscule compte exploiter la magie des elfes.",o="Apporter 6 Reliques de Mathystra à Onu, au Bosquet des Anciens."}
-t[95107]={o="Tuez le chef Cri-Puissant et rapportez son bâton à l’ancien Parlepin dans le terrier des Peau-d’écorce."}
-t[95108]={o="Tuez 2 mystiques du trépas mort-bois et détruisez 2 chaudrons mort-bois dans leur tanière."}
-t[95111]={o="Parlez à Ott et demandez-lui de vous forger une lame."}
-t[95118]={o="Tuez 8 oracles murlocs et 9 guerriers murlocs le long du rivage d’Estevent."}
-t[95119]={o="Tuez 10 boucaniers des mers de l’Est et 10 mousquetaires des mers de l’Est le long du rivage d’Estevent, au nord du port de Poudremèche."}
-t[95120]={o="Apportez une preuve de la mort du vieil Appât-Pourri au maître des quais Sifflebruit."}
-t[95121]={o="Récupérez 12 yeux de Murloc et 6 morceaux de chair de clampant des sables pour Fimbo Lubrimitz."}
-t[95122]={o="Tuez 8 écumeurs des mers de l’Est et 8 bombardiers des mers de l’Est pour le maître des quais Sifflebruit."}
-t[95123]={o="Volez 5 barils de poudre des mers de l’Est pour le maître des quais Sifflebruit."}
-t[95124]={o="Terrassez l’amiral Lamora et trouvez où se cachent ses trésors. Ensuite, rapportez le butin au maître des quais Sifflebruit."}
-t[95125]={o="Regardez Ott forger votre lame."}
-t[95126]={o="Apportez le chef-d’œuvre d’Ott à Trevan Rol, dans la forêt des Pins-Argentés."}
-t[95140]={o="Utilisez la lame de sélénargent pour tuer le vieil Œil-de-feu, dans la forêt des Pins-Argentés."}
-t[95141]={o="Parlez à Krom’rosh à l’avant-poste de Rog’mar, sur les rives Claires."}
-t[95143]={o="Trouvez Tan’jani à Rog’mar sur les rives Claires."}
-t[95144]={o="Livrez la caisse mystérieuse de Rouspétille à Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[95147]={o="Apportez le message de Bolain au capitaine Dalton, à la garde du Sud."}
-t[95148]={o="Apportez le rapport sur les Gnolls de la garde du Sud au chevalier-commandant, au donjon de Fort-Lointain."}
-t[95156]={o="Récupérez 3 ballots de foin pour Amber, au terrain d’entraînement."}
-t[95161]={o="Remettez la lettre tachée de sang à Avette Boichu dans le bois de la Pénombre."}
-t[95162]={o="Réunissez 10 morceaux de viande de sanglier pour Na’zok, près de Bolder’ok."}
-t[95163]={o="Ramenez 10 jeunes brochepâles à la ferme de Na’zok, près de Bolder’ok."}
-t[95165]={o="Placez une charge explosive déclenchable à distance sur les trois bateaux des mers de l’Est."}
-t[95183]={o="Ramassez 10 bonnes pierres pour Hamur, à Bolder’ok."}
-t[95184]={o="Apportez 8 pierres à aiguiser solides à Amber Murmelame, au terrain d’entraînement de Fort-Lointain."}
-t[95189]={o="Rendez l’écu de Lordaeron à dame Dena Kennedy, à Hurlevent."}
-t[95194]={o="Retrouvez l’agent du SI:7 stationné sur l’île de Theramore."}
-t[95195]={o="Récupérez 10 insignes ensanglantés et remettez-les au général Marcus Jonathan, à Hurlevent."}
-t[95196]={o="Retrouvez Sully McCleary dans le marécage d’Âprefange et apprenez-en davantage sur votre mission."}
-t[95198]={o="Utilisez le déguisement du SI:7 pour espionner Jaina et son cercle rapproché dans la tour des mages de Theramore."}
-t[952]={d="Si vous avez suffisamment de temps pour servir de $gmessager:messagère; pour l'arbre-oracle, je pourrais vous demander de remettre un message au bosquet des Anciens, à Sombrivage, au sud d'Auberdine.$b$bVous aurez probablement à effectuer le voyage en hippogryphe, mais j'ai foi en vos compétences. Apportez ceci à Onu, l'Ancien du savoir. Il attend un mot de ma part, tout comme j'attendais un mot de la Clairière de l'Oracle.",o="Livrer le message de Fandral à Onu, au bosquet des Anciens, à Sombrivage, au sud d’Auberdine."}
-t[95204]={o="Rapportez l’écu de Lordaeron à Oran Serpenroule, à Fossoyeuse."}
-t[95212]={o="Récupérez 6 fourrures de léopard en parfait état et rapportez-les à la ferme des Distillambre."}
-t[95213]={o="Rapportez le baril de poudre vide au responsable Thesten à la carrière de Gol’Bolar."}
-t[95214]={o="Récupérez 16 tas de poudre explosive volés sur les Troggs à l’est de la carrière de Gol’Bolar, puis retournez voir le responsable Thesten."}
-t[95216]={o="Récupérez la souche hautement toxique auprès de Croc-Flétri dans les ruines de Lordaeron, pour Theodore Griffs, à Fossoyeuse."}
-t[95217]={o="Récupérez 12 barres de cuivre et 4 peaux de sanglier cuirassées, puis apportez-les à Frast Dokner."}
-t[95218]={o="Parlez à Sefira Semperéclat."}
-t[95219]={o="Apportez le tonneau du port de Poudremèche à Mardrack Puisevert au bastion de Pennelune, en Féralas."}
-t[95248]={o="Rendez-vous au sommet d’Éternité et parlez du village de survivants aux druides."}
-t[95250]={o="Récupérez la tête du baron dans les ruines de Lordaeron et rapportez-la au capitaine Truman."}
-t[95254]={o="Apportez la pince de Traquepince à Fimbo Lubrimitz."}
-t[95260]={o="Trouvez une personne capable de vous aider à identifier le monstre dessiné sur la peau peinte au port de Poudremèche."}
-t[95261]={o="Récupérez 15 entrailles de bête et 8 champignons cadavériques pour Argo Sifflécume."}
-t[95262]={o="Entrez dans la prison d’Alcaz et découvrez ce qu’il est advenu du roi de Hurlevent."}
-t[95263]={o="Retournez voir Sully McCleary dans le marécage d’Âprefange."}
-t[95264]={o="Rapportez la nouvelle à Mathias Shaw, à Hurlevent."}
-t[95267]={o="Appâtez le monstre marin grâce au large amas d’appâts, puis apportez sa tête à Argo Sifflécume."}
-t[95273]={o="Versez le tonique de purification peau-d’écorce que Fennar Crin-de-mousse vous a donné dans l’eau au fond de la tanière des Mort-bois."}
-t[95278]={o="Livrez la missive à Krom’rosh à Rog’mar."}
-t[95283]={o="Parlez à Nazeer Pique-sanglante à Mur-de-Fougères."}
-t[95284]={o="Retrouvez les Kor’krons d’élite disparus."}
-t[95285]={o="Parler à la sergente Ulka pour en apprendre davantage à propos de la situation sur l’île d’Alcaz."}
-t[95288]={o="Récupérez 8 marchandises de contrebande pour Friz Faiblétincelle au port de Poudremèche."}
-t[95293]={o="Livrez la surprise de Friz au capitaine Courbepièce, au rivage d’Estevent."}
-t[95294]={o="Retournez voir Friz Faiblétincelle au port de Poudremèche."}
-t[95295]={o="Parlez au contact de Friz à Baie-du-Butin."}
-t[95296]={o="Parlez au maître des quais Pétivape au port Gentepression, en Tanaris."}
-t[953]={d="Vous trouverez à l'est les ruines d'Ameth'Aran. Elles sont habitées par les esprits sans repos des Bien-nés qui vivaient autrefois dans ces murs, quand les serviteurs d'Azshara y pratiquaient librement leur puissante magie.$b$bOn m'a envoyée pour explorer les ruines et trouver deux grandes tablettes, sur lesquels sont racontées les histoires d'Ameth'Aran et de sa chute. Alors que je lisais les runes, j'ai été surprise par les esprits, et je me suis enfuie.$b$bS'il vous plaît, si vous le pouvez, aventurez-vous dans les ruines et déchiffrez les tablettes pour moi.",o="Étudier les tablettes qui parlent d'Ameth'Aran et de sa chute, puis retourner voir la Sentinelle Tysha Moonblade à Sombrivage."}
-t[95309]={o="Pénétrez dans la prison d’Alcaz et trouvez le commandant Folkar."}
-t[95312]={o="Parlez à Fizbuz Mithril à Gadgetzan."}
-t[95314]={o="Récupérez 8 bouteilles d’élixir des murmures à Ombreval, puis retournez voir Carolai Anise à Brill."}
-t[95315]={o="Apportez la correspondance du capitaine Nials à Demar Brant au donjon de Fort-Lointain, le long de la côte sud-est des rives Claires."}
-t[95316]={o="Utilisez les pommes de pin pour détruire les postes de travail du Règne des cendres."}
-t[95317]={o="Trouvez 12 notes d’expérience sur les cendres gangrenées."}
-t[95318]={o="Tuez 12 acolytes des cendres."}
-t[95319]={o="Récupérez 8 cristaux de gelée gangrenée et 1 cristal de gelée gangrenée immaculé."}
-t[95320]={o="Trouvez le démon emprisonné."}
-t[95321]={o="Demandez des explications à Tazzik au port Gentepression, en Tanaris."}
-t[95322]={o="Trouvez la malle de la Voile sanglante aux abords de Baie-du-Butin, dans la vallée de Strangleronce."}
-t[95325]={o="Trouvez le livre de comptes de la KapitalRisk dans le camp de la KapitalRisk, près du lac Nazfériti dans la vallée de Strangleronce."}
-t[95326]={o="Tuez l’agent de la KapitalRisk et ramenez sa cargaison à Ruzzgot, à Baie-du-Butin."}
-t[95327]={o="Retournez voir Friz Faiblétincelle au port de Poudremèche, sur les rives Claires."}
-t[95328]={o="Rapportez le résidu d’horreur murmurante au père Lankester dans le Quartier de la Guerre de Fossoyeuse."}
-t[95329]={o="Rendez-vous au guet de Terral pour demander son rapport au guetteur Cornélius."}
-t[95330]={o="Remettez les surplus de la ferme de Cassandra à Halligan Turner, au camp de bûcherons de Turner."}
-t[95349]={o="Embarquez à bord d’un perceciel au départ de l’île de Zéphras pour vous rendre en Mulgore, puis parlez à Alaana Marchetempête à votre arrivée."}
-t[95350]={o="Voyagez jusqu’à Orgrimmar et parlez à Thrall dans la vallée de la Sagesse."}
-t[95378]={o="Récupérez les ossements de Frezzlie Popsiffle, Tyaeha Noirserment et Dazka Noirsommeil."}
-t[95379]={o="Tuez Brashann Mornesombre et fouillez son corps pour trouver sa pierre d’âme."}
-t[95380]={o="Récoltez 8 limons de gelée gangrenée."}
-t[95383]={o="Livrez le magot secret de Friz à Tazzik, au port Gentepression."}
-t[95384]={o="Apportez le parchemin partiel à Dudd Sifflerouleau, à Baie-du-Butin."}
-t[95385]={o="Apportez le parchemin partiel à Dudd Sifflerouleau, à Baie-du-Butin."}
-t[954]={d="Les ruines de Bashal'Aran à l'est sont infestées de serviteurs démoniaques. Les fées et les satyres qui ont élu domicile dans la région se nourrissent des énergies magiques du secteur, et leurs pouvoirs augmentent avec le temps passé sur place.$b$bMais malgré cela, j'ai remarqué un sanctuaire dont ils ne s'approchent jamais. A l’ouest des ruines, au sommet d'un petit promontoire, filtre une étrange aura bleue... Il doit y avoir une explication à la répugnance des démons.$b$bJ'aimerais que vous enquêtiez à ce propos.",o="Trouver la source de l’aura bleue dans les Ruines de Bashal'Aran."}
-t[95417]={o="Trouvez les Ogres disparus dans les grottes situées sous Clairsoleil pour Frappe-orteils."}
-t[95418]={o="Apportez la tête de Chogg à Tran’gul à Rog’mar."}
-t[95420]={o="Apportez la tête de Chogg à la cité ogre située au nord."}
-t[95424]={o="Tuez 7 marteleurs du Crépuscule et 7 mandefeu du Crépuscule pour Poing-Serré à Bolder’ok."}
-t[95425]={o="Récupérez Éclate-crâne, qui est détenu par Clank à Bolder’ok."}
-t[95426]={o="Récupérez 8 cargaisons d’approvisionnement de la Horde sur les terrains d’entraînement au nord de Rog’mar."}
-t[95427]={o="Tuez Chogg’Zac dans les cavernes de Clairsoleil et rapportez ses têtes à Frappe-orteils."}
-t[95428]={o="Retournez voir Krom’rosh à Rog’mar."}
-t[95431]={o="Trouvez l’Ogre de Bolder’ok dans la caverne proche."}
-t[95432]={o="Recrutez 5 mineurs ogres."}
-t[95433]={o="Obtenez la masse d’exécution du bourreau Morg dans le Suaire du Crépuscule et rapportez-la à Poing-Serré à Bolder’ok."}
-t[95454]={o="Cherchez le roi Varian Wrynn dans la prison d’Alcaz."}
-t[95472]={o="Apportez la chemise tachée de sueur de Tazzik à Friz Faiblétincelle au port de Poudremèche."}
-t[95483]={o="Retournez voir Thrall à Orgrimmar et informez-le du sort de Varian Wrynn."}
-t[95494]={o="Récupérez 6 peaux de lion des savanes sur les matriarches des savanes et les patriarches des savanes dans les Tarides."}
-t[95495]={o="Apportez le tas de peaux à l’ermite vivant sur la crête qui surplombe les collines Arides dans les Tarides."}
-t[955]={d="Si j'avais à raconter l'histoire de ma vie, il ne fait pas de doute qu'elle dépasserait les limites de votre patience. Disons que ma vie a été longue et douloureuse, et cette forme spectrale qui est la mienne à présent est peut-être le pire de tous ces tourments.$b$bJe suis retenu ici par les pouvoirs de la magie. Bien que mes mots puissent sonner faux, je vous assure que je vous serais reconnaissant au-delà de tout si vous pouviez m’aider à identifier ce qui me retient prisonnier. Un sceau fait partie de ce dispositif, et en examinant les boucles d'oreilles des fées et des grells, je pourrais en trouver la trace.",o="Acquérir 8 Boucles d'oreilles de grell pour Asterion à Bashal'Aran."}
-t[95507]={o="Récupérez 8 gibiers piégés dans les pièges déclenchés un peu partout dans les Tarides."}
-t[95508]={o="Aidez Walton à survivre à la rencontre avec Terry Grangodet et les soldats de Kul Tiras."}
-t[95511]={o="Examinez les sabres de monte pour choisir votre première monture."}
-t[95534]={o="Résolvez le mystère de Strahnbrande et rapportez vos découvertes à Hautebrande."}
-t[9556]={d="You've no doubt been fighting long and hard among the towers, $r. We would like to give something back to you in return for your defense of these lands, but first, you must prove to us you understand the weight of the tragedies that took place here.$b$bWalk the streets of Stratholme and find a vial of the holy water. Once you have it, travel to the mage quarter of Stormwind or the Undercity... There, if you are victorious within these lands, you will find my colleague.",o="Collect a bottle of Stratholme Holy Water from within the city of Stratholme and deliver it to the Lordaeron Mage within the Mage Quarter of Stormwind or the Undercity when your side is victorious in the Eastern Plaguelands."}
-t[95561]={o="Trouvez 6 pommes fraîches pour Tessa Aube-Radieuse, au donjon de Fort-Lointain."}
-t[95562]={o="Tuez Chogg’Zac dans les grottes sous Clairsoleil et récupérez ses têtes pour l’apprentie Claire."}
-t[95568]={o="Récoltez 10 graines non corrompues pour Ketharas."}
-t[95569]={o="Sauvez 12 œufs de chouette d’Hyjal et apportez-les à Ketharas."}
-t[95599]={o="Retrouvez le vieux coffre correspondant à cette clé dans les environs, à Féralas."}
-t[956]={d="Si les grells sont entrés en contact avec le sceau qui verrouille ma prison éternelle, je crois en connaître la cause. Il ne fait pas de doute que le sceau est en la possession du satyre qui les dirige.$b$bJe ressens fortement que cela doit être vrai, $n. L'un des satyres le possède à présent. Si vous pouvez l'obtenir, je serais si proche de pouvoir passer les barreaux de ma prison que les larmes me monteraient aux yeux.",o="Obtenir l'Ancien sceau de pierre de lune et l'apporter à Asterion à Bashal'Aran."}
-t[95601]={o="Tuez 5 brutes surpuissantes et 10 ritualistes du Crépuscule et retournez voir Frappe-orteils à Clairsoleil."}
-t[95602]={o="Détruisez 5 cercles rituels du Crépuscule dans les grottes situées sous Clairsoleil."}
-t[95603]={o="Tuez 5 chauves-souris de la pénombre nichées dans la cathédrale de Fort-Lointain pour sœur Rolande."}
-t[95611]={o="Enterrez les restes au sanctuaire de Ketharas."}
-t[95613]={o="Apportez 5 bougies sanctifiées à sœur Rolande, au donjon de Fort-Lointain."}
-t[95615]={o="Déposez 3 bougies mémorielles sur les tombes du cimetière de la chapelle pour sœur Rolande, au donjon de Fort-Lointain."}
-t[95621]={o="Rendez-vous jusqu’à l’épave de la caravane et apprenez-en davantage sur les raisons de la venue des Kultirassiens."}
-t[95642]={o="Absorbez 25 échantillons dans le catalyseur de cristal auprès des sectateurs du Marteau du crépuscule et des cercles rituels du Crépuscule dans la grotte sous Clairsoleil, pour l’apprentie Claire."}
-t[95643]={o="Tuez 5 ritualistes du Crépuscule et 5 brutes surpuissantes dans les grottes sous Clairsoleil."}
-t[95646]={o="Tuez une horreur des hautes-terres dans les excavations et rapportez son cœur-racine à Rethiel le Gardien vert dans les Paluns."}
-t[95647]={o="Trouver Ardin Grassman dans les excavations"}
-t[95663]={o="Rendez-vous dans les Paluns et retrouvez l’agente nécrotraqueuse dans les collines qui dominent le campement gueule-de-dragon."}
-t[95664]={o="Apportez la relique des Titans à la cime des Anciens, aux Pitons-du-Tonnerre, et cherchez quelqu’un qui saura vous en apprendre davantage à son sujet."}
-t[95682]={o="Éliminez les forces des Gueules-de-dragon présentes sur le site de fouilles, puis retournez auprès de l’agent des nécrotraqueurs à l’extérieur et remettez-lui tout ce que vous aurez récupéré."}
-t[95697]={o="Pénétrez dans les excavations des Paluns et rapportez de la viande de raptor des fourrés."}
-t[957]={d="C'est le savoir de l'un des plus puissants Bien-nés qui a créé le sceau fermant ma prison. À Ameth'Aran, dans les ruines au sud, jumelles de celles-ci, brûle une flamme antique, de couleur bleue. Dans cette flamme, ce sceau pourrait être détruit.$b$bSoyez $gprudent:prudente; dans les ruines, $n.",o="Détruire l'Ancien sceau de pierre de lune à la flamme antique qui se trouve dans Ameth'Aran, puis retourner voir Asterion à Bashal'Aran."}
-t[95737]={o="Parlez à Caitlin Grassman au port de Menethil."}
-t[95748]={o="Utilisez la peau et le charbon pour créer une reproduction de la tablette de la troisième légende trolle."}
-t[95753]={o="Atteignez l’autre totem, à l’extrémité de l’énorme squelette, avant la fin du temps imparti."}
-t[95766]={o="Trouvez l’étrange oiseau des terres corrompues du versant sud-ouest."}
-t[95769]={o="Apportez 6 rouleaux d’étoffe runique à Mez’dan à Sylvancienne, sur le mont Hyjal."}
-t[95770]={o="Explorez le récif Infâme et trouvez l’entrée de la grotte."}
-t[95772]={o="Cherchez Daewyn, le frère de Dorin Lame-chantante, dans les Excavations de Whelgar."}
-t[95773]={o="Récupérez 10 tridents d’écaille-de-mer sur des tirailleurs écaille-de-mer."}
-t[95774]={o="Tuez des Hurans et récupérez 4 parures d’Olgra pour le mémorial de Mankrik."}
-t[95775]={o="Utilisez la peau et le charbon pour créer des reproductions des tablettes trouvées dans la cité Submergée."}
-t[95776]={o="Tuez Var’Taka dans la cité Submergée."}
-t[95786]={o="Trouvez le maître des traditions Dibbs à Austrivage et apportez-lui l’ensemble de rapports de reconnaissance de la côte Sauvage."}
-t[95787]={o="Utilisez la peau et le charbon pour créer des reproductions des tablettes trouvées dans la cité Submergée."}
-t[95788]={o="Récupérez 5 fétiches d’I’lalai sur des Trolls de la cité Submergée."}
-t[95789]={o="Récupérez 10 artéfacts imprégnés de vaudou sur les pirates sel-augures de la cité Submergée."}
-t[95790]={o="Récupérez 15 pages de journal partiellement digérées à la terrasse du Façonneur."}
-t[95791]={o="Éliminez 3 légistes sel-augures ainsi que le capitaine Lèveffroi dans la cité Submergée."}
-t[95792]={o="Tuez 8 dragonnets cendrécailles et 4 guerriers cendrécailles pour Gélinda Resplencuivre."}
-t[95793]={o="Tuez 12 gangregardes sentinelles à Dae’gun."}
-t[95795]={o="Retournez voir Dorin Lame-chantante"}
-t[95798]={o="Apportez le fétiche d’Ilalai à Abra Cadabra, à Dalaran."}
-t[95799]={o="Remettez les traductions d’Ilalai du maître des traditions Dibbs à l’historien Karnik, à Forgefer."}
-t[958]={d="$C. J'aurais quelque chose à vous demander.$b$bConnaissez-vous les ruines d'Ameth'Aran ? Si ce n'est pas le cas, vous les trouverez à l’est de la route principale, à quelque distance au sud. Alors qu'elles abritaient de nombreux Bien-nés puissants, elles ne sont plus à présent que l’image de la destruction à laquelle leurs expériences ont abouti.$b$bLes Sentinelles disent que les esprits des Bien-nés sont toujours là, et qu'ils manient toujours leurs instruments magiques. Nous devons nous emparer de ces reliques, afin de les détruire.",o="Retrouver 7 Reliques de Bien-né pour Thundris Windweaver à Auberdine."}
-t[95803]={o="Apportez la tête de Rudolph Gelhardt à Sylvanas Coursevent, à Fossoyeuse."}
-t[95805]={o="Portez l’encens fumant jusqu’au sanctuaire de An’she et de Mu’sha, dans les collines au sud-est. Vous avez dix minutes avant que l’encens ne soit réduit en cendres !"}
-t[95809]={o="Retourner voir Caitlin Grassman au port de Menethil"}
-t[95810]={o="Apportez la relique des Titans au prospecteur Whelgar sur le site de fouilles des Paluns."}
-t[95882]={o="Apportez l’œil du maître-éclaireur à Neza Flaire-Sang à Rog’mar."}
-t[95883]={o="Récupérez une âme torturée sur les morts-vivants des environs, au Péril de Beren, dans la forêt des Pins-Argentés."}
-t[95884]={o="Trouvez la pierre à offrandes au Péril de Beren, dans la forêt des Pins-Argentés."}
-t[95885]={o="Utilisez l’âme torturée pour faire une offrande de sang sur la pierre à offrandes au Péril de Beren."}
-t[959]={d="Oups !$b$bJ'ai eu une petite mésaventure, comme vous pouvez le voir ! La cargaison du matin venant de Baie-du-Butin était énorme. Enorme je dirais ! J'ai jamais vu autant de caisses. Bien, j'essayais d'expédier rapidement les choses alors j'ai commencé à décharger un peu plus que je ne pouvais soutenir. C'est à ce moment-là que tout s'est cassé la gueule.$b$bAvant que je sache ce qu'il se passait, j'ai vu cette peste de Magglish le Dingue filer avec une bouteille de porto vieille de 99 ans. Je l'ai poursuivi jusqu'aux Cavernes des lamentations. Pas question d'y rentrer, quand même.$b$bPeut-être êtes-vous suffisamment $gcourageux:courageuse; pour aller le retrouver ?",o="Le grutier Bigglefuzz de Ratchet veut que vous repreniez la Bouteille de porto vieille de 99 ans à Magglish le Dingue, qui se cache dans les Cavernes des lamentations."}
-t[95912]={o="Apportez la bannière du maître-lame à Amber Murmelame, au donjon de Fort-Lointain."}
-t[95913]={o="Récupérez 3 fourrures de coyote pour Tessa Aube-Radieuse, au donjon de Fort-Lointain."}
-t[95924]={o="Tuez 6 matriarches ravasaures, 9 ravasaures cuiraciers et Crête-venin à la terrasse du Façonneur."}
-t[95925]={o="Trouvez des points de repère intéressants sur la terrasse du Façonneur et complétez la carte des explorateurs à chacun d’eux."}
-t[95926]={o="Récupérez un fragment de cristal épuisé, incolore, près du cristal achromatique, sur la terrasse du Façonneur."}
-t[95928]={o="Apportez un cristal humide, un cristal chargé, un cristal nocif et un cristal ardent de la terrasse des Façonneurs à Mayena Chercheterre."}
-t[95934]={o="Trouvez un cristal de draconite cubique pour Gélinda Resplencuivre."}
-t[95935]={o="Apportez la tête de Scaldaron à Cédric Dalton, à la garde du Sud."}
-t[95936]={o="Apportez la tête de Scaldaron à Krom’rosh, à Rog’mar."}
-t[95943]={o="Retrouvez la caisse de contremaître à Bertrand Front-de-fer, et rapportez-la-lui au donjon de Fort-Lointain."}
-t[95951]={o="Récupérez du bois dans les tas de bois de paysan au camp de bûcherons de Turner, puis taillez-les en 20 lances transperçantes de fortune."}
-t[95955]={o="Empalez 10 crocilisques d’eau douce, puis retournez voir Tan’jani, à Rog’mar."}
-t[95957]={o="Donnez la chope écumeuse de Zizplink à Gray Aube-Radieuse, au port de Poudremèche."}
-t[95961]={o="Trouvez Gray Aube-Radieuse au port de Poudremèche."}
-t[95975]={o="Cueillez 20 fleurs sauvages et apportez-les à Tessa Aube-Radieuse, au donjon de Fort-Lointain."}
-t[95981]={o="Tuez 8 sorciers de Dalaran et 8 guetteurs de Dalaran pour le prêtre des ombres Allister au Sépulcre."}
-t[95982]={o="Livrez 10 ragoûts de fruits de mer saumâtres à Jasper Engrechange au port de Poudremèche."}
-t[95983]={o="Apportez le crâne rongé au guetteur Cornélius, au guet de Terral."}
-t[95984]={o="Apportez un bec de haut-trotteur intact au guetteur Cornélius, au guet de Terral."}
-t[95986]={o="Utilisez l’appel des hauts-trotteurs pour appeler le chef de la troupe de lions. Tuez la bête et récupérez sa peau pour le guetteur Cornélius au guet de Terral."}
-t[95988]={o="Récupérez 3 unités de bave de clampant, d’appât frais, de dégraissant gobelin et de poison périmé pour l’aubergiste Zizplink, au port de Poudremèche."}
-t[95991]={o="Apportez le croc de Gueule-Fantôme à Wheatley, au donjon de Fort-Lointain."}
-t[95992]={o="Apportez le croc de Gueule-Fantôme à Tan’jani, à Rog’mar."}
-t[95998]={o="Asseyez-vous près du feu de camp basique de Sam et attendez de recevoir l’amélioration Repos amplifié."}
-t[95999]={o="Apportez le bâton brisé de l’incinérateur Gar’im au magistrat Salomon à Comté-du-Lac."}
-t[96]={d="Prendre l'éclat. Prendre l'éclat et donner la vie.$B$BDonner la vie et comprendre. Comprendre que l'eau, c'est la vie... La corruption détruit la vie.$B$BLe pouvoir de l'eau protège et donne la vie.",o="Apporter l'Éclat d'eau à Islen Waterseer dans les Tarides."}
-t[96003]={o="Utilisez l’œil d’influence infinie sur Bethra’zel et Mazzotripe pour siphonner leur puissance avant de leur porter un coup fatal."}
-t[96009]={o="Ramassez 10 tas de bois au camp de bûcherons de Turner pour Bertrand Front-de-fer, du donjon de Fort-Lointain."}
-t[96010]={o="Récupérez des éclats et des fragments de pylône, conservés sous bonne garde dans les villages des Magram et des Gelkis. Rapportez-les à Mordent Ombrégale."}
-t[96015]={o="Terrassez 5 mineurs ogres et 5 subjugateurs du Crépuscule dans la grotte proche du Suaire du Crépuscule pour le sergent Faillan."}
-t[96016]={o="Remettez l’œil de la tempête à Bath’rah la Vigie des vents, dans les montagnes d’Alterac."}
-t[96018]={o="Obtenez le tamis de mana à l’intérieur du temple de Shen’dralas et utilisez-le pour collecter des cristaux de mana ancestral. Quand vous avez suffisamment de mana, renforcez les pylônes et retournez voir Mordent Ombrégale."}
-t[96025]={o="Retrouvez l’amie d’Elaena au sommet d’Hyjal."}
-t[96026]={o="Apportez 10 pierres de lest lourdes à Hamur, à Bolder’ok."}
-t[96031]={o="Parlez à Gretta Finfuseau, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96044]={o="Parlez à Tognus Flammesilex, à Kharanos, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96045]={o="Parlez à Vosur Brakthel, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96046]={o="Parlez à Yarr Martèlepierre, à Kharanos, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96047]={o="Parlez à Thamner Pol, à Kharanos, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96050]={o="Parlez à Paxton Ganter, près du lac Glacial en Dun Morogh, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96055]={o="Parlez à Reyna Branchepierre, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96056]={o="Parlez à Balthus Ecorchepierre, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96057]={o="Parlez à Uthrar Threx, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96058]={o="Parlez à Bronk Bâfrengin, à Kharanos, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96059]={o="Parlez à Thonys Pierrepilier, à Forgefer, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96060]={o="Servez-vous de la lame fantasmatique pour tuer 8 animaux sauvages à Shen’dralas, puis retournez voir Vindael, au temple."}
-t[96063]={o="Récupérez 8 fioles d’émanations du marécage pour Slibo Bekdanlo."}
-t[96067]={o="Aidez Slibo à tester sa création."}
-t[96075]={o="Récupérez la mission de Nefarian sur le général Drakkisath, la licence de surveillant sur le seigneur Wyrmthalak, tous deux au pic Rochenoire, ainsi que le contrat de mariage de Barbe-de-Bronze sur l’empereur Thaurissan, dans les profondeurs de Rochenoire. Rapportez ensuite ces documents à Pix Xizzix, à Baie-du-Butin."}
-t[96076]={o="Rendez-vous à Hache-Tripes pour récupérer une graine de gangrevigne sur Alzzin le Modeleur, un souvenir antique sur le prince Tortheldrin et une bague de petit doigt orné d’un diamant en pierre terrestre sur le roi Gordok. Rapportez ensuite ces objets à Pix Xizzix, à Baie-du-Butin."}
-t[96077]={o="Apportez l’anneau à Michelle Belle à l’auberge de la Fierté du lion, dans la forêt d’Elwynn."}
-t[96078]={o="Apportez les reproductions des tablettes au maître Gadrin, au village de Sen’jin, à Durotar."}
-t[96081]={o="Trouvez 20 étoffes de tisse-mage pour frère Lowley, au donjon de Fort-Lointain."}
-t[96082]={o="Pansez les plaies de 3 soldats blessés pour frère Lowley."}
-t[96083]={o="Parlez à sœur Rolande, à la chapelle du donjon de Fort-Lointain."}
-t[96084]={o="Prélevez un échantillon d’eau potable dans les plaines pour sœur Rolande, à la chapelle du donjon de Fort-Lointain."}
-t[96085]={o="Trouvez la créature à l’origine de la contamination de l’eau potable et abattez-la, avant de retrouver sœur Rolande à la chapelle du donjon de Fort-Lointain."}
-t[96088]={o="Récupérez la larme d’Ysera sur l’ombre d’Eranikus dans le temple Englouti, la marque de Xavius sur Varrox Mornesabot au repaire des Noiregueules, ainsi que le cachet de Freya sur Nanaya à la terrasse du Façonneur. Rapportez ensuite ces reliques à Pix Xizzix, à Baie-du-Butin."}
-t[96101]={o="Asseyez-vous près du feu de camp basique de Raan et attendez de recevoir l’amélioration Repos amplifié."}
-t[96102]={o="Parlez à Snang, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[96103]={o="Apportez le crâne rongé à Neza Flaire-Sang, à Rog’mar."}
-t[96104]={o="Apportez un bec de haut-trotteur intact à Neza Flaire-Sang, à Rog’mar."}
-t[96105]={o="Utilisez l’appel des hauts-trotteurs pour appeler le chef de la troupe de lions. Tuez la bête et récupérez sa peau pour Neza Flaire-Sang à Rog’mar."}
-t[96107]={o="Apportez 6 plumes de busard des plaines à Neza Flaire-Sang, à Rog’mar."}
-t[96108]={o="Apportez 4 échantillons de venin de vipère de la clairière à Neza Flaire-Sang, à Rog’mar."}
-t[96109]={o="Rapportez 6 peaux de lion prisées à Neza Flaire-Sang, à Rog’mar."}
-t[96125]={o="Trouvez Dunston Willis quelque part à Bolder’ok."}
-t[96126]={o="Trouvez Gronok le Boucher, tuez-le, et rapportez la clé des chaînes à Dunston."}
-t[96130]={o="Abattez Chakuyak, puis rapportez sa fourrure."}
-t[96131]={o="Apportez la branche diffusant une faible lueur à Ketharas."}
-t[96135]={o="Utilisez les totems tordus pour mettre un terme au rituel des Hurans."}
-t[96137]={o="Terrassez 10 jeunes ravageurs noirs et 7 ravageurs noirs, puis retournez voir Sirra Von’Indi à Sombre-Comté pour de plus amples informations."}
-t[96138]={o="Terrassez 8 guerriers Brisepoing et 4 sous-chefs Brisepoing, puis retournez voir Sirra Von’Indi à Sombre-Comté pour en savoir plus."}
-t[96139]={o="Fouillez la Colline-aux-Corbeaux à la recherche de tout élément intéressant, puis retournez voir Sirra Von’Indi à Sombre-Comté."}
-t[96145]={o="Retrouvez Phoebe Hauteplume au sanctuaire d’Aviana."}
-t[962]={d="La Société royale des apothicaires, basée dans la grande ville d'Undercity de Lordaeron, m'a envoyée ici pour une mission très particulière, $n. Peut-être souhaitez-vous m'aider, et ainsi aider la Dame noire, dans nos efforts pour faire progresser les Réprouvés.$b$bJ'ai récemment étudié un spécimen rare de flore appelé Fleur de serpent. Je crois qu'en grande quantité cette herbe a un bon potentiel.$b$bMalheureusement, elle ne pousse qu’au plus profond des Cavernes des lamentations, un réseau de cavernes situé dans les Tarides.",o="L'Apothicaire Zamah à Thunder Bluff veut que vous récoltiez 10 Fleurs de serpent."}
-t[96204]={o="Accompagnez Lumina Chantelevent et aidez-la à s’échapper du donjon de Fenris."}
-t[96209]={o="Allez voir Orokai à Reflet-de-Lune."}
-t[96222]={o="Rapportez le fragment de clé des Maraudines à Umarak, en Désolace."}
-t[96241]={o="Utilisez l’extracteur de toxines pour récolter 5 échantillons de toxine de la cime du Chagrin sur des cadavres rongés, à la cime du Chagrin."}
-t[96243]={o="Trouvez Teo Martel-tempête en Dun Morogh."}
-t[96252]={o="Récupérez 8 bracelets hauteplumes ternis dans les nids des Harpies ailes-de-ver."}
-t[96255]={o="Tuez la gelée gangrecendre éveillée."}
-t[96259]={o="Tuez 10 jeunes araignées de la cime du Chagrin et 5 soldates de la cime du Chagrin."}
-t[96260]={o="Récupérez 3 fils de soie cristalline sur des tisseuses de la cime du Chagrin."}
-t[96261]={o="Tuez la mère des couvées Valraxx, à la cime du Chagrin."}
-t[96262]={o="Ramassez 10 pommes de pin piquantes aux pieds d’arbres sains."}
-t[96264]={o="Éliminez Charlga Trancheflanc au kraal de Tranchebauge et recueillez des renseignements sur les plans des Hurans."}
-t[96294]={o="Apportez la lettre récupérée sur la mère des couvées Valraxx à Muln Rageterre, sur le plateau de Guette-ciel."}
-t[96296]={o="Trouvez et enlevez 6 nœuds corrompus des arbres avoisinants."}
-t[963]={d="À la suite des batailles au Puits d'éternité, j'ai appris qu'Ameth'Aran avait été détruit, et son peuple tué, y compris mon bel amour Anaya.$b$bJe n'aurais jamais cru, des milliers d'années plus tard, que des souvenirs d'Anaya hanteraient toujours mes rêves. Frappé de stupeur, j'ai erré dans les bois de Sombrivage, et j’ai retrouvé les ruines d'Ameth'Aran... Là j’ai vu l'esprit hanté de ma bien-aimée.$b$bElle doit être libérée, mais je n'ai pas le cœur de faire cela. Son esprit doit être détruit.",o="Libérer l'esprit d'Anaya Dawnrunner et rapporter son pendentif à Cerellean Whiteclaw à Auberdine."}
-t[96301]={o="Entrez dans le Puits d’éternité et observez ses effets sur le cœur dégoulinant de venin."}
-t[96302]={o="Prenez l’encens de Marn et laissez la fumée purifier l’air à proximité de la dépouille d’Archimonde."}
-t[96303]={o="Utilisez la branche enchantée pour libérer 5 feux follets près de Nordrassil."}
-t[96321]={o="Trouvez quelqu’un sur le mont Hyjal qui pourrait être intéressé par le bâton diffusant une faible lueur."}
-t[96322]={o="Parlez à Gangrechique."}
-t[96332]={o="Pénétrez dans la prison d’Alcaz, puis tuez 15 soldats strashaz ainsi que 8 enchanteresses strashaz. Rapportez également la tête de la maîtresse des marées Ca’zass à la sergente Ulka."}
-t[96334]={o="Pénétrez dans la prison d’Alcaz et récupérez 8 foulards rouge sang sur les Humains qui s’y trouvent."}
-t[96335]={o="Récupérez la clé de menottes d’Alcaz sur l’Interrogateur dans la prison d’Alcaz."}
-t[96337]={o="Utilisez la note que Mason Connery vous a remise pour trouver son trésor caché."}
-t[96369]={o="Retournez voir le commandant Folkar."}
-t[96381]={o="Entrez dans la prison d’Alcaz et tuez 15 soldats strashaz, ainsi que 8 enchanteresses strashaz. Rapportez également la tête de la maîtresse des marées Ca’zass à Sully McCleary."}
-t[96390]={o="Tuez 10 espions sombrefer à Dun Morogh."}
-t[96391]={o="Remettez la carte sombrefer au terre-voyant Farsen, à Dun Morogh."}
-t[96392]={o="Parlez au terre-voyant Farsen et demandez-lui de vous prêter sa double vue pour observer la menace des Sombrefer."}
-t[96393]={o="Pénétrez dans la salle des Thanes, sous le Vieux Forgefer, et emparez-vous de la tête de Durgen Mornemartel."}
-t[96394]={o="Tuez 15 apparitions enragées et 10 âmes tourmentées, puis accordez le repos à l’esprit de Courbenclume."}
-t[96395]={o="Apaisez l’esprit de Faldrim Courbenclume, puis retournez voir la domestique fantomatique dans la salle des Thanes."}
-t[964]={d="La clé pour accéder à Scholomance s'appelle une Clé squelette. Elle doit être forgée à partir des restes d'un squelette - de plusieurs en fait - et doit être renforcée des métaux les plus robustes dans un moule particulier. Enfin, un sceau de pouvoir provenant d'une créature naturellement capable d'ouvrir le portail de Scholomance permettra à la clé d'avoir la fonction désirée.$B$BMais commençons par le commencement, $N. Nous allons avoir besoin de Fragments de squelette pour forger la clé. Les squelettes d'Andorhal devraient nous les fournir, mais ceux en dehors des murs devraient pouvoir faire l'affaire également.",o="Apporter 15 Fragments de squelette au Pharmacien Dithers à la Barricade, dans les Maleterres de l'ouest."}
-t[96403]={o="Récupérez 8 héritages nains dans la salle des Thanes."}
-t[96408]={o="Inspectez le campement qui domine la carrière de Gol’Bolar."}
-t[96435]={o="Jetez les ossements des démonistes dans le tas d’os près des flaques de gelée."}
-t[96438]={o="Examinez le site de la bataille du convent de Mannoroc en Désolace."}
-t[96449]={o="Utilisez le vieux canot du port de Menethil pour chercher Aeonas."}
-t[96476]={o="Cherchez des traces d’Aeonas au sanctuaire d’Émeraude dans Gangrebois."}
-t[96494]={o="Repérez le point de renfort noirépine à l’entrée du sommet d’Hyjal."}
-t[965]={d="Salutations, jeune $r. Je m'appelle Elissa Starbreeze, et il est de mon devoir de protéger Auberdine de tout mal.$b$bÀ cette fin, j'ai envoyé Balthule Shadowstrike observer les événements étranges qui se produisent près de la Tour d'Althalaxx au nord-est.$b$bIl aurait déjà dû revenir. J'ai peur qu'il ait rencontré un danger imprévu dans la forêt. J'apprécierais beaucoup si vous pouviez le trouver et vous assurer qu'il va bien.",o="Trouver Balthule Shadowstrike près de la Tour d'Althalaxx à Sombrivage."}
-t[96529]={o="Apportez les renseignements noirépines à maître Mathias Shaw à Hurlevent."}
-t[96550]={o="Utilisez le fourreau brodé pour parler au vétéran et découvrir son histoire au surplomb de Sylvancienne."}
-t[96558]={o="Récupérez la cache de combat enfouie sur le mont Hyjal."}
-t[96559]={o="Localisez le kit de survie de pilote de Fenwick Changeressort."}
-t[96561]={o="Trouvez l’étang de pêche situé près de la scierie de l’Alliance en ruines au Berceau de la tranquillité."}
-t[966]={d="Un groupe de démonistes s'est établi autour et à l'intérieur de la tour. Je serais retourné à Auberdine pour rendre compte à Elissa plus tôt, mais j'avais peur de rater quelque chose une fois parti.$b$bDelgren suspectait qu'une telle compagnie puisse se rassembler à la tour, mais il n’en savait pas la cause.$b$bQuelques morceaux de parchemins appartenant à ces démonistes ont atterri entre mes mains, mais j'en ai besoin d'autres pour compléter le puzzle. Je vous avertis cependant de ne pas vous aventurer dans la tour, les démonistes qui s'y trouvent sont beaucoup trop puissants !",o="Collecter 4 Parchemins passés pour Balthule Shadowstrike près de la Tour d'Althalaxx."}
-t[96603]={o="Apportez 10 granules de magie instable à l’archimage Célindra, à Dalaran."}
-t[96604]={o="Asseyez-vous près du feu de camp basique de Brakk et attendez de recevoir l’amélioration Repos amplifié."}
-t[96605]={o="Asseyez-vous près du feu de camp basique de Kaga et attendez de recevoir l’amélioration Repos amplifié."}
-t[96606]={o="Asseyez-vous près du feu de camp basique de Lyreena et attendez de recevoir l’amélioration Repos amplifié."}
-t[96607]={o="Asseyez-vous près du feu de camp basique d’Eleanor et attendez de recevoir l’amélioration Repos amplifié."}
-t[96608]={o="Asseyez-vous près du feu de camp basique d’Eric et attendez de recevoir l’amélioration Repos amplifié."}
-t[96609]={o="Apportez 10 bouteilles de vin chatoyant de Lune-d’Argent à Arille Mirazur à Dalaran."}
-t[96616]={o="Récupérez 12 silphiums d’Hyjal."}
-t[96622]={o="Livrez le cataplasme de silphium d’Hyjal à Enho et Maruke."}
-t[96626]={o="Parlez à Tomas, à Comté-de-l’Or, pour apprendre à cuisiner."}
-t[96627]={o="Parlez à Sam Salsepareille près de Comté-de-l’Or."}
-t[96628]={o="Apportez le paquet de fournitures à Eric Brillemartel près de Kharanos."}
-t[96629]={o="Parlez à Gremlock Pilsnor, à Kharanos, pour apprendre à cuisiner."}
-t[96630]={o="Apportez le journal à Lyreena Lamebrune, près de Dolanaar."}
-t[96634]={o="Parlez à Zarrin, à Dolanaar, pour apprendre à cuisiner."}
-t[96638]={o="Parlez à Raan Aile-sauvage près de Shen’dar."}
-t[9664]={d="Bienvenue dans les Maleterres, $n. Comme vous le savez, les réprouvés et leurs alliés continuent à tenir les territoires à l’ouest d’ici, malgré tous nos efforts. Les commandants de l’Alliance ont décidé qu’ici, dans l’est, nous allons établir de nouvelles fortifications pour resserrer l’étau autour de nos ennemis.$B$BNous devons nous emparer des tours abandonnées depuis les jours anciens de Lordaeron, et les reconstruire pour atteindre notre objectif. Ces régions sont dangereuses, nous pourrions avoir besoin de votre aide.",o="Capturez la Tour de la garde de la couronne, la Tour du Mur d’est, la Tour du Col du nord et la Tour de Pestebois dans les Maleterres de l’est. Revenez ensuite voir l’émissaire Whitebeard à la Chapelle de l’Espoir de Lumière."}
-t[96646]={o="Parlez à Zerril Douce-Brise à Shen’dar pour apprendre à cuisiner."}
-t[9665]={d="Les agents des Réprouvés ont découvert un complot de l’Alliance pour établir de nouvelles bases dans les Maleterres de l’est, en profitant de tours abandonnées dans toute la région.$B$BNous devons à tout prix repousser les incursions de l’Alliance, car nous ne pouvons pas nous permettre de les laisser établir une présence significative sur notre frontière est. Notre plan actuel est de les chasser des tours dont ils auraient pu s’emparer, et d’occuper celles que nous avons sous notre contrôle pour prévenir leurs attaques à venir.",o="Capturez la Tour de la garde de la couronne, la Tour du Mur d’est, la Tour du Col du nord et la Tour de Pestebois dans les Maleterres de l’est. Revenez ensuite voir l’émissaire Gormok à la Chapelle de l’Espoir de Lumière."}
-t[96652]={o="Apportez le journal à Brakk près de Tranchecolline."}
-t[96655]={o="Parlez au cuisinier Torka, à Tranchecolline, pour apprendre à cuisiner."}
-t[96656]={o="Parlez à Eleanor Shackleton, près de Brill."}
-t[96658]={o="Parlez à William Pickman, à Brill, pour apprendre à cuisiner."}
-t[96659]={o="Apportez le paquet de fournitures à Kaga Sabot-sauvage près de Sabot-de-Sang."}
-t[96661]={o="Parlez à Pyall Sabots-Feutrés, à Sabot-de-Sang, pour apprendre à cuisiner."}
-t[96666]={o="Améliorez votre réputation auprès du terrier des Peau-d’écorce jusqu’au niveau Amical."}
-t[96674]={o="Capturez et ramenez 6 moutons en fuite."}
-t[96676]={o="Apportez l’équipement de l’Alliance à Johun « Uppercut » Dillas sur Hyjal."}
-t[967]={d="Mon maître, Delgren le Purificateur, est un paladin qui a gracieusement offert son assistance pour défendre nos forêts contre les démons et les morts-vivants. Il m'a beaucoup appris sur le Feu sacré et sur l'art de la bataille.$b$bDelgren doit être mis au courant des opérations du culte immédiatement.$b$bVous le trouverez loin au sud, au poste de Maestra dans la forêt d'Ashenvale. Faites vite, j'ai peur que la menace que représente la Rive noire n'augmente d'heure en heure.",o="Remettre la Lettre de Balthule à Delgren le Purificateur dans la forêt d'Ashenvale."}
-t[96770]={o="Tuez le féticheur Zum’rah et rapportez sa tête à l’archimage Lan’dalock, à Dalaran."}
-t[96771]={o="Rendez-vous au bastion Krol’dok et terrassez Zalfan Lunombre."}
-t[96772]={o="Récupérez le journal de Zarla dans les profondeurs de la prison d’Alcaz."}
-t[96773]={o="Récupérez l’Œil du Porte-froid dans les souilles de Tranchebauge."}
-t[96774]={o="Récupérez une idole antique des Gurubashi dans la cité Submergée."}
-t[96775]={o="Tuez le féticheur Zum’rah et rapportez sa tête à Mazu’kon, en Mulgore."}
-t[96776]={o="Récupérez le cristal connu sous le nom de radiance d’An’she, dans Maraudon."}
-t[96779]={o="Trouvez le seigneur Tomas dans le donjon de Fort-de-Durn, dans les contreforts de Hautebrande, et tuez-le. Revenez ensuite voir Myrokos Sourdeforme."}
-t[96781]={o="Volez le rapport d’éclaireur de Barton, puis rapportez-le à Myrokos Sourdeforme, au manoir de Ravenholdt."}
-t[96782]={o="Retrouvez la lame de la maison Perenolde et l’égide royale de Perenolde dans les ruines d’Alterac. Rapportez-les ensuite à Myrokos Sourdeforme."}
-t[96783]={o="Volez un uniforme du Syndicat au manoir de Nordclos afin d’infiltrer le donjon de Stromgarde."}
-t[96784]={o="Portez le déguisement d’un membre du Syndicat, puis trouvez quelqu’un qui soit au courant de la transaction secrète au donjon de Stromgarde."}
-t[96785]={o="Dans le donjon de Stromgarde, trouvez de quoi convaincre Anastasia de vous révéler les détails de cette transaction secrète."}
-t[96786]={o="Interrompez la transaction secrète et récupérez l’objet destiné au Syndicat. Rapportez-le ensuite à Myrokos Sourdeforme, au manoir de Ravenholdt."}
-t[96796]={o="Apportez la pièce détachée à la bricoleuse du nom de Kaylaena dans la partie basse d’Hyjal."}
-t[96797]={o="Rendez-vous au Rempart-du-Néant dans les terres Foudroyées et retrouvez le sergent Danneth."}
-t[96798]={o="Trouvez le sergent Danneth quelque part dans les grottes des Anneaux du serpent, au sud-est de Rempart-du-Néant."}
-t[96799]={o="Parlez au sergent Danneth, à Rempart-du-Néant."}
-t[968]={d="Bien qu'affreusement usé et égratigné, le titre est encore lisible sur la couverture :$B$BLes puissances d'en bas.$B$BÀ l'intérieur du livre écorné se trouve une liste de noms imprononçables affublés d'horribles titres, des méthodes de culte, des sacrifices conseillés... dont beaucoup incluent des créatures humanoïdes, vivantes.$B$BAu verso de la couverture, sont inscrits les mots suivants : \"Runes et malédictions de Bonegrip, la caverne lugubre, Ironforge. Propriétaire : Gerrig Bonegrip.\"$B$BSi Bonegrip vend de tels livres, peut-être qu'il rachètera celui-ci.",o="Apporter le Livre : Les puissances d'en bas à Gerrig Bonegrip, dans la caverne lugubre de Forgefer."}
-t[96800]={o="Récupérez La Magie perdue des maîtres des runes au monastère Écarlate."}
-t[96811]={o="Escortez le sergent Danneth hors des grottes des Anneaux du serpent, jusqu’au Rempart-du-Néant."}
-t[96812]={o="Retournez voir la directrice Aria, à Dalaran, et informez-la de l’intention du sergent Danneth de recueillir Randal."}
-t[96821]={o="Tuez 6 rampantes noirecrêtes et 6 rôdeuses noirecrêtes dans le sud de Durotar, puis informez-en Gar’thok à Tranchecolline."}
-t[96822]={o="Récupérez la hache d’armes d’écumeur, l’arc d’écumeur et le bouclier d’écumeur aux alentours du donjon de Tiragarde, puis rapportez-les à Turroc à Tranchecolline."}
-t[96825]={o="Le cuisinier Torka de Tranchecolline souhaite que vous ramassiez 8 figues de Barbarie dans les terres des Tranchecrins à l’ouest de la ville."}
-t[96830]={o="Cherchez des signes de la présence de la Horde au nord-ouest du mont Hyjal."}
-t[96833]={o="Prévenez les autres habitants de la montagne de la présence de la chimère agressive nommée Ghansurok."}
-t[96873]={o="Pa’zula du village de Sen’jin vous demande de récupérer 3 résidus lumineux. Vous pourrez obtenir des résidus lumineux en désenchantant les pendentifs maléficiés obtenus sur les Trolls des îles de l’Écho."}
-t[96874]={o="Ug’thok d’Orgrimmar souhaite que vous récupériez 5 échines défraîchies sur les bêtes des falaises du Tonnerre, en plus de 5 silex à aiguiser brutes."}
-t[96875]={o="Kamari d’Orgrimmar souhaite que vous récupériez 5 peaux de lézard rugueuses sur les bêtes des falaises du Tonnerre, ainsi que 2 peaux légères traitées."}
-t[96876]={o="Rapportez son sac à Ukor dans le sud de Durotar."}
-t[96877]={o="Rapportez le sabot d’Halikor à Orgrimmar."}
-t[96895]={o="Trouvez le membre de l’Aube d’argent près de l’entrée de Fossoyeuse."}
-t[96896]={o="Assistez à la conversation entre Danitha Morr et Leonid Barthalomew le Révéré."}
-t[96897]={o="Tuez 8 néophytes sombres et 8 massacreurs sombres dans les clairières de Tirisfal."}
-t[96898]={o="Rassemblez 12 fragments de cristal nécrotique dans les clairières de Tirisfal."}
-t[96899]={o="Retrouvez Leonid Barthalomew à la forteresse de Bandarion, dans les clairières de Tirisfal."}
-t[969]={d="Rien qu’à vous regarder, je vois que vous voulez un charme de chance. Mau'ari sait tout !$B$BLà-bas, dans le sud du Berceau, vous trouverez un canyon où les géants collectent des éclats de glace. Vous pouvez toujours prélever vous-mêmes des éclats sur le canyon. Ils ont une puissante qualité de réflexion.$B$BRapportez 10 Eclats cognegivre, et mon charme de chance sera à vous.",o="Collecter 10 Eclats cognegivre pour le sorcier-docteur Mau'ari à Long-guet."}
-t[96912]={o="Gagnez 10 duels."}
-t[96913]={o="Terminez 3 batailles pour le goulet des Chanteguerres."}
-t[96914]={o="Éliminez 25 personnages-joueurs de la faction adverse au goulet des Chanteguerres."}
-t[96915]={o="Terminez 3 batailles pour le bassin Arathi."}
-t[96930]={o="Retournez voir le corbeau curieux."}
-t[96931]={o="Touchez l’effigie de la corneille située sur le pont surplombant le Berceau de la tranquillité pour invoquer la déesse sauvage, Jereman."}
-t[96939]={o="Parlez au dieu sauvage Marrosis."}
-t[96957]={o="Récoltez 20 os blanchis par le soleil."}
-t[96959]={o="Allumez les deux feux de joie à Dae’gun et retournez voir Yashiro."}
-t[96964]={o="Parlez au dieu sauvage Renalard."}
-t[96971]={o="Récupérez 8 paquets de fournitures abandonnées."}
-t[96978]={o="Parlez au dieu sauvage Kala’th."}
-t[96979]={o="Remplissez la goudre de Galvinquam Feuilsyre à la cascade un peu plus loin."}
-t[96982]={o="Examinez les kodos de monte pour choisir votre première monture."}
-t[96983]={o="Frayez-vous un chemin à travers Dae’gun avec Yashiro."}
-t[96984]={o="Récupérez le granule arcanique pour le magus Wordeen Toisevide à Moulin-de-Tarren."}
-t[96986]={o="Triomphez d’Atrexis le Chevalier de la tombe dans la cité de Dalaran pour Melisara à Moulin-de-Tarren."}
-t[96987]={o="Récupérez La fondation de Dalaran dans la cité de Dalaran pour Rexxie Pincentime près de l’entrée des égouts."}
-t[96988]={o="Récupérez 6 noyaux de sentinelles fissurés dans la cité de Dalaran pour le docteur Martin Felben à Fossoyeuse."}
-t[96989]={o="Examinez les raptors de monte pour choisir votre première monture."}
-t[96991]={o="Apportez les affaires de Galvinquam à Marn Eucorne au sommet."}
-t[96992]={o="Fouillez les bâtiments calcinés du Berceau de la tranquillité pour trouver 6 supports en métal et 30 clous, puis retournez voir Johun « Uppercut » Dillas sur Hyjal."}
-t[96994]={o="Examinez les loups de monte pour choisir votre première monture."}
-t[96996]={o="Examinez les trotteurs de monte et choisissez votre première monture."}
-t[96997]={o="Examinez les chevaux morts-vivants pour choisir votre première monture."}
-t[96998]={o="Apportez l’étui de peintures de guerre à quelqu’un qui pourrait le reconnaître."}
-t[96999]={o="Apportez l’étui de peintures de guerre à quelqu’un au village de Sen’jin."}
-t[97]={d="Prévenez immédiatement le commandant Ebonlocke que les écritures concordent, $N ! Ses soupçons étaient fondés !",o="Prévenir le commandant Ebonlocke."}
-t[970]={d="La lettre de Balthule est désespérée. Ce culte de la Rive noire m'irrite au plus haut point et doit être éradiqué. J'ai eu affaire à quelques vermines de la Rive noire au nord-est d'ici à Ordil'Aran. L'un d'entre eux possède une gemme d'âme, qui je crois détient le secret de la puissance de ce culte.$B$BApportez-la-moi, et je serai capable de déchiffrer les secrets qu'elle contient.",o="Trouver une Gemme d'âme luminescente et la rapporter à Delgren le Purificateur au poste de Maestra."}
-t[97000]={o="Fouillez les camps de l’Alliance détruits d’Hyjal à la recherche de traces du père d’Abigail Sawyer, Lawrence."}
-t[97001]={o="Apportez le registre de la famille Sawyer à Abigail Sawyer dans le quartier de la Guerre de Fossoyeuse."}
-t[97003]={o="Rapportez la tête de Chol’aruk à Gur’ak dans les Tarides."}
-t[97005]={o="Rapportez la tête de Chol’aruk à Bainham dans les Tarides."}
-t[97006]={o="Apportez le registre de la famille Sawyer au surveillant royal Bauhaus dans le quartier des Marchands de Fossoyeuse."}
-t[97007]={o="Rendez le registre de la famille Sawyer notarié à Abigail Sawyer dans le quartier de la Guerre."}
-t[97009]={o="Apportez 12 pointes de gangrechiens à Maerion Thaelemaches à Dae’gun."}
-t[97010]={o="Grimpez au sommet de la tour des mages et lancez un éclat de rune explosive pour indiquer à Maerion Thaelemaches de lancer son attaque contre les démons."}
-t[97017]={o="Examinez les béliers de monte pour choisir votre première monture."}
-t[97018]={o="Apprenez la compétence Apprenti cavalier auprès d’Ultham Corne-de-fer."}
-t[97022]={o="Parlez à Danitha Morr à la forteresse de Bandarion."}
-t[97045]={o="Examinez les chevaux pour choisir votre première monture."}
-t[97046]={o="Examinez les mécanotrotteurs de monte pour choisir votre première monture."}
-t[97047]={o="Dans la base de Kurzen, trouvez la clé de la cage de Wendel ainsi qu’un déguisement pour lui permettre de s’évader."}
-t[97048]={o="Allez voir la capitaine Aransas à Baie-du-Butin."}
-t[97049]={o="Récupérez 8 essences de gelée suintante à la terrasse du Façonneur."}
-t[97074]={o="Apprendre la compétence Apprenti cavalier auprès de Jartsam."}
-t[971]={d="Comme il se peut que vous le sachiez, je recueille le savoir. Le savoir ancien. Le savoir puissant. Le savoir qui ouvre les portes et le savoir qui réveille Ceux qui dorment.$b$bIl court des rumeurs sur une pièce de savoir, le Manuscrit de Lorgalis, loin dans les Profondeurs de Brassenoire, dans Ashenvale. Cet endroit est la demeure d'elfes depuis longtemps disparus. Des elfes qui avaient réuni de grandes connaissances avant que leur cité ne tombe en ruines.$b$bFouillez les Profondeurs de Brassenoire à la recherche du manuscrit. Faites-le, et je ne l'oublierai pas. Même pas après... les derniers jours.",o="Apporter le « Manuscrit de Lorgalis » à Gerrig Bonegrip à Forgefer."}
-t[97119]={o="Apportez 6 mini-burgers de cerf savoureux à Ortak Lomgok, à Sylvancienne."}
-t[97130]={o="Récupérez une idole antique des Gurubashi dans la cité Submergée."}
-t[97168]={o="Si vous voulez aider Eldrun Brise-tempête de Forgefer, apportez-lui un diamant d’Azeroth et un diamant noir en parfait état."}
-t[97169]={o="Servez-vous du clairvoyant au centre du sous-sol du Grand ossuaire de la Scholomance. Cela attirera des esprits que vous devrez combattre. Les vaincre fera apparaître le chevalier de la mort Ravassombre. Tuez-le. Rapportez la tête de Ravassombre à Eldrun Brise-tempête dans la caverne Lugubre de Forgefer."}
-t[97170]={o="Apprendre la compétence Apprenti cavalier auprès de Randal Hunter."}
-t[97171]={o="Examinez les chevaux pour choisir votre première monture."}
-t[97173]={o="Récupérez un totem rituel noiregueule au repaire des Noiregueules."}
-t[97174]={o="Parlez à Danitha Morr à la forteresse de Bandarion, dans les clairières de Tirisfal."}
-t[97175]={o="Rendez-vous à Orgrimmar et procurez-vous l’encensoir d’exorcisme du grand-prêtre Zayus. Vous devrez faire un don de 150 pièces d’or pour l’obtenir."}
-t[97176]={o="Servez-vous de l’encensoir d’exorcisme pour révéler les esprits tourmentés de Val-Terreur et les libérer de leurs tourments. Lorsque vous aurez délivré 25 esprits, retournez auprès de Danitha Morr à la forteresse de Bandarion dans les clairières de Tirisfal."}
-t[97177]={o="Rapportez l’encensoir d’exorcisme à Danitha Morr à la forteresse de Bandarion, dans les clairières de Tirisfal."}
-t[97178]={o="Parlez à Ott, à Moulin-de-Tarren, dans les contreforts de Hautebrande."}
-t[97179]={o="Apportez 40 échantillons d’étoffe runique, 6 barres d’arcanite, 10 larmes d’Arthas, 5 fioles d’eau sacrée de Stratholme et 150 pièces d’or à Ott dans les contreforts de Hautebrande."}
-t[97180]={o="Apportez le caparaçon en arcanite à Danitha Morr à la forteresse de Bandarion afin qu’elle l’inspecte."}
-t[97182]={o="Procurez-vous une nourriture spéciale destinée à nourrir un esprit équin. Nathanos le Flétrisseur, dans les Maleterres de l’Est, pourra peut-être vous en fournir. Rendez-vous à Hache-Tripes, en Féralas, et terrassez Tendris Crochebois. Sa mort libérera l’ancien esprit équin. Donnez-lui ensuite cette nourriture spéciale afin de l’apaiser. Enfin, présentez-lui le caparaçon en arcanite et espérez qu’il accepte de lui accorder la bénédiction dont il a besoin."}
-t[97183]={o="Rapportez le caparaçon en arcanite béni à Danitha Morr à la forteresse de Bandarion, dans les clairières de Tirisfal."}
-t[97184]={o="Rapportez un diamant d’Azeroth et un diamant noir en parfait état à Danitha Morr à la forteresse de Bandarion dans les clairières de Tirisfal."}
-t[97185]={o="Utilisez le clairvoyant au cœur des sous-sols du Grand ossuaire de Scholomance. Vous ferez ainsi apparaître les esprits qui devront répondre de leurs actes. En les vainquant, vous ferez venir le chevalier de la mort Ravassombre. Terrassez-le et récupérez l’âme égarée du destrier déchu. Remettez l’esprit de vindicte ainsi que le caparaçon enchanté béni au destrier déchu de Ravassombre."}
-t[97186]={o="Rapportez 20 biscuits enrichis en manne à Nathanos le Flétrisseur dans les Maleterres de l’Est. L’Aube d’argent est la seule à en fournir. Vous devrez également remettre à Nathanos 50 pièces d’or en compensation de son temps."}
-t[97188]={o="Apprendre la compétence Apprenti cavalier auprès de Binjy Siffleplume."}
-t[97194]={o="Apprendre la compétence Apprenti cavalier auprès de Kildar."}
-t[97196]={o="Récupérez l’œil du Porte-froid dans les souilles de Tranchebauge."}
-t[97197]={o="Récupérez un fragment des terres de Feu dans les profondeurs de Rochenoire pour Alaana Marchetempête, en Mulgore."}
-t[97198]={o="Récupérez un totem rituel noiregueule au repaire des Noiregueules."}
-t[97200]={o="Apprendre la compétence Apprenti cavalier auprès de Xar’Ti."}
-t[97203]={o="Apprendre la compétence Apprenti cavalier auprès de Velma Warnam."}
-t[97204]={o="Apprendre la compétence Apprenti cavalier auprès de Kar Chante-l’Orage."}
-t[97205]={o="Apprenez la compétence Apprenti cavalier auprès de Genn Beautemps."}
-t[97220]={o="Apportez la cargaison de la Conciergerie à l’entrée de la réserve des Fromages de Trias, dans le quartier commerçant."}
-t[97222]={o="Montez la livraison destinée au corps de garde à l’étage de la boutique de Trias et déposez-la devant la porte."}
-t[97223]={o="Apportez les œufs de la matriarche griffesang à Xar’Ti, au village de Sen’jin."}
-t[97225]={o="Récupérez 8 idoles de Loas oubliées sur les îles de l’Écho. Apportez-les au maître Gadrin, au village de Sen’jin."}
-t[97234]={o="Apportez le matériel de lecture enveloppé à la bibliothèque de Hurlevent."}
-t[97236]={o="Apportez le crochet de Githyiss à quelqu’un d’Aldrassil qui s’intéresse tout particulièrement à l’étude des araignées."}
-t[97237]={o="Trouvez les matériaux de lecture situés dans la bibliothèque et apportez-les à Roy Lewells, au parc de Hurlevent."}
-t[97242]={o="Prélevez des spécimens d’herbe polisson et de roseau qui poussent près des eaux de la vallée de l’Honneur et retournez voir Kor’geld à la boutique Alchimie et potions de Yelmak."}
-t[97243]={o="Apportez la torche de la flamme dormante à Olariaan Vivebrûle au sanctuaire des Flammes, dans les plaines Aérelles."}
-t[97244]={o="Tuez le prêtre céleste Faladiel dans les plaines Aérelles, puis récupérez son cœur."}
-t[97245]={o="Trouvez le repaire de Kuramaa dans les hautes-terres de Shen’dar et vainquez l’esprit au combat. Une fois victorieuse, rapportez le masque de Kuramaa à Olariaan Vivebrûle dans les plaines Aérelles."}
-t[97246]={o="Allez à la Fosse à feu de Borstan et dites à ce dernier que Thatog vous demande d’apporter son déjeuner à Migi."}
-t[97249]={o="Apportez son repas à Migi derrière le fort Grommash."}
-t[97250]={o="Tuez des soldats de l’Alliance qui empiètent sur les Tarides, à la frontière du marécage d’Âprefange. Puis retournez voir le grunt Logmar, au camp Taurajo."}
-t[97253]={o="Récupérez 5 poignées de pièces complexes au camp des pirates, au sud de Cabestan, puis retournez voir Wrenix le Misérable, à Cabestan."}
-t[97257]={o="Attendez qu’Olariaan commence le rituel au brasero d’offrande, puis suivez ses instructions. Vous devez remettre la flamme éternelle à Valanaar avant la fin du temps imparti."}
-t[97263]={o="Apportez le paquet égaré à Eldrun."}
-t[97264]={o="Éliminez 12 ours crocs acérés dans les zones environnantes, puis retournez voir Sarna Corne-Brune."}
-t[97265]={o="Éliminez différents Satyres fielfuries à Sargeron, en Désolace, puis retournez auprès d’Aka’rai au village de Proie-de-l’Ombre."}
-t[97275]={o="Apportez la potion de Yelmak à Whuut."}
-t[97277]={o="Trouvez le camp de Grund et Gozwin dans les collines du nord-ouest. Récupérez le journal de mécano de Gozwin et tuez le léopard des neiges rôdeur."}
-t[97279]={o="Récupérez 6 armes d’entraînement abandonnées, puis retournez auprès de Kzan Trancheronce, dans l’Antre."}
-t[97281]={o="Apportez l’orbe de tempête émoussé à Rezlak, près du ravin Asséché."}
-t[97282]={o="Apportez 5 organes de lézard-tonnerre chargés à Rezlak, près du ravin Asséché."}
-t[97284]={o="Éliminez des Orcs de la Lame ardente à la forteresse de Hache-Tonnerre, en Désolace, puis retournez auprès de Vahlarriel Tueur-de-démons à la combe de Nijel."}
-t[97287]={o="Allez parler à l’image de l’archimage Modera, près de Dalaran."}
-t[97288]={o="Apportez la tête abominable au maître apothicaire Faranell à Fossoyeuse."}
-t[97289]={o="Apportez la tête du baron au corps d’Othmar, à Fossoyeuse."}
-t[97290]={o="Faites votre rapport au maître apothicaire Faranell, à Fossoyeuse."}
-t[97291]={o="Récupérez un calot toxique auprès de Grisette Fauve dans le quartier des Marchands, de la cloquette auprès de la maîtresse des herboristes et de l’essence d’agonie auprès du marchand de poison du quartier des Voleurs, pour le maître apothicaire Faranell à Fossoyeuse."}
-t[97292]={o="Injectez le sérum sifflant dans le dispositif au-dessus du corps d’Othmar, pour le maître apothicaire Faranell."}
-t[973]={d="Ilkrud Magthrull ? Oui, je le connais. Il s'agit d'un puissant démoniste orc qui s’est établi au Sanctuaire de Scarfeu, un endroit très maléfique dans le sud-ouest d'Ashenvale.$b$bIl n'a pas été plus qu'un simple désagrément jusqu'à présent, et je n'ai pas eu affaire à lui, mais il semble que le temps soit venu.",o="Apporter le Tome d'Ilkrud Magthrull à Delgren le Purificateur au Poste de Maestra."}
-t[97319]={o="Retrouvez le cousin disparu quelque part sur le mont Hyjal."}
-t[97326]={o="Rapportez 8 rochers lisses à Thra derrière le fort Grommash."}
-t[97327]={o="Entrez dans le repaire des Noiregueules et récupérez 5 bourses noiregueules pour Ekkal, qui se trouve dans les ruines d’Eldarath en Azshara."}
-t[97328]={o="Récupérez 8 cargaisons volées dans les ruines de Zul’Kunda, dans la vallée de Strangleronce, et apportez vos trouvailles à quelqu’un, à Baie-du-Butin."}
-t[97329]={o="Obtenez la clé primitive auprès des Trolls des ruines de Zul’Kunda, dans la vallée de Strangleronce, et apportez-la à Zimmix Krachétincelle."}
-t[97331]={o="Conduisez Zimmix Krachétincelle hors des ruines de Zul’Kunda, puis informez le maître des quais Lozouïe de votre sauvetage."}
-t[97332]={o="Apportez le paquet doublement renouvelé au maître des quais Sifflebruit, au port de Poudremèche, sur les rives Claires."}
-t[97378]={o="Apportez l’aile de Mirrécaille à Melor Sabot-de-Pierre, aux Pitons-du-Tonnerre."}
-t[97386]={o="Le commandant Aggro’gosh du campement Grom’gol vous demande de tuer des Ogres au tertre des Ogres mosh’Ogg."}
-t[974]={d="Les sources chaudes ne cesseront de m’étonner ; d’où vient cette chaleur ?$B$BVu à quel point les sources sont proches de la crête de la Fournaise, je me demande si l’influence du volcan n’est pas responsable. J’ai créé un thermomètre pour lire et enregistrer la température de différentes parties du volcan et trouver la plus chaude. La chaleur est exprimée en degrés Kraklenheit !$B$BVoici, prenez-le et faites des mesures de température sur la crête, dès que vous voyez un point chaud !",o="Découvrir la zone la plus chaude de la crête de la Fournaise, pour Krakle, au cratère d'Un'Goro. Quand vous trouvez une zone de chaleur, cliquez avec le bouton droit de la souris sur le thermomètre afin de prendre la température. Continuez vos recherches jusqu’à avoir trouvé la zone la plus chaude."}
-t[97403]={o="Tuez 15 ravageurs noroît et retournez voir Rilan Howard dans le nord du Berceau-de-l’Hiver."}
-t[97404]={o="Tuez les vieilles matriarches crocs acérés Kuroma et Kamuro, puis rapportez leurs têtes à Sarna Corne-Brune."}
-t[97405]={o="Knaz Bourdeflamme vous demande de tuer 3 magiciens mosh’Ogg, 3 combattants mosh’Ogg, 3 marteleurs mosh'Ogg et 3 chamans mosh’Ogg au tertre des Ogres mosh’Ogg."}
-t[97411]={o="Procurez-vous 15 échantillons de venin de Silithus et 20 pièces d’or, et apportez-les avec une paire de brassards de Sancteforge à Mokvar, à Orgrimmar."}
-t[97420]={o="Récupérez 4 barils de pétrole brut auprès des installations de la KapitalRisk au lac Nazfériti, puis retournez voir Gnaz Bourdeflamme dans la vallée de Strangleronce."}
-t[97447]={o="Procurez-vous 15 échantillons de sang du Berceau-de-l’hiver et 20 pièces d’or, et apportez-les avec une paire de manchettes des éléments à Deliana, à Forgefer."}
-t[97448]={o="Apportez une corde des éléments et une paire de gantelets des éléments à Deliana, à Forgefer."}
-t[97453]={o="Tuez 6 herbes carnivores au sud de Grom’gol, puis informez la mère de Gemmil."}
-t[97485]={o="Achetez un paquet d’herbes à Nida l’herboriste, un fagot de brindilles de cèdre à Nata la fournisseuse de composants d’enchantements, des fibres tendineuses à Mahu le fournisseur de matériel de travail du cuir, ainsi que du silex et de l’amadou de cérémonie à Naal le fournisseur de matériel de cuisine. Combinez ces composants, puis répandez l’encens depuis la cime des Chasseurs."}
-t[97490]={o="Localisez un Géant appelé Vexegrêle dans les collines du sud du Berceau-de-l’Hiver et récupérez la mousse givrée qui pousse sur son corps."}
-t[975]={d="Avant de vous donner ce charme, je vous expliquerai comment l’utiliser.$B$BSi vous le portez sur vous, vous trouverez certains objets spéciaux sur les créatures que vous combattrez. Sans le charme, pas d’objets spéciaux, vous voyez ?$B$BCes objets s’appellent des E'ko. Si vous trouvez n'importe lequel de ces objets, apportez-le à la vieille Mau'ari, qui saura vous aider.$B$BAttendez ici pendant que je prépare votre charme.",o="Attendre un instant, puis reparler au sorcier-docteur Mau'ari pour recevoir le Charme de chance."}
-t[97530]={o="Le chef de la sécurité Bilgewhizzle du port Gentepression en Tanaris veut que vous retrouviez un bracelet particulièrement brillant perdu près de la base des Ogres cognedunes."}
-t[97534]={o="Quinn vous demande de collecter 7 débris du désert et de les lui rapporter à Gadgetzan."}
-t[97536]={o="Jhordy Lapforge vous demande de jeter la caisse de déchets radioactifs dans le désert de Tanaris à bonne distance de Gadgetzan et des autres ordures, puis de retourner le voir."}
-t[97538]={o="Tah Sabot-d’Hiver des Pitons-du-Tonnerre voudrait obtenir 30 cosses de bourbielle au lac Mirkfallon."}
-t[97539]={o="Rapportez 12 soies d’araignée chirurgicales au docteur Gregory Victor au Trépas-d’Orgrim, dans les hautes-terres Arathies."}
-t[97540]={o="Tooga s’est désaltéré, montrez-lui le chemin du retour vers sa femme, Torta."}
-t[97558]={o="Apportez à Shelene Rhobart 8 membranes d’ailes de chauve-souris de la pénombre, 6 peaux de sombredogue et 3 peaux de Murloc aileron noir."}
-t[97583]={o="Achetez de la gelée nutritive et apportez-la à votre amie la gelée nerveuse. Si elle paraît fatiguée, essayez de danser avec elle pour attirer son attention."}
-t[976]={d="Delgren m'a demandé d'apporter un message et du ravitaillement à la Sentinelle Starbreeze à Auberdine, mais je déteste partir seul. La forêt regorge de dangereux adversaires et je ne veux pas prendre le risque que le ravitaillement ou des informations capitales tombent entre de mauvaises mains.$b$bSi vous et quelques autres pouvez m'accompagner en tant que gardes, je partirai tout de suite. Si vous nous protégez, aucun doute que ces marchandises arriveront à bon port.",o="Parler à Delgren le Purificateur, au Poste de Maestra, après avoir escorté Feero à travers la Forêt d'Ashenvale."}
-t[97617]={o="Rapportez 8 artéfacts non étudiés, un casque de mineur de la Ligue des explorateurs et un piolet en parfait état à Dorgaron, à la frontière entre le Loch Modan et les terres Ingrates."}
-t[97663]={o="Éliminez des ogres dans la vallée de la Poussière afin de récupérer les fournitures volées de Mus’hale. Utilisez-les ensuite pour réaliser des reproductions des gravures sur pierre des environs, puis retournez auprès de Mus’hale à Kargath."}
-t[977]={d="Maintenant que j’ai ce dont j’ai besoin pour construire les parties mécaniques mobiles, il ne me manque qu’une seule chose. Deux choses, en fait. Deux cornes !$B$BLes patriarches et matriarches Chardon de glace sont ceux qui ont les plus grandes cornes. Ces yétis se trouvent dans les grottes, au sud-est. Il y en a un grand nombre là bas, vous n’aurez pas de problèmes à les trouver.$B$BRappelez-vous que je ne veux que les plus belles cornes, sans la moindre éraflure !",o="Collecter 2 Cornes de yéti en parfait état pour Umi Rumplesnicker, à Long-guet"}
-t[978]={d="Les plumes d’Indomptables des Hinterlands contiennent des traces de magie. Toutefois, ces créatures ne semblent pas avoir de pouvoirs particuliers. La magie semble faire partie de leur essence.$B$BPendant mes études, j’ai entendu qu’une importante population d’Indomptables résidait dans les terres enneigées du Berceau-de-l'Hiver. Ces créatures auraient-elles les mêmes pouvoirs ? Aidez-moi à trouver les réponses à ces questions, $N. Allez au Berceau-de-l'Hiver et collectez des plumes qui traînent au sol, puis revenez me voir.",o="Collecter 10 Plumes de Chouettard lunaire, dans le Berceau-de-l'Hiver, puis retourner voir Erelas Ambersky, à Rut'theran."}
-t[97821]={o="Trouvez quelqu’un dans les terres Ingrates qui s’intéresserait à cette découverte."}
-t[97883]={o="Apportez la tête de Rend Main-Noire au major Mattingly, à Hurlevent."}
-t[97884]={o="Rendez-vous à Clairsoleil, sur les rives Claires, et récupérez le tome des techniques de forge de la famille Tremayne."}
-t[97891]={o="Apportez la potion instable au docteur Martin Felben, à l’Apothicarium, avant la fin du temps imparti."}
-t[97894]={o="Prenez des nouvelles de Gorbold Main-d’acier à Auberdine, à Sombrivage. Borgus a parlé d’un bateau, au quai le plus au sud du port de Hurlevent, qui peut vous y emmener."}
-t[97899]={o="Parlez à Whuut, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[979]={d="Oui, oui, ces plumes semblent contenir le même enchantement que j'ai remarqué précédemment… Bien que je ne sache pas vraiment ce que nous pourrions découvrir, je vous conjure de continuer à chercher des réponses, $N.$B$BL'une de mes collègues a voyagé récemment au Berceau-de-l'Hiver afin d'y observer les indomptables, dans leur habitat naturel. Pourquoi ne pas essayer de la retrouver et voir ce qu'elle a pu découvrir...",o="Trouver Ranshalla dans l’est du Berceau-de-l'Hiver."}
-t[97900]={o="Parlez à Dwukk, à Tranchecolline, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97901]={o="Parlez à Jhag, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97902]={o="Parlez à Mukdrak, à Tranchecolline, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97903]={o="Parlez à Rawrk, à Tranchecolline, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97904]={o="Parlez à Lau’Tiki au village de Sen’jin, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97905]={o="Parlez à Jandi, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97906]={o="Parlez à Karolek, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97907]={o="Parlez à Krunn, à Tranchecolline, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97908]={o="Parlez à Thuwd, à Orgrimmar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97914]={o="Remettez la lettre de Thundris à Baros Alexston, à Hurlevent. Thundris a mentionné un navire d’Auberdine qui peut vous y conduire."}
-t[97915]={o="Parlez à l’alchimiste Mallory, dans la forêt d’Elwynn près de Hurlevent, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97916]={o="Parlez à Argus le forgeron, à Comté-de-l’Or, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97917]={o="Parlez à Betty Quin, à Hurlevent, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97918]={o="Parlez à Fée Dérailleur, à Hurlevent, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97919]={o="Parlez à Michelle Belle, à Comté-de-l’Or, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97920]={o="Parlez à Lee Brown, près de Comté-de-l’Or, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97921]={o="Parlez à l’herboriste Pomeroy, au camp de bûcherons du val d’Est dans la forêt d’Elwynn, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97922]={o="Parlez à Adele Fielder, à Comté-de-l’Or, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97923]={o="Parlez à Gelman Main-de-pierre, à Hurlevent, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97924]={o="Parlez à Helene Tannepeau, à Comté-de-l’Or, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97925]={o="Parlez à Eldrin, au camp de bûcherons du val d’Est dans la forêt d’Elwynn, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97926]={o="Remettez la réponse d’Alexston à Thundris Tissevent, à Auberdine, en Sombrivage."}
-t[97927]={o="Parlez à Kray, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97928]={o="Parlez à Thrag Sabot-de-Pierre, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97929]={o="Parlez à Mot Aube-Glorieuse, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97930]={o="Parlez à Twizwick Pulvérouage, dans la mine de la KapitalRisk en Mulgore, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97931]={o="Parlez à Vira Jeune-Sabot, à Sabot-de-Sang, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97932]={o="Parlez à Uthan Eau-plate, à Sabot-de-Sang, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97933]={o="Parlez à Komin Sabot-d’Hiver, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97934]={o="Parlez à Chaw Cuir-solide, à Sabot-de-Sang, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97935]={o="Parlez à Brek Sabot-de-Pierre, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97936]={o="Parlez à Yonn Entaille-Profonde, à Sabot-de-Sang, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97937]={o="Parlez à Vhan, aux Pitons-du-Tonnerre, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97938]={o="Parlez à Cyndra Murmegent à Dolanaar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97939]={o="Parlez à Elisa Main-d’acier à Auberdine, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97940]={o="Parlez à Alanna Œil-de-corbeau, à la clairière de l’Oracle de Teldrassil, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97941]={o="Parlez à Jenna Lemkenilli à Auberdine, en Sombrivage, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97942]={o="Parlez à Byancie, à Dolanaar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97943]={o="Parlez à Astaia, à Darnassus, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97944]={o="Parlez à Malorne Feuillelame, à Dolanaar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97946]={o="Parlez à Nadyia Tissecrin, sur la route qui relie Dolanaar à Darnassus, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97948]={o="Parlez à Kurdram Martel-de-pierre, à Auberdine, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97949]={o="Parlez à Radnaal Tissecrin, sur la route qui relie Dolanaar à Darnassus, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97950]={o="Parlez à Trianna, à Darnassus, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97951]={o="Parlez à Carolai Anise, à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97952]={o="Parlez à Basil Frye, à Fossoyeuse, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97953]={o="Parlez à Vance Tristefosse, à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97954]={o="Parlez à Graham Van Talen, à Fossoyeuse, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97955]={o="Parlez à l’infirmière Neela, à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97956]={o="Parlez à Clyde Kellen, à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97957]={o="Parlez à Faruza, à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97958]={o="Parlez à Shelene Rhobart, sur la route qui relie Brill à Fossoyeuse, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97959]={o="Parlez à Brom Killian, à Fossoyeuse, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97960]={o="Parlez à Rand Rhobart, sur la route qui relie Brill à Fossoyeuse, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97961]={o="Parlez à Bowen Brisboise, sur la route qui relie le Glas à Brill, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97963]={o="Parlez à Nyassa Prestepotion, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97964]={o="Parlez à Aedi Triple-Forgé, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97965]={o="Parlez à Naleeia Racommode, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97967]={o="Parlez à Fenn Beautemps, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97968]={o="Parlez à Syriel Noctepluie, à Valanaar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97969]={o="Parlez à Indari Tissesoleil, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97970]={o="Parlez à Messana Vent-de-Crête, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97971]={o="Parlez à Mendalass Racommode, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97972]={o="Parlez à Taleen Fil-Luisant, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97973]={o="Parlez à Taleen Fil-Luisant, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[97977]={o="Récupérez 4 totems pins-tordus et apportez-les à Tarindrella."}
-t[97979]={o="Lancez Lumière d’Elune et Camouflage dans l’ombre."}
-t[97985]={o="Tuez Cœur-d’orage aux Mille pointes et emparez-vous de son cœur."}
-t[97986]={o="Parlez au médecin de l’autre camp avancé de l’Aube d’argent, au nord-ouest du lac de Noirbois, dans les Maleterres de l’Est."}
-t[97987]={o="Parlez à Saera Wirraway dans le parc de Hurlevent."}
-t[97988]={o="Parlez à Corswyn Aseril dans la vallée de la Sagesse, à Orgrimmar."}
-t[98]={d="Stalvan Mistmantle est un dépravé. De nombreuses victimes ont perdu la vie entre ses mains. Il est sans aucun doute coupable d'un nombre incalculable de crimes et de méfaits. Et maintenant ce dément menace Darkshire. Seule la Lumière sait quels actes abjects il prépare. Allez jusqu'à sa chaumière au nord de la ville, $c, et exécutez Stalvan.$b$bLorsque ce sera fait, allez voir Madame Eva et montrez-lui son anneau familial. Après tout, c'est elle qui a eu la prémonition qui nous a conduits jusqu'à cette terrible découverte. Mais Darkshire est désormais plus sûr grâce à elle.",o="Tuer Stalvan Mistmantle et montrer son anneau familial à Madame Eva."}
-t[980]={d="Il y a d’autres sources chaudes dans un endroit appelé le Berceau-de-l'Hiver, loin au nord. Ce qui est étrange, c’est qu’il n’y a pas de volcan à proximité ; intéressant n’est-ce pas ?$B$BSi vous voulez en apprendre plus, vous devriez aller au Berceau-de-l'Hiver et parler à une de mes amies. Son nom est Donova Snowden, et elle réside aux environs de ces sources.$B$BMerci de m’aider avec mon thermomètre et à plus tard !",o="Se rendre au Berceau-de-l'Hiver et parler à Donova Snowden."}
-t[98013]={o="Éliminez 12 myrmidons tempécailles, 8 ensorceleuses tempécailles et 6 guerriers tempécailles pour Arbal, au bosquet des Anciens."}
-t[98021]={o="Allez voir Gryan Roidemantel à la colline des Sentinelles, dans la marche de l’Ouest."}
-t[98024]={o="Faites votre rapport à Thork à la Croisée, dans les Tarides."}
-t[98025]={o="Trouvez Jai’vhanel et terrassez-la, puis récupérez l’une de ses plumes. La chouette noire a été aperçue pour la dernière fois au nord des ruines d’Ameth’Aran, près du pied de la montagne. Signalez la mort de Jai’vhanel à la sentinelle Glynda Nal’Shea, à Auberdine."}
-t[98027]={o="Apportez le collier de lune resplendissante à Maliynn à Astranaar."}
-t[98028]={o="Apportez le globe d’eau trouble à Onu, au bosquet des Anciens, à Sombrivage."}
-t[98042]={o="Obtenez un œil sans pareil auprès d’un disciple ou d’un nervi du Crépuscule, au Glaive du Maître à Sombrivage, puis trouvez quelqu’un à Auberdine qui accepte de le prendre."}
-t[98046]={o="Rapportez le réceptacle asséché à Lariia, au temple de la Lune, à Darnassus."}
-t[98059]={o="Remettez la requête confidentielle de la compagnie qui vous a été confiée à la comptabilité, à l’intérieur de l’hôtel de ville de Hautebrande."}
-t[98065]={o="Rapportez les restes de puits de lune à Tyrande Murmevent, au temple de la Lune, à Darnassus."}
-t[98067]={o="Placez des hiboux sentinelles à l’entrée des profondeurs du fort Cénarien, à la banque de Darnassus, à l’auberge de la terrasse des Artisans et aux portes de la ville pour la sentinelle Dalia Lamesoleil au temple de la Lune, à Darnassus."}
-t[98069]={o="Rapportez 8 fournitures de Librevent volées à Jandia, au poste de Librevent."}
-t[98070]={o="Tuez 5 harpies hurlantes, 5 Volplumes hurlantes et 5 imploratrices célestes hurlantes."}
-t[98071]={o="Apportez les bouteilles de cépage de Ruissautomne à Dun Garok, au sud-est des contreforts de Hautebrande, puis revenez avec un sac de houblon artisanal."}
-t[98072]={o="Récupérez 8 écailles cramoisies immaculées, puis apportez-les à James Halloran, au port de Menethil."}
-t[98093]={o="Sulhasa des Tarides du sud souhaite que vous éliminiez 7 lézards cuir-tempête et 7 traqueuses jappecroc dans les environs afin qu’elle puisse quitter son arbre en toute sécurité."}
-t[98094]={o="La grande exécutrice Darthalia vous charge de remettre des ordres mis à jour au nécrotraqueur Masoj, au sud de Moulin-de-Tarren, à l’extérieur de Dun Garok."}
-t[98095]={o="Le nécrotraqueur Masoj vous demande de placer les trois flacons d’apothicaire sur les hauteurs des contreforts de Hautebrande, puis de revenir le voir."}
-t[98096]={o="Trouvez la commandante Chantevrai à la halte de Talrendis, en Azshara, pour obtenir des informations sur ce qu’est devenue Keldara Lamesoleil."}
-t[981]={d="Vous méritez bien une récompense pour tout ce que vous avez accompli. Retournez voir Delgren et dites-lui qu'Athrikus Narassin gît à terre par vos soins et que le Culte de la Rive noire est vaincu et démantelé.",o="Aller voir Delgren le Purificateur au Poste de Maestra."}
-t[98109]={o="Parlez à Adon, le Haut-Elfe qui se trouve au nord-ouest des ruines de Valnord, sur la route de Quel’Thalas."}
-t[98155]={o="Apportez 5 fourrures pestepoil immaculées à Kristy Grant."}
-t[98156]={o="Rapportez le paquet de fourrures immaculées à Kimberly Grant."}
-t[98189]={o="Apportez la statuette de Menethil au capitaine Rudepoing, au donjon de Menethil."}
-t[98190]={o="Apportez la statuette de Menethil au généralissime Bolvar Fordragon, au donjon de Hurlevent."}
-t[98191]={o="Apportez la statuette de Menethil au seigneur Grayson Brisombre, à la cathédrale de la Lumière."}
-t[98192]={o="Apportez 8 peaux de raptor intactes à Krak, à Mur-de-Fougères."}
-t[98197]={o="Récupérez 6 morceaux de bois de construction de Khaz Modan et 30 unités de fer de Khaz Modan au port de Menethil pour Valstag Gueule-de-fer."}
-t[982]={d="Au large de Sombrivage, plus au nord, il y a deux épaves de bateau : l’Aube argentée et le Voile de brume. Il y a quelque temps, ces deux bateaux sont tombés sur ces maudits murlocs, alors qu’ils faisaient voile à travers la vaste mer jusqu’à Auberdine. Ils reposent maintenant au fond des eaux, comme autant de trophées au crédit de ces démons.$B$BLes deux capitaines n’ont pas survécu et leurs journaux de bord et effets personnels sont toujours dans leurs coffrets. Je voudrais que vous les récupériez ; cela serait symboliquement très important pour tous les équipages de cette contrée.",o="Récupérez le coffret de l’Aube argentée et le coffret du Voile de brume pour Gorbold Main-d’acier, à Auberdine. Ces deux objets se trouvent à bord des épaves des navires respectifs, au nord du village."}
-t[98203]={o="Tuez le féticheur fânécorce nommé Ti’ik dans une grotte à l’ouest d’Hiri’watha, puis rapportez sa tête."}
-t[98205]={o="Terrassez 8 jeunes incendiaires et 8 dragonnets incendiaires."}
-t[98208]={o="Récupérez Nord’el pour Sylessa Murmesoir, au port de Menethil."}
-t[98209]={o="Apportez Nord’el à Thundris Tissevent à Auberdine, en Sombrivage. Sylessa vous a parlé d’un bateau qui peut vous y conduire en partant du port de Menethil."}
-t[98215]={o="Apportez 20 écailles de dragon sombre tombées à Drazzit Suintevalve."}
-t[98216]={o="Utilisez la pierre de Goaz près du gardien de Goaz, puis rapportez sa pierre-clé titanesque au prospecteur Whelgar."}
-t[98219]={o="Allez parler au lieutenant Farren Orinelle à Austrivage, dans les contreforts de Hautebrande."}
-t[98221]={o="Le capitaine Rudepoing du donjon de Menethil vous demande de détruire 4 plans d’attaque dans le campement de Hargnecroc."}
-t[98223]={o="Rapportez le grimoire en lambeaux au capitaine Rudepoing, au port de Menethil."}
-t[98230]={o="Trouvez Howin Genteplume le long de la route à l’est du port de Menethil."}
-t[98231]={o="Apportez 10 queues de wyrm à Gizzix Glougloutache."}
-t[98233]={o="Récupérez l’épée d’entraînement de Jameson et rapportez-la au garde Jameson."}
-t[98240]={o="Apportez la caisse cramoisie à Howin Genteplume, près de la route à l’est du port de Menethil."}
-t[98245]={o="Obtenez 10 incisives de tranchegueule pour Howin Genteplume."}
-t[98246]={o="Obtenez 12 œufs de tranchegueule en parfait état pour Howin Genteplume."}
-t[98247]={o="Apportez l’étiquette d’envoi au personnel du poste de l’Administration commerciale d’Azeroth dans les Carmines."}
-t[98248]={o="Apportez l’étiquette d’envoi au personnel du poste des Transports logistiques Durotar près de la Croisée dans les Tarides."}
-t[98251]={o="Tuez 6 cerfs à corne noireet 6 ours d’Orneval, puis retournez auprès de Va’xug Cendrerage, au nord-ouest du lac Tombeciel."}
-t[98252]={o="Guidez l’Œil de Kilrogg de Va’xug jusqu’à la route principale d’Orneval."}
-t[98282]={o="Procurez-vous une glande de traqueur intacte au rocher de Thelgen, et apportez-la à Caitlin Grassman, au port de Menethil."}
-t[98283]={o="Apportez la tête de Carnage à Rethiel le Gardien vert, dans la Ceinture verte."}
-t[98284]={o="Parlez à Nasalanna Chantelevent, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[98285]={o="Parlez à l’étrange ermite, dans la forêt de Trombenoire, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[98286]={o="Parlez à Nasalanna Chantelevent, à Shen’dar, pour apprendre à fabriquer un objet de camping propre à votre métier une fois que vous vous serez fait la main."}
-t[98291]={o="Tuez 8 récupérateurs gueules-de-dragon, 5 lieurs d’âme gueules-de-dragon et 3 infitrateurs gueules-de-dragon dans la retraite des Gueules-de-dragon afin d’aider Howin Genteplume."}
-t[98293]={o="Récupérez 30 armes gueules-de-dragon dans la retraite des Gueules-de-dragon, puis apportez-les au capitaine Rudepoing, au donjon de Menethil."}
-t[98297]={o="Tuez le draconide maîtrisé aux portes des Gueules-de-dragon, comme vous l’a demandé Howin Genteplume."}
-t[98298]={o="Rapportez 6 morceaux worgens à Dalar Tisselaube au Sépulcre."}
-t[98299]={o="Tuez 5 réfugiés malades et 5 réfugiés hagards pour Dalar Tisselaube au Sépulcre."}
-t[983]={d="Hé ! J'ai besoin d'aide pour ma dernière invention, la bigobox. Elle permet de parler aux gens à distance !$B$BVous en avez peut-être déjà vu, ce sont des boîtes avec un levier dessus. Le seul problème, c'est qu'il faut une maintenance permanente.$B$BElles ont toutes un problème différent, mais j'ai eu une idée géniale. J'ai placé chacune d'elle près de la créature qui possède les éléments appropriés pour la réparer. En ce moment, la bigobox 827 est en panne. C'est juste au sud d'Auberdine, vraiment tout près. Il faut 6 pattes de clampants pour la réparer. Je vous payerai pour ça...",o="Réunir 6 Pattes de clampants et les mettre dans la bigobox 827."}
-t[98300]={o="Apportez la missive de Howin au roi Magni Barbe-de-Bronze, à Forgefer."}
-t[98310]={o="Utilisez la pierre de Goaz près d’Adoss, Modr, Golm et Neru, puis rapportez leurs cœurs au prospecteur Whelgar."}
-t[98313]={o="Remettez le paquet de reliques de Whelgar à l’historien Karnik, à Forgefer."}
-t[98319]={o="Trouvez le montagnard Cornélius dans l’antre Gris pour la montagnarde Gretchen."}
-t[98321]={o="Récupérez 8 cargaisons de Flammesilex à l’antre Gris pour Tongus Flammesilex, à Kharanos."}
-t[98322]={o="Allez voir la montagnarde Gretchen à l’ouest de Kharanos."}
-t[98323]={o="Apportez le rapport de la montagnarde Gretchen à Senir Blanchebarbe, à Kharanos."}
-t[98325]={o="Parlez au seigneur de guerre Sangredent pour vous mettre au service du corps expéditionnaire de Kargath."}
-t[98326]={o="Éliminez Hurlegivre et récupérez le sac de poissons de Gretta Ganter, à Brassetout."}
-t[98340]={o="Parlez à Dendrite Brasétoile au village de Havrenuit, à Reflet-de-Lune."}
-t[98341]={o="Partez à la recherche de l’avatar de Saeyleenan dans la partie sud de Reflet-de-Lune et découvrez ce qu’il peut vous apprendre sur la nature du félin du vent."}
-t[98342]={o="Récupérez la relique du croc, la relique de la griffe et la relique de l’ombre furtive dans le refuge des saisons de Malfurion, puis rapportez-les à l’esprit du Grand félin."}
-t[98362]={o="Retournez aux Pitons-du-Tonnerre et parlez à Turak Totem-runique, sur la cime des Anciens."}
-t[98386]={o="Éliminez 12 grandes tarentules et détruisez 6 œufs de tarentule à la scierie d’Alther, dans les Carmines, pour aider le contremaître Oslow."}
-t[98387]={o="Rapportez 8 armes volées et 10 fournitures de Rochenoire au maréchal Marris de Comté-du-Lac."}
-t[98389]={o="Libérez 6 victimes entoilées dans la grotte des tisse-nuit pour Aramis Mainmartel, au Glas."}
-t[98391]={o="Parlez à Sœur Aquinne à Darnassus."}
-t[98392]={o="Récupérez l’amulette de Hurlehaine, l’amulette de la maîtresse des vents Gaedress et l’amulette de la mère sorcière Arysa, puis rapportez-les à la sentinelle Arynia Éclairciel dans la clairière de l’Oracle."}
-t[98393]={o="Parlez à Dendrite Brasétoile au village de Havrenuit, à Reflet-de-Lune."}
-t[98394]={o="Partez à la recherche de l’esprit du Grand félin dans la partie sud de Reflet-de-Lune, et découvrez ce qu’il peut vous apprendre sur la nature du félin."}
-t[98396]={o="Récupérez la relique du croc, la relique de la griffe et la relique de l’ombre furtive dans le refuge des saisons de Malfurion, puis rapportez-les à l’esprit du Grand félin."}
-t[98397]={o="Retournez à Darnassus et parlez à Mathrengyl Pasdelours, dans l’enclave Cénarienne."}
-t[98398]={o="Trouvez l’écorce de l’arbre de l’Oracle dans les environs afin de recevoir son message."}
-t[984]={d="Certains de mes frères ont été sauvés de justesse d'un furbolg corrompu à Teldrassil, et je me suis juré d'arrêter ces atrocités avant que d'autres ne soient blessés... ou pire.$B$BJ'ai déjà vu des prémices de corruption à Sombrivage, mais il faut que je cherche d'autres signes ailleurs. Je pense qu'il serait logique de poursuivre les investigations auprès des furbolgs. Pourriez-vous trouver un de leurs camps et me dire s’il y a des signes de corruption ?",o="Trouver un camp de furbolgs corrompus à Sombrivage et retourner voir Terenthis dans Auberdine."}
-t[98403]={o="Tuez 8 tissebois souillées et rapportez la gangremousse mûre de Xethorr le Malfaisant à Tallonkai Viveracine, à Dolanaar."}
-t[98404]={o="Récupérez la relique du croc, la relique de la griffe et la relique de l’ombre furtive dans le refuge des saisons de Malfurion, puis rapportez-les à l’avatar de Saeyleenan."}
-t[98405]={o="Partez à la recherche de l’esprit du Grand félin dans la partie sud de Reflet-de-Lune, et découvrez ce qu’il peut vous apprendre sur la nature du félin."}
-t[98407]={o="Récupérez 5 colliers cloutés sur des vandales des Carmines pour l’adjoint Feldon, près de Comté-du-Lac."}
-t[98417]={o="Maseara Lune-d’Automne vous demande de fouiller la région située à l’ouest du Chant des forêts, parmi les démons de Satyrnaar. À votre retour, faites-lui part de tout indice concernant son époux, Kurothel."}
-t[98418]={o="Tuez 5 voleurs, 5 gangreliges, 5 traîtres et 5 implorateurs de l’enfer de Xavian. Retournez ensuite auprès de Maseara Lune-d’Automne au Chant des forêts."}
-t[98423]={o="Remettez le traité de l’entente à Magni Barbe-de-Bronze, à Forgefer."}
-t[98424]={o="Récupérez les pages du superviseur Vibrouage se trouvant encore à l’intérieur de la mine de la KapitalRisk, et apportez-les à Morin Traqueur-de-Nuage, près de Sabot-de-Sang."}
-t[98427]={o="Apportez la clé de déboiseur à Morin Traqueur-de-Nuage, à l’extérieur de Sabot-de-Sang."}
-t[98430]={o="Aidez Périth Sabot-tempête à fuir le rocher des Crins-pâles, et allez aux Pitons-du-Tonnerre pour informer Cairne Sabot-de-Sang que Périth est sain et sauf."}
-t[98435]={o="Apportez le rapport de Corne-Tonnerre à l’archidruide Hamuul Totem-Runique, aux Pitons-du-Tonnerre."}
-t[98459]={o="Apportez le cadeau de Tom à Bart Aiguemer au port de Menethil, dans les Paluns."}
-t[98461]={o="Apportez la note de Hollee à Tarrel Tisseroche près du port de Menethil, dans les Paluns."}
-t[98462]={o="Rapportez 5 fourrures de chimère noroît et 5 plumes de chouette du Berceau-de-l’Hiver à Evie Tourbouillon."}
-t[98463]={o="Rendez visite à Nixxrax Razlebock à la taverne du Loup de mer, à Baie-du-Butin, dans la vallée de Strangleronce."}
-t[98477]={o="Rapportez 10 granules de magie instable à Nuara Tremble-Sabot."}
-t[985]={d="Vous avez déjà prouvé vos qualités dans le domaine de la reconnaissance, $N. Avez-vous aussi les qualités nécessaires pour affronter l'adversaire ?$B$BLes aventuriers ne préfèrent pas tous le combat direct à l'art de la ruse et de l'évasion.$B$BSi vous pensez être à la hauteur de la tâche, sachez que la plus grande menace pour notre peuple est aujourd'hui le camp furbolg au sud d'Auberdine. Vous y trouverez des furbolgs de la tribu Noirbois. Tuez 8 Guides et 5 Messagers du vent et revenez me voir.",o="Tuer 8 Guides et 5 Messagers du vent Noirbois puis retourner voir Terenthis à Auberdine."}
-t[98512]={o="Tuez 10 assassins al’aketh dans les hautes-terres de Shen’dar."}
-t[98545]={o="Portez la lettre scellée à Glix Xizzix à Fossoyeuse."}
-t[98574]={o="Lisez la note sanctifiée, et parlez à Branstock Khalder, à Courbenclume."}
-t[98575]={o="Lisez la tablette corrompue, et parlez à Nartok, à l’intérieur de l’Antre, dans la vallée des Épreuves."}
-t[98576]={o="Lisez le parchemin glyphé, et parlez à Mai’ah, près de l’entrée de l’Antre de la vallée des Épreuves."}
-t[98581]={o="Lisez la rune archaïque, puis parlez à Teo Martel-tempête, à Courbenclume."}
-t[986]={d="$N, votre habileté m'a déjà été utile. Puis-je à nouveau vous demander d'aider Griffe-sinistre et son maître Volcor ? Je vais vous fabriquer une cape magique qui vous permettra de vous déplacer librement au milieu des créatures de Sombrivage pendant que vous le chercherez.$B$BPour faire cette cape, j'ai besoin de cinq belles peaux de géniteur ou de matriarche traquelune. Vous trouverez ces tigres au sud de la Sinueuse ou beaucoup plus au sud, non loin d'Ashenvale.",o="Trouver 5 Belles peaux de traquelune et les apporter à Terenthis, à Auberdine."}
-t[98601]={o="Lisez le parchemin consacré et parlez à Aramis Mainmartel, dans l’église du Glas."}
-t[98731]={o="Aller voir l'esprit du Grand ours, au nord-ouest de Reflet-de-Lune et apprendre ce qu'il peut vous enseigner sur la nature de l'ours. Quand cela est fait, retourner voir Dendrite Starblaze, à Havrenuit, dans Reflet-de-Lune."}
-t[98738]={o="Aller voir l'esprit du Grand ours, au nord-ouest de Reflet-de-Lune et apprendre ce qu'il peut vous enseigner sur la nature de l'ours. Quand cela est fait, retourner voir Dendrite Starblaze, à Havrenuit, dans Reflet-de-Lune."}
-t[98739]={o="Parlez à Dendrite."}
-t[98815]={o="Rapportez 4 peaux de raptor des fourrés à James Halloran, le tanneur, au port de Menethil."}
-t[98823]={o="Apportez la relique des Titans à Muln Rageterre, sur le plateau de Guette-ciel au nord-ouest de Mulgore."}
-t[98824]={o="Apportez la relique des Titans au Grand Explorateur Magellas, dans le hall des Explorateurs de Forgefer."}
-t[98887]={o="Apportez 3 marques d’honneur des îles des Sombrelances à l’un des porteguerres de la Horde, devant les champs de bataille."}
-t[98889]={o="Apportez 3 marques d’honneur des îles des Sombrelances à l’un des porteguerres de la Horde, devant les champs de bataille."}
-t[98893]={o="Apportez 3 marques d’honneur des îles des Sombrelances à l’un des porteguerres de la Horde, devant les champs de bataille."}
-t[98895]={o="Apportez 3 marques d’honneur des îles des Sombrelances à un général de brigade de l’Alliance, devant les champs de bataille."}
-t[98897]={o="Apportez 3 marques d’honneur des îles des Sombrelances à un général de brigade de l’Alliance, devant les champs de bataille."}
-t[98899]={o="Apportez 3 marques d’honneur des îles des Sombrelances à un général de brigade de l’Alliance, devant les champs de bataille."}
-t[98901]={o="Apportez 3 marques d’honneur des îles des Sombrelances à un général de brigade de l’Alliance, devant les champs de bataille."}
-t[98903]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Brelinda McFarry, au fort de Guet-du-Nord."}
-t[98904]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Brelinda McFarry, au fort de Guet-du-Nord."}
-t[98905]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Brelinda McFarry, au fort de Guet-du-Nord."}
-t[98906]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Nizook Giclette, sur la côte des Marchands."}
-t[98907]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Nizook Giclette, sur la côte des Marchands."}
-t[98908]={o="Remportez une victoire sur le champ de bataille des îles des Sombrelances et retournez voir Nizook Giclette, sur la côte des Marchands."}
-t[98919]={o="Remportez la victoire sur les îles des Sombrelances en contrôlant au moins trois bases en même temps, puis retournez voir Nizook Giclette, sur la côte des Marchands."}
-t[99]={d="Mon mépris pour ce malheureux fou d'Arugal augmente à mesure que je déchiffre son enchantement. J'ai presque fini mes recherches pour y parvenir.$b$bMa compréhension sera totale quand j'aurai compris ce qui cause l'étrange comportement des habitants de Bois-du-Bûcher. Le jour, les paysans sont des gens normaux. Mais la nuit venue ils se transforment en worgens Ragelune.$b$bJe dois puiser l'énergie des chaînes qu'a enchantées Arugal. Rapportez-moi 6 chaînes enchantées de Bois-du-Bûcher, $N.",o="Rapporter 6 Chaînes enchantées de Bois-du-Bûcher à Dalar Dawnweaver au Sépulcre."}
-t[990]={d="$N, ma maîtresse, Raene Wolfrunner, vous attend à la cité d'Astranaar dans Ashenvale. Peut-être que grâce à vous, nous pourrons réduire la corruption qui y règne.$B$BEn partant d'ici, vous devez prendre plein sud en restant près de la route ; vous trouverez sans problème votre chemin en suivant cette direction.",o="Trouver Raene Wolfrunner dans Ashenvale."}
-t[99046]={o="Partez à la recherche de la sentinelle Eralya Feuillombre sur la route menant à la clairière de l’Oracle."}
-t[99047]={o="Allez chercher l’aide de Byancie à Dolanaar pour la sentinelle Eralya Feuillombre."}
-t[99048]={o="Trouvez Heglan Ombredœil au nord du donjon de Tiragarde."}
-t[99049]={o="Trouvez des traces de ce qui a attaqué Heglan Ombredœil."}
-t[99050]={o="Récupérez 6 frondes de flagellant humide, une fiole vide et de l’eau de source pour Byancie à Dolanaar."}
-t[99051]={o="Récupérez 9 ailerons épineux de Nagas."}
-t[99052]={o="Tuez le Géant des mers au large de la côte nord de Durotar, puis rapportez une preuve de votre victoire."}
-t[99053]={o="Aidez la sentinelle Lynessa Floraisombre à s’échapper du Refuge des saisons de Ban’ethil et escortez-la jusqu’à la sentinelle Kyra Chantétoile à Dolanaar."}
-t[99073]={o="Apportez le baume luxuriant à la sentinelle Eralya Feuillombre sur la route vers l’arbre-oracle."}
-t[99079]={o="Trouvez la longue-marche Malah Longuebrise à l’est de Sabot-de-Sang, près de la frontière de Mulgore."}
-t[99080]={o="Tuez 6 Centaures galak et 4 estafettes galak, puis apportez la tête d’Herak le Pilleur à Baine Sabot-de-Sang."}
-t[99081]={o="Apportez le rapport de la longue-marche Malah au brave Course-Sauvage à Sabot-de-Sang."}
-t[99082]={o="Sollicitez une audience auprès de Cairne Sabot-de-Sang aux Pitons-du-Tonnerre."}
-t[991]={d="$N, l'un de mes vieux amis est aussi venu à Ashenvale pour aider les Sentinelles, mais il est déjà reparti.$B$BIl cherchait un objet qui pourrait retarder les attaques des furbolgs contre notre peuple : un Bâtonnet créé par un sorcier diabolique, aujourd’hui mort.$B$BAvant de partir, il a dit qu'il cherchait une gemme pour ce Bâtonnet.$B$BIl pensait que la gemme était cachée dans le sanctuaire près du lac Falathim, au pied de la montagne à l'ouest. La gemme était là avant l’invasion.$B$BTrouvez mon ami, je vous en prie, $N.",o="Trouver Teronis dans Ashenvale."}
-t[99101]={o="Apportez le rapport de la longue-marche Malah à Baine Sabot-de-Sang."}
-t[99108]={o="Battez 3 autres personnages-joueurs en duel ou guerriers novices pour Tang Sabot-de-Pierre."}
-t[99123]={o="Aidez Pal’juh à sortir de la combe des Kolkar, puis informez-en maître Vornal, au village de Sen’jin."}
-t[99127]={o="Jetez un œil aux pièges à poissons dans le lac de Cristal."}
-t[99128]={o="Tuez 7 Murlocs et 4 ruisseliers murlocs au lac de Cristal, puis retournez voir Jason Mathers."}
-t[99129]={o="Parlez du problème de Murlocs de Jason à Remy « Deux fois »."}
-t[99130]={o="Récupérez 6 fioles de sang d’animal et 18 pétales de brunelle pour confectionner un appât à Murlocs, puis retournez voir Remy « Deux fois » à Comté-de-l’Or."}
-t[99131]={o="Retournez voir Jason Mathers."}
-t[99134]={o="Punissez 5 nécrogardes pour l’exécuteur Zygand."}
-t[99141]={o="Obtenez les rapports des nécrogardes Dillinger et Kristof et de Gordo pour l’exécuteur Zygand."}
-t[99142]={o="Récoltez 5 herbes sépulcrales et apportez-les à l’apprenti apothicaire Holland."}
-t[99143]={o="Récupérez 6 morceaux de camelote rutilante dans le camp murloc voisin."}
-t[99144]={o="Aidez Bareth Pierre-d’Aube à fuir l’avant-poste des Croisés, puis allez à Brill pour informer Shari Morpuits que Bareth est sain et sauf."}
-t[99152]={o="Rassemblez 6 os faiblement luminescents pour Hilda la Briseuse."}
-t[99153]={o="Trouvez le fragment de cristal caché sous Ombreval pour Ephram Barbaro."}
-t[99156]={o="Apportez le cœur de Fendécorche à la nécrogarde Linnea."}
-t[99158]={o="Apportez la caisse de bougies au père Gavin, au refuge de Brumepins."}
-t[99159]={o="Rassemblez 14 morceaux de petit bois."}
-t[99160]={o="Détruisez 10 élémentaires de glace mineurs."}
-t[99161]={o="Tuez Avala et récupérez son noyau."}
-t[99162]={o="Récupérez les fusils des montagnards disparus."}
-t[99187]={o="Rendez-vous dans le repaire des Noiregueules, en Kalimdor, et récupérez le reliquaire de Tyr."}
-t[992]={d="Nous avons un poste temporaire vacant de géomètre novice à la Compagnie des Eaux de Gadgetzan, si ça vous intéresse !$B$BComme les nomades s'emparent de tous nos puits, nous devons exploiter tous les points d'eau libres ! Il y en a dans le désert, mais seulement pour ceux qui les étudient en premier.$b$bPrenez cette fiole de sourcier et récoltez un échantillon d'eau de la mare près du Guet de Tristesable. Juste sous le nez des trolls. Rapportez-moi la fiole pleine quand vous aurez fini !",o="Utiliser la Fiole de sourcier vide à la mare près du Guet de Tristesable. Une fois l'échantillon récolté, remettre la Fiole de sourcier pleine au grand géomètre Fizzledowser à Gadgetzan."}
-t[99202]={o="Apprenez la compétence Compagnon cavalier auprès de Kar Chante-l’Orage."}
-t[99203]={o="Apprenez la compétence Compagnon cavalier auprès de Genn Beautemps."}
-t[99204]={o="Apprenez la compétence Compagnon cavalier auprès de Kildar."}
-t[99205]={o="Apprenez la compétence Compagnon cavalier auprès de Jartsam."}
-t[99206]={o="Apprenez la compétence Compagnon cavalier auprès de Randal Hunter."}
-t[99208]={o="Apprenez la compétence Compagnon cavalier auprès de Velma Warnam."}
-t[99214]={o="Examinez les sabres en armure pour choisir votre monture épique."}
-t[99216]={o="Examinez les trotteurs en armure pour choisir votre monture épique."}
-t[99217]={o="Examinez les kodos en armure pour choisir votre monture épique."}
-t[99257]={o="Tuez un protecteur de pylône décrépit, récupérez son cœur de cristal épuisé et rapportez-le à l’historien Biraxas, au temple de Shen’dralas."}
-t[99258]={o="Lancez le cœur de cristal épuisé dans une faille de mana instable. Retournez voir l’historien Biraxas au temple de Shen’dralas avec une preuve de réussite ou d’échec."}
-t[99260]={o="Parlez à Elaadrin Trombecalme, à Valanaar."}
-t[993]={d="La cape est terminée, $N. Nous devons trouver Volcor à présent. J'espère seulement que nous sommes encore dans les temps.$B$BLa magie de la cape, une fois invoquée, ne durera pas longtemps. Cinq minutes, peut-être. Ce sera à vous de choisir quand l'utiliser. Je suggèrerais d'attendre de trouver Griffe-sinistre.$B$BSi ce qu'il m'a dit est vrai, vous trouverez son maître dans une caverne au sud d'ici. Griffe-sinistre vous attendra le long de la route. Faites-lui un signe de la main lorsque vous le verrez et il vous indiquera la direction de son maître.",o="Trouver Volcor, à Sombrivage, et lui donner la Cape enchantée de traquelune."}
-t[99367]={o="Examinez les chevaux cuirassés pour choisir votre monture épique."}
-t[994]={d="Ça va, $N. Sortons de là. Nous nous fraierons un passage jusqu'à la route ; Griffe-sinistre devrait encore y être. Une fois là bas, nous pourrons nous séparer.$B$BTerenthis va vouloir que vous lui racontiez immédiatement ce qui s'est passé, vous irez donc à Auberdine dès que nous serons sortis vivants d'ici.",o="Protéger Volcor jusqu'à la route puis aller voir Terenthis à Auberdine."}
-t[99411]={o="Ahab Sabot-de-Blé, à Sabot-de-Sang en Mulgore, veut que vous nourrissiez son précieux chiot, Kyle le Frénétique. Donnez de la Viande de trotteur tendre à Kyle puis retournez voir Ahab Sabot-de-Blé."}
-t[99435]={o="Suivez Reginald Windsor dans Hurlevent. Protégez-le de tout danger ! Parlez à l’écuyer Rowe si vous avez de nouveau besoin de contacter Reginald Windsor."}
-t[995]={d="D’accord... si vous le voulez, nous nous échapperons d’ici.$B$BRappelez vous, une fois que vous aurez quitté ce lieu, allez à Auberdine et rencontrez Terenthis. C’est là que je vais me rendre aussi, et j’y serai probablement avant vous.",o="S'échapper de la grotte des furbolgs et aller voir Terenthis à Auberdine."}
-t[99670]={o="Retournez voir Jereman au Berceau de la tranquillité."}
-t[997]={d="Vous allez vers le sud ? Au lac Al'Ameth ? Si c'est le cas, j'ai une tâche à vous confier... $B$BMon collègue Denalan campe le long du rivage oriental du lac, où il étudie la flore de Teldrassil. Il a demandé qu'on lui envoie un paquet de Terre rare de Darnassus, mais il y a eu du retard et le paquet vient seulement d'arriver à Dolanaar.$B$BPouvez-vous le lui apporter ?",o="Rapporter le paquet de Terre rare à Denalan au lac Al'Ameth."}
-end)()
-D.loc = D.loc or {}
-if W["frFR"] then D.loc["frFR"] = D.loc["frFR"] or {}; D.loc["frFR"]["quest"] = D.loc["frFR"]["quest"] or {} end

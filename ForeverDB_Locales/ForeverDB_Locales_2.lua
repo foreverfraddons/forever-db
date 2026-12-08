@@ -1617,12 +1617,14 @@ t[84179]={o="Kehrt mit einem Paar Stiefel des Wildherzens, einem Kilt des Wildhe
 t[8418]={d="Jetzt müssen wir die gereinigten Geißelsteine kombinieren und eine Waffe herstellen, die die Reihen der Untoten erschüttert. Das ist keine einfache Aufgabe, $n. Nur die Trolle des Versunkenen Tempels besitzen diese Art seltener Magie, die fähig ist, das Böse von etwas gegen sich selbst zu richten.$b$bIm Tempel sind die Trolle bekannt als Schlitzer, Mijan, Zolo, Hukku, Zul'lor und Loro. Verspürt keine Reue für ihre verderbten Seelen... sie sind nicht frei von Bösem.",o="Bringt die Voodoofedern zu Ashlam Valorfist."}
 t[84181]={o="Kehrt mit einem Paar Stiefel des Magisters, Gamaschen des Magisters und einem Mantel des Magisters zu Deliana in Ironforge zurück."}
 t[84182]={o="Kehrt mit einem Paar Stiefel des Lichts, Beinplatten des Lichts, und einer Schiftung des Lichts zu Deliana in Ironforge zurück."}
+t[84186]={o="Kehrt mit einem Paar Stiefel der Ehre, Beinplatten der Ehre und einer Schiftung der Ehre zu Deliana in Ironforge zurück."}
 t[84187]={o="Kehrt mit einem Paar Stiefel des Wildherzens, einem Kilt des Wildherzens und einer Schiftung des Wildherzens zu Mokvar in Orgrimmar zurück."}
 t[8419]={d="$n, ein Wichtel im Teufelswald namens Impsy hat nach Euch verlangt. Seine Bitte ist etwas merkwürdig, da er möchte, dass Ihr ihm ein Stück Teufelsstoff als Zeichen des guten Willens bringt. Bedenkt man die Macht, die Ihr bereits als Hexenmeister besitzt, kann ich nur vermuten, dass Ihr wisst, dass die Satyrn des Teufelswalds diesen Teufelsstoff bei sich tragen.$b$bIhr findet Impsy nördlich der Blutgiftfälle, von denen ich hörte, dass sie um diese Jahreszeit recht schön sein sollen.",o="Bringt ein Stück Teufelsstoff zu Impsy im Teufelswald."}
 t[84194]={o="Kehrt mit einem Paar Stiefel der Ehre, Beinplatten der Ehre und einer Schiftung der Ehre zu Mokvar in Orgrimmar zurück."}
 t[84198]={o="Gebt Deliana Euren Helm des Lichts und Eure Brustplatte des Lichts."}
 t[842]={d="Bringt diesen unterzeichneten Anwerbungsbrief nach Crossroads.$B$BSergra Darkthorn, verflucht sei sie, hat dort das Kommando. Sie ist eine grässliche Schamanin, die Euch erst schwindelig redet, bevor Sie Euch etwas Nützliches tun lässt. Thrall ist davon überzeugt, dass sie etwas ganz Besonderes ist, aber ich bin mir da nicht so sicher.$B$BMacht Euch selbst ein Bild davon, Jungspund ...",o="Folgt der Straße von Kargals fernem Farwatch-Außenposten nach Westen. Wendet Euch bei der Einmündung nach links und folgt dann der Straße in südliche Richtung. Sucht Sergra Darkthorn an der Kreuzung zweier Straßen in Crossroads auf."}
 t[8420]={d="Vielleicht klingt es ja etwas komisch bei einem Wichtel, aber ich würde gerne meinen eigenen Begleiter haben. Das hätte ich wirklich gerne. Es ist nicht gerecht, dass Niby mich hat und ich niemanden!$b$bEs braucht ja gar nicht lebendig zu sein. Ich bräuchte etwas, um mit der Anfertigung beginnen zu können, zum Beispiel etwas Teufelsstoff. Die Satyrn hier im Teufelswald haben manchmal Teufelsstoff, Ihr müsstet also nur genug von ihnen töten, um welchen zu finden. Das hört sich doch gut an, oder?",o="Bringt ein Stück Teufelsstoff zu Impsy im Teufelswald."}
+t[84203]={o="Gebt Mokvar Eure Gugel des Wildherzens und Eure Weste des Wildherzens."}
 t[8421]={d="Jetzt, da ich meinen Teufelsstoff habe, kann ich wirklich mit der Anfertigung *meines* Begleiters beginnen.$b$bIch werde etwas für die Augen brauchen. Vielleicht könnt Ihr mir etwas faules Holz vom Stamm der Eisenstämme besorgen, damit ich daraus ein Paar wunderschöne Augen schnitzen kann. Ihr findet sie im Norden, im Eisenwald.$b$bIch brauche auch etwas Blutgiftessenz, um meinem Begleiter diesen neuen dämonischen Duft zu verleihen. Die besudelten Schlamme haben diese Essenz und Ihr könnt sie gleich hier in der Nähe von Niby und mir finden.",o="Bringt 10 Stück faules Holz und 4 Blutgiftessenzen zu Impsy im Teufelswald."}
 t[84211]={o="Beschafft den Rest der Materialien und kehrt zu Nami in Everlook zurück."}
 t[84212]={o="Kehrt mit dem Buch, das Jürgens haben wollte, in das A.L.T.-Labor zurück."}
@@ -2103,9 +2105,9 @@ t[8990]={d="Wir erfuhren später, während wir alle unser Bestes taten, um zu ü
 t[8991]={d="Die Geschwister, Jarien und Sothos, beschlossen, sich dem Scharlachroten Kreuzzug anzuschließen, nachdem sich unser Söldnerbund aufgelöst hatte. Das rechte Stück von Valthalaks Amulett nahmen sie mit sich. Ich war froh, sie los zu sein, aber jetzt brauchen wir dieses Stück zurück.$B$BUnseren Informationen zufolge, wurden sie vom Obersten Kreuzfahrer Dathrohan höchstpersönlich hingerichtet, da sie die Initiationsriten in seiner Kammer in der Scharlachroten Bastion nicht bestanden hatten. $B$BWie dem auch sei, wir... und damit meine ich Ihr, müssen dieses Stück des Amuletts zurückbekommen.",o="Benutzt das Räuchergefäß der Beschwörung, um die Geister von Jarien und Sothos zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[8992]={d="Jetzt, wo wir alles beisammen haben, was wir benötigen, wird es Zeit, uns darüber zu unterhalten, wen Ihr als Nächstes beschwören werdet.$B$BKormok war für einen Oger ganz okay, bis er sich der Nekromantie zuwandte. Von da ab wurde es für jeden im Bund ganz schön gruselig. Es überraschte also niemanden, dass er mit seinem Stück des Amuletts in sein neues Zuhause verschwand, Scholomance.$B$BAber selbst dort, oder vielleicht gerade dort, war er nicht vor den spektralen Assassinen sicher. Sie erschlugen ihn vor den Augen seines Meisters, Ras Frostraunen.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Kormok zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[8994]={d="Wir sind nun beinah bereit, $C. Ich brauche nur noch einige weitere Komponenten, um das Räuchergefäß darauf abzustimmen, Lord Valthalak herbeizurufen.$B$BFür den Anfang würde ich Euch darum bitten, Euch in die Schwarzfelsspitze zu begeben und die dort heimischen Orcs zu töten. Ihre Armschienen enthalten Metallspuren, die ich benötigen werde. Da diese Armschienen nur Spuren des Metalls enthalten, werde ich eine Menge von ihnen benötigen. Um den Abstimmungsprozess abzuschließen, brauche ich weiterhin noch ein Fläschchen der obersten Macht.$B$BViel Glück, $n!",o="Bringt Bodley im Blackrock 40 Blackrockarmschienen und ein Fläschchen mit oberster Macht."}
-t[8995]={d="Die nötigen Vorbereitungen sind nun getroffen, $n.$B$BZu seinen Lebzeiten bewohnte Lord Valthalak die Kammer, in der sich nun die Bestie aufhält. Geht dorthin und benutzt dann das Räuchergefäß der Beschwörung, um Lord Valthalak herbeizurufen. Es wird ihn wiederbeleben, also werdet Ihr ihn erneut töten müssen. Es wäre sinnvoll, zuerst die Bestie zu erledigen. Bringt außerdem genug Kameraden mit, um Euch durch den oberen Teil der Schwarzfelsspitze zu kämpfen.$B$BBenutzt, sobald Ihr ihn ausgeschaltet habt, das Amulett bei seiner Leiche. Nachdem seine Seele wieder vollständig ist, wird er es vermutlich zurückverlangen.$B$BViel Glück!",o="Benutzt das Räuchergefäß der Beschwörung, um Lord Valthalak zu beschwören. Macht ihn unschädlich und benutzt dann Lord Valthalaks Amulett bei seiner Leiche. Danach werdet Ihr dem Geist von Lord Valthalak sein Amulett zurückgeben müssen."}
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["qtext"]
+t[8995]={d="Die nötigen Vorbereitungen sind nun getroffen, $n.$B$BZu seinen Lebzeiten bewohnte Lord Valthalak die Kammer, in der sich nun die Bestie aufhält. Geht dorthin und benutzt dann das Räuchergefäß der Beschwörung, um Lord Valthalak herbeizurufen. Es wird ihn wiederbeleben, also werdet Ihr ihn erneut töten müssen. Es wäre sinnvoll, zuerst die Bestie zu erledigen. Bringt außerdem genug Kameraden mit, um Euch durch den oberen Teil der Schwarzfelsspitze zu kämpfen.$B$BBenutzt, sobald Ihr ihn ausgeschaltet habt, das Amulett bei seiner Leiche. Nachdem seine Seele wieder vollständig ist, wird er es vermutlich zurückverlangen.$B$BViel Glück!",o="Benutzt das Räuchergefäß der Beschwörung, um Lord Valthalak zu beschwören. Macht ihn unschädlich und benutzt dann Lord Valthalaks Amulett bei seiner Leiche. Danach werdet Ihr dem Geist von Lord Valthalak sein Amulett zurückgeben müssen."}
 t[8996]={d="Ich werde Euch Eure Unverschämtheit dieses eine Mal vergeben, $C, da Ihr heute eine noble Tat vollbracht habt. Ihr habt mich wieder mit dem Rest meiner gestohlenen Seele vereint. Obgleich Eurer offensichtlich schwachen Natur, $R, habt Ihr den Mut bewiesen, über den jene, die es wagten mich zu bestehlen, nicht verfügten und vermutlich niemals werden.$B$BKehret schnell zu ihnen zurück, bevor ich es mir anders überlege und Euch dort niederstrecke, wo Ihr steht. Kehret zurück und richtet ihnen aus, dass sie vor mir sicher sind... Momentan zumindest.",o="Bringt das Räuchergefäß der Beschwörung zurück zu Bodley im Blackrock."}
 t[8997]={d="Ich denke, nun wird es Zeit Lebewohl zu sagen, mein Freund. Ich werde immer hier sein, falls Ihr von Zeit zu Zeit mal mit mir reden wollt. Vielleicht ja, während Ihr auf Eure Kameraden wartet um der Schwarzfelsspitze einen Besuch abzustatten.$B$BGeht, bevor ich noch anfange zu heulen. Geht zu Deliana in Eisenschmiede zurück und erzählt ihr, was vorgefallen ist.",o="Sprecht mit Deliana am Hohen Sitz von Ironforge."}
 t[8998]={d="Ich denke, nun wird es Zeit Lebewohl zu sagen, mein Freund. Ich werde immer hier sein, falls Ihr von Zeit zu Zeit mal mit mir reden wollt. Vielleicht ja, während Ihr auf Eure Kameraden wartet um der Schwarzfelsspitze einen Besuch abzustatten.$B$BGeht, bevor ich noch anfange zu heulen. Geht zu Mokvar in Orgrimmar zurück und erzählt ihm, was vorgefallen ist.",o="Sprecht mit Mokvar in der Feste Grommash im Tal der Weisheit von Orgrimmar."}
@@ -2364,6 +2366,7 @@ t[92069]={o="Bringt die Klauen des großen Bären und die Hauer des Ungebrochene
 t[92070]={o="Findet denjenigen, dem die gefiederte Anhängerhalskette gehört."}
 t[9208]={d="Zanza kann viele antike Trollverzauberungen mit den richtigen Komponenten herstellen! Habt Ihr von dem Greuelwächter gehört? Nein, natürlich nicht. Euer Geist wurde mit jämmerlicher Elfenmagie verwirrt.$B$BBringt mir ein Arkanum, wie es die Elfen herstellen, damit ich das Böse zerstören kann. Seid Ihr erfolgreich, so soll der Greuelwächter Euch gehören.",o="Zanza der Ruhelose in Zul'Gurub möchte ein Arkanum des Schutzes."}
 t[9209]={d="Zanza kann viele antike Trollverzauberungen mit den richtigen Komponenten herstellen! Habt Ihr von dem Greuelwächter gehört? Nein, natürlich nicht. Euer Geist wurde mit jämmerlicher Elfenmagie verwirrt.$B$BBringt mir ein Arkanum, wie es die Elfen herstellen, damit ich das Böse zerstören kann. Seid Ihr erfolgreich, so soll der Greuelwächter Euch gehören.",o="Zanza der Ruhelose in Zul'Gurub möchte ein Arkanum der Schnelligkeit."}
+t[92094]={o="Wennzut Togglespring vermisst seinen Bruder Fenwick, der mit seinem Fallschirm zum Hyjal abgetrieben wurde. Seht nach, wo er gelandet ist."}
 t[921]={d="Es ist an der Zeit herauszufinden, was Euer Schicksal ist, $n. Doch bevor Ihr bereit seid, in die Welt hinter unseren verzauberten Wäldern hinauszuziehen, gibt es noch vieles, das Ihr über unsere jüngste Vergangenheit lernen müsst.$b$bSeit der Schlacht am Berg Hyjal hat sich für unser Volk so viel verändert. Nordrassil ist nur noch ein Schatten ihres früheren Selbst, ihre Macht wurde benutzt, um Archimonde in die Knie zu zwingen und die Brennende Legion zurückzutreiben ...$b$bIhr müsst eine Aufgabe erledigen. Geht zum Mondbrunnen nördlich von Aldrassil und bringt mir eine Phiole mit Wasser daraus.",o="Füllt die Kristallphiole und bringt sie Tenaron Stormgrip über den Dächern von Aldrassil."}
 t[9210]={d="Zanza kann viele antike Trollverzauberungen mit den richtigen Komponenten herstellen! Habt Ihr von dem Greuelwächter gehört? Nein, natürlich nicht. Euer Geist wurde mit jämmerlicher Elfenmagie verwirrt.$B$BBringt mir ein Arkanum, wie es die Elfen herstellen, damit ich das Böse zerstören kann. Seid Ihr erfolgreich, so soll der Greuelwächter Euch gehören.",o="Zanza der Ruhelose in Zul'Gurub möchte ein Arkanum des Fokus."}
 t[92100]={o="Findet die Schwertscheide des Veteranen des Dritten Krieges in der Nähe von Holderwild."}
@@ -3412,6 +3415,7 @@ t[96912]={o="Gewinnt 10 Duelle."}
 t[96913]={o="Schließt 3 Schlachten in der Warsongschlucht ab."}
 t[96914]={o="Tötet 25 Spielercharaktere der gegnerischen Fraktion in der Warsongschlucht."}
 t[96915]={o="Schließt 3 Schlachten im Arathibecken ab."}
+t[96916]={o="Tötet 25 Spielercharaktere der gegnerischen Fraktion im Arathibecken."}
 t[96930]={o="Kehrt zur seltsamen Krähe zurück."}
 t[96931]={o="Berührt das Krähenbildnis auf der Brücke über der Wiege der Ruhe, um die Wilde Göttin Jereman zu rufen."}
 t[96939]={o="Sprecht mit dem wilden Gott, Marrosis."}
@@ -3530,6 +3534,7 @@ t[97403]={o="Tötet 15 Eiswindverheerer und kehrt zu Rilan Howard im Norden von 
 t[97404]={o="Tötet die alten Splitterzahnmatriarchen Kuroma und Kamuro und kehrt mit ihren Köpfen zu Sarna Braunhorn zurück."}
 t[97405]={o="Knaz Blunderflame möchte, dass Ihr 3 Zauberkundige der Mosh'Ogg, 3 Kriegstreiber der Mosh'Ogg, 3 Zermalmer der Mosh'Ogg Maulers und 3 Schamanen der Mosh'Ogg auf dem Ogerberg der Mosh'Ogg tötet."}
 t[97411]={o="Sammelt 15 Giftproben aus Silithus und bringt sie zusammen mit 20 Gold und einem Paar Armschienen des Lichts zu Mokvar in Orgrimmar."}
+t[97412]={o="Bringt Mokvar in Orgrimmar einen Gürtel des Lichts und ein Paar Stulpen des Lichts."}
 t[97420]={o="Besorgt 4 Fässer mit Rohöl aus den Operationen der Venture Co. am Nazferitisee und kehrt dann zu Knaz Blunderflame im Schlingendorntal zurück."}
 t[97446]={o="Inspiziert die reitbaren Kodos, um Euer erstes Reittier zu wählen."}
 t[97447]={o="Sammelt 15 Blutproben aus Winterquell und bringt sie zusammen mit 20 Gold und einem Paar Bindungen der Elemente zu Deliana in Ironforge."}
@@ -3742,6 +3747,7 @@ t[98576]={o="Lest das Glyphenpergament und sprecht mit Mai'ah beim Eingang zum H
 t[98581]={o="Lest die archaische Rune und sprecht mit Teo Hammerstorm in Anvilmar."}
 t[986]={d="$N, Eure Fertigkeiten haben mir bei meinen Bemühungen sehr geholfen. Kann ich es wagen, Euch dennoch erneut zu bitten, Grimmklaue und seinem Meister Volcor zu helfen? Ich könnte Euch dazu einen magischen Umhang anfertigen, mit dem Ihr ungehindert an den Kreaturen Dunkelküstes vorbeigelangt, während Ihr nach ihm sucht.$B$BUm den Umhang anzufertigen, benötige ich fünf Mondpirscherpelze von einer Mondpirschermatriarchin oder einem Mondpirscherpatriarchen, um genügend Material zur Verfügung zu haben. Die Katzen findet Ihr südlich von hier, in der Nähe des Flusses Wildbend, oder noch weiter im Süden, in der Nähe von Ashenvale.",o="Sucht 5 feine Mondpirscherpelze und bringt sie Terenthis in Auberdine."}
 t[98601]={o="Lest die geweihte Schriftrolle und sprecht mit Aramis Hammerhand in der Kirche von Deathknell."}
+t[98685]={o="Bringt einen Buchband der Bindung, 1 makellosen schwarzen Diamanten, 2 große glänzende Splitter und 1 Arkankristall zum Hüter des Wissens Lydros in Düsterbruch, um ein Arkanum der Bindung zu erhalten."}
 t[98731]={o="Sucht den großen Bärengeist im nordwestlichen Moonglade auf und lernt alles, was er Euch über die Natur des Bären mitzuteilen hat. Wenn Ihr das erledigt habt, kehrt zu Dendrite Starblaze nach Nighthaven in Moonglade zurück."}
 t[98738]={o="Sucht den großen Bärengeist im nordwestlichen Moonglade auf und lernt alles, was er Euch über die Natur des Bären mitzuteilen hat. Wenn Ihr das erledigt habt, kehrt zu Dendrite Starblaze nach Nighthaven in Moonglade zurück."}
 t[98739]={o="Sprecht mit Dendrite."}
@@ -3836,6 +3842,7 @@ t[100]="Ruf des Wassers"
 t[1000]="Die neue Grenze"
 t[1001]="Dröhnkiste 411"
 t[1002]="Dröhnkiste 323"
+t[100282]="Erneut im großen Ossuarium"
 t[1003]="Dröhnkiste 525"
 t[1004]="Die neue Grenze"
 t[1007]="Die antike Statuette"
@@ -6829,9 +6836,9 @@ t[7817]="Spendet Magiestoff"
 t[7818]="Spendet Runenstoff"
 t[7819]="Noch mehr Runenstoff"
 t[782]="Zerbrochene Allianzen"
-t[7820]="Spendet Wolle"
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
+t[7820]="Spendet Wolle"
 t[7821]="Spendet Seide"
 t[7822]="Spendet Magiestoff"
 t[7823]="Spendet Runenstoff"
@@ -7318,7 +7325,7 @@ t[8384]="Inbesitznahme des Arathibeckens"
 t[8385]="Gemeinsames Bestreben"
 t[8386]="Kampf um die Warsongschlucht"
 t[8387]="Die Invasoren des Alteractals"
-t[8388]="Große Ehre"
+t[8388]="Konflikt auf den Darkspear-Inseln"
 t[8389]="Schlacht der Warsongschlucht"
 t[839]="<UNUSED>"
 t[8390]="Eroberung des Arathibeckens"
@@ -7392,12 +7399,14 @@ t[84179]="Anthions Abschiedsworte"
 t[8418]="Erschaffung des Steins der Macht"
 t[84181]="Anthions Abschiedsworte"
 t[84182]="Anthions Abschiedsworte"
+t[84186]="Anthions Abschiedsworte"
 t[84187]="Anthions Abschiedsworte"
 t[8419]="Die Bitte eines Wichtels"
 t[84194]="Anthions Abschiedsworte"
 t[84198]="Das Beste gibt's zum Schluss"
 t[842]="Crossroads-Wehrpflicht"
 t[8420]="Heiß und brennend"
+t[84203]="Das Beste gibt's zum Schluss"
 t[8421]="Das richtige Zeug"
 t[84211]="Plündererhöhle"
 t[84212]="Rückbuchung"
@@ -8339,6 +8348,7 @@ t[92069]="Reißende Klauen, durchbohrende Hauer"
 t[92070]="Ein verlorenes Andenken"
 t[9208]="Der Greuelwächter - Arkanum des Schutzes"
 t[9209]="Der Greuelwächter - Arkanum der Schnelligkeit"
+t[92094]="Raketengnome"
 t[921]="Krone der Erde"
 t[9210]="Der Greuelwächter - Arkanum des Fokus"
 t[92100]="Irgendwo, nur nicht hier"
@@ -9200,6 +9210,7 @@ t[95753]="Herausforderung des Wüstenwolfs"
 t[95766]="Feiner gefiederter Freund"
 t[95769]="Nach Strich und Faden"
 t[95770]="Die Suche nach der verlorenen Stadt"
+t[95771]="Eine Kostprobe der Dunkelheit"
 t[95772]="Suche nach Songblade"
 t[95773]="Feinde im Wasser"
 t[95774]="Ihr Name ist Olgra"
@@ -9430,6 +9441,7 @@ t[96912]="Feld der Ehre: Woche 1"
 t[96913]="Feld der Ehre: Woche 2"
 t[96914]="Feld der Ehre: Woche 3"
 t[96915]="Feld der Ehre: Woche 4"
+t[96916]="Feld der Ehre: Woche 5"
 t[96930]="Ein verschmitzter Vogel"
 t[96931]="Hoch oben auf dem Berg"
 t[96939]="Der Grat zwischen Leben und Tod"
@@ -9555,6 +9567,7 @@ t[97403]="Zweiköpfige Verwüster"
 t[97404]="Das Los der Matriarchinnen"
 t[97405]="Lärmbeschwerden"
 t[97411]="Ein aufrichtiges Angebot"
+t[97412]="Die angemessene Entlohnung"
 t[97420]="Verringerung, Verwertung, Versöhnung"
 t[97446]="Euer erster Reitkodo"
 t[97447]="Ein aufrichtiges Angebot"
@@ -9770,6 +9783,7 @@ t[98576]="Glyphenpergament"
 t[98581]="Archaische Rune"
 t[986]="Ein verirrter Meister"
 t[98601]="Ein schwieriger Pfad"
+t[98685]="Buchband der Bindung"
 t[98731]="Segen des großen Katzengeistes"
 t[98738]="Segen des großen windgetragenen Katzengeistes"
 t[98739]="Segen des großen Katzengeistes"
@@ -9824,6 +9838,8 @@ t[99130]="Ein verlockendes Angebot"
 t[99131]="Ein Köder für Erfolg"
 t[99134]="Disziplin"
 t[99141]="Geduld"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[99142]="Grabkraut"
 t[99143]="Glitschiger Glitzerkram"
 t[99144]="Auf der Suche nach Sicherheit"
@@ -9832,8 +9848,6 @@ t[99153]="Das Eine, das entkam"
 t[99156]="Patrouille zur Rückendeckung"
 t[99158]="Dämmerung in den Bergen"
 t[99159]="Auf der Suche nach Wärme"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[99160]="Raufreifraserei"
 t[99161]="Raufreifraserei"
 t[99162]="Heimtückische Kälte"
