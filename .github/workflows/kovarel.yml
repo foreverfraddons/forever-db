@@ -1,0 +1,44 @@
+name: Kovarel reputation reference
+# Kovarel's WoW Forever reputation pages (https://kovarel.com/wow-forever/factions), used with permission
+# (2026-12-07). Fetched once a week, politely (one page every 2 s), into kovarel/kovarel.json; the build
+# reads that file and never contacts the site itself.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+concurrency:
+  group: kovarel
+permissions:
+  contents: write
+  actions: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch the faction pages
+        run: python tools/import_kovarel.py kovarel/kovarel.json.new
+      - name: Commit if it changed, then build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os
+          new = json.load(open("kovarel/kovarel.json.new"))
+          old = json.load(open("kovarel/kovarel.json")) if os.path.exists("kovarel/kovarel.json") else {}
+          changed = new.get("factions") != old.get("factions")
+          if changed:
+              os.replace("kovarel/kovarel.json.new", "kovarel/kovarel.json")
+          else:
+              os.remove("kovarel/kovarel.json.new")
+          open(os.environ["GITHUB_ENV"], "a").write("KV_CHANGED=%s\n" % ("1" if changed else ""))
+          PY
+          if [ -n "$KV_CHANGED" ]; then
+            git config user.name "forever-db bot"; git config user.email "actions@users.noreply.github.com"
+            git add kovarel/kovarel.json
+            git commit -qm "Kovarel reputation reference updated"
+            git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main
+            gh workflow run build.yml --ref main
+          fi

@@ -1336,6 +1336,69 @@ def profession_spells(db):
 REP_DISCOUNT = {"4": 0, "5": 10, "6": 10, "7": 10}
 
 
+def kovarel_fill(db, k):
+    """Kovarel's reputation reference (https://kovarel.com/wow-forever/factions, used with permission) fills what
+    the other sources miss - it never replaces them (THE RULE: the Forever client + our recordings win):
+    - a reward item a quartermaster sells that no vendor list has -> vend[item] gets that npc (e.g. Bryanna
+      Embreeze's Theramore Expeditionary Force rewards), so rprice / repnpc pick it up;
+    - a quest's reputation with a faction that qrep doesn't have -> qrep[quest][faction];
+    - kvrep[faction] = {standing: [items]} kept for kovarel_after (repitem gaps), kvqm = quartermasters, kvside."""
+    if not k or not isinstance(k.get("factions"), dict):
+        return None
+    vend, qrep, npcs = db.setdefault("vend", {}), db.setdefault("qrep", {}), db.get("npc") or {}
+    known = lambda t, key: key if key in t else str(key) if str(key) in t else int(key) if str(key).isdigit() and int(key) in t else None
+    items, vrows, qadd, qms = 0, 0, 0, 0
+    kvrep, kvqm, kvside = {}, {}, {}
+    for f, e in k["factions"].items():
+        f = str(f)
+        if e.get("side"):
+            kvside[f] = e["side"]
+        for st, item, npc in e.get("rewards") or []:
+            items += 1
+            kvrep.setdefault(f, {}).setdefault(str(st), []).append(int(item))
+            if npc:
+                kvqm.setdefault(f, set()).add(int(npc))
+                key = known(vend, item)
+                lst = vend.setdefault(key if key is not None else int(item), [])
+                if not any((n[0] if isinstance(n, list) else n) == npc for n in lst):
+                    lst.append(int(npc))
+                    vrows += 1
+        for npc in e.get("qm") or []:
+            kvqm.setdefault(f, set()).add(int(npc))
+        for q, rep in e.get("quests") or []:
+            key = known(qrep, q)
+            cur = qrep.setdefault(key if key is not None else int(q), {})
+            if f not in cur and (int(f) if f.isdigit() else f) not in cur:
+                cur[f] = int(rep)
+                qadd += 1
+    for f, ns in kvqm.items():
+        qms += len(ns)
+    db["_kv"] = {"rep": kvrep, "qm": {f: sorted(n) for f, n in kvqm.items()}, "side": kvside}
+    return items, vrows, qadd, qms
+
+
+def kovarel_after(db):
+    """after reputation_prices: Kovarel's reward items / quartermasters / sides fill repitem / repnpc / rfaci gaps;
+    kovrep = {faction: {standing: [items]}} as Kovarel lists them (rewards by standing, incl. ones without an
+    ItemSparse reputation requirement)"""
+    kv = db.pop("_kv", None) or {}
+    repitem, repnpc, rfaci = db.setdefault("repitem", {}), db.setdefault("repnpc", {}), db.get("rfaci") or {}
+    for f, by in kv.get("rep", {}).items():
+        have = {int(i) for lst in (repitem.get(f) or {}).values() for i in lst}
+        for st, lst in by.items():
+            add = [i for i in lst if i not in have]
+            if add:
+                repitem.setdefault(f, {}).setdefault(st, []).extend(add)
+    for f, ns in kv.get("qm", {}).items():
+        q = repnpc.setdefault(f, {}).setdefault("q", [])
+        q.extend(n for n in ns if n not in q)
+    for f, side in kv.get("side", {}).items():
+        info = rfaci.get(f) if f in rfaci else rfaci.get(int(f)) if f.isdigit() else None
+        if isinstance(info, list) and info and not info[0]:
+            info[0] = side
+    db["kovrep"] = kv.get("rep", {})
+
+
 def reputation_prices(db, fixes):
     """nrep[npc] = reputation faction of a vendor / trainer (its faction template -> FactionTemplate -> Faction);
     rdisc = {standing: % off}; rprice[item] = [base, Friendly, Honored, Revered, Exalted] buy price in copper for every
@@ -1696,7 +1759,13 @@ def more_tables(db, agg, recs=()):
         db["qgone"] = {q: 1 for q in gone}
         print("quests deleted from WoW Forever (only Classic servers list them, never seen in game): %d removed" % len(gone))
     gone, named, nskt, ifill, old, nsfi = profession_spells(db)
+    kv = kovarel_fill(db, db.pop("_kovarel", None))
+    if kv:
+        print("Kovarel reputation reference: %d reward items, %d vendor rows added, %d quest reputations added, "
+              "%d quartermasters" % kv)
     nr, rp = reputation_prices(db, db.pop("_fixes", None))
+    if kv:
+        kovarel_after(db)
     print("reputation: %d vendors / trainers give a discount, %d items with their discounted prices" % (nr, rp))
     print("professions: %d recipes the client removed (%d old ones Forever replaced), %d made items found by name, %d skill "
           "thresholds, %d items completed from ItemSparse, %d items that put down a crafting spot" % (gone, old, named, nskt, ifill, nsfi))
@@ -1850,6 +1919,8 @@ def main():
     ap.add_argument("--sources-json", help="JSON list of {name, repo, ref, licence} for meta.sourceList")
     ap.add_argument("--fixes", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fixes.json"),
                     help="hand-checked corrections (default: fixes.json in the repo)")
+    ap.add_argument("--kovarel", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kovarel", "kovarel.json"),
+                    help="Kovarel's reputation reference (tools/import_kovarel.py, used with permission)")
     a = ap.parse_args()
     with open(a.base, encoding="utf-8") as f:
         base = json.load(f)
@@ -1879,6 +1950,7 @@ def main():
     recorded_npcs |= {k for t in ("trn", "vendx") for k in (db.get(t) or {}) if isinstance(k, int)}
     print("test creatures left out:", drop_test_npcs(db, recorded_npcs, [int(n) for n in fx.get("dropnpc") or []]))
     db["_fixes"] = fx
+    db["_kovarel"] = json.load(open(a.kovarel, encoding="utf-8")) if a.kovarel and os.path.exists(a.kovarel) else None
     more_tables(db, agg, recs)
     fixed = apply_fixes(db, a.fixes, agg["sp"])
     h = digest(db)

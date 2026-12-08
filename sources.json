@@ -72,5 +72,12 @@
   "title": "InFlight Taxi Timer - built-in flight times (Classic Era + WoW Forever)",
   "repo": "LudiusMaximus/InFlight",
   "licence": "MIT"
+ },
+ {
+  "name": "kovarel",
+  "title": "Kovarel - WoW Forever reputation reference (used with permission)",
+  "repo": "https://kovarel.com/wow-forever/factions",
+  "licence": "used with Kovarel's permission; game facts are Blizzard's",
+  "forever": true
  }
 ]

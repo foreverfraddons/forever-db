@@ -6,6 +6,8 @@ ROOT = os.path.dirname(HERE)
 
 
 def run(*a):
+    if a and a[0] == "tools/build.py" and "--kovarel" not in a:
+        a = a + ("--kovarel", "")        # tests never read the repo's kovarel/kovarel.json
     subprocess.run([sys.executable, *a], check=True, cwd=ROOT)
 
 
@@ -118,6 +120,23 @@ def main():
           and 5523 in db["vend"]["9999"])
     check("objects that appear on a kill have no respawn time", db["osummon"].get("o4444") == 1)
     check("respawn between 'not back after' and 'back by'", db["resp"].get("c5555") == 150)
+    # Kovarel's reputation reference (used with permission): parsed from saved pages, fills gaps only
+    kv = os.path.join(tmp, "kovarel.json")
+    run("tools/import_kovarel.py", kv, "--files", os.path.join(HERE, "fixtures", "kovarel"))
+    kj = json.load(open(kv))
+    f = kj["factions"]["2799"]
+    check("kovarel: rewards, quartermaster, side, quests parsed",
+          f["rewards"] == [[4, 272055, 263569], [5, 271908, 263569]] and f["qm"] == [263569] and f["side"] == "a"
+          and f["quests"] == [[98895, 150]])
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import build as B
+    kdb = {"vend": {271908: [11111]}, "qrep": {98895: {"2799": 75}}, "npc": {}, "rfaci": {"2799": [None, 0]}}
+    B.kovarel_fill(kdb, kj)
+    B.kovarel_after(kdb)
+    check("kovarel: fills vend / repitem / repnpc / side, never replaces qrep",
+          263569 in kdb["vend"][272055] and kdb["vend"][271908] == [11111, 263569] and kdb["qrep"][98895]["2799"] == 75
+          and 272055 in kdb["repitem"]["2799"]["4"] and kdb["repnpc"]["2799"]["q"] == [263569]
+          and kdb["rfaci"]["2799"][0] == "a" and kdb["kovrep"]["2799"]["5"] == [271908])
     check("cMaNGOS random node spawn (id 0 + gameobject_spawn_entry) given to every listed object",
           any(500 in g[1::2] for g in db["spw"].get("o300", [])) and any(500 in g[1::2] for g in db["spw"].get("o301", [])))
     sp6 = [g for g in db["spw"].get("c6", []) if g[0] == 0]

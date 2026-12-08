@@ -15,6 +15,7 @@ A World of Warcraft: Forever database that rebuilds itself and feeds any number 
 | [LegacyForever](https://github.com/cjber/legacy-forever) | Forever's Legacy challenges, exploration area outlines, where each criterion happens | GPL-3.0-or-later |
 | [Shortest Path Forever](https://github.com/cjber/shortest-path-forever) | Travel network: flight paths and times, boats/zeppelins with timetables, portals, teleports, dungeon entrances, trainers, food/drink vendors, town areas | GPL-3.0-or-later |
 | [Drop Tables](https://github.com/valcheffnet/DropTables) | Real WoW Forever loot counts (players' shares + Blackthornes Farmer, EG Link, Everloot): drop chances per kill, gold per kill, skinning, kill spots. Counted like our own recordings: after 20 kills the Forever rate replaces the base rate | data CC BY-SA 4.0 |
+| [Kovarel](https://kovarel.com/wow-forever/factions) (used with permission) | WoW Forever reputation reference: every faction's rewards by standing, the quartermasters selling them, the quests and the reputation they give. Fills gaps only (fetched weekly by `kovarel.yml` into `kovarel/kovarel.json`) | compiled by Kovarel; game facts are Blizzard's |
 | Command Center + Questicus recordings (`CommandCenterCollect`, `QuesticusCollect`) | What players actually see in Forever; replaces a drop rate once something was looted 20+ times | - |
 
 Left out on purpose: MaNGOS Zero (CC BY-NC-SA, not compatible with GPL or CurseForge rewards), and every addon or
@@ -180,6 +181,7 @@ Tables:
 | `repnpc` | `{faction: {"q": [quartermasters: vendors selling its reward items], "d": [vendors / trainers whose prices follow it]}}` |
 | `qrep` | `{quest: {faction: value}}` reputation a quest gives: server databases, then what Questicus saw in game |
 | `krep` | `{npc: [[faction, value, up to standing], ...]}` reputation for a kill (creature_onkill_reputation) |
+| `kovrep` | `{faction: {standing: [items]}}` reputation rewards by standing as [Kovarel](https://kovarel.com/wow-forever/factions) lists them (Full). Kovarel also fills `vend` (a quartermaster's reward items no vendor list had), `qrep` (quest reputation not known otherwise), `repitem` / `repnpc` gaps and the faction's side |
 | `repquest` / `repkill` | `{faction: [quests / creatures that give it]}` (Full) |
 | `toy` | `{item: 1}` the client's toy list (Toy.db2), when the client has one |
 | `bpet` | `{species: [creature, summon spell, icon, pet type, flags, source type]}` battle pet species (BattlePetSpecies.db2) - [1] is the companion's creature, not an item; `bpitem = {species: {item, ...}}` the items that teach it (an item whose use spell is the summon spell) |

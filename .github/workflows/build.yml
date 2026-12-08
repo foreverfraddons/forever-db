@@ -218,7 +218,7 @@ jobs:
           # (comb.yml) passed into combed/ goes into the database
           python tools/build.py --base work/base.json --collected collected addon-src/collected app-uploads --keep recorded --incoming incoming --combed combed --out dist/forever.json \
             --sources-json work/sources.json --droptables work/src/droptables/data/shared.json \
-            --source-note "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + WoW Forever in-game recordings"
+            --source-note "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings"
 
       - name: Changed?
         id: diff
@@ -291,7 +291,7 @@ jobs:
           git push origin HEAD:main "v$VERSION"
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest dist/forever.json.gz dist/*.zip dist/report.md dist/report.json --title "Forever database (latest)" \
-            --notes "ForeverDB $VERSION, built $(date -u +%F) from the Forever client tables + AllTheThings ${REF_ATT}, QuestieDB ${REF_QUESTIE}, VMaNGOS ${REF_VMANGOS}, cMaNGOS ${REF_CMANGOS}, pfQuest ${REF_PFQUEST}, LegacyForever ${REF_LEGACY}, Shortest Path Forever ${REF_SPF}, Drop Tables ${REF_DROPTABLES} + recordings. Hash ${{ steps.diff.outputs.new }}. See report.md for the cross-check."
+            --notes "ForeverDB $VERSION, built $(date -u +%F) from the Forever client tables + AllTheThings ${REF_ATT}, QuestieDB ${REF_QUESTIE}, VMaNGOS ${REF_VMANGOS}, cMaNGOS ${REF_CMANGOS}, pfQuest ${REF_PFQUEST}, LegacyForever ${REF_LEGACY}, Shortest Path Forever ${REF_SPF}, Drop Tables ${REF_DROPTABLES}, Kovarel's reputation reference (kovarel.com, with permission) + recordings. Hash ${{ steps.diff.outputs.new }}. See report.md for the cross-check."
 
       - name: Upload ForeverDB to CurseForge
         if: steps.diff.outputs.changed == 'true'
