@@ -1,6 +1,6 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-08 18:00 UTC against the published database (data da1b214d04296b1b). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-08 19:07 UTC against the published database (data 6eaae7dde8f675db). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
