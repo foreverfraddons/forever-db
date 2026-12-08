@@ -25,6 +25,7 @@
   "explore": 43,
   "fcost": 14,
   "fish": 0,
+  "floors": 0,
   "fpath": 1,
   "ftime": 924,
   "ftimeEst": 257,
@@ -48,6 +49,7 @@
   "krep": 626,
   "lcrit": 6,
   "legacy": 6,
+  "links": 0,
   "lockpick": 49,
   "lockpicking": 53,
   "lockpickingByLock": 49,
@@ -147,7 +149,7 @@
   "submissions": 102
  },
  "fixes": 8,
- "hash": "9d2f36c0a8cba9af",
+ "hash": "c5304e15a72da451",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
