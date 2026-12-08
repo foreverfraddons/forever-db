@@ -7,6 +7,13 @@
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
+   "10139",
+   "name \"High Councillor's Circlet of Fiery Wrath\", the database says \"High Councillor's Circlet\""
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
    "10220",
    "name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'"
   ],
@@ -16,6 +23,20 @@
    "item",
    "10222",
    "name 'Nightshade Boots of the Champion', the database says 'Nightshade Boots'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "10251",
+   "name \"Master's Gloves of Frozen Wrath\", the database says \"Master's Gloves\""
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "10258",
+   "name \"Adventurer's Cape of Intellect\", the database says \"Adventurer's Cape\""
   ],
   [
    "held",
@@ -214,8 +235,8 @@
    "removed": 0
   },
   "u291dfdc68f12x45yfhg": {
-   "held": 7,
-   "ok": 394,
+   "held": 10,
+   "ok": 428,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
@@ -245,7 +266,7 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 1,
-   "ok": 150,
+   "ok": 151,
    "removed": 0
   },
   "udee98454002dxa6ptna": {

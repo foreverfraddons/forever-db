@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-08 09:14 UTC against the published database (data b621112fc4b55501). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-08 10:38 UTC against the published database (data 5e766ad78665e506). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 1512 |
-| held (waiting for 2 players) | 29 |
+| kept | 1547 |
+| held (waiting for 2 players) | 32 |
 | removed (junk / fake) | 0 |
 | recordings checked | 9 |
 
@@ -14,22 +14,25 @@ Checked 2026-12-08 09:14 UTC against the published database (data b621112fc4b555
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 20 | 0 | 0 |  |
-| u291dfdc68f12x45yfhg | 394 | 7 | 0 |  |
+| u291dfdc68f12x45yfhg | 428 | 10 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 117 | 8 | 0 |  |
 | u673856c8f840xup6euf | 157 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 137 | 3 | 0 |  |
 | u6f984c61879dx6f4kza | 275 | 3 | 0 |  |
 | u93a104862ccexlvurli | 73 | 0 | 0 |  |
-| ua33bbe570418xqmtcxw | 150 | 1 | 0 |  |
+| ua33bbe570418xqmtcxw | 151 | 1 | 0 |  |
 | udee98454002dxa6ptna | 189 | 4 | 0 |  |
 
 ## Removed (0)
 
 
-## Held (29)
+## Held (32)
 
+- `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12x45yfhg` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
 - `u291dfdc68f12x45yfhg` item 10222 - name 'Nightshade Boots of the Champion', the database says 'Nightshade Boots'
+- `u291dfdc68f12x45yfhg` item 10251 - name "Master's Gloves of Frozen Wrath", the database says "Master's Gloves"
+- `u291dfdc68f12x45yfhg` item 10258 - name "Adventurer's Cape of Intellect", the database says "Adventurer's Cape"
 - `u291dfdc68f12x45yfhg` item 10380 - name "Commander's Gauntlets of the Hierophant", the database says "Commander's Gauntlets"
 - `u291dfdc68f12x45yfhg` item 12953 - name 'Dragoneye Coif of Frost Resistance', the database says 'Dragoneye Coif'
 - `u291dfdc68f12x45yfhg` item 15276 - name 'Magus Long Staff of the Sorcerer', the database says 'Magus Long Staff'
