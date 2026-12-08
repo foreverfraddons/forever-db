@@ -110,7 +110,7 @@
   "sobj": 435,
   "spell": 32514,
   "spf": 33,
-  "spm": 5923,
+  "spm": 5924,
   "spw": 15878,
   "spz": 16539,
   "start": 829,
@@ -140,13 +140,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796724151,
-  "kills": 109711,
+  "built": 1796727904,
+  "kills": 110377,
   "mobs": 3242,
   "submissions": 93
  },
  "fixes": 8,
- "hash": "6ad1ca2b2a59a55f",
+ "hash": "961acd4d42121c58",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -195,7 +195,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "8c0cc0f",
+   "ref": "566e6da",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -219,7 +219,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "7b0204b",
+   "ref": "b2c297d",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
