@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-08 22:35 UTC against the published database (data 8b3a105829a795f3). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-08 23:37 UTC against the published database (data bbd47c95ea993714). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 2231 |
-| held (waiting for 2 players) | 46 |
+| kept | 2387 |
+| held (waiting for 2 players) | 57 |
 | removed (junk / fake) | 0 |
 | recordings checked | 9 |
 
@@ -16,17 +16,17 @@ Checked 2026-12-08 22:35 UTC against the published database (data 8b3a105829a795
 | relay-kzlo9t3xyoef | 20 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 443 | 11 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 244 | 11 | 0 |  |
-| u673856c8f840xup6euf | 161 | 3 | 0 |  |
+| u673856c8f840xup6euf | 171 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 168 | 4 | 0 |  |
 | u6f984c61879dx6f4kza | 328 | 3 | 0 |  |
 | u93a104862ccexlvurli | 73 | 0 | 0 |  |
-| ua33bbe570418xqmtcxw | 382 | 8 | 0 |  |
-| udee98454002dxa6ptna | 412 | 6 | 0 |  |
+| ua33bbe570418xqmtcxw | 387 | 8 | 0 |  |
+| udee98454002dxa6ptna | 553 | 17 | 0 |  |
 
 ## Removed (0)
 
 
-## Held (46)
+## Held (57)
 
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12x45yfhg` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
@@ -68,9 +68,20 @@ Checked 2026-12-08 22:35 UTC against the published database (data 8b3a105829a795
 - `ua33bbe570418xqmtcxw` npc 13016 - name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'
 - `ua33bbe570418xqmtcxw` npc 1863 - name 'Carrva', the database says 'Bronriel'
 - `ua33bbe570418xqmtcxw` npc 416 - name 'Volrot', the database says 'Pagmat'
+- `udee98454002dxa6ptna` item 10105 - name "Wanderer's Armor of the Elder", the database says "Wanderer's Armor"
+- `udee98454002dxa6ptna` item 10211 - name 'Elegant Boots of Fire Protection', the database says 'Elegant Boots'
+- `udee98454002dxa6ptna` item 10219 - name 'Elegant Circlet of the Sorcerer', the database says 'Elegant Circlet'
+- `udee98454002dxa6ptna` item 10236 - name 'Engraved Leggings of Stamina', the database says 'Engraved Leggings'
+- `udee98454002dxa6ptna` item 10250 - name "Master's Hat of the Whale", the database says "Master's Hat"
+- `udee98454002dxa6ptna` item 10270 - name 'Masterwork Boots of Stamina', the database says 'Masterwork Boots'
+- `udee98454002dxa6ptna` item 10275 - name 'Emerald Breastplate of the Champion', the database says 'Emerald Breastplate'
 - `udee98454002dxa6ptna` item 10278 - name 'Emerald Girdle of the Bear', the database says 'Emerald Girdle'
 - `udee98454002dxa6ptna` item 10366 - name 'Demon Guard of the Whale', the database says 'Demon Guard'
 - `udee98454002dxa6ptna` item 10376 - name "Commander's Boots of the Beast", the database says "Commander's Boots"
 - `udee98454002dxa6ptna` item 10377 - name "Commander's Vambraces of the Monkey", the database says "Commander's Vambraces"
 - `udee98454002dxa6ptna` item 11766 - name 'Flameweave Cuffs of Spirit', the database says 'Flameweave Cuffs'
+- `udee98454002dxa6ptna` item 12926 - name 'Flaming Band of the Whale', the database says 'Flaming Band'
 - `udee98454002dxa6ptna` item 12960 - name 'Tribal War Feathers of Shadow Resistance', the database says 'Tribal War Feathers'
+- `udee98454002dxa6ptna` item 15219 - name 'Dimensional Blade of Strength', the database says 'Dimensional Blade'
+- `udee98454002dxa6ptna` item 15238 - name "Warlord's Axe of Nature Protection", the database says "Warlord's Axe"
+- `udee98454002dxa6ptna` item 15273 - name 'Death Striker of Spirit', the database says 'Death Striker'
