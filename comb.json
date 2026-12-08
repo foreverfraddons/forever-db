@@ -28,8 +28,36 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "15272",
+   "name 'Razor Axe of Intellect', the database says 'Razor Axe'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "15276",
    "name 'Magus Long Staff of Magic', the database says 'Magus Long Staff'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "15431",
+   "name 'Peerless Leggings of Strength', the database says 'Peerless Leggings'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "15432",
+   "name 'Peerless Shoulders of the Monkey', the database says 'Peerless Shoulders'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "15693",
+   "name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'"
   ],
   [
    "held",
@@ -132,13 +160,13 @@
  ],
  "stats": {
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 4,
-   "ok": 71,
+   "held": 8,
+   "ok": 117,
    "removed": 0
   },
   "u673856c8f840xup6euf": {
    "held": 3,
-   "ok": 120,
+   "ok": 157,
    "removed": 0
   },
   "u6dc422ef42baxwfb8tw": {

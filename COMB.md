@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-08 00:31 UTC against the published database (data 6586518e9c1e3428). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-08 01:59 UTC against the published database (data d690d958d4a2de1e). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 1013 |
-| held (waiting for 2 players) | 18 |
+| kept | 1096 |
+| held (waiting for 2 players) | 22 |
 | removed (junk / fake) | 0 |
 | recordings checked | 7 |
 
@@ -13,8 +13,8 @@ Checked 2026-12-08 00:31 UTC against the published database (data 6586518e9c1e34
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
-| u4f815cc1a4b6xhjt8yf | 71 | 4 | 0 |  |
-| u673856c8f840xup6euf | 120 | 3 | 0 |  |
+| u4f815cc1a4b6xhjt8yf | 117 | 8 | 0 |  |
+| u673856c8f840xup6euf | 157 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 137 | 3 | 0 |  |
 | u6f984c61879dx6f4kza | 275 | 3 | 0 |  |
 | u93a104862ccexlvurli | 71 | 0 | 0 |  |
@@ -24,12 +24,16 @@ Checked 2026-12-08 00:31 UTC against the published database (data 6586518e9c1e34
 ## Removed (0)
 
 
-## Held (18)
+## Held (22)
 
 - `u4f815cc1a4b6xhjt8yf` item 10210 - name 'Elegant Mantle of Spirit', the database says 'Elegant Mantle'
 - `u4f815cc1a4b6xhjt8yf` item 10225 - name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'
 - `u4f815cc1a4b6xhjt8yf` item 10248 - name "Master's Bracers of Nature Protection", the database says "Master's Bracers"
+- `u4f815cc1a4b6xhjt8yf` item 15272 - name 'Razor Axe of Intellect', the database says 'Razor Axe'
 - `u4f815cc1a4b6xhjt8yf` item 15276 - name 'Magus Long Staff of Magic', the database says 'Magus Long Staff'
+- `u4f815cc1a4b6xhjt8yf` item 15431 - name 'Peerless Leggings of Strength', the database says 'Peerless Leggings'
+- `u4f815cc1a4b6xhjt8yf` item 15432 - name 'Peerless Shoulders of the Monkey', the database says 'Peerless Shoulders'
+- `u4f815cc1a4b6xhjt8yf` item 15693 - name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'
 - `u673856c8f840xup6euf` item 10788 - name "Atal'ai Girdle of the Tiger", the database says "Atal'ai Girdle"
 - `u673856c8f840xup6euf` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
