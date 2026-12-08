@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-08 12:46 UTC against the published database (data 961acd4d42121c58). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-08 14:27 UTC against the published database (data 6d805ef99287fe77). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 1617 |
-| held (waiting for 2 players) | 38 |
+| kept | 1724 |
+| held (waiting for 2 players) | 39 |
 | removed (junk / fake) | 0 |
 | recordings checked | 9 |
 
@@ -20,13 +20,13 @@ Checked 2026-12-08 12:46 UTC against the published database (data 961acd4d42121c
 | u6dc422ef42baxwfb8tw | 137 | 3 | 0 |  |
 | u6f984c61879dx6f4kza | 277 | 3 | 0 |  |
 | u93a104862ccexlvurli | 73 | 0 | 0 |  |
-| ua33bbe570418xqmtcxw | 200 | 6 | 0 |  |
+| ua33bbe570418xqmtcxw | 307 | 7 | 0 |  |
 | udee98454002dxa6ptna | 189 | 4 | 0 |  |
 
 ## Removed (0)
 
 
-## Held (38)
+## Held (39)
 
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12x45yfhg` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
@@ -62,6 +62,7 @@ Checked 2026-12-08 12:46 UTC against the published database (data 961acd4d42121c
 - `ua33bbe570418xqmtcxw` item 9756 - name 'Nomad Trousers of Arcane Protection', the database says 'Nomad Trousers'
 - `ua33bbe570418xqmtcxw` item 9763 - name 'Cadet Leggings of the Falcon', the database says 'Cadet Leggings'
 - `ua33bbe570418xqmtcxw` npc 13016 - name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'
+- `ua33bbe570418xqmtcxw` npc 1863 - name 'Carrva', the database says 'Bronriel'
 - `udee98454002dxa6ptna` item 10366 - name 'Demon Guard of the Whale', the database says 'Demon Guard'
 - `udee98454002dxa6ptna` item 10376 - name "Commander's Boots of the Beast", the database says "Commander's Boots"
 - `udee98454002dxa6ptna` item 10377 - name "Commander's Vambraces of the Monkey", the database says "Commander's Vambraces"

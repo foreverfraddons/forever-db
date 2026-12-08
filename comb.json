@@ -243,6 +243,13 @@
   ],
   [
    "held",
+   "ua33bbe570418xqmtcxw",
+   "npc",
+   "1863",
+   "name 'Carrva', the database says 'Bronriel'"
+  ],
+  [
+   "held",
    "udee98454002dxa6ptna",
    "item",
    "10366",
@@ -307,8 +314,8 @@
    "removed": 0
   },
   "ua33bbe570418xqmtcxw": {
-   "held": 6,
-   "ok": 200,
+   "held": 7,
+   "ok": 307,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
