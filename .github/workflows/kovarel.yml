@@ -33,9 +33,9 @@ jobs:
               os.replace("kovarel/kovarel.json.new", "kovarel/kovarel.json")
           else:
               os.remove("kovarel/kovarel.json.new")
-          open(os.environ["GITHUB_ENV"], "a").write("KV_CHANGED=%s\n" % ("1" if changed else ""))
+          print("changed" if changed else "same")
           PY
-          if [ -n "$KV_CHANGED" ]; then
+          if ! git diff --quiet -- kovarel/kovarel.json 2>/dev/null || [ -z "$(git ls-files kovarel/kovarel.json)" -a -f kovarel/kovarel.json ]; then
             git config user.name "forever-db bot"; git config user.email "actions@users.noreply.github.com"
             git add kovarel/kovarel.json
             git commit -qm "Kovarel reputation reference updated"
