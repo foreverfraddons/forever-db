@@ -97,7 +97,7 @@
   "rfaci": 75,
   "rprice": 1501,
   "sbuild": 1,
-  "seen": 3301,
+  "seen": 3302,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -111,7 +111,7 @@
   "sobj": 435,
   "spell": 32514,
   "spf": 33,
-  "spm": 5979,
+  "spm": 5980,
   "spw": 15878,
   "spz": 16540,
   "start": 829,
@@ -130,7 +130,7 @@
   "vend": 3725,
   "vendx": 10,
   "vlim": 295,
-  "vp": 88,
+  "vp": 89,
   "walls": 2,
   "wmo": 1081,
   "world": 3136,
@@ -141,13 +141,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796741683,
-  "kills": 112459,
+  "built": 1796746662,
+  "kills": 112828,
   "mobs": 3254,
-  "submissions": 97
+  "submissions": 98
  },
  "fixes": 8,
- "hash": "67b08cc30184639f",
+ "hash": "da1b214d04296b1b",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -196,7 +196,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "252fc71",
+   "ref": "0f172c7",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -220,7 +220,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "285d8e2",
+   "ref": "5878252",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
