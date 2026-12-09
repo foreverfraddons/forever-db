@@ -21,6 +21,14 @@ jobs:
               by.setdefault(x["user"][:12], []).append((x["cid"][:6], x["epoch"], x["entries"], x["at"], x["bytes"]))
           for user, l in by.items():
               print("USER", user, "uploads", len(l), "entries", sum(e[2] for e in l), "last", max(e[3] for e in l), "cids", sorted({e[0] for e in l}))
+          import re
+          for x in ups:
+              if x["user"].startswith("93a104862cce"):
+                  t = urllib.request.urlopen(urllib.request.Request(u + "/v1/export?user=%s&id=%s&epoch=%d" % (x["user"], x["cid"], x["epoch"]),
+                      headers={"Authorization": "Bearer " + k, "User-Agent": "forever-db-build"})).read().decode()
+                  print("FATED bytes", len(t), "v", re.findall(r'\["v"\] = (\d+)', t)[:3], "keys", sorted(set(re.findall(r'^\t\["(\w+)"\] =', t, re.M)))[:40])
+                  print("FATED ah", t.count('["ah"]'), "scans", t.count('["scans"]'), "days", t.count('["days"]'), "ahsold", t.count('["ahsold"]'), "saved", re.findall(r'\["saved"\] = (\d+)', t)[:2])
+                  i = t.find('["ah"]'); print("FATED ahtext", t[i:i+400].replace("\n", " ") if i >= 0 else "-")
           # match each recent sync (nick, at) to the upload at the closest time
           for r in st["recent"]:
               best = min(ups, key=lambda x: abs(x["at"] - r["at"]))
