@@ -347,8 +347,12 @@ do
   check("ah: receipt wipes scans up to the time the server has, keeps newer ones", left == 1 and h2.scans[newest] ~= nil and C.ahWiped == 1)
   DBCollectorSent = { [DBCollectorData.id] = { e = DBCollectorData.epoch, ah = time() + 10 } }
   C.ApplyReceipt()
-  check("ah: everything uploaded = all scans and sales gone", DBCollectorData.ah["RP-PvP|Forever|6936|Neutral"] == nil
-    and next(DBCollectorData.ahsold) == nil and next(DBCollectorData.loot or {}) ~= false)
+  left = 0 for _ in pairs(h2.scans) do left = left + 1 end
+  check("ah: everything uploaded = sales gone, only each house's newest scan stays (marked sent) for addons",
+    left == 1 and h2.scans[newest] and h2.scans[newest].sent == true and next(DBCollectorData.ahsold) == nil)
+  local latest = C:LatestAuction("RP-PvP|Forever|6936|Neutral")
+  check("ah: LatestAuction parses the newest scan", latest and latest.t == newest and latest.items[2589] and latest.items[2589][1] == 100
+    and latest.items["15210.1017"] ~= nil)
   DBCollectorSent = nil
   AUCTION_DONE = true
 end

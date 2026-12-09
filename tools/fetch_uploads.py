@@ -17,15 +17,18 @@ def get(url, key):
 
 
 def batches_in(folders):
-    have = set()
+    """(collector id, batch) -> the newest "saved" stamp our own PC sync has of it"""
+    have = {}
     for folder in folders:
         for path in glob.glob(os.path.join(folder, "**", "dbc-*.lua"), recursive=True):
             with open(path, encoding="utf-8-sig", errors="replace") as f:
-                head = f.read(4000)
-            cid = re.search(r'\["id"\] = "([0-9a-z]{12})"', head)
-            epoch = re.search(r'\["epoch"\] = (\d+)', head)
+                text = f.read()
+            cid = re.search(r'\["id"\] = "([0-9a-z]{12})"', text)
+            epoch = re.search(r'\["epoch"\] = (\d+)', text)
+            saved = re.search(r'\["saved"\] = (\d+)', text)
             if cid and epoch:
-                have.add((cid.group(1), int(epoch.group(1))))
+                k = (cid.group(1), int(epoch.group(1)))
+                have[k] = max(have.get(k, 0), int(saved.group(1)) if saved else 0)
     return have
 
 
@@ -42,7 +45,9 @@ def main():
         user, cid, epoch = str(u["user"]), str(u["cid"]), int(u["epoch"])
         if not (re.fullmatch(r"[0-9a-f]{20}", user) and re.fullmatch(r"[0-9a-z]{12}", cid)):
             continue
-        if (cid, epoch) in have:
+        # our own PC sync has this batch: skip it unless the app's copy is newer (2026-12-09: the user's auction
+        # scan was in the app's upload only, the PC copy of the same batch was from before it)
+        if (cid, epoch) in have and int(u.get("saved") or 0) <= have[(cid, epoch)]:
             skipped += 1
             continue
         text = get(base + "/v1/export?" + urllib.parse.urlencode({"user": user, "id": cid, "epoch": epoch}), key)

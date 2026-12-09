@@ -30,7 +30,7 @@ Archive (GitHub releases, so git doesn't grow; or a local folder with --store):
   python tools/economy.py --recordings collected app-uploads --db forever.json.gz --fixes fixes.json \
       --repo owner/forever-db          (or --store econ-dir for a local archive)
 """
-import argparse, datetime, gzip, io, json, os, re, statistics, subprocess, sys, tempfile, time
+import argparse, datetime, gzip, hashlib, io, json, os, re, statistics, subprocess, sys, tempfile, time
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -348,10 +348,14 @@ def main():
             chk.log["skipped: blocked sender %s" % sender] += 1
             continue
         for house, rules, t, sc in chk.scans(sender, data):
+            # the same scan can come twice (the PC sync and the sync app, under different sender names): the scan's
+            # own content identifies it too
             sid = "%s|%d|%s" % (house, t, sender)
-            if sid in seen:
+            did = "%s|%d|#%s" % (house, t, hashlib.md5(",".join(":".join(map(str, r)) for r in sc["rows"]).encode()).hexdigest()[:16])
+            if sid in seen or did in seen:
                 continue
             seen.add(sid)
+            seen.add(did)
             new_days[day_of(t)].append({"type": "scan", "house": house, "t": t, "sender": sender, "by": sc["by"],
                                         "v": sc["v"], "rules": rules, "rows": [":".join(map(str, r)) for r in sc["rows"]]})
             added_scans += 1

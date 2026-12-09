@@ -8,7 +8,8 @@
 --            the auction house, one entry per house; house = "<ruleset>|<realm>|<realm id>|<side>" so every rule
 --            set (Normal / PvP / Roleplay / RP-PvP / Hardcore ...) keeps its own economy. Every full scan is kept
 --            with its time (up to 4 a day, 3 h apart) for a rolling week (day 8 drops day 1) - and wiped as soon as the
---            sync tool says they reached the database (Sent.lua `ah` = uploaded up to that time).
+--            sync tool says they reached the database (Sent.lua `ah` = uploaded up to that time), all but each house's
+--            newest scan, which stays (sent = true) for addons to read: C:LatestAuction(house).
 --            rows (v = 2) = "item[.suffix]:min:median:qty:auctions:mean:max:p25:p75:minbid:bidonly:bidded:sellers:tl"
 --            (copper per one item; tl = "short.medium.long.verylong" auction counts; sellers = how many different
 --            sellers, never who). v = 1 rows (EyeKneed's) = "item:min:median:qty:auctions".
@@ -1161,7 +1162,14 @@ local function dropSentAuctions(upTo)
   local d, n = D(), 0
   for key, h in pairs(d.ah) do
     if type(h) == "table" and type(h.scans) == "table" then
-      for t in pairs(h.scans) do if tonumber(t) and tonumber(t) <= upTo then h.scans[t] = nil; n = n + 1 end end
+      -- the house's newest scan stays (user: "it can clear everything before the last one so it hold the most recent
+      -- for them locally to use with addons"); marked sent so it isn't counted as waiting
+      local newest
+      for t in pairs(h.scans) do if tonumber(t) and (not newest or tonumber(t) > newest) then newest = tonumber(t) end end
+      for t in pairs(h.scans) do
+        if tonumber(t) and tonumber(t) <= upTo and tonumber(t) ~= newest then h.scans[t] = nil; n = n + 1 end
+      end
+      if newest and newest <= upTo and type(h.scans[newest]) == "table" then h.scans[newest].sent = true end
       if not next(h.scans) then d.ah[key] = nil end
     end
   end
@@ -1176,6 +1184,28 @@ local function dropSentAuctions(upTo)
   return n
 end
 C.DropSentAuctions = dropSentAuctions
+-- the newest scan of a house (default: the one open / the player's own side), parsed:
+-- { t = time, house = key, items = { [item or "item.suffix"] = { min, median, qty, auctions, ... } } }
+function C:LatestAuction(house)
+  local d = D()
+  if not house then
+    local _, _, side = C:AuctionHouseKey()
+    house = C:RulesKey() .. "|" .. (side or "?")
+  end
+  local h = d.ah[house]
+  if type(h) ~= "table" or type(h.scans) ~= "table" then return nil end
+  local newest
+  for t in pairs(h.scans) do if tonumber(t) and (not newest or tonumber(t) > newest) then newest = tonumber(t) end end
+  local sc = newest and h.scans[newest]
+  if type(sc) ~= "table" or type(sc.rows) ~= "string" then return nil end
+  local items = {}
+  for row in sc.rows:gmatch("[^,]+") do
+    local f, id = {}, nil
+    for v in row:gmatch("[^:]+") do if not id then id = v else f[#f + 1] = tonumber(v) or v end end
+    if id then items[id:find("^%d+$") and tonumber(id) or id] = f end      -- "15210.1017" stays a string
+  end
+  return { t = newest, house = house, v = sc.v, items = items }
+end
 
 local function applyReceipt()
   local d = D()
