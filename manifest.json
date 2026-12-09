@@ -6,8 +6,8 @@
   "abord": 833,
   "ach": 493,
   "agrid": 6,
-  "ahhouse": 3,
-  "ahprice": 3,
+  "ahhouse": 4,
+  "ahprice": 4,
   "ahsales": 4,
   "area": 1404,
   "avend": 135,
@@ -123,6 +123,7 @@
   "talent": 432,
   "taxi": 101,
   "tcost": 313,
+  "tgrid": 6,
   "toy": 22,
   "train": 2,
   "trainer": 506,
@@ -152,7 +153,7 @@
   "submissions": 106
  },
  "fixes": 8,
- "hash": "854f65015f3d8571",
+ "hash": "0eb2f76839a9cfe1",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
