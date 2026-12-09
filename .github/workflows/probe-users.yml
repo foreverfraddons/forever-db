@@ -11,7 +11,7 @@ jobs:
           python3 - <<'PY'
           import json, os, urllib.request
           u, k = os.environ["URL"].rstrip("/"), os.environ["KEY"]
-          get = lambda p, h={}: json.load(urllib.request.urlopen(urllib.request.Request(u + p, headers=h)))
+          get = lambda p, h={}: json.load(urllib.request.urlopen(urllib.request.Request(u + p, headers=dict(h, **{"User-Agent": "forever-db-build", "x-install": "probe"})))) 
           ups = get("/v1/export", {"authorization": "Bearer " + k})["uploads"]
           st = get("/v1/stats")
           print("TOP", [(t["nick"], t["entries"], t["batches"]) for t in st["top"]])
