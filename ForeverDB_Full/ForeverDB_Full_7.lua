@@ -3516,6 +3516,10 @@ t[99367]={o="Inspect the armored riding horses to choose your epic mount."}
 t[99411]={o="Ahab Wheathoof at Bloodhoof Village in Mulgore wants you to feed his prized puppy, Kyle the Frenzied. Feed Kyle Tender Strider Meat and return to Ahab Wheathoof."}
 t[99435]={o="Follow Reginald Windsor through Stormwind. Protect him from harm! Speak to Squire Rowe if you need to contact Reginald Windsor again."}
 t[99670]={o="Return to Jereman at the Cradle of Tranquility."}
+t[100360]={o="Complete 3 shipments by delivering stocked crates to Marcy Baker at Three Corners in Redridge Mountains."}
+t[100361]={o="Complete 3 shipments by delivering stocked crates to Dokimi at the Durotar Supply and Logistics trade hub near the Crossroads in the Barrens."}
+t[100362]={o="Fulfill 3 Craftsman's Writs for customers across the world, then return to Marcy Baker at Three Corners in Redridge Mountains."}
+t[100363]={o="Fulfill 3 Craftsman's Writs for customers across the world, then return to Dokimi at the Durotar Supply and Logistics trade hub near the Crossroads in the Barrens."}
 end)()
 D.qgreet = D.qgreet or {}
 ;(function() local t = D.qgreet

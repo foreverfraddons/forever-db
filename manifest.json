@@ -74,7 +74,7 @@
   "prank": 21,
   "ptl": 0,
   "ptrn": 237,
-  "qe": 6055,
+  "qe": 6059,
   "qg": 5695,
   "qgone": 54,
   "qgreet": 205,
@@ -86,10 +86,10 @@
   "qrw": 4208,
   "qsp": 145,
   "qsrc": 46,
-  "qtext": 6034,
+  "qtext": 6038,
   "quest": 6326,
   "qwk": 99,
-  "qx": 6107,
+  "qx": 6111,
   "rare": 2,
   "rdisc": 4,
   "repitem": 42,
@@ -118,7 +118,7 @@
   "spf": 33,
   "spm": 6118,
   "spw": 15878,
-  "spz": 16542,
+  "spz": 16541,
   "start": 829,
   "talent": 432,
   "taxi": 101,
@@ -153,7 +153,7 @@
   "submissions": 106
  },
  "fixes": 8,
- "hash": "b600c84b2802394b",
+ "hash": "adb0123da4852bae",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -164,7 +164,7 @@
    "forever": true,
    "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
    "name": "questie",
-   "ref": "4486af0",
+   "ref": "0de66dd",
    "repo": "Questie/QuestieDB",
    "title": "QuestieDB (WoW Forever)"
   },
@@ -210,7 +210,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "legacy",
-   "ref": "9dc74e7",
+   "ref": "ee59555",
    "repo": "cjber/legacy-forever",
    "title": "LegacyForever"
   },
@@ -218,7 +218,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "d96fc2e",
+   "ref": "44c7ea2",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
