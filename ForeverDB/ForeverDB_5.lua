@@ -25217,6 +25217,8 @@ t[99267]=1
 t[100282]=1
 t[100360]=1
 t[100361]=1
+t[100362]=1
+t[100363]=1
 end)()
 D.qgone = D.qgone or {}
 ;(function() local t = D.qgone
