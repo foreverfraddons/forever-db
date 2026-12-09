@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-09 03:19 UTC against the published database (data f7c4e8da29c3ff25). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-09 05:07 UTC against the published database (data 195db6658a85118c). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 2804 |
-| held (waiting for 2 players) | 69 |
+| kept | 3089 |
+| held (waiting for 2 players) | 80 |
 | removed (junk / fake) | 0 |
 | recordings checked | 9 |
 
@@ -13,10 +13,10 @@ Checked 2026-12-09 03:19 UTC against the published database (data f7c4e8da29c3ff
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
-| relay-kzlo9t3xyoef | 20 | 0 | 0 |  |
+| relay-kzlo9t3xyoef | 281 | 11 | 0 |  |
 | u291dfdc68f12x45yfhg | 443 | 11 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 544 | 14 | 0 |  |
-| u673856c8f840xup6euf | 228 | 3 | 0 |  |
+| u673856c8f840xup6euf | 252 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 168 | 4 | 0 |  |
 | u6f984c61879dx6f4kza | 386 | 12 | 0 |  |
 | u93a104862ccexlvurli | 75 | 0 | 0 |  |
@@ -26,8 +26,19 @@ Checked 2026-12-09 03:19 UTC against the published database (data f7c4e8da29c3ff
 ## Removed (0)
 
 
-## Held (69)
+## Held (80)
 
+- `relay-kzlo9t3xyoef` item 2078 - name 'Northern Shortsword of Holy Wrath', the database says 'Northern Shortsword'
+- `relay-kzlo9t3xyoef` item 4567 - name 'Merc Sword of Healing', the database says 'Merc Sword'
+- `relay-kzlo9t3xyoef` item 6540 - name 'Willow Pants of Spirit', the database says 'Willow Pants'
+- `relay-kzlo9t3xyoef` item 6595 - name 'Battleforge Gauntlets of the Knight', the database says 'Battleforge Gauntlets'
+- `relay-kzlo9t3xyoef` item 6616 - name "Sage's Pants of the Eagle", the database says "Sage's Pants"
+- `relay-kzlo9t3xyoef` item 9784 - name "Raider's Boots of the Owl", the database says "Raider's Boots"
+- `relay-kzlo9t3xyoef` item 9785 - name "Raider's Bracers of Stamina", the database says "Raider's Bracers"
+- `relay-kzlo9t3xyoef` item 9790 - name "Raider's Shield of the Prophet", the database says "Raider's Shield"
+- `relay-kzlo9t3xyoef` item 9820 - name 'Durable Boots of the Physician', the database says 'Durable Boots'
+- `relay-kzlo9t3xyoef` npc 1860 - name 'Kraknuz', the database says 'Bizjub'
+- `relay-kzlo9t3xyoef` obj 1732 - name 'Rhynne Rhavynsclaw', the database says 'Tin Vein'
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12x45yfhg` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
 - `u291dfdc68f12x45yfhg` item 10222 - name 'Nightshade Boots of the Champion', the database says 'Nightshade Boots'

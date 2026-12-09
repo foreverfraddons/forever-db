@@ -5,6 +5,83 @@
  "log": [
   [
    "held",
+   "relay-kzlo9t3xyoef",
+   "item",
+   "2078",
+   "name 'Northern Shortsword of Holy Wrath', the database says 'Northern Shortsword'"
+  ],
+  [
+   "held",
+   "relay-kzlo9t3xyoef",
+   "item",
+   "4567",
+   "name 'Merc Sword of Healing', the database says 'Merc Sword'"
+  ],
+  [
+   "held",
+   "relay-kzlo9t3xyoef",
+   "item",
+   "6540",
+   "name 'Willow Pants of Spirit', the database says 'Willow Pants'"
+  ],
+  [
+   "held",
+   "relay-kzlo9t3xyoef",
+   "item",
+   "6595",
+   "name 'Battleforge Gauntlets of the Knight', the database says 'Battleforge Gauntlets'"
+  ],
+  [
+   "held",
+   "relay-kzlo9t3xyoef",
+   "item",
+   "6616",
+   "name \"Sage's Pants of the Eagle\", the database says \"Sage's Pants\""
+  ],
+  [
+   "held",
+   "relay-kzlo9t3xyoef",
+   "item",
+   "9784",
+   "name \"Raider's Boots of the Owl\", the database says \"Raider's Boots\""
+  ],
+  [
+   "held",
+   "relay-kzlo9t3xyoef",
+   "item",
+   "9785",
+   "name \"Raider's Bracers of Stamina\", the database says \"Raider's Bracers\""
+  ],
+  [
+   "held",
+   "relay-kzlo9t3xyoef",
+   "item",
+   "9790",
+   "name \"Raider's Shield of the Prophet\", the database says \"Raider's Shield\""
+  ],
+  [
+   "held",
+   "relay-kzlo9t3xyoef",
+   "item",
+   "9820",
+   "name 'Durable Boots of the Physician', the database says 'Durable Boots'"
+  ],
+  [
+   "held",
+   "relay-kzlo9t3xyoef",
+   "npc",
+   "1860",
+   "name 'Kraknuz', the database says 'Bizjub'"
+  ],
+  [
+   "held",
+   "relay-kzlo9t3xyoef",
+   "obj",
+   "1732",
+   "name 'Rhynne Rhavynsclaw', the database says 'Tin Vein'"
+  ],
+  [
+   "held",
    "u291dfdc68f12x45yfhg",
    "item",
    "10139",
@@ -489,8 +566,8 @@
  ],
  "stats": {
   "relay-kzlo9t3xyoef": {
-   "held": 0,
-   "ok": 20,
+   "held": 11,
+   "ok": 281,
    "removed": 0
   },
   "u291dfdc68f12x45yfhg": {
@@ -505,7 +582,7 @@
   },
   "u673856c8f840xup6euf": {
    "held": 3,
-   "ok": 228,
+   "ok": 252,
    "removed": 0
   },
   "u6dc422ef42baxwfb8tw": {
