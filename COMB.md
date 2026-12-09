@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-09 16:53 UTC against the published database (data 9b5d655b3e373901). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-09 18:25 UTC against the published database (data 2dd2e34eb44bc3a6). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 3203 |
-| held (waiting for 2 players) | 90 |
+| kept | 3292 |
+| held (waiting for 2 players) | 94 |
 | removed (junk / fake) | 7 |
 | recordings checked | 9 |
 
@@ -16,12 +16,12 @@ Checked 2026-12-09 16:53 UTC against the published database (data 9b5d655b3e3739
 | relay-kzlo9t3xyoef | 281 | 11 | 0 |  |
 | u291dfdc68f12x45yfhg | 495 | 21 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 544 | 14 | 0 |  |
-| u673856c8f840xup6euf | 252 | 3 | 0 |  |
+| u673856c8f840xup6euf | 305 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 173 | 4 | 0 |  |
 | u6f984c61879dx6f4kza | 411 | 12 | 0 |  |
 | u93a104862ccexlvurli | 81 | 0 | 7 |  |
 | ua33bbe570418xqmtcxw | 387 | 8 | 0 |  |
-| udee98454002dxa6ptna | 579 | 17 | 0 |  |
+| udee98454002dxa6ptna | 615 | 21 | 0 |  |
 
 ## Removed (7)
 
@@ -33,7 +33,7 @@ Checked 2026-12-09 16:53 UTC against the published database (data 9b5d655b3e3739
 - `u93a104862ccexlvurli` resp c9464 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (90)
+## Held (94)
 
 - `relay-kzlo9t3xyoef` item 2078 - name 'Northern Shortsword of Holy Wrath', the database says 'Northern Shortsword'
 - `relay-kzlo9t3xyoef` item 4567 - name 'Merc Sword of Healing', the database says 'Merc Sword'
@@ -108,17 +108,21 @@ Checked 2026-12-09 16:53 UTC against the published database (data 9b5d655b3e3739
 - `ua33bbe570418xqmtcxw` npc 13016 - name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'
 - `ua33bbe570418xqmtcxw` npc 1863 - name 'Carrva', the database says 'Bronriel'
 - `ua33bbe570418xqmtcxw` npc 416 - name 'Volrot', the database says 'Pagmat'
+- `udee98454002dxa6ptna` item 10082 - name "Lord's Boots of the Bandit", the database says "Lord's Boots"
 - `udee98454002dxa6ptna` item 10105 - name "Wanderer's Armor of the Elder", the database says "Wanderer's Armor"
 - `udee98454002dxa6ptna` item 10211 - name 'Elegant Boots of Fire Protection', the database says 'Elegant Boots'
+- `udee98454002dxa6ptna` item 10213 - name 'Elegant Bracers of the Owl', the database says 'Elegant Bracers'
 - `udee98454002dxa6ptna` item 10219 - name 'Elegant Circlet of the Sorcerer', the database says 'Elegant Circlet'
 - `udee98454002dxa6ptna` item 10236 - name 'Engraved Leggings of Stamina', the database says 'Engraved Leggings'
 - `udee98454002dxa6ptna` item 10250 - name "Master's Hat of the Whale", the database says "Master's Hat"
 - `udee98454002dxa6ptna` item 10270 - name 'Masterwork Boots of Stamina', the database says 'Masterwork Boots'
 - `udee98454002dxa6ptna` item 10275 - name 'Emerald Breastplate of the Champion', the database says 'Emerald Breastplate'
+- `udee98454002dxa6ptna` item 10276 - name 'Emerald Sabatons of Intellect', the database says 'Emerald Sabatons'
 - `udee98454002dxa6ptna` item 10278 - name 'Emerald Girdle of the Bear', the database says 'Emerald Girdle'
 - `udee98454002dxa6ptna` item 10366 - name 'Demon Guard of the Whale', the database says 'Demon Guard'
 - `udee98454002dxa6ptna` item 10376 - name "Commander's Boots of the Beast", the database says "Commander's Boots"
 - `udee98454002dxa6ptna` item 10377 - name "Commander's Vambraces of the Monkey", the database says "Commander's Vambraces"
+- `udee98454002dxa6ptna` item 10385 - name 'Hyperion Greaves of Healing', the database says 'Hyperion Greaves'
 - `udee98454002dxa6ptna` item 11766 - name 'Flameweave Cuffs of Spirit', the database says 'Flameweave Cuffs'
 - `udee98454002dxa6ptna` item 12926 - name 'Flaming Band of the Whale', the database says 'Flaming Band'
 - `udee98454002dxa6ptna` item 12960 - name 'Tribal War Feathers of Shadow Resistance', the database says 'Tribal War Feathers'

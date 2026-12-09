@@ -567,6 +567,13 @@
    "held",
    "udee98454002dxa6ptna",
    "item",
+   "10082",
+   "name \"Lord's Boots of the Bandit\", the database says \"Lord's Boots\""
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
    "10105",
    "name \"Wanderer's Armor of the Elder\", the database says \"Wanderer's Armor\""
   ],
@@ -576,6 +583,13 @@
    "item",
    "10211",
    "name 'Elegant Boots of Fire Protection', the database says 'Elegant Boots'"
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
+   "10213",
+   "name 'Elegant Bracers of the Owl', the database says 'Elegant Bracers'"
   ],
   [
    "held",
@@ -616,6 +630,13 @@
    "held",
    "udee98454002dxa6ptna",
    "item",
+   "10276",
+   "name 'Emerald Sabatons of Intellect', the database says 'Emerald Sabatons'"
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
    "10278",
    "name 'Emerald Girdle of the Bear', the database says 'Emerald Girdle'"
   ],
@@ -639,6 +660,13 @@
    "item",
    "10377",
    "name \"Commander's Vambraces of the Monkey\", the database says \"Commander's Vambraces\""
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
+   "10385",
+   "name 'Hyperion Greaves of Healing', the database says 'Hyperion Greaves'"
   ],
   [
    "held",
@@ -701,7 +729,7 @@
   },
   "u673856c8f840xup6euf": {
    "held": 3,
-   "ok": 252,
+   "ok": 305,
    "removed": 0
   },
   "u6dc422ef42baxwfb8tw": {
@@ -725,8 +753,8 @@
    "removed": 0
   },
   "udee98454002dxa6ptna": {
-   "held": 17,
-   "ok": 579,
+   "held": 21,
+   "ok": 615,
    "removed": 0
   }
  }
