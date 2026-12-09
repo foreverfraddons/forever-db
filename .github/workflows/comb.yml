@@ -11,6 +11,11 @@ on:
   schedule:
     - cron: "11,41 * * * *"       # every 30 minutes
   workflow_dispatch:
+    inputs:
+      rebuild_economy:
+        description: "Start the auction house archive over from the uploads"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -65,7 +70,7 @@ jobs:
           # every scan / finished auction checked and archived per rule set; a new ingame.json.gz for the next build
           before=$(gh release view economy -R "${{ github.repository }}" --json assets --jq '[.assets[] | select(.name=="ingame.json.gz") | .updatedAt][0]' 2>/dev/null || true)
           python tools/economy.py --recordings collected addon-src/collected app-uploads --db forever.json.gz \
-            --fixes fixes.json --comb-json comb.json --repo "${{ github.repository }}" --report ECONOMY.md \
+            --fixes fixes.json --comb-json comb.json --repo "${{ github.repository }}" --report ECONOMY.md ${{ inputs.rebuild_economy && '--rebuild' || '' }} \
             || echo "::warning::auction house history could not be updated"
           [ -f ECONOMY.md ] && cat ECONOMY.md >> "$GITHUB_STEP_SUMMARY"
           after=$(gh release view economy -R "${{ github.repository }}" --json assets --jq '[.assets[] | select(.name=="ingame.json.gz") | .updatedAt][0]' 2>/dev/null || true)

@@ -319,6 +319,8 @@ def main():
     ap.add_argument("--store", help="local archive folder (tests); else --repo's releases")
     ap.add_argument("--repo", help="owner/name for the release archive")
     ap.add_argument("--report", help="write a short markdown report")
+    ap.add_argument("--rebuild", action="store_true",
+                    help="start the archive over from what the uploads hold (old day files / histories replaced)")
     a = ap.parse_args()
     if not a.store and not a.repo:
         sys.exit("economy: --store or --repo needed")
@@ -333,8 +335,8 @@ def main():
     recs = build.load_recordings(a.recordings) if a.recordings else []
     store = Store(a.store, a.repo)
 
-    seen = set(store.get_json("economy", "seen.json.gz", []))
-    index = store.get_json("economy", "index.json", {"houses": {}, "rules": {}})
+    seen = set() if a.rebuild else set(store.get_json("economy", "seen.json.gz", []))
+    index = {"houses": {}, "rules": {}} if a.rebuild else store.get_json("economy", "index.json", {"houses": {}, "rules": {}})
     new_days = defaultdict(list)                  # day -> [archive lines]
     added_scans = added_sales = 0
     house_new = defaultdict(int)
@@ -366,7 +368,7 @@ def main():
     day_lines = {}
     for d, lines in sorted(new_days.items()):
         tag, name = "economy-" + d[:7], "ah-%s.jsonl.gz" % d
-        old = store.get(tag, name)
+        old = None if a.rebuild else store.get(tag, name)
         old_lines = gzip.decompress(old).decode("utf-8").splitlines() if old else []
         allj = [json.loads(x) for x in old_lines if x.strip()] + lines
         allj.sort(key=lambda e: (e.get("type"), e.get("house") or e.get("rules"), e.get("t")))
@@ -379,7 +381,7 @@ def main():
     # daily history of each touched house (re-made for the touched days from that day's whole archive file)
     histories = {}
     for house in sorted(touched_houses):
-        hist = store.get_json("economy", "history-%s.json.gz" % slug(house), {})
+        hist = {} if a.rebuild else store.get_json("economy", "history-%s.json.gz" % slug(house), {})
         e = index["houses"].setdefault(house, {"scans": 0, "days": 0, "senders": []})
         ruleset, realm, rid, side = house.split("|")
         e.update(ruleset=ruleset, realm=realm, realmId=None if rid == "?" else int(rid) if rid.isdigit() else rid, side=side)
@@ -402,7 +404,7 @@ def main():
         store.put_json("economy", "history-%s.json.gz" % slug(house), hist)
         histories[house] = hist
 
-    sold = store.get_json("economy", "sold.json.gz", {})
+    sold = {} if a.rebuild else store.get_json("economy", "sold.json.gz", {})
     if touched_rules:
         for d, allj in day_lines.items():
             per = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, None, 0, 0, 0]))
@@ -425,6 +427,14 @@ def main():
             index["rules"][rk] = {"days": len({d for it in sold.get(rk, {}).values() for d in it})}
         store.put_json("economy", "sold.json.gz", sold)
 
+    if a.rebuild and store.repo:
+        # histories of houses that no longer exist (renamed keys) go
+        keep = {"history-%s.json.gz" % slug(h) for h in index["houses"]}
+        r = store._gh("release", "view", "economy", "-R", store.repo, "--json", "assets", "--jq", ".assets[].name", check=False)
+        for name in (r.stdout or "").split():
+            if name.startswith("history-") and name not in keep:
+                store._gh("release", "delete-asset", "economy", name, "-R", store.repo, "-y", check=False)
+                print("removed old", name)
     if new_days:
         index["updated"] = int(time.time())
         store.put_json("economy", "index.json", index)
