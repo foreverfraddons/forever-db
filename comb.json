@@ -84,8 +84,29 @@
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
+   "10136",
+   "name \"High Councillor's Bracers of the Owl\", the database says \"High Councillor's Bracers\""
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
    "10139",
    "name \"High Councillor's Circlet of Fiery Wrath\", the database says \"High Councillor's Circlet\""
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "10142",
+   "name \"High Councillor's Mantle of Spirit\", the database says \"High Councillor's Mantle\""
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "10154",
+   "name 'Mercurial Girdle of the Prophet', the database says 'Mercurial Girdle'"
   ],
   [
    "held",
@@ -105,6 +126,13 @@
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
+   "10230",
+   "name 'Engraved Breastplate of the Monkey', the database says 'Engraved Breastplate'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
    "10251",
    "name \"Master's Gloves of Frozen Wrath\", the database says \"Master's Gloves\""
   ],
@@ -119,8 +147,36 @@
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
+   "10266",
+   "name 'Masterwork Breastplate of the Boar', the database says 'Masterwork Breastplate'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "10267",
+   "name 'Masterwork Cape of Frost Protection', the database says 'Masterwork Cape'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
    "10380",
    "name \"Commander's Gauntlets of the Hierophant\", the database says \"Commander's Gauntlets\""
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "10381",
+   "name \"Commander's Girdle of the Falcon\", the database says \"Commander's Girdle\""
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "12026",
+   "name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant'"
   ],
   [
    "held",
@@ -140,8 +196,22 @@
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
+   "12960",
+   "name 'Tribal War Feathers of Nature Resistance', the database says 'Tribal War Feathers'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
    "15276",
    "name 'Magus Long Staff of the Sorcerer', the database says 'Magus Long Staff'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "22225",
+   "name 'Dragonskin Cowl of Nature Resistance', the database says 'Dragonskin Cowl'"
   ],
   [
    "held",
@@ -620,8 +690,8 @@
    "removed": 0
   },
   "u291dfdc68f12x45yfhg": {
-   "held": 11,
-   "ok": 443,
+   "held": 21,
+   "ok": 495,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {

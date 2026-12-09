@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-09 09:10 UTC against the published database (data 854f65015f3d8571). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-09 10:57 UTC against the published database (data 5b6104eda4e76822). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 3103 |
-| held (waiting for 2 players) | 80 |
+| kept | 3155 |
+| held (waiting for 2 players) | 90 |
 | removed (junk / fake) | 7 |
 | recordings checked | 9 |
 
@@ -14,7 +14,7 @@ Checked 2026-12-09 09:10 UTC against the published database (data 854f65015f3d85
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 281 | 11 | 0 |  |
-| u291dfdc68f12x45yfhg | 443 | 11 | 0 |  |
+| u291dfdc68f12x45yfhg | 495 | 21 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 544 | 14 | 0 |  |
 | u673856c8f840xup6euf | 252 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 173 | 4 | 0 |  |
@@ -33,7 +33,7 @@ Checked 2026-12-09 09:10 UTC against the published database (data 854f65015f3d85
 - `u93a104862ccexlvurli` resp c9464 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (80)
+## Held (90)
 
 - `relay-kzlo9t3xyoef` item 2078 - name 'Northern Shortsword of Holy Wrath', the database says 'Northern Shortsword'
 - `relay-kzlo9t3xyoef` item 4567 - name 'Merc Sword of Healing', the database says 'Merc Sword'
@@ -46,15 +46,25 @@ Checked 2026-12-09 09:10 UTC against the published database (data 854f65015f3d85
 - `relay-kzlo9t3xyoef` item 9820 - name 'Durable Boots of the Physician', the database says 'Durable Boots'
 - `relay-kzlo9t3xyoef` npc 1860 - name 'Kraknuz', the database says 'Bizjub'
 - `relay-kzlo9t3xyoef` obj 1732 - name 'Rhynne Rhavynsclaw', the database says 'Tin Vein'
+- `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
+- `u291dfdc68f12x45yfhg` item 10142 - name "High Councillor's Mantle of Spirit", the database says "High Councillor's Mantle"
+- `u291dfdc68f12x45yfhg` item 10154 - name 'Mercurial Girdle of the Prophet', the database says 'Mercurial Girdle'
 - `u291dfdc68f12x45yfhg` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
 - `u291dfdc68f12x45yfhg` item 10222 - name 'Nightshade Boots of the Champion', the database says 'Nightshade Boots'
+- `u291dfdc68f12x45yfhg` item 10230 - name 'Engraved Breastplate of the Monkey', the database says 'Engraved Breastplate'
 - `u291dfdc68f12x45yfhg` item 10251 - name "Master's Gloves of Frozen Wrath", the database says "Master's Gloves"
 - `u291dfdc68f12x45yfhg` item 10258 - name "Adventurer's Cape of Intellect", the database says "Adventurer's Cape"
+- `u291dfdc68f12x45yfhg` item 10266 - name 'Masterwork Breastplate of the Boar', the database says 'Masterwork Breastplate'
+- `u291dfdc68f12x45yfhg` item 10267 - name 'Masterwork Cape of Frost Protection', the database says 'Masterwork Cape'
 - `u291dfdc68f12x45yfhg` item 10380 - name "Commander's Gauntlets of the Hierophant", the database says "Commander's Gauntlets"
+- `u291dfdc68f12x45yfhg` item 10381 - name "Commander's Girdle of the Falcon", the database says "Commander's Girdle"
+- `u291dfdc68f12x45yfhg` item 12026 - name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant'
 - `u291dfdc68f12x45yfhg` item 12926 - name 'Flaming Band of the Owl', the database says 'Flaming Band'
 - `u291dfdc68f12x45yfhg` item 12953 - name 'Dragoneye Coif of Frost Resistance', the database says 'Dragoneye Coif'
+- `u291dfdc68f12x45yfhg` item 12960 - name 'Tribal War Feathers of Nature Resistance', the database says 'Tribal War Feathers'
 - `u291dfdc68f12x45yfhg` item 15276 - name 'Magus Long Staff of the Sorcerer', the database says 'Magus Long Staff'
+- `u291dfdc68f12x45yfhg` item 22225 - name 'Dragonskin Cowl of Nature Resistance', the database says 'Dragonskin Cowl'
 - `u291dfdc68f12x45yfhg` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
 - `u291dfdc68f12x45yfhg` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
 - `u4f815cc1a4b6xhjt8yf` item 10168 - name 'Templar Crown of the Bear', the database says 'Templar Crown'
