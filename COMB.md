@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-08 23:37 UTC against the published database (data bbd47c95ea993714). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-09 00:37 UTC against the published database (data c5304e15a72da451). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 2387 |
-| held (waiting for 2 players) | 57 |
+| kept | 2592 |
+| held (waiting for 2 players) | 67 |
 | removed (junk / fake) | 0 |
 | recordings checked | 9 |
 
@@ -15,18 +15,18 @@ Checked 2026-12-08 23:37 UTC against the published database (data bbd47c95ea9937
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 20 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 443 | 11 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 244 | 11 | 0 |  |
-| u673856c8f840xup6euf | 171 | 3 | 0 |  |
+| u4f815cc1a4b6xhjt8yf | 385 | 12 | 0 |  |
+| u673856c8f840xup6euf | 175 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 168 | 4 | 0 |  |
-| u6f984c61879dx6f4kza | 328 | 3 | 0 |  |
-| u93a104862ccexlvurli | 73 | 0 | 0 |  |
+| u6f984c61879dx6f4kza | 386 | 12 | 0 |  |
+| u93a104862ccexlvurli | 75 | 0 | 0 |  |
 | ua33bbe570418xqmtcxw | 387 | 8 | 0 |  |
 | udee98454002dxa6ptna | 553 | 17 | 0 |  |
 
 ## Removed (0)
 
 
-## Held (57)
+## Held (67)
 
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12x45yfhg` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
@@ -46,6 +46,7 @@ Checked 2026-12-08 23:37 UTC against the published database (data bbd47c95ea9937
 - `u4f815cc1a4b6xhjt8yf` item 14315 - name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'
 - `u4f815cc1a4b6xhjt8yf` item 15272 - name 'Razor Axe of Intellect', the database says 'Razor Axe'
 - `u4f815cc1a4b6xhjt8yf` item 15276 - name 'Magus Long Staff of Magic', the database says 'Magus Long Staff'
+- `u4f815cc1a4b6xhjt8yf` item 15280 - name "Wizard's Hand of Frozen Wrath", the database says "Wizard's Hand"
 - `u4f815cc1a4b6xhjt8yf` item 15325 - name 'Sharpshooter Harquebus of the Bear', the database says 'Sharpshooter Harquebus'
 - `u4f815cc1a4b6xhjt8yf` item 15431 - name 'Peerless Leggings of Strength', the database says 'Peerless Leggings'
 - `u4f815cc1a4b6xhjt8yf` item 15432 - name 'Peerless Shoulders of the Monkey', the database says 'Peerless Shoulders'
@@ -57,7 +58,16 @@ Checked 2026-12-08 23:37 UTC against the published database (data bbd47c95ea9937
 - `u6dc422ef42baxwfb8tw` item 22403 - name 'Nacreous Shell Necklace', the database says "Diana's Pearl Necklace"
 - `u6dc422ef42baxwfb8tw` npc 1863 - name 'Fierlia', the database says 'Bronriel'
 - `u6dc422ef42baxwfb8tw` obj 176215 - name 'Mock Me', the database says 'Cannonball Stack'
+- `u6f984c61879dx6f4kza` item 10092 - name 'Gothic Plate Spaulders of the Beast', the database says 'Gothic Plate Spaulders'
+- `u6f984c61879dx6f4kza` item 14252 - name 'Lunar Coronet of the Whale', the database says 'Lunar Coronet'
+- `u6f984c61879dx6f4kza` item 14905 - name 'Brutish Gauntlets of the Knight', the database says 'Brutish Gauntlets of the Tiger'
+- `u6f984c61879dx6f4kza` item 14909 - name 'Brutish Shoulders of the Eagle', the database says 'Brutish Shoulders'
+- `u6f984c61879dx6f4kza` item 15215 - name 'Furious Falchion of the Boar', the database says 'Furious Falchion'
+- `u6f984c61879dx6f4kza` item 15374 - name "Wolf Rider's Leggings of Shadow Protection", the database says "Wolf Rider's Leggings"
+- `u6f984c61879dx6f4kza` item 15376 - name "Wolf Rider's Padded Armor of Stamina", the database says "Wolf Rider's Padded Armor"
 - `u6f984c61879dx6f4kza` item 4562 - name 'Severing Axe of the Eagle', the database says 'Severing Axe'
+- `u6f984c61879dx6f4kza` item 7535 - name 'Cabalist Belt of the Falcon', the database says 'Cabalist Belt of the Champion'
+- `u6f984c61879dx6f4kza` item 8196 - name 'Ebon Scimitar of the Bandit', the database says 'Ebon Scimitar'
 - `u6f984c61879dx6f4kza` npc 416 - name 'Piploz', the database says 'Pagmat'
 - `u6f984c61879dx6f4kza` npc 8479 - name 'Velarok Windblade', the database says 'Kalaran Windblade'
 - `ua33bbe570418xqmtcxw` item 4570 - name 'Birchwood Maul of Spirit', the database says 'Birchwood Maul'
