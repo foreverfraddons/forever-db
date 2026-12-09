@@ -212,7 +212,8 @@ function C:AuctionRules()
     end
   end
   if r.selfFound == true and r.ruleset then r.ruleset = r.ruleset .. "+SF" end
-  if r.season and r.ruleset then r.ruleset = r.ruleset .. "+S" .. tostring(r.season) end
+  -- season 0 / none = no season (some realms answer 0, others nothing - both the same economy)
+  if r.season and r.season ~= 0 and r.ruleset then r.ruleset = r.ruleset .. "+S" .. tostring(r.season) end
   return r
 end
 -- the rule set alone (finished auctions from the mail don't say which house): "<ruleset>|<realm>|<realm id>"

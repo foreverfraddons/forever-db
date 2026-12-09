@@ -153,7 +153,7 @@ def main():
                 ' ["RP-PvP|Forever|6936|Neutral"] = { ["rules"] = { ["ruleset"] = "RP-PvP", ["realmId"] = 6936 }, ["scans"] = {'
                 ' [%d] = { ["by"] = "DBCollector", ["v"] = 2, ["rows"] = "%s,%s" },'
                 ' [%d] = { ["v"] = 2, ["rows"] = "%s" } } },'
-                ' ["Normal|Forever|6933|Neutral"] = { ["scans"] = { [%d] = { ["rows"] = "%s" } } },'
+                ' ["Normal+S0|Forever|6933|Neutral"] = { ["rules"] = { ["ruleset"] = "Normal+S0" }, ["scans"] = { [%d] = { ["rows"] = "%s" } } },'
                 ' ["Normal|Forever|6933|Horde"] = { ["rules"] = { ["ruleset"] = "PvP" }, ["scans"] = { [%d] = { ["rows"] = "2589:5:5:1:1" } } },'
                 ' ["Forever|Horde"] = { ["days"] = { [%d] = { ["t"] = %d, ["rows"] = "2589:300:310:5:2" } } } },'
                 ' ["ahsold"] = { ["RP-PvP|Forever|6936"] = { ["s1"] = { ["t"] = %d, ["k"] = "seller", ["name"] = "x", ["c"] = 10, ["p"] = 300 } } } }'

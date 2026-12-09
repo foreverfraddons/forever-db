@@ -49,6 +49,10 @@ FIELDS = ("min", "median", "mean", "max", "p25", "p75", "qty", "auctions", "minb
 SPAM = re.compile(r"https?:|www\.|\|[cHTKrA]|[<>{}\\]", re.I)
 
 
+def norm_ruleset(rs):
+    return re.sub(r"\+S0(?=\+|$)", "", rs) if isinstance(rs, str) else rs
+
+
 def day_of(t):
     return datetime.datetime.fromtimestamp(int(t), datetime.timezone.utc).strftime("%Y-%m-%d")
 
@@ -133,7 +137,10 @@ class Checker:
         parts = str(key).split("|")
         rules = h.get("rules") if isinstance(h.get("rules"), dict) else {}
         if len(parts) == 4 and parts[3] in SIDES:
-            rs = rules.get("ruleset")
+            # collector v5 before 2026-12-09 added "+S0" for season 0 = no season: the same economy
+            parts[0] = norm_ruleset(parts[0])
+            key = "|".join(parts)
+            rs = norm_ruleset(rules.get("ruleset"))
             if rs and rs != parts[0]:
                 return None, "house %s doesn't match its rules (%s)" % (key, rs)
             rid = rules.get("realmId")
@@ -215,6 +222,9 @@ class Checker:
         now = time.time()
         for rk, lst in (data.get("ahsold") or {}).items():
             parts = str(rk).split("|")
+            if len(parts) == 3:
+                parts[0] = norm_ruleset(parts[0])
+                rk = "|".join(parts)
             if len(parts) != 3 or not isinstance(lst, dict):
                 self.log["removed: bad sales key"] += 1
                 continue
