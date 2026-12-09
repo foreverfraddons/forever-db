@@ -231,6 +231,13 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "10113",
+   "name \"Wanderer's Shoulders of Power\", the database says \"Wanderer's Shoulders\""
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "10168",
    "name 'Templar Crown of the Bear', the database says 'Templar Crown'"
   ],
@@ -266,8 +273,22 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "10380",
+   "name \"Commander's Gauntlets of the Owl\", the database says \"Commander's Gauntlets\""
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "14315",
    "name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "15255",
+   "name 'Gallant Flamberge of Agility', the database says 'Gallant Flamberge'"
   ],
   [
    "held",
@@ -352,6 +373,13 @@
    "item",
    "10121",
    "name 'Ornate Gauntlets of the Tiger', the database says 'Ornate Gauntlets'"
+  ],
+  [
+   "held",
+   "u6dc422ef42baxwfb8tw",
+   "item",
+   "10215",
+   "name 'Elegant Robes of the Elder', the database says 'Elegant Robes'"
   ],
   [
    "held",
@@ -581,6 +609,13 @@
    "held",
    "udee98454002dxa6ptna",
    "item",
+   "10136",
+   "name \"High Councillor's Bracers of Spirit\", the database says \"High Councillor's Bracers\""
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
    "10211",
    "name 'Elegant Boots of Fire Protection', the database says 'Elegant Boots'"
   ],
@@ -700,6 +735,13 @@
    "held",
    "udee98454002dxa6ptna",
    "item",
+   "15229",
+   "name 'Blesswind Hammer of the Bandit', the database says 'Blesswind Hammer'"
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
    "15238",
    "name \"Warlord's Axe of Nature Protection\", the database says \"Warlord's Axe\""
   ],
@@ -709,6 +751,27 @@
    "item",
    "15273",
    "name 'Death Striker of Spirit', the database says 'Death Striker'"
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
+   "15324",
+   "name 'Burnside Rifle of the Champion', the database says 'Burnside Rifle'"
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
+   "15325",
+   "name 'Sharpshooter Harquebus of the Beast', the database says 'Sharpshooter Harquebus'"
+  ],
+  [
+   "held",
+   "udee98454002dxa6ptna",
+   "item",
+   "22225",
+   "name 'Dragonskin Cowl of Shadow Resistance', the database says 'Dragonskin Cowl'"
   ]
  ],
  "stats": {
@@ -723,23 +786,23 @@
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 14,
-   "ok": 544,
+   "held": 17,
+   "ok": 578,
    "removed": 0
   },
   "u673856c8f840xup6euf": {
    "held": 3,
-   "ok": 325,
+   "ok": 327,
    "removed": 0
   },
   "u6dc422ef42baxwfb8tw": {
-   "held": 4,
-   "ok": 173,
+   "held": 5,
+   "ok": 195,
    "removed": 0
   },
   "u6f984c61879dx6f4kza": {
    "held": 12,
-   "ok": 411,
+   "ok": 414,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
@@ -753,8 +816,8 @@
    "removed": 0
   },
   "udee98454002dxa6ptna": {
-   "held": 21,
-   "ok": 615,
+   "held": 26,
+   "ok": 706,
    "removed": 0
   }
  }

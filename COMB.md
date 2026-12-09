@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-09 19:48 UTC against the published database (data 5a3d0cccbd31db65). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-09 21:17 UTC against the published database (data eb88249efb4ed915). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 3312 |
-| held (waiting for 2 players) | 94 |
+| kept | 3464 |
+| held (waiting for 2 players) | 103 |
 | removed (junk / fake) | 7 |
 | recordings checked | 9 |
 
@@ -15,13 +15,13 @@ Checked 2026-12-09 19:48 UTC against the published database (data 5a3d0cccbd31db
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 281 | 11 | 0 |  |
 | u291dfdc68f12x45yfhg | 495 | 21 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 544 | 14 | 0 |  |
-| u673856c8f840xup6euf | 325 | 3 | 0 |  |
-| u6dc422ef42baxwfb8tw | 173 | 4 | 0 |  |
-| u6f984c61879dx6f4kza | 411 | 12 | 0 |  |
+| u4f815cc1a4b6xhjt8yf | 578 | 17 | 0 |  |
+| u673856c8f840xup6euf | 327 | 3 | 0 |  |
+| u6dc422ef42baxwfb8tw | 195 | 5 | 0 |  |
+| u6f984c61879dx6f4kza | 414 | 12 | 0 |  |
 | u93a104862ccexlvurli | 81 | 0 | 7 |  |
 | ua33bbe570418xqmtcxw | 387 | 8 | 0 |  |
-| udee98454002dxa6ptna | 615 | 21 | 0 |  |
+| udee98454002dxa6ptna | 706 | 26 | 0 |  |
 
 ## Removed (7)
 
@@ -33,7 +33,7 @@ Checked 2026-12-09 19:48 UTC against the published database (data 5a3d0cccbd31db
 - `u93a104862ccexlvurli` resp c9464 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (94)
+## Held (103)
 
 - `relay-kzlo9t3xyoef` item 2078 - name 'Northern Shortsword of Holy Wrath', the database says 'Northern Shortsword'
 - `relay-kzlo9t3xyoef` item 4567 - name 'Merc Sword of Healing', the database says 'Merc Sword'
@@ -67,12 +67,15 @@ Checked 2026-12-09 19:48 UTC against the published database (data 5a3d0cccbd31db
 - `u291dfdc68f12x45yfhg` item 22225 - name 'Dragonskin Cowl of Nature Resistance', the database says 'Dragonskin Cowl'
 - `u291dfdc68f12x45yfhg` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
 - `u291dfdc68f12x45yfhg` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
+- `u4f815cc1a4b6xhjt8yf` item 10113 - name "Wanderer's Shoulders of Power", the database says "Wanderer's Shoulders"
 - `u4f815cc1a4b6xhjt8yf` item 10168 - name 'Templar Crown of the Bear', the database says 'Templar Crown'
 - `u4f815cc1a4b6xhjt8yf` item 10210 - name 'Elegant Mantle of Spirit', the database says 'Elegant Mantle'
 - `u4f815cc1a4b6xhjt8yf` item 10225 - name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'
 - `u4f815cc1a4b6xhjt8yf` item 10234 - name 'Engraved Boots of Magic', the database says 'Engraved Boots'
 - `u4f815cc1a4b6xhjt8yf` item 10248 - name "Master's Bracers of Nature Protection", the database says "Master's Bracers"
+- `u4f815cc1a4b6xhjt8yf` item 10380 - name "Commander's Gauntlets of the Owl", the database says "Commander's Gauntlets"
 - `u4f815cc1a4b6xhjt8yf` item 14315 - name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'
+- `u4f815cc1a4b6xhjt8yf` item 15255 - name 'Gallant Flamberge of Agility', the database says 'Gallant Flamberge'
 - `u4f815cc1a4b6xhjt8yf` item 15272 - name 'Razor Axe of Intellect', the database says 'Razor Axe'
 - `u4f815cc1a4b6xhjt8yf` item 15276 - name 'Magus Long Staff of Magic', the database says 'Magus Long Staff'
 - `u4f815cc1a4b6xhjt8yf` item 15280 - name "Wizard's Hand of Frozen Wrath", the database says "Wizard's Hand"
@@ -85,6 +88,7 @@ Checked 2026-12-09 19:48 UTC against the published database (data 5a3d0cccbd31db
 - `u673856c8f840xup6euf` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
 - `u6dc422ef42baxwfb8tw` item 10121 - name 'Ornate Gauntlets of the Tiger', the database says 'Ornate Gauntlets'
+- `u6dc422ef42baxwfb8tw` item 10215 - name 'Elegant Robes of the Elder', the database says 'Elegant Robes'
 - `u6dc422ef42baxwfb8tw` item 22403 - name 'Nacreous Shell Necklace', the database says "Diana's Pearl Necklace"
 - `u6dc422ef42baxwfb8tw` npc 1863 - name 'Fierlia', the database says 'Bronriel'
 - `u6dc422ef42baxwfb8tw` obj 176215 - name 'Mock Me', the database says 'Cannonball Stack'
@@ -110,6 +114,7 @@ Checked 2026-12-09 19:48 UTC against the published database (data 5a3d0cccbd31db
 - `ua33bbe570418xqmtcxw` npc 416 - name 'Volrot', the database says 'Pagmat'
 - `udee98454002dxa6ptna` item 10082 - name "Lord's Boots of the Bandit", the database says "Lord's Boots"
 - `udee98454002dxa6ptna` item 10105 - name "Wanderer's Armor of the Elder", the database says "Wanderer's Armor"
+- `udee98454002dxa6ptna` item 10136 - name "High Councillor's Bracers of Spirit", the database says "High Councillor's Bracers"
 - `udee98454002dxa6ptna` item 10211 - name 'Elegant Boots of Fire Protection', the database says 'Elegant Boots'
 - `udee98454002dxa6ptna` item 10213 - name 'Elegant Bracers of the Owl', the database says 'Elegant Bracers'
 - `udee98454002dxa6ptna` item 10219 - name 'Elegant Circlet of the Sorcerer', the database says 'Elegant Circlet'
@@ -127,5 +132,9 @@ Checked 2026-12-09 19:48 UTC against the published database (data 5a3d0cccbd31db
 - `udee98454002dxa6ptna` item 12926 - name 'Flaming Band of the Whale', the database says 'Flaming Band'
 - `udee98454002dxa6ptna` item 12960 - name 'Tribal War Feathers of Shadow Resistance', the database says 'Tribal War Feathers'
 - `udee98454002dxa6ptna` item 15219 - name 'Dimensional Blade of Strength', the database says 'Dimensional Blade'
+- `udee98454002dxa6ptna` item 15229 - name 'Blesswind Hammer of the Bandit', the database says 'Blesswind Hammer'
 - `udee98454002dxa6ptna` item 15238 - name "Warlord's Axe of Nature Protection", the database says "Warlord's Axe"
 - `udee98454002dxa6ptna` item 15273 - name 'Death Striker of Spirit', the database says 'Death Striker'
+- `udee98454002dxa6ptna` item 15324 - name 'Burnside Rifle of the Champion', the database says 'Burnside Rifle'
+- `udee98454002dxa6ptna` item 15325 - name 'Sharpshooter Harquebus of the Beast', the database says 'Sharpshooter Harquebus'
+- `udee98454002dxa6ptna` item 22225 - name 'Dragonskin Cowl of Shadow Resistance', the database says 'Dragonskin Cowl'
