@@ -36,7 +36,7 @@ local function data(inst)
   return ForeverDBNav and ForeverDBNav[inst]
 end
 function M.Has(inst) return data(inst) ~= nil end
-function M.Forget() wipe(tiles); tried = false end
+function M.Forget() wipe(tiles); tried = false; if M._forgetUsed then M._forgetUsed() end end
 
 local function num(s, p, n)
   local v, m = 0, 1
@@ -65,7 +65,7 @@ local function decode(inst, tx, ty)
   local pa, ps, pn, pi = {}, {}, {}, {}
   local cx, cy, cz = {}, {}, {}
   local edge = {}
-  local nb = {}
+  local ne = {}                  -- [ps[k] + j - 1] = the polygon across corner j's edge (0 = none): flat, no tables
   local bucket = {}
   local BS = T / 16
   for k = 1, np do
@@ -82,17 +82,19 @@ local function decode(inst, tx, ty)
       if vy[v] < y0 then y0 = vy[v] end; if vy[v] > y1 then y1 = vy[v] end
     end
     cx[k], cy[k], cz[k] = sx / n, sy / n, sz / n
-    nb[k] = {}
     -- neighbours inside the tile: the same edge (two vertices)
     for j = 1, n do
-      local a, b = pi[ps[k] + j - 1], pi[ps[k] + (j % n)]
+      local slot = ps[k] + j - 1
+      local a, b = pi[slot], pi[ps[k] + (j % n)]
       local ek = a < b and a * 65536 + b or b * 65536 + a
       local o = edge[ek]
       if o then
-        nb[k][#nb[k] + 1] = { o[1], a, b }
-        nb[o[1]][#nb[o[1]] + 1] = { k, a, b }
+        ne[slot] = floor(o / 8)
+        ne[ps[floor(o / 8)] + (o % 8)] = k
+        edge[ek] = nil
       else
-        edge[ek] = { k }
+        ne[slot] = 0
+        edge[ek] = k * 8 + (j - 1)
       end
     end
     -- buckets (16 x 16 a tile) for finding the polygon under a spot
@@ -107,17 +109,37 @@ local function decode(inst, tx, ty)
     end
   end
   return { inst = inst, tx = tx, ty = ty, X1 = X1, Y1 = Y1, T = T, vx = vx, vy = vy, vz = vz, pa = pa, ps = ps, pn = pn,
-           pi = pi, cx = cx, cy = cy, cz = cz, nb = nb, bucket = bucket, np = np, cross = {} }
+           pi = pi, cx = cx, cy = cy, cz = cz, ne = ne, bucket = bucket, np = np, cross = {} }
 end
 
+-- (at most MAX_TILES unpacked - ~0.3 MB each - the least recently used go first)
+M.MAX_TILES = 40
+local used, nUsed, clock = {}, 0, 0
 local function getTile(inst, tx, ty)
   local t = tiles[inst]; if not t then t = {}; tiles[inst] = t end
   local k = tileKey(tx, ty)
   local v = t[k]
-  if v == nil then v = decode(inst, tx, ty); t[k] = v end
+  if v == nil then
+    v = decode(inst, tx, ty)
+    t[k] = v
+    if v then
+      nUsed = nUsed + 1
+      if nUsed > M.MAX_TILES then
+        local oi, ok, ot
+        for i2, list in pairs(tiles) do
+          for k2, u in pairs(list) do
+            if u and used[u] and (not ot or used[u] < ot) then oi, ok, ot = i2, k2, used[u] end
+          end
+        end
+        if ok then used[tiles[oi][ok]] = nil; tiles[oi][ok] = nil; nUsed = nUsed - 1 end
+      end
+    end
+  end
+  if v then clock = clock + 1; used[v] = clock end
   return v or nil
 end
 M.Tile = getTile
+M._forgetUsed = function() wipe(used); nUsed = 0 end
 
 local function tileOf(inst, x, y)
   local d = data(inst)
@@ -169,7 +191,7 @@ end
 
 -- every polygon under a spot (one per floor), or the nearest within 40 yd -> list of { id, tile, polygon }
 -- (z given: only the floor closest to it)
-function M.Candidates(inst, x, y, z)
+function M.Candidates(inst, x, y, z, snap)
   local tx, ty = tileOf(inst, x, y)
   if not tx then return nil end
   local t = getTile(inst, tx, ty)
@@ -194,7 +216,7 @@ function M.Candidates(inst, x, y, z)
     if rr >= 0 and rr < 16 and qq >= 0 and qq < 16 then
       for _, k in ipairs(t.bucket[rr * 16 + qq] or {}) do
         local d = edgeDist(t, k, x, y)
-        if d <= 12 then near[#near + 1] = { tileKey(tx, ty) * 4096 + k, t, k, d } end
+        if d <= (snap or 12) then near[#near + 1] = { tileKey(tx, ty) * 4096 + k, t, k, d } end
       end
     end
   end end
@@ -281,7 +303,8 @@ local function borderLinks(t, k)
                 -- the portal: the overlap, on the line
                 local p1x, p1y, p2x, p2y
                 if horiz then p1x, p1y, p2x, p2y = ax, s, ax, e else p1x, p1y, p2x, p2y = s, ay, e, ay end
-                c[#c + 1] = { tileKey(ntx, nty) * 4096 + k2, u, k2, p1x, p1y, p2x, p2y, za }
+                -- (the next tile by its place, not the table: it may be dropped from the cache and unpacked again)
+                c[#c + 1] = { tileKey(ntx, nty) * 4096 + k2, ntx, nty, k2, p1x, p1y, p2x, p2y }
               end
             end
           end
@@ -296,11 +319,18 @@ end
 local function neighbours(t, k)
   local out = {}
   local base = tileKey(t.tx, t.ty) * 4096
-  for _, e in ipairs(t.nb[k]) do
-    local a, b = e[2], e[3]
-    out[#out + 1] = { base + e[1], t, e[1], t.vx[a], t.vy[a], t.vx[b], t.vy[b] }
+  local n, s0 = t.pn[k], t.ps[k]
+  for j = 1, n do
+    local o = t.ne[s0 + j - 1]
+    if o and o > 0 then
+      local a, b = t.pi[s0 + j - 1], t.pi[s0 + (j % n)]
+      out[#out + 1] = { base + o, t, o, t.vx[a], t.vy[a], t.vx[b], t.vy[b] }
+    end
   end
-  for _, e in ipairs(borderLinks(t, k)) do out[#out + 1] = e end
+  for _, e in ipairs(borderLinks(t, k)) do
+    local u = getTile(t.inst, e[2], e[3])
+    if u then out[#out + 1] = { e[1], u, e[4], e[5], e[6], e[7], e[8] } end
+  end
   return out
 end
 
@@ -380,16 +410,35 @@ local function funnel(sx, sy, ex, ey, portals)
 end
 
 -- a walking path: list of { i, x, y, z } from a to b (without a), its length and the share of it on roads, or nil
--- opts: roads = true (prefer roads), wall = function(ax, ay, bx, by) -> true when a hand-drawn wall cuts it,
+-- opts: snap = yd to look for ground round a spot that isn't on the mesh (default 12), roads = true (prefer roads), wall = function(ax, ay, bx, by) -> true when a hand-drawn wall cuts it,
 --       maxNodes, tick = function() (called every 200 polygons: yield in a coroutine)
 function M.Path(inst, ax, ay, bx, by, opts)
   opts = opts or {}
   if not data(inst) then return nil end
-  local A = M.Candidates(inst, ax, ay, opts.az)
-  local Bc = M.Candidates(inst, bx, by, opts.bz)
+  local A = M.Candidates(inst, ax, ay, opts.az, opts.snap)
+  local Bc = M.Candidates(inst, bx, by, opts.bz, opts.snap)
   if not A or not Bc then return nil end
   local goal = {}
   for _, c in ipairs(Bc) do goal[c[1]] = true end
+  -- (a pocket - a ledge, a closed room - holds few polygons: flood each end a little first; one that runs out
+  -- without meeting the other end can't be reached, and the full search, which would look at everything else
+  -- before giving up, isn't run)
+  local function pocket(list, other)
+    local seen, q, h = {}, {}, 1
+    for _, c in ipairs(list) do if not seen[c[1]] then seen[c[1]] = true; q[#q + 1] = c end end
+    while q[h] do
+      if #q > (opts.pocket or 400) then return false end
+      local c = q[h]; h = h + 1
+      if other[c[1]] then return false end
+      for _, e in ipairs(neighbours(c[2], c[3])) do
+        if not seen[e[1]] then seen[e[1]] = true; q[#q + 1] = { e[1], e[2], e[3] } end
+      end
+    end
+    return true
+  end
+  local startSet = {}
+  for _, c in ipairs(A) do startSet[c[1]] = true end
+  if pocket(Bc, startSet) or pocket(A, goal) then return nil end
   local cost = {}
   for k, v in pairs(M.COST) do cost[k] = v end
   if opts.roads then cost[1] = cost[1] / M.ROAD_BIAS; cost[2] = cost[2] / M.ROAD_BIAS end
