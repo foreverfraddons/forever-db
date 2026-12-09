@@ -6,8 +6,8 @@
   "abord": 833,
   "ach": 493,
   "agrid": 6,
-  "ahhouse": 4,
-  "ahprice": 4,
+  "ahhouse": 5,
+  "ahprice": 5,
   "ahsales": 4,
   "area": 1404,
   "avend": 135,
@@ -22,7 +22,7 @@
   "dis": 0,
   "dloot": 37,
   "dng": 237,
-  "drop": 10984,
+  "drop": 10985,
   "drule": 54,
   "enc": 7,
   "explore": 43,
@@ -35,7 +35,7 @@
   "fvend": 347,
   "gevent": 99,
   "gofocus": 2805,
-  "gold": 2239,
+  "gold": 2240,
   "golock": 830,
   "hol": 23,
   "idis": 11708,
@@ -153,7 +153,7 @@
   "submissions": 106
  },
  "fixes": 8,
- "hash": "5b6104eda4e76822",
+ "hash": "b600c84b2802394b",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -202,7 +202,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "6300e81",
+   "ref": "7c1aa95",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
