@@ -153,7 +153,7 @@
   "submissions": 110
  },
  "fixes": 8,
- "hash": "4406533b8e8704d7",
+ "hash": "eb88249efb4ed915",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -202,7 +202,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "9addf71",
+   "ref": "ad58f3b",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
