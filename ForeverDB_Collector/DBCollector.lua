@@ -7,7 +7,8 @@
 --   ah     [house] = { realm, side, rules, last, scans = { [unix time] = { by, v, n, a, q, rows } } }
 --            the auction house, one entry per house; house = "<ruleset>|<realm>|<realm id>|<side>" so every rule
 --            set (Normal / PvP / Roleplay / RP-PvP / Hardcore ...) keeps its own economy. Every full scan is kept
---            with its time (up to 4 a day, 3 h apart; older than 3 days: the day's newest; 30 days unsent).
+--            with its time (up to 4 a day, 3 h apart) for a rolling week (day 8 drops day 1) - and wiped as soon as the
+--            sync tool says they reached the database (Sent.lua `ah` = uploaded up to that time).
 --            rows (v = 2) = "item[.suffix]:min:median:qty:auctions:mean:max:p25:p75:minbid:bidonly:bidded:sellers:tl"
 --            (copper per one item; tl = "short.medium.long.verylong" auction counts; sellers = how many different
 --            sellers, never who). v = 1 rows (EyeKneed's) = "item:min:median:qty:auctions".
@@ -170,7 +171,7 @@ end
 ---------------------------------------------------------------------------
 -- Auction house prices (an economic history per rule set)
 ---------------------------------------------------------------------------
-local AH_DAYS, AH_FULL_DAYS, AH_PER_DAY, AH_APART = 30, 3, 4, 3 * 3600
+local AH_DAYS, AH_FULL_DAYS, AH_PER_DAY, AH_APART = 7, 7, 4, 3 * 3600     -- a rolling week
 -- one of the realm's game rules (WoW Forever: PvPRuleset / RPRuleset are 0 or 1)
 local function gameRule(name)
   if not (C_GameRules and C_GameRules.GetGameRuleAsFloat and Enum and Enum.GameRule and Enum.GameRule[name]) then return nil end
@@ -313,12 +314,20 @@ local function noteInvoices()
       if not d.ahseen[sig] then
         d.ahseen[sig] = t0
         d.ahsold[rk] = type(d.ahsold[rk]) == "table" and d.ahsold[rk] or {}
-        d.ahsold[rk][sig] = { t = sent, k = kind, name = name, c = tonumber(count) or 1, p = bid,
+        d.ahsold[rk][sig] = { t = sent, at = t0, k = kind, name = name, c = tonumber(count) or 1, p = bid,
           b = tonumber(buyout) or 0, dep = tonumber(deposit) or 0, cut = tonumber(cut) or 0 }
       end
     end
   end
   for sig, at in pairs(d.ahseen) do if t0 - (tonumber(at) or 0) > 31 * 86400 then d.ahseen[sig] = nil end end
+  -- finished auctions not yet sent keep a rolling week too
+  for _, lst in pairs(d.ahsold) do
+    if type(lst) == "table" then
+      for sig, e in pairs(lst) do
+        if type(e) ~= "table" or t0 - (tonumber(e.at or e.t) or 0) > AH_DAYS * 86400 then lst[sig] = nil end
+      end
+    end
+  end
 end
 C.NoteInvoices = noteInvoices
 function K.npc(id, name, lvl, rank)
@@ -1144,11 +1153,40 @@ function C:Stats()
   return s
 end
 -- the sync tool wrote "this batch arrived, clear it": drop what was sent and start the next batch
+-- auction house data only waits to be delivered: once the sync tool says the server has it (Sent.lua
+-- ah = newest scan / sale time it uploaded), it is wiped here - whether or not "clear after sending" is on
+local function dropSentAuctions(upTo)
+  upTo = tonumber(upTo)
+  if not upTo then return 0 end
+  local d, n = D(), 0
+  for key, h in pairs(d.ah) do
+    if type(h) == "table" and type(h.scans) == "table" then
+      for t in pairs(h.scans) do if tonumber(t) and tonumber(t) <= upTo then h.scans[t] = nil; n = n + 1 end end
+      if not next(h.scans) then d.ah[key] = nil end
+    end
+  end
+  for rk, lst in pairs(d.ahsold) do
+    if type(lst) == "table" then
+      for sig, e in pairs(lst) do
+        if type(e) == "table" and (tonumber(e.at or e.t) or 0) <= upTo then lst[sig] = nil; n = n + 1 end
+      end
+      if not next(lst) then d.ahsold[rk] = nil end
+    end
+  end
+  return n
+end
+C.DropSentAuctions = dropSentAuctions
+
 local function applyReceipt()
   local d = D()
   local sent = rawget(_G, "DBCollectorSent")
   local r = type(sent) == "table" and sent[d.id]
-  if type(r) ~= "table" or not r.clear then return false end
+  if type(r) ~= "table" then return false end
+  if r.ah and (tonumber(r.e) == nil or tonumber(r.e) == d.epoch) then
+    local n = dropSentAuctions(r.ah)
+    if n > 0 then C.ahWiped = n end
+  end
+  if not r.clear then return false end
   if tonumber(r.e) ~= d.epoch or tonumber(r.s) ~= d.saved or not d.saved then return false end
   for _, k in ipairs(TABLES) do d[k] = {} end
   d.pend, d.rpend, d.relay = {}, {}, {}
@@ -1472,7 +1510,8 @@ H.PLAYER_LOGOUT = function()
 end
 H.PLAYER_LOGIN = function()
   local d = D()
-  if applyReceipt() then say("your last batch reached ForeverDB - cleared, recording only new data from here.") end
+  if applyReceipt() then say("your last batch reached ForeverDB - cleared, recording only new data from here.")
+  elseif C.ahWiped then say("your auction house scans reached ForeverDB - cleared them here to keep your saved data small.") end
   local v, b = GetBuildInfo and GetBuildInfo()
   d.build = tostring(v or "") .. "-" .. tostring(b or "")
   pruneRecent()

@@ -337,6 +337,19 @@ do
   local m = 0 for _, e in pairs(sold or {}) do m = m + 1 end
   check("ah: sold / won auctions from mail, once each, buyer / seller names not kept", m == 2
     and not (function() for _, e in pairs(sold) do if e.name == "Zed" or e.who then return true end end end)())
+  -- the sync tool's receipt wipes what reached the server (scans + sales up to that time), even without clearing
+  local h2 = DBCollectorData.ah["RP-PvP|Forever|6936|Neutral"]
+  local newest = 0 for t in pairs(h2.scans) do if t > newest then newest = t end end
+  local oldest = newest for t in pairs(h2.scans) do if t < oldest then oldest = t end end
+  DBCollectorSent = { [DBCollectorData.id] = { e = DBCollectorData.epoch, ah = oldest } }
+  C.ApplyReceipt()
+  local left = 0 for _ in pairs(h2.scans) do left = left + 1 end
+  check("ah: receipt wipes scans up to the time the server has, keeps newer ones", left == 1 and h2.scans[newest] ~= nil and C.ahWiped == 1)
+  DBCollectorSent = { [DBCollectorData.id] = { e = DBCollectorData.epoch, ah = time() + 10 } }
+  C.ApplyReceipt()
+  check("ah: everything uploaded = all scans and sales gone", DBCollectorData.ah["RP-PvP|Forever|6936|Neutral"] == nil
+    and next(DBCollectorData.ahsold) == nil and next(DBCollectorData.loot or {}) ~= false)
+  DBCollectorSent = nil
   AUCTION_DONE = true
 end
 

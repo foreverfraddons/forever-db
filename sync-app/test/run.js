@@ -25,6 +25,19 @@ const sent = fs.readFileSync(path.join(wow, "Interface", "AddOns", "ForeverDB_Co
 check("receipt written", /DBCollectorSync = \d+/.test(sent) && sent.includes('["abc123abc123"] = { e = 3, s = 1800000100, clear = true }'));
 col.writeSent(wow, [b], false);
 check("no receipt without clear-after-sending", !fs.readFileSync(path.join(wow, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8").includes("abc123"));
+// auction house: once uploaded, the collector may wipe scans up to the newest one - with or without clearing
+const ahb = Object.assign({}, b, { ahUpTo: 1800000050 });
+col.writeSent(wow, [ahb], false);
+const sentAh = fs.readFileSync(path.join(wow, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8");
+check("auction scans receipt without clear-after-sending", sentAh.includes('["abc123abc123"] = { e = 3, ah = 1800000050 }') && !sentAh.includes("clear"));
+col.writeSent(wow, [ahb], true);
+check("auction scans receipt with clear-after-sending", fs.readFileSync(path.join(wow, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8")
+  .includes('["abc123abc123"] = { e = 3, s = 1800000100, clear = true, ah = 1800000050 }'));
+{
+  const txt = 'DBCollectorData = {\n["id"] = "abc123abc123",\n["epoch"] = 3,\n["saved"] = 5,\n["ah"] = { ["RP-PvP||6936|Horde"] = { ["scans"] = { [1800000040] = { ["rows"] = "1:1:1:1:1" }, [1800000020] = { ["rows"] = "1:1:1:1:1" } } } },\n["ahsold"] = { ["RP-PvP||6936"] = { ["x"] = { ["t"] = 1700000000, ["at"] = 1800000045 } } },\n}\n';
+  const f = path.join(tmp, "ah.lua"); fs.writeFileSync(f, txt);
+  check("newest auction scan / sale found in a batch", col.readBatch(f, "acc").ahUpTo === 1800000045);
+}
 
 // updater: picks the newest sync-app release above the running version, only from this repo's downloads
 const up = require("../lib/updater");

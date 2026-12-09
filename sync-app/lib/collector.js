@@ -54,10 +54,19 @@ function readBatch(file, account) {
     for (const t of TABLES) carried += size(r && r[t]);
   }
   if (carried) { counts.relay = carried; entries += carried; }
+  // newest auction house scan / finished auction in this batch: once uploaded, the collector may wipe up to it
+  let ahUpTo = 0;
+  for (const h of Object.values(data.ah && typeof data.ah === "object" ? data.ah : {})) {
+    for (const t of Object.keys((h && h.scans) || {})) ahUpTo = Math.max(ahUpTo, Number(t) || 0);
+    for (const e of Object.values((h && h.days) || {})) ahUpTo = Math.max(ahUpTo, Number(e && e.t) || 0);
+  }
+  for (const lst of Object.values(data.ahsold && typeof data.ahsold === "object" ? data.ahsold : {})) {
+    for (const e of Object.values(lst || {})) ahUpTo = Math.max(ahUpTo, Number(e && (e.at || e.t)) || 0);
+  }
   return {
     account: crypto.createHash("sha256").update(account).digest("hex").slice(0, 12),
     id: data.id, epoch: Number(data.epoch) || 1, saved: Number(data.saved) || 0,
-    recording: data.on !== false, counts, entries, block, bytes: Buffer.byteLength(block),
+    recording: data.on !== false, counts, entries, block, bytes: Buffer.byteLength(block), ahUpTo,
   };
 }
 function readBatches(wowPath) {
@@ -68,12 +77,20 @@ function readBatches(wowPath) {
   return out;
 }
 
-// Sent.lua tells the collector that this PC uploads, and (with "clear after sending") which batches arrived
+// Sent.lua tells the collector that this PC uploads, which auction scans arrived, and (with "clear after sending") which batches
 function writeSent(wowPath, receipts, clear) {
   const dir = path.join(wowPath, "Interface", "AddOns", "ForeverDB_Collector");
   if (!fs.existsSync(dir)) return false;
   const lines = ["-- written by ForeverDB Sync", "DBCollectorSync = " + Math.floor(Date.now() / 1000), "DBCollectorSent = {"];
-  if (clear) for (const r of receipts) if (r.saved) lines.push(`  ["${r.id}"] = { e = ${r.epoch}, s = ${r.saved}, clear = true },`);
+  // clear = the whole batch may go ("clear after sending"); ah = auction scans up to this time reached the server
+  // (always - they only wait on the player's PC to be delivered)
+  for (const r of receipts) {
+    const parts = [];
+    if (clear && r.saved) parts.push(`e = ${r.epoch}`, `s = ${r.saved}`, "clear = true");
+    else if (r.ahUpTo) parts.push(`e = ${r.epoch}`);
+    if (r.ahUpTo) parts.push(`ah = ${r.ahUpTo}`);
+    if (parts.length) lines.push(`  ["${r.id}"] = { ${parts.join(", ")} },`);
+  }
   lines.push("}");
   fs.writeFileSync(path.join(dir, "Sent.lua"), lines.join("\r\n") + "\r\n", "ascii");
   return true;
