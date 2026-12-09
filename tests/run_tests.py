@@ -563,6 +563,9 @@ def main():
           and s.get("w") == [[16933, 16933, 16800, 16933, 16800, 16800, 16933, 16800]])
     check("terrain: zone grid for point lookups (sub-zone rolled up to its zone)", tj["agrid"]["0"]["z"]["5"] == "1*32,0*992")
     check("terrain: instances left out", "33" not in tj["agrid"])
+    check("terrain: steep ground and deep water grid (tgrid: half-chunk cells, 1 steep, 2 water)",
+          tj.get("tgrid", {}).get("0", {}).get("t", {}).get("0") == "1*2,0*2,2*2" and tj["tgrid"]["0"]["t"].get("1") == "1*2,0*2,2*2"
+          and abs(tj["tgrid"]["0"]["c"] - 16.667) < 0.01)
 
     # ---- VMaNGOS: final-patch rows only, several creatures per spawn point
     vdump = os.path.join(tmp, "vdump"); os.makedirs(vdump)

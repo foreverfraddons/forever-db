@@ -37,7 +37,7 @@ PASS = ["qx", "nfac", "dng", "ind",    # single-source detail tables: first sour
         # LegacyForever and Shortest Path Forever data (tools/import_extra.py)
         "legacy", "lcrit", "explore", "spf",
         # zone and sub-zone borders from the Forever client's terrain (tools/import_terrain.py)
-        "zbord", "abord", "agrid",
+        "zbord", "abord", "agrid", "tgrid",
         "qrw", "ptl", "qwk",
         "qgreet",                                                   # questgiver greetings (MaNGOS dumps)
         "nyi",

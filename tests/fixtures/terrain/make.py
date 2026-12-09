@@ -9,13 +9,30 @@ main = bytearray(4096*8); maid = bytearray(4096*32)
 for n, fid in ((0, 1001), (1, 1002)):          # tiles (row 0, col 0) and (row 0, col 1)
     struct.pack_into("<I", main, n*8, 1); struct.pack_into("<I", maid, n*32, fid)
 open("files/900.bin","wb").write(chunk("MVER", struct.pack("<I",18)) + chunk("MAIN", bytes(main)) + chunk("MAID", bytes(maid)))
+# tile 1001: chunk (0, 0) a steep ramp (10 yd up per 4.17 yd: ~67 degrees), chunk (2, 0) flat under 5 yd of water
+def mh2o():
+    head = bytearray(256 * 12)
+    inst = 256 * 12
+    struct.pack_into("<3I", head, 2 * 12, inst, 1, 0)                      # chunk index 2 (iy 0, ix 2): one layer
+    layer = struct.pack("<HHff4BII", 2, 0, 5.0, 5.0, 0, 0, 8, 8, 0, 0)       # (type, format, min, max, x, y, w, h, ...)
+    return chunk("MH2O", bytes(head) + layer)
 for fid, tx in ((1001, 0), (1002, 1)):
     out = chunk("MVER", struct.pack("<I",18))
+    if fid == 1001: out += mh2o()
     for iy in range(16):
         for ix in range(16):
             area = 2 if (tx == 0 and 4 <= ix < 8 and 4 <= iy < 8) else 1
             hdr = bytearray(0x80); struct.pack_into("<3I", hdr, 0, 0, ix, iy); struct.pack_into("<I", hdr, 0x34, area)
-            out += chunk("MCNK", bytes(hdr))
+            body = b""
+            if fid == 1001 and iy == 0 and ix in (0, 2):
+                h = []
+                for row in range(17):
+                    r = row // 2                                            # (9 outer, 8 inner rows interleaved)
+                    n = 9 if row % 2 == 0 else 8
+                    for _ in range(n):
+                        h.append((r * 10.0 + (5.0 if row % 2 else 0.0)) if ix == 0 else 0.0)
+                body = chunk("MCVT", struct.pack("<145f", *h))
+            out += chunk("MCNK", bytes(hdr) + body)
     open("files/%d.bin" % fid, "wb").write(out + b"\0"*200)
 def w(name, rows):
     with open("csv/%s.1.60.1.1.csv" % name, "w", newline="") as f:

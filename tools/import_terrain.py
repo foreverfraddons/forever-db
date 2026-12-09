@@ -12,6 +12,13 @@ each root ADT, builds the continent's 1024 x 1024 chunk grid of area IDs, and tu
   agrid[continent]       = {"o": 17066.67, "c": 33.333, "z": {row: "zoneID*count,zoneID*count,..."}}
                            which zone each chunk belongs to (rows from the top, runs from col 0; 0 = none):
                            world X = o - (row + 0.5) * c, Y = o - (col + 0.5) * c. A point-in-zone lookup.
+  tgrid[continent]       = {"o": 17066.67, "c": 16.667, "t": {row: "type*count,type*count,..."}}
+                           ground you can't simply walk over, on a half-chunk grid (2048 x 2048, rows / cols
+                           as agrid): 1 = steep (4+ of the cell's 16 sub-squares of 4.17 yd slope more than
+                           50 degrees, the game's walkable limit - cliffs, mountain sides, ravine walls), 2 = deep
+                           water (8+ sub-squares under more than 1.5 yd of liquid: you swim), 0 = the rest. Read
+                           from the same ADTs (MCVT heights, MH2O liquid); a route / path planner treats 1 as a
+                           wall and 2 as swimming. (EyeKneed's farming routes, 2026-12-09.)
 
 Zones are the top of AreaTable's ParentAreaID chain. Loops are traced round the chunks' edges (the
 inside on the left) and simplified (Douglas-Peucker, SIMPLIFY chunks); loops of fewer than SMALL chunks
@@ -23,13 +30,49 @@ of <fileID>.bin, for the tests). Needs the client's AreaTable, UiMap, UiMapAssig
 
   python tools/import_terrain.py <csv folder> <cache dir> <out.json> [--files DIR] [--build B] [--maps 0,1]
 """
-import argparse, csv, glob, json, os, re, struct, sys, time, urllib.request
+import argparse, csv, glob, json, math, os, re, struct, sys, time, urllib.request
 
 O = 32 * 1600 / 3          # yards from a continent's corner to its middle
 CHUNK = 1600 / 3 / 16      # a map chunk's side, yards
 N = 1024                   # chunks along a continent
 SIMPLIFY = 0.75            # chunks an outline may stray from the chunks' edges
 SMALL = 3                  # chunks a loop must enclose to be kept
+TN = 2048                  # half-chunk cells along a continent (tgrid)
+TC = CHUNK / 2             # a tgrid cell's side, yards
+STEEP = math.tan(math.radians(50))   # rise over run past which the game won't let you walk up
+STEEP_MIN, WATER_MIN, SWIM = 4, 8, 1.5
+
+
+def _slope(h, r, q, u):
+    """mean slope of a chunk's sub-square (r, q): its 4 triangles round the middle vertex"""
+    h00, h01 = h[r * 17 + q], h[r * 17 + q + 1]
+    h10, h11 = h[(r + 1) * 17 + q], h[(r + 1) * 17 + q + 1]
+    hm = h[r * 17 + 9 + q]
+    def g(ax, ay, az, bx, by, bz):
+        ux, uy, uz = ax - u / 2, ay - u / 2, az - hm
+        vx, vy, vz = bx - u / 2, by - u / 2, bz - hm
+        nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+        return 99.0 if abs(nz) < 1e-6 else math.sqrt(nx * nx + ny * ny) / abs(nz)
+    return (g(0, 0, h00, 0, u, h01) + g(0, u, h01, u, u, h11) + g(u, u, h11, u, 0, h10) + g(u, 0, h10, 0, 0, h00)) / 4, hm
+
+
+def _liquid(data):
+    """MH2O of a root ADT -> {chunk index: highest liquid level}"""
+    out = {}
+    for tag, d in chunks(data):
+        if tag != "MH2O" or len(d) < 256 * 12:
+            continue
+        for c in range(256):
+            off, layers, _ = struct.unpack_from("<3I", d, c * 12)
+            top = None
+            for l in range(layers if off else 0):
+                o = off + l * 24
+                if o + 12 <= len(d):
+                    hi = struct.unpack_from("<f", d, o + 8)[0]
+                    top = hi if top is None else max(top, hi)
+            if top is not None:
+                out[c] = top
+    return out
 
 
 def table(folder, name):
@@ -98,6 +141,7 @@ def grid(files, wdt_fid, keep=None):
     if keep and os.path.exists(keep):
         with open(keep) as fi:
             k = json.load(fi)
+    if keep and os.path.exists(keep) and "t" in k:          # (a grid kept before tgrid existed is read again)
         g = [[0] * N for _ in range(N)]
         for r, line in k["g"].items():
             c = 0
@@ -107,7 +151,7 @@ def grid(files, wdt_fid, keep=None):
                 if v:
                     g[int(r)][c:c + n] = [v] * n
                 c += n
-        return g, k["tiles"]
+        return g, k["tiles"], k["t"]
     wdt = files.get(wdt_fid)
     if not wdt:
         return None
@@ -115,6 +159,8 @@ def grid(files, wdt_fid, keep=None):
     if "MAIN" not in w or "MAID" not in w:
         return None
     g = [[0] * N for _ in range(N)]
+    steep, wet = {}, {}                                     # (row, col) of a tgrid cell -> sub-squares
+    u = CHUNK / 8
     tiles = missing = 0
     for n in range(4096):
         if not struct.unpack_from("<I", w["MAIN"], n * 8)[0] & 1:
@@ -125,13 +171,53 @@ def grid(files, wdt_fid, keep=None):
             continue
         tiles += 1
         ty, tx = divmod(n, 64)
+        liquid = _liquid(data)
+        k = 0
         for tag, d in chunks(data):
             if tag != "MCNK" or len(d) < 0x38:
                 continue
             ix, iy = struct.unpack_from("<2I", d, 4)
             if ix < 16 and iy < 16:
                 g[ty * 16 + iy][tx * 16 + ix] = struct.unpack_from("<I", d, 0x34)[0]
+                # (steep ground and deep water: the chunk's heights, MCVT after the 128-byte header)
+                if len(d) >= 0x74:
+                    pz = struct.unpack_from("<f", d, 0x70)[0]
+                    h = None
+                    for t2, b2 in chunks(d[128:]):
+                        if t2 == "MCVT" and len(b2) >= 580:
+                            h = struct.unpack_from("<145f", b2, 0)
+                    if h:
+                        top = liquid.get(iy * 16 + ix)
+                        for r in range(8):
+                            for q in range(8):
+                                sl, hm = _slope(h, r, q, u)
+                                cell = ((ty * 16 + iy) * 2 + r // 4, (tx * 16 + ix) * 2 + q // 4)
+                                if sl > STEEP:
+                                    steep[cell] = steep.get(cell, 0) + 1
+                                if top is not None and top - (pz + hm) > SWIM:
+                                    wet[cell] = wet.get(cell, 0) + 1
+            k += 1
         files.forget()
+    t = {}
+    for cell, v in wet.items():
+        if v >= WATER_MIN: t[cell] = 2
+    for cell, v in steep.items():
+        if v >= STEEP_MIN: t[cell] = 1
+    trows = {}
+    for (r, c), v in t.items():
+        trows.setdefault(r, {})[c] = v
+    tline = {}
+    for r, cols in trows.items():
+        runs, cur, cnt = [], 0, 0
+        for c in range(max(cols) + 1):
+            v = cols.get(c, 0)
+            if v == cur:
+                cnt += 1
+            else:
+                if cnt: runs.append("%d*%d" % (cur, cnt))
+                cur, cnt = v, 1
+        if cnt: runs.append("%d*%d" % (cur, cnt))
+        tline[r] = ",".join(runs)
     if missing:
         print("terrain: %d tiles not read (the grid isn't kept: the next build tries again)" % missing, flush=True)
     if keep and not missing:
@@ -148,8 +234,8 @@ def grid(files, wdt_fid, keep=None):
                 runs.append("%d*%d" % (cur, cnt))
                 rows[r] = ",".join(runs)
         with open(keep, "w") as fo:
-            json.dump({"tiles": tiles, "g": rows}, fo, separators=(",", ":"))
-    return g, tiles
+            json.dump({"tiles": tiles, "g": rows, "t": tline}, fo, separators=(",", ":"))
+    return g, tiles, tline
 
 
 def loops(cells):
@@ -310,7 +396,7 @@ def main():
 
     want = {int(x) for x in a.maps.split(",")} if a.maps else None
     files = Files(a.cache, build, a.files)
-    out = {"zbord": {}, "abord": {}, "agrid": {}, "terrainBuild": build}
+    out = {"zbord": {}, "abord": {}, "agrid": {}, "tgrid": {}, "terrainBuild": build}
     for mrow in sorted(maps, key=lambda r: int(r["ID"])):
         mid = int(mrow["ID"])
         if want is not None and mid not in want:
@@ -323,7 +409,7 @@ def main():
                    None if a.files else os.path.join(a.cache, "grid-%d-%s.json" % (mid, build)))
         if not got:
             continue
-        g, tiles = got
+        g, tiles, tline = got
         by_area, by_zone = {}, {}
         runs = {}
         for r in range(N):
@@ -347,6 +433,8 @@ def main():
         if not by_zone:
             continue
         out["agrid"][mid] = {"o": round(O, 2), "c": round(CHUNK, 3), "z": runs}
+        if tline:
+            out["tgrid"][mid] = {"o": round(O, 2), "c": round(TC, 3), "t": {int(r): v for r, v in tline.items()}}
         for z, cells in by_zone.items():
             asg = (ui_of.get((z, mid)) or (None, None))[1]
             w, m = outline(cells, asg)
@@ -361,8 +449,8 @@ def main():
             if w:
                 out["abord"][aid] = {"c": mid, "z": z, "ui": int(asg["UiMapID"]) if asg else 0, "n": len(cells), "w": w, "m": m}
         print("terrain: map %d (%s): %d tiles, %d zones, %d areas" % (mid, mrow.get("MapName_lang") or "", tiles, len(by_zone), len(by_area)), flush=True)
-    print("terrain: %d zone borders, %d sub-zone borders, %d continents, %d files fetched (build %s)" % (
-        len(out["zbord"]), len(out["abord"]), len(out["agrid"]), files.fetched, build))
+    print("terrain: %d zone borders, %d sub-zone borders, %d continents (%d with steep / water grids), %d files fetched (build %s)" % (
+        len(out["zbord"]), len(out["abord"]), len(out["agrid"]), len(out["tgrid"]), files.fetched, build))
     with open(a.out, "w", encoding="utf-8") as fo:
         json.dump(out, fo, separators=(",", ":"))
 
