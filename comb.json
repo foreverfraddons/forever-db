@@ -389,6 +389,55 @@
    "name 'Velarok Windblade', the database says 'Kalaran Windblade'"
   ],
   [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1809",
+   "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c251169",
+   "impossible respawn {'lo': 331, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c6511",
+   "impossible respawn {'lo': 60, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c6512",
+   "impossible respawn {'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c7047",
+   "impossible respawn {'lo': 439, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c9464",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "o30854",
+   "impossible respawn {'lo': 43, 'n': 0, 's': 0}"
+  ],
+  [
    "held",
    "ua33bbe570418xqmtcxw",
    "item",
@@ -587,7 +636,7 @@
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 4,
-   "ok": 168,
+   "ok": 171,
    "removed": 0
   },
   "u6f984c61879dx6f4kza": {
@@ -597,8 +646,8 @@
   },
   "u93a104862ccexlvurli": {
    "held": 0,
-   "ok": 75,
-   "removed": 0
+   "ok": 80,
+   "removed": 7
   },
   "ua33bbe570418xqmtcxw": {
    "held": 8,
@@ -607,7 +656,7 @@
   },
   "udee98454002dxa6ptna": {
    "held": 17,
-   "ok": 553,
+   "ok": 555,
    "removed": 0
   }
  }
