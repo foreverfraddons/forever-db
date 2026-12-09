@@ -84,6 +84,13 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "10168",
+   "name 'Templar Crown of the Bear', the database says 'Templar Crown'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "10210",
    "name 'Elegant Mantle of Spirit', the database says 'Elegant Mantle'"
   ],
@@ -163,6 +170,13 @@
    "item",
    "15693",
    "name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "npc",
+   "1756",
+   "name \"Onyxia's Elite Guard\", the database says 'Stormwind Royal Guard'"
   ],
   [
    "held",
@@ -485,13 +499,13 @@
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 12,
-   "ok": 385,
+   "held": 14,
+   "ok": 544,
    "removed": 0
   },
   "u673856c8f840xup6euf": {
    "held": 3,
-   "ok": 226,
+   "ok": 228,
    "removed": 0
   },
   "u6dc422ef42baxwfb8tw": {

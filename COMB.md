@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-09 02:00 UTC against the published database (data 9aeadc27cbd5e4c8). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-09 03:19 UTC against the published database (data f7c4e8da29c3ff25). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 2643 |
-| held (waiting for 2 players) | 67 |
+| kept | 2804 |
+| held (waiting for 2 players) | 69 |
 | removed (junk / fake) | 0 |
 | recordings checked | 9 |
 
@@ -15,8 +15,8 @@ Checked 2026-12-09 02:00 UTC against the published database (data 9aeadc27cbd5e4
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 20 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 443 | 11 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 385 | 12 | 0 |  |
-| u673856c8f840xup6euf | 226 | 3 | 0 |  |
+| u4f815cc1a4b6xhjt8yf | 544 | 14 | 0 |  |
+| u673856c8f840xup6euf | 228 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 168 | 4 | 0 |  |
 | u6f984c61879dx6f4kza | 386 | 12 | 0 |  |
 | u93a104862ccexlvurli | 75 | 0 | 0 |  |
@@ -26,7 +26,7 @@ Checked 2026-12-09 02:00 UTC against the published database (data 9aeadc27cbd5e4
 ## Removed (0)
 
 
-## Held (67)
+## Held (69)
 
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12x45yfhg` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
@@ -39,6 +39,7 @@ Checked 2026-12-09 02:00 UTC against the published database (data 9aeadc27cbd5e4
 - `u291dfdc68f12x45yfhg` item 15276 - name 'Magus Long Staff of the Sorcerer', the database says 'Magus Long Staff'
 - `u291dfdc68f12x45yfhg` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
 - `u291dfdc68f12x45yfhg` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
+- `u4f815cc1a4b6xhjt8yf` item 10168 - name 'Templar Crown of the Bear', the database says 'Templar Crown'
 - `u4f815cc1a4b6xhjt8yf` item 10210 - name 'Elegant Mantle of Spirit', the database says 'Elegant Mantle'
 - `u4f815cc1a4b6xhjt8yf` item 10225 - name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'
 - `u4f815cc1a4b6xhjt8yf` item 10234 - name 'Engraved Boots of Magic', the database says 'Engraved Boots'
@@ -51,6 +52,7 @@ Checked 2026-12-09 02:00 UTC against the published database (data 9aeadc27cbd5e4
 - `u4f815cc1a4b6xhjt8yf` item 15431 - name 'Peerless Leggings of Strength', the database says 'Peerless Leggings'
 - `u4f815cc1a4b6xhjt8yf` item 15432 - name 'Peerless Shoulders of the Monkey', the database says 'Peerless Shoulders'
 - `u4f815cc1a4b6xhjt8yf` item 15693 - name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'
+- `u4f815cc1a4b6xhjt8yf` npc 1756 - name "Onyxia's Elite Guard", the database says 'Stormwind Royal Guard'
 - `u673856c8f840xup6euf` item 10788 - name "Atal'ai Girdle of the Tiger", the database says "Atal'ai Girdle"
 - `u673856c8f840xup6euf` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
