@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 11,
- "combed": 11,
+ "checked": 12,
+ "combed": 12,
  "log": [
   [
    "held",
@@ -599,6 +599,13 @@
    "not a DBCollector table"
   ],
   [
+   "removed",
+   "u6dc422ef42baxwfb8tw",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
    "held",
    "u6f984c61879dx6f4kza",
    "item",
@@ -695,6 +702,13 @@
    "item",
    "8196",
    "name 'Ebon Scimitar of the Bandit', the database says 'Ebon Scimitar'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
+   "9748",
+   "name 'Simple Robe of Nature Protection', the database says 'Simple Robe'"
   ],
   [
    "held",
@@ -1091,17 +1105,17 @@
   },
   "u673856c8f840xup6euf": {
    "held": 8,
-   "ok": 555,
+   "ok": 556,
    "removed": 9
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 5,
-   "ok": 242,
-   "removed": 1
+   "ok": 254,
+   "removed": 2
   },
   "u6f984c61879dx6f4kza": {
-   "held": 19,
-   "ok": 502,
+   "held": 20,
+   "ok": 591,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
@@ -1111,7 +1125,7 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 10,
-   "ok": 521,
+   "ok": 553,
    "removed": 0
   },
   "udee98454002dxa6ptna": {

@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 16:20 UTC against the published database (data 2b73c6791d4d8a05). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 18:09 UTC against the published database (data 3f0e7247dd2f4182). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 4822 |
-| held (waiting for 2 players) | 124 |
-| removed (junk / fake) | 28 |
-| recordings checked | 11 |
+| kept | 4956 |
+| held (waiting for 2 players) | 125 |
+| removed (junk / fake) | 29 |
+| recordings checked | 12 |
 
 ## Senders
 
@@ -17,14 +17,14 @@ Checked 2026-12-10 16:20 UTC against the published database (data 2b73c6791d4d8a
 | u291dfdc68f12x45yfhg | 522 | 22 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 672 | 22 | 0 |  |
 | u526e7d695fadxkzlo9t | 659 | 12 | 6 |  |
-| u673856c8f840xup6euf | 555 | 8 | 9 |  |
-| u6dc422ef42baxwfb8tw | 242 | 5 | 1 |  |
-| u6f984c61879dx6f4kza | 502 | 19 | 0 |  |
+| u673856c8f840xup6euf | 556 | 8 | 9 |  |
+| u6dc422ef42baxwfb8tw | 254 | 5 | 2 |  |
+| u6f984c61879dx6f4kza | 591 | 20 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
-| ua33bbe570418xqmtcxw | 521 | 10 | 0 |  |
+| ua33bbe570418xqmtcxw | 553 | 10 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
 
-## Removed (28)
+## Removed (29)
 
 - `u526e7d695fadxkzlo9t` resp c424 - impossible respawn {'lo': 27, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c504 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -42,6 +42,7 @@ Checked 2026-12-10 16:20 UTC against the published database (data 2b73c6791d4d8a
 - `u673856c8f840xup6euf` resp c6011 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c7092 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
+- `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u93a104862ccexlvurli` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
@@ -55,7 +56,7 @@ Checked 2026-12-10 16:20 UTC against the published database (data 2b73c6791d4d8a
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (124)
+## Held (125)
 
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
@@ -140,6 +141,7 @@ Checked 2026-12-10 16:20 UTC against the published database (data 2b73c6791d4d8a
 - `u6f984c61879dx6f4kza` item 4562 - name 'Severing Axe of the Eagle', the database says 'Severing Axe'
 - `u6f984c61879dx6f4kza` item 7535 - name 'Cabalist Belt of the Falcon', the database says 'Cabalist Belt of the Champion'
 - `u6f984c61879dx6f4kza` item 8196 - name 'Ebon Scimitar of the Bandit', the database says 'Ebon Scimitar'
+- `u6f984c61879dx6f4kza` item 9748 - name 'Simple Robe of Nature Protection', the database says 'Simple Robe'
 - `u6f984c61879dx6f4kza` npc 11016 - name "Arko'narin", the database says "Captured Arko'narin"
 - `u6f984c61879dx6f4kza` npc 12239 - name 'Spirit of Gelk', the database says 'Gelk'
 - `u6f984c61879dx6f4kza` npc 12240 - name 'Spirit of Kolk', the database says 'Kolk'
