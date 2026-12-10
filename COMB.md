@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 18:09 UTC against the published database (data 3f0e7247dd2f4182). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 19:37 UTC against the published database (data 451349d38357fcf9). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 4956 |
-| held (waiting for 2 players) | 125 |
+| kept | 5069 |
+| held (waiting for 2 players) | 126 |
 | removed (junk / fake) | 29 |
 | recordings checked | 12 |
 
@@ -14,14 +14,14 @@ Checked 2026-12-10 18:09 UTC against the published database (data 3f0e7247dd2f41
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
-| u291dfdc68f12x45yfhg | 522 | 22 | 0 |  |
+| u291dfdc68f12x45yfhg | 551 | 23 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 672 | 22 | 0 |  |
 | u526e7d695fadxkzlo9t | 659 | 12 | 6 |  |
 | u673856c8f840xup6euf | 556 | 8 | 9 |  |
 | u6dc422ef42baxwfb8tw | 254 | 5 | 2 |  |
 | u6f984c61879dx6f4kza | 591 | 20 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
-| ua33bbe570418xqmtcxw | 553 | 10 | 0 |  |
+| ua33bbe570418xqmtcxw | 637 | 10 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
 
 ## Removed (29)
@@ -56,8 +56,9 @@ Checked 2026-12-10 18:09 UTC against the published database (data 3f0e7247dd2f41
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (125)
+## Held (126)
 
+- `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12x45yfhg` item 10142 - name "High Councillor's Mantle of Spirit", the database says "High Councillor's Mantle"

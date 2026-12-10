@@ -7,6 +7,13 @@
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
+   "10124",
+   "name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
    "10136",
    "name \"High Councillor's Bracers of the Owl\", the database says \"High Councillor's Bracers\""
   ],
@@ -1089,8 +1096,8 @@
    "removed": 0
   },
   "u291dfdc68f12x45yfhg": {
-   "held": 22,
-   "ok": 522,
+   "held": 23,
+   "ok": 551,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
@@ -1125,7 +1132,7 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 10,
-   "ok": 553,
+   "ok": 637,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
