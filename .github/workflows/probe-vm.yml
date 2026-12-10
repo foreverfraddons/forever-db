@@ -1,0 +1,16 @@
+name: probe-vm
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir v && gh release download db_latest -R vmangos/core -D v -p '*.zip'
+          rm -f v/*sqlite*.zip; cd v; unzip -q *.zip; ls -laR | head -20
+          f=$(find . -name '*.sql' | xargs ls -S | head -3); echo "$f"
+          cat $f > all.sql
+          for t in creature_spells creature_ai_events creature_ai_scripts; do sed -n "/^CREATE TABLE \`$t\`/,/^) ENGINE/p" all.sql; grep -o "^INSERT INTO \`$t\` VALUES ([^)]*)" all.sql | head -2; done
+          sed -n '/^CREATE TABLE `creature_template`/,/^) ENGINE/p' all.sql | grep -i "spell\|ai_name\|script\|patch"
+          grep -o "INSERT INTO \`creature_ai_scripts\` VALUES ([^)]*)" all.sql | head -3
+          grep -c "INSERT INTO \`creature_spells\`" all.sql || true
