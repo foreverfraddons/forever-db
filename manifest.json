@@ -19,7 +19,7 @@
   "ctun": 104,
   "ctype": 400,
   "deskill": 13,
-  "dis": 0,
+  "dis": 1,
   "dloot": 37,
   "dng": 237,
   "drop": 11110,
@@ -103,7 +103,7 @@
   "rfaci": 75,
   "rprice": 1504,
   "sbuild": 1,
-  "seen": 3402,
+  "seen": 3409,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -117,7 +117,7 @@
   "sobj": 435,
   "spell": 32532,
   "spf": 34,
-  "spm": 6210,
+  "spm": 6217,
   "spw": 15878,
   "spwz": 15114,
   "spz": 16540,
@@ -155,7 +155,7 @@
   "submissions": 120
  },
  "fixes": 8,
- "hash": "e1f21ad7fb2eedff",
+ "hash": "7b3b36c31b78ad81",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -181,7 +181,7 @@
   {
    "licence": "GPL-3.0",
    "name": "cmangos",
-   "ref": "3ce6ea2",
+   "ref": "91ae852",
    "repo": "cmangos/classic-db",
    "title": "cMaNGOS classic-db"
   },
@@ -204,7 +204,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "ec8da4e",
+   "ref": "80b7572",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
