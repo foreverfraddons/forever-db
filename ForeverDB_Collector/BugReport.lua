@@ -113,7 +113,7 @@ local addonLoaded = api("C_AddOns", "IsAddOnLoaded")
 local KNOWN = {
   CommandCenter = true, Questicus = true, EyeKneed = true, EverArrow = true, HealAssist = true, Radialz = true,
   CCPlates = true, CCButtonBox = true, CCPhotographer = true, CCReminders = true, CCMessenger = true, StinkyFart = true,
-  CrawlerCompendium = true, LexiconChat = true, ForeverDB = true, ForeverDB_Collector = true, ForeverDB_Nav = true,
+  CrawlerCompendium = true, LexiconChat = true, CCBOAB = true, ForeverDB = true, ForeverDB_Collector = true, ForeverDB_Nav = true,
 }
 local function meta(name, field)
   if not addonMeta then return nil end
@@ -131,7 +131,7 @@ local function addonList()
       local author, site = meta(name, "Author") or "", meta(name, "X-Website") or ""
       local mine = KNOWN[name] or author:find("Fatedfr") or site:find("foreverfraddons") or meta(name, "X-CommandCenter-Module")
       -- language packs and data parts go under their main addon
-      local part = name:match("^Questicus_") or name:match("^ForeverDB_Full$") or name:match("^ForeverDB_Locales$")
+      local part = name:match("^Questicus_") or name:match("^LexiconChat_") or name:match("^ForeverDB_Full$") or name:match("^ForeverDB_Locales$")
       if isLoaded or mine then
         all[#all + 1] = name .. (ver and (" " .. ver) or "") .. (isLoaded and "" or " (off)") .. (mine and " *" or "")
       end
