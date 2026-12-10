@@ -27,7 +27,9 @@ function go(page) {
   if (page === "chat") $("#chatLog").scrollTop = 1e9;
   if (page === "dev") openDev();
 }
-// ------------------------------------------------------------------ dev portal: Ctrl+Alt+Shift+D, nowhere else
+// ------------------------------------------------------------------ dev portal
+// Opened with Ctrl+Alt+Shift+D. Once this PC is unlocked, a "Dev portal" tab shows in the sidebar too.
+// While the page is open it refreshes itself every 30 seconds.
 let lastPage = "dashboard";
 document.addEventListener("keydown", (e) => {
   if (e.ctrlKey && e.altKey && e.shiftKey && (e.code === "KeyD" || String(e.key).toLowerCase() === "d")) {
@@ -36,18 +38,25 @@ document.addEventListener("keydown", (e) => {
     if (onDev) go(lastPage); else { lastPage = ($$(".page").find((p) => !p.hidden) || { id: "page-dashboard" }).id.slice(5); go("dev"); }
   }
 });
-let devRepos = [], devInfo = null;
-const devCommits = {};            // repo -> { branch, list, pick }
+let devRepos = [], devInfo = null, devLoading = false;
+const devCommits = {};            // repo -> { branch, list, error }
+const devOpenLists = new Set();   // repos whose "choose a specific update" list is open
+const devNotes = {};              // repo -> { text, kind } shown on the card after an action
+const devConfirm = {};            // repo -> time "Back to release" was clicked once
+const devPageOpen = () => !$("#page-dev").hidden;
+function devTab(on) { $("#navDev").hidden = !on; }
 async function openDev() {
   $("#devMsg").textContent = ""; $("#devMsg").className = "muted";
   devInfo = await window.api.devMe();
+  devTab(!!devInfo.dev);
   showDev();
   if (devInfo.dev) loadDevRepos();
 }
 function showDev() {
   const open = !!(devInfo && devInfo.dev);
   $("#devLock").hidden = open; $("#devOpen").hidden = !open;
-  if (open) { $("#devWho").textContent = devInfo.dev; $("#devApp").textContent = "ForeverDB Sync " + (devInfo.appVersion || ""); } else setTimeout(() => $("#devName").focus(), 50);
+  if (open) { $("#devWho").textContent = devInfo.dev; $("#devApp").textContent = "ForeverDB Sync " + (devInfo.appVersion || ""); }
+  else setTimeout(() => $("#devName").focus(), 50);
 }
 $("#devForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -55,105 +64,176 @@ $("#devForm").addEventListener("submit", async (e) => {
   const r = await window.api.devLogin($("#devName").value, $("#devPass").value);
   $("#devGo").disabled = false; $("#devPass").value = "";
   if (!r.ok) { $("#devMsg").className = "bad"; $("#devMsg").textContent = r.error; return; }
-  devInfo = r; showDev(); loadDevRepos();
+  devInfo = r; devTab(true); showDev(); loadDevRepos();
 });
-$("#devRefresh").addEventListener("click", () => { for (const k of Object.keys(devCommits)) delete devCommits[k]; loadDevRepos(); });
-async function loadDevRepos() {
-  $("#devStatus").textContent = "Loading ...";
-  const r = await window.api.devRepos();
-  devInfo = r;
-  if (!r.dev) { showDev(); return; }
-  if (!r.ok) { $("#devStatus").textContent = r.error; return; }
-  devRepos = r.repos; $("#devStatus").textContent = "";
-  for (const repo of devRepos) {
-    const inst = r.installed[repo.repo];
-    const branch = (r.follow[repo.repo]) || (inst && inst.branch) || repo.branch;
-    if (!devCommits[repo.repo] || devCommits[repo.repo].branch !== branch) devCommits[repo.repo] = { branch, list: null };
-  }
-  renderDev();
-  for (const repo of devRepos) if (!repo.error) loadCommits(repo.repo);
+$("#devRefresh").addEventListener("click", () => { for (const k of Object.keys(devCommits)) devCommits[k].list = null; loadDevRepos(); });
+async function loadDevRepos(quiet) {
+  if (devLoading) return;
+  devLoading = true;
+  if (!quiet) $("#devStatus").textContent = "Loading ...";
+  try {
+    const r = await window.api.devRepos();
+    devInfo = r;
+    if (!r.dev) { devTab(false); showDev(); return; }
+    if (!r.ok) { $("#devStatus").textContent = "Couldn't reach the server - trying again shortly."; return; }
+    devRepos = r.repos;
+    for (const repo of devRepos) {
+      const inst = r.installed[repo.repo];
+      const branch = (devCommits[repo.repo] && devCommits[repo.repo].branch) || r.follow[repo.repo] || (inst && inst.branch) || repo.branch;
+      if (!devCommits[repo.repo]) devCommits[repo.repo] = { branch, list: null };
+    }
+    await Promise.all(devRepos.filter((x) => !x.error).map((x) => loadCommits(x.repo, true)));
+    $("#devStatus").textContent = "Updated " + clock(Date.now());
+    renderDev();
+  } finally { devLoading = false; }
 }
-async function loadCommits(repo) {
+async function loadCommits(repo, noRender) {
   const c = devCommits[repo];
   const r = await window.api.devCommits(repo, c.branch);
-  c.list = r.ok ? r.commits : []; c.error = r.ok ? "" : r.error;
-  if (!c.pick && c.list.length) c.pick = c.list[0].sha;
-  renderDev();
+  if (r.ok) { c.list = r.commits; c.error = ""; } else if (!c.list) c.error = r.error;
+  if (!noRender) renderDev();
 }
+// every 30 seconds while the page is open: new updates, what's installed, sign-in still valid
+setInterval(() => { if (devPageOpen() && devInfo && devInfo.dev) loadDevRepos(true); }, 30000);
+// at start: show the tab if this PC was unlocked before
+window.api.devMe().then((d) => { devInfo = d; devTab(!!d.dev); }).catch(() => {});
+
 const short = (sha) => String(sha || "").slice(0, 7);
 const when = (iso) => (iso ? ago(Date.parse(iso)) : "");
+const upd = (n) => (n ? "Update #" + n : "this update");
 function renderDev() {
-  const box = $("#devRepos"); box.replaceChildren();
-  const installed = (devInfo && devInfo.installed) || {}, follow = (devInfo && devInfo.follow) || {};
+  if (!devPageOpen() || !devInfo || !devInfo.dev) return;
+  const box = $("#devRepos");
+  const scroll = $("#page-dev").scrollTop;
+  box.replaceChildren();
+  const installed = devInfo.installed || {}, follow = devInfo.follow || {};
   const busy = state && state.dev && state.dev.busy;
   for (const repo of devRepos) {
     const card = el("div", "card repo");
-    const head = el("div", "card-head"); const h = el("h2", "", repo.name); head.append(h);
-    head.append(el("span", "muted", repo.repo + (repo.private ? " · private" : "")));
-    card.append(head);
-    if (repo.error) { card.append(el("div", "muted", repo.error)); box.append(card); continue; }
-    const inst = installed[repo.repo];
-    const st = el("div", "state " + (inst ? "test" : "rel"));
-    st.append(el("i", "light"));
-    const sd = el("div");
-    const relName = repo.repo.split("/")[1], relVer = (devInfo.release || {})[relName] || (devInfo.release || {})[repo.name.replace(/\s+/g, "")];
-    if (inst) {
-      const tag = el("span", "upd", inst.number ? "Update #" + inst.number : "Test build"); sd.append(tag);
-      sd.append(el("b", "", " " + (inst.branch || "commit") + " "), el("code", "", short(inst.sha)), document.createTextNode(" " + (inst.message || "")));
-      const latest = c0(repo.repo);
-      const behind = latest && latest.number && inst.number && latest.number > inst.number ? " · " + (latest.number - inst.number) + " newer on " + (c0b(repo.repo)) + " (latest #" + latest.number + ")" : latest && latest.sha === inst.sha ? " · latest" : "";
-      sd.append(el("div", "muted", (inst.version ? "version " + inst.version + " · " : "") + "installed " + ago(inst.at) + behind + (follow[repo.repo] ? " · follows " + follow[repo.repo] + " - new commits install by themselves" : "")));
-    } else sd.append(el("b", "", "Release version" + (relVer ? " " + relVer : "")), el("div", "muted", "whatever CurseForge installed - nothing from the repository"));
-    st.append(sd);
-    if (inst) { const back = el("button", "btn", "Back to release"); back.disabled = !!busy; back.addEventListener("click", () => devRestore(repo.repo)); st.append(back); }
-    card.append(st);
+    const head = el("div", "repo-head");
+    head.append(el("h2", "", repo.name));
+    if (repo.error) {
+      head.append(el("span", "chip bad", "Can't reach it right now"));
+      card.append(head, el("p", "muted", "GitHub didn't answer for " + repo.repo + ". The page tries again by itself."));
+      box.append(card); continue;
+    }
     const c = devCommits[repo.repo] || { branch: repo.branch };
-    const ctl = el("div", "row-ctl");
-    const sel = el("select", "in"); sel.setAttribute("aria-label", "Branch");
-    for (const b of repo.branches || []) { const o = el("option", "", b.name); o.value = b.name; if (b.name === c.branch) o.selected = true; sel.append(o); }
-    sel.addEventListener("change", () => { devCommits[repo.repo] = { branch: sel.value, list: null }; renderDev(); loadCommits(repo.repo); });
-    const go1 = el("button", "btn primary", "Install selected commit");
-    go1.disabled = !!busy || !c.pick;
-    go1.addEventListener("click", () => {
-      const pick = (c.list || []).find((x) => x.sha === c.pick);
-      if (pick) devInstall(repo.repo, c.branch, pick.sha, pick.message, pick.number);
-    });
+    const inst = installed[repo.repo];
+    const newest = c.list && c.list[0];
+    const relName = repo.repo.split("/")[1];
+    const relVer = (devInfo.release || {})[relName] || (devInfo.release || {})[repo.name.replace(/\s+/g, "")];
+    const onNewest = inst && newest && inst.sha === newest.sha;
+    const newer = inst && newest && inst.number && newest.number ? Math.max(0, newest.number - inst.number) : 0;
+    const working = busy === repo.repo;
+
+    // status chip
+    let chip;
+    if (working) chip = el("span", "chip busy", "Installing ...");
+    else if (!inst) chip = el("span", "chip rel", "Release version");
+    else if (onNewest) chip = el("span", "chip good", "Up to date");
+    else chip = el("span", "chip warn", newer ? newer + " new update" + (newer === 1 ? "" : "s") : "New update ready");
+    head.append(chip);
+    card.append(head);
+
+    // what you have, in plain words
+    const now = el("div", "now-on");
+    if (inst) {
+      now.append(el("div", "big", "You're testing " + upd(inst.number)));
+      now.append(el("div", "what", inst.message || ""));
+      now.append(el("div", "muted", "Installed " + ago(inst.at) + (inst.version ? " · addon version " + inst.version : "") + (c.branch !== repo.branch ? " · from " + c.branch : "")));
+    } else {
+      now.append(el("div", "big", "You're on the release version" + (relVer ? " " + relVer : "")));
+      now.append(el("div", "muted", "The one from CurseForge. Get a test update below to try the newest fixes."));
+    }
+    card.append(now);
+
+    // the one thing most testers want
+    const actions = el("div", "actions");
+    if (newest && !onNewest) {
+      const b = el("button", "btn primary big", "Get the newest test update" + (newest.number ? " (#" + newest.number + ")" : ""));
+      b.disabled = !!busy;
+      b.addEventListener("click", () => devInstall(repo.repo, c.branch, newest.sha, newest.message, newest.number));
+      actions.append(b);
+      if (newest.message) actions.append(el("span", "muted next", "What's in it: " + newest.message));
+    } else if (newest && onNewest) {
+      actions.append(el("span", "muted", "You have the newest test update. New ones show up here by themselves."));
+    } else if (!c.list) actions.append(el("span", "muted", "Looking for test updates ..."));
+    else if (c.error) actions.append(el("span", "muted", "Couldn't load the updates - trying again shortly."));
+    card.append(actions);
+
+    // automatic + back to release
+    const opts = el("div", "opts");
     const fl = el("label", "follow"); const cb = el("input"); cb.type = "checkbox"; cb.className = "sw-in";
     cb.checked = follow[repo.repo] === c.branch;
     cb.addEventListener("change", async () => { devInfo = await window.api.devFollow(repo.repo, cb.checked ? c.branch : ""); renderDev(); });
-    fl.append(cb, document.createTextNode("Keep up to date with " + c.branch));
-    ctl.append(sel, go1, fl);
-    card.append(ctl);
-    const list = el("div", "commits");
-    if (!c.list) list.append(el("div", "muted", "Loading commits ..."));
-    else if (c.error) list.append(el("div", "muted", c.error));
-    else for (const cm of c.list) {
-      const lab = el("label", inst && inst.sha === cm.sha ? "now" : "");
-      const rb = el("input"); rb.type = "radio"; rb.name = "pick-" + repo.repo; rb.checked = c.pick === cm.sha;
-      rb.addEventListener("change", () => { c.pick = cm.sha; renderDev(); });
-      lab.append(rb, el("span", "num", cm.number ? "#" + cm.number : ""), el("code", "", short(cm.sha)), el("span", "msg", cm.message), el("span", "muted", (inst && inst.sha === cm.sha ? "installed · " : "") + when(cm.at)));
-      list.append(lab);
+    fl.append(cb, el("span", "", "Install new test updates automatically"));
+    opts.append(fl);
+    if (inst) {
+      const armed = devConfirm[repo.repo] && Date.now() - devConfirm[repo.repo] < 6000;
+      const back = el("button", "btn" + (armed ? " danger" : " ghost"), armed ? "Click again to go back to the release" : "Back to the release version");
+      back.disabled = !!busy;
+      back.addEventListener("click", () => {
+        if (!armed) { devConfirm[repo.repo] = Date.now(); renderDev(); setTimeout(renderDev, 6100); return; }
+        delete devConfirm[repo.repo]; devRestore(repo.repo);
+      });
+      opts.append(back);
     }
-    card.append(list);
+    card.append(opts);
+
+    // note after an action
+    const note = devNotes[repo.repo];
+    if (note) card.append(el("div", "note " + (note.kind || ""), note.text));
+
+    // all updates, for picking an older one or another branch
+    const det = el("details", "pick");
+    det.open = devOpenLists.has(repo.repo);
+    det.addEventListener("toggle", () => { if (det.open) devOpenLists.add(repo.repo); else devOpenLists.delete(repo.repo); });
+    det.append(el("summary", "", "Choose a specific update"));
+    if ((repo.branches || []).length > 1) {
+      const row = el("div", "branchrow");
+      row.append(el("span", "muted", "Version line:"));
+      const sel = el("select", "in"); sel.setAttribute("aria-label", "Version line");
+      for (const b of repo.branches) { const o = el("option", "", b.name === repo.branch ? b.name + " (main line)" : b.name); o.value = b.name; if (b.name === c.branch) o.selected = true; sel.append(o); }
+      sel.addEventListener("change", () => { devCommits[repo.repo] = { branch: sel.value, list: null }; renderDev(); loadCommits(repo.repo); });
+      row.append(sel);
+      det.append(row);
+    }
+    const list = el("div", "commits");
+    if (!c.list) list.append(el("div", "muted", "Loading ..."));
+    else for (const cm of c.list) {
+      const isNow = inst && inst.sha === cm.sha;
+      const r = el("div", "crow" + (isNow ? " now" : ""));
+      r.append(el("span", "num", cm.number ? "#" + cm.number : ""), el("span", "msg", cm.message), el("span", "muted", when(cm.at)));
+      if (isNow) r.append(el("span", "chip good", "Installed"));
+      else {
+        const b = el("button", "btn ghost small", "Install");
+        b.disabled = !!busy;
+        b.title = "Commit " + short(cm.sha);
+        b.addEventListener("click", () => devInstall(repo.repo, c.branch, cm.sha, cm.message, cm.number));
+        r.append(b);
+      }
+      list.append(r);
+    }
+    det.append(list);
+    card.append(det);
     box.append(card);
   }
-  if (busy || (state && state.dev && state.dev.message)) $("#devStatus").textContent = state.dev.message || "Working ...";
+  $("#page-dev").scrollTop = scroll;
 }
-// newest commit loaded for a repo's selected branch (for "3 newer")
-const c0 = (repo) => (devCommits[repo] && devCommits[repo].list && devCommits[repo].list[0]) || null;
-const c0b = (repo) => (devCommits[repo] && devCommits[repo].branch) || "";
 async function devInstall(repo, branch, sha, message, number) {
-  $("#devStatus").textContent = "Installing ...";
+  devNotes[repo] = { text: "Installing " + upd(number) + " ...", kind: "" };
+  renderDev();
   const r = await window.api.devInstall(repo, branch, sha, message, number);
   devInfo = r;
-  $("#devStatus").textContent = r.ok ? "Installed " + (number ? "update #" + number + " - " : "") + r.done.folders.join(", ") + " - type /reload in game." : r.error;
+  devNotes[repo] = r.ok ? { text: "Done - " + upd(number) + " is installed. Type /reload in game to use it.", kind: "good" } : { text: "That didn't work: " + r.error, kind: "bad" };
   renderDev();
 }
 async function devRestore(repo) {
   const r = await window.api.devRestore(repo);
   devInfo = r;
-  $("#devStatus").textContent = r.ok ? (r.done.restored.length ? "Release version back: " + r.done.restored.join(", ") : "")
-    + (r.done.removed.length ? " Removed (no release copy was kept - reinstall from CurseForge): " + r.done.removed.join(", ") : "") + " - type /reload in game." : r.error;
+  if (!r.ok) devNotes[repo] = { text: "That didn't work: " + r.error, kind: "bad" };
+  else devNotes[repo] = { kind: "good", text: "Back on the release version. Type /reload in game."
+    + (r.done.removed.length ? " (" + r.done.removed.join(", ") + " had no release copy here - reinstall it from CurseForge if you need it.)" : "") };
   renderDev();
 }
 $("#nav").addEventListener("click", (e) => {
@@ -550,7 +630,13 @@ $("#nickForm").addEventListener("submit", async (e) => {
   $("#demo").hidden = !window.DEMO;
   state = await window.api.state();
   render();
-  window.api.onState((s) => { state = s; render(); });
+  window.api.onState((s) => {
+    const was = state && state.dev && state.dev.busy, before = JSON.stringify(state && state.dev);
+    state = s; render();
+    // redraw the portal only when its own state changed (redrawing on every app update would eat clicks)
+    if (devPageOpen() && was && !(s.dev && s.dev.busy)) loadDevRepos(true);
+    else if (devPageOpen() && before !== JSON.stringify(s.dev)) renderDev();
+  });
   refreshOnline(); setInterval(refreshOnline, 5 * 60000);
   setInterval(render, 60000);
   connectChat();

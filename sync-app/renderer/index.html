@@ -20,6 +20,7 @@
       <button data-page="uploads"><i class="ic ic-up"></i>My uploads</button>
       <button data-page="database"><i class="ic ic-db"></i>Database</button>
       <button data-page="chat"><i class="ic ic-chat"></i>Chat <em id="navOnline"></em></button>
+      <button data-page="dev" id="navDev" hidden><i class="ic ic-dev"></i>Dev portal <em class="devdot">DEV</em></button>
       <hr>
       <button data-page="settings"><i class="ic ic-cog"></i>Settings <em class="dot" id="navUpd" hidden></em></button>
       <button data-link="https://github.com/foreverfraddons/forever-db"><i class="ic ic-help"></i>Help</button>
@@ -197,8 +198,12 @@
         <p class="muted" id="devMsg"></p>
       </div>
       <div id="devOpen" hidden>
-        <div class="devhead"><div><span class="devbadge">DEV</span> Signed in as <b id="devWho"></b> <span class="muted" id="devApp"></span></div><span class="muted" id="devStatus"></span><button class="btn ghost" id="devRefresh">Refresh</button></div>
-        <p class="muted devnote">Install an addon straight from its repository to test a fix - no CurseForge release needed. The installed release copy is kept and comes back with "Back to release". Type /reload in game after an install.</p>
+        <div class="devhead"><div><span class="devbadge">DEV</span> Signed in as <b id="devWho"></b> <span class="muted" id="devApp"></span></div><span class="muted" id="devStatus"></span><button class="btn ghost" id="devRefresh" title="The page also refreshes by itself every 30 seconds">Refresh now</button></div>
+        <div class="howto">
+          <div><b>1</b><span>Press <em>Get the newest test update</em> on the addon you're testing.</span></div>
+          <div><b>2</b><span>Type <em>/reload</em> in game.</span></div>
+          <div><b>3</b><span>Done testing? <em>Back to the release version</em> puts the CurseForge one back.</span></div>
+        </div>
         <div id="devRepos"></div>
       </div>
     </section>
