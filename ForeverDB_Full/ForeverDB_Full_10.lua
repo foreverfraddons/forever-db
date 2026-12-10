@@ -40454,6 +40454,8 @@ t[17231]={[30074]={"o",0,0}}
 t[17765]={[11972]={"c",1,2},[18328]={"c",1,2},[19643]={"c",9,10}}
 t[17766]={[11972]={"c",20,30},[18328]={"c",22,24},[18396]={"a",0,0},[19643]={"c",12,14}}
 end)()
+D.dstat = D.dstat or {}
+D.kxp = D.kxp or {}
 D.lockpickingByLock = D.lockpickingByLock or {}
 ;(function() local t = D.lockpickingByLock
 t[2]=25
