@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 10,
- "combed": 10,
+ "checked": 11,
+ "combed": 11,
  "log": [
   [
    "held",
@@ -121,6 +121,13 @@
    "item",
    "12960",
    "name 'Tribal War Feathers of Nature Resistance', the database says 'Tribal War Feathers'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "14296",
+   "name 'Arachnidian Pauldrons of Arcane Protection', the database says 'Arachnidian Pauldrons'"
   ],
   [
    "held",
@@ -585,6 +592,13 @@
    "name 'Mock Me', the database says 'Cannonball Stack'"
   ],
   [
+   "removed",
+   "u6dc422ef42baxwfb8tw",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
    "held",
    "u6f984c61879dx6f4kza",
    "item",
@@ -1040,8 +1054,8 @@
    "removed": 0
   },
   "u291dfdc68f12x45yfhg": {
-   "held": 21,
-   "ok": 495,
+   "held": 22,
+   "ok": 522,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
@@ -1061,8 +1075,8 @@
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 5,
-   "ok": 226,
-   "removed": 0
+   "ok": 242,
+   "removed": 1
   },
   "u6f984c61879dx6f4kza": {
    "held": 18,
@@ -1071,12 +1085,12 @@
   },
   "u93a104862ccexlvurli": {
    "held": 0,
-   "ok": 109,
+   "ok": 150,
    "removed": 12
   },
   "ua33bbe570418xqmtcxw": {
    "held": 8,
-   "ok": 387,
+   "ok": 422,
    "removed": 0
   },
   "udee98454002dxa6ptna": {

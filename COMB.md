@@ -1,30 +1,30 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 10:51 UTC against the published database (data e1f21ad7fb2eedff). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 12:41 UTC against the published database (data 7b3b36c31b78ad81). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 4597 |
-| held (waiting for 2 players) | 120 |
-| removed (junk / fake) | 27 |
-| recordings checked | 10 |
+| kept | 4716 |
+| held (waiting for 2 players) | 121 |
+| removed (junk / fake) | 28 |
+| recordings checked | 11 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
-| u291dfdc68f12x45yfhg | 495 | 21 | 0 |  |
+| u291dfdc68f12x45yfhg | 522 | 22 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 672 | 22 | 0 |  |
 | u526e7d695fadxkzlo9t | 659 | 12 | 6 |  |
 | u673856c8f840xup6euf | 555 | 8 | 9 |  |
-| u6dc422ef42baxwfb8tw | 226 | 5 | 0 |  |
+| u6dc422ef42baxwfb8tw | 242 | 5 | 1 |  |
 | u6f984c61879dx6f4kza | 495 | 18 | 0 |  |
-| u93a104862ccexlvurli | 109 | 0 | 12 |  |
-| ua33bbe570418xqmtcxw | 387 | 8 | 0 |  |
+| u93a104862ccexlvurli | 150 | 0 | 12 |  |
+| ua33bbe570418xqmtcxw | 422 | 8 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
 
-## Removed (27)
+## Removed (28)
 
 - `u526e7d695fadxkzlo9t` resp c424 - impossible respawn {'lo': 27, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c504 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -41,6 +41,7 @@ Checked 2026-12-10 10:51 UTC against the published database (data e1f21ad7fb2eed
 - `u673856c8f840xup6euf` resp c269127 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c6011 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c7092 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
+- `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u93a104862ccexlvurli` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
@@ -54,7 +55,7 @@ Checked 2026-12-10 10:51 UTC against the published database (data e1f21ad7fb2eed
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (120)
+## Held (121)
 
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
@@ -73,6 +74,7 @@ Checked 2026-12-10 10:51 UTC against the published database (data e1f21ad7fb2eed
 - `u291dfdc68f12x45yfhg` item 12926 - name 'Flaming Band of the Owl', the database says 'Flaming Band'
 - `u291dfdc68f12x45yfhg` item 12953 - name 'Dragoneye Coif of Frost Resistance', the database says 'Dragoneye Coif'
 - `u291dfdc68f12x45yfhg` item 12960 - name 'Tribal War Feathers of Nature Resistance', the database says 'Tribal War Feathers'
+- `u291dfdc68f12x45yfhg` item 14296 - name 'Arachnidian Pauldrons of Arcane Protection', the database says 'Arachnidian Pauldrons'
 - `u291dfdc68f12x45yfhg` item 15276 - name 'Magus Long Staff of the Sorcerer', the database says 'Magus Long Staff'
 - `u291dfdc68f12x45yfhg` item 22225 - name 'Dragonskin Cowl of Nature Resistance', the database says 'Dragonskin Cowl'
 - `u291dfdc68f12x45yfhg` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
