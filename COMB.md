@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 22:23 UTC against the published database (data 5bf1746f05738845). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 23:51 UTC against the published database (data 077e36dca6dfa14e). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 5243 |
-| held (waiting for 2 players) | 134 |
-| removed (junk / fake) | 30 |
+| kept | 5291 |
+| held (waiting for 2 players) | 138 |
+| removed (junk / fake) | 36 |
 | recordings checked | 13 |
 
 ## Senders
@@ -15,19 +15,25 @@ Checked 2026-12-10 22:23 UTC against the published database (data 5bf1746f057388
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 551 | 23 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 707 | 26 | 0 |  |
-| u526e7d695fadxkzlo9t | 681 | 12 | 6 |  |
+| u4f815cc1a4b6xhjt8yf | 724 | 27 | 0 |  |
+| u526e7d695fadxkzlo9t | 708 | 15 | 12 |  |
 | u673856c8f840xup6euf | 566 | 9 | 9 |  |
 | u6dc422ef42baxwfb8tw | 287 | 5 | 3 |  |
-| u6f984c61879dx6f4kza | 650 | 23 | 0 |  |
+| u6f984c61879dx6f4kza | 654 | 23 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
 | ua33bbe570418xqmtcxw | 652 | 10 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
 
-## Removed (30)
+## Removed (36)
 
+- `u526e7d695fadxkzlo9t` resp c14270 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c424 - impossible respawn {'lo': 27, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c440 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c485 - impossible respawn {'lo': 110, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c504 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c545 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c548 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c578 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c590 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c626 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c712 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
@@ -57,7 +63,7 @@ Checked 2026-12-10 22:23 UTC against the published database (data 5bf1746f057388
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (134)
+## Held (138)
 
 - `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
@@ -90,6 +96,7 @@ Checked 2026-12-10 22:23 UTC against the published database (data 5bf1746f057388
 - `u4f815cc1a4b6xhjt8yf` item 10210 - name 'Elegant Mantle of Spirit', the database says 'Elegant Mantle'
 - `u4f815cc1a4b6xhjt8yf` item 10225 - name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'
 - `u4f815cc1a4b6xhjt8yf` item 10229 - name 'Engraved Bracers of the Bandit', the database says 'Engraved Bracers'
+- `u4f815cc1a4b6xhjt8yf` item 10232 - name 'Engraved Gauntlets of the Bandit', the database says 'Engraved Gauntlets'
 - `u4f815cc1a4b6xhjt8yf` item 10234 - name 'Engraved Boots of Magic', the database says 'Engraved Boots'
 - `u4f815cc1a4b6xhjt8yf` item 10236 - name 'Engraved Leggings of the Bear', the database says 'Engraved Leggings'
 - `u4f815cc1a4b6xhjt8yf` item 10248 - name "Master's Bracers of Nature Protection", the database says "Master's Bracers"
@@ -111,10 +118,13 @@ Checked 2026-12-10 22:23 UTC against the published database (data 5bf1746f057388
 - `u526e7d695fadxkzlo9t` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
 - `u526e7d695fadxkzlo9t` ftime 12>5 - 144 s, the database says 60 s
 - `u526e7d695fadxkzlo9t` ftime 6>5 - 309 s, the database says 201 s
+- `u526e7d695fadxkzlo9t` item 3184 - name 'Hook Dagger of Magic', the database says 'Hook Dagger'
 - `u526e7d695fadxkzlo9t` item 6539 - name 'Willow Belt of Spirit', the database says 'Willow Belt'
 - `u526e7d695fadxkzlo9t` item 6545 - name "Soldier's Armor of the Bear", the database says "Soldier's Armor"
 - `u526e7d695fadxkzlo9t` item 6552 - name "Bard's Tunic of Agility", the database says "Bard's Tunic"
 - `u526e7d695fadxkzlo9t` item 6564 - name 'Shimmering Cloak of the Owl', the database says 'Shimmering Cloak'
+- `u526e7d695fadxkzlo9t` item 6585 - name 'Scouting Cloak of Stamina', the database says 'Scouting Cloak'
+- `u526e7d695fadxkzlo9t` obj 2849 - name 'Aurora Lightblessed', the database says 'Battered Chest'
 - `u526e7d695fadxkzlo9t` qst 167 - title 'Oh Brother...', the database says 'Oh Brother. . .'
 - `u526e7d695fadxkzlo9t` resp c589 - 21 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fadxkzlo9t` walls * - 2 entries - walls only from your own accounts (fixes.json combtrust)
