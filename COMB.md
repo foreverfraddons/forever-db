@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 04:22 UTC against the published database (data 867ea0958d9e7abc). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 06:27 UTC against the published database (data 9108475f6f2cab6f). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 4565 |
-| held (waiting for 2 players) | 121 |
+| kept | 4566 |
+| held (waiting for 2 players) | 120 |
 | removed (junk / fake) | 27 |
 | recordings checked | 10 |
 
@@ -17,7 +17,7 @@ Checked 2026-12-10 04:22 UTC against the published database (data 867ea0958d9e7a
 | u291dfdc68f12x45yfhg | 495 | 21 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 672 | 22 | 0 |  |
 | u526e7d695fadxkzlo9t | 659 | 12 | 6 |  |
-| u673856c8f840xup6euf | 554 | 9 | 9 |  |
+| u673856c8f840xup6euf | 555 | 8 | 9 |  |
 | u6dc422ef42baxwfb8tw | 196 | 5 | 0 |  |
 | u6f984c61879dx6f4kza | 495 | 18 | 0 |  |
 | u93a104862ccexlvurli | 109 | 0 | 12 |  |
@@ -54,7 +54,7 @@ Checked 2026-12-10 04:22 UTC against the published database (data 867ea0958d9e7a
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (121)
+## Held (120)
 
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
@@ -116,7 +116,6 @@ Checked 2026-12-10 04:22 UTC against the published database (data 867ea0958d9e7a
 - `u673856c8f840xup6euf` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
 - `u673856c8f840xup6euf` obj 175802 - name 'Andorhal Watch', the database says 'Small Lockbox'
-- `u673856c8f840xup6euf` resp c1817 - 150 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` walls * - 2 entries - walls only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` zbord * - 5 entries - zbord only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` zcrossDel * - 1 entries - zcrossDel only from your own accounts (fixes.json combtrust)

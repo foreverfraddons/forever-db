@@ -480,13 +480,6 @@
    "impossible respawn {'lo': 11, 'n': 0, 's': 0}"
   ],
   [
-   "held",
-   "u673856c8f840xup6euf",
-   "resp",
-   "c1817",
-   "150 s from 1 timing(s) (needs 3, or 2 players)"
-  ],
-  [
    "removed",
    "u673856c8f840xup6euf",
    "resp",
@@ -1062,8 +1055,8 @@
    "removed": 6
   },
   "u673856c8f840xup6euf": {
-   "held": 9,
-   "ok": 554,
+   "held": 8,
+   "ok": 555,
    "removed": 9
   },
   "u6dc422ef42baxwfb8tw": {
