@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 14:41 UTC against the published database (data 6d9f78c0dfecd99e). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 16:20 UTC against the published database (data 2b73c6791d4d8a05). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 4723 |
-| held (waiting for 2 players) | 122 |
+| kept | 4822 |
+| held (waiting for 2 players) | 124 |
 | removed (junk / fake) | 28 |
 | recordings checked | 11 |
 
@@ -21,7 +21,7 @@ Checked 2026-12-10 14:41 UTC against the published database (data 6d9f78c0dfecd9
 | u6dc422ef42baxwfb8tw | 242 | 5 | 1 |  |
 | u6f984c61879dx6f4kza | 502 | 19 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
-| ua33bbe570418xqmtcxw | 422 | 8 | 0 |  |
+| ua33bbe570418xqmtcxw | 521 | 10 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
 
 ## Removed (28)
@@ -55,7 +55,7 @@ Checked 2026-12-10 14:41 UTC against the published database (data 6d9f78c0dfecd9
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (122)
+## Held (124)
 
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
@@ -152,6 +152,8 @@ Checked 2026-12-10 14:41 UTC against the published database (data 6d9f78c0dfecd9
 - `ua33bbe570418xqmtcxw` item 9763 - name 'Cadet Leggings of the Falcon', the database says 'Cadet Leggings'
 - `ua33bbe570418xqmtcxw` npc 13016 - name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'
 - `ua33bbe570418xqmtcxw` npc 1863 - name 'Carrva', the database says 'Bronriel'
+- `ua33bbe570418xqmtcxw` npc 270418 - name 'Sentinel Owl', the database says 'Credit'
+- `ua33bbe570418xqmtcxw` npc 3571 - name 'Dolanaar Sentinel', the database says 'Teldrassil Sentinel'
 - `ua33bbe570418xqmtcxw` npc 416 - name 'Volrot', the database says 'Pagmat'
 - `udee98454002dxa6ptna` item 10082 - name "Lord's Boots of the Bandit", the database says "Lord's Boots"
 - `udee98454002dxa6ptna` item 10105 - name "Wanderer's Armor of the Elder", the database says "Wanderer's Armor"

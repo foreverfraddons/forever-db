@@ -868,6 +868,20 @@
    "held",
    "ua33bbe570418xqmtcxw",
    "npc",
+   "270418",
+   "name 'Sentinel Owl', the database says 'Credit'"
+  ],
+  [
+   "held",
+   "ua33bbe570418xqmtcxw",
+   "npc",
+   "3571",
+   "name 'Dolanaar Sentinel', the database says 'Teldrassil Sentinel'"
+  ],
+  [
+   "held",
+   "ua33bbe570418xqmtcxw",
+   "npc",
    "416",
    "name 'Volrot', the database says 'Pagmat'"
   ],
@@ -1096,8 +1110,8 @@
    "removed": 12
   },
   "ua33bbe570418xqmtcxw": {
-   "held": 8,
-   "ok": 422,
+   "held": 10,
+   "ok": 521,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
