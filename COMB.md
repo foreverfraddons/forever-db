@@ -1,32 +1,41 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 00:15 UTC against the published database (data 2928a4657f5a6a11). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 02:32 UTC against the published database (data b8f462999ed403a6). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 3470 |
-| held (waiting for 2 players) | 103 |
-| removed (junk / fake) | 8 |
-| recordings checked | 9 |
+| kept | 4210 |
+| held (waiting for 2 players) | 110 |
+| removed (junk / fake) | 16 |
+| recordings checked | 10 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
-| relay-kzlo9t3xyoef | 281 | 11 | 0 |  |
+| relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 495 | 21 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 578 | 17 | 0 |  |
-| u673856c8f840xup6euf | 332 | 3 | 0 |  |
+| u4f815cc1a4b6xhjt8yf | 653 | 22 | 0 |  |
+| u526e7d695fadxkzlo9t | 476 | 3 | 0 |  |
+| u673856c8f840xup6euf | 421 | 7 | 7 |  |
 | u6dc422ef42baxwfb8tw | 196 | 5 | 0 |  |
-| u6f984c61879dx6f4kza | 414 | 12 | 0 |  |
-| u93a104862ccexlvurli | 81 | 0 | 8 |  |
+| u6f984c61879dx6f4kza | 495 | 18 | 0 |  |
+| u93a104862ccexlvurli | 89 | 0 | 9 |  |
 | ua33bbe570418xqmtcxw | 387 | 8 | 0 |  |
 | udee98454002dxa6ptna | 706 | 26 | 0 |  |
 
-## Removed (8)
+## Removed (16)
 
+- `u673856c8f840xup6euf` resp c1057 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c1817 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c2358 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c2359 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c269127 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c6011 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c7092 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1817 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c251169 - impossible respawn {'lo': 331, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c6511 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c6512 - impossible respawn {'n': 0, 's': 0}
@@ -34,19 +43,8 @@ Checked 2026-12-10 00:15 UTC against the published database (data 2928a4657f5a6a
 - `u93a104862ccexlvurli` resp c9464 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (103)
+## Held (110)
 
-- `relay-kzlo9t3xyoef` item 2078 - name 'Northern Shortsword of Holy Wrath', the database says 'Northern Shortsword'
-- `relay-kzlo9t3xyoef` item 4567 - name 'Merc Sword of Healing', the database says 'Merc Sword'
-- `relay-kzlo9t3xyoef` item 6540 - name 'Willow Pants of Spirit', the database says 'Willow Pants'
-- `relay-kzlo9t3xyoef` item 6595 - name 'Battleforge Gauntlets of the Knight', the database says 'Battleforge Gauntlets'
-- `relay-kzlo9t3xyoef` item 6616 - name "Sage's Pants of the Eagle", the database says "Sage's Pants"
-- `relay-kzlo9t3xyoef` item 9784 - name "Raider's Boots of the Owl", the database says "Raider's Boots"
-- `relay-kzlo9t3xyoef` item 9785 - name "Raider's Bracers of Stamina", the database says "Raider's Bracers"
-- `relay-kzlo9t3xyoef` item 9790 - name "Raider's Shield of the Prophet", the database says "Raider's Shield"
-- `relay-kzlo9t3xyoef` item 9820 - name 'Durable Boots of the Physician', the database says 'Durable Boots'
-- `relay-kzlo9t3xyoef` npc 1860 - name 'Kraknuz', the database says 'Bizjub'
-- `relay-kzlo9t3xyoef` obj 1732 - name 'Rhynne Rhavynsclaw', the database says 'Tin Vein'
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12x45yfhg` item 10142 - name "High Councillor's Mantle of Spirit", the database says "High Councillor's Mantle"
@@ -69,12 +67,17 @@ Checked 2026-12-10 00:15 UTC against the published database (data 2928a4657f5a6a
 - `u291dfdc68f12x45yfhg` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
 - `u291dfdc68f12x45yfhg` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
 - `u4f815cc1a4b6xhjt8yf` item 10113 - name "Wanderer's Shoulders of Power", the database says "Wanderer's Shoulders"
+- `u4f815cc1a4b6xhjt8yf` item 10118 - name 'Ornate Breastplate of Agility', the database says 'Ornate Breastplate'
+- `u4f815cc1a4b6xhjt8yf` item 10147 - name 'Mighty Armsplints of Spirit', the database says 'Mighty Armsplints'
+- `u4f815cc1a4b6xhjt8yf` item 10154 - name 'Mercurial Girdle of the Owl', the database says 'Mercurial Girdle'
 - `u4f815cc1a4b6xhjt8yf` item 10168 - name 'Templar Crown of the Bear', the database says 'Templar Crown'
 - `u4f815cc1a4b6xhjt8yf` item 10210 - name 'Elegant Mantle of Spirit', the database says 'Elegant Mantle'
 - `u4f815cc1a4b6xhjt8yf` item 10225 - name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'
+- `u4f815cc1a4b6xhjt8yf` item 10229 - name 'Engraved Bracers of the Bandit', the database says 'Engraved Bracers'
 - `u4f815cc1a4b6xhjt8yf` item 10234 - name 'Engraved Boots of Magic', the database says 'Engraved Boots'
 - `u4f815cc1a4b6xhjt8yf` item 10248 - name "Master's Bracers of Nature Protection", the database says "Master's Bracers"
 - `u4f815cc1a4b6xhjt8yf` item 10380 - name "Commander's Gauntlets of the Owl", the database says "Commander's Gauntlets"
+- `u4f815cc1a4b6xhjt8yf` item 10390 - name 'Hyperion Pauldrons of the Wolf', the database says 'Hyperion Pauldrons'
 - `u4f815cc1a4b6xhjt8yf` item 14315 - name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'
 - `u4f815cc1a4b6xhjt8yf` item 15255 - name 'Gallant Flamberge of Agility', the database says 'Gallant Flamberge'
 - `u4f815cc1a4b6xhjt8yf` item 15272 - name 'Razor Axe of Intellect', the database says 'Razor Axe'
@@ -85,24 +88,37 @@ Checked 2026-12-10 00:15 UTC against the published database (data 2928a4657f5a6a
 - `u4f815cc1a4b6xhjt8yf` item 15432 - name 'Peerless Shoulders of the Monkey', the database says 'Peerless Shoulders'
 - `u4f815cc1a4b6xhjt8yf` item 15693 - name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'
 - `u4f815cc1a4b6xhjt8yf` npc 1756 - name "Onyxia's Elite Guard", the database says 'Stormwind Royal Guard'
+- `u526e7d695fadxkzlo9t` item 6545 - name "Soldier's Armor of the Bear", the database says "Soldier's Armor"
+- `u526e7d695fadxkzlo9t` item 6564 - name 'Shimmering Cloak of the Owl', the database says 'Shimmering Cloak'
+- `u526e7d695fadxkzlo9t` qst 167 - title 'Oh Brother...', the database says 'Oh Brother. . .'
+- `u673856c8f840xup6euf` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` item 10788 - name "Atal'ai Girdle of the Tiger", the database says "Atal'ai Girdle"
 - `u673856c8f840xup6euf` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
+- `u673856c8f840xup6euf` walls * - 2 entries - walls only from your own accounts (fixes.json combtrust)
+- `u673856c8f840xup6euf` zbord * - 5 entries - zbord only from your own accounts (fixes.json combtrust)
+- `u673856c8f840xup6euf` zcrossDel * - 1 entries - zcrossDel only from your own accounts (fixes.json combtrust)
 - `u6dc422ef42baxwfb8tw` item 10121 - name 'Ornate Gauntlets of the Tiger', the database says 'Ornate Gauntlets'
 - `u6dc422ef42baxwfb8tw` item 10215 - name 'Elegant Robes of the Elder', the database says 'Elegant Robes'
 - `u6dc422ef42baxwfb8tw` item 22403 - name 'Nacreous Shell Necklace', the database says "Diana's Pearl Necklace"
 - `u6dc422ef42baxwfb8tw` npc 1863 - name 'Fierlia', the database says 'Bronriel'
 - `u6dc422ef42baxwfb8tw` obj 176215 - name 'Mock Me', the database says 'Cannonball Stack'
 - `u6f984c61879dx6f4kza` item 10092 - name 'Gothic Plate Spaulders of the Beast', the database says 'Gothic Plate Spaulders'
+- `u6f984c61879dx6f4kza` item 14249 - name 'Lunar Vest of the Physician', the database says 'Lunar Vest'
 - `u6f984c61879dx6f4kza` item 14252 - name 'Lunar Coronet of the Whale', the database says 'Lunar Coronet'
+- `u6f984c61879dx6f4kza` item 14263 - name 'Bloodwoven Mask of the Owl', the database says 'Bloodwoven Mask'
 - `u6f984c61879dx6f4kza` item 14905 - name 'Brutish Gauntlets of the Knight', the database says 'Brutish Gauntlets of the Tiger'
 - `u6f984c61879dx6f4kza` item 14909 - name 'Brutish Shoulders of the Eagle', the database says 'Brutish Shoulders'
 - `u6f984c61879dx6f4kza` item 15215 - name 'Furious Falchion of the Boar', the database says 'Furious Falchion'
+- `u6f984c61879dx6f4kza` item 15287 - name 'Crusader Bow of Agility', the database says 'Crusader Bow'
 - `u6f984c61879dx6f4kza` item 15374 - name "Wolf Rider's Leggings of Shadow Protection", the database says "Wolf Rider's Leggings"
 - `u6f984c61879dx6f4kza` item 15376 - name "Wolf Rider's Padded Armor of Stamina", the database says "Wolf Rider's Padded Armor"
+- `u6f984c61879dx6f4kza` item 1994 - name 'Ebonclaw Reaver of the Beast', the database says 'Ebonclaw Reaver'
 - `u6f984c61879dx6f4kza` item 4562 - name 'Severing Axe of the Eagle', the database says 'Severing Axe'
 - `u6f984c61879dx6f4kza` item 7535 - name 'Cabalist Belt of the Falcon', the database says 'Cabalist Belt of the Champion'
 - `u6f984c61879dx6f4kza` item 8196 - name 'Ebon Scimitar of the Bandit', the database says 'Ebon Scimitar'
+- `u6f984c61879dx6f4kza` npc 12239 - name 'Spirit of Gelk', the database says 'Gelk'
+- `u6f984c61879dx6f4kza` npc 12240 - name 'Spirit of Kolk', the database says 'Kolk'
 - `u6f984c61879dx6f4kza` npc 416 - name 'Piploz', the database says 'Pagmat'
 - `u6f984c61879dx6f4kza` npc 8479 - name 'Velarok Windblade', the database says 'Kalaran Windblade'
 - `ua33bbe570418xqmtcxw` item 4570 - name 'Birchwood Maul of Spirit', the database says 'Birchwood Maul'

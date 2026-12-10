@@ -1,85 +1,8 @@
 {
  "blocked": [],
- "checked": 9,
- "combed": 9,
+ "checked": 10,
+ "combed": 10,
  "log": [
-  [
-   "held",
-   "relay-kzlo9t3xyoef",
-   "item",
-   "2078",
-   "name 'Northern Shortsword of Holy Wrath', the database says 'Northern Shortsword'"
-  ],
-  [
-   "held",
-   "relay-kzlo9t3xyoef",
-   "item",
-   "4567",
-   "name 'Merc Sword of Healing', the database says 'Merc Sword'"
-  ],
-  [
-   "held",
-   "relay-kzlo9t3xyoef",
-   "item",
-   "6540",
-   "name 'Willow Pants of Spirit', the database says 'Willow Pants'"
-  ],
-  [
-   "held",
-   "relay-kzlo9t3xyoef",
-   "item",
-   "6595",
-   "name 'Battleforge Gauntlets of the Knight', the database says 'Battleforge Gauntlets'"
-  ],
-  [
-   "held",
-   "relay-kzlo9t3xyoef",
-   "item",
-   "6616",
-   "name \"Sage's Pants of the Eagle\", the database says \"Sage's Pants\""
-  ],
-  [
-   "held",
-   "relay-kzlo9t3xyoef",
-   "item",
-   "9784",
-   "name \"Raider's Boots of the Owl\", the database says \"Raider's Boots\""
-  ],
-  [
-   "held",
-   "relay-kzlo9t3xyoef",
-   "item",
-   "9785",
-   "name \"Raider's Bracers of Stamina\", the database says \"Raider's Bracers\""
-  ],
-  [
-   "held",
-   "relay-kzlo9t3xyoef",
-   "item",
-   "9790",
-   "name \"Raider's Shield of the Prophet\", the database says \"Raider's Shield\""
-  ],
-  [
-   "held",
-   "relay-kzlo9t3xyoef",
-   "item",
-   "9820",
-   "name 'Durable Boots of the Physician', the database says 'Durable Boots'"
-  ],
-  [
-   "held",
-   "relay-kzlo9t3xyoef",
-   "npc",
-   "1860",
-   "name 'Kraknuz', the database says 'Bizjub'"
-  ],
-  [
-   "held",
-   "relay-kzlo9t3xyoef",
-   "obj",
-   "1732",
-   "name 'Rhynne Rhavynsclaw', the database says 'Tin Vein'"
-  ],
   [
    "held",
    "u291dfdc68f12x45yfhg",
@@ -238,6 +161,27 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "10118",
+   "name 'Ornate Breastplate of Agility', the database says 'Ornate Breastplate'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "10147",
+   "name 'Mighty Armsplints of Spirit', the database says 'Mighty Armsplints'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "10154",
+   "name 'Mercurial Girdle of the Owl', the database says 'Mercurial Girdle'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "10168",
    "name 'Templar Crown of the Bear', the database says 'Templar Crown'"
   ],
@@ -259,6 +203,13 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "10229",
+   "name 'Engraved Bracers of the Bandit', the database says 'Engraved Bracers'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "10234",
    "name 'Engraved Boots of Magic', the database says 'Engraved Boots'"
   ],
@@ -275,6 +226,13 @@
    "item",
    "10380",
    "name \"Commander's Gauntlets of the Owl\", the database says \"Commander's Gauntlets\""
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "10390",
+   "name 'Hyperion Pauldrons of the Wolf', the database says 'Hyperion Pauldrons'"
   ],
   [
    "held",
@@ -348,6 +306,34 @@
   ],
   [
    "held",
+   "u526e7d695fadxkzlo9t",
+   "item",
+   "6545",
+   "name \"Soldier's Armor of the Bear\", the database says \"Soldier's Armor\""
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "item",
+   "6564",
+   "name 'Shimmering Cloak of the Owl', the database says 'Shimmering Cloak'"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "qst",
+   "167",
+   "title 'Oh Brother...', the database says 'Oh Brother. . .'"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "fpath",
+   "*",
+   "1 entries - fpath only from your own accounts (fixes.json combtrust)"
+  ],
+  [
+   "held",
    "u673856c8f840xup6euf",
    "item",
    "10788",
@@ -366,6 +352,76 @@
    "item",
    "9940",
    "name \"Abjurer's Hood of Intellect\", the database says \"Abjurer's Hood\""
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c1057",
+   "impossible respawn {'lo': 26, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c1817",
+   "impossible respawn {'lo': 38, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c2358",
+   "impossible respawn {'lo': 10, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c2359",
+   "impossible respawn {'lo': 36, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c269127",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c6011",
+   "impossible respawn {'lo': 56, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c7092",
+   "impossible respawn {'lo': 14, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "walls",
+   "*",
+   "2 entries - walls only from your own accounts (fixes.json combtrust)"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "zbord",
+   "*",
+   "5 entries - zbord only from your own accounts (fixes.json combtrust)"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "zcrossDel",
+   "*",
+   "1 entries - zcrossDel only from your own accounts (fixes.json combtrust)"
   ],
   [
    "held",
@@ -413,8 +469,22 @@
    "held",
    "u6f984c61879dx6f4kza",
    "item",
+   "14249",
+   "name 'Lunar Vest of the Physician', the database says 'Lunar Vest'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
    "14252",
    "name 'Lunar Coronet of the Whale', the database says 'Lunar Coronet'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
+   "14263",
+   "name 'Bloodwoven Mask of the Owl', the database says 'Bloodwoven Mask'"
   ],
   [
    "held",
@@ -441,6 +511,13 @@
    "held",
    "u6f984c61879dx6f4kza",
    "item",
+   "15287",
+   "name 'Crusader Bow of Agility', the database says 'Crusader Bow'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
    "15374",
    "name \"Wolf Rider's Leggings of Shadow Protection\", the database says \"Wolf Rider's Leggings\""
   ],
@@ -450,6 +527,13 @@
    "item",
    "15376",
    "name \"Wolf Rider's Padded Armor of Stamina\", the database says \"Wolf Rider's Padded Armor\""
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
+   "1994",
+   "name 'Ebonclaw Reaver of the Beast', the database says 'Ebonclaw Reaver'"
   ],
   [
    "held",
@@ -471,6 +555,20 @@
    "item",
    "8196",
    "name 'Ebon Scimitar of the Bandit', the database says 'Ebon Scimitar'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "npc",
+   "12239",
+   "name 'Spirit of Gelk', the database says 'Gelk'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "npc",
+   "12240",
+   "name 'Spirit of Kolk', the database says 'Kolk'"
   ],
   [
    "held",
@@ -499,6 +597,13 @@
    "resp",
    "c1809",
    "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1817",
+   "impossible respawn {'lo': 35, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -783,8 +888,8 @@
  ],
  "stats": {
   "relay-kzlo9t3xyoef": {
-   "held": 11,
-   "ok": 281,
+   "held": 0,
+   "ok": 292,
    "removed": 0
   },
   "u291dfdc68f12x45yfhg": {
@@ -793,14 +898,19 @@
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 17,
-   "ok": 578,
+   "held": 22,
+   "ok": 653,
+   "removed": 0
+  },
+  "u526e7d695fadxkzlo9t": {
+   "held": 3,
+   "ok": 476,
    "removed": 0
   },
   "u673856c8f840xup6euf": {
-   "held": 3,
-   "ok": 332,
-   "removed": 0
+   "held": 7,
+   "ok": 421,
+   "removed": 7
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 5,
@@ -808,14 +918,14 @@
    "removed": 0
   },
   "u6f984c61879dx6f4kza": {
-   "held": 12,
-   "ok": 414,
+   "held": 18,
+   "ok": 495,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
    "held": 0,
-   "ok": 81,
-   "removed": 8
+   "ok": 89,
+   "removed": 9
   },
   "ua33bbe570418xqmtcxw": {
    "held": 8,
