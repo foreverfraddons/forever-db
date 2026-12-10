@@ -11,6 +11,7 @@
 // A user is the SHA-256 of the random "install key" the app makes on first start: no account, no e-mail,
 // no character names. Uploaded files are named by that hash, never by anything the client sends.
 import { DurableObject } from "cloudflare:workers";
+import { Dev, CORS } from "./dev.js";
 
 const MAX_UPLOAD = 32 * 1024 * 1024;      // bytes per upload (auction house scans make batches big)
 const CHUNK = 900 * 1024;                  // a SQLite row may hold 2 MB
@@ -40,6 +41,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/" || url.pathname === "/v1") return json({ name: "ForeverDB Sync", ok: true });
     if (!url.pathname.startsWith("/v1/")) return fail(404, "not found");
+    if (request.method === "OPTIONS" && url.pathname.startsWith("/v1/admin/")) return new Response(null, { status: 204, headers: CORS });
     return env.HUB.get(env.HUB.idFromName("main")).fetch(request);
   },
 };
@@ -59,6 +61,8 @@ export class Hub extends DurableObject {
       CREATE INDEX IF NOT EXISTS syncs_at ON syncs (at);
       CREATE TABLE IF NOT EXISTS chat (id INTEGER PRIMARY KEY AUTOINCREMENT, user TEXT, nick TEXT, text TEXT, at INTEGER);
     `);
+    this.env = env;
+    this.dev = new Dev(this);
   }
 
   rows(q, ...args) { return this.sql.exec(q, ...args).toArray(); }
@@ -84,12 +88,14 @@ export class Hub extends DurableObject {
       if (path === "stats" && request.method === "GET") return json(this.stats());
       if (path === "export" && request.method === "GET") return this.exportData(request, url);
       if (path === "mod" && request.method === "POST") return this.mod(request);
+      if (path.startsWith("admin/")) return this.dev.admin(path, request);
       const u = await this.user(request, url);
       if (!u) return fail(401, "missing or bad install key");
       if (path === "chat") return this.chat(request, u);
       if (path === "me" && request.method === "GET") return json(this.me(u));
       if (path === "nick" && request.method === "POST") return this.nick(request, u);
       if (path === "upload" && request.method === "POST") return this.upload(request, url, u);
+      if (path.startsWith("dev/")) return this.dev.handle(path, request, url, u);
       return fail(404, "not found");
     } catch (e) {
       return fail(500, String((e && e.message) || e));

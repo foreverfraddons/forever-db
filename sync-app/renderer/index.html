@@ -184,6 +184,24 @@
         <label class="setrow"><div><b>Download updates automatically</b><span class="muted">New versions come from the forever-db releases on GitHub. You choose when to restart.</span></div><input type="checkbox" class="sw-in" id="sAuto"></label>
       </div>
     </section>
+    <section class="page" id="page-dev" hidden>
+      <div class="card devlock" id="devLock">
+        <div class="devbadge">DEV</div>
+        <h2>Dev portal</h2>
+        <p class="muted">For testers only. Sign in once with the name and password you were given - this PC then stays unlocked.</p>
+        <form id="devForm" autocomplete="off">
+          <input class="in" id="devName" placeholder="Name" aria-label="Name" autocomplete="off" spellcheck="false">
+          <input class="in" id="devPass" type="password" placeholder="Password" aria-label="Password" autocomplete="off">
+          <button class="btn primary" type="submit" id="devGo">Unlock</button>
+        </form>
+        <p class="muted" id="devMsg"></p>
+      </div>
+      <div id="devOpen" hidden>
+        <div class="devhead"><div><span class="devbadge">DEV</span> Signed in as <b id="devWho"></b></div><span class="muted" id="devStatus"></span><button class="btn ghost" id="devRefresh">Refresh</button></div>
+        <p class="muted devnote">Install an addon straight from its repository to test a fix - no CurseForge release needed. The installed release copy is kept and comes back with "Back to release". Type /reload in game after an install.</p>
+        <div id="devRepos"></div>
+      </div>
+    </section>
   </main>
 </div>
 <div class="tip" id="tip" hidden></div>

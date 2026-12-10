@@ -4,6 +4,8 @@
 #   CLOUDFLARE_ACCOUNT_ID  the account id shown on the Cloudflare dashboard
 #   SYNC_EXPORT_KEY        any long random text: lets the database build download what players sent
 #   SYNC_MOD_KEY           any long random text: lets you remove chat messages / mute someone
+#   SYNC_ADMIN_KEY         (optional) the key for the owner's dev admin tool; without it SYNC_MOD_KEY is used
+#   PIPELINE_TOKEN         (already there for the build) also given to the server as GITHUB_TOKEN for the dev portal
 # Without the Cloudflare secrets this does nothing.
 name: Sync server
 
@@ -30,11 +32,17 @@ jobs:
         env:
           EXPORT_KEY: ${{ secrets.SYNC_EXPORT_KEY }}
           MOD_KEY: ${{ secrets.SYNC_MOD_KEY }}
+          ADMIN_KEY: ${{ secrets.SYNC_ADMIN_KEY }}
+          GITHUB_TOKEN_FOR_SERVER: ${{ secrets.PIPELINE_TOKEN }}
         run: |
           npm install --no-audit --no-fund
           npx wrangler deploy | tee deploy.log
           if [ -n "$EXPORT_KEY" ]; then printf '%s' "$EXPORT_KEY" | npx wrangler secret put EXPORT_KEY; fi
           if [ -n "$MOD_KEY" ]; then printf '%s' "$MOD_KEY" | npx wrangler secret put MOD_KEY; fi
+          # dev portal: the owner's admin key (falls back to MOD_KEY when not set) and a GitHub token so the
+          # server isn't held to GitHub's 60-an-hour limit for anonymous callers
+          if [ -n "$ADMIN_KEY" ]; then printf '%s' "$ADMIN_KEY" | npx wrangler secret put ADMIN_KEY; fi
+          if [ -n "$GITHUB_TOKEN_FOR_SERVER" ]; then printf '%s' "$GITHUB_TOKEN_FOR_SERVER" | npx wrangler secret put GITHUB_TOKEN; fi
           echo "### Server address" >> "$GITHUB_STEP_SUMMARY"
           grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1 >> "$GITHUB_STEP_SUMMARY" || true
       - name: Not set up yet

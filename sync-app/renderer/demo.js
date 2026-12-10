@@ -31,7 +31,18 @@ if (!window.api) {
     online: () => ok({ ok: true, me, all }), setNick: (nick) => ok({ ok: true, nick }), chatInfo: () => ok({ url: "", demo: true }),
     dbOverview: () => ok({ ok: true, build: "2026-12-06", source: "sample", total: 270931, tables }),
     dbRows: (t, q) => { const rows = npc.filter((r) => !q.search || r.join(" ").toLowerCase().includes(q.search.toLowerCase())).map(([key, name, value]) => ({ key, name, value })); return ok({ total: rows.length, of: 15013, rows }); },
-    updateCheck: () => ok(state), addonCheck: () => ok(state), shots: () => ok({ files: [] }), setBg: () => ok(state), pickImage: () => ok({ ok: false }), bgImage: () => ok({ ok: false }), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},
+    updateCheck: () => ok(state), addonCheck: () => ok(state),
+    devMe: () => ok(window.DEMO_DEV), devLogin: (n, p) => ok(p === "demo" ? Object.assign(window.DEMO_DEV, { ok: true, dev: n || "Tester" }) : { ok: false, error: "That name and password don't match." }),
+    devRepos: () => ok(Object.assign({ ok: true, repos: [
+      { repo: "foreverfraddons/Questicus", name: "Questicus", branch: "main", branches: [{ name: "main" }, { name: "arrow-fix" }] },
+      { repo: "foreverfraddons/iNeed", name: "EyeKneed", branch: "main", branches: [{ name: "main" }] }] }, window.DEMO_DEV)),
+    devCommits: (repo) => ok({ ok: true, commits: (repo.includes("Questicus") ? ["Arrow: don't point through walls in Ragefire", "Escort steps keep their pin after /reload", "Guide: Zephras Isle chain order", "Locales: 12 new German phrases"] : ["Repairs: closest vendor across zones", "Food list by level"])
+      .map((m, i) => ({ sha: (i + 7).toString(16).repeat(40).slice(0, 40), message: m, at: new Date(Date.now() - (i * 5 + 1) * 3600000).toISOString() })) }),
+    devInstall: () => ok(Object.assign({ ok: true, done: { folders: ["Questicus"] } }, window.DEMO_DEV)), devRestore: () => ok(Object.assign({ ok: true, done: { restored: [], removed: [] } }, window.DEMO_DEV)),
+    devFollow: () => ok(window.DEMO_DEV), shots: () => ok({ files: [] }), setBg: () => ok(state), pickImage: () => ok({ ok: false }), bgImage: () => ok({ ok: false }), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},
   };
+  window.DEMO_DEV = new URLSearchParams(location.search).get("dev") === "open"
+    ? { dev: "Kovarel", installed: { "foreverfraddons/Questicus": { repo: "foreverfraddons/Questicus", branch: "main", sha: "7".repeat(40), message: "Arrow: don't point through walls in Ragefire", at: Date.now() - 600000 } }, follow: { "foreverfraddons/Questicus": "main" } }
+    : { dev: null, installed: {}, follow: {} };
   window.DEMO_CHAT = [["Morrowgar", "anyone else mapping Zephras Isle today?", 14], ["Tinkwick", "yes - vendors on the north dock are all new", 12], ["Fatedfr", "nice, the rates for the crabs there just went live", 9], ["Ossa", "my sync shows 300+ entries from one evening, love it", 4]];
 }

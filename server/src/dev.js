@@ -1,0 +1,227 @@
+// Dev portal: tester accounts and direct access to the addons' GitHub repositories.
+//
+// Accounts are made only by the owner, with his admin tool (Bearer ADMIN_KEY, or MOD_KEY when no ADMIN_KEY is set).
+// Passwords are stored here as PBKDF2 hashes only. A tester signs in once from the sync app; the server then marks
+// that app install as unlocked (users.dev), so the app never keeps a password or token and never asks again.
+// Removing an account (or resetting its password) locks every install that used it.
+//
+//   POST /v1/dev/login     { name, password }                          (X-Install)
+//   GET  /v1/dev/me                                                    (X-Install)
+//   GET  /v1/dev/repos     repositories with their branches            (X-Install, unlocked)
+//   GET  /v1/dev/commits   ?repo=&branch=   newest commits             (X-Install, unlocked)
+//   GET  /v1/dev/head      ?repo=&branch=   newest commit id           (X-Install, unlocked)
+//   GET  /v1/dev/zip       ?repo=&ref=<commit id>   the files, as zip  (X-Install, unlocked)
+//   /v1/admin/devs  GET list, POST {name} add, POST /v1/admin/devs/reset {name}, POST /v1/admin/devs/remove {name}
+//   /v1/admin/repos GET list, POST {repo, name} add, POST /v1/admin/repos/remove {repo}
+const PBKDF2_ROUNDS = 100000;            // the most Workers allow
+const DEFAULT_REPOS = [
+  ["foreverfraddons/Questicus", "Questicus"],
+  ["foreverfraddons/iNeed", "EyeKneed"],
+  ["foreverfraddons/CommandCenter", "Command Center"],
+  ["foreverfraddons/HealAssist", "HealAssist"],
+];
+const CACHE_MS = 30000;
+
+const json = (data, status = 200, extra = {}) =>
+  new Response(JSON.stringify(data), { status, headers: Object.assign({ "content-type": "application/json" }, extra) });
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "authorization, content-type",
+  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-max-age": "86400",
+};
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+function safeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let x = 0;
+  for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return x === 0;
+}
+async function hashPassword(password, saltHex) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const salt = new Uint8Array(saltHex.match(/../g).map((h) => parseInt(h, 16)));
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: PBKDF2_ROUNDS }, key, 256));
+}
+function newPassword() {
+  // 4 groups of 5 from an alphabet without look-alikes: easy to read out to a tester
+  const abc = "abcdefghjkmnpqrstuvwxyz23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(20));
+  let s = "";
+  for (let i = 0; i < 20; i++) s += abc[bytes[i] % abc.length] + (i % 5 === 4 && i < 19 ? "-" : "");
+  return s;
+}
+const cleanName = (s) => String(s || "").trim().replace(/[^\p{L}\p{N} _.\-]/gu, "").replace(/\s+/g, " ").slice(0, 24);
+const repoOk = (r) => /^[A-Za-z0-9_.\-]+\/[A-Za-z0-9_.\-]+$/.test(r);
+const refOk = (r) => /^[0-9a-f]{40}$/.test(r);
+const branchOk = (b) => /^[A-Za-z0-9_.\-/]{1,100}$/.test(b) && !b.includes("..");
+
+export class Dev {
+  constructor(hub) {
+    this.hub = hub;
+    this.cache = new Map();
+    this.tries = new Map();         // sign-in attempts: key -> [count, since]
+    const sql = hub.sql;
+    sql.exec(`
+      CREATE TABLE IF NOT EXISTS devs (name TEXT PRIMARY KEY, salt TEXT, hash TEXT, created INTEGER, last INTEGER);
+      CREATE TABLE IF NOT EXISTS devrepos (repo TEXT PRIMARY KEY, name TEXT, added INTEGER);
+    `);
+    try { sql.exec("ALTER TABLE users ADD COLUMN dev TEXT"); } catch (e) { /* already there */ }
+    if (!hub.one("SELECT COUNT(*) AS n FROM devrepos").n && !hub.one("SELECT 1 AS x FROM devrepos WHERE repo = '-'")) {
+      for (const [repo, name] of DEFAULT_REPOS) sql.exec("INSERT OR IGNORE INTO devrepos (repo, name, added) VALUES (?, ?, ?)", repo, name, Date.now());
+      sql.exec("INSERT OR IGNORE INTO devrepos (repo, name, added) VALUES ('-', 'seeded', ?)", Date.now());   // seed once only
+    }
+  }
+
+  // ------------------------------------------------------------------ tester side
+  devOf(u) {
+    if (!u || !u.dev) return null;
+    return this.hub.one("SELECT name FROM devs WHERE name = ?", u.dev) ? u.dev : null;
+  }
+  limited(key, max, windowMs) {
+    const now = Date.now();
+    const t = this.tries.get(key);
+    if (!t || now - t[1] > windowMs) { this.tries.set(key, [1, now]); return false; }
+    t[0]++;
+    return t[0] > max;
+  }
+  async login(request, u) {
+    const b = await request.json().catch(() => ({}));
+    const name = cleanName(b.name);
+    const password = String(b.password || "");
+    if (this.limited("u:" + u.id, 8, 15 * 60000) || this.limited("n:" + name.toLowerCase(), 20, 60 * 60000)) {
+      return json({ error: "Too many tries - wait a few minutes." }, 429);
+    }
+    const d = name && this.hub.one("SELECT * FROM devs WHERE lower(name) = lower(?)", name);
+    // the same amount of work whether or not the name exists
+    const hash = await hashPassword(password, d ? d.salt : "00".repeat(16));
+    if (!d || !safeEqual(hash, d.hash)) return json({ error: "That name and password don't match." }, 403);
+    this.hub.sql.exec("UPDATE users SET dev = ? WHERE id = ?", d.name, u.id);
+    this.hub.sql.exec("UPDATE devs SET last = ? WHERE name = ?", Date.now(), d.name);
+    return json({ ok: true, dev: d.name });
+  }
+
+  async gh(path, ttl = CACHE_MS) {
+    const hit = this.cache.get(path);
+    if (hit && Date.now() - hit.at < ttl) return hit.data;
+    const token = this.hub.env.GITHUB_TOKEN;
+    const go = (auth) => fetch("https://api.github.com/" + path, {
+      headers: Object.assign({ accept: "application/vnd.github+json", "user-agent": "ForeverDB-Sync-server" }, auth ? { authorization: "Bearer " + auth } : {}),
+    });
+    let r = await go(token);
+    if (token && (r.status === 401 || r.status === 403)) r = await go("");
+    if (!r.ok) {
+      if (hit) return hit.data;                    // GitHub busy: the last answer is better than none
+      throw new Error("GitHub answered " + r.status + " for " + path.split("?")[0]);
+    }
+    const data = await r.json();
+    this.cache.set(path, { at: Date.now(), data });
+    if (this.cache.size > 300) this.cache.delete(this.cache.keys().next().value);
+    return data;
+  }
+  repoList() { return this.hub.rows("SELECT repo, name FROM devrepos WHERE repo <> '-' ORDER BY added"); }
+  known(repo) { return repoOk(repo) && !!this.hub.one("SELECT 1 AS x FROM devrepos WHERE repo = ?", repo); }
+
+  async repos() {
+    const out = [];
+    for (const { repo, name } of this.repoList()) {
+      try {
+        const info = await this.gh("repos/" + repo, 5 * 60000);
+        const branches = await this.gh("repos/" + repo + "/branches?per_page=30");
+        out.push({ repo, name, branch: info.default_branch, private: !!info.private, url: info.html_url, pushed: info.pushed_at,
+          branches: branches.map((b) => ({ name: b.name, sha: b.commit && b.commit.sha })) });
+      } catch (e) {
+        out.push({ repo, name, error: String(e.message || e) });
+      }
+    }
+    return out;
+  }
+  async commits(url) {
+    const repo = url.searchParams.get("repo") || "", branch = url.searchParams.get("branch") || "";
+    if (!this.known(repo) || !branchOk(branch)) return json({ error: "unknown repository or branch" }, 400);
+    const list = await this.gh(`repos/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=15`);
+    return json({ commits: list.map((c) => ({ sha: c.sha, message: String(c.commit.message || "").split("\n")[0].slice(0, 160),
+      author: (c.commit.author && c.commit.author.name) || "", at: c.commit.author && c.commit.author.date })) });
+  }
+  async head(url) {
+    const repo = url.searchParams.get("repo") || "", branch = url.searchParams.get("branch") || "";
+    if (!this.known(repo) || !branchOk(branch)) return json({ error: "unknown repository or branch" }, 400);
+    const c = await this.gh(`repos/${repo}/commits/${encodeURIComponent(branch)}`);
+    return json({ sha: c.sha, message: String(c.commit.message || "").split("\n")[0].slice(0, 160), at: c.commit.author && c.commit.author.date });
+  }
+  async zip(url) {
+    const repo = url.searchParams.get("repo") || "", ref = url.searchParams.get("ref") || "";
+    if (!this.known(repo) || !refOk(ref)) return json({ error: "unknown repository or commit" }, 400);
+    const token = this.hub.env.GITHUB_TOKEN;
+    const go = (auth) => fetch(`https://api.github.com/repos/${repo}/zipball/${ref}`, {
+      headers: Object.assign({ "user-agent": "ForeverDB-Sync-server" }, auth ? { authorization: "Bearer " + auth } : {}), redirect: "follow",
+    });
+    let r = await go(token);
+    if (token && (r.status === 401 || r.status === 403 || r.status === 404)) r = await go("");
+    if (!r.ok) return json({ error: "GitHub answered " + r.status }, 502);
+    return new Response(r.body, { headers: { "content-type": "application/zip" } });
+  }
+
+  async handle(path, request, url, u) {
+    const method = request.method;
+    if (path === "dev/login" && method === "POST") return this.login(request, u);
+    const dev = this.devOf(u);
+    if (path === "dev/me") return json({ dev });
+    if (!dev) return json({ error: "locked" }, 403);
+    if (path === "dev/repos") return json({ dev, repos: await this.repos() });
+    if (path === "dev/commits") return this.commits(url);
+    if (path === "dev/head") return this.head(url);
+    if (path === "dev/zip") return this.zip(url);
+    return json({ error: "not found" }, 404);
+  }
+
+  // ------------------------------------------------------------------ the owner's admin tool
+  async admin(path, request) {
+    const key = this.hub.env.ADMIN_KEY || this.hub.env.MOD_KEY;
+    const auth = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+    if (!key || !safeEqual(auth, key)) {
+      await new Promise((r) => setTimeout(r, 400));
+      return json({ error: "wrong admin key" }, 403, CORS);
+    }
+    const b = request.method === "POST" ? await request.json().catch(() => ({})) : {};
+    const sql = this.hub.sql;
+    const devs = () => this.hub.rows(`SELECT d.name AS name, d.created AS created, d.last AS last,
+      (SELECT COUNT(*) FROM users u WHERE u.dev = d.name) AS devices FROM devs d ORDER BY d.created`);
+    const out = (data, status) => json(data, status, CORS);
+    if (path === "admin/devs" && request.method === "GET") return out({ devs: devs(), repos: this.repoList() });
+    if (path === "admin/devs" && request.method === "POST") {
+      const name = cleanName(b.name);
+      if (name.length < 2) return out({ error: "A name needs 2 to 24 letters or numbers." }, 400);
+      if (this.hub.one("SELECT 1 AS x FROM devs WHERE lower(name) = lower(?)", name)) return out({ error: "That name is taken." }, 409);
+      const password = newPassword(), salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+      sql.exec("INSERT INTO devs (name, salt, hash, created) VALUES (?, ?, ?, ?)", name, salt, await hashPassword(password, salt), Date.now());
+      return out({ ok: true, name, password, devs: devs() });
+    }
+    if (path === "admin/devs/reset" && request.method === "POST") {
+      const d = this.hub.one("SELECT name FROM devs WHERE name = ?", String(b.name || ""));
+      if (!d) return out({ error: "No such tester." }, 404);
+      const password = newPassword(), salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+      sql.exec("UPDATE devs SET salt = ?, hash = ? WHERE name = ?", salt, await hashPassword(password, salt), d.name);
+      sql.exec("UPDATE users SET dev = NULL WHERE dev = ?", d.name);               // signed-in apps must sign in again
+      return out({ ok: true, name: d.name, password, devs: devs() });
+    }
+    if (path === "admin/devs/remove" && request.method === "POST") {
+      const name = String(b.name || "");
+      sql.exec("DELETE FROM devs WHERE name = ?", name);
+      sql.exec("UPDATE users SET dev = NULL WHERE dev = ?", name);
+      return out({ ok: true, devs: devs() });
+    }
+    if (path === "admin/repos" && request.method === "POST") {
+      const repo = String(b.repo || "").trim().replace(/^https:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/+$/, "");
+      if (!repoOk(repo)) return out({ error: "Write it as owner/repository, e.g. foreverfraddons/Questicus." }, 400);
+      const name = cleanName(b.name) || repo.split("/")[1];
+      sql.exec("INSERT INTO devrepos (repo, name, added) VALUES (?, ?, ?) ON CONFLICT (repo) DO UPDATE SET name = excluded.name", repo, name, Date.now());
+      return out({ ok: true, repos: this.repoList() });
+    }
+    if (path === "admin/repos/remove" && request.method === "POST") {
+      sql.exec("DELETE FROM devrepos WHERE repo = ? AND repo <> '-'", String(b.repo || ""));
+      return out({ ok: true, repos: this.repoList() });
+    }
+    return out({ error: "not found" }, 404);
+  }
+}
+export { CORS };

@@ -91,6 +91,39 @@ const addonTests = (async () => {
   check("addon: odd file names refused", bad);
 })();
 
+// dev portal: test builds straight from a repository, and back to the release
+const devrepos = require("../lib/devrepos");
+const devTests = (async () => {
+  const zipBuf = fs.readFileSync(path.join(__dirname, "fixtures", "repo.zip"));
+  const files = devrepos.unzip(zipBuf);
+  check("dev: zip read", files.some((f) => f.name.endsWith("Questicus/Core.lua") && f.data.toString().startsWith("-- new core")));
+  const folders = devrepos.addonFolders(files);
+  check("dev: addon folders found, ignored paths left out", Object.keys(folders).sort().join() === "Questicus,Questicus_deDE"
+    && !folders.Questicus.some((f) => f.rel.startsWith("dev/")) && folders.Questicus.some((f) => f.rel === "Media/icon.tga"));
+  const w = path.join(tmp, "wowdev"), ao = path.join(w, "Interface", "AddOns");
+  fs.mkdirSync(path.join(ao, "Questicus", "Media", "Textures"), { recursive: true });
+  fs.writeFileSync(path.join(ao, "Questicus", "Questicus.toc"), "## Version: 0.9.50\n\nCore.lua\n");
+  fs.writeFileSync(path.join(ao, "Questicus", "Core.lua"), "-- release core");
+  fs.writeFileSync(path.join(ao, "Questicus", "Media", "Textures", "map.blp"), "MAPART");
+  const info = { branch: "main", sha: "a".repeat(40), message: "Fix the arrow" };
+  const r = devrepos.install(w, "foreverfraddons/Questicus", info, zipBuf);
+  check("dev: installed both folders", r.folders.sort().join() === "Questicus,Questicus_deDE" && fs.readFileSync(path.join(ao, "Questicus", "Core.lua"), "utf8").startsWith("-- new core"));
+  check("dev: release copy kept as a backup", fs.readFileSync(path.join(w, "_ForeverDB-Sync-backups", "Questicus", "Core.lua"), "utf8") === "-- release core");
+  check("dev: map art the release added is carried over", fs.readFileSync(path.join(ao, "Questicus", "Media", "Textures", "map.blp"), "utf8") === "MAPART");
+  const st = devrepos.status(w)["foreverfraddons/Questicus"];
+  check("dev: status shows the test build", st && st.sha === info.sha && st.folders.length === 2 && st.message === "Fix the arrow");
+  devrepos.install(w, "foreverfraddons/Questicus", Object.assign({}, info, { sha: "b".repeat(40) }), zipBuf);
+  check("dev: a second test build doesn't overwrite the release backup", fs.readFileSync(path.join(w, "_ForeverDB-Sync-backups", "Questicus", "Core.lua"), "utf8") === "-- release core"
+    && devrepos.status(w)["foreverfraddons/Questicus"].sha === "b".repeat(40));
+  check("dev: nothing left behind in AddOns", fs.readdirSync(ao).sort().join() === "Questicus,Questicus_deDE");
+  const back = devrepos.restore(w, "foreverfraddons/Questicus");
+  check("dev: back to release (language pack had no release copy, so it goes)", back.restored.join() === "Questicus" && back.removed.join() === "Questicus_deDE"
+    && fs.readFileSync(path.join(ao, "Questicus", "Core.lua"), "utf8") === "-- release core" && !fs.existsSync(path.join(ao, "Questicus_deDE"))
+    && !devrepos.status(w)["foreverfraddons/Questicus"]);
+  let bad = false; try { devrepos.install(w, "x/y", info, Buffer.from("not a zip at all, sorry")); } catch (e) { bad = true; }
+  check("dev: a broken download changes nothing", bad && fs.readFileSync(path.join(ao, "Questicus", "Core.lua"), "utf8") === "-- release core");
+})();
+
 // the published database (the repo's own ForeverDB folder stands in for an installed addon)
 const repoDb = path.join(__dirname, "..", "..", "ForeverDB");
 const fake = path.join(tmp, "wow2");
@@ -98,6 +131,7 @@ fs.mkdirSync(path.join(fake, "Interface", "AddOns"), { recursive: true });
 fs.symlinkSync(repoDb, path.join(fake, "Interface", "AddOns", "ForeverDB"), "junction");
 (async () => {
   await addonTests;
+  await devTests;
   const db = new Database();
   const t0 = Date.now();
   const ov = await db.load(fake, path.join(tmp, "cache"), async () => { throw new Error("no network in tests"); });

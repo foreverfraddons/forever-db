@@ -9,6 +9,7 @@ const col = require("./lib/collector");
 const { Database } = require("./lib/database");
 const updater = require("./lib/updater");
 const addon = require("./lib/addon");
+const devrepos = require("./lib/devrepos");
 const { spawn } = require("child_process");
 
 const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/sync-app/server.json";
@@ -28,7 +29,7 @@ let update = { state: "idle" };          // idle | checking | none | downloading
 
 function loadSettings() {
   settings = Object.assign({
-    wowPath: "", everyMinutes: 30, clearAfterSend: false, startWithWindows: true, closeToTray: true, watchGame: true, autoUpdate: true, autoAddon: true, theme: "riverglades", fx: "fireflies", bgImage: "", bgDim: 70, install: "",
+    wowPath: "", everyMinutes: 30, clearAfterSend: false, startWithWindows: true, closeToTray: true, watchGame: true, autoUpdate: true, autoAddon: true, theme: "riverglades", fx: "fireflies", bgImage: "", bgDim: 70, devFollow: {}, install: "",
   }, readJson("settings.json", {}));
   if (!/^[0-9a-f]{48}$/.test(settings.install)) settings.install = crypto.randomBytes(24).toString("hex");
   if (!col.isWowPath(settings.wowPath)) settings.wowPath = col.findWow();
@@ -70,7 +71,7 @@ function publicState() {
     version: app.getVersion(), settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
     wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
     batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
-    history: history.slice(-200).reverse(), status, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
+    history: history.slice(-200).reverse(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
   };
 }
 const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state", publicState()); };
@@ -276,6 +277,7 @@ else {
     setTimeout(() => syncNow("start"), 4000);
     setTimeout(() => checkAddon(false), 6000);
     setInterval(() => checkAddon(false), 30000);            // every 30 seconds while the app runs
+    setInterval(() => devFollowTick(), 30000);              // dev portal: followed branches
     if (app.isPackaged) {
       // shortly after start, every 30 minutes, and when the window is brought up after a while
       setTimeout(() => checkUpdate(false), 8000);
@@ -363,6 +365,93 @@ ipcMain.handle("bg-image", () => {
     return { ok: true, url: "data:image/jpeg;base64," + img.toJPEG(85).toString("base64") };
   } catch (e) { return { ok: false }; }
 });
+// ------------------------------------------------------------------ dev portal (opened with Ctrl+Alt+Shift+D)
+// The tester accounts live on the server; this app never keeps a password. Signing in once unlocks this
+// install on the server, so it stays open until the owner removes or resets that tester.
+let devState = { dev: null, checked: 0, busy: "", message: "" };
+async function devApi(pathname, options) {
+  return api("dev/" + pathname, options);
+}
+async function devMe() {
+  try { const r = await devApi("me"); devState.dev = r.dev || null; } catch (e) { /* offline: keep the last answer */ }
+  devState.checked = Date.now();
+  return devState.dev;
+}
+async function devInstall(repo, branch, sha, message, quiet) {
+  if (!col.isWowPath(settings.wowPath)) throw new Error("Choose your game folder in Settings first.");
+  const base = await serverUrl();
+  devState.busy = repo; devState.message = "Downloading " + repo.split("/")[1] + " ..."; push();
+  try {
+    const r = await fetch(base + "/v1/dev/zip?repo=" + encodeURIComponent(repo) + "&ref=" + sha, {
+      headers: { "x-install": settings.install }, signal: AbortSignal.timeout(5 * 60000) });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "The server answered " + r.status);
+    const buf = Buffer.from(await r.arrayBuffer());
+    devState.message = "Installing ..."; push();
+    const done = devrepos.install(settings.wowPath, repo, { branch, sha, message }, buf);
+    if (!quiet) devState.message = "";
+    try {
+      if (quiet && Notification.isSupported()) new Notification({ title: repo.split("/")[1] + " test build updated",
+        body: (message || sha.slice(0, 7)) + " - type /reload in game.", icon: path.join(__dirname, "build", "icon.png") }).show();
+    } catch (e) { /* the portal shows it too */ }
+    return done;
+  } finally { devState.busy = ""; push(); }
+}
+// testers who follow a branch get each new commit within about a minute (checked every 30 seconds)
+let devFollowBusy = false;
+async function devFollowTick() {
+  const follow = settings.devFollow || {};
+  if (devFollowBusy || !Object.keys(follow).length || !col.isWowPath(settings.wowPath)) return;
+  devFollowBusy = true;
+  try {
+    if (!devState.dev && Date.now() - devState.checked > 5 * 60000) await devMe();
+    if (!devState.dev) return;
+    const installed = devrepos.status(settings.wowPath);
+    for (const [repo, branch] of Object.entries(follow)) {
+      const h = await devApi("head?repo=" + encodeURIComponent(repo) + "&branch=" + encodeURIComponent(branch));
+      const have = installed[repo];
+      if (h.sha && (!have || have.sha !== h.sha)) await devInstall(repo, branch, h.sha, h.message, true);
+    }
+  } catch (e) {
+    devState.message = "Following: " + String(e.message || e);
+  } finally { devFollowBusy = false; }
+}
+const devPublic = () => Object.assign({}, devState, {
+  installed: col.isWowPath(settings.wowPath) ? devrepos.status(settings.wowPath) : {}, follow: settings.devFollow || {} });
+ipcMain.handle("dev-me", async () => { await devMe(); return devPublic(); });
+ipcMain.handle("dev-login", async (_, name, password) => {
+  try {
+    const r = await devApi("login", { method: "POST", body: JSON.stringify({ name: String(name || ""), password: String(password || "") }) });
+    devState.dev = r.dev; devState.checked = Date.now();
+    return Object.assign({ ok: true }, devPublic());
+  } catch (e) { return { ok: false, error: String(e.message || e) }; }
+});
+ipcMain.handle("dev-repos", async () => {
+  try { const r = await devApi("repos"); return Object.assign({ ok: true, repos: r.repos }, devPublic()); }
+  catch (e) { if (/locked/.test(String(e.message))) devState.dev = null; return Object.assign({ ok: false, error: String(e.message || e) }, devPublic()); }
+});
+ipcMain.handle("dev-commits", async (_, repo, branch) => {
+  try { return Object.assign({ ok: true }, await devApi("commits?repo=" + encodeURIComponent(repo) + "&branch=" + encodeURIComponent(branch))); }
+  catch (e) { return { ok: false, error: String(e.message || e) }; }
+});
+ipcMain.handle("dev-install", async (_, repo, branch, sha, message) => {
+  try { const r = await devInstall(String(repo), String(branch), String(sha), String(message || "")); return Object.assign({ ok: true, done: r }, devPublic()); }
+  catch (e) { devState.message = ""; return Object.assign({ ok: false, error: String(e.message || e) }, devPublic()); }
+});
+ipcMain.handle("dev-restore", (_, repo) => {
+  try {
+    if (settings.devFollow && settings.devFollow[repo]) { delete settings.devFollow[repo]; writeJson("settings.json", settings); }
+    const r = devrepos.restore(settings.wowPath, String(repo));
+    return Object.assign({ ok: true, done: r }, devPublic());
+  } catch (e) { return Object.assign({ ok: false, error: String(e.message || e) }, devPublic()); }
+});
+ipcMain.handle("dev-follow", (_, repo, branch) => {
+  settings.devFollow = settings.devFollow || {};
+  if (branch) settings.devFollow[String(repo)] = String(branch); else delete settings.devFollow[String(repo)];
+  writeJson("settings.json", settings);
+  if (branch) setTimeout(devFollowTick, 500);
+  return devPublic();
+});
+
 ipcMain.handle("addon-check", async () => { await checkAddon(true); return publicState(); });
 ipcMain.handle("update-check", async () => { await checkUpdate(true); return publicState(); });
 ipcMain.handle("update-install", () => installUpdate());

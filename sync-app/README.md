@@ -35,3 +35,14 @@ on first start; the server only ever sees a hash of it and the name you choose.
 ## Moderating the chat
 `curl -X POST <address>/v1/mod -H "Authorization: Bearer <SYNC_MOD_KEY>" -d '{"muteNick":"Name"}'`
 (also `unmuteNick`, `remove` = a message id with optional `"mute": true`, `dropUploadsOfNick`).
+
+## Dev portal (testers only)
+Opened with **Ctrl+Alt+Shift+D** in the app - there is no button for it. A tester signs in once with the name and
+password the owner gave them; the server then marks that app install as unlocked, so the app keeps no password and
+never asks again (until the owner removes the tester or gives them a new password).
+The portal lists the addon repositories (default: Questicus, EyeKneed, Command Center, HealAssist), their branches and
+newest commits. "Install selected commit" puts that exact commit into the game's AddOns folder: the release copy is
+moved to `<game>\_ForeverDB-Sync-backups\` first and comes back with "Back to release"; map art and other `Media\`
+files the release has and the repository doesn't are kept. "Keep up to date with <branch>" installs every new commit
+on that branch by itself (checked every 30 seconds). Server: `server/src/dev.js`; app: `sync-app/lib/devrepos.js`.
+Tester accounts and the repository list are managed with the owner's own admin page (not in this repository).

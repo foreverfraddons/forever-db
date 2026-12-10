@@ -1,0 +1,176 @@
+// Dev portal, app side: puts an addon straight from its GitHub repository (one exact commit) into the game's
+// AddOns folder, so a tester gets a fix without a CurseForge release - and puts the release version back.
+//
+// - Every folder in the repository that holds "<folder>/<folder>.toc" (top level or one level down, e.g.
+//   Locales/Questicus_deDE) is an addon folder; paths listed under "ignore:" in the repository's .pkgmeta are left out.
+// - Before the first test build replaces a folder, the installed (release) copy is moved to
+//   <game>\_ForeverDB-Sync-backups\<folder>; "Back to release" moves it back.
+// - Files under Media\ that the release has and the repository doesn't (e.g. Questicus' map art, which only the
+//   release workflow adds) are carried over from the installed copy.
+// - Each test folder gets a small marker file, .fdbsync-dev.json: what was installed, from where.
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const zlib = require("zlib");
+
+const MARK = ".fdbsync-dev.json";
+const TMP = ".fdbsync-new", OLD = ".fdbsync-old";
+const NAME_OK = /^[A-Za-z0-9_\-.]+$/;
+
+// ---------------------------------------------------------------- a small zip reader (GitHub's zipballs)
+function unzip(buf) {
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 66000); i--) if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("Not a zip file.");
+  const count = buf.readUInt16LE(eocd + 10);
+  let p = buf.readUInt32LE(eocd + 16);
+  const files = [];
+  for (let n = 0; n < count; n++) {
+    if (buf.readUInt32LE(p) !== 0x02014b50) throw new Error("Damaged zip file.");
+    const method = buf.readUInt16LE(p + 10), csize = buf.readUInt32LE(p + 20), size = buf.readUInt32LE(p + 24);
+    const nlen = buf.readUInt16LE(p + 28), xlen = buf.readUInt16LE(p + 30), clen = buf.readUInt16LE(p + 32);
+    const local = buf.readUInt32LE(p + 42);
+    const name = buf.toString("utf8", p + 46, p + 46 + nlen);
+    p += 46 + nlen + xlen + clen;
+    if (name.endsWith("/")) continue;
+    const lstart = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
+    const raw = buf.subarray(lstart, lstart + csize);
+    const data = method === 0 ? raw : method === 8 ? zlib.inflateRawSync(raw) : null;
+    if (!data) throw new Error("Unsupported zip compression in " + name);
+    if (data.length !== size) throw new Error("Damaged file in the zip: " + name);
+    files.push({ name, data });
+  }
+  return files;
+}
+
+// ---------------------------------------------------------------- which folders are addons
+function ignoredPaths(pkgmeta) {
+  const out = [];
+  let inIgnore = false;
+  for (const line of String(pkgmeta || "").split(/\r?\n/)) {
+    if (/^ignore:\s*$/.test(line)) { inIgnore = true; continue; }
+    if (inIgnore) {
+      const m = /^\s+-\s+(.+?)\s*$/.exec(line);
+      if (m) out.push(m[1].replace(/^["']|["']$/g, "").replace(/\\/g, "/").replace(/\/+$/, ""));
+      else if (/^\S/.test(line)) inIgnore = false;
+    }
+  }
+  return out;
+}
+// files of the zip grouped into addon folders: { Questicus: [{ rel, data }], Questicus_deDE: [...] }
+function addonFolders(files) {
+  const root = files.length ? files[0].name.split("/")[0] + "/" : "";
+  const inRepo = files.filter((f) => f.name.startsWith(root)).map((f) => ({ path: f.name.slice(root.length), data: f.data }));
+  const pkg = inRepo.find((f) => f.path === ".pkgmeta");
+  const ignore = ignoredPaths(pkg && pkg.data.toString("utf8"));
+  const isIgnored = (p) => ignore.some((i) => p === i || p.startsWith(i + "/"));
+  const tocs = new Set(inRepo.map((f) => f.path));
+  const dirs = [];
+  for (const f of inRepo) {
+    const parts = f.path.split("/");
+    if (parts.length < 2 || parts.length > 3) continue;
+    const dir = parts.slice(0, -1).join("/"), base = parts[parts.length - 2];
+    if (parts[parts.length - 1] === base + ".toc" && NAME_OK.test(base) && !isIgnored(dir) && !dir.startsWith(".")) dirs.push({ dir, base });
+  }
+  const out = {};
+  for (const { dir, base } of dirs) {
+    if (out[base]) continue;                                       // first one wins
+    out[base] = inRepo.filter((f) => f.path.startsWith(dir + "/") && !isIgnored(f.path))
+      .map((f) => ({ rel: f.path.slice(dir.length + 1), data: f.data }))
+      .filter((f) => f.rel && !f.rel.split("/").some((s) => s === ".." || s === ""));
+  }
+  void tocs;
+  return out;
+}
+
+// ---------------------------------------------------------------- the game's folders
+const addonsDir = (wow) => path.join(wow, "Interface", "AddOns");
+const backupDir = (wow) => path.join(wow, "_ForeverDB-Sync-backups");
+function markerOf(dir) {
+  try { return JSON.parse(fs.readFileSync(path.join(dir, MARK), "utf8")); } catch (e) { return null; }
+}
+function listFiles(dir, prefix = "") {
+  let out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const rel = prefix ? prefix + "/" + e.name : e.name;
+    if (e.isDirectory()) out = out.concat(listFiles(path.join(dir, e.name), rel)); else out.push(rel);
+  }
+  return out;
+}
+// what is installed from test builds: { Questicus: { repo, branch, sha, message, at, folders }, ... } keyed by repo
+function status(wow) {
+  const out = {};
+  let names = [];
+  try { names = fs.readdirSync(addonsDir(wow)); } catch (e) { return out; }
+  for (const n of names) {
+    const m = markerOf(path.join(addonsDir(wow), n));
+    if (!m || !m.repo) continue;
+    const s = out[m.repo] || (out[m.repo] = Object.assign({}, m, { folders: [] }));
+    s.folders.push(n);
+    s.backups = (s.backups || 0) + (fs.existsSync(path.join(backupDir(wow), n)) ? 1 : 0);
+  }
+  return out;
+}
+
+function install(wow, repo, info, zipBuf) {
+  const root = addonsDir(wow);
+  if (!fs.existsSync(root)) throw new Error("No AddOns folder in the game folder.");
+  const folders = addonFolders(unzip(zipBuf));
+  const names = Object.keys(folders);
+  if (!names.length) throw new Error("No addon folder found in " + repo + ".");
+  const mark = { repo, branch: info.branch || "", sha: info.sha, message: info.message || "", at: Date.now() };
+  fs.mkdirSync(backupDir(wow), { recursive: true });
+  try {
+    for (const n of names) {
+      const tmp = path.join(root, n + TMP), live = path.join(root, n);
+      fs.rmSync(tmp, { recursive: true, force: true });
+      for (const f of folders[n]) {
+        const dest = path.join(tmp, ...f.rel.split("/"));
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.writeFileSync(dest, f.data);
+      }
+      // art the release adds (Media\...) and the repository doesn't have: keep the installed copy's
+      if (fs.existsSync(live)) {
+        const have = new Set(folders[n].map((f) => f.rel.toLowerCase()));
+        for (const rel of listFiles(live)) {
+          if (!/^media\//i.test(rel) || have.has(rel.toLowerCase())) continue;
+          const dest = path.join(tmp, ...rel.split("/"));
+          fs.mkdirSync(path.dirname(dest), { recursive: true });
+          fs.copyFileSync(path.join(live, ...rel.split("/")), dest);
+        }
+      }
+      fs.writeFileSync(path.join(tmp, MARK), JSON.stringify(mark, null, 1));
+    }
+    for (const n of names) {
+      const tmp = path.join(root, n + TMP), live = path.join(root, n), old = path.join(root, n + OLD), bak = path.join(backupDir(wow), n);
+      fs.rmSync(old, { recursive: true, force: true });
+      if (fs.existsSync(live)) {
+        // the first test build keeps the release copy; later ones replace the previous test build
+        if (!markerOf(live) && !fs.existsSync(bak)) fs.renameSync(live, bak); else fs.renameSync(live, old);
+      }
+      try { fs.renameSync(tmp, live); } catch (e) { if (fs.existsSync(old)) fs.renameSync(old, live); throw e; }
+      fs.rmSync(old, { recursive: true, force: true });
+    }
+  } finally {
+    for (const n of names) fs.rmSync(path.join(root, n + TMP), { recursive: true, force: true });
+  }
+  return Object.assign(mark, { folders: names });
+}
+
+// back to the release copy that was kept; a folder with no kept copy is removed (reinstall it from CurseForge)
+function restore(wow, repo) {
+  const root = addonsDir(wow);
+  const s = status(wow)[repo];
+  if (!s) return { restored: [], removed: [] };
+  const restored = [], removed = [];
+  for (const n of s.folders) {
+    const live = path.join(root, n), bak = path.join(backupDir(wow), n), old = path.join(root, n + OLD);
+    fs.rmSync(old, { recursive: true, force: true });
+    fs.renameSync(live, old);
+    if (fs.existsSync(bak)) { fs.renameSync(bak, live); restored.push(n); } else removed.push(n);
+    fs.rmSync(old, { recursive: true, force: true });
+  }
+  return { restored, removed };
+}
+
+module.exports = { unzip, ignoredPaths, addonFolders, status, install, restore, MARK };

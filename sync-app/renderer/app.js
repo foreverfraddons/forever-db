@@ -16,7 +16,7 @@ const newerVersion = (a, b) => { const x = String(a).split(".").map(Number), y =
 const kb = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round((b || 0) / 1024)) + " KB");
 
 let state = null, online = null, dbInfo = null, dismissedUpdate = "";
-const TITLES = { dashboard: "Dashboard", uploads: "My uploads", database: "Database", chat: "Chat", settings: "Settings" };
+const TITLES = { dashboard: "Dashboard", uploads: "My uploads", database: "Database", chat: "Chat", settings: "Settings", dev: "Dev portal" };
 
 // ------------------------------------------------------------------ navigation
 function go(page) {
@@ -25,6 +25,129 @@ function go(page) {
   $("#title").textContent = TITLES[page];
   if (page === "database") loadDatabase();
   if (page === "chat") $("#chatLog").scrollTop = 1e9;
+  if (page === "dev") openDev();
+}
+// ------------------------------------------------------------------ dev portal: Ctrl+Alt+Shift+D, nowhere else
+let lastPage = "dashboard";
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.altKey && e.shiftKey && (e.code === "KeyD" || String(e.key).toLowerCase() === "d")) {
+    e.preventDefault();
+    const onDev = !$("#page-dev").hidden;
+    if (onDev) go(lastPage); else { lastPage = ($$(".page").find((p) => !p.hidden) || { id: "page-dashboard" }).id.slice(5); go("dev"); }
+  }
+});
+let devRepos = [], devInfo = null;
+const devCommits = {};            // repo -> { branch, list, pick }
+async function openDev() {
+  $("#devMsg").textContent = ""; $("#devMsg").className = "muted";
+  devInfo = await window.api.devMe();
+  showDev();
+  if (devInfo.dev) loadDevRepos();
+}
+function showDev() {
+  const open = !!(devInfo && devInfo.dev);
+  $("#devLock").hidden = open; $("#devOpen").hidden = !open;
+  if (open) $("#devWho").textContent = devInfo.dev; else setTimeout(() => $("#devName").focus(), 50);
+}
+$("#devForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#devGo").disabled = true; $("#devMsg").className = "muted"; $("#devMsg").textContent = "Checking ...";
+  const r = await window.api.devLogin($("#devName").value, $("#devPass").value);
+  $("#devGo").disabled = false; $("#devPass").value = "";
+  if (!r.ok) { $("#devMsg").className = "bad"; $("#devMsg").textContent = r.error; return; }
+  devInfo = r; showDev(); loadDevRepos();
+});
+$("#devRefresh").addEventListener("click", () => { for (const k of Object.keys(devCommits)) delete devCommits[k]; loadDevRepos(); });
+async function loadDevRepos() {
+  $("#devStatus").textContent = "Loading ...";
+  const r = await window.api.devRepos();
+  devInfo = r;
+  if (!r.dev) { showDev(); return; }
+  if (!r.ok) { $("#devStatus").textContent = r.error; return; }
+  devRepos = r.repos; $("#devStatus").textContent = "";
+  for (const repo of devRepos) {
+    const inst = r.installed[repo.repo];
+    const branch = (r.follow[repo.repo]) || (inst && inst.branch) || repo.branch;
+    if (!devCommits[repo.repo] || devCommits[repo.repo].branch !== branch) devCommits[repo.repo] = { branch, list: null };
+  }
+  renderDev();
+  for (const repo of devRepos) if (!repo.error) loadCommits(repo.repo);
+}
+async function loadCommits(repo) {
+  const c = devCommits[repo];
+  const r = await window.api.devCommits(repo, c.branch);
+  c.list = r.ok ? r.commits : []; c.error = r.ok ? "" : r.error;
+  if (!c.pick && c.list.length) c.pick = c.list[0].sha;
+  renderDev();
+}
+const short = (sha) => String(sha || "").slice(0, 7);
+const when = (iso) => (iso ? ago(Date.parse(iso)) : "");
+function renderDev() {
+  const box = $("#devRepos"); box.replaceChildren();
+  const installed = (devInfo && devInfo.installed) || {}, follow = (devInfo && devInfo.follow) || {};
+  const busy = state && state.dev && state.dev.busy;
+  for (const repo of devRepos) {
+    const card = el("div", "card repo");
+    const head = el("div", "card-head"); const h = el("h2", "", repo.name); head.append(h);
+    head.append(el("span", "muted", repo.repo + (repo.private ? " · private" : "")));
+    card.append(head);
+    if (repo.error) { card.append(el("div", "muted", repo.error)); box.append(card); continue; }
+    const inst = installed[repo.repo];
+    const st = el("div", "state " + (inst ? "test" : "rel"));
+    st.append(el("i", "light"));
+    const sd = el("div");
+    if (inst) {
+      sd.append(el("b", "", "Testing: " + (inst.branch || "commit") + " "), el("code", "", short(inst.sha)), document.createTextNode(" " + (inst.message || "")));
+      sd.append(el("div", "muted", "installed " + ago(inst.at) + (follow[repo.repo] ? " · follows " + follow[repo.repo] + " - new commits install by themselves" : "")));
+    } else sd.append(el("b", "", "Release version"), el("div", "muted", "whatever CurseForge installed - nothing from the repository"));
+    st.append(sd);
+    if (inst) { const back = el("button", "btn", "Back to release"); back.disabled = !!busy; back.addEventListener("click", () => devRestore(repo.repo)); st.append(back); }
+    card.append(st);
+    const c = devCommits[repo.repo] || { branch: repo.branch };
+    const ctl = el("div", "row-ctl");
+    const sel = el("select", "in"); sel.setAttribute("aria-label", "Branch");
+    for (const b of repo.branches || []) { const o = el("option", "", b.name); o.value = b.name; if (b.name === c.branch) o.selected = true; sel.append(o); }
+    sel.addEventListener("change", () => { devCommits[repo.repo] = { branch: sel.value, list: null }; renderDev(); loadCommits(repo.repo); });
+    const go1 = el("button", "btn primary", "Install selected commit");
+    go1.disabled = !!busy || !c.pick;
+    go1.addEventListener("click", () => {
+      const pick = (c.list || []).find((x) => x.sha === c.pick);
+      if (pick) devInstall(repo.repo, c.branch, pick.sha, pick.message);
+    });
+    const fl = el("label", "follow"); const cb = el("input"); cb.type = "checkbox"; cb.className = "sw-in";
+    cb.checked = follow[repo.repo] === c.branch;
+    cb.addEventListener("change", async () => { devInfo = await window.api.devFollow(repo.repo, cb.checked ? c.branch : ""); renderDev(); });
+    fl.append(cb, document.createTextNode("Keep up to date with " + c.branch));
+    ctl.append(sel, go1, fl);
+    card.append(ctl);
+    const list = el("div", "commits");
+    if (!c.list) list.append(el("div", "muted", "Loading commits ..."));
+    else if (c.error) list.append(el("div", "muted", c.error));
+    else for (const cm of c.list) {
+      const lab = el("label", inst && inst.sha === cm.sha ? "now" : "");
+      const rb = el("input"); rb.type = "radio"; rb.name = "pick-" + repo.repo; rb.checked = c.pick === cm.sha;
+      rb.addEventListener("change", () => { c.pick = cm.sha; renderDev(); });
+      lab.append(rb, el("code", "", short(cm.sha)), el("span", "msg", cm.message), el("span", "muted", (inst && inst.sha === cm.sha ? "installed · " : "") + when(cm.at)));
+      list.append(lab);
+    }
+    card.append(list);
+    box.append(card);
+  }
+  if (busy || (state && state.dev && state.dev.message)) $("#devStatus").textContent = state.dev.message || "Working ...";
+}
+async function devInstall(repo, branch, sha, message) {
+  $("#devStatus").textContent = "Installing ...";
+  const r = await window.api.devInstall(repo, branch, sha, message);
+  devInfo = r;
+  $("#devStatus").textContent = r.ok ? "Installed " + r.done.folders.join(", ") + " - type /reload in game." : r.error;
+  renderDev();
+}
+async function devRestore(repo) {
+  const r = await window.api.devRestore(repo);
+  devInfo = r;
+  $("#devStatus").textContent = r.ok ? (r.done.restored.length ? "Release version back: " + r.done.restored.join(", ") : "")
+    + (r.done.removed.length ? " Removed (no release copy was kept - reinstall from CurseForge): " + r.done.removed.join(", ") : "") + " - type /reload in game." : r.error;
+  renderDev();
 }
 $("#nav").addEventListener("click", (e) => {
   const b = e.target.closest("button");
