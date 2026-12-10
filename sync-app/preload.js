@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld("api", {
   devInstall: call("dev-install"), devRestore: call("dev-restore"), devFollow: call("dev-follow"), shots: call("shots"), setBg: call("set-bg"), pickImage: call("pick-image"), bgImage: call("bg-image"), updateInstall: call("update-install"),
   ownerMe: call("owner-me"), ownerLogin: call("owner-login"), ownerLogout: call("owner-logout"), ownerList: call("owner-list"), ownerTicket: call("owner-ticket"),
   ownerChange: call("owner-change"), ownerSeen: call("owner-seen"), ownerShot: call("owner-shot"), ownerExport: call("owner-export"), ownerExportOpen: call("owner-export-open"),
+  ownerRoutes: call("owner-routes"), ownerSend: call("owner-send"), ownerJobs: call("owner-jobs"), ownerOpenJobs: call("owner-open-jobs"),
   bugsMine: call("bugs-mine"),
   dbOverview: call("db-overview"), dbRows: call("db-rows"), openLink: call("open-link"),
   window: (what) => ipcRenderer.send("window", what),

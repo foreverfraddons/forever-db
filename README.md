@@ -258,6 +258,16 @@ Center module) - or one the player isn't sure about. Other addons can open it pr
   note, a reply to the player and the addon it belongs to, and **Export for Claude** writes
   `Documents\ForeverDB Bug Tickets\T-<n> <title>\ticket.md` + the screenshots and copies the text. New tickets raise a
   Windows notification (checked every 30 seconds). Server: `server/src/bugs.js` (10 reports a day per player, JPEG only).
+- **Send to Claude** (ticket page, sync app 1.0.20): the app works out which chats fix the bug - from the fresh Lua errors
+  (where an error happens counts 3x, the rest of its stack 1x; Command Center errors go to the chat that owns the file:
+  UnitFrames.lua -> Unit Frames, ...), the addon the owner set, the player's pick - ticks the best one, and the owner
+  can tick more or add any chat. Pressing **Send to Claude** (the owner's approval) exports the ticket and writes a job
+  into the shared folder `Documents\ForeverDB Bug Tickets\_Chat Jobs\jobs-<chat>.md` (newest first, never twice),
+  which every Claude chat reads when it starts working; the ticket goes to "Looking into it". The chats' answers
+  (Status, Done, "Player line:") show on the ticket, with a button to use the player lines as the reply.
+- **Stale errors:** reports mark errors from an earlier BugGrabber session (`old`, with its time), from an addon updated
+  since (`vOld`, both versions) or switched off now (`off`); they're listed apart ("Older errors - probably fixed
+  already") and never decide the suspected addon or the chat.
 
 ## DBCollector (the `ForeverDB_Collector` folder)
 

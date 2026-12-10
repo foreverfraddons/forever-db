@@ -538,6 +538,60 @@ ipcMain.handle("owner-export-open", async () => ownerCall(async () => {
   shell.openPath(ticketsDir());
   return { dir: ticketsDir(), count: done.length };
 }));
+// "Send to Claude": the ticket goes straight to the chats that fix it - written into the shared _Chat Jobs folder
+// (Documents\ForeverDB Bug Tickets\_Chat Jobs\jobs-<chat>.md), which every chat reads when it starts working.
+// Pressing the button is Jeffrey's approval; the chat still has to be opened (a chat can't be woken from outside).
+const jobsDir = () => path.join(ticketsDir(), "_Chat Jobs");
+function writeAtomic(file, text) {
+  const tmp = file + ".fdbsync-tmp";
+  fs.writeFileSync(tmp, text, "utf8");
+  fs.renameSync(tmp, file);
+}
+async function sendToClaude(id, slugs) {
+  slugs = [...new Set((slugs || []).map(String))].filter(bugs.SLUG_OK);
+  if (!slugs.length) throw new Error("Pick at least one chat to send it to.");
+  const ex = await exportTicket(id);                      // ticket.md + screenshots, the job points at them
+  const bug = ex.bug, ticket = bugs.ticketName(bug), routes = bugs.chatsFor(bug);
+  const all = slugs.map((s) => routes.find((r) => r.slug === s) || { slug: s, name: bugs.CHATS[s], why: "Jeffrey picked this chat" });
+  fs.mkdirSync(jobsDir(), { recursive: true });
+  const sent = [], already = [];
+  for (const slug of slugs) {
+    const file = path.join(jobsDir(), bugs.jobsFile(slug));
+    let text = "";
+    try { text = fs.readFileSync(file, "utf8"); } catch (e) { text = ""; }
+    const next = bugs.addJob(text, slug, bugs.jobText(bug, slug, all, path.basename(ex.dir)), ticket);
+    if (next === null) { already.push(slug); continue; }
+    writeAtomic(file, next);
+    sent.push(slug);
+  }
+  // the player sees "Looking into it"; the note says where it went
+  const note = (bug.note ? bug.note + "\n" : "") + `Sent to Claude ${new Date().toISOString().slice(0, 10)}: ${slugs.map(bugs.jobsFile).join(", ")}`;
+  try { await api("owner/bug", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: bug.id, note, status: bug.status === "new" ? "looking" : bug.status }) }); } catch (e) { /* the jobs are written either way */ }
+  ownerTick();
+  return { sent, already, dir: jobsDir() };
+}
+// what the chats wrote back for one ticket: [{ slug, name, status, done, player }]
+function jobsFor(id) {
+  const ticket = bugs.ticketName({ id });
+  let files = [];
+  try { files = fs.readdirSync(jobsDir()).filter((f) => /^jobs-[a-z0-9-]+\.md$/.test(f)); } catch (e) { return []; }
+  const out = [];
+  for (const f of files) {
+    try {
+      const st = bugs.jobStatus(fs.readFileSync(path.join(jobsDir(), f), "utf8"), ticket);
+      const slug = f.slice(5, -3);
+      if (st) out.push(Object.assign({ slug, name: bugs.CHATS[slug] || slug }, st));
+    } catch (e) { /* being written */ }
+  }
+  return out;
+}
+ipcMain.handle("owner-routes", async (_, id) => ownerCall(async () => {
+  const { bug } = await api("owner/bug?id=" + Number(id));
+  return { routes: bugs.chatsFor(bug), chats: bugs.CHATS, jobs: jobsFor(id) };
+}));
+ipcMain.handle("owner-send", async (_, id, slugs) => ownerCall(() => sendToClaude(Number(id), slugs)));
+ipcMain.handle("owner-jobs", (_, id) => ({ ok: true, jobs: jobsFor(Number(id)) }));
+ipcMain.handle("owner-open-jobs", () => { fs.mkdirSync(jobsDir(), { recursive: true }); shell.openPath(jobsDir()); return { ok: true }; });
 ipcMain.handle("bugs-mine", async () => refreshMine());
 
 // ------------------------------------------------------------------ dev portal (opened with Ctrl+Alt+Shift+D)

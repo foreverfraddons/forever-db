@@ -173,6 +173,37 @@ const devTests = (async () => {
   check("bugs: export for Claude - title, triage pointer, suspects, errors, addons, screenshot file", md.startsWith("# Bug ticket T-0042: Arrow points through the wall") && md.includes("claude/bug-triage-notes.md")
     && md.includes("`EverArrow` (12)") && md.includes("attempt to index nil") && md.includes("- EverArrow 0.4 *") && md.includes("`screenshot-1.jpg`") && md.includes("**Owner's note:** check floors"));
   check("bugs: the player's text can't break out of its block", md.includes("~~~~\nHas ``` inside\n~~~~"));
+  // Send to Claude: which chats, the job text, writing it into the chat's jobs file, reading the answer back
+  const tk = { id: 42, title: "Arrow wrong", addon: "Questicus", addonTitle: "Questicus", sev: 3, nick: "Ossa", shots: 1, text: "line one\nline two", guess: "",
+    ctx: { game: "1.60.1", zone: "Orgrimmar", level: 20, race: "Orc", class: "WARRIOR", addons: ["Questicus 0.9.41 *", "EverArrow 0.4 *", "CommandCenter 3.0 * (off)"], errors: [
+      { m: "Interface/AddOns/EverArrow/Nav.lua:12: nil", s: "Interface/AddOns/EverArrow/Nav.lua:12: in f\nInterface/AddOns/Questicus/Arrow.lua:88: in g", n: 4, a: "EverArrow" },
+      { m: "Interface/AddOns/CommandCenter/UnitFrames.lua:3584: bad", n: 9, a: "CommandCenter", off: true },
+      { m: "Interface/AddOns/EverArrow/Old.lua:1: old", n: 1077, a: "EverArrow", old: true, when: "2026/12/07 07:06:00" },
+      { m: "Interface/AddOns/CommandCenter/QuickBar.lua:10: x", n: 1, a: "CommandCenter", prev: true }] } };
+  const routes = bugs.chatsFor(tk);
+  check("send: fresh errors decide the chat (where it happened first, then the stack); stale ones don't count", routes[0].slug === "everarrow" && routes[0].weight === 12
+    && routes.map((r) => r.slug).join() === "everarrow,questicus,command-center" && !routes.some((r) => r.slug === "unitframes"));
+  check("send: Command Center errors go to the chat that owns the file", bugs.chatOf("CommandCenter", "UnitFrames.lua") === "unitframes" && bugs.chatOf("CommandCenter", "QuickBar.lua") === "command-center"
+    && bugs.chatOf("ForeverDB_Collector", "BugReport.lua") === "bug-reporter" && bugs.chatOf("Questicus_deDE") === "questicus" && bugs.chatOf("Details") === null);
+  check("send: the player's pick is offered when no error points at it", bugs.chatsFor(Object.assign({}, tk, { addon: "CCBOAB", ctx: { errors: [] } }))[0].slug === "boab");
+  const job = bugs.jobText(tk, "everarrow", routes, "T-0042 Arrow wrong");
+  check("send: the job - ticket, player's words, why, other chats, this addon's fresh errors only, the ticket folder, Done line",
+    job.startsWith("## T-0042 - Arrow wrong - Status: Open\n") && job.includes("  > line two") && job.includes("Why this chat: error in EverArrow/Nav.lua (4x)")
+    && job.includes("Also sent to: jobs-questicus.md, jobs-command-center.md") && job.includes("Nav.lua:12: nil") && !job.includes("Old.lua")
+    && job.includes("1 older error(s)") && job.includes("..\\T-0042 Arrow wrong\\ticket.md") && job.includes("- Installed: EverArrow 0.4 *") && /- Done: \(write/.test(job));
+  const existing = "# Bug jobs for EverArrow (the EverArrow chat)\nNewest first. ...\n\n## T-0001 - Old one - Status: Done\n- Done: r30.\n";
+  const both = bugs.addJob(existing, "everarrow", job, "T-0042");
+  check("send: new job goes on top, under the header, older jobs kept", both.indexOf("## T-0042") < both.indexOf("## T-0001") && both.startsWith("# Bug jobs for EverArrow") && both.includes("- Done: r30."));
+  check("send: never twice into the same file", bugs.addJob(both, "everarrow", job, "T-0042") === null);
+  check("send: a new jobs file gets the header", bugs.addJob("", "boab", job, "T-0042").startsWith("# Bug jobs for B.O.A.B. (the B.O.A.B. chat)"));
+  const answered = both.replace("## T-0042 - Arrow wrong - Status: Open", "## T-0042 - Arrow wrong - Status: Done")
+    .replace(/- Done: \(write[^\n]*/, '- Done: EverArrow 0.6.11, commit abc123: floors fixed.\n  Player line: "The arrow follows the tunnel again."');
+  const st = bugs.jobStatus(answered, "T-0042");
+  check("send: the chat's answer is read back (status, Done text, player line)", st.status === "Done" && st.done.includes("0.6.11") && st.player === "The arrow follows the tunnel again.");
+  check("send: no answer yet = Open with no Done text", bugs.jobStatus(both, "T-0042").status === "Open" && bugs.jobStatus(both, "T-0042").done === "" && bugs.jobStatus(both, "T-0099") === null);
+  const mdx = bugs.ticketMarkdown(Object.assign({ created: Date.now(), status: "new" }, tk));
+  check("send: ticket.md keeps stale errors apart and names the chats", mdx.includes("## Lua errors (2)") && mdx.includes("## Older errors - probably fixed already (2)")
+    && mdx.includes("earlier session 2026/12/07 07:06:00") && mdx.includes("CommandCenter is switched off now") && mdx.includes("EverArrow (jobs-everarrow.md)"));
   check("bugs: export folder name is safe on Windows", bugs.folderName({ id: 7, title: 'Why? "Bags" <don\'t> open: a/b\\c*' }) === "T-0007 Why Bags don't open a b c");
 }
 

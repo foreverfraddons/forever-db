@@ -80,20 +80,26 @@ do
   B.hooked = ok
 end
 
+-- BugGrabber keeps errors for days: only this session's count; older ones ride along marked `old` (with their time),
+-- so nobody fixes an error that an update already fixed (ticket T-0001: a 3-day-old EverArrow error)
 local function grabberErrors()
   local bg = rawget(_G, "BugGrabber")
-  if type(bg) ~= "table" or type(bg.GetDB) ~= "function" then return {} end
+  if type(bg) ~= "table" or type(bg.GetDB) ~= "function" then return {}, {} end
   local ok, db = pcall(bg.GetDB, bg)
-  if not ok or type(db) ~= "table" then return {} end
-  local out = {}
-  for i = #db, max(1, #db - 15), -1 do
+  if not ok or type(db) ~= "table" then return {}, {} end
+  local session
+  if type(bg.GetSessionId) == "function" then local oks, sid = pcall(bg.GetSessionId, bg); if oks then session = tonumber(sid) end end
+  local now, older = {}, {}
+  for i = #db, max(1, #db - 30), -1 do
     local e = db[i]
     if type(e) == "table" then
-      out[#out + 1] = { m = tostring(e.message or ""):sub(1, 600), s = tostring(e.stack or ""):sub(1, 1500), n = tonumber(e.counter) or 1,
-        t = tonumber(e.time) or nil, k = "buggrabber", a = folderOf(e.message) or folderOf(e.stack) }
+      local x = { m = tostring(e.message or ""):sub(1, 600), s = tostring(e.stack or ""):sub(1, 1500), n = tonumber(e.counter) or 1,
+        when = type(e.time) == "string" and e.time or nil, k = "buggrabber", a = folderOf(e.message) or folderOf(e.stack) }
+      if session and tonumber(e.session) and tonumber(e.session) ~= session then x.old = true; older[#older + 1] = x
+      else now[#now + 1] = x end
     end
   end
-  return out
+  return now, older
 end
 
 ---------------------------------------------------------------------------
@@ -184,18 +190,33 @@ local function context(withName)
     errorsHooked = B.hooked and true or false,
   }
   if withName then ctx.character = UnitName and UnitName("player") or nil end
-  -- this session's errors (newest first), BugGrabber's, then the last session's
-  local errs = {}
-  for i = #errors, 1, -1 do errs[#errs + 1] = errors[i] end
-  for _, e in ipairs(grabberErrors()) do errs[#errs + 1] = e end
-  for _, e in ipairs(SV().lastErrors) do
-    if type(e) == "table" then
-      local c = {}; for k, x in pairs(e) do c[k] = x end; c.prev = true
-      errs[#errs + 1] = c
+  -- this session's errors (newest first; ours + BugGrabber's), then the last session's, then BugGrabber's older ones.
+  -- Each is marked so the guess and the fixing chat can tell fresh from stale: prev (last session), old (an earlier
+  -- BugGrabber session, with its time), vOld (its addon was updated since), off (its addon isn't loaded now).
+  local errs, seen = {}, {}
+  local function add(e, mark)
+    if type(e) ~= "table" then return end
+    local key = tostring(e.m or ""):sub(1, 300)
+    if seen[key] then return end
+    seen[key] = true
+    local c = {}; for k, x in pairs(e) do c[k] = x end
+    if mark then c[mark] = true end
+    if c.a then
+      local cur = meta(c.a, "Version")
+      if not c.v then c.v = cur end
+      if c.v and cur and c.v ~= cur then c.vOld = true; c.vNow = cur end
+      if addonLoaded and not addonLoaded(c.a) then c.off = true end
     end
+    errs[#errs + 1] = c
   end
+  local bgNow, bgOld = grabberErrors()
+  for i = #errors, 1, -1 do add(errors[i]) end
+  for _, e in ipairs(bgNow) do add(e) end
+  for _, e in ipairs(SV().lastErrors) do add(e, "prev") end
+  local fresh = #errs
+  for _, e in ipairs(bgOld) do if #errs - fresh < 4 then add(e) end end
   ctx.errors = {}
-  for i = 1, min(12, #errs) do ctx.errors[i] = errs[i] end
+  for i = 1, min(14, #errs) do ctx.errors[i] = errs[i] end
   return ctx
 end
 B.Context = context
@@ -675,7 +696,11 @@ ev:SetScript("OnEvent", function(_, e, a1, a2)
   elseif e == "PLAYER_LOGOUT" then
     local d = SV()
     d.lastErrors = {}
-    for i = #errors, max(1, #errors - 9), -1 do d.lastErrors[#d.lastErrors + 1] = errors[i] end
+    for i = #errors, max(1, #errors - 9), -1 do
+      local e = errors[i]
+      if e.a and not e.v then e.v = meta(e.a, "Version") end          -- remembered, to tell later if it was updated since
+      d.lastErrors[#d.lastErrors + 1] = e
+    end
   elseif e == "SCREENSHOT_SUCCEEDED" then
     if pendingShot then B:ShotDone(true)
     else

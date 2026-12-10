@@ -63,7 +63,7 @@ export class Bugs {
     const count = {};
     const folders = (t) => [...String(t || "").matchAll(/[Ii]nterface[\\/][Aa]dd[Oo]ns[\\/]([^\\/\s]+)[\\/]/g)].map((m) => m[1]).filter((f) => !/^Blizzard_/.test(f));
     for (const e of (ctx && Array.isArray(ctx.errors) ? ctx.errors : Object.values((ctx && ctx.errors) || {}))) {
-      if (!e || typeof e !== "object") continue;
+      if (!e || typeof e !== "object" || e.old || e.vOld || e.off) continue;   // stale: an earlier session / updated since / addon now off
       const w = (Number(e.n) || 1) * (e.prev ? 0.5 : 1);
       const origin = folders(e.m)[0] || (e.a ? String(e.a) : "") || folders(e.s)[0];
       const all = new Set(folders(e.s));

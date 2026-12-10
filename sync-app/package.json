@@ -1,7 +1,7 @@
 {
   "name": "forever-db-sync",
   "productName": "ForeverDB Sync",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "description": "Sends what the ForeverDB collector found in WoW: Forever to the database, and shows the database.",
   "author": "Fatedfr",
   "license": "GPL-3.0",

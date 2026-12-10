@@ -310,3 +310,16 @@ code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; col
 @media (max-width: 1150px) { .tixwrap { grid-template-columns: 300px 1fr; } .tkedit { grid-template-columns: 1fr; } }
 /* the sidebar's display:flex beat the hidden attribute: the Dev portal tab showed for everyone before it was unlocked */
 nav button[hidden] { display: none; }
+
+/* 1.0.20: Send to Claude - the ticket goes straight to the chats that fix it */
+.sendbox { margin-top: 18px; padding: 16px; border: 1px solid rgba(var(--accent-rgb), 0.35); border-radius: 12px; background: rgba(var(--accent-rgb), 0.05); }
+.sendhead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; } .sendhead h3 { margin: 0 !important; color: var(--mint) !important; }
+.sendlist { display: grid; gap: 6px; margin-bottom: 12px; }
+.sendchat { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); cursor: pointer; }
+.sendchat:hover { border-color: var(--line2); } .sendchat input { accent-color: var(--mint); margin-top: 3px; width: 16px; height: 16px; flex: none; }
+.sendchat b { display: block; color: var(--text); font-weight: 600; } .sendchat small { color: var(--text3); font-size: 12px; overflow-wrap: anywhere; }
+.sendrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .sendrow select { min-width: 200px; }
+.sendbox .note { margin-top: 10px; } .sendbox .note[hidden] { display: none; }
+.jobsback h3 { margin-top: 14px !important; } .jobrow { display: grid; grid-template-columns: auto auto 1fr; gap: 4px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.jobrow b { color: var(--text); font-weight: 600; } .jobrow p { grid-column: 1 / -1; margin: 0; color: var(--text2); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.jobsback .btn { margin-top: 8px; }

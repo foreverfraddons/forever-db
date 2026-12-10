@@ -396,9 +396,9 @@ function renderTicket() {
   const ntL = el("label", "wide", "Private note (only you see it; goes into the export for Claude)"); const nt = el("textarea"); nt.value = b.note || ""; ntL.append(nt);
   const acts = el("div", "tkactions wide");
   const save = el("button", "btn", "Save");
-  const exp = el("button", "btn primary", "Export for Claude");
-  exp.title = "Saves ticket.md + screenshots in Documents\\ForeverDB Bug Tickets and copies the text, ready to paste into the bug triage chat";
-  const note = el("div", "note", "Export for Claude saves the ticket and its screenshots in a folder and copies the text - paste it into your bug triage chat.");
+  const exp = el("button", "btn ghost", "Export only");
+  exp.title = "Saves ticket.md + screenshots in Documents\\ForeverDB Bug Tickets and copies the text, without sending it to a chat";
+  const note = el("div", "note", "Save keeps the status, reply and note. Sending to Claude is in the box above.");
   save.addEventListener("click", async () => {
     save.disabled = true;
     const r = await window.api.ownerChange({ id: b.id, status: st.value, reply: rp.value, note: nt.value, addon: adIn.value.trim() });
@@ -415,7 +415,90 @@ function renderTicket() {
   });
   acts.append(save, exp, note);
   form.append(stL, adL, rpL, ntL, acts);
-  view.append(form);
+  view.append(sendPanel(b, rp, st), form);
+}
+
+// ------------------------------------------------------------------ Send to Claude: straight to the chats that fix it
+// The app writes the job into the shared _Chat Jobs folder (jobs-<chat>.md); every chat reads it when it starts.
+// Pressing "Send to Claude" is the approval. What the chats write back (Status / Done / Player line) shows here.
+function sendPanel(b, replyBox, statusBox) {
+  const box = el("div", "sendbox");
+  const head = el("div", "sendhead");
+  head.append(el("h3", "", "Send to Claude"), el("span", "muted", "goes straight into the chat's job list - you only open the chat and say \"check jobs\""));
+  box.append(head);
+  const list = el("div", "sendlist"); list.append(el("div", "muted", "Working out which chat fixes it ..."));
+  const jobs = el("div", "jobsback");
+  const row = el("div", "sendrow");
+  const add = el("select", "in"); add.setAttribute("aria-label", "Add another chat");
+  const go = el("button", "btn primary", "Send to Claude");
+  const folder = el("button", "btn ghost", "Open the jobs folder");
+  const msg = el("div", "note", "");
+  msg.hidden = true;
+  row.append(add, go, folder);
+  box.append(list, row, msg, jobs);
+  const picked = new Map();          // slug -> checkbox
+  let info = null;
+  const addRow = (slug, name, why, on) => {
+    if (picked.has(slug)) { picked.get(slug).checked = true; return; }
+    const lab = el("label", "sendchat");
+    const cb = el("input"); cb.type = "checkbox"; cb.checked = !!on; cb.addEventListener("change", count);
+    const txt = el("span"); txt.append(el("b", "", name), el("small", "", why || ""));
+    lab.append(cb, txt); list.append(lab); picked.set(slug, cb);
+  };
+  function count() {
+    const n = [...picked.values()].filter((c) => c.checked).length;
+    go.disabled = !n; go.textContent = n > 1 ? `Send to Claude (${n} chats)` : "Send to Claude";
+  }
+  function showJobs(list2) {
+    jobs.replaceChildren();
+    if (!list2 || !list2.length) return;
+    jobs.append(el("h3", "", "What the chats say"));
+    for (const j of list2) {
+      const r = el("div", "jobrow");
+      const done = /^done/i.test(j.status), notOurs = /^not ours/i.test(j.status);
+      r.append(el("b", "", j.name), el("span", "chip " + (done ? "good" : notOurs ? "bad" : "warn"), j.status));
+      if (j.done) r.append(el("p", "", j.done));
+      jobs.append(r);
+    }
+    const lines = list2.map((j) => j.player).filter(Boolean);
+    const allDone = list2.every((j) => /^done|^not ours/i.test(j.status));
+    if (lines.length) {
+      const use = el("button", "btn small", allDone ? "Use their player lines as the reply + mark Fixed" : "Use their player lines as the reply");
+      use.addEventListener("click", () => { replyBox.value = lines.join(" "); if (allDone) statusBox.value = "fixed"; replyBox.focus(); msg.hidden = false; msg.className = "note"; msg.textContent = "Filled in below - press Save to send the reply to the player."; });
+      jobs.append(use);
+    }
+  }
+  (async () => {
+    const r = await window.api.ownerRoutes(b.id);
+    list.replaceChildren();
+    if (!r.ok) { list.append(el("div", "muted", "Couldn't work out the chats: " + r.error)); return; }
+    info = r;
+    const already = new Set((r.jobs || []).map((j) => j.slug));
+    r.routes.forEach((x, i) => addRow(x.slug, x.name, x.why + (already.has(x.slug) ? " - already sent" : ""), i === 0 && !already.has(x.slug)));
+    if (!r.routes.length) list.append(el("div", "muted", "No errors point anywhere and no addon was picked - choose the chat below."));
+    const first = el("option", "", "Add another chat ..."); first.value = "";
+    add.replaceChildren(first);
+    for (const [slug, name] of Object.entries(r.chats)) { const o = el("option", "", name); o.value = slug; add.append(o); }
+    add.value = "";
+    showJobs(r.jobs);
+    count();
+  })();
+  add.addEventListener("change", () => { if (add.value && info) { addRow(add.value, info.chats[add.value], "picked by you", true); add.value = ""; count(); } });
+  go.addEventListener("click", async () => {
+    const slugs = [...picked].filter(([, cb]) => cb.checked).map(([slug]) => slug);
+    go.disabled = true; msg.hidden = false; msg.className = "note"; msg.textContent = "Sending ...";
+    const r = await window.api.ownerSend(b.id, slugs);
+    go.disabled = false;
+    if (!r.ok) { msg.className = "note bad"; msg.textContent = "Couldn't send it: " + r.error; return; }
+    const names = (l) => l.map((s2) => (info && info.chats[s2]) || s2).join(", ");
+    msg.className = "note good";
+    msg.textContent = (r.sent.length ? `Sent to ${names(r.sent)}. Open ${r.sent.length > 1 ? "those chats" : "that chat"} and say "check jobs".` : "")
+      + (r.already.length ? ` Already in ${names(r.already)}'s jobs - not sent twice.` : "");
+    const j = await window.api.ownerJobs(b.id); showJobs(j.jobs);
+    loadTickets(true);
+  });
+  folder.addEventListener("click", () => window.api.ownerOpenJobs());
+  return box;
 }
 $("#tixStatus").addEventListener("change", () => { tixOpen = 0; loadTickets(); });
 $("#tixSearch").addEventListener("input", listTickets);

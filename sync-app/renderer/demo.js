@@ -47,6 +47,11 @@ if (!window.api) {
     ownerShot: () => ok({ ok: true, url: "data:image/svg+xml;base64," + btoa('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21414a"/><stop offset="1" stop-color="#0d1b19"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><circle cx="250" cy="40" r="18" fill="#f2c66d" opacity=".7"/><path d="M0 150 L80 100 L140 130 L220 80 L320 140 V180 H0Z" fill="#17332e"/></svg>') }),
     ownerExport: () => ok({ ok: true, dir: "C:\\Users\\you\\Documents\\ForeverDB Bug Tickets\\T-0043 Arrow points through the wall" }), ownerExportOpen: () => ok({ ok: true, count: 3 }),
     bugsMine: () => ok(state.bugs), onGo: () => {},
+    ownerRoutes: (id) => ok({ ok: true, chats: { everarrow: "EverArrow", questicus: "Questicus", "command-center": "Command Center hub", ccplates: "CCPlates", boab: "B.O.A.B." },
+      routes: id === 43 ? [{ slug: "everarrow", name: "EverArrow", weight: 42, why: "error in EverArrow/Nav.lua (14x)" }, { slug: "questicus", name: "Questicus", weight: 14, why: "in the stack: Questicus/Arrow.lua; the player picked Questicus" }] : [{ slug: "boab", name: "B.O.A.B.", weight: 0, why: "set as the addon it belongs to" }],
+      jobs: id === 40 ? [{ slug: "command-center", name: "Command Center hub", status: "Done", done: "Command Center 3.0.9, commit 1a2b3c: the dock keeps clear of the minimap at any size. Player line: \"The dock no longer covers the minimap.\"", player: "The dock no longer covers the minimap." }] : [] }),
+    ownerSend: (id, slugs) => ok({ ok: true, sent: slugs, already: [], dir: "C:\\Users\\you\\Documents\\ForeverDB Bug Tickets\\_Chat Jobs" }),
+    ownerJobs: () => ok({ ok: true, jobs: [{ slug: "everarrow", name: "EverArrow", status: "Open", done: "", player: "" }] }), ownerOpenJobs: () => ok({ ok: true }),
     devFollow: () => ok(window.DEMO_DEV), shots: () => ok({ files: [] }), setBg: () => ok(state), pickImage: () => ok({ ok: false }), bgImage: () => ok({ ok: false }), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},
   };
   window.DEMO_DEV = new URLSearchParams(location.search).get("dev") === "open"

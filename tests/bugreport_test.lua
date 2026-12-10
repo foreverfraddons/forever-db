@@ -143,14 +143,29 @@ check("receipt: report moved to arrived with its ticket", #ForeverDBBugs.reports
 
 -- a second report without the name; errors from the last session ride along after logout
 fire("PLAYER_LOGOUT")
-check("this session's errors kept for the next", #ForeverDBBugs.lastErrors == 2)
+check("this session's errors kept for the next, with their addon's version", #ForeverDBBugs.lastErrors == 2 and ForeverDBBugs.lastErrors[2].v == "0.9.41")
+for i = #B.errors, 1, -1 do table.remove(B.errors, i) end         -- a new session
+addons[1][3].Version = "0.9.42"                                    -- Questicus was updated since
+addons[4][4] = false                                               -- CCPlates is switched off now
+-- BugGrabber: one error from this session, one from 3 days ago
+BugGrabber = { GetSessionId = function() return 7 end, GetDB = function() return {
+  { message = "Interface/AddOns/EverArrow/Nav.lua:12: old one", stack = "", counter = 1077, session = 4, time = "2026/12/07 07:06:00" },
+  { message = "Interface/AddOns/Questicus/Route.lua:5: new one", stack = "", counter = 2, session = 7, time = "2026/12/10 17:00:00" } } end }
 B:Open()
 win.titleBox:SetText("Bags don't open")
 win.textBox:SetText("Pressing B does nothing after a /reload.")
 B:Submit()
 local r2 = ForeverDBBugs.reports[1]
 check("second report: no addon picked, no name", r2.addon == "" and r2.ctx.character == nil and r2.sev == 2)
-check("last session's errors marked", r2.ctx.errors[#r2.ctx.errors].prev == true)
+local byA = {}
+for _, e in ipairs(r2.ctx.errors) do byA[(e.a or "?") .. (e.old and ":old" or "")] = e end
+check("last session's errors marked", byA.Questicus.prev == true and byA.CCPlates.prev == true)
+check("an addon updated since the error: flagged with both versions", byA.Questicus.vOld == true and byA.Questicus.v == "0.9.41" and byA.Questicus.vNow == "0.9.42")
+check("an addon switched off now: flagged", byA.CCPlates.off == true)
+check("BugGrabber: this session's error is fresh, an earlier session's is old with its time", byA["?"] == nil
+  and r2.ctx.errors[1].m:find("new one") and not r2.ctx.errors[1].old and byA["EverArrow:old"].when == "2026/12/07 07:06:00")
+check("old errors come last", r2.ctx.errors[#r2.ctx.errors].old == true)
+BugGrabber = nil
 win.reload.scripts.OnClick()
 check("reload button", reloaded)
 
