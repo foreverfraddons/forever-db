@@ -35,7 +35,7 @@
   "fvend": 347,
   "gevent": 99,
   "gofocus": 2805,
-  "gold": 2262,
+  "gold": 2263,
   "golock": 830,
   "hol": 23,
   "idis": 11708,
@@ -102,7 +102,7 @@
   "rfaci": 75,
   "rprice": 1504,
   "sbuild": 1,
-  "seen": 3392,
+  "seen": 3394,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -116,8 +116,9 @@
   "sobj": 435,
   "spell": 32532,
   "spf": 34,
-  "spm": 6157,
+  "spm": 6159,
   "spw": 15878,
+  "spwz": 15114,
   "spz": 16541,
   "start": 829,
   "talent": 432,
@@ -147,13 +148,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796860527,
-  "kills": 124004,
-  "mobs": 3334,
-  "submissions": 114
+  "built": 1796862969,
+  "kills": 124242,
+  "mobs": 3336,
+  "submissions": 115
  },
  "fixes": 8,
- "hash": "cb04666f6c536e8b",
+ "hash": "d5341d67b97e108a",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -218,7 +219,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "c5b04c5",
+   "ref": "3357cc7",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
@@ -226,7 +227,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "36cece1",
+   "ref": "8b042ab",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
