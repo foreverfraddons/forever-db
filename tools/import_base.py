@@ -36,7 +36,11 @@ TABLES = ["creature_template", "creature", "gameobject_template", "gameobject", 
           "quest_relations", "questgiver_greeting",
           "npc_trainer", "npc_trainer_template", "spell_template", "game_event", "game_event_creature",
           "pet_levelstats", "creature_onkill_reputation",
-          "creature_spawn_entry", "gameobject_spawn_entry"]   # cMaNGOS: a spawn with id 0 picks one of these entries
+          "creature_spawn_entry", "gameobject_spawn_entry",   # cMaNGOS: a spawn with id 0 picks one of these entries
+          # what mobs cast: cMaNGOS creature_spell_list (+ creature_template.SpellList) and EventAI creature_ai_scripts
+          # (action type 11); VMaNGOS creature_spells (+ creature_template.spell_list_id) and creature_ai_events ->
+          # creature_ai_scripts (command 15) - the two creature_ai_scripts tables differ, told apart by their columns
+          "creature_spell_list", "creature_spells", "creature_ai_events", "creature_ai_scripts"]
 
 WORLD_DROP_USERS = 40     # a shared loot table used by this many creatures = world drop
 SPAWNZ_MAX = 30          # spwz only for things with this many spawns or fewer
@@ -67,11 +71,105 @@ def final_patch(raw):
     return {"cols": cols, "rows": rows}
 
 
+# EventAI event types (same numbers in cMaNGOS and VMaNGOS) -> when the mob casts:
+#   c in a fight (timers, range, its target's health / auras, behind its target ...)
+#   o out of a fight / on itself before one (out-of-combat timers, missing buff, on spawn)
+#   h at low health of its own   a when it pulls (aggro)   d when it dies   i when its target casts (interrupts)
+#   f helps a friend (heals / buffs / cleanses others)   x anything else (scripted, emotes, summons ...)
+EVENT_WHEN = {0: "c", 1: "o", 2: "h", 3: "c", 4: "a", 5: "x", 6: "d", 7: "x", 8: "x", 9: "c", 10: "o", 11: "o",
+              12: "c", 13: "i", 14: "f", 15: "f", 16: "f", 17: "x", 21: "x", 22: "x", 23: "c", 24: "c", 27: "o",
+              28: "c", 29: "c", 31: "c", 32: "c", 33: "c"}
+WHEN_ORDER = "caihfodx"
+
+
+def mob_spells(T, out):
+    """nspell[npc] = {spell: [when letters, repeat min s, repeat max s]} - every spell the server databases make a
+    creature cast. 0 / 0 = once (or no timer). A spell met in several places keeps every letter and the shortest /
+    longest repeat."""
+    found = defaultdict(dict)
+
+    def add(npc, spell, when, lo=0, hi=0):
+        if not npc or not spell or spell <= 0:
+            return
+        lo, hi = max(0, int(round(lo or 0))), max(0, int(round(hi or 0)))
+        if hi < lo:
+            hi = lo
+        cur = found[npc].get(spell)
+        if not cur:
+            found[npc][spell] = [when, lo, hi]
+            return
+        if when not in cur[0]:
+            cur[0] = "".join(ch for ch in WHEN_ORDER if ch in cur[0] + when)
+        if lo and (not cur[1] or lo < cur[1]):
+            cur[1] = lo
+        cur[2] = max(cur[2], hi)
+
+    ct = T["creature_template"]
+    c_entry = ct.col("entry")
+    c_list = ct.col("spelllist", "spell_list_id")
+    lists = defaultdict(list)
+    for r in ct:
+        if c_list is not None and r[c_list]:
+            lists[r[c_list]].append(r[c_entry])
+
+    # cMaNGOS: creature_spell_list rows (Id, SpellId, RepeatMin / RepeatMax ms) - the creature's fight rotation
+    sl = T["creature_spell_list"]
+    if sl.col("spellid") is not None:
+        i, s, a, b = sl.col("id"), sl.col("spellid"), sl.col("repeatmin"), sl.col("repeatmax")
+        for r in sl:
+            for npc in lists.get(r[i], ()):
+                add(npc, r[s], "c", (r[a] or 0) / 1000, (r[b] or 0) / 1000)
+    # VMaNGOS: creature_spells (entry, spellId_1..8, delayRepeatMin_n / delayRepeatMax_n seconds)
+    cs = T["creature_spells"]
+    if cs.col("entry") is not None:
+        for r in cs:
+            for n in range(1, 9):
+                s = cs.col("spellid_%d" % n)
+                if s is None:
+                    break
+                a, b = cs.col("delayrepeatmin_%d" % n), cs.col("delayrepeatmax_%d" % n)
+                for npc in lists.get(r[cs.col("entry")], ()):
+                    add(npc, r[s], "c", r[a] if a is not None else 0, r[b] if b is not None else 0)
+
+    def timer(etype, r, t):
+        # in-fight / out-of-fight timers: params 3 / 4 = repeat min / max in ms; other events repeat on params 3 / 4 too
+        p3, p4 = t.col("event_param3"), t.col("event_param4")
+        if etype in (0, 1, 2, 9, 12, 13, 14, 23, 24, 27, 28, 29, 33) and p3 is not None:
+            return (r[p3] or 0) / 1000, (r[p4] or 0) / 1000
+        return 0, 0
+
+    ai = T["creature_ai_scripts"]
+    if ai.col("action1_type") is not None:          # cMaNGOS EventAI: action type 11 = cast, param1 = spell
+        cid, et = ai.col("creature_id"), ai.col("event_type")
+        for r in ai:
+            when = EVENT_WHEN.get(r[et], "x")
+            lo, hi = timer(r[et], r, ai)
+            for n in (1, 2, 3):
+                if r[ai.col("action%d_type" % n)] == 11:
+                    add(r[cid], r[ai.col("action%d_param1" % n)], when, lo, hi)
+    elif ai.col("command") is not None:              # VMaNGOS: creature_ai_events -> scripts, command 15 = cast spell
+        casts = defaultdict(list)
+        for r in ai:
+            if r[ai.col("command")] == 15 and r[ai.col("datalong")]:
+                casts[r[ai.col("id")]].append(r[ai.col("datalong")])
+        ev = T["creature_ai_events"]
+        if ev.col("creature_id") is not None:
+            cid, et = ev.col("creature_id"), ev.col("event_type")
+            for r in ev:
+                when = EVENT_WHEN.get(r[et], "x")
+                lo, hi = timer(r[et], r, ev)
+                for n in (1, 2, 3):
+                    for sp in casts.get(r[ev.col("action%d_script" % n)], ()):
+                        add(r[cid], sp, when, lo, hi)
+    for npc, spells in found.items():
+        out[npc] = spells
+
+
 def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
     out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "spwz", "qrw",
                            "qtext", "qgreet",
-                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "smake", "nftmpl", "qrepb", "krep", "idis", "dloot"]}
+                           "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "smake", "nftmpl", "qrepb", "krep", "idis", "dloot", "nspell"]}
 
     # --- creatures
     ct = T["creature_template"]
@@ -502,6 +600,8 @@ def build(tables):
         cols = [pl.col(c) for c in ("hp", "mana", "armor", "str", "agi", "sta", "inte", "spi")]
         for r in pl:
             out["petstats"].setdefault(r[pl.col("creature_entry")], {})[r[pl.col("level")]] = [r[c] if c is not None else None for c in cols]
+
+    mob_spells(T, out["nspell"])
 
     # --- event-only creatures (Winter Veil, Hallow's End, Darkmoon Faire ... vendors): every spawn is in
     # game_event_creature with a positive event. nevent = {npc: [event, ...]}, gevent = {event: description}

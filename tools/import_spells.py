@@ -146,6 +146,10 @@ def main():
                 for k in (tr.get("s") or {}) if isinstance(tr, dict) else ():
                     if num(k):
                         want.add(num(k))
+            for spells in (d.get("nspell") or {}).values():      # what mobs cast: their names / school / cast time too
+                for k in spells or {}:
+                    if num(k):
+                        want.add(num(k))
             for rows in (d.get("ieff") or {}).values():
                 for e in rows or []:
                     if isinstance(e, list) and e and num(e[0]):

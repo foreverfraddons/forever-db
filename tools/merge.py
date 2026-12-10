@@ -43,6 +43,7 @@ PASS = ["qx", "nfac", "dng", "ind", "spwz",    # single-source detail tables: fi
         "nyi",
         "trainer", "tspell", "vlim",
         "nsvc", "nevent", "gevent",                                 # NPC services (npcflag), event-only creatures (MaNGOS)
+        "nspell",                                                   # what mobs cast (MaNGOS spell lists + EventAI)
         "toy",
         "spell", "talent", "ttab", "iset", "sfocus",                # the client's spells, talents, item sets (import_spells)
         "gofocus", "petstats", "iprice", "golock",                  # ... chest locks (MaNGOS)

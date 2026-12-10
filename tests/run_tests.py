@@ -205,6 +205,36 @@ def main():
           any(g[0] == 1 and g[1:4] == [100, 201, 0] for g in db.get("spwz", {}).get("o300", [])))
     check("cMaNGOS random node spawn (id 0 + gameobject_spawn_entry) given to every listed object",
           any(500 in g[1::2] for g in db["spw"].get("o300", [])) and any(500 in g[1::2] for g in db["spw"].get("o301", [])))
+    # what mobs cast (nspell): cMaNGOS spell lists + EventAI, VMaNGOS creature_spells + AI events / scripts
+    sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+    import import_base
+    from sqldump import Table
+
+    def tbl(cols, rows):
+        return Table({"cols": cols, "rows": rows})
+    cm = {"creature_template": tbl(["entry", "SpellList"], [[10, 7], [11, 0]]),
+          "creature_spell_list": tbl(["Id", "Position", "SpellId", "RepeatMin", "RepeatMax"], [[7, 0, 9672, 3500, 4800]]),
+          "creature_spells": tbl([], []), "creature_ai_events": tbl([], []),
+          "creature_ai_scripts": tbl(["id", "creature_id", "event_type", "event_param3", "event_param4",
+                                      "action1_type", "action1_param1", "action2_type", "action2_param1", "action3_type", "action3_param1"],
+                                     [[1, 10, 6, 0, 0, 11, 9144, 0, 0, 0, 0], [2, 11, 2, 0, 0, 25, 0, 0, 0, 0, 0],
+                                      [3, 10, 0, 11000, 21000, 11, 9672, 0, 0, 0, 0], [4, 11, 13, 8000, 9000, 11, 15610, 1, 5, 0, 0]])}
+    o1 = {}
+    import_base.mob_spells(cm, o1)
+    vm = {"creature_template": tbl(["entry", "spell_list_id"], [[20, 300]]),
+          "creature_spell_list": tbl([], []),
+          "creature_spells": tbl(["entry"] + [c % n for n in range(1, 9) for c in ("spellId_%d", "delayRepeatMin_%d", "delayRepeatMax_%d")],
+                                 [[300, 20743, 20, 20] + [0] * 21]),
+          "creature_ai_events": tbl(["id", "creature_id", "event_type", "event_param3", "event_param4", "action1_script", "action2_script", "action3_script"],
+                                    [[5, 20, 2, 15000, 20000, 55, 0, 0], [6, 20, 4, 0, 0, 56, 0, 0]]),
+          "creature_ai_scripts": tbl(["id", "command", "datalong"], [[55, 15, 8362], [56, 0, 0], [56, 15, 0]])}
+    o2 = {}
+    import_base.mob_spells(vm, o2)
+    check("nspell: cMaNGOS spell list + EventAI casts with when / repeat (fight 4-21 s, on death, interrupt), no-cast events skipped",
+          o1.get(10) == {9672: ["c", 4, 21], 9144: ["d", 0, 0]} and o1.get(11) == {15610: ["i", 8, 9]})
+    check("nspell: VMaNGOS creature_spells + AI events -> scripts (command 15)",
+          o2.get(20) == {20743: ["c", 20, 20], 8362: ["h", 15, 20]})
+    check("nspell: in the base json from the dump", isinstance(json.load(open(os.path.join(tmp, "base.json"))).get("nspell"), dict))
     sp6 = [g for g in db["spw"].get("c6", []) if g[0] == 0]
     check("new spawn points merged, near ones once", sp6 and sum(1 for g in sp6 for k in range(1, len(g) - 1, 2) if abs(g[k] - 10000) < 30) == 1)
     check("hand-set route paths kept", db["fpath"].get("complete:5", {}).get("n") == [1, 2, 3, 4, 5, 6])
