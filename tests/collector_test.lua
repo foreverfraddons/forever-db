@@ -357,6 +357,50 @@ do
   AUCTION_DONE = true
 end
 
+-- dungeon runs + XP per kill (v6)
+do
+  local C = DBCollector
+  INST = nil
+  function IsInInstance() if INST then return true, "party" end return false, "none" end
+  function GetInstanceInfo() return "Wailing Caverns", "party", 1, "Normal", 5, 0, false, 43 end
+  function GetNumGroupMembers() return 3 end
+  local rested = 400
+  function GetXPExhaustion() return rested end
+  COMBATLOG_XPGAIN_FIRSTPERSON = "%s dies, you gain %d experience."
+  units.target = { guid = "Creature-0-1-43-1-3840-0000AA", name = "Druid of the Fang", lvl = 19 }
+  fire("PLAYER_TARGET_CHANGED")
+  units.player = { lvl = 20 }
+  INST = true
+  fire("PLAYER_ENTERING_WORLD")
+  local r = C:CurrentRun()
+  check("run: starts on entering a dungeon (map, name, level, group)", r and r.m == 43 and r.n == "Wailing Caverns" and r.g == 3 and r.inAt)
+  advance(90)
+  fire("CHAT_MSG_COMBAT_XP_GAIN", "Druid of the Fang dies, you gain 120 experience. (+40 exp Rested bonus)")
+  rested = 0
+  fire("CHAT_MSG_COMBAT_XP_GAIN", "Druid of the Fang dies, you gain 80 experience.")
+  local kx = DBCollectorData.kxp[3840]
+  check("kxp: XP per kill by level:group, rested bonus kept apart", kx and kx["20:3"] and kx["20:3"].n == 2 and kx["20:3"].s == 200 and kx["20:3"].r == 40)
+  loot = { { guid = "Creature-0-1-43-1-3840-0000AA", money = true, txt = "1 Silver 5 Copper" },
+           { guid = "Creature-0-1-43-1-3840-0000AA", link = link(6446, "Snakeskin Bag"), qty = 1 } }
+  fire("LOOT_OPENED"); fire("LOOT_CLOSED"); fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  check("run: coin + items looted inside, each slot once", r.cp == 105 and r.it[6446] == 1)
+  fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 3, 1)
+  fire("ENCOUNTER_END", 586, "Lord Cobrahn", 1, 3, 0)
+  fire("BOSS_KILL", 585, "Lady Anacondra")
+  fire("QUEST_TURNED_IN", 914, 2500, 1500)
+  fire("PLAYER_DEAD")
+  check("run: boss kills with time (wipes ignored), quests, deaths", r.b[585] and r.b[586] == nil and r.last == 585 and r.qxp == 2500 and r.qc == 1500 and r.dd == 1)
+  check("run: kills + XP", r.k == 2 and r.xp == 200 and r.rb == 40)
+  INST = nil
+  fire("ZONE_CHANGED_NEW_AREA")
+  check("run: still open right after leaving", C:CurrentRun() == r and r.out ~= nil)
+  advance(16 * 60)
+  local key
+  for k in pairs(DBCollectorData.drun) do key = k end
+  check("run: closed 15 min after leaving, saved in drun", C:CurrentRun() == nil and key and DBCollectorData.drun[key].act >= 90 and DBCollectorData.drun[key].lv0 == 20 and DBCollectorData.drun[key].inAt == nil)
+  units.target, units.player = nil, nil
+end
+
 -- receipt: clear after sending
 fire("PLAYER_LOGOUT")
 local d = DBCollectorData

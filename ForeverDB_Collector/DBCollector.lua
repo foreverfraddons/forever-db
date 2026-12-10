@@ -18,6 +18,13 @@
 --   nav    = { by, ver, at, walls, fpath, zbord, zcross, zcrossDel, ftime, ... }   EverArrow's pathing (state,
 --            not a tally: the newest copy is the whole truth, never cleared after sending)
 --   gold   [npc] = { n = corpses, c = copper, lo, hi }             money per kill
+--   drun   ["<start time>-<map>"] = one dungeon / raid run (v6): { m = instance map id, n = name, d = difficulty,
+--            t0 = start, t1 = last time inside, act = seconds inside, lv0 / lv1 = your level at start / end, g = most
+--            group members, rk = rule set (C:RulesKey()), k = kills, xp = kill XP (rested bonus included), rb = rested
+--            bonus, qxp / qc / q = quest XP / money / quests turned in inside, cp = coin looted, it = { [item] = count }
+--            looted, dd = deaths, b = { [encounter id or "n:name"] = seconds after the start } boss kills, last = the
+--            last boss killed }. A run ends 15 minutes after you leave (or when you enter another instance).
+--   kxp    [npc] = { ["<your level>:<group size>"] = { n = kills, s = XP, r = rested bonus } }  XP per kill, anywhere
 --   vend   [npc] = { [item] = { price, stack, limited }, t }       vendor rows ForeverDB lacks or has differently
 --   svc    [npc] = "letters"   v vendor, r repairs, i innkeeper, t trainer, b banker, a auctioneer, s stable, f flights
 --   qst    [quest] = { n = title, lv, g = givers, e = enders, r = rewards, c = reward choices }
@@ -40,7 +47,7 @@
 --
 -- Saved in DBCollectorData (account-wide). /dbc (or /dbcollector): status, on, off, hub on|off, ask.
 local ADDON = ...
-local VERSION = 5
+local VERSION = 6
 
 local old = rawget(_G, "DBCollector")
 if type(old) == "table" and (old.version or 0) >= VERSION then return end
@@ -49,7 +56,8 @@ if type(old) == "table" and old.frame then pcall(old.frame.UnregisterAllEvents, 
 local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
-local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold" }
+local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold",
+  "drun", "kxp" }
 local STATE = { "recent", "pend", "rpend", "relay", "ahseen" }
 local SPOT_NEAR, SPOT_MAX = 15, 40          -- 1.5% of a map = the same spot; spots kept per map
 local WORLD_NEAR = 60                       -- yards: a known spawn this close = the same spot
@@ -667,6 +675,157 @@ local function onLoot()
     end
   end
 end
+
+---------------------------------------------------------------------------
+-- Dungeon / raid runs and XP per kill (v6) - for Crawler Compendium and any addon that wants run statistics
+---------------------------------------------------------------------------
+local RUN_GAP = 15 * 60          -- out of the instance this long = the run is over
+local function instanceNow()
+  if not (IsInInstance and GetInstanceInfo) then return nil end
+  local inside, typ = IsInInstance()
+  if not clean(inside) or (typ ~= "party" and typ ~= "raid") then return nil end
+  local name, _, diff, _, _, _, _, mapId = GetInstanceInfo()
+  mapId = tonumber(clean(mapId))
+  if not mapId then return nil end
+  return { m = mapId, n = clean(name), d = tonumber(clean(diff)) or 0 }
+end
+local function myLevel() return tonumber(clean(UnitLevel and UnitLevel("player"))) or 0 end
+local function groupSize()
+  local n = GetNumGroupMembers and tonumber(clean(GetNumGroupMembers())) or 0
+  return n > 0 and n or 1
+end
+local function runFinish(r)
+  local d = D()
+  d.runCur = nil
+  if type(r) ~= "table" or not r.t0 then return end
+  if r.inAt then r.act = (r.act or 0) + max(0, (r.t1 or now()) - r.inAt); r.inAt = nil end
+  r.out = nil
+  if (r.act or 0) < 60 or ((r.k or 0) == 0 and not next(r.b or {})) then return end   -- walked in and out
+  d.drun[("%d-%d"):format(r.t0, r.m)] = r
+end
+-- called on entering the world / changing zone and once a minute: start, continue or end the run
+local function runTick()
+  if not C:Enabled() then return end
+  local d = D()
+  local r, inst, t = d.runCur, instanceNow(), now()
+  if r and (not inst or inst.m ~= r.m) then
+    if r.inAt then r.act = (r.act or 0) + max(0, t - r.inAt); r.inAt, r.out = nil, t end
+    if inst or t - (r.out or t) >= RUN_GAP then runFinish(r); r = nil end
+  end
+  if inst then
+    if not r then
+      r = { m = inst.m, n = inst.n, d = inst.d, t0 = t, act = 0, lv0 = myLevel(), g = groupSize(), k = 0, xp = 0, rb = 0,
+            cp = 0, it = {}, b = {}, rk = C.RulesKey and select(2, pcall(C.RulesKey, C)) or nil }
+      if type(r.rk) ~= "string" then r.rk = nil end
+      d.runCur = r
+    end
+    if not r.inAt then r.inAt, r.out = t, nil end
+    r.t1, r.lv1 = t, myLevel()
+    r.g = max(r.g or 1, groupSize())
+  end
+end
+C.RunTick = runTick
+-- for addons: the run you're in (or nil), and every recorded run not yet sent
+function C:CurrentRun() local r = D().runCur; return type(r) == "table" and r or nil end
+function C:Runs() return D().drun end
+
+-- who died: names of creatures you've seen lately (target, mouseover, name plates) -> creature id
+local seenName = {}
+local function noteName(unit)
+  if not (UnitExists and UnitExists(unit)) or UnitIsPlayer(unit) then return end
+  local kind, id = parseGUID(UnitGUID(unit))
+  local name = clean(UnitName(unit))
+  if kind == "c" and id and type(name) == "string" and name ~= "" then seenName[name] = { id, GetTime() } end
+end
+C.NoteName = noteName
+local function npcByName(name)
+  local e = seenName[name]
+  if e and GetTime() - e[2] < 600 then return e[1] end
+end
+-- "X dies, you gain N experience. (+M exp Rested bonus)" - pattern from the client's own (localized) text
+local xpPat
+local function xpPattern()
+  if xpPat ~= nil then return xpPat end
+  local f = rawget(_G, "COMBATLOG_XPGAIN_FIRSTPERSON")
+  if type(f) ~= "string" then xpPat = false return false end
+  local p = f:gsub("([%(%)%.%%%+%-%*%?%[%]%^%$])", "%%%1"):gsub("%%%%s", "(.+)"):gsub("%%%%d", "(%%d+)")
+  xpPat = "^" .. p
+  return xpPat
+end
+local restedBefore = 0
+local function onXP(text)
+  if not C:Enabled() or type(text) ~= "string" or secret(text) then return end
+  local pat = xpPattern()
+  local name, xp
+  if pat then name, xp = text:match(pat) end
+  if not name then name, xp = text:match("^(.+) dies, you gain (%d+) experience") end
+  xp = tonumber(xp)
+  if not name or not xp or xp <= 0 then return end
+  local bonus = tonumber(text:match("%(%+(%d+)")) or 0
+  local rested = 0
+  local pool = max(restedBefore, tonumber(clean(GetXPExhaustion and GetXPExhaustion())) or 0)
+  if bonus > 0 and pool > 0 and not text:lower():find("group", 1, true) then rested = bonus end
+  local d, lvl, g = D(), myLevel(), groupSize()
+  local id = npcByName(name)
+  if id and lvl > 0 then
+    local e = d.kxp[id] or {}
+    local key = lvl .. ":" .. g
+    local o = e[key] or { n = 0, s = 0 }
+    o.n, o.s = o.n + 1, o.s + xp
+    if rested > 0 then o.r = (o.r or 0) + rested end
+    e[key] = o
+    d.kxp[id] = e
+  end
+  local r = d.runCur
+  if r and r.inAt then r.k, r.xp, r.rb = (r.k or 0) + 1, (r.xp or 0) + xp, (r.rb or 0) + rested end
+end
+local function onBoss(id, name, success)
+  if not C:Enabled() then return end
+  local r = D().runCur
+  if not (r and r.inAt) then return end
+  if success ~= nil and success ~= 1 and success ~= true then return end
+  local key = tonumber(clean(id)) or (clean(name) and "n:" .. clean(name))
+  if not key then return end
+  r.b = r.b or {}
+  if not r.b[key] then r.b[key] = now() - r.t0 end
+  r.last = key
+end
+local function onQuestDone(quest, xp, money)
+  local r = D().runCur
+  if not (C:Enabled() and r and r.inAt) then return end
+  r.qxp, r.qc = (r.qxp or 0) + (tonumber(clean(xp)) or 0), (r.qc or 0) + (tonumber(clean(money)) or 0)
+  r.q = r.q or {}
+  local q = tonumber(clean(quest))
+  if q then r.q[#r.q + 1] = q end
+end
+-- what you looted inside (corpses and chests): coin and items, each loot window once
+local runSeen = {}
+local function runLoot()
+  local r = D().runCur
+  if not (C:Enabled() and r and r.inAt and GetNumLootItems) then return end
+  if IsFishingLoot and IsFishingLoot() then return end
+  for slot = 1, GetNumLootItems() or 0 do
+    local srcs = GetLootSourceInfo and { GetLootSourceInfo(slot) } or {}
+    local guid = clean(srcs[1]) or ("slot" .. slot .. "@" .. tostring(GetTime()))
+    local key = guid .. "#" .. slot
+    if not runSeen[key] then
+      runSeen[key] = GetTime()
+      local typ = GetLootSlotType and GetLootSlotType(slot)
+      if typ == 2 or (LOOT_SLOT_MONEY and typ == LOOT_SLOT_MONEY) then
+        r.cp = (r.cp or 0) + (moneyOf(slot) or 0)
+      else
+        local link = GetLootSlotLink and clean(GetLootSlotLink(slot))
+        local id = type(link) == "string" and tonumber(link:match("item:(%d+)"))
+        if id then
+          local _, _, qty = GetLootSlotInfo(slot)
+          r.it = r.it or {}
+          r.it[id] = (r.it[id] or 0) + (tonumber(clean(qty)) or 1)
+        end
+      end
+    end
+  end
+end
+C.RunLoot = runLoot
 
 ---------------------------------------------------------------------------
 -- Vendors and other services
@@ -1483,9 +1642,17 @@ local f = CreateFrame("Frame")
 C.frame = f
 local lootDone, lastMo = false, 0
 local H = {}
-H.LOOT_OPENED = function() if lootDone then return end lootDone = true; onLoot() end
+H.LOOT_OPENED = function() pcall(runLoot); if lootDone then return end lootDone = true; onLoot() end
 H.LOOT_CLOSED = function() lootDone = false end
-H.PLAYER_ENTERING_WORLD = function() lootDone = false end
+H.PLAYER_ENTERING_WORLD = function() lootDone = false; runTick() end
+H.ZONE_CHANGED_NEW_AREA = function() runTick() end
+H.CHAT_MSG_COMBAT_XP_GAIN = function(text) onXP(text) end
+H.PLAYER_XP_UPDATE = function() restedBefore = tonumber(clean(GetXPExhaustion and GetXPExhaustion())) or 0 end
+H.ENCOUNTER_END = function(id, name, _, _, success) onBoss(id, name, success) end
+H.BOSS_KILL = function(id, name) onBoss(id, name) end
+H.QUEST_TURNED_IN = function(quest, xp, money) onQuestDone(quest, xp, money) end
+H.PLAYER_DEAD = function() local r = D().runCur; if r and r.inAt then r.dd = (r.dd or 0) + 1 end end
+H.NAME_PLATE_UNIT_ADDED = function(unit) noteName(unit) end
 H.UNIT_SPELLCAST_SUCCEEDED = onCast
 H.MERCHANT_SHOW = function() if C_Timer and C_Timer.After then C_Timer.After(0.3, function() pcall(onMerchant) end) else onMerchant() end end
 H.MERCHANT_UPDATE = function() if MerchantFrame and MerchantFrame:IsShown() then onMerchant() end end
@@ -1493,9 +1660,11 @@ H.QUEST_DETAIL = function() onQuest(false) end
 H.QUEST_COMPLETE = function() onQuest(true) end
 H.QUEST_PROGRESS = function() if coreOn() then local _, kind, id = questNPC(); if id then noteSpot(kind, id) end end end
 H.GOSSIP_SHOW = function() if coreOn() then local id = noteUnit("npc"); if id then noteSpot("c", id) end end end
-H.PLAYER_TARGET_CHANGED = function() if coreOn() then noteUnit("target") end end
+H.PLAYER_TARGET_CHANGED = function() noteName("target"); if coreOn() then noteUnit("target") end end
 H.UPDATE_MOUSEOVER_UNIT = function()
-  if not coreOn() or GetTime() - lastMo < 0.25 then return end
+  if GetTime() - lastMo < 0.25 then return end
+  noteName("mouseover")
+  if not coreOn() then return end
   lastMo = GetTime()
   noteUnit("mouseover")
 end
@@ -1545,6 +1714,8 @@ H.PLAYER_LOGIN = function()
   local v, b = GetBuildInfo and GetBuildInfo()
   d.build = tostring(v or "") .. "-" .. tostring(b or "")
   pruneRecent()
+  restedBefore = tonumber(clean(GetXPExhaustion and GetXPExhaustion())) or 0
+  pcall(runTick)
   if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then pcall(C_ChatInfo.RegisterAddonMessagePrefix, PREFIX) end
   if ChatFrame_AddMessageEventFilter then ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", hubGone) end
   if C_Timer and C_Timer.After then
@@ -1567,9 +1738,16 @@ f:SetScript("OnEvent", function(_, ev, ...)
     if not ok then C.lastError = tostring(err) end
   end
 end)
-local gapAcc, helloAcc = 0, 0
+local gapAcc, helloAcc, runAcc = 0, 0, 0
 f:SetScript("OnUpdate", function(_, el)
   gapAcc, helloAcc = gapAcc + el, helloAcc + el
+  runAcc = runAcc + el
+  if runAcc >= 60 then
+    runAcc = 0
+    pcall(runTick)
+    local t = GetTime()
+    for k, at in pairs(runSeen) do if t - at > 600 then runSeen[k] = nil end end
+  end
   if gapAcc >= GAP then
     gapAcc = 0
     if R.ackAt and GetTime() >= R.ackAt then R.ackAt = nil; flushAcks() end

@@ -5,11 +5,11 @@ const path = require("path");
 const crypto = require("crypto");
 const lua = require("./lua");
 
-const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold"];
+const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp"];
 const LABELS = {
   loot: "Loot sources", skinl: "Skinning", gold: "Money per kill", vend: "Vendors", svc: "NPC services", qst: "Quests",
   npc: "NPCs", obj: "Objects", item: "Items", sp: "Map spots", de: "Disenchanting", ftime: "Flight times", ah: "Auction house scans",
-  ahsold: "Finished auctions", relay: "Carried for others",
+  ahsold: "Finished auctions", drun: "Dungeon runs", kxp: "XP per kill", relay: "Carried for others",
 };
 const size = (t) => (t && typeof t === "object" ? Object.keys(t).length : 0);
 // auction house tables count what's inside each house / rule set (scans, finished auctions), not the houses

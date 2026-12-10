@@ -235,6 +235,32 @@ def main():
     check("nspell: VMaNGOS creature_spells + AI events -> scripts (command 15)",
           o2.get(20) == {20743: ["c", 20, 20], 8362: ["h", 15, 20]})
     check("nspell: in the base json from the dump", isinstance(json.load(open(os.path.join(tmp, "base.json"))).get("nspell"), dict))
+    # dungeon runs (DBCollector v6 drun / kxp) -> dstat / kxp
+    import build as _b
+    def mkrun(t0, act, xp, cp, b, lv=20, it=None):
+        return {"m": 43, "n": "Wailing Caverns", "d": 1, "t0": t0, "act": act, "xp": xp, "cp": cp, "k": 60, "lv0": lv,
+                "g": 5, "b": b, "it": it or {}, "last": max(b, key=b.get) if b else None}
+    full = {"585": 600, "586": 1200, "588": 2400}
+    rr = [("a.lua", "DBCollectorData", {"id": "aaa", "drun": {"1-43": mkrun(1, 3000, 9000, 2000, full, it={"6446": 1}),
+                                                               "2-43": mkrun(2, 1200, 3000, 500, {"585": 600})},
+                                         "kxp": {"3840": {"20:1": {"n": 2, "s": 240, "r": 40}, "20:5": {"n": 5, "s": 500}}}}),
+          ("b.lua", "DBCollectorData", {"id": "bbb", "drun": {"9-43": mkrun(9, 3600, 12000, 3000, full, lv=21)}}),
+          ("b2.lua", "DBCollectorData", {"id": "bbb", "drun": {"9-43": mkrun(9, 3600, 12000, 3000, full, lv=21)}})]
+    ddb = {"iprice": {"6446": [3000, 750]}}
+    _b.dungeon_tables(ddb, rr)
+    ds = ddb["dstat"].get("43") or {}
+    check("dstat: runs per dungeon (same run of one collector counted once), cleared = all bosses seen, clear time, medians",
+          ds.get("runs") == 3 and ds.get("clr") == 2 and ds.get("most") == 3 and ds.get("t") == 40 and ds.get("xp") == 9000
+          and ds.get("boss", {}).get("588") == [2, 40] and ds.get("last") == "588" and ds.get("vv") == 0 and 20 in ds.get("bylv", {}))
+    check("kxp: solo kills win (rested bonus taken out)", ddb["kxp"].get(3840) == {20: 100})
+    import comb as _c
+    cb = _c.Comb.__new__(_c.Comb)
+    cb.note = lambda *a, **k: None
+    cr = cb.t_drun({"1-43": {"m": 43, "t0": 1, "act": 3000, "xp": 9000, "it": {"6446": 1, "x": 2}, "b": {"585": 600, "bad": 1}},
+                    "2-43": {"m": 43, "t0": 2, "act": 10}, "3-43": {"m": 43, "t0": 3, "act": 600, "xp": -5}}, "s", {})
+    ck = cb.t_kxp({"3840": {"20:1": {"n": 2, "s": 240, "r": 40}, "20:99": {"n": 1, "s": 5}}, "abc": {}}, "s", {})
+    check("comb: drun keeps sane runs (bad items / bosses dropped), removes impossible ones; kxp bounded",
+          list(cr) == ["1-43"] and cr["1-43"]["it"] == {"6446": 1} and cr["1-43"]["b"] == {"585": 600} and ck == {"3840": {"20:1": {"n": 2, "s": 240, "r": 40}}})
     # mailboxes: height + in-game map; Undercity (under Tirisfal's ruins) only when the mailbox is underground
     import build as _b
     mdb = {"obj": {"177044": ["Mailbox"]}, "spwz": {"o177044": [[0, 1633, 219, -43]]},

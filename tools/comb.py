@@ -35,7 +35,8 @@ PRICE_GAP = 100       # vendor price this many times above / below the item's ow
 ILVL_GAP = 15          # item level this far above the creature's level is unusual for a drop
 SPOT_MAX = 400
 TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de",
-          "ftime", "zcross", "walls", "fpath", "zbord", "zcrossDel", "floors", "links", "resp")   # EverArrow's ("nav")
+          "ftime", "zcross", "walls", "fpath", "zbord", "zcrossDel", "floors", "links", "resp",   # EverArrow's ("nav")
+          "drun", "kxp")                                                                          # dungeon runs, XP per kill
 NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp")   # what EverArrow's nav
                                                                        # shares (avoid / pathk / trail are personal)
 OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel", "floors", "links")   # bend roads: only from the user's accounts
@@ -171,7 +172,7 @@ class Comb:
         keep = {}
         relay_q = var == "QuesticusCollect"
         for t, v in data.items():
-            if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink", "ahseen"):   # the collector's own state
+            if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink", "ahseen", "runCur"):   # the collector's own state
                 continue
             if t in ("ah", "ahsold", "ahscan"):         # auction house: checked and archived by tools/economy.py
                 continue
@@ -338,6 +339,79 @@ class Comb:
         for k, e in out.items():
             q = as_dict(as_dict(tbl.get(k, tbl.get(str(k)))).get("q"))
             e["q"] = {i: int(c) for i, c in q.items() if str(i) in e["i"] and num(c) and 0 < c <= e["n"] * 10}
+        return out
+
+    # ---- dungeon / raid runs and XP per kill (collector v6)
+    def t_drun(self, tbl, s, st):
+        """one run each: bounded numbers only (who ran it is never sent); the build takes medians, so one odd run
+        can't move the published figures"""
+        out = {}
+        for k, r in tbl.items():
+            r = as_dict(r)
+            m, act, t0 = r.get("m"), r.get("act"), r.get("t0")
+            bad = None
+            if not (num(m) and 0 <= m < 100000) or not num(t0):
+                bad = "no instance / start"
+            elif not num(act) or not 60 <= act <= 12 * 3600:
+                bad = "time inside %r" % (act,)
+            else:
+                for f, hi in (("k", 5000), ("xp", 5000000), ("rb", 5000000), ("qxp", 1000000), ("qc", 10000000),
+                              ("cp", 20000000), ("dd", 500), ("g", 40), ("lv0", 100), ("lv1", 100), ("d", 1000)):
+                    v = r.get(f)
+                    if v is not None and not (num(v) and 0 <= v <= hi):
+                        bad = "%s = %r" % (f, v)
+                        break
+            if not bad and num(r.get("lv0")) and num(r.get("lv1")) and r["lv1"] < r["lv0"]:
+                bad = "level went down"
+            if bad:
+                self.note("removed", s, "drun", k, "impossible run: " + bad, st)
+                continue
+            keep = {f: r[f] for f in ("m", "n", "d", "t0", "t1", "act", "lv0", "lv1", "g", "rk", "k", "xp", "rb",
+                                      "qxp", "qc", "cp", "dd", "last") if r.get(f) is not None}
+            if isinstance(keep.get("n"), str) and (len(keep["n"]) > 80 or SPAM.search(keep["n"])):
+                keep.pop("n")
+            items = {}
+            for it, c in as_dict(r.get("it")).items():
+                if good_id(it) and num(c) and 0 < c <= 1000:
+                    items[str(good_id(it))] = c
+            if items:
+                keep["it"] = items
+            bosses = {}
+            for b, t in as_dict(r.get("b")).items():
+                if num(t) and 0 <= t <= 12 * 3600 and (good_id(b) or (isinstance(b, str) and b.startswith("n:") and len(b) < 80)):
+                    bosses[str(b)] = t
+            if bosses:
+                keep["b"] = bosses
+            qs = [q for q in as_list(r.get("q")) if good_id(q)]
+            if qs:
+                keep["q"] = qs[:50]
+            out[str(k)] = keep
+            self.note("ok", s, "drun", k, "", st)
+        return out
+
+    def t_kxp(self, tbl, s, st):
+        out = {}
+        for k, e in tbl.items():
+            nid = good_id(k)
+            if not nid:
+                self.note("removed", s, "kxp", k, "not a creature", st)
+                continue
+            keep = {}
+            for lg, o in as_dict(e).items():
+                o = as_dict(o)
+                try:
+                    lvl, g = (int(x) for x in str(lg).split(":"))
+                except ValueError:
+                    continue
+                n, xp, r = o.get("n"), o.get("s"), o.get("r", 0)
+                if not (1 <= lvl <= 100 and 1 <= g <= 40 and num(n) and 0 < n <= MAX_KILLS and num(xp) and 0 < xp
+                        and xp / n <= 20000 and num(r) and 0 <= r <= xp):
+                    self.note("removed", s, "kxp", k, "impossible XP %r = %r" % (lg, o), st)
+                    continue
+                keep[str(lg)] = {"n": n, "s": xp, **({"r": r} if r else {})}
+            if keep:
+                out[str(nid)] = keep
+                self.note("ok", s, "kxp", k, "", st)
         return out
 
     def t_gold(self, tbl, s, st):

@@ -1676,6 +1676,102 @@ def flight_times(db, recorded):
     return ftime, fest
 
 
+# group XP in classic: everyone in range shares base XP x this, split by level (same levels: evenly)
+GROUP_XP = {1: 1.0, 2: 1.0, 3: 1.166, 4: 1.3, 5: 1.4}
+
+
+def _median(xs):
+    xs = sorted(x for x in xs if isinstance(x, (int, float)))
+    if not xs:
+        return None
+    m = len(xs) // 2
+    return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
+
+
+def dungeon_tables(db, recs):
+    """DBCollector v6 runs (drun) and XP per kill (kxp) from every player -> ForeverDB tables:
+    dstat["<map>"] (or "<map>:<difficulty>" for difficulties other than 0 / 1) = statistics per dungeon / raid,
+    kxp[npc] = {player level: XP a kill gives solo, rested bonus left out}. Medians, so one odd run moves nothing."""
+    runs, seen = {}, set()
+    kx = {}
+    for path, var, r in recs:
+        if var != "DBCollectorData" or not isinstance(r, dict):
+            continue
+        who = str(r.get("id") or path)
+        for k, run in as_dict(r.get("drun")).items():
+            if not isinstance(run, dict) or (who, str(k)) in seen or not isinstance(run.get("m"), (int, float)):
+                continue
+            seen.add((who, str(k)))
+            d = run.get("d") or 0
+            key = str(int(run["m"])) if d in (0, 1) else "%d:%d" % (run["m"], d)
+            runs.setdefault(key, []).append(run)
+        for npc, e in as_dict(r.get("kxp")).items():
+            for lg, o in as_dict(e).items():
+                try:
+                    lvl, g = (int(x) for x in str(lg).split(":"))
+                    n, xp, rb = float(o.get("n")), float(o.get("s")), float(o.get("r") or 0)
+                except (TypeError, ValueError, AttributeError):
+                    continue
+                if n <= 0 or g not in GROUP_XP:
+                    continue
+                solo = (xp - rb) / n * g / GROUP_XP[g]
+                kx.setdefault(str(npc), {}).setdefault(lvl, []).append((solo, n, g == 1))
+    kxp = {}
+    for npc, by in kx.items():
+        out = {}
+        for lvl, obs in by.items():
+            solo = [o for o in obs if o[2]] or obs          # solo kills say it best; groups only when there are none
+            tot = sum(o[1] for o in solo)
+            out[lvl] = int(round(sum(o[0] * o[1] for o in solo) / tot)) if tot else None
+        out = {l: v for l, v in out.items() if v}
+        if out:
+            kxp[int(npc) if npc.isdigit() else npc] = out
+    sell = {}
+    for item, p in (db.get("iprice") or {}).items():
+        if isinstance(p, list) and len(p) > 1 and isinstance(p[1], (int, float)):
+            sell[str(item)] = p[1]
+    dstat = {}
+    for key, rs in runs.items():
+        most = max(len(r.get("b") or {}) for r in rs)
+        cleared = [r for r in rs if most and len(r.get("b") or {}) >= most]
+
+        def minutes(r):
+            b = [t for t in (r.get("b") or {}).values() if isinstance(t, (int, float))]
+            return max(b) / 60 if b else None
+
+        def value(r):
+            return sum(sell.get(str(i), 0) * c for i, c in as_dict(r.get("it")).items() if isinstance(c, (int, float)))
+
+        def stats(sub):
+            o = {"runs": len(sub),
+                 "xp": _median([r.get("xp") for r in sub]), "qxp": _median([r.get("qxp") or 0 for r in sub]),
+                 "cp": _median([r.get("cp") or 0 for r in sub]), "vv": _median([value(r) for r in sub]),
+                 "qc": _median([r.get("qc") or 0 for r in sub]), "k": _median([r.get("k") for r in sub]),
+                 "ta": _median([(r.get("act") or 0) / 60 for r in sub]), "t": _median([minutes(r) for r in sub if r in cleared])}
+            return {k2: (round(v, 1) if isinstance(v, float) else v) for k2, v in o.items() if v is not None}
+        e = stats(rs)
+        e.update({"n": next((r["n"] for r in rs if isinstance(r.get("n"), str)), None), "clr": len(cleared), "most": most,
+                  "dd": round(sum(r.get("dd") or 0 for r in rs) / len(rs), 2),
+                  "lv": _median([r.get("lv0") for r in rs]), "g": _median([r.get("g") for r in rs])})
+        bosses = {}
+        for r in rs:
+            for b, t in (r.get("b") or {}).items():
+                bosses.setdefault(str(b), []).append(t / 60)
+        e["boss"] = {b: [len(ts), round(_median(ts), 1)] for b, ts in bosses.items()}
+        lasts = [str(r.get("last")) for r in cleared if r.get("last") is not None]
+        if lasts:
+            e["last"] = max(set(lasts), key=lasts.count)
+        bylv = {}
+        for r in rs:
+            if isinstance(r.get("lv0"), (int, float)):
+                bylv.setdefault(int(r["lv0"]), []).append(r)
+        e["bylv"] = {lv: stats(sub) for lv, sub in bylv.items()}
+        dstat[key] = {k2: v for k2, v in e.items() if v is not None}
+    db["dstat"], db["kxp"] = dstat, kxp
+    print("dungeon runs: %d runs in %d dungeons / raids; XP per kill for %d creatures"
+          % (sum(len(v) for v in runs.values()), len(dstat), len(kxp)))
+
+
 def more_tables(db, agg, recs=()):
     """tables other addons asked for (claude/forever-db-requests.md)"""
     ts = db.get("tspell") or {}
@@ -2052,6 +2148,7 @@ def main():
         print("auction house history: %d houses, %d prices" % (len(db.get("ahhouse") or {}),
               sum(len(v) for v in (db.get("ahprice") or {}).values())))
     more_tables(db, agg, recs)
+    dungeon_tables(db, recs)
     fixed = apply_fixes(db, a.fixes, agg["sp"])
     h = digest(db)
     db["meta"] = {
