@@ -700,6 +700,13 @@
    "held",
    "u6f984c61879dx6f4kza",
    "npc",
+   "11016",
+   "name \"Arko'narin\", the database says \"Captured Arko'narin\""
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "npc",
    "12239",
    "name 'Spirit of Gelk', the database says 'Gelk'"
   ],
@@ -1079,8 +1086,8 @@
    "removed": 1
   },
   "u6f984c61879dx6f4kza": {
-   "held": 18,
-   "ok": 495,
+   "held": 19,
+   "ok": 502,
    "removed": 0
   },
   "u93a104862ccexlvurli": {

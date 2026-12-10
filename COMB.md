@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 12:41 UTC against the published database (data 7b3b36c31b78ad81). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 14:41 UTC against the published database (data 6d9f78c0dfecd99e). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 4716 |
-| held (waiting for 2 players) | 121 |
+| kept | 4723 |
+| held (waiting for 2 players) | 122 |
 | removed (junk / fake) | 28 |
 | recordings checked | 11 |
 
@@ -19,7 +19,7 @@ Checked 2026-12-10 12:41 UTC against the published database (data 7b3b36c31b78ad
 | u526e7d695fadxkzlo9t | 659 | 12 | 6 |  |
 | u673856c8f840xup6euf | 555 | 8 | 9 |  |
 | u6dc422ef42baxwfb8tw | 242 | 5 | 1 |  |
-| u6f984c61879dx6f4kza | 495 | 18 | 0 |  |
+| u6f984c61879dx6f4kza | 502 | 19 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
 | ua33bbe570418xqmtcxw | 422 | 8 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
@@ -55,7 +55,7 @@ Checked 2026-12-10 12:41 UTC against the published database (data 7b3b36c31b78ad
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (121)
+## Held (122)
 
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
@@ -140,6 +140,7 @@ Checked 2026-12-10 12:41 UTC against the published database (data 7b3b36c31b78ad
 - `u6f984c61879dx6f4kza` item 4562 - name 'Severing Axe of the Eagle', the database says 'Severing Axe'
 - `u6f984c61879dx6f4kza` item 7535 - name 'Cabalist Belt of the Falcon', the database says 'Cabalist Belt of the Champion'
 - `u6f984c61879dx6f4kza` item 8196 - name 'Ebon Scimitar of the Bandit', the database says 'Ebon Scimitar'
+- `u6f984c61879dx6f4kza` npc 11016 - name "Arko'narin", the database says "Captured Arko'narin"
 - `u6f984c61879dx6f4kza` npc 12239 - name 'Spirit of Gelk', the database says 'Gelk'
 - `u6f984c61879dx6f4kza` npc 12240 - name 'Spirit of Kolk', the database says 'Kolk'
 - `u6f984c61879dx6f4kza` npc 416 - name 'Piploz', the database says 'Pagmat'
