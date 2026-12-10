@@ -285,9 +285,18 @@ jobs:
           done
           # the collector (hand-written, always loaded) ships in the same package with the same version
           sed -i "s/^## Version:.*/## Version: $VERSION/" ForeverDB_Collector/ForeverDB_Collector.toc
-          # the navmesh (built by hand on the user's PC from the client's files, tools/navmesh) ships with the same
-          # version; warn when Forever's newest client build isn't the one it was made from
-          sed -i "s/^## Version:.*/## Version: $VERSION/" ForeverDB_Nav/ForeverDB_Nav.toc
+          # the navmesh (built by hand on the user's PC from the client's files, tools/navmesh) keeps its OWN version:
+          # stamped with this build's version only when its map files changed (X-Data-Hash), so the sync app downloads
+          # the ~16 MB map only when there is a new one; warn when Forever's newest client build isn't the one it was made from
+          NAVH=$(cat ForeverDB_Nav/*.lua | sha256sum | cut -c1-16)
+          if [ "$(sed -n 's/^## X-Data-Hash: *//p' ForeverDB_Nav/ForeverDB_Nav.toc | tr -d '\r')" != "$NAVH" ]; then
+            sed -i "s/^## Version:.*/## Version: $VERSION/" ForeverDB_Nav/ForeverDB_Nav.toc
+            if grep -q '^## X-Data-Hash:' ForeverDB_Nav/ForeverDB_Nav.toc; then
+              sed -i "s/^## X-Data-Hash:.*/## X-Data-Hash: $NAVH/" ForeverDB_Nav/ForeverDB_Nav.toc
+            else
+              sed -i "/^## Version:/a ## X-Data-Hash: $NAVH" ForeverDB_Nav/ForeverDB_Nav.toc
+            fi
+          fi
           NAVB=$(sed -n 's/^## X-Client-Build: *//p' ForeverDB_Nav/ForeverDB_Nav.toc | tr -d '\r')
           LBN=$(curl -sSf -A "forever-db/1" https://wago.tools/api/builds | python -c "import json,sys; print(json.load(sys.stdin)['wowf'][0]['version'])" 2>/dev/null || true)
           if [ -n "$LBN" ] && [ -n "$NAVB" ] && [ "$LBN" != "$NAVB" ]; then

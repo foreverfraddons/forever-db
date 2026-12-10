@@ -135,6 +135,7 @@ async function checkAddon(manual) {
     if (v && behind.length && (manual || Date.now() >= addonRetryAt)) {
       addonState.state = "updating"; addonState.message = "Updating the ForeverDB addon to " + v + " ..."; push();
       const r = await addon.update(settings.wowPath, v, { onStep: (m) => { addonState.message = m; push(); } });
+      // not in that version, or already the version there (ForeverDB_Nav keeps its own version): don't ask again
       for (const f of behind) if (!r.folders.includes(f)) addonMissing.add(v + "/" + f);
       addonState.installed = addon.installed(settings.wowPath);
       if (r.folders.length) {

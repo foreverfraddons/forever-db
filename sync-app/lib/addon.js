@@ -6,7 +6,9 @@ const fs = require("fs");
 const path = require("path");
 
 const RAW = "https://raw.githubusercontent.com/foreverfraddons/forever-db/";
-const ALWAYS = ["ForeverDB", "ForeverDB_Collector"];          // installed for every sync user
+const ALWAYS = ["ForeverDB", "ForeverDB_Collector", "ForeverDB_Nav"];   // installed for every sync user
+// ForeverDB_Nav (the walking map, ~16 MB) keeps its own version: it only changes when the map is rebuilt, so it is
+// downloaded only when the tag's ForeverDB_Nav.toc names a version the player doesn't have
 const IF_PRESENT = ["ForeverDB_Full", "ForeverDB_Locales"];    // only updated when the player already has them
 const LICENCES = ["LICENSE-DATA.txt", "LICENSE-GPL.txt", "LICENSE-pfQuest.txt", "LICENSE-AllTheThings.txt", "LICENSE-DropTables.txt"];
 const TMP = ".fdbsync-new", OLD = ".fdbsync-old";
@@ -46,13 +48,16 @@ function filesOf(toc) {
   return files;
 }
 
-// download one folder of one version into a new folder next to the AddOns; null when that version has no such folder
-async function fetchFolder(get, version, folder, dir) {
+// download one folder of one version into a new folder next to the AddOns; null when that version has no such folder,
+// "same" when the folder's own version there is the one installed (nothing to download)
+async function fetchFolder(get, version, folder, dir, haveVersion) {
   const base = RAW + "v" + version + "/" + folder + "/";
   const tocRes = await get(base + folder + ".toc");
   if (tocRes.status === 404) return null;
   if (!tocRes.ok) throw new Error(folder + ": GitHub answered " + tocRes.status);
   const toc = await tocRes.text();
+  const own = versionOf(toc);
+  if (own && haveVersion && own === haveVersion) return "same";
   const files = filesOf(toc);
   if (!files.length) throw new Error(folder + ": empty file list");
   fs.rmSync(dir, { recursive: true, force: true });
@@ -85,13 +90,15 @@ async function update(wow, version, { get = (u) => fetch(u, { signal: AbortSigna
   if (!fs.existsSync(root)) throw new Error("No AddOns folder in the game folder.");
   const have = installed(wow);
   const want = [...ALWAYS, ...IF_PRESENT.filter((f) => have[f])];
-  const ready = [];
+  const ready = [], same = [];
   try {
     for (const folder of want) {
       if (have[folder] === version) continue;
       if (onStep) onStep("Downloading " + folder + " ...");
       const tmp = path.join(root, folder + TMP);
-      if ((await fetchFolder(get, version, folder, tmp)) !== null) ready.push(folder);
+      const got = await fetchFolder(get, version, folder, tmp, have[folder]);
+      if (got === "same") { same.push(folder); continue; }
+      if (got !== null) ready.push(folder);
     }
     const done = [];
     for (const folder of ready) {
@@ -103,7 +110,7 @@ async function update(wow, version, { get = (u) => fetch(u, { signal: AbortSigna
       fs.rmSync(old, { recursive: true, force: true });
       done.push(folder);
     }
-    return { version, folders: done };
+    return { version, folders: done, same };
   } finally {
     for (const folder of want) fs.rmSync(path.join(root, folder + TMP), { recursive: true, force: true });
   }

@@ -73,10 +73,11 @@ const addonTests = (async () => {
   check("addon: version order", addon.newer("2026.12.07.1", "2026.12.06.83") && addon.newer("2026.12.06.100", "2026.12.06.83") && !addon.newer("2026.12.06.83", "2026.12.06.83"));
   const r = await addon.update(w, "9999.01.01.1", { get: fakeGet });
   const now = addon.installed(w);
-  check("addon: ForeverDB and the collector updated, extras left alone", r.folders.join() === "ForeverDB,ForeverDB_Collector" && now.ForeverDB === "9999.01.01.1" && !now.ForeverDB_Full
+  check("addon: ForeverDB, the collector and the walking map (ForeverDB_Nav) installed, extras left alone", r.folders.join() === "ForeverDB,ForeverDB_Collector,ForeverDB_Nav" && now.ForeverDB === "9999.01.01.1" && !now.ForeverDB_Full
+    && now.ForeverDB_Nav === "9999.01.01.1" && fs.statSync(path.join(ao, "ForeverDB_Nav", "ForeverDB_Nav_Kalimdor.lua")).size > 1000000
     && !served.some((s) => s && s.startsWith("ForeverDB_Full")));
   check("addon: real files in place, licences too, nothing left behind", fs.statSync(path.join(ao, "ForeverDB", "ForeverDB_4.lua")).size > 1000000
-    && fs.existsSync(path.join(ao, "ForeverDB", "LICENSE-GPL.txt")) && fs.readdirSync(ao).sort().join() === "ForeverDB,ForeverDB_Collector");
+    && fs.existsSync(path.join(ao, "ForeverDB", "LICENSE-GPL.txt")) && fs.readdirSync(ao).sort().join() === "ForeverDB,ForeverDB_Collector,ForeverDB_Nav");
   check("addon: this PC's Sent.lua kept", fs.readFileSync(path.join(ao, "ForeverDB_Collector", "Sent.lua"), "utf8").includes("DBCollectorSync = 5"));
   let threw = false;
   try { await addon.update(w, "9999.01.01.1", { get: fakeGet }); } catch (e) { threw = true; }
@@ -86,7 +87,17 @@ const addonTests = (async () => {
   const badGet = async (url) => (url.endsWith("ForeverDB_3.lua") ? { status: 500, ok: false } : fakeGet(url));
   threw = false;
   try { await addon.update(w, "9999.01.01.1", { get: badGet }); } catch (e) { threw = true; }
-  check("addon: a failed download leaves the installed copy untouched", threw && addon.installed(w).ForeverDB === "1.0" && fs.readdirSync(ao).length === 2);
+  check("addon: a failed download leaves the installed copy untouched", threw && addon.installed(w).ForeverDB === "1.0" && fs.readdirSync(ao).length === 3);
+  // ForeverDB_Nav keeps its own version: a new database version whose map is the one installed downloads no map
+  const navServed = [];
+  const navGet = async (url) => {
+    navServed.push(url);
+    if (url.endsWith("/ForeverDB_Nav/ForeverDB_Nav.toc")) return { status: 200, ok: true, text: async () => "## Version: 9999.01.01.1\n\nForeverDB_Nav_Kalimdor.lua\n" };
+    return fakeGet(url.replace("/v9999.01.01.2/", "/v9999.01.01.1/"));
+  };
+  const r2 = await addon.update(w, "9999.01.01.2", { get: navGet });
+  check("addon: the walking map isn't downloaded again when its own version is unchanged",
+    r2.same.includes("ForeverDB_Nav") && !r2.folders.includes("ForeverDB_Nav") && !navServed.some((u) => u.endsWith("ForeverDB_Nav_Kalimdor.lua")));
   let bad = false; try { addon.filesOf("..\\evil.lua\n"); } catch (e) { bad = true; }
   check("addon: odd file names refused", bad);
 })();
