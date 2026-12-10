@@ -22,7 +22,7 @@
   "dis": 0,
   "dloot": 37,
   "dng": 237,
-  "drop": 10999,
+  "drop": 11110,
   "drule": 54,
   "enc": 7,
   "explore": 43,
@@ -62,7 +62,7 @@
   "nevent": 342,
   "nfac": 7430,
   "note": 3,
-  "npc": 15024,
+  "npc": 15036,
   "nrep": 1410,
   "nspell": 3862,
   "nsvc": 3356,
@@ -103,7 +103,7 @@
   "rfaci": 75,
   "rprice": 1504,
   "sbuild": 1,
-  "seen": 3401,
+  "seen": 3402,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -149,13 +149,13 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1796868424,
-  "kills": 124858,
-  "mobs": 3336,
-  "submissions": 117
+  "built": 1796882821,
+  "kills": 125278,
+  "mobs": 3337,
+  "submissions": 119
  },
  "fixes": 8,
- "hash": "9108475f6f2cab6f",
+ "hash": "fa71b6ac4646acb0",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -204,7 +204,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "6359a96",
+   "ref": "e731be7",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -220,7 +220,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "b1f3269",
+   "ref": "16d9a27",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
@@ -228,7 +228,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "654407c",
+   "ref": "f9c9650",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
