@@ -235,6 +235,16 @@ def main():
     check("nspell: VMaNGOS creature_spells + AI events -> scripts (command 15)",
           o2.get(20) == {20743: ["c", 20, 20], 8362: ["h", 15, 20]})
     check("nspell: in the base json from the dump", isinstance(json.load(open(os.path.join(tmp, "base.json"))).get("nspell"), dict))
+    # mailboxes: height + in-game map; Undercity (under Tirisfal's ruins) only when the mailbox is underground
+    import build as _b
+    mdb = {"obj": {"177044": ["Mailbox"]}, "spwz": {"o177044": [[0, 1633, 219, -43]]},
+           "umaa": {"1": [1420, 0, 85, 0, 0, 1, 1, 825.0, -1485.42, -1e6, 3837.5, 3033.33, 1e6],
+                    "2": [1458, 0, 1497, 0, 0, 1, 1, 1237.84, -86.18, -1e6, 1877.95, 873.19, 1e6]},
+           "spf": {"Mailboxes": {"1": {"id": 1, "map": 0, "x": 1633.02, "y": 219.28}, "2": {"id": 2, "map": 0, "x": 1600, "y": 240}}}}
+    _b.mailbox_places(mdb)
+    m1, m2 = mdb["spf"]["Mailboxes"]["1"], mdb["spf"]["Mailboxes"]["2"]
+    check("mailboxes: Undercity's (z -43) goes on the Undercity map, a point in the ruins above (no height) on Tirisfal",
+          m1.get("z") == -43 and m1.get("ui") == 1458 and abs(m1["ux"] - 68.2) < 0.2 and abs(m1["uy"] - 38.3) < 0.2 and m2.get("ui") == 1420)
     sp6 = [g for g in db["spw"].get("c6", []) if g[0] == 0]
     check("new spawn points merged, near ones once", sp6 and sum(1 for g in sp6 for k in range(1, len(g) - 1, 2) if abs(g[k] - 10000) < 30) == 1)
     check("hand-set route paths kept", db["fpath"].get("complete:5", {}).get("n") == [1, 2, 3, 4, 5, 6])

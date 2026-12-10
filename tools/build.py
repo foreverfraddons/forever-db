@@ -997,6 +997,62 @@ def who(key):
     return k, int(i)
 
 
+# Undercity (uiMap 1458) lies under Tirisfal's Ruins of Lordaeron: same x / y, only the height tells them apart
+UNDERGROUND = {1458: 25}     # uiMap -> highest z that is still inside it
+
+
+def ui_place(db, mapid, x, y, z=None):
+    """the smallest UiMap of the continent that holds the point -> (uiMap, x %, y %), or None. umaa rows:
+    [uiMap, map, area, fx0, fy0, fx1, fy1, x0, y0, z0, x1, y1, z1] (world x = north, y = west)"""
+    best = None
+    for r in (db.get("umaa") or {}).values():
+        if not isinstance(r, list) or len(r) < 12 or r[1] != mapid:
+            continue
+        x0, y0, x1, y1 = r[7], r[8], r[10], r[11]
+        if not (x0 <= x <= x1 and y0 <= y <= y1):
+            continue
+        top = UNDERGROUND.get(r[0])
+        if top is not None and (z is None or z > top):
+            continue
+        area = (x1 - x0) * (y1 - y0)
+        if best is None or area < best[0]:
+            fx0, fy0, fx1, fy1 = r[3], r[4], r[5], r[6]
+            ux = fx0 + (y1 - y) / (y1 - y0) * (fx1 - fx0)
+            uy = fy0 + (x1 - x) / (x1 - x0) * (fy1 - fy0)
+            best = (area, r[0], round(ux * 100, 1), round(uy * 100, 1))
+    return best and best[1:]
+
+
+def mailbox_places(db):
+    """spf.Mailboxes rows get z (the server databases' spawn height, spwz) and ui / ux / uy = the in-game map the
+    mailbox is on and its position there in percent - Undercity's mailbox is under Tirisfal's ruins, so x / y alone
+    put its icon in the ruins (CurseForge comment, 2026-12-10)"""
+    mb = (db.get("spf") or {}).get("Mailboxes") or {}
+    if not mb:
+        return
+    names = {str(k) for k, v in (db.get("obj") or {}).items() if (v[0] if isinstance(v, list) and v else v) == "Mailbox"}
+    pts = []
+    for k in names:
+        for g in (db.get("spwz") or {}).get("o" + k) or []:
+            for i in range(1, len(g) - 2, 3):
+                pts.append((g[0], g[i], g[i + 1], g[i + 2]))
+    n = 0
+    for m in mb.values():
+        if not isinstance(m, dict) or m.get("x") is None:
+            continue
+        z = None
+        near = [(abs(px - m["x"]) + abs(py - m["y"]), pz) for mp, px, py, pz in pts if mp == m.get("map")]
+        near = [t for t in near if t[0] <= 4]
+        if near:
+            z = min(near)[1]
+            m["z"] = z
+        place = ui_place(db, m.get("map"), m["x"], m["y"], z)
+        if place:
+            m["ui"], m["ux"], m["uy"] = place
+            n += 1
+    print("mailboxes: %d of %d placed on their in-game map (ui / ux / uy)" % (n, len(mb)))
+
+
 def build(base, agg):
     db = {k: keyed(v) for k, v in base.items() if k != "meta"}
     for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw"]:
@@ -1681,6 +1737,7 @@ def more_tables(db, agg, recs=()):
                     s = near[0][1]
             mside[m.get("id", k)] = s
     db["mside"] = mside
+    mailbox_places(db)
 
     # flight times players took (QuesticusCollect.ftime "from>to" = {s}) replace TaxiPaths' seconds; ftime keeps all
     ftime, fat = {}, {}
