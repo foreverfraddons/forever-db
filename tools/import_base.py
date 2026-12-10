@@ -39,6 +39,7 @@ TABLES = ["creature_template", "creature", "gameobject_template", "gameobject", 
           "creature_spawn_entry", "gameobject_spawn_entry"]   # cMaNGOS: a spawn with id 0 picks one of these entries
 
 WORLD_DROP_USERS = 40     # a shared loot table used by this many creatures = world drop
+SPAWNZ_MAX = 30          # spwz only for things with this many spawns or fewer
 SPAWN_CAP = 5000          # spawn points kept per creature/object (was 120: cut common nodes / mobs short)
 MIN_CHANCE = 1            # per 10000; smaller drops are dropped
 
@@ -68,7 +69,7 @@ def final_patch(raw):
 
 def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
-    out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "qrw",
+    out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "spwz", "qrw",
                            "qtext", "qgreet",
                            "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "smake", "nftmpl", "qrepb", "krep", "idis", "dloot"]}
 
@@ -441,7 +442,9 @@ def build(tables):
     # --- spawns
     def spawns(t, kind, entry_t=None):
         m, x, y = t.col("map"), t.col("position_x"), t.col("position_y")
+        z = t.col("position_z")
         ids = [c for c in (t.col("id"), t.col("id2"), t.col("id3"), t.col("id4"), t.col("id5")) if c is not None]
+        heights = defaultdict(lambda: defaultdict(list))   # spwz: the spawn's height (which floor it stands on)
         # cMaNGOS: a spawn row with id 0 takes one of the entries listed for its guid in *_spawn_entry
         # (random mining / herb nodes, mixed mob camps) - those points belong to every listed entry
         alt = defaultdict(list)
@@ -452,14 +455,19 @@ def build(tables):
         grouped = defaultdict(lambda: defaultdict(list))
         for r in t:
             pt = (int(round(r[x])), int(round(r[y])))
+            hz = int(round(r[z])) if z is not None and isinstance(r[z], (int, float)) else None
             found = False
             for i in ids:                    # VMaNGOS: a spawn point can hold one of several creatures
                 if r[i]:
                     grouped[r[i]][r[m]].append(pt)
+                    if hz is not None:
+                        heights[r[i]][r[m]].append(pt + (hz,))
                     found = True
             if not found and g is not None:
                 for e in alt.get(r[g], ()):
                     grouped[e][r[m]].append(pt)
+                    if hz is not None:
+                        heights[e][r[m]].append(pt + (hz,))
         for ent, maps in grouped.items():
             res, total = [], 0
             for mp, pts in sorted(maps.items(), key=lambda kv: -len(kv[1])):
@@ -473,6 +481,19 @@ def build(tables):
                     res.append(flat)
             if res:
                 out["spw"]["%s%d" % (kind, ent)] = res
+        # spwz[key] = [[map, x, y, z, x, y, z, ...], ...] - where the server puts it, height included, for things
+        # with few spawns (quest givers, vendors, trainers, quest objects - often indoors, on a floor of a
+        # building); a path planner matches spw's point to the nearest one and picks the navmesh floor at z
+        for ent, maps in heights.items():
+            if sum(len(v) for v in maps.values()) > SPAWNZ_MAX:
+                continue
+            res = []
+            for mp, pts in sorted(maps.items()):
+                flat = [mp]
+                for p3 in pts:
+                    flat += list(p3)
+                res.append(flat)
+            out["spwz"]["%s%d" % (kind, ent)] = res
     spawns(T["creature"], "c", T["creature_spawn_entry"])
 
     # --- pet stats by level (warlock demons, hunter pets): {creature: {level: [hp, mana, armor, str, agi, sta, int, spi]}}

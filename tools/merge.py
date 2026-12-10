@@ -30,7 +30,7 @@ FOREVER = {"clientloc", "spells", "client", "questie", "att", "recordings"}   # 
 ENTITY = ["npc", "obj", "item", "quest"]
 UNION = ["qg", "qe", "vend", "rew"]
 DROPS = ["drop", "odrop", "idrop"]
-PASS = ["qx", "nfac", "dng", "ind",    # single-source detail tables: first source that has a key wins
+PASS = ["qx", "nfac", "dng", "ind", "spwz",    # single-source detail tables: first source that has a key wins
         # Forever client tables (tools/import_client.py)
         "taxi", "umap", "umaa", "area", "ach", "ctree", "crit", "mtree", "hol", "sla", "ieff", "seff", "tset",
         "bpet", "ctun", "wmo",

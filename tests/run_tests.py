@@ -201,6 +201,8 @@ def main():
           263569 in kdb["vend"][272055] and kdb["vend"][271908] == [11111, 263569] and kdb["qrep"][98895]["2799"] == 75
           and 272055 in kdb["repitem"]["2799"]["4"] and kdb["repnpc"]["2799"]["q"] == [263569]
           and kdb["rfaci"]["2799"][0] == "a" and kdb["kovrep"]["2799"]["5"] == [271908])
+    check("spwz: spawn heights for things with few spawns (x, y, z per point)",
+          any(g[0] == 1 and g[1:4] == [100, 201, 0] for g in db.get("spwz", {}).get("o300", [])))
     check("cMaNGOS random node spawn (id 0 + gameobject_spawn_entry) given to every listed object",
           any(500 in g[1::2] for g in db["spw"].get("o300", [])) and any(500 in g[1::2] for g in db["spw"].get("o301", [])))
     sp6 = [g for g in db["spw"].get("c6", []) if g[0] == 0]

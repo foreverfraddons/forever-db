@@ -5,6 +5,7 @@ move-folders:
   ForeverDB/ForeverDB_Full: ForeverDB_Full
   ForeverDB/ForeverDB_Locales: ForeverDB_Locales
   ForeverDB/ForeverDB_Collector: ForeverDB_Collector
+  ForeverDB/ForeverDB_Nav: ForeverDB_Nav
 
 ignore:
   - tools
