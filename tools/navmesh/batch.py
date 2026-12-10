@@ -3,7 +3,7 @@ import sys, os, time, subprocess
 sys.path.insert(0, os.path.expanduser("~/work")); sys.path.insert(0, os.path.expanduser("~/work/nav"))
 import casc, geom
 MAPS = {1: 782779, 0: 775971}
-SET = os.environ.get("SET", "1.0,0.25,3,12,0,2.0,1.0").split(",")   # cs, ch, simplification, island, edge, head room, step
+SET = os.environ.get("SET", "0.5,0.25,6,12,0,1.6,1.6,0.5").split(",")   # cs, ch, simplification (cells), island, edge, head room, step, radius (v2: cell 0.5 joins narrow stairs)
 geom.M2MIN = 4.0
 t0 = time.time()
 mid, budget = int(sys.argv[2]), float(sys.argv[3])

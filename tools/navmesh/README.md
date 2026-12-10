@@ -6,19 +6,24 @@ Not built in GitHub Actions: it needs the client's files. **Rebuild when Forever
 toc's `X-Client-Build` says which build it came from (1.60.1.71346 now).
 
 ## What's in it
-`ForeverDBNav[mapID] = { v = 1, o = 17066.67, tile = 533.333, tiles = { ["tx_ty"] = "<string>" } }` - Kalimdor (1)
+`ForeverDBNav[mapID] = { v = 2, o = 17066.67, tile = 533.333, tiles = { ["tx_ty"] = "<string>" } }` - Kalimdor (1)
 and the Eastern Kingdoms (0), one string per ADT tile (533 yd). The format, and a reader with A* and string pulling,
-are in `NavMesh_reference.lua` (EyeKneed's NavMesh.lua - copy it freely).
-- Ground: terrain heights (holes cut), buildings' collision (WMO faces flagged collision or render-not-detail;
+are in `NavMesh_reference.lua` (EyeKneed's NavMesh.lua - copy it freely). v2: a tile with more than 4,095 vertices
+writes its polygons' vertex indices with 3 characters (2 otherwise) - readers older than 2026-12-10 misread those 6 tiles.
+The reader also takes the target's floor from ForeverDB `spwz` (spawn heights) when the caller gives none (`M.SpawnZ`).
+- Ground: terrain heights (holes cut, per map chunk), buildings' collision (WMO faces flagged collision or render-not-detail;
   faces with the 0x40 flag are walk-through), objects' collision meshes (M2s 4 yd across or more).
 - Placement: world X = 32 x 533.333 - pos.z, Y = 32 x 533.333 - pos.x, Z = pos.y; turned by rot.y + 180 degrees
   (checked against Orgrimmar's vendors).
 - Areas: 1 ground, 2 deep water (over 1.5 yd: you swim), 3 road (ground textures whose names say road, cobble,
   path, street, trail, brick, walkway, pave, flagstone - `roadfids.txt`, from the community listfile).
-- Recast: cell 1 yd, height 0.25 yd, slope 50 degrees, head room 1.6 yd, step 1.6 yd, radius 0.5 yd, outline error
-  3 cells, islands under 12 yd across dropped, polygons up to 6 corners.
-- Checked: paths between vendors connect in Stormwind 20/20, Orgrimmar 20/20, Thunder Bluff 18/18, Darnassus
-  19/20, Undercity 18/20, **Ironforge 7/20** (its shop floors break into pieces - open).
+- Recast (v2): cell 0.5 yd, height 0.25 yd, slope 50 degrees, head room 1.6 yd, step 1.6 yd, radius 0.5 yd, outline
+  error 6 cells (3 yd), islands under 12 yd across dropped, polygons up to 6 corners. (v1 had cell 1 yd: the 0.5 yd
+  radius then took a whole yard off each side, and narrow stairs - Andorhal - vanished.)
+- Checked (v2): paths between vendors connect in Stormwind 19/20 (the Mage Tower's spiral is too narrow), Ironforge
+  20/20, Undercity 20/20, Orgrimmar 20/20, Thunder Bluff 18/18, Darnassus 20/20 (v1: Ironforge 7/20).
+- **Floor check (`reach.py`, report in `ISLANDS.md`):** spawns with a height (`spwz`) whose floor no path reaches -
+  Eastern Kingdoms 231 (v1: 2,296), Kalimdor 254 (v1: 1,546); the places left are listed there, worst first.
 - Not in it: lifts / boats / zeppelins / portals (the path planners' own links), doodads inside buildings
   (furniture), buildings' own water, other maps (dungeons, Zephras Isle ...).
 
@@ -26,6 +31,12 @@ are in `NavMesh_reference.lua` (EyeKneed's NavMesh.lua - copy it freely).
 1. CascLib (`~/work/CascLib/build/libcasc.so`, the `casc.py` wrapper) and Recast (`~/work/recastnavigation`).
 2. `g++ -O2 -std=c++11 -I$R/Recast/Include $R/Recast/Source/*.cpp navtile.cpp -o navtile`
 3. `python3 batch.py "<WoW folder>" 1 160` (and `0`) - repeat until nothing is left (it builds what isn't done yet;
-   about 10 minutes a continent). Output: `out<map>/<tx>_<ty>.txt` (vertices + polygons).
-4. `python3 encode.py out1 1 ForeverDB_Nav_Kalimdor.lua`, `... out0 0 ForeverDB_Nav_EasternKingdoms.lua`.
-Sizes: Kalimdor 8.9 MB, Eastern Kingdoms 7.6 MB of Lua (strings).
+   about 10 minutes a continent; two continents can run side by side). Output: `out<map>/<tx>_<ty>.txt` (vertices +
+   polygons). Settings: env `SET` = cell, height, outline error (cells), island, edge, head room, step, radius, slope.
+4. Check: `python3 reach.py out0 0` / `out1 1` (needs `spwz<map>.txt` = `key x y z` lines: `python3 spwz_dump.py <ForeverDB folder>`;
+   `TOP=n` lists the island spawns), `python3 islands.py out0` (upper-floor islands per tile, no spawns needed).
+   A single place: `python3 probe.py "<WoW folder>" <tx> <ty> <x> <y> <setting> ...` rebuilds one tile with each
+   setting and says which floors under the spot join the big area; `draw2.py` draws it from above.
+5. `python3 encode.py out1 1 ForeverDB_Nav_Kalimdor.lua`, `... out0 0 ForeverDB_Nav_EasternKingdoms.lua`.
+Sizes (v2): Kalimdor 13.2 MB, Eastern Kingdoms 11.0 MB of Lua (strings); about 0.42 MB of memory a tile once read
+(the readers keep 40).

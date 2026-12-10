@@ -25,12 +25,13 @@ int main(int argc, char** argv) {
   rcContext ctx(false);
   rcConfig c; memset(&c, 0, sizeof(c));
   c.cs = cs; c.ch = ch;
-  c.walkableSlopeAngle = 50.0f;
+  c.walkableSlopeAngle = argc > 11 ? (float)atof(argv[11]) : 50.0f;
   float hgt = argc > 8 ? (float)atof(argv[8]) : 2.0f;      // head room to stand, yd
   float clb = argc > 9 ? (float)atof(argv[9]) : 1.0f;      // highest step, yd
   c.walkableHeight = (int)ceilf(hgt / ch);
   c.walkableClimb = (int)floorf(clb / ch);
-  c.walkableRadius = (int)ceilf(0.5f / cs);
+  float rad = argc > 10 ? (float)atof(argv[10]) : 0.5f;   // body radius, yd
+  c.walkableRadius = (int)ceilf(rad / cs);
   float simp = argc > 5 ? (float)atof(argv[5]) : 1.6f;      // contour simplification, cells
   float minSide = argc > 6 ? (float)atof(argv[6]) : 6.0f;   // smallest walkable island kept, yd across
   float edge = argc > 7 ? (float)atof(argv[7]) : 24.0f;     // longest polygon edge, yd (0 = any)

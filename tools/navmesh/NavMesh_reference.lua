@@ -6,6 +6,7 @@
 -- A tile string (base 64, 6 bits a char, low first):
 --   nv (3) np (3) zbase + 2048 (3)
 --   nv x [ x (2) y (2): half yards from the tile's north / east edge; z (3): half yards above zbase ]
+--   (polygons' vertex indices are 2 characters, 3 when the tile has more than 4,095 vertices)
 --   np x [ area + (corners - 3) * 4 (1): area 1 ground, 2 deep water (swim), 3 road; corners x vertex (2) ]
 -- World X = o - ty * tile - x / 2, Y = o - tx * tile - y / 2. Polygons sharing an edge are neighbours; across
 -- tile edges, edges on the same line that overlap (and are within a step's height) join.
@@ -54,6 +55,7 @@ local function decode(inst, tx, ty)
   local T = d.tile
   local X1, Y1 = d.o - ty * T, d.o - tx * T
   local nv, np, zb = num(s, 1, 3), num(s, 4, 3), num(s, 7, 3) - 2048
+  local iw = nv > 4095 and 3 or 2   -- vertex index width: 3 characters in tiles with more than 4,095 vertices
   local p = 10
   local vx, vy, vz = {}, {}, {}
   for k = 1, nv do
@@ -75,7 +77,7 @@ local function decode(inst, tx, ty)
     local sx, sy, sz = 0, 0, 0
     local x0, x1, y0, y1 = huge, -huge, huge, -huge
     for j = 1, n do
-      local v = num(s, p, 2) + 1; p = p + 2
+      local v = num(s, p, iw) + 1; p = p + iw
       pi[#pi + 1] = v
       sx, sy, sz = sx + vx[v], sy + vy[v], sz + vz[v]
       if vx[v] < x0 then x0 = vx[v] end; if vx[v] > x1 then x1 = vx[v] end
@@ -412,8 +414,54 @@ end
 -- a walking path: list of { i, x, y, z } from a to b (without a), its length and the share of it on roads, or nil
 -- opts: snap = yd to look for ground round a spot that isn't on the mesh (default 12), roads = true (prefer roads), wall = function(ax, ay, bx, by) -> true when a hand-drawn wall cuts it,
 --       maxNodes, tick = function() (called every 200 polygons: yield in a coroutine)
+-- the height of a spawn at a spot (ForeverDB spwz, since .158: the server databases' spawns with their height,
+-- for everything with 30 spawns or fewer - quest givers, vendors, trainers, quest objects), so a target upstairs
+-- gets the upper floor and not the street under it; nil = no spawn within 2 yd
+local spz
+function M.SpawnZ(inst, x, y)
+  local db = _G.ForeverDB
+  local src = db and db.spwz
+  if not src or not inst or not x then return nil end
+  if not spz then
+    spz = {}
+    for _, list in pairs(src) do
+      for _, s in ipairs(list) do
+        local m = s[1]
+        for j = 2, #s - 2, 3 do
+          spz[m * 1e10 + (floor(s[j]) + 30000) * 1e5 + floor(s[j + 1]) + 30000] = s[j + 2]
+        end
+      end
+    end
+  end
+  local fx, fy = floor(x), floor(y)
+  local best, bd
+  for dx = -2, 2 do
+    for dy = -2, 2 do
+      local z = spz[inst * 1e10 + (fx + dx + 30000) * 1e5 + fy + dy + 30000]
+      if z and (not bd or dx * dx + dy * dy < bd) then best, bd = z, dx * dx + dy * dy end
+    end
+  end
+  return best
+end
+
+local path
+-- (the target's floor: opts.bz, else the spawn's height there (spwz); if that floor can't be reached, every floor)
 function M.Path(inst, ax, ay, bx, by, opts)
   opts = opts or {}
+  if opts.bz == nil then
+    local z = M.SpawnZ(inst, bx, by)
+    if z then
+      local o = {}
+      for k, v in pairs(opts) do o[k] = v end
+      o.bz = z
+      local p, len, rs = path(inst, ax, ay, bx, by, o)
+      if p then return p, len, rs end
+    end
+  end
+  return path(inst, ax, ay, bx, by, opts)
+end
+
+path = function(inst, ax, ay, bx, by, opts)
   if not data(inst) then return nil end
   local A = M.Candidates(inst, ax, ay, opts.az, opts.snap)
   local Bc = M.Candidates(inst, bx, by, opts.bz, opts.snap)

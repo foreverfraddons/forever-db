@@ -119,10 +119,10 @@ class World:
                 if not h: continue
                 if flags & 0x10000:
                     hires = struct.unpack_from("<Q", body, 0x14)[0]
-                    hole = lambda r, q: (hires >> (r * 8 + q)) & 1
+                    hole = lambda r, q, hires=hires: (hires >> (r * 8 + q)) & 1   # (bound now: a bare closure would read the last chunk's holes)
                 else:
                     lo = struct.unpack_from("<H", body, 0x3C)[0]
-                    hole = lambda r, q: (lo >> ((r // 2) * 4 + q // 2)) & 1
+                    hole = lambda r, q, lo=lo: (lo >> ((r // 2) * 4 + q // 2)) & 1
                 top = None
                 if mh2o is not None:
                     off, layers, _ = struct.unpack_from("<3I", mh2o, (iy * 16 + ix) * 12)
