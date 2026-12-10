@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-09 22:45 UTC against the published database (data 453ce3f93539f490). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 00:15 UTC against the published database (data 2928a4657f5a6a11). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 3465 |
+| kept | 3470 |
 | held (waiting for 2 players) | 103 |
-| removed (junk / fake) | 7 |
+| removed (junk / fake) | 8 |
 | recordings checked | 9 |
 
 ## Senders
@@ -16,15 +16,16 @@ Checked 2026-12-09 22:45 UTC against the published database (data 453ce3f93539f4
 | relay-kzlo9t3xyoef | 281 | 11 | 0 |  |
 | u291dfdc68f12x45yfhg | 495 | 21 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 578 | 17 | 0 |  |
-| u673856c8f840xup6euf | 327 | 3 | 0 |  |
+| u673856c8f840xup6euf | 332 | 3 | 0 |  |
 | u6dc422ef42baxwfb8tw | 196 | 5 | 0 |  |
 | u6f984c61879dx6f4kza | 414 | 12 | 0 |  |
-| u93a104862ccexlvurli | 81 | 0 | 7 |  |
+| u93a104862ccexlvurli | 81 | 0 | 8 |  |
 | ua33bbe570418xqmtcxw | 387 | 8 | 0 |  |
 | udee98454002dxa6ptna | 706 | 26 | 0 |  |
 
-## Removed (7)
+## Removed (8)
 
+- `u93a104862ccexlvurli` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c251169 - impossible respawn {'lo': 331, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c6511 - impossible respawn {'lo': 60, 'n': 0, 's': 0}

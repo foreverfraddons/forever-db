@@ -490,6 +490,13 @@
    "removed",
    "u93a104862ccexlvurli",
    "resp",
+   "c11075",
+   "impossible respawn {'lo': 51, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
    "c1809",
    "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
   ],
@@ -792,7 +799,7 @@
   },
   "u673856c8f840xup6euf": {
    "held": 3,
-   "ok": 327,
+   "ok": 332,
    "removed": 0
   },
   "u6dc422ef42baxwfb8tw": {
@@ -808,7 +815,7 @@
   "u93a104862ccexlvurli": {
    "held": 0,
    "ok": 81,
-   "removed": 7
+   "removed": 8
   },
   "ua33bbe570418xqmtcxw": {
    "held": 8,
