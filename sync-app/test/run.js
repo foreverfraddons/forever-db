@@ -73,11 +73,15 @@ const addonTests = (async () => {
   check("addon: version order", addon.newer("2026.12.07.1", "2026.12.06.83") && addon.newer("2026.12.06.100", "2026.12.06.83") && !addon.newer("2026.12.06.83", "2026.12.06.83"));
   const r = await addon.update(w, "9999.01.01.1", { get: fakeGet });
   const now = addon.installed(w);
-  check("addon: ForeverDB, the collector and the walking map (ForeverDB_Nav) installed, extras left alone", r.folders.join() === "ForeverDB,ForeverDB_Collector,ForeverDB_Nav" && now.ForeverDB === "9999.01.01.1" && !now.ForeverDB_Full
+  check("addon: ForeverDB, the collector, the bug button and the walking map (ForeverDB_Nav) installed, extras left alone", r.folders.join() === "ForeverDB,ForeverDB_Collector,ForeverDB_BugButton,ForeverDB_Nav" && now.ForeverDB === "9999.01.01.1" && !now.ForeverDB_Full
     && now.ForeverDB_Nav === "9999.01.01.1" && fs.statSync(path.join(ao, "ForeverDB_Nav", "ForeverDB_Nav_Kalimdor.lua")).size > 1000000
     && !served.some((s) => s && s.startsWith("ForeverDB_Full")));
   check("addon: real files in place, licences too, nothing left behind", fs.statSync(path.join(ao, "ForeverDB", "ForeverDB_4.lua")).size > 1000000
-    && fs.existsSync(path.join(ao, "ForeverDB", "LICENSE-GPL.txt")) && fs.readdirSync(ao).sort().join() === "ForeverDB,ForeverDB_Collector,ForeverDB_Nav");
+    && fs.existsSync(path.join(ao, "ForeverDB", "LICENSE-GPL.txt")) && fs.readdirSync(ao).sort().join() === "ForeverDB,ForeverDB_BugButton,ForeverDB_Collector,ForeverDB_Nav");
+  check("addon: the bug button's art comes along (X-Extra-Files), byte for byte", ["icon.tga", "Media/bug.tga", "Media/bug_glow.tga"].every((f) =>
+    fs.readFileSync(path.join(ao, "ForeverDB_BugButton", f)).equals(fs.readFileSync(path.join(repoRoot, "ForeverDB_BugButton", f)))));
+  let badExtra = false; try { addon.extrasOf("## X-Extra-Files: ../evil.tga"); } catch (e) { badExtra = true; }
+  check("addon: extra files can't leave the folder", badExtra && addon.extrasOf("x").length === 0);
   check("addon: this PC's Sent.lua kept", fs.readFileSync(path.join(ao, "ForeverDB_Collector", "Sent.lua"), "utf8").includes("DBCollectorSync = 5"));
   let threw = false;
   try { await addon.update(w, "9999.01.01.1", { get: fakeGet }); } catch (e) { threw = true; }
@@ -87,7 +91,7 @@ const addonTests = (async () => {
   const badGet = async (url) => (url.endsWith("ForeverDB_3.lua") ? { status: 500, ok: false } : fakeGet(url));
   threw = false;
   try { await addon.update(w, "9999.01.01.1", { get: badGet }); } catch (e) { threw = true; }
-  check("addon: a failed download leaves the installed copy untouched", threw && addon.installed(w).ForeverDB === "1.0" && fs.readdirSync(ao).length === 3);
+  check("addon: a failed download leaves the installed copy untouched", threw && addon.installed(w).ForeverDB === "1.0" && fs.readdirSync(ao).length === 4);
   // ForeverDB_Nav keeps its own version: a new database version whose map is the one installed downloads no map
   const navServed = [];
   const navGet = async (url) => {

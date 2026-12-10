@@ -163,6 +163,15 @@ InCombatLockdown = function() return false end
 fire("PLAYER_REGEN_ENABLED")
 check("opens when the fight ends", win.shown)
 
+-- /bug button goes to the bug button addon (or says how to turn it on)
+local got
+ForeverDBBugButton = { Command = function(_, rest) got = rest end }
+SlashCmdList.FDBBUG("button off")
+check("/bug button off reaches the bug button", got == " off")
+ForeverDBBugButton = nil
+SlashCmdList.FDBBUG("button")
+check("/bug button without the addon says how to turn it on", chat[#chat]:find("AddOns list"))
+
 -- /bug status
 SlashCmdList.FDBBUG("status")
 check("/bug status lists waiting and arrived", table.concat(chat, "\n"):find("waiting to be sent") and table.concat(chat, "\n"):find("arrived"))

@@ -6,7 +6,8 @@ const fs = require("fs");
 const path = require("path");
 
 const RAW = "https://raw.githubusercontent.com/foreverfraddons/forever-db/";
-const ALWAYS = ["ForeverDB", "ForeverDB_Collector", "ForeverDB_Nav"];   // installed for every sync user
+const ALWAYS = ["ForeverDB", "ForeverDB_Collector", "ForeverDB_BugButton", "ForeverDB_Nav"];   // installed for every sync user
+// (ForeverDB_BugButton: a player who doesn't want it unticks it in the game's AddOns list - that stays as they set it)
 // ForeverDB_Nav (the walking map, ~16 MB) keeps its own version: it only changes when the map is rebuilt, so it is
 // downloaded only when the tag's ForeverDB_Nav.toc names a version the player doesn't have
 const IF_PRESENT = ["ForeverDB_Full", "ForeverDB_Locales"];    // only updated when the player already has them
@@ -47,6 +48,17 @@ function filesOf(toc) {
   }
   return files;
 }
+// art and other non-Lua files a folder needs: "## X-Extra-Files: icon.tga Media/bug.tga" in its toc
+function extrasOf(toc) {
+  const m = /^## X-Extra-Files:(.*)$/m.exec(toc || "");
+  const out = [];
+  for (const f of (m ? m[1].trim().split(/\s+/) : [])) {
+    if (!f) continue;
+    if (!/^[A-Za-z0-9_\-]+(\/[A-Za-z0-9_\-]+)*\.(tga|blp|ogg|mp3|ttf)$/.test(f)) throw new Error("Unexpected extra file in the addon's list: " + f);
+    out.push(f);
+  }
+  return out;
+}
 
 // download one folder of one version into a new folder next to the AddOns; null when that version has no such folder,
 // "same" when the folder's own version there is the one installed (nothing to download)
@@ -68,6 +80,13 @@ async function fetchFolder(get, version, folder, dir, haveVersion) {
     if (!r.ok) throw new Error(folder + "/" + f + ": GitHub answered " + r.status);
     const buf = Buffer.from(await r.arrayBuffer());
     if (buf.length < 10) throw new Error(folder + "/" + f + " came back empty");
+    fs.writeFileSync(path.join(dir, f), buf);
+  }
+  for (const f of extrasOf(toc)) {
+    const r = await get(base + f);
+    if (!r.ok) throw new Error(folder + "/" + f + ": GitHub answered " + r.status);
+    const buf = Buffer.from(await r.arrayBuffer());
+    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
     fs.writeFileSync(path.join(dir, f), buf);
   }
   for (const f of LICENCES) {
@@ -116,4 +135,4 @@ async function update(wow, version, { get = (u) => fetch(u, { signal: AbortSigna
   }
 }
 
-module.exports = { versionOf, newer, installed, published, filesOf, update, ALWAYS, IF_PRESENT };
+module.exports = { versionOf, newer, installed, published, filesOf, extrasOf, update, ALWAYS, IF_PRESENT };

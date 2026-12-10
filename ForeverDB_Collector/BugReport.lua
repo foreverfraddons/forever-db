@@ -131,7 +131,7 @@ local function addonList()
       local author, site = meta(name, "Author") or "", meta(name, "X-Website") or ""
       local mine = KNOWN[name] or author:find("Fatedfr") or site:find("foreverfraddons") or meta(name, "X-CommandCenter-Module")
       -- language packs and data parts go under their main addon
-      local part = name:match("^Questicus_") or name:match("^LexiconChat_") or name:match("^ForeverDB_Full$") or name:match("^ForeverDB_Locales$")
+      local part = name:match("^Questicus_") or name:match("^LexiconChat_") or name:match("^ForeverDB_Full$") or name:match("^ForeverDB_Locales$") or name:match("^ForeverDB_BugButton$")
       if isLoaded or mine then
         all[#all + 1] = name .. (ver and (" " .. ver) or "") .. (isLoaded and "" or " (off)") .. (mine and " *" or "")
       end
@@ -630,8 +630,12 @@ end
 local function command(msg)
   msg = trim(msg)
   local low = msg:lower()
+  local bb = rawget(_G, "ForeverDBBugButton")
   if low == "status" or low == "list" then status()
-  elseif low == "help" then say("/bug - report a bug | /bug <addon folder> - pre-pick the addon (e.g. /bug Questicus) | /bug status - your reports")
+  elseif low == "button" or low:match("^button%s") then
+    if type(bb) == "table" and bb.Command then bb:Command(msg:sub(7))
+    else say("the bug button is its own addon: tick \"ForeverDB - Bug Button\" in the AddOns list (character select screen), then /reload.") end
+  elseif low == "help" then say("/bug - report a bug | /bug <addon folder> - pre-pick the addon (e.g. /bug Questicus) | /bug status - your reports | /bug button - show / hide the blue bug button")
   elseif msg ~= "" then B:Open(msg) else B:Open() end
 end
 B.Command = command

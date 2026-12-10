@@ -244,6 +244,12 @@ Center module) - or one the player isn't sure about. Other addons can open it pr
   the screenshots (found in the game's Screenshots folder by the time in their name, sent as JPEG of about 1 MB at most)
   to the sync server (`POST /v1/bugs`), and writes the ticket number into `Sent.lua` (`DBCollectorBugsSent`); at the next
   login the player is told it arrived. `/bug status` lists reports waiting and arrived.
+- **The blue bug button** (`ForeverDB_BugButton`, its own folder in the package so it can be unticked in the AddOns
+  list): a little blue bug at the top of the screen, like the WoW Forever beta's bug reporter. Click = the report
+  window, drag = move (saved), right-click = hide until the next login. Opt in: asked once, ~25 s after the first login
+  (after the collector's own question). `/bug button` (on / off / reset). Saved variable `ForeverDBBugButtonDB`.
+  Its art (`icon.tga`, `Media/bug.tga`, `Media/bug_glow.tga`, original drawings) is listed in its toc as
+  `## X-Extra-Files`, which the sync app's addon updater downloads along with the Lua files.
 - The player sees each report's status and the developer's reply on the app's "Bug reports" page (and gets a Windows
   notification when it changes).
 - **Only the owner reads the tickets:** his app install is unlocked once with the admin key (dev portal,

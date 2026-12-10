@@ -50,6 +50,7 @@ jobs:
           python tests/run_tests.py
           lua5.1 tests/collector_test.lua ForeverDB_Collector/DBCollector.lua
           lua5.1 tests/bugreport_test.lua ForeverDB_Collector/BugReport.lua
+          lua5.1 tests/bugbutton_test.lua ForeverDB_BugButton/BugButton.lua
 
       - name: Get the source databases
         env:
@@ -286,6 +287,8 @@ jobs:
           done
           # the collector (hand-written, always loaded) ships in the same package with the same version
           sed -i "s/^## Version:.*/## Version: $VERSION/" ForeverDB_Collector/ForeverDB_Collector.toc
+          # the bug button (its own folder so players can untick it in the AddOns list) too
+          sed -i "s/^## Version:.*/## Version: $VERSION/" ForeverDB_BugButton/ForeverDB_BugButton.toc
           # the navmesh (built by hand on the user's PC from the client's files, tools/navmesh) keeps its OWN version:
           # stamped with this build's version only when its map files changed (X-Data-Hash), so the sync app downloads
           # the ~16 MB map only when there is a new one; warn when Forever's newest client build isn't the one it was made from
@@ -308,7 +311,7 @@ jobs:
           git config user.name "forever-db bot"
           git config user.email "actions@users.noreply.github.com"
           cp dist/report.md REPORT.md
-          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector ForeverDB_Nav REPORT.md recorded incoming
+          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector ForeverDB_BugButton ForeverDB_Nav REPORT.md recorded incoming
           git commit -m "ForeverDB $VERSION (data ${{ steps.diff.outputs.new }})" || true
           # main may have moved while this built (the 30-minute data checkup, a push): put this commit on top
           git pull -q --rebase -X theirs origin main
