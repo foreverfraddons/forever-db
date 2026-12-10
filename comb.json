@@ -231,6 +231,13 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "10236",
+   "name 'Engraved Leggings of the Bear', the database says 'Engraved Leggings'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "10248",
    "name \"Master's Bracers of Nature Protection\", the database says \"Master's Bracers\""
   ],
@@ -247,6 +254,20 @@
    "item",
    "10390",
    "name 'Hyperion Pauldrons of the Wolf', the database says 'Hyperion Pauldrons'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "13386",
+   "name 'Archivist Cape of the Elder', the database says 'Archivist Cape'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "13409",
+   "name 'Tearfall Bracers of the Eagle', the database says 'Tearfall Bracers'"
   ],
   [
    "held",
@@ -282,6 +303,13 @@
    "item",
    "15280",
    "name \"Wizard's Hand of Frozen Wrath\", the database says \"Wizard's Hand\""
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "15288",
+   "name 'Blasthorn Bow of the Bandit', the database says 'Blasthorn Bow'"
   ],
   [
    "held",
@@ -686,6 +714,13 @@
    "held",
    "u6f984c61879dx6f4kza",
    "item",
+   "15306",
+   "name 'Feral Bindings of Arcane Protection', the database says 'Feral Bindings'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
    "15374",
    "name \"Wolf Rider's Leggings of Shadow Protection\", the database says \"Wolf Rider's Leggings\""
   ],
@@ -695,6 +730,13 @@
    "item",
    "15376",
    "name \"Wolf Rider's Padded Armor of Stamina\", the database says \"Wolf Rider's Padded Armor\""
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
+   "15969",
+   "name 'Beaded Orb of Spirit', the database says 'Beaded Orb'"
   ],
   [
    "held",
@@ -1122,13 +1164,13 @@
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 22,
-   "ok": 672,
+   "held": 26,
+   "ok": 707,
    "removed": 0
   },
   "u526e7d695fadxkzlo9t": {
    "held": 12,
-   "ok": 670,
+   "ok": 681,
    "removed": 6
   },
   "u673856c8f840xup6euf": {
@@ -1142,8 +1184,8 @@
    "removed": 3
   },
   "u6f984c61879dx6f4kza": {
-   "held": 21,
-   "ok": 591,
+   "held": 23,
+   "ok": 650,
    "removed": 0
   },
   "u93a104862ccexlvurli": {

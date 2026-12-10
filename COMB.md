@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 20:55 UTC against the published database (data 9508bb99b8e0d06b). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 22:23 UTC against the published database (data 5bf1746f05738845). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 5138 |
-| held (waiting for 2 players) | 128 |
+| kept | 5243 |
+| held (waiting for 2 players) | 134 |
 | removed (junk / fake) | 30 |
 | recordings checked | 13 |
 
@@ -15,11 +15,11 @@ Checked 2026-12-10 20:55 UTC against the published database (data 9508bb99b8e0d0
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 551 | 23 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 672 | 22 | 0 |  |
-| u526e7d695fadxkzlo9t | 670 | 12 | 6 |  |
+| u4f815cc1a4b6xhjt8yf | 707 | 26 | 0 |  |
+| u526e7d695fadxkzlo9t | 681 | 12 | 6 |  |
 | u673856c8f840xup6euf | 566 | 9 | 9 |  |
 | u6dc422ef42baxwfb8tw | 287 | 5 | 3 |  |
-| u6f984c61879dx6f4kza | 591 | 21 | 0 |  |
+| u6f984c61879dx6f4kza | 650 | 23 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
 | ua33bbe570418xqmtcxw | 652 | 10 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
@@ -57,7 +57,7 @@ Checked 2026-12-10 20:55 UTC against the published database (data 9508bb99b8e0d0
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (128)
+## Held (134)
 
 - `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
@@ -91,14 +91,18 @@ Checked 2026-12-10 20:55 UTC against the published database (data 9508bb99b8e0d0
 - `u4f815cc1a4b6xhjt8yf` item 10225 - name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'
 - `u4f815cc1a4b6xhjt8yf` item 10229 - name 'Engraved Bracers of the Bandit', the database says 'Engraved Bracers'
 - `u4f815cc1a4b6xhjt8yf` item 10234 - name 'Engraved Boots of Magic', the database says 'Engraved Boots'
+- `u4f815cc1a4b6xhjt8yf` item 10236 - name 'Engraved Leggings of the Bear', the database says 'Engraved Leggings'
 - `u4f815cc1a4b6xhjt8yf` item 10248 - name "Master's Bracers of Nature Protection", the database says "Master's Bracers"
 - `u4f815cc1a4b6xhjt8yf` item 10380 - name "Commander's Gauntlets of the Owl", the database says "Commander's Gauntlets"
 - `u4f815cc1a4b6xhjt8yf` item 10390 - name 'Hyperion Pauldrons of the Wolf', the database says 'Hyperion Pauldrons'
+- `u4f815cc1a4b6xhjt8yf` item 13386 - name 'Archivist Cape of the Elder', the database says 'Archivist Cape'
+- `u4f815cc1a4b6xhjt8yf` item 13409 - name 'Tearfall Bracers of the Eagle', the database says 'Tearfall Bracers'
 - `u4f815cc1a4b6xhjt8yf` item 14315 - name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'
 - `u4f815cc1a4b6xhjt8yf` item 15255 - name 'Gallant Flamberge of Agility', the database says 'Gallant Flamberge'
 - `u4f815cc1a4b6xhjt8yf` item 15272 - name 'Razor Axe of Intellect', the database says 'Razor Axe'
 - `u4f815cc1a4b6xhjt8yf` item 15276 - name 'Magus Long Staff of Magic', the database says 'Magus Long Staff'
 - `u4f815cc1a4b6xhjt8yf` item 15280 - name "Wizard's Hand of Frozen Wrath", the database says "Wizard's Hand"
+- `u4f815cc1a4b6xhjt8yf` item 15288 - name 'Blasthorn Bow of the Bandit', the database says 'Blasthorn Bow'
 - `u4f815cc1a4b6xhjt8yf` item 15325 - name 'Sharpshooter Harquebus of the Bear', the database says 'Sharpshooter Harquebus'
 - `u4f815cc1a4b6xhjt8yf` item 15431 - name 'Peerless Leggings of Strength', the database says 'Peerless Leggings'
 - `u4f815cc1a4b6xhjt8yf` item 15432 - name 'Peerless Shoulders of the Monkey', the database says 'Peerless Shoulders'
@@ -138,8 +142,10 @@ Checked 2026-12-10 20:55 UTC against the published database (data 9508bb99b8e0d0
 - `u6f984c61879dx6f4kza` item 14909 - name 'Brutish Shoulders of the Eagle', the database says 'Brutish Shoulders'
 - `u6f984c61879dx6f4kza` item 15215 - name 'Furious Falchion of the Boar', the database says 'Furious Falchion'
 - `u6f984c61879dx6f4kza` item 15287 - name 'Crusader Bow of Agility', the database says 'Crusader Bow'
+- `u6f984c61879dx6f4kza` item 15306 - name 'Feral Bindings of Arcane Protection', the database says 'Feral Bindings'
 - `u6f984c61879dx6f4kza` item 15374 - name "Wolf Rider's Leggings of Shadow Protection", the database says "Wolf Rider's Leggings"
 - `u6f984c61879dx6f4kza` item 15376 - name "Wolf Rider's Padded Armor of Stamina", the database says "Wolf Rider's Padded Armor"
+- `u6f984c61879dx6f4kza` item 15969 - name 'Beaded Orb of Spirit', the database says 'Beaded Orb'
 - `u6f984c61879dx6f4kza` item 1994 - name 'Ebonclaw Reaver of the Beast', the database says 'Ebonclaw Reaver'
 - `u6f984c61879dx6f4kza` item 4562 - name 'Severing Axe of the Eagle', the database says 'Severing Axe'
 - `u6f984c61879dx6f4kza` item 7535 - name 'Cabalist Belt of the Falcon', the database says 'Cabalist Belt of the Champion'
