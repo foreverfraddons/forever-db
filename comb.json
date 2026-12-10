@@ -307,9 +307,44 @@
   [
    "held",
    "u526e7d695fadxkzlo9t",
+   "fpath",
+   "*",
+   "1 entries - fpath only from your own accounts (fixes.json combtrust)"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "ftime",
+   "12>5",
+   "144 s, the database says 60 s"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "ftime",
+   "6>5",
+   "309 s, the database says 201 s"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "item",
+   "6539",
+   "name 'Willow Belt of Spirit', the database says 'Willow Belt'"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
    "item",
    "6545",
    "name \"Soldier's Armor of the Bear\", the database says \"Soldier's Armor\""
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "item",
+   "6552",
+   "name \"Bard's Tunic of Agility\", the database says \"Bard's Tunic\""
   ],
   [
    "held",
@@ -324,6 +359,76 @@
    "qst",
    "167",
    "title 'Oh Brother...', the database says 'Oh Brother. . .'"
+  ],
+  [
+   "removed",
+   "u526e7d695fadxkzlo9t",
+   "resp",
+   "c424",
+   "impossible respawn {'lo': 27, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u526e7d695fadxkzlo9t",
+   "resp",
+   "c504",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "resp",
+   "c589",
+   "21 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "removed",
+   "u526e7d695fadxkzlo9t",
+   "resp",
+   "c590",
+   "impossible respawn {'lo': 20, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u526e7d695fadxkzlo9t",
+   "resp",
+   "c626",
+   "impossible respawn {'lo': 17, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u526e7d695fadxkzlo9t",
+   "resp",
+   "c712",
+   "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u526e7d695fadxkzlo9t",
+   "resp",
+   "o32",
+   "impossible respawn {'lo': 38, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "walls",
+   "*",
+   "2 entries - walls only from your own accounts (fixes.json combtrust)"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "zbord",
+   "*",
+   "5 entries - zbord only from your own accounts (fixes.json combtrust)"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "zcrossDel",
+   "*",
+   "1 entries - zcrossDel only from your own accounts (fixes.json combtrust)"
   ],
   [
    "held",
@@ -354,6 +459,13 @@
    "name \"Abjurer's Hood of Intellect\", the database says \"Abjurer's Hood\""
   ],
   [
+   "held",
+   "u673856c8f840xup6euf",
+   "obj",
+   "175802",
+   "name 'Andorhal Watch', the database says 'Small Lockbox'"
+  ],
+  [
    "removed",
    "u673856c8f840xup6euf",
    "resp",
@@ -364,8 +476,29 @@
    "removed",
    "u673856c8f840xup6euf",
    "resp",
+   "c10605",
+   "impossible respawn {'lo': 11, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "resp",
    "c1817",
-   "impossible respawn {'lo': 38, 'n': 0, 's': 0}"
+   "150 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c1826",
+   "impossible respawn {'lo': 66, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c1831",
+   "impossible respawn {'lo': 32, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -588,6 +721,13 @@
    "removed",
    "u93a104862ccexlvurli",
    "resp",
+   "c10605",
+   "impossible respawn {'lo': 11, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
    "c11075",
    "impossible respawn {'lo': 51, 'n': 0, 's': 0}"
   ],
@@ -602,8 +742,15 @@
    "removed",
    "u93a104862ccexlvurli",
    "resp",
-   "c1817",
-   "impossible respawn {'lo': 35, 'n': 0, 's': 0}"
+   "c1826",
+   "impossible respawn {'lo': 10, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1831",
+   "impossible respawn {'lo': 39, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -639,6 +786,13 @@
    "resp",
    "c9464",
    "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "o175802",
+   "impossible respawn {'lo': 187, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -899,18 +1053,18 @@
   },
   "u4f815cc1a4b6xhjt8yf": {
    "held": 22,
-   "ok": 653,
+   "ok": 672,
    "removed": 0
   },
   "u526e7d695fadxkzlo9t": {
-   "held": 3,
-   "ok": 476,
-   "removed": 0
+   "held": 12,
+   "ok": 659,
+   "removed": 6
   },
   "u673856c8f840xup6euf": {
-   "held": 7,
-   "ok": 421,
-   "removed": 7
+   "held": 9,
+   "ok": 554,
+   "removed": 9
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 5,
@@ -924,8 +1078,8 @@
   },
   "u93a104862ccexlvurli": {
    "held": 0,
-   "ok": 89,
-   "removed": 9
+   "ok": 109,
+   "removed": 12
   },
   "ua33bbe570418xqmtcxw": {
    "held": 8,

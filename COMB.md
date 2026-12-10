@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 02:32 UTC against the published database (data b8f462999ed403a6). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 04:22 UTC against the published database (data 867ea0958d9e7abc). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 4210 |
-| held (waiting for 2 players) | 110 |
-| removed (junk / fake) | 16 |
+| kept | 4565 |
+| held (waiting for 2 players) | 121 |
+| removed (junk / fake) | 27 |
 | recordings checked | 10 |
 
 ## Senders
@@ -15,35 +15,46 @@ Checked 2026-12-10 02:32 UTC against the published database (data b8f462999ed403
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 495 | 21 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 653 | 22 | 0 |  |
-| u526e7d695fadxkzlo9t | 476 | 3 | 0 |  |
-| u673856c8f840xup6euf | 421 | 7 | 7 |  |
+| u4f815cc1a4b6xhjt8yf | 672 | 22 | 0 |  |
+| u526e7d695fadxkzlo9t | 659 | 12 | 6 |  |
+| u673856c8f840xup6euf | 554 | 9 | 9 |  |
 | u6dc422ef42baxwfb8tw | 196 | 5 | 0 |  |
 | u6f984c61879dx6f4kza | 495 | 18 | 0 |  |
-| u93a104862ccexlvurli | 89 | 0 | 9 |  |
+| u93a104862ccexlvurli | 109 | 0 | 12 |  |
 | ua33bbe570418xqmtcxw | 387 | 8 | 0 |  |
 | udee98454002dxa6ptna | 706 | 26 | 0 |  |
 
-## Removed (16)
+## Removed (27)
 
+- `u526e7d695fadxkzlo9t` resp c424 - impossible respawn {'lo': 27, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c504 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c590 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c626 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c712 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp o32 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c1057 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
-- `u673856c8f840xup6euf` resp c1817 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c1826 - impossible respawn {'lo': 66, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c1831 - impossible respawn {'lo': 32, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c2358 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c2359 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c269127 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c6011 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c7092 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
-- `u93a104862ccexlvurli` resp c1817 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1826 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1831 - impossible respawn {'lo': 39, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c251169 - impossible respawn {'lo': 331, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c6511 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c6512 - impossible respawn {'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c7047 - impossible respawn {'lo': 439, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c9464 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (110)
+## Held (121)
 
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
@@ -88,13 +99,24 @@ Checked 2026-12-10 02:32 UTC against the published database (data b8f462999ed403
 - `u4f815cc1a4b6xhjt8yf` item 15432 - name 'Peerless Shoulders of the Monkey', the database says 'Peerless Shoulders'
 - `u4f815cc1a4b6xhjt8yf` item 15693 - name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'
 - `u4f815cc1a4b6xhjt8yf` npc 1756 - name "Onyxia's Elite Guard", the database says 'Stormwind Royal Guard'
+- `u526e7d695fadxkzlo9t` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
+- `u526e7d695fadxkzlo9t` ftime 12>5 - 144 s, the database says 60 s
+- `u526e7d695fadxkzlo9t` ftime 6>5 - 309 s, the database says 201 s
+- `u526e7d695fadxkzlo9t` item 6539 - name 'Willow Belt of Spirit', the database says 'Willow Belt'
 - `u526e7d695fadxkzlo9t` item 6545 - name "Soldier's Armor of the Bear", the database says "Soldier's Armor"
+- `u526e7d695fadxkzlo9t` item 6552 - name "Bard's Tunic of Agility", the database says "Bard's Tunic"
 - `u526e7d695fadxkzlo9t` item 6564 - name 'Shimmering Cloak of the Owl', the database says 'Shimmering Cloak'
 - `u526e7d695fadxkzlo9t` qst 167 - title 'Oh Brother...', the database says 'Oh Brother. . .'
+- `u526e7d695fadxkzlo9t` resp c589 - 21 s from 1 timing(s) (needs 3, or 2 players)
+- `u526e7d695fadxkzlo9t` walls * - 2 entries - walls only from your own accounts (fixes.json combtrust)
+- `u526e7d695fadxkzlo9t` zbord * - 5 entries - zbord only from your own accounts (fixes.json combtrust)
+- `u526e7d695fadxkzlo9t` zcrossDel * - 1 entries - zcrossDel only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` item 10788 - name "Atal'ai Girdle of the Tiger", the database says "Atal'ai Girdle"
 - `u673856c8f840xup6euf` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
+- `u673856c8f840xup6euf` obj 175802 - name 'Andorhal Watch', the database says 'Small Lockbox'
+- `u673856c8f840xup6euf` resp c1817 - 150 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` walls * - 2 entries - walls only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` zbord * - 5 entries - zbord only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` zcrossDel * - 1 entries - zcrossDel only from your own accounts (fixes.json combtrust)
