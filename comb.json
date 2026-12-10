@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 12,
- "combed": 12,
+ "checked": 13,
+ "combed": 13,
  "log": [
   [
    "held",
@@ -545,6 +545,13 @@
   [
    "held",
    "u673856c8f840xup6euf",
+   "resp",
+   "o164778",
+   "338 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
    "walls",
    "*",
    "2 entries - walls only from your own accounts (fixes.json combtrust)"
@@ -597,6 +604,13 @@
    "obj",
    "176215",
    "name 'Mock Me', the database says 'Cannonball Stack'"
+  ],
+  [
+   "removed",
+   "u6dc422ef42baxwfb8tw",
+   "cleared",
+   "*",
+   "not a DBCollector table"
   ],
   [
    "removed",
@@ -751,6 +765,13 @@
    "npc",
    "8479",
    "name 'Velarok Windblade', the database says 'Kalaran Windblade'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "npc",
+   "9937",
+   "name 'Corrupted Saber', the database says 'Common Kitten'"
   ],
   [
    "removed",
@@ -1107,21 +1128,21 @@
   },
   "u526e7d695fadxkzlo9t": {
    "held": 12,
-   "ok": 659,
+   "ok": 670,
    "removed": 6
   },
   "u673856c8f840xup6euf": {
-   "held": 8,
-   "ok": 556,
+   "held": 9,
+   "ok": 566,
    "removed": 9
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 5,
-   "ok": 254,
-   "removed": 2
+   "ok": 287,
+   "removed": 3
   },
   "u6f984c61879dx6f4kza": {
-   "held": 20,
+   "held": 21,
    "ok": 591,
    "removed": 0
   },
@@ -1132,7 +1153,7 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 10,
-   "ok": 637,
+   "ok": 652,
    "removed": 0
   },
   "udee98454002dxa6ptna": {

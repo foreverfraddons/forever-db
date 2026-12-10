@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 19:37 UTC against the published database (data 451349d38357fcf9). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-10 20:55 UTC against the published database (data 9508bb99b8e0d06b). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 5069 |
-| held (waiting for 2 players) | 126 |
-| removed (junk / fake) | 29 |
-| recordings checked | 12 |
+| kept | 5138 |
+| held (waiting for 2 players) | 128 |
+| removed (junk / fake) | 30 |
+| recordings checked | 13 |
 
 ## Senders
 
@@ -16,15 +16,15 @@ Checked 2026-12-10 19:37 UTC against the published database (data 451349d38357fc
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 551 | 23 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 672 | 22 | 0 |  |
-| u526e7d695fadxkzlo9t | 659 | 12 | 6 |  |
-| u673856c8f840xup6euf | 556 | 8 | 9 |  |
-| u6dc422ef42baxwfb8tw | 254 | 5 | 2 |  |
-| u6f984c61879dx6f4kza | 591 | 20 | 0 |  |
+| u526e7d695fadxkzlo9t | 670 | 12 | 6 |  |
+| u673856c8f840xup6euf | 566 | 9 | 9 |  |
+| u6dc422ef42baxwfb8tw | 287 | 5 | 3 |  |
+| u6f984c61879dx6f4kza | 591 | 21 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
-| ua33bbe570418xqmtcxw | 637 | 10 | 0 |  |
+| ua33bbe570418xqmtcxw | 652 | 10 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
 
-## Removed (29)
+## Removed (30)
 
 - `u526e7d695fadxkzlo9t` resp c424 - impossible respawn {'lo': 27, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c504 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -43,6 +43,7 @@ Checked 2026-12-10 19:37 UTC against the published database (data 451349d38357fc
 - `u673856c8f840xup6euf` resp c7092 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
+- `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u93a104862ccexlvurli` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
@@ -56,7 +57,7 @@ Checked 2026-12-10 19:37 UTC against the published database (data 451349d38357fc
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (126)
+## Held (128)
 
 - `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
@@ -120,6 +121,7 @@ Checked 2026-12-10 19:37 UTC against the published database (data 451349d38357fc
 - `u673856c8f840xup6euf` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
 - `u673856c8f840xup6euf` obj 175802 - name 'Andorhal Watch', the database says 'Small Lockbox'
+- `u673856c8f840xup6euf` resp o164778 - 338 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` walls * - 2 entries - walls only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` zbord * - 5 entries - zbord only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` zcrossDel * - 1 entries - zcrossDel only from your own accounts (fixes.json combtrust)
@@ -148,6 +150,7 @@ Checked 2026-12-10 19:37 UTC against the published database (data 451349d38357fc
 - `u6f984c61879dx6f4kza` npc 12240 - name 'Spirit of Kolk', the database says 'Kolk'
 - `u6f984c61879dx6f4kza` npc 416 - name 'Piploz', the database says 'Pagmat'
 - `u6f984c61879dx6f4kza` npc 8479 - name 'Velarok Windblade', the database says 'Kalaran Windblade'
+- `u6f984c61879dx6f4kza` npc 9937 - name 'Corrupted Saber', the database says 'Common Kitten'
 - `ua33bbe570418xqmtcxw` item 4570 - name 'Birchwood Maul of Spirit', the database says 'Birchwood Maul'
 - `ua33bbe570418xqmtcxw` item 6558 - name "Bard's Belt of the Owl", the database says "Bard's Belt"
 - `ua33bbe570418xqmtcxw` item 9747 - name 'Simple Britches of Fire Protection', the database says 'Simple Britches'
