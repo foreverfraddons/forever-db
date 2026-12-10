@@ -37,12 +37,12 @@ if (!window.api) {
       { repo: "foreverfraddons/Questicus", name: "Questicus", branch: "main", branches: [{ name: "main" }, { name: "arrow-fix" }] },
       { repo: "foreverfraddons/iNeed", name: "EyeKneed", branch: "main", branches: [{ name: "main" }] }] }, window.DEMO_DEV)),
     devCommits: (repo) => ok({ ok: true, commits: (repo.includes("Questicus") ? ["Arrow: don't point through walls in Ragefire", "Escort steps keep their pin after /reload", "Guide: Zephras Isle chain order", "Locales: 12 new German phrases"] : ["Repairs: closest vendor across zones", "Food list by level"])
-      .map((m, i) => ({ sha: (i + 7).toString(16).repeat(40).slice(0, 40), message: m, at: new Date(Date.now() - (i * 5 + 1) * 3600000).toISOString() })) }),
+      .map((m, i) => ({ sha: (i + 7).toString(16).repeat(40).slice(0, 40), number: 312 - i, message: m, at: new Date(Date.now() - (i * 5 + 1) * 3600000).toISOString() })) }),
     devInstall: () => ok(Object.assign({ ok: true, done: { folders: ["Questicus"] } }, window.DEMO_DEV)), devRestore: () => ok(Object.assign({ ok: true, done: { restored: [], removed: [] } }, window.DEMO_DEV)),
     devFollow: () => ok(window.DEMO_DEV), shots: () => ok({ files: [] }), setBg: () => ok(state), pickImage: () => ok({ ok: false }), bgImage: () => ok({ ok: false }), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},
   };
   window.DEMO_DEV = new URLSearchParams(location.search).get("dev") === "open"
-    ? { dev: "Kovarel", installed: { "foreverfraddons/Questicus": { repo: "foreverfraddons/Questicus", branch: "main", sha: "7".repeat(40), message: "Arrow: don't point through walls in Ragefire", at: Date.now() - 600000 } }, follow: { "foreverfraddons/Questicus": "main" } }
+    ? { dev: "Kovarel", installed: { "foreverfraddons/Questicus": { repo: "foreverfraddons/Questicus", branch: "main", sha: "8".repeat(40), number: 311, version: "0.9.041", message: "Escort steps keep their pin after /reload", at: Date.now() - 600000 } }, release: { iNeed: "1.4.2" }, appVersion: "1.0.14", follow: { "foreverfraddons/Questicus": "main" } }
     : { dev: null, installed: {}, follow: {} };
   window.DEMO_CHAT = [["Morrowgar", "anyone else mapping Zephras Isle today?", 14], ["Tinkwick", "yes - vendors on the north dock are all new", 12], ["Fatedfr", "nice, the rates for the crabs there just went live", 9], ["Ossa", "my sync shows 300+ entries from one evening, love it", 4]];
 }

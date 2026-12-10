@@ -377,7 +377,7 @@ async function devMe() {
   devState.checked = Date.now();
   return devState.dev;
 }
-async function devInstall(repo, branch, sha, message, quiet) {
+async function devInstall(repo, branch, sha, message, quiet, number) {
   if (!col.isWowPath(settings.wowPath)) throw new Error("Choose your game folder in Settings first.");
   const base = await serverUrl();
   devState.busy = repo; devState.message = "Downloading " + repo.split("/")[1] + " ..."; push();
@@ -387,11 +387,11 @@ async function devInstall(repo, branch, sha, message, quiet) {
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "The server answered " + r.status);
     const buf = Buffer.from(await r.arrayBuffer());
     devState.message = "Installing ..."; push();
-    const done = devrepos.install(settings.wowPath, repo, { branch, sha, message }, buf);
+    const done = devrepos.install(settings.wowPath, repo, { branch, sha, message, number }, buf);
     if (!quiet) devState.message = "";
     try {
       if (quiet && Notification.isSupported()) new Notification({ title: repo.split("/")[1] + " test build updated",
-        body: (message || sha.slice(0, 7)) + " - type /reload in game.", icon: path.join(__dirname, "build", "icon.png") }).show();
+        body: (number ? "Update #" + number + ": " : "") + (message || sha.slice(0, 7)) + " - type /reload in game.", icon: path.join(__dirname, "build", "icon.png") }).show();
     } catch (e) { /* the portal shows it too */ }
     return done;
   } finally { devState.busy = ""; push(); }
@@ -409,13 +409,15 @@ async function devFollowTick() {
     for (const [repo, branch] of Object.entries(follow)) {
       const h = await devApi("head?repo=" + encodeURIComponent(repo) + "&branch=" + encodeURIComponent(branch));
       const have = installed[repo];
-      if (h.sha && (!have || have.sha !== h.sha)) await devInstall(repo, branch, h.sha, h.message, true);
+      if (h.sha && (!have || have.sha !== h.sha)) await devInstall(repo, branch, h.sha, h.message, true, h.number);
     }
   } catch (e) {
     devState.message = "Following: " + String(e.message || e);
   } finally { devFollowBusy = false; }
 }
-const devPublic = () => Object.assign({}, devState, {
+// release version of each repo's main folder (folder named like the repository, else the repo name itself)
+const devPublic = () => Object.assign({}, devState, { appVersion: app.getVersion(),
+  release: col.isWowPath(settings.wowPath) ? devrepos.versions(settings.wowPath, ["Questicus", "EyeKneed", "iNeed", "CommandCenter", "HealAssist", "GuildRaffle"]) : {},
   installed: col.isWowPath(settings.wowPath) ? devrepos.status(settings.wowPath) : {}, follow: settings.devFollow || {} });
 ipcMain.handle("dev-me", async () => { await devMe(); return devPublic(); });
 ipcMain.handle("dev-login", async (_, name, password) => {
@@ -433,8 +435,8 @@ ipcMain.handle("dev-commits", async (_, repo, branch) => {
   try { return Object.assign({ ok: true }, await devApi("commits?repo=" + encodeURIComponent(repo) + "&branch=" + encodeURIComponent(branch))); }
   catch (e) { return { ok: false, error: String(e.message || e) }; }
 });
-ipcMain.handle("dev-install", async (_, repo, branch, sha, message) => {
-  try { const r = await devInstall(String(repo), String(branch), String(sha), String(message || "")); return Object.assign({ ok: true, done: r }, devPublic()); }
+ipcMain.handle("dev-install", async (_, repo, branch, sha, message, number) => {
+  try { const r = await devInstall(String(repo), String(branch), String(sha), String(message || ""), false, Number(number) || null); return Object.assign({ ok: true, done: r }, devPublic()); }
   catch (e) { devState.message = ""; return Object.assign({ ok: false, error: String(e.message || e) }, devPublic()); }
 });
 ipcMain.handle("dev-restore", (_, repo) => {

@@ -100,6 +100,23 @@ export class Dev {
     return json({ ok: true, dev: d.name });
   }
 
+  // how many commits a branch has up to its newest one: the "update number" testers see (#123); it only grows
+  async count(repo, sha) {
+    const key = "count:" + repo + "@" + sha;
+    const hit = this.cache.get(key);
+    if (hit) return hit.data;
+    const token = this.hub.env.GITHUB_TOKEN;
+    const go = (auth) => fetch(`https://api.github.com/repos/${repo}/commits?sha=${sha}&per_page=1`, {
+      headers: Object.assign({ accept: "application/vnd.github+json", "user-agent": "ForeverDB-Sync-server" }, auth ? { authorization: "Bearer " + auth } : {}),
+    });
+    let r = await go(token);
+    if (token && (r.status === 401 || r.status === 403)) r = await go("");
+    if (!r.ok) return null;
+    const m = /[?&]page=(\d+)>;\s*rel="last"/.exec(r.headers.get("link") || "");
+    const n = m ? Number(m[1]) : 1;
+    this.cache.set(key, { at: Date.now(), data: n });           // a commit's number never changes
+    return n;
+  }
   async gh(path, ttl = CACHE_MS) {
     const hit = this.cache.get(path);
     if (hit && Date.now() - hit.at < ttl) return hit.data;
@@ -139,14 +156,15 @@ export class Dev {
     const repo = url.searchParams.get("repo") || "", branch = url.searchParams.get("branch") || "";
     if (!this.known(repo) || !branchOk(branch)) return json({ error: "unknown repository or branch" }, 400);
     const list = await this.gh(`repos/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=15`);
-    return json({ commits: list.map((c) => ({ sha: c.sha, message: String(c.commit.message || "").split("\n")[0].slice(0, 160),
+    const top = list.length ? await this.count(repo, list[0].sha) : null;
+    return json({ commits: list.map((c, i) => ({ sha: c.sha, number: top ? top - i : null, message: String(c.commit.message || "").split("\n")[0].slice(0, 160),
       author: (c.commit.author && c.commit.author.name) || "", at: c.commit.author && c.commit.author.date })) });
   }
   async head(url) {
     const repo = url.searchParams.get("repo") || "", branch = url.searchParams.get("branch") || "";
     if (!this.known(repo) || !branchOk(branch)) return json({ error: "unknown repository or branch" }, 400);
     const c = await this.gh(`repos/${repo}/commits/${encodeURIComponent(branch)}`);
-    return json({ sha: c.sha, message: String(c.commit.message || "").split("\n")[0].slice(0, 160), at: c.commit.author && c.commit.author.date });
+    return json({ sha: c.sha, number: await this.count(repo, c.sha), message: String(c.commit.message || "").split("\n")[0].slice(0, 160), at: c.commit.author && c.commit.author.date });
   }
   async zip(url) {
     const repo = url.searchParams.get("repo") || "", ref = url.searchParams.get("ref") || "";

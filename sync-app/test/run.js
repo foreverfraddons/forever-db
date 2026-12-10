@@ -105,13 +105,15 @@ const devTests = (async () => {
   fs.writeFileSync(path.join(ao, "Questicus", "Questicus.toc"), "## Version: 0.9.50\n\nCore.lua\n");
   fs.writeFileSync(path.join(ao, "Questicus", "Core.lua"), "-- release core");
   fs.writeFileSync(path.join(ao, "Questicus", "Media", "Textures", "map.blp"), "MAPART");
-  const info = { branch: "main", sha: "a".repeat(40), message: "Fix the arrow" };
+  const info = { branch: "main", sha: "a".repeat(40), number: 311, message: "Fix the arrow" };
   const r = devrepos.install(w, "foreverfraddons/Questicus", info, zipBuf);
   check("dev: installed both folders", r.folders.sort().join() === "Questicus,Questicus_deDE" && fs.readFileSync(path.join(ao, "Questicus", "Core.lua"), "utf8").startsWith("-- new core"));
   check("dev: release copy kept as a backup", fs.readFileSync(path.join(w, "_ForeverDB-Sync-backups", "Questicus", "Core.lua"), "utf8") === "-- release core");
   check("dev: map art the release added is carried over", fs.readFileSync(path.join(ao, "Questicus", "Media", "Textures", "map.blp"), "utf8") === "MAPART");
   const st = devrepos.status(w)["foreverfraddons/Questicus"];
-  check("dev: status shows the test build", st && st.sha === info.sha && st.folders.length === 2 && st.message === "Fix the arrow");
+  check("dev: status shows the test build with its update number and version", st && st.sha === info.sha && st.folders.length === 2 && st.message === "Fix the arrow"
+    && st.number === 311 && st.version === "0.9.99");
+  check("dev: release version read from the toc", devrepos.versions(w, ["Questicus", "Nope"]).Questicus === "0.9.99");
   devrepos.install(w, "foreverfraddons/Questicus", Object.assign({}, info, { sha: "b".repeat(40) }), zipBuf);
   check("dev: a second test build doesn't overwrite the release backup", fs.readFileSync(path.join(w, "_ForeverDB-Sync-backups", "Questicus", "Core.lua"), "utf8") === "-- release core"
     && devrepos.status(w)["foreverfraddons/Questicus"].sha === "b".repeat(40));

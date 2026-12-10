@@ -89,6 +89,15 @@ const backupDir = (wow) => path.join(wow, "_ForeverDB-Sync-backups");
 function markerOf(dir) {
   try { return JSON.parse(fs.readFileSync(path.join(dir, MARK), "utf8")); } catch (e) { return null; }
 }
+function tocVersion(file) {
+  try { const m = /^## Version:\s*(.+?)\s*$/m.exec(fs.readFileSync(file, "utf8")); return m ? m[1] : ""; } catch (e) { return ""; }
+}
+// the version the game has of each folder a repository makes (for "Release version 0.9.040")
+function versions(wow, names) {
+  const out = {};
+  for (const n of names) { const v = tocVersion(path.join(addonsDir(wow), n, n + ".toc")); if (v) out[n] = v; }
+  return out;
+}
 function listFiles(dir, prefix = "") {
   let out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -105,7 +114,7 @@ function status(wow) {
   for (const n of names) {
     const m = markerOf(path.join(addonsDir(wow), n));
     if (!m || !m.repo) continue;
-    const s = out[m.repo] || (out[m.repo] = Object.assign({}, m, { folders: [] }));
+    const s = out[m.repo] || (out[m.repo] = Object.assign({}, m, { folders: [], version: tocVersion(path.join(addonsDir(wow), n, n + ".toc")) }));
     s.folders.push(n);
     s.backups = (s.backups || 0) + (fs.existsSync(path.join(backupDir(wow), n)) ? 1 : 0);
   }
@@ -118,7 +127,7 @@ function install(wow, repo, info, zipBuf) {
   const folders = addonFolders(unzip(zipBuf));
   const names = Object.keys(folders);
   if (!names.length) throw new Error("No addon folder found in " + repo + ".");
-  const mark = { repo, branch: info.branch || "", sha: info.sha, message: info.message || "", at: Date.now() };
+  const mark = { repo, branch: info.branch || "", sha: info.sha, number: info.number || null, message: info.message || "", at: Date.now() };
   fs.mkdirSync(backupDir(wow), { recursive: true });
   try {
     for (const n of names) {
@@ -173,4 +182,4 @@ function restore(wow, repo) {
   return { restored, removed };
 }
 
-module.exports = { unzip, ignoredPaths, addonFolders, status, install, restore, MARK };
+module.exports = { unzip, ignoredPaths, addonFolders, status, install, restore, versions, tocVersion, MARK };

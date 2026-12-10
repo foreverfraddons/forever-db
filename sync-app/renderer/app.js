@@ -47,7 +47,7 @@ async function openDev() {
 function showDev() {
   const open = !!(devInfo && devInfo.dev);
   $("#devLock").hidden = open; $("#devOpen").hidden = !open;
-  if (open) $("#devWho").textContent = devInfo.dev; else setTimeout(() => $("#devName").focus(), 50);
+  if (open) { $("#devWho").textContent = devInfo.dev; $("#devApp").textContent = "ForeverDB Sync " + (devInfo.appVersion || ""); } else setTimeout(() => $("#devName").focus(), 50);
 }
 $("#devForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -96,10 +96,14 @@ function renderDev() {
     const st = el("div", "state " + (inst ? "test" : "rel"));
     st.append(el("i", "light"));
     const sd = el("div");
+    const relName = repo.repo.split("/")[1], relVer = (devInfo.release || {})[relName] || (devInfo.release || {})[repo.name.replace(/\s+/g, "")];
     if (inst) {
-      sd.append(el("b", "", "Testing: " + (inst.branch || "commit") + " "), el("code", "", short(inst.sha)), document.createTextNode(" " + (inst.message || "")));
-      sd.append(el("div", "muted", "installed " + ago(inst.at) + (follow[repo.repo] ? " · follows " + follow[repo.repo] + " - new commits install by themselves" : "")));
-    } else sd.append(el("b", "", "Release version"), el("div", "muted", "whatever CurseForge installed - nothing from the repository"));
+      const tag = el("span", "upd", inst.number ? "Update #" + inst.number : "Test build"); sd.append(tag);
+      sd.append(el("b", "", " " + (inst.branch || "commit") + " "), el("code", "", short(inst.sha)), document.createTextNode(" " + (inst.message || "")));
+      const latest = c0(repo.repo);
+      const behind = latest && latest.number && inst.number && latest.number > inst.number ? " · " + (latest.number - inst.number) + " newer on " + (c0b(repo.repo)) + " (latest #" + latest.number + ")" : latest && latest.sha === inst.sha ? " · latest" : "";
+      sd.append(el("div", "muted", (inst.version ? "version " + inst.version + " · " : "") + "installed " + ago(inst.at) + behind + (follow[repo.repo] ? " · follows " + follow[repo.repo] + " - new commits install by themselves" : "")));
+    } else sd.append(el("b", "", "Release version" + (relVer ? " " + relVer : "")), el("div", "muted", "whatever CurseForge installed - nothing from the repository"));
     st.append(sd);
     if (inst) { const back = el("button", "btn", "Back to release"); back.disabled = !!busy; back.addEventListener("click", () => devRestore(repo.repo)); st.append(back); }
     card.append(st);
@@ -112,7 +116,7 @@ function renderDev() {
     go1.disabled = !!busy || !c.pick;
     go1.addEventListener("click", () => {
       const pick = (c.list || []).find((x) => x.sha === c.pick);
-      if (pick) devInstall(repo.repo, c.branch, pick.sha, pick.message);
+      if (pick) devInstall(repo.repo, c.branch, pick.sha, pick.message, pick.number);
     });
     const fl = el("label", "follow"); const cb = el("input"); cb.type = "checkbox"; cb.className = "sw-in";
     cb.checked = follow[repo.repo] === c.branch;
@@ -127,7 +131,7 @@ function renderDev() {
       const lab = el("label", inst && inst.sha === cm.sha ? "now" : "");
       const rb = el("input"); rb.type = "radio"; rb.name = "pick-" + repo.repo; rb.checked = c.pick === cm.sha;
       rb.addEventListener("change", () => { c.pick = cm.sha; renderDev(); });
-      lab.append(rb, el("code", "", short(cm.sha)), el("span", "msg", cm.message), el("span", "muted", (inst && inst.sha === cm.sha ? "installed · " : "") + when(cm.at)));
+      lab.append(rb, el("span", "num", cm.number ? "#" + cm.number : ""), el("code", "", short(cm.sha)), el("span", "msg", cm.message), el("span", "muted", (inst && inst.sha === cm.sha ? "installed · " : "") + when(cm.at)));
       list.append(lab);
     }
     card.append(list);
@@ -135,11 +139,14 @@ function renderDev() {
   }
   if (busy || (state && state.dev && state.dev.message)) $("#devStatus").textContent = state.dev.message || "Working ...";
 }
-async function devInstall(repo, branch, sha, message) {
+// newest commit loaded for a repo's selected branch (for "3 newer")
+const c0 = (repo) => (devCommits[repo] && devCommits[repo].list && devCommits[repo].list[0]) || null;
+const c0b = (repo) => (devCommits[repo] && devCommits[repo].branch) || "";
+async function devInstall(repo, branch, sha, message, number) {
   $("#devStatus").textContent = "Installing ...";
-  const r = await window.api.devInstall(repo, branch, sha, message);
+  const r = await window.api.devInstall(repo, branch, sha, message, number);
   devInfo = r;
-  $("#devStatus").textContent = r.ok ? "Installed " + r.done.folders.join(", ") + " - type /reload in game." : r.error;
+  $("#devStatus").textContent = r.ok ? "Installed " + (number ? "update #" + number + " - " : "") + r.done.folders.join(", ") + " - type /reload in game." : r.error;
   renderDev();
 }
 async function devRestore(repo) {
