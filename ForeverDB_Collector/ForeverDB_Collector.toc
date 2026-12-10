@@ -2,13 +2,14 @@
 ## Title: ForeverDB - Collector
 ## Category: ForeverDB
 ## Group: ForeverDB
-## Notes: DBCollector - notes game data ForeverDB doesn't have yet (loot, vendors, quest givers, NPCs, map spots) while you play, so the database keeps growing. Game data only; asks once, off any time with /dbc.
+## Notes: DBCollector - notes game data ForeverDB doesn't have yet (loot, vendors, quest givers, NPCs, map spots) while you play, so the database keeps growing. Game data only; asks once, off any time with /dbc. Also /bug: report a bug in any of Fatedfr's addons.
 ## Author: Fatedfr
 ## Version: 2026.12.10.172
-## SavedVariables: DBCollectorData
+## SavedVariables: DBCollectorData, ForeverDBBugs
 ## OptionalDeps: ForeverDB
 ## X-License: GPL-3.0
 ## X-Website: https://github.com/foreverfraddons/forever-db
 
 Sent.lua
 DBCollector.lua
+BugReport.lua

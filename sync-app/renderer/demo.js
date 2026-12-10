@@ -39,10 +39,32 @@ if (!window.api) {
     devCommits: (repo) => ok({ ok: true, commits: (repo.includes("Questicus") ? ["Arrow: don't point through walls in Ragefire", "Escort steps keep their pin after /reload", "Guide: Zephras Isle chain order", "Locales: 12 new German phrases"] : ["Repairs: closest vendor across zones", "Food list by level"])
       .map((m, i) => ({ sha: (i + 7).toString(16).repeat(40).slice(0, 40), number: 312 - i, message: m, at: new Date(Date.now() - (i * 5 + 1) * 3600000).toISOString() })) }),
     devInstall: () => ok(Object.assign({ ok: true, done: { folders: ["Questicus"] } }, window.DEMO_DEV)), devRestore: () => ok(Object.assign({ ok: true, done: { restored: [], removed: [] } }, window.DEMO_DEV)),
+    ownerMe: () => ok(window.DEMO_OWNER), ownerLogin: (k) => ok(k === "demo" ? Object.assign(window.DEMO_OWNER, { ok: true, on: true }) : { ok: false, error: "That isn't the admin key." }),
+    ownerLogout: () => ok({ ok: true, on: false }), ownerSeen: () => ok({ ok: true }),
+    ownerList: () => ok({ ok: true, bugs: window.DEMO_TICKETS.map(({ text, ctx, ...t }) => t), counts: { new: 2, looking: 1, fixed: 4 }, newest: 43 }),
+    ownerTicket: (id) => ok({ ok: true, bug: window.DEMO_TICKETS.find((t) => t.id === id) }),
+    ownerChange: (p) => ok({ ok: true, bug: Object.assign(window.DEMO_TICKETS.find((t) => t.id === p.id), p) }),
+    ownerShot: () => ok({ ok: true, url: "data:image/svg+xml;base64," + btoa('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21414a"/><stop offset="1" stop-color="#0d1b19"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><circle cx="250" cy="40" r="18" fill="#f2c66d" opacity=".7"/><path d="M0 150 L80 100 L140 130 L220 80 L320 140 V180 H0Z" fill="#17332e"/></svg>') }),
+    ownerExport: () => ok({ ok: true, dir: "C:\\Users\\you\\Documents\\ForeverDB Bug Tickets\\T-0043 Arrow points through the wall" }), ownerExportOpen: () => ok({ ok: true, count: 3 }),
+    bugsMine: () => ok(state.bugs), onGo: () => {},
     devFollow: () => ok(window.DEMO_DEV), shots: () => ok({ files: [] }), setBg: () => ok(state), pickImage: () => ok({ ok: false }), bgImage: () => ok({ ok: false }), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},
   };
   window.DEMO_DEV = new URLSearchParams(location.search).get("dev") === "open"
     ? { dev: "Kovarel", installed: { "foreverfraddons/Questicus": { repo: "foreverfraddons/Questicus", branch: "main", sha: "8".repeat(40), number: 311, version: "0.9.041", message: "Escort steps keep their pin after /reload", at: Date.now() - 600000 } }, release: { iNeed: "1.4.2" }, appVersion: "1.0.14", follow: { "foreverfraddons/Questicus": "main" } }
     : { dev: null, installed: {}, follow: {} };
+  state.bugs = { waiting: [{ rid: "k2", title: "Bags don't open after /reload", addon: "B.O.A.B.", at: now - 3 * 60000, shots: 1 }],
+    mine: [{ ticket: 43, title: "Arrow points through the wall in Ragefire", addonTitle: "Questicus", status: "fixing", reply: "Thanks! Found it - the fix goes out with the next EverArrow update.", created: now - 2 * day, updated: now - 0.3 * day },
+      { ticket: 31, title: "Quest log tooltip flickers", addonTitle: "Questicus", status: "fixed", reply: "", created: now - 6 * day, updated: now - 4 * day }], mineAt: now - 60000 };
+  state.owner = { on: new URLSearchParams(location.search).get("owner") === "1", fresh: 2, counts: { new: 2 } };
+  window.DEMO_OWNER = { on: state.owner.on, fresh: 2 };
+  const ctx = { game: "1.60.1 (71309, 11507)", locale: "enUS", realm: "Forever", class: "WARRIOR", race: "Orc", level: 23, faction: "Horde", zone: "Orgrimmar", sub: "Ragefire Chasm", map: 1454, x: 52.1, y: 30, group: "party", fps: 58, combat: false,
+    addons: ["Questicus 0.9.41 *", "EverArrow 0.4.2 *", "ForeverDB 2026.12.10.172 *", "CommandCenter 3.4.0 *", "Details 1.2"],
+    errors: [{ m: "Interface/AddOns/EverArrow/Nav.lua:412: attempt to index field 'floor' (a nil value)", s: "[string \"@Interface/AddOns/EverArrow/Nav.lua\"]:412: in function 'Route'\n[string \"@Interface/AddOns/Questicus/Arrow.lua\"]:88: in function <Interface/AddOns/Questicus/Arrow.lua:80>", n: 14, a: "EverArrow", k: "error" },
+      { m: "Blocked: CCPlates tried to call SetAttribute()", n: 1, a: "CCPlates", k: "blocked", prev: true }] };
+  window.DEMO_TICKETS = [
+    { id: 43, nick: "Ossa", created: now - 25 * 60000, updated: now - 25 * 60000, addon: "Questicus", addonTitle: "Questicus", title: "Arrow points through the wall in Ragefire", sev: 3, shots: 2, status: "new", guess: "EverArrow", reporterReports: 2,
+      preview: "In Ragefire the arrow points into the rock wall", text: "In Ragefire the arrow points into the rock wall instead of down the tunnel. Happens every time after the first boss.\nExpected: it follows the tunnel.", ctx, note: "", reply: "" },
+    { id: 42, nick: "Tinkwick", created: now - 3 * 3600000, updated: now - 3 * 3600000, addon: "", addonTitle: "", title: "Bags don't open after /reload", sev: 2, shots: 0, status: "new", guess: "BOAB", preview: "Pressing B does nothing", text: "Pressing B does nothing after a /reload.", ctx: Object.assign({}, ctx, { errors: [] }), note: "", reply: "" },
+    { id: 40, nick: "Brakk", created: now - 2 * day, updated: now - day, addon: "CommandCenter", addonTitle: "Command Center", title: "Dock icons overlap the minimap", sev: 1, shots: 1, status: "looking", guess: "CommandCenter", preview: "At 1440p the dock", text: "At 1440p the dock icons sit on top of the minimap border.", ctx, note: "Sent to the hub chat", reply: "" }];
   window.DEMO_CHAT = [["Morrowgar", "anyone else mapping Zephras Isle today?", 14], ["Tinkwick", "yes - vendors on the north dock are all new", 12], ["Fatedfr", "nice, the rates for the crabs there just went live", 9], ["Ossa", "my sync shows 300+ entries from one evening, love it", 4]];
 }

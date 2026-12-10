@@ -7,7 +7,11 @@ contextBridge.exposeInMainWorld("api", {
   updateCheck: call("update-check"), addonCheck: call("addon-check"),
   devMe: call("dev-me"), devLogin: call("dev-login"), devRepos: call("dev-repos"), devCommits: call("dev-commits"),
   devInstall: call("dev-install"), devRestore: call("dev-restore"), devFollow: call("dev-follow"), shots: call("shots"), setBg: call("set-bg"), pickImage: call("pick-image"), bgImage: call("bg-image"), updateInstall: call("update-install"),
+  ownerMe: call("owner-me"), ownerLogin: call("owner-login"), ownerLogout: call("owner-logout"), ownerList: call("owner-list"), ownerTicket: call("owner-ticket"),
+  ownerChange: call("owner-change"), ownerSeen: call("owner-seen"), ownerShot: call("owner-shot"), ownerExport: call("owner-export"), ownerExportOpen: call("owner-export-open"),
+  bugsMine: call("bugs-mine"),
   dbOverview: call("db-overview"), dbRows: call("db-rows"), openLink: call("open-link"),
   window: (what) => ipcRenderer.send("window", what),
   onState: (fn) => ipcRenderer.on("state", (_, s) => fn(s)),
+  onGo: (fn) => ipcRenderer.on("go", (_, page, id) => fn(page, id)),
 });

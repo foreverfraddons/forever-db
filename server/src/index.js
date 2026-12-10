@@ -7,11 +7,14 @@
 //   GET  /v1/chat          WebSocket: the chatroom                               (?install=)
 //   GET  /v1/export        list of uploads / one upload's text - for the build   (Bearer EXPORT_KEY)
 //   POST /v1/mod           remove a chat message, mute / unmute a user           (Bearer MOD_KEY)
+//   /v1/bugs, /v1/owner/*  bug reports from the game and the owner's ticket inbox (bugs.js)
+//   /v1/dev/*, /v1/admin/* dev portal and the owner's admin tool (dev.js)
 //
 // A user is the SHA-256 of the random "install key" the app makes on first start: no account, no e-mail,
 // no character names. Uploaded files are named by that hash, never by anything the client sends.
 import { DurableObject } from "cloudflare:workers";
 import { Dev, CORS } from "./dev.js";
+import { Bugs } from "./bugs.js";
 
 const MAX_UPLOAD = 32 * 1024 * 1024;      // bytes per upload (auction house scans make batches big)
 const CHUNK = 900 * 1024;                  // a SQLite row may hold 2 MB
@@ -63,6 +66,7 @@ export class Hub extends DurableObject {
     `);
     this.env = env;
     this.dev = new Dev(this);
+    this.bugs = new Bugs(this);
   }
 
   rows(q, ...args) { return this.sql.exec(q, ...args).toArray(); }
@@ -88,6 +92,7 @@ export class Hub extends DurableObject {
       if (path === "stats" && request.method === "GET") return json(this.stats());
       if (path === "export" && request.method === "GET") return this.exportData(request, url);
       if (path === "mod" && request.method === "POST") return this.mod(request);
+      if (path.startsWith("admin/owners")) return this.bugs.admin(path, request, CORS);
       if (path.startsWith("admin/")) return this.dev.admin(path, request);
       const u = await this.user(request, url);
       if (!u) return fail(401, "missing or bad install key");
@@ -96,6 +101,7 @@ export class Hub extends DurableObject {
       if (path === "nick" && request.method === "POST") return this.nick(request, u);
       if (path === "upload" && request.method === "POST") return this.upload(request, url, u);
       if (path.startsWith("dev/")) return this.dev.handle(path, request, url, u);
+      if (path === "bugs" || path.startsWith("bugs/") || path.startsWith("owner/")) return this.bugs.handle(path, request, url, u);
       return fail(404, "not found");
     } catch (e) {
       return fail(500, String((e && e.message) || e));

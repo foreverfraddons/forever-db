@@ -260,3 +260,53 @@ details.pick { margin-top: 12px; } details.pick summary { cursor: pointer; color
 .crow:hover { background: var(--panel2); } .crow.now { background: rgba(var(--accent-rgb), 0.08); } .crow .msg { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .crow .num { color: var(--warn); font-weight: 700; font-variant-numeric: tabular-nums; } .commits { max-height: 300px; margin-top: 6px; }
 @media (max-width: 1150px) { .howto { grid-template-columns: 1fr; } }
+
+/* 1.0.17: bug reports (everyone) and the owner's bug tickets */
+.ic-bug { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4.500L7.600 3.100 9 1.700l2 2a4 4 0 012 0l2-2 1.400 1.400L15 4.500A4 4 0 0116 7H8a4 4 0 011-2.500zM5 9h3V8h8v1h3v2h-2.100c.100.300.100.700.100 1v1h2v2h-2v1c0 .300 0 .700-.100 1H19v2h-2.900A5 5 0 0112 21a5 5 0 01-4.100-2H5v-2h2.100C7 16.700 7 16.300 7 16v-1H5v-2h2v-1c0-.300 0-.700.100-1H5zm6 2v8h2v-8z'/%3E%3C/svg%3E"); }
+.ic-ticket { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h18v4a3 3 0 000 6v4H3v-4a3 3 0 000-6zm2 2v.900a5 5 0 010 8.200V17h14v-.900a5 5 0 010-8.200V7zm4 2h6v2H9zm0 4h6v2H9z'/%3E%3C/svg%3E"); }
+nav em.count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--bad); color: #2a0808; font-weight: 800; font-size: 11.5px; display: grid; place-items: center; }
+nav em.count[hidden] { display: none; }
+.ownbadge { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; color: #2a0808; background: linear-gradient(135deg, var(--bad), #ffc1a8); border-radius: 6px; padding: 2px 7px; margin-left: 8px; vertical-align: 2px; }
+.ownercard { max-width: 760px; margin: 18px auto 0; } .ownercard p { margin: 0 0 12px; } #ownerMsg { min-height: 16px; margin: 10px 0 0; } #ownerMsg.bad { color: var(--bad); } #ownerMsg.good { color: var(--good); }
+.how { margin-bottom: 16px; } .howbug { display: flex; gap: 16px; align-items: flex-start; } .howbug h2 { margin-bottom: 6px; } .howbug p { margin: 0; line-height: 1.55; }
+.bugmark { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(var(--accent-rgb), 0.14); color: var(--mint); } .bugmark .ic { width: 24px; height: 24px; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; color: var(--mint); background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; }
+.rep { display: grid; grid-template-columns: 70px 1fr auto; gap: 4px 14px; align-items: center; padding: 12px 4px; border-top: 1px solid var(--line); }
+.rep:first-child { border-top: 0; } .rep .tnum { font-weight: 700; color: var(--text2); font-variant-numeric: tabular-nums; } .rep b { font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rep .sub { grid-column: 2 / -1; color: var(--text3); font-size: 12.5px; } .rep .reply { grid-column: 2 / -1; background: rgba(var(--accent-rgb), 0.08); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 8px 12px; color: var(--text); font-size: 13px; white-space: pre-wrap; }
+.st-new { color: var(--bad) !important; background: rgba(255, 143, 143, 0.12) !important; } .st-looking, .st-need-info { color: var(--warn) !important; background: rgba(242, 198, 109, 0.14) !important; }
+.st-fixing { color: #b9baff !important; background: rgba(133, 135, 242, 0.16) !important; } .st-fixed { color: var(--good) !important; background: rgba(111, 227, 165, 0.12) !important; }
+.st-wontfix, .st-duplicate { color: var(--text3) !important; }
+#page-tickets:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 20px; }
+.tixwrap { display: grid; grid-template-columns: 360px 1fr; gap: 16px; flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+.tixlist, .tixview { display: flex; flex-direction: column; min-height: 0; overflow: hidden; } .tixview { overflow-y: auto; }
+.tixrows { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 4px; align-content: start; padding-right: 4px; }
+.tix { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; text-align: left; background: none; border: 1px solid transparent; border-radius: 10px; padding: 10px 11px; cursor: pointer; color: var(--text2); width: 100%; }
+.tix:hover { background: var(--panel2); } .tix.on { background: rgba(var(--accent-rgb), 0.12); border-color: rgba(var(--accent-rgb), 0.35); }
+.tix:focus-visible { outline: 2px solid var(--mint); outline-offset: 1px; }
+.tix b { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tix small { grid-column: 1 / -1; color: var(--text3); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tix .dotsev { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: 1px; }
+.sev1 { background: var(--text3); } .sev2 { background: var(--warn); } .sev3 { background: var(--bad); }
+.tixfoot { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 10px; flex-wrap: wrap; }
+.tkhead { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; } .tkhead h2 { flex: 1; font-size: 19px; line-height: 1.3; } .tkhead .tnum { color: var(--text3); font-weight: 700; font-variant-numeric: tabular-nums; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 14px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.facts div { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; min-width: 0; } .facts span { display: block; color: var(--text3); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+.facts b { font-weight: 500; color: var(--text); overflow-wrap: anywhere; }
+.said { white-space: pre-wrap; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: var(--text); line-height: 1.55; margin: 6px 0 16px; overflow-wrap: anywhere; }
+.tkview h3 { font-size: 13px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; margin: 16px 0 6px; }
+.thumbs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; } .thumbs button { padding: 0; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); cursor: zoom-in; width: 220px; aspect-ratio: 16 / 9; }
+.thumbs button:hover, .thumbs button:focus-visible { border-color: var(--mint); outline: none; } .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.errs details { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: var(--bg); } .errs summary { cursor: pointer; padding: 9px 12px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.errs pre, .addonlist { margin: 0; padding: 10px 12px; border-top: 1px solid var(--line); font-family: Consolas, "Cascadia Mono", monospace; font-size: 12px; color: var(--text2); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; }
+.errs .k { color: var(--warn); font-weight: 600; margin-right: 6px; } .errs .prev { color: var(--text3); }
+.tkedit { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tkedit label { display: grid; gap: 6px; color: var(--text2); font-size: 12.5px; } .tkedit .wide { grid-column: 1 / -1; }
+.tkedit textarea { background: var(--bg); border: 1px solid var(--line2); border-radius: 10px; padding: 9px 12px; color: var(--text); font: inherit; resize: vertical; min-height: 64px; }
+.tkedit textarea:focus-visible, .tkedit select:focus-visible, .tkedit input:focus-visible { outline: 2px solid var(--mint); outline-offset: 1px; }
+.tkactions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px; } .tkactions .note { margin: 0; flex: 1; min-width: 220px; }
+.lightbox { position: fixed; inset: 0; z-index: 20; background: rgba(3, 8, 8, 0.92); display: grid; place-items: center; gap: 12px; padding: 30px; grid-template-rows: 1fr auto; }
+.lightbox[hidden] { display: none; } .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
+@media (max-width: 1150px) { .tixwrap { grid-template-columns: 300px 1fr; } .tkedit { grid-template-columns: 1fr; } }
+/* the sidebar's display:flex beat the hidden attribute: the Dev portal tab showed for everyone before it was unlocked */
+nav button[hidden] { display: none; }

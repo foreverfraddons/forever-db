@@ -137,6 +137,41 @@ const devTests = (async () => {
   check("dev: a broken download changes nothing", bad && fs.readFileSync(path.join(ao, "Questicus", "Core.lua"), "utf8") === "-- release core");
 })();
 
+// bug reports made in game (/bug): read from the same saved file, screenshots found by their time, receipts, export
+{
+  const bugs = require("../lib/bugs");
+  const w = path.join(tmp, "wowbugs"), svb = path.join(w, "WTF", "Account", "ACC#1", "SavedVariables"), shots = path.join(w, "Screenshots");
+  fs.mkdirSync(svb, { recursive: true }); fs.mkdirSync(shots, { recursive: true });
+  fs.mkdirSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector"), { recursive: true });
+  const sv = ['DBCollectorData = {', '\t["id"] = "abc123abc123",', '\t["epoch"] = 1,', '}', 'ForeverDBBugs = {', '\t["v"] = 1,', '\t["reports"] = {', '\t\t{', '\t\t\t["id"] = "k3v9x0q2m7ab",',
+    '\t\t\t["at"] = 1800000000,', '\t\t\t["addon"] = "Questicus",', '\t\t\t["addonTitle"] = "Questicus",', '\t\t\t["title"] = "Arrow points through the wall",',
+    '\t\t\t["text"] = "In Ragefire the arrow\\npoints at \\"rock\\".",', '\t\t\t["sev"] = 3,', '\t\t\t["shots"] = {', '\t\t\t\t{', '\t\t\t\t\t["t"] = 1800000000,', '\t\t\t\t\t["name"] = "121026_161602",',
+    '\t\t\t\t}, -- [1]', '\t\t\t},', '\t\t\t["ctx"] = {', '\t\t\t\t["game"] = "1.60.1 (71309, 11507)",', '\t\t\t\t["zone"] = "Orgrimmar",', '\t\t\t\t["addons"] = {', '\t\t\t\t\t"Questicus 0.9.41 *", -- [1]', '\t\t\t\t\t"EverArrow 0.4 *", -- [2]', '\t\t\t\t},',
+    '\t\t\t\t["errors"] = {', '\t\t\t\t\t{', '\t\t\t\t\t\t["m"] = "Interface/AddOns/EverArrow/Nav.lua:12: attempt to index nil",', '\t\t\t\t\t\t["s"] = "Interface/AddOns/EverArrow/Nav.lua:12\\nInterface/AddOns/Questicus/Arrow.lua:88",', '\t\t\t\t\t\t["n"] = 4,', '\t\t\t\t\t}, -- [1]',
+    '\t\t\t\t\t{', '\t\t\t\t\t\t["m"] = "Blocked: CCPlates tried to call SetAttribute()",', '\t\t\t\t\t\t["a"] = "CCPlates",', '\t\t\t\t\t\t["k"] = "blocked",', '\t\t\t\t\t\t["n"] = 1,', '\t\t\t\t\t\t["prev"] = true,', '\t\t\t\t\t}, -- [2]', '\t\t\t\t},',
+    '\t\t\t},', '\t\t}, -- [1]', '\t\t{', '\t\t\t["id"] = "bad",', '\t\t}, -- [2]', '\t},', '\t["done"] = {', '\t},', '}', ''].join("\r\n");
+  fs.writeFileSync(path.join(svb, "ForeverDB_Collector.lua"), sv);
+  const reps = bugs.readReports(w);
+  check("bugs: report read from the collector's saved file (bad id skipped)", reps.length === 1 && reps[0].rid === "k3v9x0q2m7ab" && reps[0].sev === 3 && reps[0].text === 'In Ragefire the arrow\npoints at "rock".');
+  check("bugs: addon list and errors read as lists", reps[0].ctx.addons.length === 2 && reps[0].ctx.errors.length === 2 && reps[0].ctx.errors[1].prev === true);
+  check("bugs: the collector's own batch still reads", col.readBatches(w).length === 1);
+  for (const f of ["WoWScrnShot_121026_161559.jpg", "WoWScrnShot_121026_161604.jpg", "WoWScrnShot_121026_170000.jpg", "notes.txt"]) fs.writeFileSync(path.join(shots, f), "x");
+  check("bugs: screenshot found by the time in its name (nearest, within 4 s)", path.basename(bugs.findShot(w, reps[0].shots[0])) === "WoWScrnShot_121026_161604.jpg");
+  check("bugs: no screenshot when none is close", bugs.findShot(w, { name: "121026_120000" }) === null);
+  col.writeSent(w, [], false, { k3v9x0q2m7ab: 42, junk: "x" });
+  const sent = fs.readFileSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8");
+  check("bugs: receipt with the ticket number in Sent.lua (bad ones left out)", sent.includes('DBCollectorBugsSent = {\r\n  ["k3v9x0q2m7ab"] = 42,\r\n}') && !sent.includes("junk") && /DBCollectorSync = \d+/.test(sent));
+  check("bugs: the receipt file is valid Lua for the reader", lua.parse(lua.block(sent, "DBCollectorBugsSent").slice(lua.block(sent, "DBCollectorBugsSent").indexOf("{"))).k3v9x0q2m7ab === 42);
+  const sus = bugs.suspects(reps[0].ctx);
+  check("bugs: errors point at EverArrow first (where it happens), then the others", sus[0].folder === "EverArrow" && sus.map((x) => x.folder).join() === "EverArrow,Questicus,CCPlates");
+  const md = bugs.ticketMarkdown({ id: 42, title: "Arrow points through the wall", addon: "Questicus", addonTitle: "Questicus", guess: "EverArrow", sev: 3, status: "new", nick: "Ossa", created: Date.UTC(2026, 11, 10, 21, 0),
+    text: "Has ``` inside", ctx: reps[0].ctx, shots: 1, note: "check floors", reply: "" }, ["screenshot-1.jpg"]);
+  check("bugs: export for Claude - title, triage pointer, suspects, errors, addons, screenshot file", md.startsWith("# Bug ticket T-0042: Arrow points through the wall") && md.includes("claude/bug-triage-notes.md")
+    && md.includes("`EverArrow` (12)") && md.includes("attempt to index nil") && md.includes("- EverArrow 0.4 *") && md.includes("`screenshot-1.jpg`") && md.includes("**Owner's note:** check floors"));
+  check("bugs: the player's text can't break out of its block", md.includes("~~~~\nHas ``` inside\n~~~~"));
+  check("bugs: export folder name is safe on Windows", bugs.folderName({ id: 7, title: 'Why? "Bags" <don\'t> open: a/b\\c*' }) === "T-0007 Why Bags don't open a b c");
+}
+
 // the published database (the repo's own ForeverDB folder stands in for an installed addon)
 const repoDb = path.join(__dirname, "..", "..", "ForeverDB");
 const fake = path.join(tmp, "wow2");

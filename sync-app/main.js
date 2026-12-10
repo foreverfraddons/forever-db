@@ -1,7 +1,7 @@
 // ForeverDB Sync - main process: finds the game, sends new collector batches to the sync server, writes the
 // collector's receipts, keeps the history, and serves the pages their data.
 "use strict";
-const { app, BrowserWindow, Tray, Menu, ipcMain, dialog, shell, nativeImage, Notification } = require("electron");
+const { app, BrowserWindow, Tray, Menu, ipcMain, dialog, shell, nativeImage, Notification, clipboard } = require("electron");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
@@ -10,6 +10,7 @@ const { Database } = require("./lib/database");
 const updater = require("./lib/updater");
 const addon = require("./lib/addon");
 const devrepos = require("./lib/devrepos");
+const bugs = require("./lib/bugs");
 const { spawn } = require("child_process");
 
 const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/sync-app/server.json";
@@ -71,7 +72,7 @@ function publicState() {
     version: app.getVersion(), settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
     wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
     batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
-    history: history.slice(-200).reverse(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
+    history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
   };
 }
 const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state", publicState()); };
@@ -79,7 +80,11 @@ const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state"
 async function syncNow(reason) {
   if (status.syncing) return publicState();
   status.syncing = true; status.message = "Looking for new data ..."; push();
-  let sent = 0, entries = 0;
+  let sent = 0, entries = 0, bugNote = "";
+  const done = [];
+  let bugsSent = 0;
+  try { bugsSent = await sendBugs(); } catch (e) { bugNote = " Bug reports: " + String(e.message || e); }
+  if (bugsSent) bugNote = ` Sent ${bugsSent} bug report${bugsSent === 1 ? "" : "s"}.`;
   try {
     if (!col.isWowPath(settings.wowPath)) throw new Error("Choose your WoW: Forever folder in Settings first.");
     const batches = col.readBatches(settings.wowPath).filter((b) => !b.error);
@@ -87,7 +92,6 @@ async function syncNow(reason) {
       ? "Nothing recorded yet - play a little, then log out or /reload."
       : "The ForeverDB collector isn't installed. It comes with the ForeverDB addon.");
     await serverUrl();
-    const done = [];
     for (const b of batches) {
       const key = b.id + "/" + b.epoch + "/" + b.saved;
       const already = history.some((h) => h.ok && h.id + "/" + h.epoch + "/" + h.saved === key);
@@ -103,13 +107,15 @@ async function syncNow(reason) {
       sent++; entries += fresh; done.push(b);
     }
     // the collector learns that this PC uploads, and (if chosen) which batches it may clear
-    col.writeSent(settings.wowPath, done, settings.clearAfterSend);
+    col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts());
     status.last = { at: Date.now(), ok: true, sent, entries };
-    status.message = sent ? `Sent ${entries.toLocaleString()} new entr${entries === 1 ? "y" : "ies"}.` : "Everything is already sent.";
+    status.message = (sent ? `Sent ${entries.toLocaleString()} new entr${entries === 1 ? "y" : "ies"}.` : "Everything is already sent.") + bugNote;
   } catch (e) {
     status.last = { at: Date.now(), ok: false, error: String(e.message || e) };
-    status.message = String(e.message || e);
+    status.message = String(e.message || e) + bugNote;
     if (reason === "manual") history.push({ at: Date.now(), ok: false, error: status.message });
+    // bug reports that went out still need their receipt in game
+    if (bugsSent && col.isWowPath(settings.wowPath)) { try { col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts()); } catch (err) { /* next sync */ } }
   }
   history = history.slice(-500);
   writeJson("history.json", history);
@@ -279,6 +285,10 @@ else {
     setTimeout(() => checkAddon(false), 6000);
     setInterval(() => checkAddon(false), 30000);            // every 30 seconds while the app runs
     setInterval(() => devFollowTick(), 30000);              // dev portal: followed branches
+    setTimeout(() => ownerMe().then(() => ownerTick()), 9000);
+    setInterval(() => ownerTick(), 30000);                  // the owner's bug tickets: new ones every 30 seconds
+    setTimeout(() => refreshMine(), 12000);
+    setInterval(() => refreshMine(), 15 * 60000);           // your own reports: status and the developer's reply
     if (app.isPackaged) {
       // shortly after start, every 30 minutes, and when the window is brought up after a while
       setTimeout(() => checkUpdate(false), 8000);
@@ -366,6 +376,170 @@ ipcMain.handle("bg-image", () => {
     return { ok: true, url: "data:image/jpeg;base64," + img.toJPEG(85).toString("base64") };
   } catch (e) { return { ok: false }; }
 });
+// ------------------------------------------------------------------ bug reports (/bug in game)
+// Reports wait in the game's saved file (ForeverDBBugs) until this app sends them with their screenshots; the
+// ticket number goes back into Sent.lua so the game can tell the player it arrived.
+let bugStore = null;
+const bugData = () => {
+  if (!bugStore) bugStore = Object.assign({ sent: {}, notified: 0, mine: [], mineAt: 0 }, readJson("bugs.json", {}));
+  return bugStore;
+};
+const saveBugs = () => writeJson("bugs.json", bugData());
+function bugReceipts() {
+  const out = {}, old = Date.now() - 90 * 86400000;
+  for (const [rid, r] of Object.entries(bugData().sent)) if (r && r.ticket && (r.at || 0) > old) out[rid] = r.ticket;
+  return out;
+}
+let bugWaiting = [];
+function bugPublic() {
+  const d = bugData();
+  return { waiting: bugWaiting.map((r) => ({ rid: r.rid, title: r.title, addon: r.addonTitle || r.addon, at: r.at * 1000, shots: r.shots.length })),
+    mine: d.mine || [], mineAt: d.mineAt || 0 };
+}
+async function sendBugs() {
+  if (!col.isWowPath(settings.wowPath)) return 0;
+  const d = bugData();
+  const reports = bugs.readReports(settings.wowPath);
+  bugWaiting = reports.filter((r) => !d.sent[r.rid]);
+  if (!bugWaiting.length) return 0;
+  await serverUrl();
+  let files = [];
+  try { files = fs.readdirSync(path.join(settings.wowPath, "Screenshots")); } catch (e) { files = []; }
+  let n = 0;
+  for (const r of bugWaiting.slice()) {
+    status.message = "Sending bug report \"" + r.title.slice(0, 40) + "\" ..."; push();
+    const shots = [], missing = [];
+    for (const sh of r.shots.slice(0, 3)) {
+      const f = bugs.findShot(settings.wowPath, sh, files);
+      const data = f && bugs.prepareShot(f, nativeImage);
+      if (data) shots.push({ name: path.basename(f), data }); else missing.push(sh && sh.name);
+    }
+    const ctx = Object.assign({}, r.ctx, missing.length ? { missingShots: missing } : {}, { app: app.getVersion() });
+    const res = await api("bugs", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ rid: r.rid, at: r.at, addon: r.addon, addonTitle: r.addonTitle, title: r.title, text: r.text, sev: r.sev, ctx, shots }) });
+    d.sent[r.rid] = { ticket: res.ticket, at: Date.now(), title: r.title, addon: r.addonTitle || r.addon };
+    bugWaiting = bugWaiting.filter((x) => x.rid !== r.rid);
+    saveBugs(); n++;
+  }
+  refreshMine();
+  return n;
+}
+async function refreshMine() {
+  try {
+    const r = await api("bugs/mine");
+    const d = bugData();
+    const before = new Map((d.mine || []).map((m) => [m.ticket, m]));
+    d.mine = r.reports || []; d.mineAt = Date.now(); saveBugs();
+    // the developer answered or changed the status of one of your reports
+    for (const m of d.mine) {
+      const was = before.get(m.ticket);
+      if (was && (was.status !== m.status || was.reply !== m.reply)) {
+        try {
+          if (Notification.isSupported()) {
+            const nt = new Notification({ title: "Your bug report #" + m.ticket + ": " + (bugs.STATUS[m.status] || m.status), body: m.reply || m.title, icon: path.join(__dirname, "build", "icon.png") });
+            nt.on("click", () => { win.show(); win.focus(); win.webContents.send("go", "reports"); });
+            nt.show();
+          }
+        } catch (e) { /* the page shows it */ }
+      }
+    }
+    push();
+  } catch (e) { /* offline */ }
+  return bugPublic();
+}
+
+// ------------------------------------------------------------------ the owner's bug tickets (only his PC)
+// Unlocked once with the admin key (the server marks this install; the key is not kept here). Checked every
+// 30 seconds: new tickets raise a Windows notification and the count on the "Bug tickets" tab.
+let owner = { on: false, checked: 0, counts: {}, newest: 0 };
+const ownerPublic = () => ({ on: owner.on, counts: owner.counts, newest: owner.newest, fresh: owner.on ? Math.max(0, owner.counts.new || 0) : 0 });
+async function ownerMe() {
+  try { const r = await api("owner/me"); owner.on = !!r.owner; } catch (e) { /* offline: keep the last answer */ }
+  owner.checked = Date.now();
+  return owner.on;
+}
+async function ownerTick() {
+  if (!owner.on) { if (Date.now() - owner.checked > 10 * 60000) await ownerMe(); if (!owner.on) return; }
+  const d = bugData();
+  let r;
+  try { r = await api("owner/bugs?since=" + (d.notified || 0)); } catch (e) { if (/locked/.test(String(e.message))) { owner.on = false; push(); } return; }
+  owner.counts = r.counts || {}; owner.newest = r.newest || 0;
+  const fresh = (r.bugs || []).filter((b) => b.id > (d.notified || 0));
+  if (fresh.length) {
+    const first = !d.notified;
+    d.notified = Math.max(d.notified || 0, ...fresh.map((b) => b.id)); saveBugs();
+    try {
+      if (Notification.isSupported()) {
+        const b = fresh[0];
+        const nt = first || fresh.length > 3
+          ? new Notification({ title: fresh.length + " bug ticket" + (fresh.length === 1 ? "" : "s") + " waiting", body: "Open ForeverDB Sync to read them.", icon: path.join(__dirname, "build", "icon.png") })
+          : new Notification({ title: "New bug report #" + b.id + (b.addonTitle || b.guess ? " - " + (b.addonTitle || b.guess) : ""), body: b.title + (fresh.length > 1 ? ` (+${fresh.length - 1} more)` : ""), icon: path.join(__dirname, "build", "icon.png") });
+        nt.on("click", () => { win.show(); win.focus(); win.webContents.send("go", "tickets", fresh.length === 1 ? b.id : 0); });
+        nt.show();
+      }
+      if (win && !win.isDestroyed() && !win.isFocused()) win.flashFrame(true);
+      if (tray) tray.setToolTip("ForeverDB Sync - " + (owner.counts.new || fresh.length) + " new bug ticket(s)");
+    } catch (e) { /* the tab shows the count */ }
+  }
+  push();
+}
+const ownerCall = async (fn) => { try { return Object.assign({ ok: true }, await fn()); } catch (e) { if (/locked/.test(String(e.message))) owner.on = false; return { ok: false, error: String(e.message || e), owner: owner.on }; } };
+ipcMain.handle("owner-me", async () => { await ownerMe(); return ownerPublic(); });
+ipcMain.handle("owner-login", async (_, key) => ownerCall(async () => {
+  await api("owner/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: String(key || "") }) });
+  owner.on = true; owner.checked = Date.now(); setTimeout(ownerTick, 300);
+  return ownerPublic();
+}));
+ipcMain.handle("owner-logout", async () => ownerCall(async () => { await api("owner/logout", { method: "POST" }); owner.on = false; push(); return ownerPublic(); }));
+ipcMain.handle("owner-list", async (_, status) => ownerCall(async () => {
+  const r = await api("owner/bugs?status=" + encodeURIComponent(String(status || "")));
+  owner.counts = r.counts || {}; owner.newest = r.newest || 0;
+  return r;
+}));
+ipcMain.handle("owner-ticket", async (_, id) => ownerCall(() => api("owner/bug?id=" + Number(id))));
+ipcMain.handle("owner-change", async (_, patch) => ownerCall(async () => { const r = await api("owner/bug", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(patch || {}) }); ownerTick(); return r; }));
+ipcMain.handle("owner-seen", async (_, upTo) => ownerCall(() => api("owner/seen", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ upTo: Number(upTo) || 0 }) })));
+async function shotBytes(id, n) {
+  const base = await serverUrl();
+  const r = await fetch(base + "/v1/owner/shot?id=" + Number(id) + "&n=" + Number(n), { headers: { "x-install": settings.install }, signal: AbortSignal.timeout(60000) });
+  if (!r.ok) throw new Error("The server answered " + r.status);
+  return Buffer.from(await r.arrayBuffer());
+}
+ipcMain.handle("owner-shot", async (_, id, n) => ownerCall(async () => ({ url: "data:image/jpeg;base64," + (await shotBytes(id, n)).toString("base64") })));
+const ticketsDir = () => path.join(app.getPath("documents"), "ForeverDB Bug Tickets");
+// one folder per ticket: ticket.md (written for Claude) + the screenshots; the text also goes on the clipboard
+async function exportTicket(id) {
+  const { bug } = await api("owner/bug?id=" + Number(id));
+  const dir = path.join(ticketsDir(), bugs.folderName(bug));
+  fs.mkdirSync(dir, { recursive: true });
+  const files = [];
+  for (let n = 1; n <= (bug.shots || 0); n++) {
+    try { const f = `screenshot-${n}.jpg`; fs.writeFileSync(path.join(dir, f), await shotBytes(bug.id, n)); files.push(f); } catch (e) { /* listed as not exported */ }
+  }
+  const md = bugs.ticketMarkdown(bug, files);
+  fs.writeFileSync(path.join(dir, "ticket.md"), md, "utf8");
+  return { dir, md, bug };
+}
+ipcMain.handle("owner-export", async (_, id, openIt) => ownerCall(async () => {
+  const r = await exportTicket(id);
+  clipboard.writeText(r.md);
+  if (openIt !== false) shell.openPath(r.dir);
+  return { dir: r.dir };
+}));
+ipcMain.handle("owner-export-open", async () => ownerCall(async () => {
+  const list = await api("owner/bugs?status=open");
+  const done = [];
+  for (const b of (list.bugs || []).slice().reverse()) { const r = await exportTicket(b.id); done.push(r); }
+  const index = ["# Open bug tickets (" + done.length + ")", "", "For the bug triage chat: one folder per ticket, each with ticket.md and its screenshots.", "",
+    ...done.map((r) => `- [${bugs.ticketName(r.bug)}](${encodeURI(path.basename(r.dir))}/ticket.md) - ${r.bug.title} (${r.bug.addonTitle || r.bug.addon || "not sure"}; suspected: ${r.bug.guess || "?"})`)].join("\n") + "\n";
+  fs.mkdirSync(ticketsDir(), { recursive: true });
+  fs.writeFileSync(path.join(ticketsDir(), "OPEN-TICKETS.md"), index, "utf8");
+  clipboard.writeText(index);
+  shell.openPath(ticketsDir());
+  return { dir: ticketsDir(), count: done.length };
+}));
+ipcMain.handle("bugs-mine", async () => refreshMine());
+
 // ------------------------------------------------------------------ dev portal (opened with Ctrl+Alt+Shift+D)
 // The tester accounts live on the server; this app never keeps a password. Signing in once unlocks this
 // install on the server, so it stays open until the owner removes or resets that tester.

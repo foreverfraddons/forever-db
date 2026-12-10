@@ -227,6 +227,31 @@ The master `forever.json` (release asset) also has `spz` (all Forever map positi
 The merged data is GPL-3.0. Every slice ships `LICENSE-DATA.txt` (sources and their licences),
 `LICENSE-GPL.txt` and `LICENSE-pfQuest.txt` (MIT notice).
 
+## Bug reports: `/bug` (in the `ForeverDB_Collector` folder)
+
+`ForeverDB_Collector/BugReport.lua` gives every ForeverDB player `/bug` (also `/bugreport`, `/fdbbug`; `/bug` only when no
+other addon uses it): a small window to report a bug in any of Fatedfr's addons - Command Center and its modules,
+Questicus, EyeKneed, EverArrow, ForeverDB ... (found by their toc: Author Fatedfr, a foreverfraddons link, or a Command
+Center module) - or one the player isn't sure about. Other addons can open it pre-filled: `ForeverDBBugReport:Open("Questicus")`.
+
+- A report holds the addon picked, a title, what happened, how bad (small thing / gets in the way / broken), up to 3
+  screenshots (taken from the window as JPG, or the ones taken with Print Screen in the last 15 minutes) and, so the bug
+  can be found: game version, zone and map position, class / race / level, the loaded addons with versions, and the Lua
+  errors caught this session and the last one (its own error catcher wraps the game's error handler; BugGrabber's list is
+  read when it's installed; blocked / forbidden actions too). The character name only when the player ticks the box.
+- It waits in `ForeverDBBugs` (saved variable) until the game saves (`/reload`, logout). **ForeverDB Sync** sends it with
+  the screenshots (found in the game's Screenshots folder by the time in their name, sent as JPEG of about 1 MB at most)
+  to the sync server (`POST /v1/bugs`), and writes the ticket number into `Sent.lua` (`DBCollectorBugsSent`); at the next
+  login the player is told it arrived. `/bug status` lists reports waiting and arrived.
+- The player sees each report's status and the developer's reply on the app's "Bug reports" page (and gets a Windows
+  notification when it changes).
+- **Only the owner reads the tickets:** his app install is unlocked once with the admin key (dev portal,
+  Ctrl+Alt+Shift+D -> "Bug tickets"); the server marks that install, the app never keeps the key. The "Bug tickets" tab
+  lists them (open / new / ... filters, search), shows screenshots, errors and addon list, sets the status, a private
+  note, a reply to the player and the addon it belongs to, and **Export for Claude** writes
+  `Documents\ForeverDB Bug Tickets\T-<n> <title>\ticket.md` + the screenshots and copies the text. New tickets raise a
+  Windows notification (checked every 30 seconds). Server: `server/src/bugs.js` (10 reports a day per player, JPEG only).
+
 ## DBCollector (the `ForeverDB_Collector` folder)
 
 ForeverDB's own information collector. It is a small always-loaded addon in the same CurseForge package, so

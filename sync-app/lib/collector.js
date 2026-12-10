@@ -77,8 +77,9 @@ function readBatches(wowPath) {
   return out;
 }
 
-// Sent.lua tells the collector that this PC uploads, which auction scans arrived, and (with "clear after sending") which batches
-function writeSent(wowPath, receipts, clear) {
+// Sent.lua tells the collector that this PC uploads, which auction scans arrived, (with "clear after sending") which batches,
+// and which bug reports reached the server (bugs = { report id: ticket number })
+function writeSent(wowPath, receipts, clear, bugs) {
   const dir = path.join(wowPath, "Interface", "AddOns", "ForeverDB_Collector");
   if (!fs.existsSync(dir)) return false;
   const lines = ["-- written by ForeverDB Sync", "DBCollectorSync = " + Math.floor(Date.now() / 1000), "DBCollectorSent = {"];
@@ -91,6 +92,9 @@ function writeSent(wowPath, receipts, clear) {
     if (r.ahUpTo) parts.push(`ah = ${r.ahUpTo}`);
     if (parts.length) lines.push(`  ["${r.id}"] = { ${parts.join(", ")} },`);
   }
+  lines.push("}");
+  lines.push("DBCollectorBugsSent = {");
+  for (const [rid, ticket] of Object.entries(bugs || {})) if (/^[0-9a-z]{12}$/.test(rid) && Number.isInteger(Number(ticket))) lines.push(`  ["${rid}"] = ${Number(ticket)},`);
   lines.push("}");
   fs.writeFileSync(path.join(dir, "Sent.lua"), lines.join("\r\n") + "\r\n", "ascii");
   return true;

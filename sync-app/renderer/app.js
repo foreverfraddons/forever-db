@@ -16,7 +16,7 @@ const newerVersion = (a, b) => { const x = String(a).split(".").map(Number), y =
 const kb = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round((b || 0) / 1024)) + " KB");
 
 let state = null, online = null, dbInfo = null, dismissedUpdate = "";
-const TITLES = { dashboard: "Dashboard", uploads: "My uploads", database: "Database", chat: "Chat", settings: "Settings", dev: "Dev portal" };
+const TITLES = { dashboard: "Dashboard", uploads: "My uploads", database: "Database", chat: "Chat", settings: "Settings", dev: "Dev portal", reports: "Bug reports", tickets: "Bug tickets" };
 
 // ------------------------------------------------------------------ navigation
 function go(page) {
@@ -25,7 +25,9 @@ function go(page) {
   $("#title").textContent = TITLES[page];
   if (page === "database") loadDatabase();
   if (page === "chat") $("#chatLog").scrollTop = 1e9;
-  if (page === "dev") openDev();
+  if (page === "dev") { openDev(); showOwnerCard(); }
+  if (page === "reports") { renderReports(); window.api.bugsMine().then((b) => { if (state) state.bugs = b; renderReports(); }); }
+  if (page === "tickets") loadTickets();
 }
 // ------------------------------------------------------------------ dev portal
 // Opened with Ctrl+Alt+Shift+D. Once this PC is unlocked, a "Dev portal" tab shows in the sidebar too.
@@ -247,6 +249,187 @@ document.addEventListener("click", (e) => {
   const w = e.target.closest("[data-win]"); if (w) window.api.window(w.dataset.win);
 });
 
+// ------------------------------------------------------------------ bug reports: yours (everyone)
+const STATUS = { new: "New", looking: "Looking into it", fixing: "Being fixed", fixed: "Fixed", wontfix: "Won't fix", duplicate: "Duplicate", "need-info": "Need more info" };
+const SEV = { 1: "Small thing", 2: "Gets in the way", 3: "Broken / can't play" };
+const chipFor = (st) => el("span", "chip st-" + st, STATUS[st] || st);
+function renderReports() {
+  if (!state || $("#page-reports").hidden) return;
+  const b = state.bugs || { waiting: [], mine: [] };
+  const w = $("#repWaiting"); w.replaceChildren();
+  if (!b.waiting.length) w.append(el("div", "empty", "Nothing waiting. Reports you make with /bug show here until they're sent."));
+  for (const r of b.waiting) {
+    const row = el("div", "rep");
+    row.append(el("span", "tnum", "-"), el("b", "", r.title), el("span", "chip warn", "Waiting"));
+    row.append(el("span", "sub", (r.addon || "Not sure which addon") + " · made " + ago(r.at) + (r.shots ? " · " + r.shots + " screenshot" + (r.shots === 1 ? "" : "s") : "")));
+    w.append(row);
+  }
+  $("#repWaitNote").textContent = b.waiting.length ? "goes out at the next sync (a few seconds after /reload)" : "";
+  const m = $("#repMine"); m.replaceChildren();
+  if (!b.mine.length) m.append(el("div", "empty", "No reports sent yet."));
+  for (const r of b.mine) {
+    const row = el("div", "rep");
+    row.append(el("span", "tnum", "#" + r.ticket), el("b", "", r.title), chipFor(r.status));
+    row.append(el("span", "sub", (r.addonTitle || r.addon || "Not sure which addon") + " · sent " + ago(r.created) + (r.updated && r.updated - r.created > 60000 ? " · updated " + ago(r.updated) : "")));
+    if (r.reply) { const rp = el("div", "reply"); rp.append(el("b", "", "From the developer: "), document.createTextNode(r.reply)); row.append(rp); }
+    m.append(row);
+  }
+  $("#repMineAt").textContent = b.mineAt ? "checked " + ago(b.mineAt) : "";
+}
+$("#repRefresh").addEventListener("click", async () => { $("#repRefresh").disabled = true; const b = await window.api.bugsMine(); $("#repRefresh").disabled = false; if (state) state.bugs = b; renderReports(); });
+
+// ------------------------------------------------------------------ bug tickets (the owner only)
+let owner = { on: false }, tixList = [], tixOpen = 0, tixBug = null, tixLoading = false;
+const tNum = (id) => "#" + id;
+function ownerTab() {
+  const o = (state && state.owner) || owner;
+  $("#navTickets").hidden = !o.on;
+  const c = $("#navTicketCount");
+  c.hidden = !(o.on && o.fresh); c.textContent = String(o.fresh || "");
+}
+function showOwnerCard() {
+  window.api.ownerMe().then((o) => { owner = o; if (state) state.owner = o; $("#ownerLocked").hidden = o.on; $("#ownerOpen").hidden = !o.on; ownerTab(); });
+}
+$("#ownerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("#ownerMsg"); msg.className = "muted"; msg.textContent = "Checking ...";
+  $("#ownerGo").disabled = true;
+  const r = await window.api.ownerLogin($("#ownerKey").value);
+  $("#ownerGo").disabled = false; $("#ownerKey").value = "";
+  if (!r.ok) { msg.className = "bad"; msg.textContent = r.error; return; }
+  msg.className = "good"; msg.textContent = "Unlocked. The \"Bug tickets\" tab is in the sidebar.";
+  owner = r; if (state) state.owner = r; $("#ownerLocked").hidden = true; $("#ownerOpen").hidden = false; ownerTab();
+});
+$("#ownerOut").addEventListener("click", async () => {
+  const r = await window.api.ownerLogout();
+  owner = { on: false }; if (state) state.owner = owner; $("#ownerLocked").hidden = false; $("#ownerOpen").hidden = true; ownerTab();
+  $("#ownerMsg").className = "muted"; $("#ownerMsg").textContent = r.ok ? "Locked. Unlock again with the admin key." : r.error;
+});
+async function loadTickets(quiet) {
+  if (tixLoading) return;
+  tixLoading = true;
+  if (!quiet) $("#tixRows").replaceChildren(el("div", "empty", "Loading ..."));
+  try {
+    const r = await window.api.ownerList($("#tixStatus").value);
+    if (!r.ok) { $("#tixRows").replaceChildren(el("div", "empty", r.owner === false ? "This PC isn't unlocked for bug tickets." : "Couldn't load the tickets: " + r.error)); return; }
+    tixList = r.bugs || [];
+    const c = r.counts || {};
+    const open = ["new", "looking", "fixing", "need-info"].reduce((n, k) => n + (c[k] || 0), 0);
+    $("#tixCounts").textContent = `${fmt(c.new || 0)} new · ${fmt(open)} open · ${fmt(c.fixed || 0)} fixed`;
+    listTickets();
+    if (r.newest) window.api.ownerSeen(r.newest);
+    if (!tixOpen && tixList.length) openTicket(tixList[0].id);
+  } finally { tixLoading = false; }
+}
+function listTickets() {
+  const q = $("#tixSearch").value.trim().toLowerCase();
+  const box = $("#tixRows"); box.replaceChildren();
+  for (const t of tixList) {
+    if (q && !`${t.id} ${t.title} ${t.addon} ${t.addonTitle} ${t.guess} ${t.nick} ${t.preview}`.toLowerCase().includes(q)) continue;
+    const b = el("button", "tix" + (t.id === tixOpen ? " on" : ""));
+    const top = el("b"); const dot = el("i", "dotsev sev" + t.sev); dot.title = SEV[t.sev]; top.append(dot, document.createTextNode(t.title));
+    b.append(top, chipFor(t.status));
+    b.append(el("small", "", `${tNum(t.id)} · ${t.addonTitle || t.addon || "not sure"}${t.guess && t.guess !== t.addon ? " → errors: " + t.guess : ""} · ${t.nick} · ${ago(t.created)}${t.shots ? " · " + t.shots + " pic" : ""}`));
+    b.addEventListener("click", () => openTicket(t.id));
+    box.append(b);
+  }
+  if (!box.children.length) box.append(el("div", "empty", tixList.length ? "No ticket matches." : "No tickets here. New bug reports show up by themselves."));
+}
+const fact = (label, value) => { const d = el("div"); d.append(el("span", "", label), el("b", "", value == null || value === "" ? "-" : String(value))); return d; };
+async function openTicket(id) {
+  tixOpen = id; listTickets();
+  const view = $("#tixView");
+  view.replaceChildren(el("div", "empty", "Loading ticket " + tNum(id) + " ..."));
+  const r = await window.api.ownerTicket(id);
+  if (tixOpen !== id) return;
+  if (!r.ok) { view.replaceChildren(el("div", "empty", "Couldn't load it: " + r.error)); return; }
+  tixBug = r.bug; renderTicket();
+}
+function renderTicket() {
+  const b = tixBug, c = b.ctx || {}, view = $("#tixView");
+  view.replaceChildren(); view.classList.add("tkview");
+  const head = el("div", "tkhead"); head.append(el("span", "tnum", tNum(b.id)), el("h2", "", b.title)); view.append(head);
+  const chips = el("div", "chips");
+  chips.append(chipFor(b.status), el("span", "chip " + (b.sev === 3 ? "bad" : b.sev === 2 ? "warn" : ""), SEV[b.sev] || ""));
+  chips.append(el("span", "chip", "Picked: " + (b.addonTitle || b.addon || "not sure")));
+  if (b.guess) chips.append(el("span", "chip " + (b.guess !== b.addon ? "warn" : "good"), "Errors point at: " + b.guess));
+  view.append(chips);
+  const facts = el("div", "facts");
+  facts.append(fact("Reported", new Date(b.created).toLocaleString() + " (" + ago(b.created) + ")"), fact("By", b.nick + (c.character ? " - character " + c.character : "") + (b.reporterReports > 1 ? " (" + b.reporterReports + " reports)" : "")));
+  facts.append(fact("Game", (c.game || "?") + " · " + (c.locale || "")), fact("Where", [c.zone, c.sub].filter(Boolean).join(" - ") + (c.x != null ? ` (${c.x}, ${c.y})` : "")));
+  facts.append(fact("Character", `level ${c.level || "?"} ${c.race || ""} ${c.class || ""}`), fact("Group / fight", (c.group || "solo") + (c.combat ? " · in combat" : "") + (c.fps ? " · " + c.fps + " fps" : "")));
+  view.append(facts);
+  view.append(el("h3", "", "What the player wrote"), el("div", "said", b.text));
+  if (b.shots) {
+    view.append(el("h3", "", "Screenshots"));
+    const th = el("div", "thumbs");
+    for (let n = 1; n <= b.shots; n++) {
+      const btn = el("button"); btn.type = "button"; btn.setAttribute("aria-label", "Screenshot " + n + ", click to enlarge");
+      const im = new Image(); im.alt = "Screenshot " + n; btn.append(im); th.append(btn);
+      window.api.ownerShot(b.id, n).then((r) => { if (r.ok) { im.src = r.url; btn.addEventListener("click", () => { $("#lightImg").src = r.url; $("#lightbox").hidden = false; $("#lightClose").focus(); }); } else btn.replaceChildren(el("span", "muted", "couldn't load")); });
+    }
+    view.append(th);
+    if (c.missingShots && c.missingShots.length) view.append(el("p", "muted", c.missingShots.length + " screenshot(s) weren't found on the player's PC."));
+  }
+  const errs = Array.isArray(c.errors) ? c.errors : [];
+  view.append(el("h3", "", "Lua errors (" + errs.length + ")"));
+  const eb = el("div", "errs");
+  if (!errs.length) eb.append(el("p", "muted", c.errorsHooked === false ? "The error catcher wasn't running on that PC." : "None caught this session or the last."));
+  for (const e of errs) {
+    const d = el("details"); const sm = el("summary");
+    sm.append(el("span", "k", (e.k === "blocked" ? "Blocked" : "Error") + (e.a ? " · " + e.a : "") + " · " + (e.n || 1) + "x"));
+    if (e.prev) sm.append(el("span", "prev", "(last session) "));
+    sm.append(document.createTextNode(String(e.m || "").split("\n")[0]));
+    d.append(sm, el("pre", "", String(e.m || "") + (e.s ? "\n\n" + e.s : "")));
+    eb.append(d);
+  }
+  view.append(eb);
+  const addons = Array.isArray(c.addons) ? c.addons : [];
+  const ad = el("details", "errs"); const as = el("summary", "", "Addons loaded (" + addons.length + ", * = Fatedfr's)"); ad.append(as, el("pre", "addonlist", addons.join("\n") || "(none)"));
+  const adw = el("div", "errs"); adw.append(ad); view.append(adw);
+
+  // the owner's side
+  const form = el("div", "tkedit");
+  const stL = el("label", "", "Status"); const st = el("select", "in"); for (const [k, v] of Object.entries(STATUS)) { const o = el("option", "", v); o.value = k; o.selected = k === b.status; st.append(o); } stL.append(st);
+  const adL = el("label", "", "Addon it belongs to (for the triage)"); const adIn = el("input", "in"); adIn.value = b.guess || b.addon || ""; adIn.placeholder = "folder, e.g. Questicus"; adL.append(adIn);
+  const rpL = el("label", "wide", "Reply to the player (shows in their app)"); const rp = el("textarea"); rp.maxLength = 600; rp.value = b.reply || ""; rp.placeholder = "e.g. Thanks! Fixed in the next update."; rpL.append(rp);
+  const ntL = el("label", "wide", "Private note (only you see it; goes into the export for Claude)"); const nt = el("textarea"); nt.value = b.note || ""; ntL.append(nt);
+  const acts = el("div", "tkactions wide");
+  const save = el("button", "btn", "Save");
+  const exp = el("button", "btn primary", "Export for Claude");
+  exp.title = "Saves ticket.md + screenshots in Documents\\ForeverDB Bug Tickets and copies the text, ready to paste into the bug triage chat";
+  const note = el("div", "note", "Export for Claude saves the ticket and its screenshots in a folder and copies the text - paste it into your bug triage chat.");
+  save.addEventListener("click", async () => {
+    save.disabled = true;
+    const r = await window.api.ownerChange({ id: b.id, status: st.value, reply: rp.value, note: nt.value, addon: adIn.value.trim() });
+    save.disabled = false;
+    if (!r.ok) { note.className = "note bad"; note.textContent = "Couldn't save: " + r.error; return; }
+    tixBug = r.bug; renderTicket(); loadTickets(true);
+  });
+  exp.addEventListener("click", async () => {
+    exp.disabled = true; note.className = "note"; note.textContent = "Exporting ...";
+    const r = await window.api.ownerExport(b.id, true);
+    exp.disabled = false;
+    note.className = "note " + (r.ok ? "good" : "bad");
+    note.textContent = r.ok ? "Copied for Claude and saved in " + r.dir + " - paste it into the bug triage chat (the folder is open too)." : "Couldn't export: " + r.error;
+  });
+  acts.append(save, exp, note);
+  form.append(stL, adL, rpL, ntL, acts);
+  view.append(form);
+}
+$("#tixStatus").addEventListener("change", () => { tixOpen = 0; loadTickets(); });
+$("#tixSearch").addEventListener("input", listTickets);
+$("#tixExportAll").addEventListener("click", async () => {
+  const b = $("#tixExportAll"); b.disabled = true; $("#tixMsg").textContent = "Exporting ...";
+  const r = await window.api.ownerExportOpen();
+  b.disabled = false;
+  $("#tixMsg").textContent = r.ok ? `${r.count} ticket${r.count === 1 ? "" : "s"} exported; the list is copied.` : "Couldn't export: " + r.error;
+});
+$("#lightClose").addEventListener("click", () => { $("#lightbox").hidden = true; });
+$("#lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox") $("#lightbox").hidden = true; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#lightbox").hidden) $("#lightbox").hidden = true; });
+setInterval(() => { if (!$("#page-tickets").hidden) loadTickets(true); }, 30000);
+
 // ------------------------------------------------------------------ state
 function what(counts) {
   const labels = (state && state.labels) || {};
@@ -287,6 +470,11 @@ function render() {
   const me = online && online.ok ? online.me : null, all = online && online.ok ? online.all : null;
 
   applyLook();
+  // bug reports: waiting count for everyone, the owner's ticket tab + count
+  const waitingBugs = ((s.bugs && s.bugs.waiting) || []).length;
+  $("#navReports").textContent = waitingBugs ? String(waitingBugs) : "";
+  ownerTab();
+  renderReports();
   // status
   const pill = $("#statusPill");
   pill.className = "pill " + (s.status.syncing ? "busy" : s.status.last ? (s.status.last.ok ? "ok" : "bad") : "");
@@ -637,6 +825,7 @@ $("#nickForm").addEventListener("submit", async (e) => {
     if (devPageOpen() && was && !(s.dev && s.dev.busy)) loadDevRepos(true);
     else if (devPageOpen() && before !== JSON.stringify(s.dev)) renderDev();
   });
+  if (window.api.onGo) window.api.onGo((page, id) => { if (TITLES[page]) { go(page); if (page === "tickets" && id) openTicket(id); } });
   refreshOnline(); setInterval(refreshOnline, 5 * 60000);
   setInterval(render, 60000);
   connectChat();

@@ -20,6 +20,8 @@
       <button data-page="uploads"><i class="ic ic-up"></i>My uploads</button>
       <button data-page="database"><i class="ic ic-db"></i>Database</button>
       <button data-page="chat"><i class="ic ic-chat"></i>Chat <em id="navOnline"></em></button>
+      <button data-page="reports"><i class="ic ic-bug"></i>Bug reports <em id="navReports"></em></button>
+      <button data-page="tickets" id="navTickets" hidden><i class="ic ic-ticket"></i>Bug tickets <em class="count" id="navTicketCount" hidden></em></button>
       <button data-page="dev" id="navDev" hidden><i class="ic ic-dev"></i>Dev portal <em class="devdot">DEV</em></button>
       <hr>
       <button data-page="settings"><i class="ic ic-cog"></i>Settings <em class="dot" id="navUpd" hidden></em></button>
@@ -178,13 +180,48 @@
         <h2>You</h2>
         <div class="setrow"><div><b>Name in chat and on the board</b><span class="muted" id="nickMsg">3 to 16 letters or numbers. No account needed.</span></div>
           <form id="nickForm" class="inline"><input class="in" id="sNick" maxlength="16" aria-label="Name"><button class="btn" type="submit">Save</button></form></div>
-        <div class="setrow"><div><b>What is sent</b><span class="muted">Only game data the collector noted: loot, vendors, quests, NPCs, items and map spots. Never your character or account name, chat or settings.</span></div></div>
+        <div class="setrow"><div><b>What is sent</b><span class="muted">Only game data the collector noted: loot, vendors, quests, NPCs, items and map spots. Never your character or account name, chat or settings. A bug report you make with /bug also carries what you wrote, its screenshots, your addon list, recent Lua errors and where you were - your character name only if you tick that box.</span></div></div>
         <div class="setrow"><div><b>Credits</b><span class="muted">ForeverDB and ForeverDB Sync are made by Fatedfr. The database's sources and their licences are listed on the GitHub page.</span></div>
           <span class="inline"><button class="btn" data-link="https://www.curseforge.com/wow/addons/forever-db">CurseForge</button><button class="btn" data-link="https://github.com/foreverfraddons/forever-db">GitHub</button></span></div>
         <div class="setrow"><div><b>Version</b><span class="muted" id="sVersion"></span></div><button class="btn" id="updCheck">Check for updates</button></div>
         <label class="setrow"><div><b>Download updates automatically</b><span class="muted">New versions come from the forever-db releases on GitHub. You choose when to restart.</span></div><input type="checkbox" class="sw-in" id="sAuto"></label>
       </div>
     </section>
+    <section class="page" id="page-reports" hidden>
+      <div class="card how">
+        <div class="howbug"><span class="bugmark" aria-hidden="true"><i class="ic ic-bug"></i></span>
+          <div><h2>Found a bug in one of Fatedfr's addons?</h2>
+          <p class="muted">Type <code>/bug</code> in game (or <code>/bugreport</code>). Pick the addon, say what happened, add a screenshot if it helps, then <code>/reload</code> - this app sends it a few seconds later. Your report, its status and any reply from the developer show up here.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Waiting to send</h2><span class="muted" id="repWaitNote"></span></div>
+        <div id="repWaiting"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Your reports</h2><span class="inline"><span class="muted" id="repMineAt"></span><button class="btn ghost" id="repRefresh">Refresh</button></span></div>
+        <div id="repMine"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-tickets" hidden>
+      <div class="tixwrap">
+        <div class="card tixlist">
+          <div class="card-head"><h2>Tickets</h2><span class="muted" id="tixCounts"></span></div>
+          <div class="filters">
+            <select class="in" id="tixStatus" aria-label="Which tickets">
+              <option value="open">Open</option><option value="new">New</option><option value="looking">Looking into it</option><option value="fixing">Being fixed</option>
+              <option value="need-info">Need more info</option><option value="fixed">Fixed</option><option value="wontfix">Won't fix</option><option value="duplicate">Duplicate</option><option value="">All</option>
+            </select>
+            <input class="in grow" id="tixSearch" placeholder="Search title, addon, player ..." aria-label="Search tickets">
+          </div>
+          <div class="tixrows" id="tixRows"></div>
+          <div class="tixfoot"><button class="btn" id="tixExportAll" title="Writes every open ticket to Documents\ForeverDB Bug Tickets and copies the list">Export all open for Claude</button><span class="muted" id="tixMsg"></span></div>
+        </div>
+        <div class="card tixview" id="tixView"><div class="empty">Pick a ticket on the left.</div></div>
+      </div>
+      <div class="lightbox" id="lightbox" hidden><img id="lightImg" alt="Screenshot, full size"><button class="btn" id="lightClose">Close</button></div>
+    </section>
+
     <section class="page" id="page-dev" hidden>
       <div class="card devlock" id="devLock">
         <div class="devbadge">DEV</div>
@@ -205,6 +242,18 @@
           <div><b>3</b><span>Done testing? <em>Back to the release version</em> puts the CurseForge one back.</span></div>
         </div>
         <div id="devRepos"></div>
+      </div>
+      <div class="card ownercard" id="ownerCard">
+        <div class="card-head"><h2>Bug tickets <span class="ownbadge">OWNER</span></h2></div>
+        <div id="ownerLocked">
+          <p class="muted">Only for the addons' owner. Unlock this PC once with your admin key (the one your dev admin tool uses) - it isn't kept on this PC; the server remembers this PC instead. A "Bug tickets" tab then shows in the sidebar.</p>
+          <form id="ownerForm" class="inline" autocomplete="off"><input class="in grow" id="ownerKey" type="password" placeholder="Admin key" aria-label="Admin key" autocomplete="off"><button class="btn primary" type="submit" id="ownerGo">Unlock bug tickets</button></form>
+        </div>
+        <div id="ownerOpen" hidden>
+          <p class="muted">This PC is unlocked: new bug reports arrive in the "Bug tickets" tab, with a Windows notification.</p>
+          <span class="inline"><button class="btn" data-go="tickets">Open bug tickets</button><button class="btn ghost" id="ownerOut">Lock this PC</button></span>
+        </div>
+        <p class="muted" id="ownerMsg"></p>
       </div>
     </section>
   </main>
