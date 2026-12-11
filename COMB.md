@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-11 13:01 UTC against the published database (data 2b1e614d4f245d5e). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-11 14:54 UTC against the published database (data 67a0b609b2e35612). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 5732 |
-| held (waiting for 2 players) | 149 |
+| kept | 5749 |
+| held (waiting for 2 players) | 150 |
 | removed (junk / fake) | 43 |
 | recordings checked | 13 |
 
@@ -15,7 +15,7 @@ Checked 2026-12-11 13:01 UTC against the published database (data 2b1e614d4f245d
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 682 | 28 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 949 | 31 | 1 |  |
+| u4f815cc1a4b6xhjt8yf | 966 | 32 | 1 |  |
 | u526e7d695fadxkzlo9t | 781 | 17 | 18 |  |
 | u673856c8f840xup6euf | 566 | 9 | 9 |  |
 | u6dc422ef42baxwfb8tw | 287 | 5 | 3 |  |
@@ -70,7 +70,7 @@ Checked 2026-12-11 13:01 UTC against the published database (data 2b1e614d4f245d
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (149)
+## Held (150)
 
 - `u291dfdc68f12x45yfhg` item 10099 - name "Councillor's Gloves of the Eagle", the database says "Councillor's Gloves"
 - `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
@@ -102,6 +102,7 @@ Checked 2026-12-11 13:01 UTC against the published database (data 2b1e614d4f245d
 - `u291dfdc68f12x45yfhg` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
 - `u4f815cc1a4b6xhjt8yf` item 10113 - name "Wanderer's Shoulders of Power", the database says "Wanderer's Shoulders"
 - `u4f815cc1a4b6xhjt8yf` item 10118 - name 'Ornate Breastplate of Agility', the database says 'Ornate Breastplate'
+- `u4f815cc1a4b6xhjt8yf` item 10119 - name 'Ornate Greaves of Power', the database says 'Ornate Greaves'
 - `u4f815cc1a4b6xhjt8yf` item 10147 - name 'Mighty Armsplints of Spirit', the database says 'Mighty Armsplints'
 - `u4f815cc1a4b6xhjt8yf` item 10154 - name 'Mercurial Girdle of the Owl', the database says 'Mercurial Girdle'
 - `u4f815cc1a4b6xhjt8yf` item 10168 - name 'Templar Crown of the Bear', the database says 'Templar Crown'

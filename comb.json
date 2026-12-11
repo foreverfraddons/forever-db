@@ -217,6 +217,13 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "10119",
+   "name 'Ornate Greaves of Power', the database says 'Ornate Greaves'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "10147",
    "name 'Mighty Armsplints of Spirit', the database says 'Mighty Armsplints'"
   ],
@@ -1360,8 +1367,8 @@
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 31,
-   "ok": 949,
+   "held": 32,
+   "ok": 966,
    "removed": 1
   },
   "u526e7d695fadxkzlo9t": {
