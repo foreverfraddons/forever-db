@@ -732,6 +732,13 @@
    "name \"Onyxia's Elite Guard\", the database says 'Stormwind Royal Guard'"
   ],
   [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "npc",
+   "1860",
+   "name \"Grak'kresh\", the database says 'Kraknuz'"
+  ],
+  [
    "removed",
    "u4f815cc1a4b6xhjt8yf",
    "obj",
@@ -6741,13 +6748,13 @@
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 41,
-   "ok": 1057,
+   "held": 42,
+   "ok": 1106,
    "removed": 1
   },
   "u526e7d695fadxkzlo9t": {
    "held": 17,
-   "ok": 781,
+   "ok": 787,
    "removed": 18
   },
   "u673856c8f840xup6euf": {
@@ -6782,7 +6789,7 @@
   },
   "udee98454002dxa6ptna": {
    "held": 26,
-   "ok": 707,
+   "ok": 708,
    "removed": 0
   }
  }

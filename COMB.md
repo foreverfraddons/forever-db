@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-11 20:51 UTC against the published database (data 62badc24d4282ae2). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-11 22:14 UTC against the published database (data 271d824307e67c3a). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 6679 |
-| held (waiting for 2 players) | 906 |
+| kept | 6735 |
+| held (waiting for 2 players) | 907 |
 | removed (junk / fake) | 54 |
 | recordings checked | 17 |
 
@@ -16,15 +16,15 @@ Checked 2026-12-11 20:51 UTC against the published database (data 62badc24d4282a
 | relay-fmh2tcimhii3 | 39 | 38 | 0 |  |
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 688 | 25 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 1057 | 41 | 1 |  |
-| u526e7d695fadxkzlo9t | 781 | 17 | 18 |  |
+| u4f815cc1a4b6xhjt8yf | 1106 | 42 | 1 |  |
+| u526e7d695fadxkzlo9t | 787 | 17 | 18 |  |
 | u673856c8f840xup6euf | 626 | 14 | 17 |  |
 | u6dc422ef42baxwfb8tw | 324 | 5 | 5 |  |
 | u6f984c61879dx6f4kza | 678 | 23 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
 | u9d49447a6009x6dbsmk | 684 | 708 | 1 |  |
 | ua33bbe570418xqmtcxw | 653 | 9 | 0 |  |
-| udee98454002dxa6ptna | 707 | 26 | 0 |  |
+| udee98454002dxa6ptna | 708 | 26 | 0 |  |
 
 ## Removed (54)
 
@@ -83,7 +83,7 @@ Checked 2026-12-11 20:51 UTC against the published database (data 62badc24d4282a
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009x6dbsmk` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (906)
+## Held (907)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -189,6 +189,7 @@ Checked 2026-12-11 20:51 UTC against the published database (data 62badc24d4282a
 - `u4f815cc1a4b6xhjt8yf` item 15439 - name 'Supreme Crown of the Bandit', the database says 'Supreme Crown'
 - `u4f815cc1a4b6xhjt8yf` item 15693 - name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'
 - `u4f815cc1a4b6xhjt8yf` npc 1756 - name "Onyxia's Elite Guard", the database says 'Stormwind Royal Guard'
+- `u4f815cc1a4b6xhjt8yf` npc 1860 - name "Grak'kresh", the database says 'Kraknuz'
 - `u526e7d695fadxkzlo9t` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
 - `u526e7d695fadxkzlo9t` ftime 12>5 - 144 s, the database says 60 s
 - `u526e7d695fadxkzlo9t` ftime 6>5 - 309 s, the database says 201 s
@@ -384,5 +385,4 @@ Checked 2026-12-11 20:51 UTC against the published database (data 62badc24d4282a
 - `u9d49447a6009x6dbsmk` item 2604 - name 'Roter Farbstoff', the database says 'Red Dye'
 - `u9d49447a6009x6dbsmk` item 2605 - name 'Grüner Farbstoff', the database says 'Green Dye'
 - `u9d49447a6009x6dbsmk` item 262890 - name 'Versiegelte Verfügung des Fachmanns', the database says "Sealed Artisan's Writ"
-- `u9d49447a6009x6dbsmk` item 265806 - name 'Flusskraut', the database says 'Riverweed'
-- ... and 606 more (comb.json has them all)
+- ... and 607 more (comb.json has them all)
