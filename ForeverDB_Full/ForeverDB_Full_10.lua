@@ -40456,6 +40456,7 @@ t[17766]={[11972]={"c",20,30},[18328]={"c",22,24},[18396]={"a",0,0},[19643]={"c"
 end)()
 D.dstat = D.dstat or {}
 ;(function() local t = D.dstat
+t[2981]={boss={[3337]={1,37.3}},bylv={[60]={cp=0,k=0,qc=0,qxp=0,runs=1,t=37.3,ta=107,vv=3937,xp=0}},clr=1,cp=0,dd=4,g=20,k=0,last="3337",lv=60,most=1,n="Hyjal Summit",qc=0,qxp=0,runs=1,t=37.3,ta=107,vv=3937,xp=0}
 t[3052]={boss={[3491]={1,44.3}},bylv={[60]={cp=0,k=0,qc=0,qxp=0,runs=1,t=44.3,ta=150.6,vv=57613,xp=0}},clr=1,cp=0,dd=11,g=10,k=0,last="3491",lv=60,most=1,n="The Barrow Deeps",qc=0,qxp=0,runs=1,t=44.3,ta=150.6,vv=57613,xp=0}
 end)()
 D.kxp = D.kxp or {}
