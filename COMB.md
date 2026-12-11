@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-11 03:46 UTC against the published database (data 7dd5062bf5b41d3d). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-11 05:47 UTC against the published database (data 334e9e8203214618). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 5425 |
-| held (waiting for 2 players) | 141 |
-| removed (junk / fake) | 36 |
+| kept | 5554 |
+| held (waiting for 2 players) | 143 |
+| removed (junk / fake) | 42 |
 | recordings checked | 13 |
 
 ## Senders
@@ -15,8 +15,8 @@ Checked 2026-12-11 03:46 UTC against the published database (data 7dd5062bf5b41d
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 551 | 23 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 823 | 30 | 0 |  |
-| u526e7d695fadxkzlo9t | 733 | 15 | 12 |  |
+| u4f815cc1a4b6xhjt8yf | 904 | 30 | 0 |  |
+| u526e7d695fadxkzlo9t | 781 | 17 | 18 |  |
 | u673856c8f840xup6euf | 566 | 9 | 9 |  |
 | u6dc422ef42baxwfb8tw | 287 | 5 | 3 |  |
 | u6f984c61879dx6f4kza | 664 | 23 | 0 |  |
@@ -24,11 +24,17 @@ Checked 2026-12-11 03:46 UTC against the published database (data 7dd5062bf5b41d
 | ua33bbe570418xqmtcxw | 652 | 10 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
 
-## Removed (36)
+## Removed (42)
 
+- `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c122 - impossible respawn {'lo': 62, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c126 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c127 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c14270 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c171 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c424 - impossible respawn {'lo': 27, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c440 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u526e7d695fadxkzlo9t` resp c449 - impossible respawn {'lo': 8, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c485 - impossible respawn {'lo': 110, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c504 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c545 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
@@ -63,7 +69,7 @@ Checked 2026-12-11 03:46 UTC against the published database (data 7dd5062bf5b41d
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (141)
+## Held (143)
 
 - `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
@@ -127,8 +133,10 @@ Checked 2026-12-11 03:46 UTC against the published database (data 7dd5062bf5b41d
 - `u526e7d695fadxkzlo9t` item 6552 - name "Bard's Tunic of Agility", the database says "Bard's Tunic"
 - `u526e7d695fadxkzlo9t` item 6564 - name 'Shimmering Cloak of the Owl', the database says 'Shimmering Cloak'
 - `u526e7d695fadxkzlo9t` item 6585 - name 'Scouting Cloak of Stamina', the database says 'Scouting Cloak'
+- `u526e7d695fadxkzlo9t` obj 106319 - name 'Belgrave', the database says 'Battered Chest'
 - `u526e7d695fadxkzlo9t` obj 2849 - name 'Aurora Lightblessed', the database says 'Battered Chest'
 - `u526e7d695fadxkzlo9t` qst 167 - title 'Oh Brother...', the database says 'Oh Brother. . .'
+- `u526e7d695fadxkzlo9t` resp c517 - 50 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fadxkzlo9t` resp c589 - 21 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fadxkzlo9t` walls * - 2 entries - walls only from your own accounts (fixes.json combtrust)
 - `u526e7d695fadxkzlo9t` zbord * - 5 entries - zbord only from your own accounts (fixes.json combtrust)
