@@ -1609,6 +1609,7 @@ t[84170]={o="Bringt Deliana in Ironforge einen Gürtel der Ehre und ein Paar Stu
 t[84171]={o="Bringt Mokvar in Orgrimmar einen Gürtel des Wildherzens und ein Paar Handschuhe des Wildherzens."}
 t[84172]={o="Bringt Mokvar in Orgrimmar einen Bestienjägergürtel und ein Paar Bestienjägerhandschuhe."}
 t[84173]={o="Bringt Mokvar in Orgrimmar einen Gürtel des Magisters und ein Paar Handschuhe des Magisters."}
+t[84174]={o="Bringt Mokvar in Orgrimmar einen Gürtel des Gläubigen und ein Paar Handschuhe des Gläubigen."}
 t[84175]={o="Bringt Mokvar in Orgrimmar einen Gürtel der Schattenkunst und ein Paar Handschuhe der Schattenkunst."}
 t[84176]={o="Bringt Mokvar in Orgrimmar eine Kordel der Elemente und ein Paar Stulpen der Elemente."}
 t[84177]={o="Bringt Mokvar in Orgrimmar einen Gürtel der Furcht und ein Paar Wickeltücher der Furcht."}
@@ -1617,15 +1618,22 @@ t[84179]={o="Kehrt mit einem Paar Stiefel des Wildherzens, einem Kilt des Wildhe
 t[8418]={d="Jetzt müssen wir die gereinigten Geißelsteine kombinieren und eine Waffe herstellen, die die Reihen der Untoten erschüttert. Das ist keine einfache Aufgabe, $n. Nur die Trolle des Versunkenen Tempels besitzen diese Art seltener Magie, die fähig ist, das Böse von etwas gegen sich selbst zu richten.$b$bIm Tempel sind die Trolle bekannt als Schlitzer, Mijan, Zolo, Hukku, Zul'lor und Loro. Verspürt keine Reue für ihre verderbten Seelen... sie sind nicht frei von Bösem.",o="Bringt die Voodoofedern zu Ashlam Valorfist."}
 t[84181]={o="Kehrt mit einem Paar Stiefel des Magisters, Gamaschen des Magisters und einem Mantel des Magisters zu Deliana in Ironforge zurück."}
 t[84182]={o="Kehrt mit einem Paar Stiefel des Lichts, Beinplatten des Lichts, und einer Schiftung des Lichts zu Deliana in Ironforge zurück."}
+t[84184]={o="Kehrt mit einem Paar Stiefel der Schattenkunst, einer Hose der Schattenkunst und einer Schiftung der Schattenkunst zu Deliana in Ironforge zurück."}
 t[84186]={o="Kehrt mit einem Paar Stiefel der Ehre, Beinplatten der Ehre und einer Schiftung der Ehre zu Deliana in Ironforge zurück."}
 t[84187]={o="Kehrt mit einem Paar Stiefel des Wildherzens, einem Kilt des Wildherzens und einer Schiftung des Wildherzens zu Mokvar in Orgrimmar zurück."}
+t[84188]={o="Kehrt mit einem Paar Bestienjägerstiefeln, einer Bestienjägerhose und einem Bestienjägermantel zu Mokvar in Orgrimmar zurück."}
+t[84189]={o="Kehrt mit einem Paar Stiefel des Magisters, Gamaschen des Magisters und einem Mantel des Magisters zu Mokvar in Orgrimmar zurück."}
 t[8419]={d="$n, ein Wichtel im Teufelswald namens Impsy hat nach Euch verlangt. Seine Bitte ist etwas merkwürdig, da er möchte, dass Ihr ihm ein Stück Teufelsstoff als Zeichen des guten Willens bringt. Bedenkt man die Macht, die Ihr bereits als Hexenmeister besitzt, kann ich nur vermuten, dass Ihr wisst, dass die Satyrn des Teufelswalds diesen Teufelsstoff bei sich tragen.$b$bIhr findet Impsy nördlich der Blutgiftfälle, von denen ich hörte, dass sie um diese Jahreszeit recht schön sein sollen.",o="Bringt ein Stück Teufelsstoff zu Impsy im Teufelswald."}
+t[84192]={o="Kehrt mit einem Paar Stiefel der Elemente, einem Kilt der Elemente und Schulterstücken der Elemente zu Mokvar in Orgrimmar zurück."}
 t[84194]={o="Kehrt mit einem Paar Stiefel der Ehre, Beinplatten der Ehre und einer Schiftung der Ehre zu Mokvar in Orgrimmar zurück."}
+t[84197]={o="Gebt Deliana Eure Krone des Magisters und Eure Roben des Magisters."}
 t[84198]={o="Gebt Deliana Euren Helm des Lichts und Eure Brustplatte des Lichts."}
 t[842]={d="Bringt diesen unterzeichneten Anwerbungsbrief nach Crossroads.$B$BSergra Darkthorn, verflucht sei sie, hat dort das Kommando. Sie ist eine grässliche Schamanin, die Euch erst schwindelig redet, bevor Sie Euch etwas Nützliches tun lässt. Thrall ist davon überzeugt, dass sie etwas ganz Besonderes ist, aber ich bin mir da nicht so sicher.$B$BMacht Euch selbst ein Bild davon, Jungspund ...",o="Folgt der Straße von Kargals fernem Farwatch-Außenposten nach Westen. Wendet Euch bei der Einmündung nach links und folgt dann der Straße in südliche Richtung. Sucht Sergra Darkthorn an der Kreuzung zweier Straßen in Crossroads auf."}
 t[8420]={d="Vielleicht klingt es ja etwas komisch bei einem Wichtel, aber ich würde gerne meinen eigenen Begleiter haben. Das hätte ich wirklich gerne. Es ist nicht gerecht, dass Niby mich hat und ich niemanden!$b$bEs braucht ja gar nicht lebendig zu sein. Ich bräuchte etwas, um mit der Anfertigung beginnen zu können, zum Beispiel etwas Teufelsstoff. Die Satyrn hier im Teufelswald haben manchmal Teufelsstoff, Ihr müsstet also nur genug von ihnen töten, um welchen zu finden. Das hört sich doch gut an, oder?",o="Bringt ein Stück Teufelsstoff zu Impsy im Teufelswald."}
 t[84203]={o="Gebt Mokvar Eure Gugel des Wildherzens und Eure Weste des Wildherzens."}
+t[84208]={o="Gebt Mokvar Eure Helmkappe der Elemente und Eure Weste der Elemente."}
 t[8421]={d="Jetzt, da ich meinen Teufelsstoff habe, kann ich wirklich mit der Anfertigung *meines* Begleiters beginnen.$b$bIch werde etwas für die Augen brauchen. Vielleicht könnt Ihr mir etwas faules Holz vom Stamm der Eisenstämme besorgen, damit ich daraus ein Paar wunderschöne Augen schnitzen kann. Ihr findet sie im Norden, im Eisenwald.$b$bIch brauche auch etwas Blutgiftessenz, um meinem Begleiter diesen neuen dämonischen Duft zu verleihen. Die besudelten Schlamme haben diese Essenz und Ihr könnt sie gleich hier in der Nähe von Niby und mir finden.",o="Bringt 10 Stück faules Holz und 4 Blutgiftessenzen zu Impsy im Teufelswald."}
+t[84210]={o="Gebt Mokvar Euren Helm der Ehre und Eure Brustplatte der Ehre."}
 t[84211]={o="Beschafft den Rest der Materialien und kehrt zu Nami in Everlook zurück."}
 t[84212]={o="Kehrt mit dem Buch, das Jürgens haben wollte, in das A.L.T.-Labor zurück."}
 t[84213]={o="Verwendet das Fernkommunikationsgerät, um das Signal an Jürgens in Tirisfal oder nach Westfall zu senden. Helft ihm anschließend dabei, die Leistungsfähigkeit seines Elektrotransmitters zu demonstrieren."}
@@ -2104,9 +2112,9 @@ t[899]={d="Vielleicht kennt Ihr diesen Schmerz der Ungewissheit, $C, vielleicht 
 t[8990]={d="Wir erfuhren später, während wir alle unser Bestes taten, um zu überleben, dass Isalien, eine Nachtelfenpriesterin, die unserer Gruppe angehörte, in die Heimatstadt der Urahnen der Nachtelfen zurückgekehrt war - jetzt als Düsterbruch bekannt. Demzufolge, was uns berichtet wurde, zog es sie sowohl aus persönlichen Gründen dorthin zurück, als auch weil sie die Geheimnisse ihres Stücks des Amuletts ergründen wollte.$B$BAllerdings gelang es ihr nicht, dieses Wissen zu erlangen. Wie uns zugetragen wurde, wurde sie am Schrein von Eldretharr von Alzzin dem Wildformer und seinen Schergen in einen Hinterhalt gelockt.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Isalien zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[8991]={d="Die Geschwister, Jarien und Sothos, beschlossen, sich dem Scharlachroten Kreuzzug anzuschließen, nachdem sich unser Söldnerbund aufgelöst hatte. Das rechte Stück von Valthalaks Amulett nahmen sie mit sich. Ich war froh, sie los zu sein, aber jetzt brauchen wir dieses Stück zurück.$B$BUnseren Informationen zufolge, wurden sie vom Obersten Kreuzfahrer Dathrohan höchstpersönlich hingerichtet, da sie die Initiationsriten in seiner Kammer in der Scharlachroten Bastion nicht bestanden hatten. $B$BWie dem auch sei, wir... und damit meine ich Ihr, müssen dieses Stück des Amuletts zurückbekommen.",o="Benutzt das Räuchergefäß der Beschwörung, um die Geister von Jarien und Sothos zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[8992]={d="Jetzt, wo wir alles beisammen haben, was wir benötigen, wird es Zeit, uns darüber zu unterhalten, wen Ihr als Nächstes beschwören werdet.$B$BKormok war für einen Oger ganz okay, bis er sich der Nekromantie zuwandte. Von da ab wurde es für jeden im Bund ganz schön gruselig. Es überraschte also niemanden, dass er mit seinem Stück des Amuletts in sein neues Zuhause verschwand, Scholomance.$B$BAber selbst dort, oder vielleicht gerade dort, war er nicht vor den spektralen Assassinen sicher. Sie erschlugen ihn vor den Augen seines Meisters, Ras Frostraunen.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Kormok zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
-t[8994]={d="Wir sind nun beinah bereit, $C. Ich brauche nur noch einige weitere Komponenten, um das Räuchergefäß darauf abzustimmen, Lord Valthalak herbeizurufen.$B$BFür den Anfang würde ich Euch darum bitten, Euch in die Schwarzfelsspitze zu begeben und die dort heimischen Orcs zu töten. Ihre Armschienen enthalten Metallspuren, die ich benötigen werde. Da diese Armschienen nur Spuren des Metalls enthalten, werde ich eine Menge von ihnen benötigen. Um den Abstimmungsprozess abzuschließen, brauche ich weiterhin noch ein Fläschchen der obersten Macht.$B$BViel Glück, $n!",o="Bringt Bodley im Blackrock 40 Blackrockarmschienen und ein Fläschchen mit oberster Macht."}
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["qtext"]
+t[8994]={d="Wir sind nun beinah bereit, $C. Ich brauche nur noch einige weitere Komponenten, um das Räuchergefäß darauf abzustimmen, Lord Valthalak herbeizurufen.$B$BFür den Anfang würde ich Euch darum bitten, Euch in die Schwarzfelsspitze zu begeben und die dort heimischen Orcs zu töten. Ihre Armschienen enthalten Metallspuren, die ich benötigen werde. Da diese Armschienen nur Spuren des Metalls enthalten, werde ich eine Menge von ihnen benötigen. Um den Abstimmungsprozess abzuschließen, brauche ich weiterhin noch ein Fläschchen der obersten Macht.$B$BViel Glück, $n!",o="Bringt Bodley im Blackrock 40 Blackrockarmschienen und ein Fläschchen mit oberster Macht."}
 t[8995]={d="Die nötigen Vorbereitungen sind nun getroffen, $n.$B$BZu seinen Lebzeiten bewohnte Lord Valthalak die Kammer, in der sich nun die Bestie aufhält. Geht dorthin und benutzt dann das Räuchergefäß der Beschwörung, um Lord Valthalak herbeizurufen. Es wird ihn wiederbeleben, also werdet Ihr ihn erneut töten müssen. Es wäre sinnvoll, zuerst die Bestie zu erledigen. Bringt außerdem genug Kameraden mit, um Euch durch den oberen Teil der Schwarzfelsspitze zu kämpfen.$B$BBenutzt, sobald Ihr ihn ausgeschaltet habt, das Amulett bei seiner Leiche. Nachdem seine Seele wieder vollständig ist, wird er es vermutlich zurückverlangen.$B$BViel Glück!",o="Benutzt das Räuchergefäß der Beschwörung, um Lord Valthalak zu beschwören. Macht ihn unschädlich und benutzt dann Lord Valthalaks Amulett bei seiner Leiche. Danach werdet Ihr dem Geist von Lord Valthalak sein Amulett zurückgeben müssen."}
 t[8996]={d="Ich werde Euch Eure Unverschämtheit dieses eine Mal vergeben, $C, da Ihr heute eine noble Tat vollbracht habt. Ihr habt mich wieder mit dem Rest meiner gestohlenen Seele vereint. Obgleich Eurer offensichtlich schwachen Natur, $R, habt Ihr den Mut bewiesen, über den jene, die es wagten mich zu bestehlen, nicht verfügten und vermutlich niemals werden.$B$BKehret schnell zu ihnen zurück, bevor ich es mir anders überlege und Euch dort niederstrecke, wo Ihr steht. Kehret zurück und richtet ihnen aus, dass sie vor mir sicher sind... Momentan zumindest.",o="Bringt das Räuchergefäß der Beschwörung zurück zu Bodley im Blackrock."}
 t[8997]={d="Ich denke, nun wird es Zeit Lebewohl zu sagen, mein Freund. Ich werde immer hier sein, falls Ihr von Zeit zu Zeit mal mit mir reden wollt. Vielleicht ja, während Ihr auf Eure Kameraden wartet um der Schwarzfelsspitze einen Besuch abzustatten.$B$BGeht, bevor ich noch anfange zu heulen. Geht zu Deliana in Eisenschmiede zurück und erzählt ihr, was vorgefallen ist.",o="Sprecht mit Deliana am Hohen Sitz von Ironforge."}
@@ -3535,11 +3543,13 @@ t[97404]={o="Tötet die alten Splitterzahnmatriarchen Kuroma und Kamuro und kehr
 t[97405]={o="Knaz Blunderflame möchte, dass Ihr 3 Zauberkundige der Mosh'Ogg, 3 Kriegstreiber der Mosh'Ogg, 3 Zermalmer der Mosh'Ogg Maulers und 3 Schamanen der Mosh'Ogg auf dem Ogerberg der Mosh'Ogg tötet."}
 t[97411]={o="Sammelt 15 Giftproben aus Silithus und bringt sie zusammen mit 20 Gold und einem Paar Armschienen des Lichts zu Mokvar in Orgrimmar."}
 t[97412]={o="Bringt Mokvar in Orgrimmar einen Gürtel des Lichts und ein Paar Stulpen des Lichts."}
+t[97413]={o="Kehrt mit einem Paar Stiefel des Lichts, ein Paar Beinplatten des Lichts und einer Schiftung des Lichts zu Mokvar in Orgrimmar zurück."}
 t[97420]={o="Besorgt 4 Fässer mit Rohöl aus den Operationen der Venture Co. am Nazferitisee und kehrt dann zu Knaz Blunderflame im Schlingendorntal zurück."}
 t[97446]={o="Inspiziert die reitbaren Kodos, um Euer erstes Reittier zu wählen."}
 t[97447]={o="Sammelt 15 Blutproben aus Winterquell und bringt sie zusammen mit 20 Gold und einem Paar Bindungen der Elemente zu Deliana in Ironforge."}
 t[97448]={o="Bringt Deliana in Ironforge eine Kordel der Elemente und ein Paar Stulpen der Elemente."}
 t[97449]={o="Kehrt mit einem Paar Stiefel der Elemente, einem Kilt der Elemente und einem Paar Schulterstücke der Elemente zu Deliana in Ironforge zurück."}
+t[97450]={o="Gebt Deliana Eure Helmkappe der Elemente und Eure Weste der Elemente."}
 t[97453]={o="Tötet 6 fleischfressendes Unkraut südlich von Grom'gol und informiert dann Gemmils Mutter."}
 t[97485]={o="Kauft ein Kräuterbündel von Nida der Kräuterkundigen, ein Bündel Zedernzweige von Nata, der Verkäuferin für Verzauberkunstbedarf, und Sehnenfaden von Mahu, dem Verkäufer für Lederverarbeitungsbedarf, sowie Feuerstein und Zunder von Naal, dem Verkäufer für Kochbedarf. Fügt die Gegenstände zusammen und streut das Räucherwerk von der Anhöhe der Jäger."}
 t[97490]={o="Sucht in den südlichen Hügeln von Winterspring nach dem Riesen namens Hagelschuft und besorgt das Frostmoos, das auf ihm wächst."}
@@ -3815,11 +3825,13 @@ t[99205]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Jartsam."}
 t[99206]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Randal Hunter."}
 t[99207]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Binjy Featherwhistle."}
 t[99208]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Velma Warnam."}
+t[99209]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Ultham Ironhorn."}
 t[99211]={o="Inspiziert die gepanzerten untoten Schlachtrösser, um Euer episches Reittier zu wählen."}
 t[99213]={o="Inspiziert die gepanzerten Reitpferde, um Euer episches Reittier zu wählen."}
 t[99214]={o="Inspiziert die gepanzerten reitbaren Säbler, um Euer episches Reittier zu wählen."}
 t[99215]={o="Inspiziert die gepanzerten reitbaren Wölfe, um Euer episches Reittier zu wählen."}
 t[99216]={o="Inspiziert die gepanzerten reitbaren Schreiter, um Euer episches Reittier zu wählen."}
+t[99217]={o="Inspiziert die gepanzerten reitbaren Kodos, um Euer episches Reittier zu wählen."}
 t[99218]={o="Inspiziert die gepanzerten reitbaren Raptoren, um Euer episches Reittier zu wählen."}
 t[99233]={o="Sprecht mit Griniblix dem Beobachter oberhalb der Schlägergrube in Düsterbruch."}
 t[99257]={o="Tötet einen verfallenen Pylonenbeschützer, um sein erschöpftes Kristallherz zu erhalten, und bringt es zu Historiker Biraxas im Tempel von Shen'dralas."}
@@ -7325,7 +7337,7 @@ t[8384]="Inbesitznahme des Arathibeckens"
 t[8385]="Gemeinsames Bestreben"
 t[8386]="Kampf um die Warsongschlucht"
 t[8387]="Die Invasoren des Alteractals"
-t[8388]="Konflikt auf den Darkspear-Inseln"
+t[8388]="Große Ehre"
 t[8389]="Schlacht der Warsongschlucht"
 t[839]="<UNUSED>"
 t[8390]="Eroberung des Arathibeckens"
@@ -7391,6 +7403,7 @@ t[84170]="Die angemessene Entlohnung"
 t[84171]="Die angemessene Entlohnung"
 t[84172]="Die angemessene Entlohnung"
 t[84173]="Die angemessene Entlohnung"
+t[84174]="Die angemessene Entlohnung"
 t[84175]="Die angemessene Entlohnung"
 t[84176]="Die angemessene Entlohnung"
 t[84177]="Die angemessene Entlohnung"
@@ -7399,15 +7412,22 @@ t[84179]="Anthions Abschiedsworte"
 t[8418]="Erschaffung des Steins der Macht"
 t[84181]="Anthions Abschiedsworte"
 t[84182]="Anthions Abschiedsworte"
+t[84184]="Anthions Abschiedsworte"
 t[84186]="Anthions Abschiedsworte"
 t[84187]="Anthions Abschiedsworte"
+t[84188]="Anthions Abschiedsworte"
+t[84189]="Anthions Abschiedsworte"
 t[8419]="Die Bitte eines Wichtels"
+t[84192]="Anthions Abschiedsworte"
 t[84194]="Anthions Abschiedsworte"
+t[84197]="Das Beste gibt's zum Schluss"
 t[84198]="Das Beste gibt's zum Schluss"
 t[842]="Crossroads-Wehrpflicht"
 t[8420]="Heiß und brennend"
 t[84203]="Das Beste gibt's zum Schluss"
+t[84208]="Das Beste gibt's zum Schluss"
 t[8421]="Das richtige Zeug"
+t[84210]="Das Beste gibt's zum Schluss"
 t[84211]="Plündererhöhle"
 t[84212]="Rückbuchung"
 t[84213]="Fortgerissen"
@@ -8658,6 +8678,7 @@ t[93551]="Lob"
 t[93552]="Windsteine anzapfen"
 t[93567]="Das Ende aller Wege"
 t[93568]="Teilweise verdautes Halsband"
+t[93572]="Den Draenei dienen"
 t[93574]="Leichenfresserpanzer"
 t[93584]="Das Ende eines Kults"
 t[93585]="Mein Licht"
@@ -9568,11 +9589,13 @@ t[97404]="Das Los der Matriarchinnen"
 t[97405]="Lärmbeschwerden"
 t[97411]="Ein aufrichtiges Angebot"
 t[97412]="Die angemessene Entlohnung"
+t[97413]="Anthions Abschiedsworte"
 t[97420]="Verringerung, Verwertung, Versöhnung"
 t[97446]="Euer erster Reitkodo"
 t[97447]="Ein aufrichtiges Angebot"
 t[97448]="Die angemessene Entlohnung"
 t[97449]="Anthions Abschiedsworte"
+t[97450]="Das Beste gibt's zum Schluss"
 t[97453]="Schönheitsschnitt"
 t[97485]="Traditionen von Thunder Bluff"
 t[97490]="Hitzeschutz von Hagelschuft"
@@ -9827,6 +9850,8 @@ t[99079]="Langläuferin Malah"
 t[99080]="Vertreibt sie"
 t[99081]="Schwieriges Unterfangen"
 t[99082]="Der Oberhäuptling"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[991]="Raenes Säuberung"
 t[99101]="Unser uralter Feind"
 t[99108]="Sparringskampf"
@@ -9838,8 +9863,6 @@ t[99130]="Ein verlockendes Angebot"
 t[99131]="Ein Köder für Erfolg"
 t[99134]="Disziplin"
 t[99141]="Geduld"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[99142]="Grabkraut"
 t[99143]="Glitschiger Glitzerkram"
 t[99144]="Auf der Suche nach Sicherheit"
@@ -9871,11 +9894,13 @@ t[99205]="Schnell wie der Wind"
 t[99206]="Schnell wie der Wind"
 t[99207]="Schnell wie der Wind"
 t[99208]="Schnell wie der Wind"
+t[99209]="Schnell wie der Wind"
 t[99211]="Eine epische Fortbewegungsmethode"
 t[99213]="Eine epische Fortbewegungsmethode"
 t[99214]="Eine epische Fortbewegungsmethode"
 t[99215]="Eine epische Fortbewegungsmethode"
 t[99216]="Eine epische Fortbewegungsmethode"
+t[99217]="Eine epische Fortbewegungsmethode"
 t[99218]="Eine epische Fortbewegungsmethode"
 t[99233]="Prügelei in Düsterbruch"
 t[99257]="Ein Herz aus Kristall"
