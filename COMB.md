@@ -1,30 +1,32 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-11 16:39 UTC against the published database (data e507f73025c2b7c4). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-11 18:07 UTC against the published database (data 5f10389094bffa10). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 5819 |
-| held (waiting for 2 players) | 158 |
-| removed (junk / fake) | 48 |
-| recordings checked | 13 |
+| kept | 6513 |
+| held (waiting for 2 players) | 861 |
+| removed (junk / fake) | 50 |
+| recordings checked | 16 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
+| relay-fmh2tcimhii3 | 38 | 39 | 0 |  |
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
-| u291dfdc68f12x45yfhg | 684 | 26 | 0 |  |
+| u291dfdc68f12x45yfhg | 685 | 25 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 1001 | 39 | 1 |  |
 | u526e7d695fadxkzlo9t | 781 | 17 | 18 |  |
 | u673856c8f840xup6euf | 576 | 12 | 14 |  |
-| u6dc422ef42baxwfb8tw | 298 | 5 | 3 |  |
+| u6dc422ef42baxwfb8tw | 323 | 5 | 4 |  |
 | u6f984c61879dx6f4kza | 678 | 23 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
+| u9d49447a6009x6dbsmk | 630 | 665 | 1 |  |
 | ua33bbe570418xqmtcxw | 652 | 10 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
 
-## Removed (48)
+## Removed (50)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -62,6 +64,7 @@ Checked 2026-12-11 16:39 UTC against the published database (data e507f73025c2b7
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
+- `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u93a104862ccexlvurli` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
@@ -74,9 +77,49 @@ Checked 2026-12-11 16:39 UTC against the published database (data e507f73025c2b7
 - `u93a104862ccexlvurli` resp c9464 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
+- `u9d49447a6009x6dbsmk` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (158)
+## Held (861)
 
+- `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
+- `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
+- `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
+- `relay-fmh2tcimhii3` item 14918 - name 'Jadegürtel des heiligen Zorns', the database says 'Jade Belt'
+- `relay-fmh2tcimhii3` item 14945 - name 'Kriegshetzerbeinschützer des Gorillas', the database says "Warbringer's Legguards"
+- `relay-fmh2tcimhii3` item 14953 - name 'Blutgeschmiedete Beinplatten der Bestie', the database says 'Bloodforged Legplates'
+- `relay-fmh2tcimhii3` item 1707 - name 'Brie aus Stormwind', the database says 'Stormwind Brie'
+- `relay-fmh2tcimhii3` item 17750 - name 'Chloromesh-Gurt', the database says 'Chloromesh Girdle'
+- `relay-fmh2tcimhii3` item 2070 - name 'Darnassischer Blauschimmelkäse', the database says 'Darnassian Bleu'
+- `relay-fmh2tcimhii3` item 20767 - name 'Schaumbedeckter Beutel', the database says 'Scum Covered Bag'
+- `relay-fmh2tcimhii3` item 2453 - name 'Beulengras', the database says 'Bruiseweed'
+- `relay-fmh2tcimhii3` item 248709 - name 'Abgefangene Kiste: Barren des Experten', the database says 'Waylaid Crate: Expert Ingots'
+- `relay-fmh2tcimhii3` item 2530 - name 'Franziska', the database says 'Francisca'
+- `relay-fmh2tcimhii3` item 2531 - name 'Großaxt', the database says 'Great Axe'
+- `relay-fmh2tcimhii3` item 255657 - name 'Pylonsplitter', the database says 'Pylon Shard'
+- `relay-fmh2tcimhii3` item 272941 - name 'Dicke Holzscheite', the database says 'Thick Logs'
+- `relay-fmh2tcimhii3` item 3669 - name 'Gelatineartige Schmiere', the database says 'Gelatinous Goo'
+- `relay-fmh2tcimhii3` item 3821 - name 'Golddorn', the database says 'Goldthorn'
+- `relay-fmh2tcimhii3` item 3927 - name 'Feiner alter Cheddar', the database says 'Fine Aged Cheddar'
+- `relay-fmh2tcimhii3` item 422 - name 'Zwergenmild', the database says 'Dwarven Mild'
+- `relay-fmh2tcimhii3` item 4607 - name 'Köstlicher Höhlenschimmel', the database says 'Delicious Cave Mold'
+- `relay-fmh2tcimhii3` item 6368 - name 'Rezept: Regenbogenflossenthunfisch', the database says 'Recipe: Rainbow Fin Albacore'
+- `relay-fmh2tcimhii3` npc 11561 - name 'Untoter Verheerer', the database says 'Undead Ravager'
+- `relay-fmh2tcimhii3` npc 11578 - name 'Wirbelschredder', the database says 'Whirlwind Shredder'
+- `relay-fmh2tcimhii3` npc 11685 - name 'Priester der Maraudine', the database says 'Maraudine Priest'
+- `relay-fmh2tcimhii3` npc 14404 - name 'Sucher Thompson', the database says 'Seeker Thompson'
+- `relay-fmh2tcimhii3` npc 1779 - name 'Moonrage-Nimmersatt', the database says 'Moonrage Glutton'
+- `relay-fmh2tcimhii3` npc 251343 - name "Bürgerin der Shen'dralar", the database says "Shen'dralar Citizen"
+- `relay-fmh2tcimhii3` npc 253274 - name 'Nekrokhan der Magram', the database says 'Magram Necrokhan'
+- `relay-fmh2tcimhii3` npc 253431 - name 'Gefangener der Gelkis', the database says 'Gelkis Captive'
+- `relay-fmh2tcimhii3` npc 254566 - name 'Ungehobelte Rose', the database says 'Rowdy Rose'
+- `relay-fmh2tcimhii3` npc 255238 - name 'Kundschafter der Magram', the database says 'Magram Outrunner'
+- `relay-fmh2tcimhii3` npc 263681 - name 'Bär', the database says 'Bear'
+- `relay-fmh2tcimhii3` npc 264149 - name 'Instabiler Manariss', the database says 'Unstable Mana Rift'
+- `relay-fmh2tcimhii3` obj 607123 - name 'Pylonsplitter', the database says 'Pylon Shard'
+- `relay-fmh2tcimhii3` qst 7044 - title 'Legenden von Maraudon', the database says 'Legends of Maraudon'
+- `relay-fmh2tcimhii3` qst 79096 - title 'Ataeric: Arkane Merkwürdigkeiten', the database says 'Ataeric: On Arcane Curiosities'
+- `relay-fmh2tcimhii3` qst 96010 - title 'Die Fragmente der Pylonen', the database says 'Fragments of the Pylons'
+- `relay-fmh2tcimhii3` qst 96018 - title 'Energie für die Pylonen', the database says 'Powering the Pylons'
 - `u291dfdc68f12x45yfhg` item 10099 - name "Councillor's Gloves of the Eagle", the database says "Councillor's Gloves"
 - `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
 - `u291dfdc68f12x45yfhg` item 10135 - name "High Councillor's Tunic of the Eagle", the database says "High Councillor's Tunic"
@@ -101,7 +144,6 @@ Checked 2026-12-11 16:39 UTC against the published database (data e507f73025c2b7
 - `u291dfdc68f12x45yfhg` item 15276 - name 'Magus Long Staff of the Sorcerer', the database says 'Magus Long Staff'
 - `u291dfdc68f12x45yfhg` item 15288 - name 'Blasthorn Bow of the Wolf', the database says 'Blasthorn Bow'
 - `u291dfdc68f12x45yfhg` item 22225 - name 'Dragonskin Cowl of Nature Resistance', the database says 'Dragonskin Cowl'
-- `u291dfdc68f12x45yfhg` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
 - `u291dfdc68f12x45yfhg` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
 - `u4f815cc1a4b6xhjt8yf` item 10065 - name 'Duskwoven Robe of the Channeler', the database says 'Duskwoven Robe'
 - `u4f815cc1a4b6xhjt8yf` item 10099 - name "Councillor's Gloves of the Sorcerer", the database says "Councillor's Gloves"
@@ -199,39 +241,144 @@ Checked 2026-12-11 16:39 UTC against the published database (data e507f73025c2b7
 - `u6f984c61879dx6f4kza` npc 416 - name 'Piploz', the database says 'Pagmat'
 - `u6f984c61879dx6f4kza` npc 8479 - name 'Velarok Windblade', the database says 'Kalaran Windblade'
 - `u6f984c61879dx6f4kza` npc 9937 - name 'Corrupted Saber', the database says 'Common Kitten'
-- `ua33bbe570418xqmtcxw` item 4570 - name 'Birchwood Maul of Spirit', the database says 'Birchwood Maul'
-- `ua33bbe570418xqmtcxw` item 6558 - name "Bard's Belt of the Owl", the database says "Bard's Belt"
-- `ua33bbe570418xqmtcxw` item 9747 - name 'Simple Britches of Fire Protection', the database says 'Simple Britches'
-- `ua33bbe570418xqmtcxw` item 9756 - name 'Nomad Trousers of Arcane Protection', the database says 'Nomad Trousers'
-- `ua33bbe570418xqmtcxw` item 9763 - name 'Cadet Leggings of the Falcon', the database says 'Cadet Leggings'
-- `ua33bbe570418xqmtcxw` npc 13016 - name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'
-- `ua33bbe570418xqmtcxw` npc 1863 - name 'Carrva', the database says 'Bronriel'
-- `ua33bbe570418xqmtcxw` npc 270418 - name 'Sentinel Owl', the database says 'Credit'
-- `ua33bbe570418xqmtcxw` npc 3571 - name 'Dolanaar Sentinel', the database says 'Teldrassil Sentinel'
-- `ua33bbe570418xqmtcxw` npc 416 - name 'Volrot', the database says 'Pagmat'
-- `udee98454002dxa6ptna` item 10082 - name "Lord's Boots of the Bandit", the database says "Lord's Boots"
-- `udee98454002dxa6ptna` item 10105 - name "Wanderer's Armor of the Elder", the database says "Wanderer's Armor"
-- `udee98454002dxa6ptna` item 10136 - name "High Councillor's Bracers of Spirit", the database says "High Councillor's Bracers"
-- `udee98454002dxa6ptna` item 10211 - name 'Elegant Boots of Fire Protection', the database says 'Elegant Boots'
-- `udee98454002dxa6ptna` item 10213 - name 'Elegant Bracers of the Owl', the database says 'Elegant Bracers'
-- `udee98454002dxa6ptna` item 10219 - name 'Elegant Circlet of the Sorcerer', the database says 'Elegant Circlet'
-- `udee98454002dxa6ptna` item 10236 - name 'Engraved Leggings of Stamina', the database says 'Engraved Leggings'
-- `udee98454002dxa6ptna` item 10250 - name "Master's Hat of the Whale", the database says "Master's Hat"
-- `udee98454002dxa6ptna` item 10270 - name 'Masterwork Boots of Stamina', the database says 'Masterwork Boots'
-- `udee98454002dxa6ptna` item 10275 - name 'Emerald Breastplate of the Champion', the database says 'Emerald Breastplate'
-- `udee98454002dxa6ptna` item 10276 - name 'Emerald Sabatons of Intellect', the database says 'Emerald Sabatons'
-- `udee98454002dxa6ptna` item 10278 - name 'Emerald Girdle of the Bear', the database says 'Emerald Girdle'
-- `udee98454002dxa6ptna` item 10366 - name 'Demon Guard of the Whale', the database says 'Demon Guard'
-- `udee98454002dxa6ptna` item 10376 - name "Commander's Boots of the Beast", the database says "Commander's Boots"
-- `udee98454002dxa6ptna` item 10377 - name "Commander's Vambraces of the Monkey", the database says "Commander's Vambraces"
-- `udee98454002dxa6ptna` item 10385 - name 'Hyperion Greaves of Healing', the database says 'Hyperion Greaves'
-- `udee98454002dxa6ptna` item 11766 - name 'Flameweave Cuffs of Spirit', the database says 'Flameweave Cuffs'
-- `udee98454002dxa6ptna` item 12926 - name 'Flaming Band of the Whale', the database says 'Flaming Band'
-- `udee98454002dxa6ptna` item 12960 - name 'Tribal War Feathers of Shadow Resistance', the database says 'Tribal War Feathers'
-- `udee98454002dxa6ptna` item 15219 - name 'Dimensional Blade of Strength', the database says 'Dimensional Blade'
-- `udee98454002dxa6ptna` item 15229 - name 'Blesswind Hammer of the Bandit', the database says 'Blesswind Hammer'
-- `udee98454002dxa6ptna` item 15238 - name "Warlord's Axe of Nature Protection", the database says "Warlord's Axe"
-- `udee98454002dxa6ptna` item 15273 - name 'Death Striker of Spirit', the database says 'Death Striker'
-- `udee98454002dxa6ptna` item 15324 - name 'Burnside Rifle of the Champion', the database says 'Burnside Rifle'
-- `udee98454002dxa6ptna` item 15325 - name 'Sharpshooter Harquebus of the Beast', the database says 'Sharpshooter Harquebus'
-- `udee98454002dxa6ptna` item 22225 - name 'Dragonskin Cowl of Shadow Resistance', the database says 'Dragonskin Cowl'
+- `u9d49447a6009x6dbsmk` item 10091 - name 'Gotische Plattengamaschen der Bestie', the database says 'Gothic Plate Leggings'
+- `u9d49447a6009x6dbsmk` item 10285 - name 'Schattenseide', the database says 'Shadow Silk'
+- `u9d49447a6009x6dbsmk` item 10290 - name 'Rosa Farbstoff', the database says 'Pink Dye'
+- `u9d49447a6009x6dbsmk` item 10620 - name 'Thoriumerz', the database says 'Thorium Ore'
+- `u9d49447a6009x6dbsmk` item 1074 - name 'Harte Spinnenbeinspitze', the database says 'Hard Spider Leg Tip'
+- `u9d49447a6009x6dbsmk` item 10858 - name 'Pläne: Robuster Eisenschlägel', the database says 'Plans: Solid Iron Maul'
+- `u9d49447a6009x6dbsmk` item 11118 - name 'Archaedischer Stein des Schattenschutzes', the database says 'Archaedic Stone'
+- `u9d49447a6009x6dbsmk` item 11284 - name 'Genaue Patronen', the database says 'Accurate Slugs'
+- `u9d49447a6009x6dbsmk` item 11416 - name 'Zierlicher Brustkorb', the database says 'Delicate Ribcage'
+- `u9d49447a6009x6dbsmk` item 11417 - name 'Gefiederter Flügel', the database says 'Feathery Wing'
+- `u9d49447a6009x6dbsmk` item 11418 - name 'Hohler Flügelknochen', the database says 'Hollow Wing Bone'
+- `u9d49447a6009x6dbsmk` item 11502 - name 'Schultern der Gelehrsamkeit', the database says 'Loreskin Shoulders'
+- `u9d49447a6009x6dbsmk` item 117 - name 'Zähes Stockfleisch', the database says 'Tough Jerky'
+- `u9d49447a6009x6dbsmk` item 1179 - name 'Eiskalte Milch', the database says 'Ice Cold Milk'
+- `u9d49447a6009x6dbsmk` item 12037 - name 'Eigenartiges Fleisch', the database says 'Mystery Meat'
+- `u9d49447a6009x6dbsmk` item 1205 - name 'Melonensaft', the database says 'Melon Juice'
+- `u9d49447a6009x6dbsmk` item 12203 - name 'Rotes Wolfsfleisch', the database says 'Red Wolf Meat'
+- `u9d49447a6009x6dbsmk` item 12205 - name 'Weißes Spinnenfleisch', the database says 'White Spider Meat'
+- `u9d49447a6009x6dbsmk` item 12207 - name 'Riesenei', the database says 'Giant Egg'
+- `u9d49447a6009x6dbsmk` item 12208 - name 'Zartes Wolfsfleisch', the database says 'Tender Wolf Meat'
+- `u9d49447a6009x6dbsmk` item 12365 - name 'Verdichteter Stein', the database says 'Dense Stone'
+- `u9d49447a6009x6dbsmk` item 12697 - name 'Pläne: Strahlende Stiefel', the database says 'Plans: Radiant Boots'
+- `u9d49447a6009x6dbsmk` item 13443 - name 'Überragender Manatrank', the database says 'Superior Mana Potion'
+- `u9d49447a6009x6dbsmk` item 14114 - name 'Ureinwohnerfußlappen des arkanen Zorns', the database says 'Aboriginal Footwraps'
+- `u9d49447a6009x6dbsmk` item 14263 - name 'Blutgewebte Maske des Zauberers', the database says 'Bloodwoven Mask'
+- `u9d49447a6009x6dbsmk` item 14341 - name 'Runenfaden', the database says 'Rune Thread'
+- `u9d49447a6009x6dbsmk` item 1464 - name 'Bussardkralle', the database says 'Buzzard Talon'
+- `u9d49447a6009x6dbsmk` item 14727 - name 'Kriegsbemalungsbeinschützer', the database says 'War Paint Legguards'
+- `u9d49447a6009x6dbsmk` item 14791 - name 'Beschützercape', the database says 'Protector Cape'
+- `u9d49447a6009x6dbsmk` item 14923 - name 'Festliche Armschützer der Bestie', the database says 'Lofty Armguards'
+- `u9d49447a6009x6dbsmk` item 15175 - name 'Potenter Helm des Champions', the database says 'Potent Helmet'
+- `u9d49447a6009x6dbsmk` item 15177 - name 'Potente Schultern der Bestie', the database says 'Potent Shoulders'
+- `u9d49447a6009x6dbsmk` item 1520 - name 'Trollschweiß', the database says 'Troll Sweat'
+- `u9d49447a6009x6dbsmk` item 15215 - name 'Wutschäumendes Krummschwert des Adlers', the database says 'Furious Falchion'
+- `u9d49447a6009x6dbsmk` item 15233 - name 'Wilde Axt des Falken', the database says 'Savage Axe of the Bandit'
+- `u9d49447a6009x6dbsmk` item 15263 - name 'Königlicher Schlaghammer der Willenskraft', the database says 'Royal Mallet'
+- `u9d49447a6009x6dbsmk` item 16059 - name 'Gewöhnliches braunes Hemd', the database says 'Common Brown Shirt'
+- `u9d49447a6009x6dbsmk` item 16060 - name 'Gewöhnliches weißes Hemd', the database says 'Common White Shirt'
+- `u9d49447a6009x6dbsmk` item 1608 - name 'Schädelberstender Streitkolben des heiligen Zorns', the database says 'Skullcrusher Mace'
+- `u9d49447a6009x6dbsmk` item 1639 - name 'Grinseraxt der Heilung', the database says 'Grinning Axe'
+- `u9d49447a6009x6dbsmk` item 1645 - name 'Mondbeerensaft', the database says 'Moonberry Juice'
+- `u9d49447a6009x6dbsmk` item 1705 - name 'Geringer Mondstein', the database says 'Lesser Moonstone'
+- `u9d49447a6009x6dbsmk` item 1708 - name 'Süßer Nektar', the database says 'Sweet Nectar'
+- `u9d49447a6009x6dbsmk` item 1710 - name 'Großer Heiltrank', the database says 'Greater Healing Potion'
+- `u9d49447a6009x6dbsmk` item 17188 - name 'Beringter Rundschild', the database says 'Ringed Buckler'
+- `u9d49447a6009x6dbsmk` item 17189 - name 'Metallrundschild', the database says 'Metal Buckler'
+- `u9d49447a6009x6dbsmk` item 17190 - name 'Verschnörkelter Rundschild', the database says 'Ornate Buckler'
+- `u9d49447a6009x6dbsmk` item 1770 - name 'Segeltuchweste', the database says 'Canvas Vest'
+- `u9d49447a6009x6dbsmk` item 18046 - name 'Rezept: Zartes Wolfsteak', the database says 'Recipe: Tender Wolf Steak'
+- `u9d49447a6009x6dbsmk` item 1835 - name 'Schmutziger Ledergürtel', the database says 'Dirty Leather Belt'
+- `u9d49447a6009x6dbsmk` item 1836 - name 'Schmutzige Lederarmschienen', the database says 'Dirty Leather Bracers'
+- `u9d49447a6009x6dbsmk` item 1843 - name 'Gegerbter Ledergürtel', the database says 'Tanned Leather Belt'
+- `u9d49447a6009x6dbsmk` item 1844 - name 'Gegerbte Lederarmschienen', the database says 'Tanned Leather Bracers'
+- `u9d49447a6009x6dbsmk` item 1852 - name 'Schuppenpanzerarmschienen', the database says 'Scalemail Bracers'
+- `u9d49447a6009x6dbsmk` item 1853 - name 'Schuppenpanzergürtel', the database says 'Scalemail Belt'
+- `u9d49447a6009x6dbsmk` item 18567 - name 'Elementarfluxus', the database says 'Elemental Flux'
+- `u9d49447a6009x6dbsmk` item 18650 - name 'Bauplan: EZ-Thro-Dynamit II', the database says 'Schematic: EZ-Thro Dynamite II'
+- `u9d49447a6009x6dbsmk` item 19022 - name 'Nat Pagles Extremangler FC-5000', the database says "Nat Pagle's Extreme Angler FC-5000"
+- `u9d49447a6009x6dbsmk` item 19023 - name 'Katooms bester Köder', the database says "Katoom's Best Lure"
+- `u9d49447a6009x6dbsmk` item 19025 - name 'Himmelsfürsten-Federbusch', the database says 'Skylord Plume'
+- `u9d49447a6009x6dbsmk` item 19034 - name 'Lards Brotzeit', the database says "Lard's Lunch"
+- `u9d49447a6009x6dbsmk` item 19035 - name 'Lards besonderer Picknickkorb', the database says "Lard's Special Picnic Basket"
+- `u9d49447a6009x6dbsmk` item 193 - name 'Zerlumpte Stoffweste', the database says 'Tattered Cloth Vest'
+- `u9d49447a6009x6dbsmk` item 194 - name 'Zerlumpte Stoffhose', the database says 'Tattered Cloth Pants'
+- `u9d49447a6009x6dbsmk` item 195 - name 'Zerlumpte Stoffstiefel', the database says 'Tattered Cloth Boots'
+- `u9d49447a6009x6dbsmk` item 19938 - name 'Schweres Skorpidbein', the database says 'Heavy Scorpid Leg'
+- `u9d49447a6009x6dbsmk` item 20642 - name 'Antiquierte Adligentunika', the database says "Antiquated Nobleman's Tunic"
+- `u9d49447a6009x6dbsmk` item 20643 - name 'Reservistenkappe Undercitys', the database says "Undercity Reservist's Cap"
+- `u9d49447a6009x6dbsmk` item 20763 - name 'Beschädigte Waffe', the database says 'Broken Weapon'
+- `u9d49447a6009x6dbsmk` item 209 - name 'Schmutzige Lederhose', the database says 'Dirty Leather Pants'
+- `u9d49447a6009x6dbsmk` item 210 - name 'Schmutzige Lederstiefel', the database says 'Dirty Leather Boots'
+- `u9d49447a6009x6dbsmk` item 21150 - name 'Eisenbeschlagener Koffer', the database says 'Iron Bound Trunk'
+- `u9d49447a6009x6dbsmk` item 213543 - name 'Schriftrolle: UPDOG', the database says 'Scroll: UPDOG'
+- `u9d49447a6009x6dbsmk` item 213546 - name 'Schriftrolle: SCHUBIDU', the database says 'Scroll: SHOOBEEDOOP'
+- `u9d49447a6009x6dbsmk` item 21358 - name 'Muster: Seelenbeutel', the database says 'Pattern: Soul Pouch'
+- `u9d49447a6009x6dbsmk` item 2287 - name 'Fleischschenkel', the database says 'Haunch of Meat'
+- `u9d49447a6009x6dbsmk` item 2318 - name 'Leichtes Leder', the database says 'Light Leather'
+- `u9d49447a6009x6dbsmk` item 2319 - name 'Mittleres Leder', the database says 'Medium Leather'
+- `u9d49447a6009x6dbsmk` item 2321 - name 'Feiner Faden', the database says 'Fine Thread'
+- `u9d49447a6009x6dbsmk` item 2324 - name 'Bleiche', the database says 'Bleach'
+- `u9d49447a6009x6dbsmk` item 2325 - name 'Schwarzer Farbstoff', the database says 'Black Dye'
+- `u9d49447a6009x6dbsmk` item 2364 - name 'Gewebte Weste', the database says 'Woven Vest'
+- `u9d49447a6009x6dbsmk` item 2366 - name 'Gewebte Hose', the database says 'Woven Pants'
+- `u9d49447a6009x6dbsmk` item 2367 - name 'Gewebte Stiefel', the database says 'Woven Boots'
+- `u9d49447a6009x6dbsmk` item 2369 - name 'Gewebte Handschuhe', the database says 'Woven Gloves'
+- `u9d49447a6009x6dbsmk` item 2370 - name 'Ramponierter Lederharnisch', the database says 'Battered Leather Harness'
+- `u9d49447a6009x6dbsmk` item 2371 - name 'Ramponierter Ledergürtel', the database says 'Battered Leather Belt'
+- `u9d49447a6009x6dbsmk` item 2372 - name 'Ramponierte Lederhose', the database says 'Battered Leather Pants'
+- `u9d49447a6009x6dbsmk` item 2373 - name 'Ramponierte Lederstiefel', the database says 'Battered Leather Boots'
+- `u9d49447a6009x6dbsmk` item 2374 - name 'Ramponierte Lederarmschienen', the database says 'Battered Leather Bracers'
+- `u9d49447a6009x6dbsmk` item 2375 - name 'Ramponierte Lederhandschuhe', the database says 'Battered Leather Gloves'
+- `u9d49447a6009x6dbsmk` item 2417 - name 'Aufgebesserte Kettenweste', the database says 'Augmented Chain Vest'
+- `u9d49447a6009x6dbsmk` item 2418 - name 'Aufgebesserte Kettengamaschen', the database says 'Augmented Chain Leggings'
+- `u9d49447a6009x6dbsmk` item 2419 - name 'Aufgebesserter Kettengürtel', the database says 'Augmented Chain Belt'
+- `u9d49447a6009x6dbsmk` item 2420 - name 'Aufgebesserte Kettenstiefel', the database says 'Augmented Chain Boots'
+- `u9d49447a6009x6dbsmk` item 2421 - name 'Aufgebesserte Kettenarmschienen', the database says 'Augmented Chain Bracers'
+- `u9d49447a6009x6dbsmk` item 2422 - name 'Aufgebesserte Kettenhandschuhe', the database says 'Augmented Chain Gloves'
+- `u9d49447a6009x6dbsmk` item 2423 - name 'Brigantinenweste', the database says 'Brigandine Vest'
+- `u9d49447a6009x6dbsmk` item 2424 - name 'Brigantinengürtel', the database says 'Brigandine Belt'
+- `u9d49447a6009x6dbsmk` item 2425 - name 'Brigantinengamaschen', the database says 'Brigandine Leggings'
+- `u9d49447a6009x6dbsmk` item 2426 - name 'Brigantinenstiefel', the database says 'Brigandine Boots'
+- `u9d49447a6009x6dbsmk` item 2427 - name 'Brigantinenarmschienen', the database says 'Brigandine Bracers'
+- `u9d49447a6009x6dbsmk` item 2428 - name 'Brigantinenhandschuhe', the database says 'Brigandine Gloves'
+- `u9d49447a6009x6dbsmk` item 2445 - name 'Großer Metallschild', the database says 'Large Metal Shield'
+- `u9d49447a6009x6dbsmk` item 2448 - name 'Schwere Pavese', the database says 'Heavy Pavise'
+- `u9d49447a6009x6dbsmk` item 2451 - name 'Wappenlangschild', the database says 'Crested Heater Shield'
+- `u9d49447a6009x6dbsmk` item 248683 - name 'Abgefangene Kiste: Erz des Lehrlings', the database says 'Waylaid Crate: Apprentice Ore'
+- `u9d49447a6009x6dbsmk` item 248691 - name 'Abgefangene Kiste: Blühende Kräuter des Experten', the database says 'Waylaid Crate: Flowering Expert Herbs'
+- `u9d49447a6009x6dbsmk` item 248692 - name 'Abgefangene Kiste: Erz des Experten', the database says 'Waylaid Crate: Expert Ore'
+- `u9d49447a6009x6dbsmk` item 248694 - name 'Abgefangene Kiste: Kuriositäten des Experten', the database says 'Waylaid Crate: Expert Curiosities'
+- `u9d49447a6009x6dbsmk` item 248698 - name 'Abgefangene Kiste: Textilien des Fachmanns', the database says 'Waylaid Crate: Artisan Textiles'
+- `u9d49447a6009x6dbsmk` item 249425 - name 'Bauxit', the database says 'Bauxite'
+- `u9d49447a6009x6dbsmk` item 2509 - name 'Verschnörkelte Donnerbüchse', the database says 'Ornate Blunderbuss'
+- `u9d49447a6009x6dbsmk` item 2511 - name 'Jägerschießeisen', the database says "Hunter's Boomstick"
+- `u9d49447a6009x6dbsmk` item 251460 - name 'Pläne: Mithrilkriegshammer', the database says 'Plans: Mithril Warhammer'
+- `u9d49447a6009x6dbsmk` item 2516 - name 'Leichtes Geschoss', the database says 'Light Shot'
+- `u9d49447a6009x6dbsmk` item 2519 - name 'Schweres Geschoss', the database says 'Heavy Shot'
+- `u9d49447a6009x6dbsmk` item 2520 - name 'Breitschwert', the database says 'Broadsword'
+- `u9d49447a6009x6dbsmk` item 2521 - name 'Flamberg', the database says 'Flamberge'
+- `u9d49447a6009x6dbsmk` item 2522 - name 'Sichelaxt', the database says 'Crescent Axe'
+- `u9d49447a6009x6dbsmk` item 2524 - name 'Schlagstock', the database says 'Truncheon'
+- `u9d49447a6009x6dbsmk` item 2525 - name 'Kriegshammer', the database says 'War Hammer'
+- `u9d49447a6009x6dbsmk` item 2526 - name 'Parierdolch', the database says 'Main Gauche'
+- `u9d49447a6009x6dbsmk` item 2527 - name 'Kampfstab', the database says 'Battle Staff'
+- `u9d49447a6009x6dbsmk` item 252843 - name 'Muster: Lederschuhe des Streuners', the database says "Pattern: Prowler's Leather Shoes"
+- `u9d49447a6009x6dbsmk` item 253665 - name 'Muster: Leinenreagenzientasche', the database says 'Pattern: Linen Reagent Bag'
+- `u9d49447a6009x6dbsmk` item 253668 - name 'Muster: Wollreagenzientasche', the database says 'Pattern: Woolen Reagent Bag'
+- `u9d49447a6009x6dbsmk` item 2589 - name 'Leinenstoff', the database says 'Linen Cloth'
+- `u9d49447a6009x6dbsmk` item 2592 - name 'Wollstoff', the database says 'Wool Cloth'
+- `u9d49447a6009x6dbsmk` item 2604 - name 'Roter Farbstoff', the database says 'Red Dye'
+- `u9d49447a6009x6dbsmk` item 2605 - name 'Grüner Farbstoff', the database says 'Green Dye'
+- `u9d49447a6009x6dbsmk` item 262890 - name 'Versiegelte Verfügung des Fachmanns', the database says "Sealed Artisan's Writ"
+- `u9d49447a6009x6dbsmk` item 265806 - name 'Flusskraut', the database says 'Riverweed'
+- `u9d49447a6009x6dbsmk` item 265808 - name 'Süßbeere', the database says 'Sweetberry'
+- `u9d49447a6009x6dbsmk` item 268505 - name 'Ferngezündete Sprengladung', the database says 'Remote Explosive Charge'
+- `u9d49447a6009x6dbsmk` item 268506 - name 'Lamoras Beute', the database says "Lamora's Loot"
+- `u9d49447a6009x6dbsmk` item 268520 - name 'Lamoras Schlüssel', the database says "Lamora's Key"
+- `u9d49447a6009x6dbsmk` item 268633 - name 'Kopf des Seeungeheuers', the database says "Sea Monster's Head"
+- `u9d49447a6009x6dbsmk` item 271892 - name 'Guter Stein', the database says 'Good Rock'
+- `u9d49447a6009x6dbsmk` item 271893 - name 'Schlechter Stein', the database says 'Bad Rock'
+- ... and 561 more (comb.json has them all)

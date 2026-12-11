@@ -1,8 +1,281 @@
 {
  "blocked": [],
- "checked": 13,
- "combed": 13,
+ "checked": 16,
+ "combed": 16,
  "log": [
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "10286",
+   "name 'Herz der Wildnis', the database says 'Heart of the Wild'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "10321",
+   "name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "11386",
+   "name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "14918",
+   "name 'Jadeg\u00fcrtel des heiligen Zorns', the database says 'Jade Belt'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "14945",
+   "name 'Kriegshetzerbeinsch\u00fctzer des Gorillas', the database says \"Warbringer's Legguards\""
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "14953",
+   "name 'Blutgeschmiedete Beinplatten der Bestie', the database says 'Bloodforged Legplates'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "1707",
+   "name 'Brie aus Stormwind', the database says 'Stormwind Brie'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "17750",
+   "name 'Chloromesh-Gurt', the database says 'Chloromesh Girdle'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "2070",
+   "name 'Darnassischer Blauschimmelk\u00e4se', the database says 'Darnassian Bleu'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "20767",
+   "name 'Schaumbedeckter Beutel', the database says 'Scum Covered Bag'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "2453",
+   "name 'Beulengras', the database says 'Bruiseweed'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "248709",
+   "name 'Abgefangene Kiste: Barren des Experten', the database says 'Waylaid Crate: Expert Ingots'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "2530",
+   "name 'Franziska', the database says 'Francisca'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "2531",
+   "name 'Gro\u00dfaxt', the database says 'Great Axe'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "255657",
+   "name 'Pylonsplitter', the database says 'Pylon Shard'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "272941",
+   "name 'Dicke Holzscheite', the database says 'Thick Logs'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "3669",
+   "name 'Gelatineartige Schmiere', the database says 'Gelatinous Goo'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "3821",
+   "name 'Golddorn', the database says 'Goldthorn'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "3927",
+   "name 'Feiner alter Cheddar', the database says 'Fine Aged Cheddar'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "422",
+   "name 'Zwergenmild', the database says 'Dwarven Mild'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "4607",
+   "name 'K\u00f6stlicher H\u00f6hlenschimmel', the database says 'Delicious Cave Mold'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "item",
+   "6368",
+   "name 'Rezept: Regenbogenflossenthunfisch', the database says 'Recipe: Rainbow Fin Albacore'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "11561",
+   "name 'Untoter Verheerer', the database says 'Undead Ravager'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "11578",
+   "name 'Wirbelschredder', the database says 'Whirlwind Shredder'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "11685",
+   "name 'Priester der Maraudine', the database says 'Maraudine Priest'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "14404",
+   "name 'Sucher Thompson', the database says 'Seeker Thompson'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "1779",
+   "name 'Moonrage-Nimmersatt', the database says 'Moonrage Glutton'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "251343",
+   "name \"B\u00fcrgerin der Shen'dralar\", the database says \"Shen'dralar Citizen\""
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "253274",
+   "name 'Nekrokhan der Magram', the database says 'Magram Necrokhan'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "253431",
+   "name 'Gefangener der Gelkis', the database says 'Gelkis Captive'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "254566",
+   "name 'Ungehobelte Rose', the database says 'Rowdy Rose'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "255238",
+   "name 'Kundschafter der Magram', the database says 'Magram Outrunner'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "263681",
+   "name 'B\u00e4r', the database says 'Bear'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "npc",
+   "264149",
+   "name 'Instabiler Manariss', the database says 'Unstable Mana Rift'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "obj",
+   "607123",
+   "name 'Pylonsplitter', the database says 'Pylon Shard'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "qst",
+   "7044",
+   "title 'Legenden von Maraudon', the database says 'Legends of Maraudon'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "qst",
+   "79096",
+   "title 'Ataeric: Arkane Merkw\u00fcrdigkeiten', the database says 'Ataeric: On Arcane Curiosities'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "qst",
+   "96010",
+   "title 'Die Fragmente der Pylonen', the database says 'Fragments of the Pylons'"
+  ],
+  [
+   "held",
+   "relay-fmh2tcimhii3",
+   "qst",
+   "96018",
+   "title 'Energie f\u00fcr die Pylonen', the database says 'Powering the Pylons'"
+  ],
   [
    "held",
    "u291dfdc68f12x45yfhg",
@@ -170,13 +443,6 @@
    "item",
    "22225",
    "name 'Dragonskin Cowl of Nature Resistance', the database says 'Dragonskin Cowl'"
-  ],
-  [
-   "held",
-   "u291dfdc68f12x45yfhg",
-   "item",
-   "3192",
-   "name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'"
   ],
   [
    "held",
@@ -949,6 +1215,13 @@
    "not a DBCollector table"
   ],
   [
+   "removed",
+   "u6dc422ef42baxwfb8tw",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
    "held",
    "u6f984c61879dx6f4kza",
    "item",
@@ -1195,6 +1468,4668 @@
   ],
   [
    "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "10091",
+   "name 'Gotische Plattengamaschen der Bestie', the database says 'Gothic Plate Leggings'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "10285",
+   "name 'Schattenseide', the database says 'Shadow Silk'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "10290",
+   "name 'Rosa Farbstoff', the database says 'Pink Dye'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "10620",
+   "name 'Thoriumerz', the database says 'Thorium Ore'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1074",
+   "name 'Harte Spinnenbeinspitze', the database says 'Hard Spider Leg Tip'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "10858",
+   "name 'Pl\u00e4ne: Robuster Eisenschl\u00e4gel', the database says 'Plans: Solid Iron Maul'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "11118",
+   "name 'Archaedischer Stein des Schattenschutzes', the database says 'Archaedic Stone'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "11284",
+   "name 'Genaue Patronen', the database says 'Accurate Slugs'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "11416",
+   "name 'Zierlicher Brustkorb', the database says 'Delicate Ribcage'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "11417",
+   "name 'Gefiederter Fl\u00fcgel', the database says 'Feathery Wing'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "11418",
+   "name 'Hohler Fl\u00fcgelknochen', the database says 'Hollow Wing Bone'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "11502",
+   "name 'Schultern der Gelehrsamkeit', the database says 'Loreskin Shoulders'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "117",
+   "name 'Z\u00e4hes Stockfleisch', the database says 'Tough Jerky'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1179",
+   "name 'Eiskalte Milch', the database says 'Ice Cold Milk'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "12037",
+   "name 'Eigenartiges Fleisch', the database says 'Mystery Meat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1205",
+   "name 'Melonensaft', the database says 'Melon Juice'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "12203",
+   "name 'Rotes Wolfsfleisch', the database says 'Red Wolf Meat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "12205",
+   "name 'Wei\u00dfes Spinnenfleisch', the database says 'White Spider Meat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "12207",
+   "name 'Riesenei', the database says 'Giant Egg'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "12208",
+   "name 'Zartes Wolfsfleisch', the database says 'Tender Wolf Meat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "12365",
+   "name 'Verdichteter Stein', the database says 'Dense Stone'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "12697",
+   "name 'Pl\u00e4ne: Strahlende Stiefel', the database says 'Plans: Radiant Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "13443",
+   "name '\u00dcberragender Manatrank', the database says 'Superior Mana Potion'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "14114",
+   "name 'Ureinwohnerfu\u00dflappen des arkanen Zorns', the database says 'Aboriginal Footwraps'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "14263",
+   "name 'Blutgewebte Maske des Zauberers', the database says 'Bloodwoven Mask'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "14341",
+   "name 'Runenfaden', the database says 'Rune Thread'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1464",
+   "name 'Bussardkralle', the database says 'Buzzard Talon'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "14727",
+   "name 'Kriegsbemalungsbeinsch\u00fctzer', the database says 'War Paint Legguards'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "14791",
+   "name 'Besch\u00fctzercape', the database says 'Protector Cape'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "14923",
+   "name 'Festliche Armsch\u00fctzer der Bestie', the database says 'Lofty Armguards'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "15175",
+   "name 'Potenter Helm des Champions', the database says 'Potent Helmet'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "15177",
+   "name 'Potente Schultern der Bestie', the database says 'Potent Shoulders'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1520",
+   "name 'Trollschwei\u00df', the database says 'Troll Sweat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "15215",
+   "name 'Wutsch\u00e4umendes Krummschwert des Adlers', the database says 'Furious Falchion'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "15233",
+   "name 'Wilde Axt des Falken', the database says 'Savage Axe of the Bandit'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "15263",
+   "name 'K\u00f6niglicher Schlaghammer der Willenskraft', the database says 'Royal Mallet'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "16059",
+   "name 'Gew\u00f6hnliches braunes Hemd', the database says 'Common Brown Shirt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "16060",
+   "name 'Gew\u00f6hnliches wei\u00dfes Hemd', the database says 'Common White Shirt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1608",
+   "name 'Sch\u00e4delberstender Streitkolben des heiligen Zorns', the database says 'Skullcrusher Mace'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1639",
+   "name 'Grinseraxt der Heilung', the database says 'Grinning Axe'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1645",
+   "name 'Mondbeerensaft', the database says 'Moonberry Juice'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1705",
+   "name 'Geringer Mondstein', the database says 'Lesser Moonstone'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1708",
+   "name 'S\u00fc\u00dfer Nektar', the database says 'Sweet Nectar'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1710",
+   "name 'Gro\u00dfer Heiltrank', the database says 'Greater Healing Potion'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "17188",
+   "name 'Beringter Rundschild', the database says 'Ringed Buckler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "17189",
+   "name 'Metallrundschild', the database says 'Metal Buckler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "17190",
+   "name 'Verschn\u00f6rkelter Rundschild', the database says 'Ornate Buckler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1770",
+   "name 'Segeltuchweste', the database says 'Canvas Vest'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "18046",
+   "name 'Rezept: Zartes Wolfsteak', the database says 'Recipe: Tender Wolf Steak'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1835",
+   "name 'Schmutziger Lederg\u00fcrtel', the database says 'Dirty Leather Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1836",
+   "name 'Schmutzige Lederarmschienen', the database says 'Dirty Leather Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1843",
+   "name 'Gegerbter Lederg\u00fcrtel', the database says 'Tanned Leather Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1844",
+   "name 'Gegerbte Lederarmschienen', the database says 'Tanned Leather Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1852",
+   "name 'Schuppenpanzerarmschienen', the database says 'Scalemail Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "1853",
+   "name 'Schuppenpanzerg\u00fcrtel', the database says 'Scalemail Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "18567",
+   "name 'Elementarfluxus', the database says 'Elemental Flux'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "18650",
+   "name 'Bauplan: EZ-Thro-Dynamit II', the database says 'Schematic: EZ-Thro Dynamite II'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "19022",
+   "name 'Nat Pagles Extremangler FC-5000', the database says \"Nat Pagle's Extreme Angler FC-5000\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "19023",
+   "name 'Katooms bester K\u00f6der', the database says \"Katoom's Best Lure\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "19025",
+   "name 'Himmelsf\u00fcrsten-Federbusch', the database says 'Skylord Plume'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "19034",
+   "name 'Lards Brotzeit', the database says \"Lard's Lunch\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "19035",
+   "name 'Lards besonderer Picknickkorb', the database says \"Lard's Special Picnic Basket\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "193",
+   "name 'Zerlumpte Stoffweste', the database says 'Tattered Cloth Vest'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "194",
+   "name 'Zerlumpte Stoffhose', the database says 'Tattered Cloth Pants'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "195",
+   "name 'Zerlumpte Stoffstiefel', the database says 'Tattered Cloth Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "19938",
+   "name 'Schweres Skorpidbein', the database says 'Heavy Scorpid Leg'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "20642",
+   "name 'Antiquierte Adligentunika', the database says \"Antiquated Nobleman's Tunic\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "20643",
+   "name 'Reservistenkappe Undercitys', the database says \"Undercity Reservist's Cap\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "20763",
+   "name 'Besch\u00e4digte Waffe', the database says 'Broken Weapon'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "209",
+   "name 'Schmutzige Lederhose', the database says 'Dirty Leather Pants'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "210",
+   "name 'Schmutzige Lederstiefel', the database says 'Dirty Leather Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "21150",
+   "name 'Eisenbeschlagener Koffer', the database says 'Iron Bound Trunk'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "213543",
+   "name 'Schriftrolle: UPDOG', the database says 'Scroll: UPDOG'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "213546",
+   "name 'Schriftrolle: SCHUBIDU', the database says 'Scroll: SHOOBEEDOOP'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "21358",
+   "name 'Muster: Seelenbeutel', the database says 'Pattern: Soul Pouch'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2287",
+   "name 'Fleischschenkel', the database says 'Haunch of Meat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2318",
+   "name 'Leichtes Leder', the database says 'Light Leather'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2319",
+   "name 'Mittleres Leder', the database says 'Medium Leather'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2321",
+   "name 'Feiner Faden', the database says 'Fine Thread'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2324",
+   "name 'Bleiche', the database says 'Bleach'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2325",
+   "name 'Schwarzer Farbstoff', the database says 'Black Dye'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2364",
+   "name 'Gewebte Weste', the database says 'Woven Vest'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2366",
+   "name 'Gewebte Hose', the database says 'Woven Pants'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2367",
+   "name 'Gewebte Stiefel', the database says 'Woven Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2369",
+   "name 'Gewebte Handschuhe', the database says 'Woven Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2370",
+   "name 'Ramponierter Lederharnisch', the database says 'Battered Leather Harness'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2371",
+   "name 'Ramponierter Lederg\u00fcrtel', the database says 'Battered Leather Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2372",
+   "name 'Ramponierte Lederhose', the database says 'Battered Leather Pants'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2373",
+   "name 'Ramponierte Lederstiefel', the database says 'Battered Leather Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2374",
+   "name 'Ramponierte Lederarmschienen', the database says 'Battered Leather Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2375",
+   "name 'Ramponierte Lederhandschuhe', the database says 'Battered Leather Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2417",
+   "name 'Aufgebesserte Kettenweste', the database says 'Augmented Chain Vest'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2418",
+   "name 'Aufgebesserte Kettengamaschen', the database says 'Augmented Chain Leggings'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2419",
+   "name 'Aufgebesserter Ketteng\u00fcrtel', the database says 'Augmented Chain Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2420",
+   "name 'Aufgebesserte Kettenstiefel', the database says 'Augmented Chain Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2421",
+   "name 'Aufgebesserte Kettenarmschienen', the database says 'Augmented Chain Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2422",
+   "name 'Aufgebesserte Kettenhandschuhe', the database says 'Augmented Chain Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2423",
+   "name 'Brigantinenweste', the database says 'Brigandine Vest'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2424",
+   "name 'Brigantineng\u00fcrtel', the database says 'Brigandine Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2425",
+   "name 'Brigantinengamaschen', the database says 'Brigandine Leggings'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2426",
+   "name 'Brigantinenstiefel', the database says 'Brigandine Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2427",
+   "name 'Brigantinenarmschienen', the database says 'Brigandine Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2428",
+   "name 'Brigantinenhandschuhe', the database says 'Brigandine Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2445",
+   "name 'Gro\u00dfer Metallschild', the database says 'Large Metal Shield'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2448",
+   "name 'Schwere Pavese', the database says 'Heavy Pavise'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2451",
+   "name 'Wappenlangschild', the database says 'Crested Heater Shield'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "248683",
+   "name 'Abgefangene Kiste: Erz des Lehrlings', the database says 'Waylaid Crate: Apprentice Ore'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "248691",
+   "name 'Abgefangene Kiste: Bl\u00fchende Kr\u00e4uter des Experten', the database says 'Waylaid Crate: Flowering Expert Herbs'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "248692",
+   "name 'Abgefangene Kiste: Erz des Experten', the database says 'Waylaid Crate: Expert Ore'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "248694",
+   "name 'Abgefangene Kiste: Kuriosit\u00e4ten des Experten', the database says 'Waylaid Crate: Expert Curiosities'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "248698",
+   "name 'Abgefangene Kiste: Textilien des Fachmanns', the database says 'Waylaid Crate: Artisan Textiles'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "249425",
+   "name 'Bauxit', the database says 'Bauxite'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2509",
+   "name 'Verschn\u00f6rkelte Donnerb\u00fcchse', the database says 'Ornate Blunderbuss'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2511",
+   "name 'J\u00e4gerschie\u00dfeisen', the database says \"Hunter's Boomstick\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "251460",
+   "name 'Pl\u00e4ne: Mithrilkriegshammer', the database says 'Plans: Mithril Warhammer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2516",
+   "name 'Leichtes Geschoss', the database says 'Light Shot'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2519",
+   "name 'Schweres Geschoss', the database says 'Heavy Shot'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2520",
+   "name 'Breitschwert', the database says 'Broadsword'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2521",
+   "name 'Flamberg', the database says 'Flamberge'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2522",
+   "name 'Sichelaxt', the database says 'Crescent Axe'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2524",
+   "name 'Schlagstock', the database says 'Truncheon'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2525",
+   "name 'Kriegshammer', the database says 'War Hammer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2526",
+   "name 'Parierdolch', the database says 'Main Gauche'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2527",
+   "name 'Kampfstab', the database says 'Battle Staff'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "252843",
+   "name 'Muster: Lederschuhe des Streuners', the database says \"Pattern: Prowler's Leather Shoes\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "253665",
+   "name 'Muster: Leinenreagenzientasche', the database says 'Pattern: Linen Reagent Bag'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "253668",
+   "name 'Muster: Wollreagenzientasche', the database says 'Pattern: Woolen Reagent Bag'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2589",
+   "name 'Leinenstoff', the database says 'Linen Cloth'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2592",
+   "name 'Wollstoff', the database says 'Wool Cloth'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2604",
+   "name 'Roter Farbstoff', the database says 'Red Dye'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2605",
+   "name 'Gr\u00fcner Farbstoff', the database says 'Green Dye'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "262890",
+   "name 'Versiegelte Verf\u00fcgung des Fachmanns', the database says \"Sealed Artisan's Writ\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "265806",
+   "name 'Flusskraut', the database says 'Riverweed'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "265808",
+   "name 'S\u00fc\u00dfbeere', the database says 'Sweetberry'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "268505",
+   "name 'Ferngez\u00fcndete Sprengladung', the database says 'Remote Explosive Charge'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "268506",
+   "name 'Lamoras Beute', the database says \"Lamora's Loot\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "268520",
+   "name 'Lamoras Schl\u00fcssel', the database says \"Lamora's Key\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "268633",
+   "name 'Kopf des Seeungeheuers', the database says \"Sea Monster's Head\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "271892",
+   "name 'Guter Stein', the database says 'Good Rock'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "271893",
+   "name 'Schlechter Stein', the database says 'Bad Rock'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "273636",
+   "name 'Messer des Kochs', the database says \"Chef's Knife\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "273883",
+   "name \"Ca'zass' Kopf\", the database says \"Ca'zass's Head\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "274028",
+   "name 'Blutrotes Kopftuch', the database says 'Blood Red Bandana'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "274029",
+   "name 'Verzierter Fesselschl\u00fcssel', the database says 'Ornate Shackle Key'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2744",
+   "name 'Die Gr\u00fcnen H\u00fcgel des Schlingendorntals - Seite 20', the database says 'Green Hills of Stranglethorn - Page 20'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "274432",
+   "name 'Stab des Steinbewahrers', the database says 'Stone Keeper Spire'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "274485",
+   "name 'Axt des schwelenden Schreckens', the database says 'Axe of Lingering Dread'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "274948",
+   "name 'Flasche vom Hafen von Powderfuse', the database says 'Bottle of Powderfuse Port'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "276732",
+   "name 'Willensbrecher von Alcaz', the database says 'Alcaz Willcrusher'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "276734",
+   "name \"Wrex' Ring f\u00fcr den kleinen Finger\", the database says \"Wrex's Pinky Ring\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "276736",
+   "name 'Seeschuppenarmschienen', the database says 'Seascale Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "276738",
+   "name 'Katerinas Messer', the database says \"Katerina's Shanker\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "276739",
+   "name 'Brustschutz des Halsabschneiders', the database says 'Cutthroat Chestguard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "276740",
+   "name 'Sentimentales Medaillon', the database says 'Sentimental Locket'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "276741",
+   "name 'Schulterpolster des Vollstreckers der Defias', the database says \"Defias Enforcer's Shoulderpads\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "276742",
+   "name 'Gurt der entrissenen Antworten', the database says 'Girdle of Extracted Answers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "276743",
+   "name 'Fingerbrecherhandstempel', the database says 'Fingerbreaker Stamp'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "276744",
+   "name 'Zarlas Knabberbeutel', the database says \"Zarla's Snack Pouch\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2772",
+   "name 'Eisenerz', the database says 'Iron Ore'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2776",
+   "name 'Golderz', the database says 'Gold Ore'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2778",
+   "name 'Billige Donnerb\u00fcchse', the database says 'Cheap Blunderbuss'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "278186",
+   "name 'Gl\u00e4nzend polierter Armreif', the database says 'Brilliantly Polished Bangle'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "279448",
+   "name 'Blutbespritztes Kopftuch', the database says 'Bloodsplattered Bandana'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "279473",
+   "name 'Behelfsm\u00e4\u00dfiger G\u00fcrtel', the database says 'Makeshift Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "279474",
+   "name 'Langdolch von Dustwallow', the database says 'Dustwallow Dirk'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "279824",
+   "name \"Kampfstulpen der Kor'kron\", the database says \"Kor'kron Battle Gauntlets\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "279826",
+   "name 'Hose des Sumpfbewohners', the database says \"Marshdweller's Pants\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "279829",
+   "name 'Nagaschuppenschiftung', the database says 'Naga Scale Spaulders'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "279831",
+   "name 'Schicksalsgebundener Rundschild', the database says 'Fatebound Buckler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "279833",
+   "name 'Schnalleng\u00fcrtel des Kuriers', the database says \"Courier's Clasp\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "279913",
+   "name \"Ti'iks Kopf\", the database says \"Ti'ik's Head\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "281282",
+   "name 'Kleine Aufmerksamkeit', the database says \"A Little Somethin'\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "281298",
+   "name \"Ti'iks zerschlissene Beinkleider\", the database says \"Ti'ik's Tattered Trousers\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "281299",
+   "name 'Roben des profanen Rituals', the database says 'Profane Ritual Robes'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "281301",
+   "name 'Opferfesseln', the database says 'Sacrificial Shackles'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2838",
+   "name 'Schwerer Stein', the database says 'Heavy Stone'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "285",
+   "name 'Schuppenpanzerweste', the database says 'Scalemail Vest'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "286",
+   "name 'Schuppenpanzerhose', the database says 'Scalemail Pants'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "287",
+   "name 'Schuppenpanzerstiefel', the database says 'Scalemail Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "287074",
+   "name 'Lards Brotzeitschneider', the database says \"Lard's Lunch Slicer\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2880",
+   "name 'Schwacher Fluxus', the database says 'Weak Flux'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2901",
+   "name 'Spitzhacke', the database says 'Mining Pick'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "2934",
+   "name 'Verdorbene Lederfetzen', the database says 'Ruined Leather Scraps'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3023",
+   "name 'Gro\u00dfkalibrige Donnerb\u00fcchse', the database says 'Large Bore Blunderbuss'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3024",
+   "name 'BKP 2700 \"Vollstrecker\"', the database says 'BKP 2700 \"Enforcer\"'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3033",
+   "name 'Robustes Geschoss', the database says 'Solid Shot'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3404",
+   "name 'Bussardfl\u00fcgel', the database says 'Buzzard Wing'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3428",
+   "name 'Gew\u00f6hnliches graues Hemd', the database says 'Common Gray Shirt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3466",
+   "name 'Starker Fluxus', the database says 'Strong Flux'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3589",
+   "name 'Schwerer Stoffg\u00fcrtel', the database says 'Heavy Weave Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3590",
+   "name 'Schwere Stoffarmschienen', the database says 'Heavy Weave Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3595",
+   "name 'Zerlumpter Stoffg\u00fcrtel', the database says 'Tattered Cloth Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3596",
+   "name 'Zerlumpte Stoffarmschienen', the database says 'Tattered Cloth Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3606",
+   "name 'Gewebter G\u00fcrtel', the database says 'Woven Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3607",
+   "name 'Gewebte Armschienen', the database says 'Woven Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3671",
+   "name 'Lebloser Sch\u00e4del', the database says 'Lifeless Skull'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3712",
+   "name 'Schildkr\u00f6tenfleisch', the database says 'Turtle Meat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3770",
+   "name 'Hammelkoteletts', the database says 'Mutton Chop'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3771",
+   "name 'Wildschweinschenkel', the database says 'Wild Hog Shank'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3827",
+   "name 'Manatrank', the database says 'Mana Potion'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3857",
+   "name 'Kohle', the database says 'Coal'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3858",
+   "name 'Mithrilerz', the database says 'Mithril Ore'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3864",
+   "name 'Citrin', the database says 'Citrine'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3891",
+   "name 'Aufgebesserter Kettenhelm', the database says 'Augmented Chain Helm'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3894",
+   "name 'Brigantinenhelm', the database says 'Brigandine Helm'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3924",
+   "name 'Maurys Klumpfu\u00df', the database says \"Maury's Clubbed Foot\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3925",
+   "name 'Jon-Jons goldenes Handfernrohr', the database says \"Jon-Jon's Golden Spyglass\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3926",
+   "name 'Chuckys gewaltiger Ring', the database says \"Chucky's Huge Ring\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3928",
+   "name '\u00dcberragender Heiltrank', the database says 'Superior Healing Potion'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3943",
+   "name 'H\u00e4kelweste', the database says 'Crochet Vest'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3966",
+   "name 'Dicke Lederhose', the database says 'Thick Leather Pants'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3967",
+   "name 'Dicke Lederschulterpolster', the database says 'Thick Leather Shoulderpads'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "3989",
+   "name 'Blocktartsche', the database says 'Blocking Targe'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4022",
+   "name 'Schmetterschl\u00e4gel', the database says 'Crushing Maul'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4025",
+   "name 'Ausbalancierter Langbogen', the database says 'Balanced Long Bow'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4082",
+   "name 'Schwarzschmiedebrustplatte', the database says 'Blackforge Breastplate'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4234",
+   "name 'Schweres Leder', the database says 'Heavy Leather'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4265",
+   "name 'Schweres R\u00fcstungsset', the database says 'Heavy Armor Kit'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4337",
+   "name 'Dicke Spinnenseide', the database says \"Thick Spider's Silk\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4340",
+   "name 'Grauer Farbstoff', the database says 'Gray Dye'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4342",
+   "name 'Lila Farbstoff', the database says 'Purple Dye'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4424",
+   "name 'Rolle der Willenskraft III', the database says 'Scroll of Spirit III'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4426",
+   "name 'Rolle der St\u00e4rke III', the database says 'Scroll of Strength III'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4552",
+   "name 'Glattes Steinbruchst\u00fcck', the database says 'Smooth Stone Chip'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4553",
+   "name 'Gezacktes Steinst\u00fcck', the database says 'Jagged Piece of Stone'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4554",
+   "name 'Gl\u00e4nzender polierter Stein', the database says 'Shiny Polished Stone'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4555",
+   "name 'Dicker geschuppter Schwanz', the database says 'Thick Scaly Tail'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4556",
+   "name 'Getupftes Muschelschalenfragment', the database says 'Speckled Shell Fragment'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4582",
+   "name 'Weicher buschiger Schweif', the database says 'Soft Bushy Tail'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4583",
+   "name 'Dicke fellige M\u00e4hne', the database says 'Thick Furry Mane'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4584",
+   "name 'Gro\u00dfe Troph\u00e4entatze', the database says 'Large Trophy Paw'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4585",
+   "name 'Tropfender Spinnenunterkiefer', the database says 'Dripping Spider Mandible'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4599",
+   "name 'R\u00e4ucherschinkensteak', the database says 'Cured Ham Steak'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4602",
+   "name 'Monderntek\u00fcrbis', the database says 'Moon Harvest Pumpkin'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4603",
+   "name 'Roher T\u00fcpfelgelbschwanz', the database says 'Raw Spotted Yellowtail'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4608",
+   "name 'Roher schwarzer Tr\u00fcffel', the database says 'Raw Black Truffle'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4634",
+   "name 'Eisenschlie\u00dfkassette', the database says 'Iron Lockbox'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4636",
+   "name 'Starke Eisenschlie\u00dfkassette', the database says 'Strong Iron Lockbox'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4775",
+   "name 'Gesprungener Schnabel', the database says 'Cracked Bill'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4784",
+   "name 'Lebloser Stein', the database says 'Lifeless Stone'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4790",
+   "name 'Inferno-Umhang', the database says 'Inferno Cloak'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4792",
+   "name 'Umhang des Willens', the database says 'Spirit Cloak'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4793",
+   "name 'Sylvanumhang', the database says 'Sylvan Cloak'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4820",
+   "name 'W\u00e4chterrundschild', the database says 'Guardian Buckler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4822",
+   "name 'Eulenscheibe', the database says \"Owl's Disk\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5023",
+   "name 'Verogs Kopf', the database says \"Verog's Head\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5098",
+   "name 'Ver\u00e4nderte Schnappkieferschale', the database says 'Altered Snapjaw Shell'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5114",
+   "name 'Abgespaltene Kralle', the database says 'Severed Talon'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5116",
+   "name 'Lange Schwanzfeder', the database says 'Long Tail Feather'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5123",
+   "name 'St\u00e4hlerne Pfeilspitze', the database says 'Steel Arrowhead'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5124",
+   "name 'Kleiner Raptorzahn', the database says 'Small Raptor Tooth'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5165",
+   "name 'Bluthornfeder', the database says 'Sunscale Feather'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5441",
+   "name 'Kleiner Geschossbeutel', the database says 'Small Shot Pouch'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5469",
+   "name 'Schreiterfleisch', the database says 'Strider Meat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5470",
+   "name 'Donnerechsenschwanz', the database says 'Thunder Lizard Tail'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5503",
+   "name 'Muschelfleisch', the database says 'Clam Meat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5504",
+   "name 'W\u00fcrziges Muschelfleisch', the database says 'Tangy Clam Meat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5516",
+   "name 'Dreschadonfangzahn', the database says 'Threshadon Fang'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5523",
+   "name 'Kleine rankenf\u00fc\u00dfige Muschel', the database says 'Small Barnacled Clam'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5524",
+   "name 'Dickschalige Muschel', the database says 'Thick-shelled Clam'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5636",
+   "name 'Zierliche Feder', the database says 'Delicate Feather'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5637",
+   "name 'Gro\u00dfer Fangzahn', the database says 'Large Fang'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5829",
+   "name 'Rasiermesserscharfer Schnabel', the database says 'Razor-sharp Beak'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5833",
+   "name 'Induriumerz', the database says 'Indurium Ore'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "5956",
+   "name 'Schmiedehammer', the database says 'Blacksmith Hammer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "6047",
+   "name 'Pl\u00e4ne: Goldene Schuppenhelmkappe', the database says 'Plans: Golden Scale Coif'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "6149",
+   "name 'Gro\u00dfer Manatrank', the database says 'Greater Mana Potion'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "6256",
+   "name 'Angel', the database says 'Fishing Pole'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "6261",
+   "name 'Oranger Farbstoff', the database says 'Orange Dye'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "6302",
+   "name 'Zierlicher Insektenfl\u00fcgel', the database says 'Delicate Insect Wing'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "6361",
+   "name 'Roher Regenbogenflossenthunfisch', the database says 'Raw Rainbow Fin Albacore'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "6362",
+   "name 'Roher Steinschuppenkabeljau', the database says 'Raw Rockscale Cod'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "6529",
+   "name 'Gl\u00e4nzendes Schmuckst\u00fcck', the database says 'Shiny Bauble'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "6530",
+   "name 'Nachtkriecher', the database says 'Nightcrawlers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "6532",
+   "name 'Helle Schmuckst\u00fccke', the database says 'Bright Baubles'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "6533",
+   "name 'Aquadynamischer Fischanlocker', the database says 'Aquadynamic Fish Attractor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7088",
+   "name 'Muster: Purpurrote Seidenrobe', the database says 'Pattern: Crimson Silk Robe'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "711",
+   "name 'Zerlumpte Stoffhandschuhe', the database says 'Tattered Cloth Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "714",
+   "name 'Schmutzige Lederhandschuhe', the database says 'Dirty Leather Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "718",
+   "name 'Schuppenpanzerhandschuhe', the database says 'Scalemail Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7431",
+   "name 'Twilighthose der Ausdauer', the database says 'Twilight Pants'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7525",
+   "name 'Hauchzarte Armschienen des heiligen Zorns', the database says 'Gossamer Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7666",
+   "name 'Zerrissene Halskette', the database says 'Shattered Necklace'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "783",
+   "name 'Leichter Balg', the database says 'Light Hide'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7846",
+   "name 'Klippenkojotenfangzahn', the database says 'Crag Coyote Fang'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7847",
+   "name 'Bussardmuskelmagen', the database says 'Buzzard Gizzard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7848",
+   "name 'Felselementarsplitter', the database says 'Rock Elemental Shard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7909",
+   "name 'Aquamarin', the database says 'Aquamarine'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7910",
+   "name 'Sternrubin', the database says 'Star Ruby'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7911",
+   "name 'Echtsilbererz', the database says 'Truesilver Ore'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7912",
+   "name 'Robuster Stein', the database says 'Solid Stone'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7973",
+   "name 'Gro\u00dfmaulmuschel', the database says 'Big-mouth Clam'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "7974",
+   "name 'Scharfes Muschelfleisch', the database says 'Zesty Clam Meat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8009",
+   "name 'Dentrium-Kraftstein', the database says 'Dentrium Power Stone'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8026",
+   "name 'Familienschatz der Garretts', the database says 'Garrett Family Treasure'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8052",
+   "name \"An'Alleum-Kraftstein\", the database says \"An'Alleum Power Stone\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8088",
+   "name 'Plattenpanzerg\u00fcrtel', the database says 'Platemail Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8089",
+   "name 'Plattenpanzerstiefel', the database says 'Platemail Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8090",
+   "name 'Plattenpanzerarmschienen', the database says 'Platemail Bracers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8091",
+   "name 'Plattenpanzerhandschuhe', the database says 'Platemail Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8092",
+   "name 'Plattenpanzerhelm', the database says 'Platemail Helm'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8093",
+   "name 'Plattenpanzergamaschen', the database says 'Platemail Leggings'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8094",
+   "name 'Plattenpanzerr\u00fcstung', the database says 'Platemail Armor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8146",
+   "name 'T\u00fcckische Klaue', the database says 'Wicked Claw'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8150",
+   "name 'Tiefsteinsalz', the database says 'Deeprock Salt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8151",
+   "name 'Fl\u00e4schchen Mojo', the database says 'Flask of Mojo'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8152",
+   "name 'Fl\u00e4schchen gro\u00dfes Mojo', the database says 'Flask of Big Mojo'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8153",
+   "name 'Wildranke', the database says 'Wildvine'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8169",
+   "name 'Dicker Balg', the database says 'Thick Hide'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8255",
+   "name 'Schlangenhaut-Gurt', the database says 'Serpentskin Girdle'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8343",
+   "name 'Schwerer Seidenfaden', the database says 'Heavy Silken Thread'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "837",
+   "name 'Schwere Stoffr\u00fcstung', the database says 'Heavy Weave Armor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "838",
+   "name 'Schwere Stoffhose', the database says 'Heavy Weave Pants'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "839",
+   "name 'Schwere Stoffhandschuhe', the database says 'Heavy Weave Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "840",
+   "name 'Schwere Stoffschuhe', the database says 'Heavy Weave Shoes'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "843",
+   "name 'Gegerbte Lederstiefel', the database says 'Tanned Leather Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "844",
+   "name 'Gegerbte Lederhandschuhe', the database says 'Tanned Leather Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "845",
+   "name 'Gegerbte Lederhose', the database says 'Tanned Leather Pants'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "846",
+   "name 'Gegerbtes Lederwams', the database says 'Tanned Leather Jerkin'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "85",
+   "name 'Schmutzige Lederweste', the database says 'Dirty Leather Vest'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8750",
+   "name 'Dicker Lederhut', the database says 'Thick Leather Hat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8766",
+   "name 'Trichterwindentau', the database says 'Morning Glory Dew'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8952",
+   "name 'Ger\u00f6stete Wachtel', the database says 'Roasted Quail'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9259",
+   "name 'Troll-Stammeshalskette', the database says 'Troll Tribal Necklace'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9320",
+   "name 'Sch\u00e4del der Witherbark', the database says 'Witherbark Skull'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9322",
+   "name 'Unbesch\u00e4digter Giftbeutel', the database says 'Undamaged Venom Sac'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9390",
+   "name 'Reveloshs Handschuhe der Magie', the database says \"Revelosh's Gloves\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9394",
+   "name 'Geh\u00f6rnter Wikingerhelm', the database says 'Horned Viking Helmet'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9399",
+   "name 'Pr\u00e4zisionspfeil', the database says 'Precision Arrow'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9401",
+   "name 'Nordischer Langschenkel', the database says 'Nordic Longshank'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9404",
+   "name 'Olafs Allzweck-Schild', the database says \"Olaf's All Purpose Shield\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9409",
+   "name 'Ironayas Armschienen der Macht', the database says \"Ironaya's Bracers\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9411",
+   "name 'Felssplitter-Schulterst\u00fccke', the database says 'Rockshard Pauldrons'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9634",
+   "name 'Geschickte Abrichtungs-Handschuhe', the database says 'Skilled Handling Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9635",
+   "name 'Apothekermeistercape', the database says 'Master Apothecary Cape'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9636",
+   "name 'Schwadroneurssch\u00e4rpe', the database says 'Swashbuckler Sash'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9637",
+   "name 'Schienbeintreter-Stiefel', the database says 'Shinkicker Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9891",
+   "name 'J\u00e4gersmann-G\u00fcrtel der Macht', the database says \"Huntsman's Belt\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9922",
+   "name 'F\u00e4hrtenlesergamaschen des B\u00e4ren', the database says \"Tracker's Leggings\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "10036",
+   "name 'Vollstrecker von Brackenwall', the database says 'Brackenwall Enforcer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "10136",
+   "name 'Chemiker Fuely', the database says 'Chemist Fuely'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1082",
+   "name 'S\u00e4gezahnkrokilisk', the database says 'Sawtooth Crocolisk'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1164",
+   "name 'Knochenknacker der Splittersteintroggs', the database says 'Stonesplinter Bonesnapper'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "11858",
+   "name 'Grundig Finsterwolke', the database says 'Grundig Darkcloud'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1188",
+   "name 'Ergrauter Schwarzb\u00e4r', the database says 'Grizzled Black Bear'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1191",
+   "name 'R\u00e4udiger Bergeber', the database says 'Mangy Mountain Boar'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "11910",
+   "name 'Grobian der Grimmtotem', the database says 'Grimtotem Ruffian'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "11911",
+   "name 'S\u00f6ldner der Grimmtotem', the database says 'Grimtotem Mercenary'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "11912",
+   "name 'Schl\u00e4ger der Grimmtotem', the database says 'Grimtotem Brute'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "11913",
+   "name 'Zauberhexerin der Grimmtotem', the database says 'Grimtotem Sorcerer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1193",
+   "name 'Lochfrenzy', the database says 'Loch Frenzy'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1197",
+   "name 'Schamane der Splittersteintroggs', the database says 'Stonesplinter Shaman'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "12477",
+   "name 'Tiefgr\u00fcne Astwache', the database says 'Verdantine Boughguard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "12479",
+   "name 'Tiefgr\u00fcner Baumw\u00e4rter', the database says 'Verdantine Tree Warder'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1412",
+   "name 'Eichh\u00f6rnchen', the database says 'Squirrel'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "14123",
+   "name 'Stahlkieferschnapper', the database says 'Steeljaw Snapper'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1420",
+   "name 'Kr\u00f6te', the database says 'Toad'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "14304",
+   "name \"Elitesoldat der Kor'kron\", the database says \"Kor'kron Elite\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "14442",
+   "name 'J\u00e4ger Thunderhorn', the database says 'Hunter Thunderhorn'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "14730",
+   "name 'Beh\u00fcter der Revantusk', the database says 'Revantusk Watcher'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "14737",
+   "name 'Schmied Slagtree', the database says 'Smith Slagtree'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "14740",
+   "name 'Katoom der Angler', the database says 'Katoom the Angler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "14741",
+   "name 'J\u00e4ger Markhor', the database says 'Huntsman Markhor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "14748",
+   "name 'Kidnapper der Vilebranch', the database says 'Vilebranch Kidnapper'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1488",
+   "name 'Zombie von Zanzil', the database says 'Zanzil Zombie'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1489",
+   "name 'J\u00e4ger von Zanzil', the database says 'Zanzil Hunter'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1490",
+   "name 'Hexendoktor von Zanzil', the database says 'Zanzil Witch Doctor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1491",
+   "name 'Naga von Zanzil', the database says 'Zanzil Naga'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1525",
+   "name 'Faulender Toter', the database says 'Rotting Dead'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "15350",
+   "name 'Kriegshetzer der Horde', the database says 'Horde Warbringer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1537",
+   "name 'Scharlachroter Zelot', the database says 'Scarlet Zealot'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1548",
+   "name 'Verfluchter Schattenhund', the database says 'Cursed Darkhound'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1553",
+   "name 'Gro\u00dfer Nachtsauger', the database says 'Greater Duskbat'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "16096",
+   "name 'Haudrauf des Steamwheedle-Kartells', the database says 'Steamwheedle Bruiser'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1713",
+   "name 'Alter Schattentatzenpanther', the database says 'Elder Shadowmaw Panther'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "1935",
+   "name 'Landarbeiter von Tirisfal', the database says 'Tirisfal Farmhand'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2215",
+   "name 'Hochexekutorin Darthalia', the database says 'High Executor Darthalia'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2216",
+   "name 'Apotheker Lydon', the database says 'Apothecary Lydon'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2354",
+   "name 'Heimt\u00fcckischer Graub\u00e4r', the database says 'Vicious Gray Bear'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2405",
+   "name 'Todeswache von Tarrens M\u00fchle', the database says 'Tarren Mill Deathguard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2500",
+   "name 'Kapit\u00e4n Hecklebury Smotts', the database says 'Captain Hecklebury Smotts'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2501",
+   "name 'Seewolf MacKinley', the database says '\"Sea Wolf\" MacKinley'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2505",
+   "name 'Salzwasserschnappkiefer', the database says 'Saltwater Snapjaw'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2535",
+   "name 'Maury \"Klumpfu\u00df\" Wilkins', the database says 'Maury \"Club Foot\" Wilkins'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2536",
+   "name 'Jon-Jon die Kr\u00e4he', the database says 'Jon-Jon the Crow'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2537",
+   "name 'Chucky \"Zehn Daumen\"', the database says 'Chucky \"Ten Thumbs\"'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "255849",
+   "name \"Magus von Bolder'ok\", the database says \"Bolder'ok Magus\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "255850",
+   "name \"Schl\u00e4ger von Bolder'ok\", the database says \"Bolder'ok Brute\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "255851",
+   "name 'Ausgewachsener Bleichhauer', the database says 'Mature Paletusk'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "255890",
+   "name 'Haudrauf von Powderfuse', the database says 'Powderfuse Bruiser'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2559",
+   "name 'Hochlandschreiter', the database says 'Highland Strider'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "255901",
+   "name 'Sandkriecher', the database says 'Sand Crawler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "255996",
+   "name \"Grunzerin von Rog'mar\", the database says \"Rog'mar Grunt\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "256392",
+   "name 'Lastkodo', the database says 'Pack Kodo'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "256749",
+   "name \"Lehrling von Rog'mar\", the database says \"Rog'mar Trainee\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "256801",
+   "name 'Murlockrieger', the database says 'Murloc Warrior'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "257429",
+   "name 'W\u00fctender Buddler der Schattenschmiede', the database says 'Furious Shadowforge Digger'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "257861",
+   "name 'Admiral Lemora', the database says 'Admiral Lamora'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "257901",
+   "name 'Bukanier der \u00f6stlichen See', the database says 'Eastsea Buccaneer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "257910",
+   "name 'Musketier der \u00f6stlichen See', the database says 'Eastsea Musketeer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "257915",
+   "name 'R\u00e4uber der \u00f6stlichen See', the database says 'Eastsea Raider'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "257916",
+   "name 'Bombensch\u00fctzin der \u00f6stlichen See', the database says 'Eastsea Bombardier'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "258588",
+   "name 'Riesiger Flusskrebs', the database says 'Jumbo Crawfish'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "258595",
+   "name 'Schn\u00fcffelschnauze', the database says 'Snufflesnout'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "258617",
+   "name 'Schnauber', the database says 'Snort'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "259046",
+   "name 'S\u00fc\u00dfwasserkrokilisk', the database says 'Freshwater Crocolisk'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "259052",
+   "name \"Wilderer von Rog'mar\", the database says \"Rog'mar Poacher\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "259269",
+   "name 'Hochebenenbussard', the database says 'High Plains Buzzard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "259961",
+   "name 'Werftmeister Whizzbuzz', the database says 'Wharfmaster Whizzbuzz'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "260102",
+   "name 'Paladin der Bandarionfestung', the database says 'Bandarion Keep Paladin'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "260235",
+   "name 'Fallenklaue', the database says 'Trapclaw'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "260244",
+   "name 'Monstr\u00f6ser Dreschadon', the database says 'Monstrous Threshadon'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2630",
+   "name 'Totem der Erdbindung', the database says 'Earthbind Totem'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "263380",
+   "name 'Geisterrachen', the database says 'Ghostmaw'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "263615",
+   "name 'Krek der Toxische', the database says 'Krek the Noxious'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2639",
+   "name 'Axtwerferin der Vilebranch', the database says 'Vilebranch Axe Thrower'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2640",
+   "name 'Hexendoktorin der Vilebranch', the database says 'Vilebranch Witch Doctor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "264663",
+   "name 'Toter Orc', the database says 'Dead Orc'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "264850",
+   "name 'Falke', the database says 'Hawk'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2651",
+   "name 'Balgabzieher der Witherbark', the database says 'Witherbark Hideskinner'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2653",
+   "name 'Sadistin der Bleichborken', the database says 'Witherbark Sadist'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2654",
+   "name 'Ruferin der Bleichborken', the database says 'Witherbark Caller'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2655",
+   "name 'Gr\u00fcner Schlamm', the database says 'Green Sludge'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2656",
+   "name 'Jadegr\u00fcner Br\u00fchschlammer', the database says 'Jade Ooze'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2658",
+   "name 'Klingenschnabelgreif', the database says 'Razorbeak Gryphon'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2659",
+   "name 'Klingenschnabelhimmelsf\u00fcrst', the database says 'Razorbeak Skylord'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2680",
+   "name 'Wolfswelpe der Vilebranch', the database says 'Vilebranch Wolf Pup'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "268048",
+   "name 'Abgesandte der Darkspear', the database says 'Darkspear Emissary'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2686",
+   "name 'Brutwache der Witherbark', the database says 'Witherbark Broodguard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "268831",
+   "name 'Ebenenstreuner', the database says 'Plains Prowler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2691",
+   "name 'Hochtalkundschafterin', the database says 'Highvale Outrunner'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2693",
+   "name 'Hochtalsch\u00fctze', the database says 'Highvale Marksman'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2694",
+   "name 'Hochtalwaldl\u00e4uferin', the database says 'Highvale Ranger'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "269452",
+   "name 'Erregbarer Schleim', the database says 'Excitable Slime'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "269454",
+   "name 'Eliteeinheit der Darkspear', the database says 'Darkspear Elite'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "269756",
+   "name 'B\u00f6swilliges Trugbild', the database says 'Malevolent Mirage'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2701",
+   "name 'Oger der Staubspeier', the database says 'Dustbelcher Ogre'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "270772",
+   "name \"Hexendoktor Ti'ik\", the database says \"Witch Doctor Ti'ik\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "270807",
+   "name 'Verhexte Larve', the database says 'Hexed Larva'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2715",
+   "name 'Schl\u00e4ger der Staubspeier', the database says 'Dustbelcher Brute'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2717",
+   "name 'Raufer der Staubspeier', the database says 'Dustbelcher Mauler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2718",
+   "name 'Schamane der Staubspeier', the database says 'Dustbelcher Shaman'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "272315",
+   "name 'Salzpanzerschnapper', the database says 'Brineshell Snapper'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2727",
+   "name 'Klippenkojote', the database says 'Crag Coyote'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2728",
+   "name 'Wilder Klippenkojote', the database says 'Feral Crag Coyote'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2729",
+   "name 'Alter Klippenkojote', the database says 'Elder Crag Coyote'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2731",
+   "name 'Kammpirscher', the database says 'Ridge Stalker'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2732",
+   "name 'Kammj\u00e4gerin', the database says 'Ridge Huntress'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2734",
+   "name 'Kammpirscherpatriarch', the database says 'Ridge Stalker Patriarch'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2735",
+   "name 'Kleiner Felselementar', the database says 'Lesser Rock Elemental'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2743",
+   "name 'Krieger der Schattenschmiede', the database says 'Shadowforge Warrior'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "274974",
+   "name 'W\u00fctender Grunzer von Orgrimmar', the database says 'Enraged Orgrimmar Grunt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "276110",
+   "name 'Ritter der Trauer', the database says 'Knight of Mourning'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "276800",
+   "name 'Schneller olivfarbener Raptor', the database says 'Swift Olive Raptor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "276803",
+   "name 'Schneller blauer Raptor', the database says 'Swift Blue Raptor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2785",
+   "name 'Theldurin der Verirrte', the database says 'Theldurin the Lost'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2830",
+   "name 'Bussard', the database says 'Buzzard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2831",
+   "name 'Riesenbussard', the database says 'Giant Buzzard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2892",
+   "name 'Seher der Steingrufttroggs', the database says 'Stonevault Seer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2893",
+   "name 'Knochenknacker der Steingrufttroggs', the database says 'Stonevault Bonesnapper'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2894",
+   "name 'Schamane der Steingrufttroggs', the database says 'Stonevault Shaman'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2924",
+   "name 'Silberm\u00e4hnenwolf', the database says 'Silvermane Wolf'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2925",
+   "name 'Silberm\u00e4hnenheuler', the database says 'Silvermane Howler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2926",
+   "name 'Silberm\u00e4hnenpirscher', the database says 'Silvermane Stalker'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2927",
+   "name 'Heimt\u00fcckische Eulenbestie', the database says 'Vicious Owlbeast'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2928",
+   "name 'Primitive Eulenbestie', the database says 'Primitive Owlbeast'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "2929",
+   "name 'Wilde Eulenbestie', the database says 'Savage Owlbeast'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3099",
+   "name 'Scheckiger Terroreber', the database says 'Dire Mottled Boar'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3100",
+   "name 'Alter scheckiger Eber', the database says 'Elder Mottled Boar'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3104",
+   "name 'Makruramuschelhaut', the database says 'Makrura Shellhide'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3110",
+   "name 'Schaudermagenkrokilisk', the database says 'Dreadmaw Crocolisk'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3125",
+   "name 'Rasselnder Skorpid', the database says 'Clattering Scorpid'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3130",
+   "name 'Donnerechse', the database says 'Thunder Lizard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3144",
+   "name 'Etrigg', the database says 'Eitrigg'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3188",
+   "name 'Meister Gadrin', the database says 'Master Gadrin'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3234",
+   "name 'Verirrter Brachlandkodo', the database says 'Lost Barrens Kodo'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3242",
+   "name 'Zhevra-L\u00e4ufer', the database says 'Zhevra Runner'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3244",
+   "name 'Gro\u00dfer Ebenenschreiter', the database says 'Greater Plainstrider'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3245",
+   "name 'St\u00f6rrischer Ebenenschreiter', the database says 'Ornery Plainstrider'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3246",
+   "name 'Fl\u00fcchtiger Ebenenschreiter', the database says 'Fleeting Plainstrider'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3248",
+   "name 'Brachlandgiraffe', the database says 'Barrens Giraffe'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3254",
+   "name 'Bluthornschmetterschwanz', the database says 'Sunscale Lashtail'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3255",
+   "name 'Bluthornkreischer', the database says 'Sunscale Screecher'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3256",
+   "name 'Bluthornsensenklaue', the database says 'Sunscale Scytheclaw'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3272",
+   "name 'Z\u00e4nker der Kolkar', the database says 'Kolkar Wrangler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3273",
+   "name 'Sturmruferin der Kolkar', the database says 'Kolkar Stormer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3274",
+   "name 'Rudell\u00e4ufer der Kolkar', the database says 'Kolkar Pack Runner'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3275",
+   "name 'Marodeur der Kolkar', the database says 'Kolkar Marauder'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3292",
+   "name 'Braumeister Drohn', the database says 'Brewmaster Drohn'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3296",
+   "name 'Grunzerin von Orgrimmar', the database says 'Orgrimmar Grunt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3297",
+   "name \"Beh\u00fcterin von Sen'jin\", the database says \"Sen'jin Watcher\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3304",
+   "name 'Meister Vornal', the database says 'Master Vornal'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3395",
+   "name 'Verog der Derwisch', the database says 'Verog the Dervish'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3397",
+   "name 'Blutst\u00fcrmer der Kolkar', the database says 'Kolkar Bloodcharger'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3425",
+   "name 'Savannenstreuner', the database says 'Savannah Prowler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "3461",
+   "name 'Oasenschnappkiefer', the database says 'Oasis Snapjaw'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4007",
+   "name 'Kluftmoosgiftspucker', the database says 'Deepmoss Venomspitter'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4008",
+   "name 'Klippenst\u00fcrmer', the database says 'Cliff Stormer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4009",
+   "name 'Tobender Klippenst\u00fcrmer', the database says 'Raging Cliff Stormer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4127",
+   "name 'Fleischrei\u00dferhy\u00e4ne', the database says 'Hecklefang Hyena'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4316",
+   "name 'Rudelhund der Kolkar', the database says 'Kolkar Packhound'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4351",
+   "name 'Blutsumpfraptor', the database says 'Bloodfen Raptor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4374",
+   "name 'Strashazhydra', the database says 'Strashaz Hydra'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4390",
+   "name 'Alter D\u00fcsterdrescher', the database says 'Elder Murk Thresher'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4397",
+   "name 'Dornenschlammpanzer', the database says 'Mudrock Spikeshell'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4411",
+   "name 'Dunkelzahnlauerer', the database says 'Darkfang Lurker'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4465",
+   "name 'Krieger der Vilebranch', the database says 'Vilebranch Warrior'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4466",
+   "name 'Skalpierer der Vilebranch', the database says 'Vilebranch Scalper'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4467",
+   "name 'Sterndeuterin der Vilebranch', the database says 'Vilebranch Soothsayer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4500",
+   "name \"Oberanf\u00fchrer Mok'Morokk\", the database says \"Overlord Mok'Morokk\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4618",
+   "name 'Martek der Verbannte', the database says 'Martek the Exiled'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4624",
+   "name 'Haudrauf von Booty Bay', the database says 'Booty Bay Bruiser'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4844",
+   "name 'Feldmesser der Schattenschmiede', the database says 'Shadowforge Surveyor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4845",
+   "name 'Grobian der Schattenschmiede', the database says 'Shadowforge Ruffian'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4851",
+   "name 'Felskauer der Steingrufttroggs', the database says 'Stonevault Rockchewer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4856",
+   "name 'H\u00f6hlenj\u00e4ger der Steingrufttroggs', the database says 'Stonevault Cave Hunter'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "4953",
+   "name 'Mokassin', the database says 'Moccasin'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5184",
+   "name 'Wachposten von Theramore', the database says 'Theramore Sentry'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5204",
+   "name 'Apothekerin Zinge', the database says 'Apothecary Zinge'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5419",
+   "name 'Glashautbasilisk', the database says 'Glasshide Basilisk'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5422",
+   "name 'Skorpidj\u00e4ger', the database says 'Scorpid Hunter'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5424",
+   "name 'Skorpidd\u00fcnenpirscher', the database says 'Scorpid Dunestalker'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5425",
+   "name 'Verhungernde Eiterpfote', the database says 'Starving Blisterpaw'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5426",
+   "name 'Eiterpfotenhy\u00e4ne', the database says 'Blisterpaw Hyena'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5459",
+   "name 'Tunnelgr\u00e4ber der Centipaar', the database says 'Centipaar Tunneler'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5471",
+   "name 'Oger der D\u00fcnenbrecher', the database says 'Dunemaul Ogre'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5472",
+   "name 'Vollstrecker der D\u00fcnenbrecher', the database says 'Dunemaul Enforcer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5473",
+   "name 'Ogermagier der D\u00fcnenbrecher', the database says 'Dunemaul Ogre Mage'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5474",
+   "name 'Schl\u00e4ger der D\u00fcnenbrecher', the database says 'Dunemaul Brute'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5594",
+   "name 'Alchimist Pestlezugg', the database says 'Alchemist Pestlezugg'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5598",
+   "name \"Verbannter der Atal'ai\", the database says \"Atal'ai Exile\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5624",
+   "name 'W\u00e4chter von Undercity', the database says 'Undercity Guardian'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5645",
+   "name 'Balgabzieher der Sandfury', the database says 'Sandfury Hideskinner'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5646",
+   "name 'Axtwerferin der Sandw\u00fcter', the database says 'Sandfury Axe Thrower'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5647",
+   "name 'Feuerrufer der Sandfury', the database says 'Sandfury Firecaller'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5953",
+   "name 'Grunzerin von Klingenh\u00fcgel', the database says 'Razor Hill Grunt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "6112",
+   "name 'Totem des Windzorns', the database says 'Windfury Totem'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "6491",
+   "name 'Geistheilerin', the database says 'Spirit Healer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "6733",
+   "name 'Schl\u00e4ger der Steingrufttroggs', the database says 'Stonevault Basher'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "6741",
+   "name 'Gastwirt Norman', the database says 'Innkeeper Norman'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "6791",
+   "name 'Gastwirt Wiley', the database says 'Innkeeper Wiley'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "686",
+   "name 'Schmetterschwanz', the database says 'Lashtail Raptor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "687",
+   "name 'Dschungelpirscher', the database says 'Jungle Stalker'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "721",
+   "name 'Hase', the database says 'Rabbit'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7387",
+   "name 'Gr\u00fcnfl\u00fcgel-Ara', the database says 'Green Wing Macaw'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7394",
+   "name 'Ancona-Huhn', the database says 'Ancona Chicken'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7724",
+   "name 'Leitender Feldmesser Fizzledowser', the database says 'Senior Surveyor Fizzledowser'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7730",
+   "name 'Grunzerin des Steinkrallengebirges', the database says 'Stonetalon Grunt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7731",
+   "name 'Gastwirt Jayka', the database says 'Innkeeper Jayka'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7733",
+   "name 'Gastwirt Fizzgrimble', the database says 'Innkeeper Fizzgrimble'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7767",
+   "name 'Teufelsj\u00e4ger der Witherbark', the database says 'Witherbark Felhunter'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7768",
+   "name 'Blutling der Witherbark', the database says 'Witherbark Bloodling'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7806",
+   "name 'Leitroboter OOX-09/HL', the database says 'Homing Robot OOX-09/HL'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7882",
+   "name 'Sicherheitchef Bilgewhizzle', the database says 'Security Chief Bilgewhizzle'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7996",
+   "name 'Qiaga die Bewahrerin', the database says 'Qiaga the Keeper'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "8016",
+   "name 'Wache des Brachlandes', the database says 'Barrens Guard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "8155",
+   "name 'Grunzerin von Kargath', the database says 'Kargath Grunt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "8390",
+   "name 'Chemiker Cuely', the database says 'Chemist Cuely'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "8672",
+   "name 'Auktionator Leeka', the database says 'Auctioneer Leeka'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "8673",
+   "name 'Auktionator Thathung', the database says 'Auctioneer Thathung'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "8674",
+   "name 'Auktionator Rikno Noragg', the database says 'Auctioneer Stampi'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "8881",
+   "name 'Reitwidder', the database says 'Riding Ram'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "8883",
+   "name 'Reitpferd', the database says 'Riding Horse'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "8885",
+   "name 'Reitraptor', the database says 'Riding Raptor'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "9356",
+   "name \"Gastwirt Shul'kar\", the database says \"Innkeeper Shul'kar\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "9396",
+   "name 'Bodentrommler', the database says 'Ground Pounder'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "9460",
+   "name 'Haudrauf von Gadgetzan', the database says 'Gadgetzan Bruiser'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "9856",
+   "name 'Auktionator Grimful', the database says 'Auctioneer Grimful'"
+  ],
+  [
+   "removed",
+   "u9d49447a6009x6dbsmk",
+   "obj",
+   "1617",
+   "bad or test name '|cffffd100[17] Rot Hide Ichor|r'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "obj",
+   "1734",
+   "name 'Goldvorkommen', the database says 'Gold Vein'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "obj",
+   "1735",
+   "name 'Eisenvorkommen', the database says 'Iron Deposit'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "obj",
+   "2040",
+   "name 'Mithrilvorkommen', the database says 'Mithril Deposit'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "obj",
+   "2047",
+   "name 'Echtsilbervorkommen', the database says 'Truesilver Deposit'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "obj",
+   "324",
+   "name 'Kleines Thoriumvorkommen', the database says 'Small Thorium Vein'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "obj",
+   "620422",
+   "name 'Flusskraut', the database says 'Riverweed'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "obj",
+   "629472",
+   "name 'Schatzkiste des Admirals', the database says \"Admiral's Treasure Chest\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "1061",
+   "title 'Die Geister des Steinkrallengebirges', the database says 'The Spirits of Stonetalon'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "1062",
+   "title 'Goblin-Eindringlinge', the database says 'Goblin Invaders'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "1087",
+   "title \"Cenarius' Verm\u00e4chtnis\", the database says \"Cenarius' Legacy\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "1166",
+   "title \"Oberanf\u00fchrer Mok'Morokks Sorgen\", the database says \"Overlord Mok'Morokk's Concern\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "1419",
+   "title 'Kojoten-Diebe', the database says 'Coyote Thieves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "1420",
+   "title 'Bericht f\u00fcr Helgrum', the database says 'Report to Helgrum'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "1446",
+   "title \"Jammal'an der Prophet\", the database says \"Jammal'an the Prophet\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2202",
+   "title 'Reagenzsuche in Uldaman', the database says 'Uldaman Reagent Run'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2258",
+   "title 'Reagenzien-Suche im \u00d6dland', the database says 'Badlands Reagent Run'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2278",
+   "title 'Die Platinscheiben', the database says 'The Platinum Discs'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2280",
+   "title 'Die Platinscheiben', the database says 'The Platinum Discs'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2283",
+   "title 'Wiederbeschaffung der Halskette', the database says 'Necklace Recovery'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2284",
+   "title 'Wiederbeschaffung der Halskette, Teil 2', the database says 'Necklace Recovery, Take 2'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2342",
+   "title 'Wiederbeschaffte Sch\u00e4tze', the database says 'Reclaimed Treasures'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2418",
+   "title 'Kraftsteine', the database says 'Power Stones'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2742",
+   "title \"Rin'ji steckt in der Falle!\", the database says \"Rin'ji is Trapped!\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2782",
+   "title \"Rin'jis Geheimnis\", the database says \"Rin'ji's Secret\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2874",
+   "title 'Lieferung f\u00fcr MacKinley', the database says 'Deliver to MacKinley'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2934",
+   "title 'Unbesch\u00e4digter Giftbeutel', the database says 'Undamaged Venom Sac'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2935",
+   "title 'Konsultiert Meister Gadrin', the database says 'Consult Master Gadrin'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2936",
+   "title 'Der Spinnengott', the database says 'The Spider God'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2995",
+   "title 'Nachrichtenwege', the database says 'Lines of Communication'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "3341",
+   "title 'Das Ende bringen', the database says 'Bring the End'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "3568",
+   "title 'Verbreitete Verderbnis', the database says 'Seeping Corruption'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "3821",
+   "title 'Schreckensfels', the database says 'Dreadmaul Rock'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "3906",
+   "title 'Disharmonie der Flamme', the database says 'Disharmony of Flame'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "4081",
+   "title 'SOFORT T\u00d6TEN: Dunkeleisenzwerge', the database says 'KILL ON SIGHT: Dark Iron Dwarves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "4293",
+   "title 'Eine Br\u00fchschleimerprobe...', the database says 'A Sample of Slime...'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "4294",
+   "title '...und eine Menge Br\u00fchschlammer', the database says '... and a Batch of Ooze'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "4300",
+   "title 'Knochenklingenwaffen', the database says 'Bone-Bladed Weapons'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "566",
+   "title 'GESUCHT: Baron Vardus', the database says 'WANTED: Baron Vardus'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "609",
+   "title 'Voodooschulden', the database says 'Voodoo Dues'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "6282",
+   "title 'Harpyien drohen', the database says 'Harpies Threaten'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "6284",
+   "title 'Arachnophobie', the database says 'Arachnophobia'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "649",
+   "title 'Bergung der Welle', the database says 'Ripple Recovery'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "650",
+   "title 'Bergung der Welle', the database says 'Ripple Recovery'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "6548",
+   "title 'R\u00e4cht mein Dorf', the database says 'Avenge My Village'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "6629",
+   "title 'T\u00f6tet Grundig Finsterwolke', the database says 'Kill Grundig Darkcloud'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "703",
+   "title 'Gegrillte Bussardfl\u00fcgel', the database says 'Barbecued Buzzard Wings'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "705",
+   "title 'Perlentauchen', the database says 'Pearl Diving'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "709",
+   "title 'L\u00f6sung der Verdammnis', the database says 'Solution to Doom'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "7815",
+   "title 'Schnappkiefer, Alter!', the database says 'Snapjaws, Mon!'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "7816",
+   "title 'Gammerita, Alter!', the database says 'Gammerita, Mon!'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "782",
+   "title 'Zerbrochene Allianzen', the database says 'Broken Alliances'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "7828",
+   "title 'Die Pirsch auf die Pirscher', the database says 'Stalking the Stalkers'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "7830",
+   "title 'Die Gefallenen r\u00e4chen', the database says 'Avenging the Fallen'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "7840",
+   "title 'Lards vergessene Brotzeit', the database says 'Lard Lost His Lunch'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "7845",
+   "title 'Die Entf\u00fchrung des \u00c4lteren Torntusk', the database says 'Kidnapped Elder Torntusk!'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "7849",
+   "title 'Die getrennten Br\u00fcder', the database says 'Separation Anxiety'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "7850",
+   "title 'Dunkle Gef\u00e4\u00dfe', the database says 'Dark Vessels'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "7861",
+   "title 'GESUCHT: \u00dcble Priesterin Hexx und ihre Diener', the database says 'WANTED: Vile Priestess Hexx and Her Minions'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "7862",
+   "title 'Offener Posten: Wachbefehlshaber von Revantusk', the database says 'Job Opening: Guard Captain of Revantusk Village'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "81949",
+   "title 'Legenden der Gezeitenweisen', the database says 'Legends of the Tidesages'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "82",
+   "title 'Erkundung des Giftigen Unterschlupfes', the database says 'Noxious Lair Investigation'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "821",
+   "title 'Chens leeres F\u00e4sschen', the database says \"Chen's Empty Keg\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "8273",
+   "title 'Orans Dankbarkeit', the database says \"Oran's Gratitude\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "851",
+   "title 'Verog der Derwisch', the database says 'Verog the Dervish'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "852",
+   "title 'Hezrul Blutmal', the database says 'Hezrul Bloodmark'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "864",
+   "title 'Kehrt zu Apothekerin Zinge zur\u00fcck', the database says 'Return to Apothecary Zinge'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "86576",
+   "title 'Blutfurienzierrat', the database says 'Bloodfury Trinkets'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "877",
+   "title 'Die brackige Oase', the database says 'The Stagnant Oasis'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "880",
+   "title 'Ver\u00e4nderte Wesen', the database says 'Altered Beings'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "905",
+   "title 'Die w\u00fctenden Sensenklauen', the database says 'The Angry Scytheclaws'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "91735",
+   "title 'Entfernter Kontakt', the database says 'Remote Contact'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "93030",
+   "title 'Der Ritter der Trauer', the database says 'The Knight of Mourning'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "94734",
+   "title 'Ein Schweineschmaus', the database says \"A Boar's Delight\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "94737",
+   "title 'Ein Leckerli f\u00fcr einen Freund', the database says 'A Treat for a Friend'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "94965",
+   "title 'Blutmeisterring', the database says \"Bloodmaster's Ring\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "95063",
+   "title 'Blutmeisterring', the database says \"Bloodmaster's Ring\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "95124",
+   "title 'Admiral Lemora', the database says 'Admiral Lamora'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "95165",
+   "title 'Sch\u00f6nen Flug, Ihr Salzwasserhalunken!', the database says 'See Ya, Scallywags!'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "95183",
+   "title 'Schritt eins: Stein', the database says 'Step One: Rock'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "95267",
+   "title 'Das Ungeheuer taucht auf', the database says 'The Monster Surfaces'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "95283",
+   "title \"Die vermissten Kor'kron\", the database says \"The Missing Kor'kron\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "95284",
+   "title 'Die Elite der Elite', the database says 'The Elite of the Elite'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "95285",
+   "title 'Zur falschen Zeit am rechten Ort', the database says 'Right Place, Wrong Time'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "95309",
+   "title 'Kein Orc bleibt zur\u00fcck', the database says 'No Orc Left Behind'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "95454",
+   "title \"Die Ehre der Kor'kron\", the database says \"The Honor of the Kor'kron\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "95483",
+   "title 'Das muss Thrall wissen', the database says 'Thrall Needs to Know'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "96026",
+   "title 'Schritt zwei: Mehr Stein', the database says 'Step Two: More Rock'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "96332",
+   "title 'Ein wenig Vergeltung', the database says 'A Little Payback'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "96334",
+   "title 'Blutrote Kopft\u00fccher', the database says 'Blood Red Bandanas'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "96335",
+   "title 'Der Mann in Eisenketten', the database says 'The Man in the Iron Chains'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "96337",
+   "title 'Wertvoller als Gold', the database says 'More Valuable Than Gold'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "96369",
+   "title 'Schlechte Nachrichten f\u00fcr Folkar', the database says 'Bad News for Folkar'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "97530",
+   "title 'Was die D\u00fcnenbrecher stahlen', the database says 'Dunemaul Dues'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "97663",
+   "title 'Vorr\u00e4te und Forscherdrang', the database says 'Supplies and Studies'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "98203",
+   "title \"Hexendoktor Ti'ik\", the database says \"Witch Doctor Ti'ik\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "99187",
+   "title 'Das Reliquiar von Tyr', the database says 'The Reliquary of Tyr'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "992",
+   "title 'Gadgetzan Wassersondierung', the database says 'Gadgetzan Water Survey'"
+  ],
+  [
+   "held",
    "ua33bbe570418xqmtcxw",
    "item",
    "4570",
@@ -1401,7 +6336,7 @@
    "udee98454002dxa6ptna",
    "item",
    "15219",
-   "name 'Dimensional Blade of Strength', the database says 'Dimensional Blade'"
+   "name 'Dimensional Blade of Strength', the database says 'Dimensional Blade of the Champion'"
   ],
   [
    "held",
@@ -1447,14 +6382,19 @@
   ]
  ],
  "stats": {
+  "relay-fmh2tcimhii3": {
+   "held": 39,
+   "ok": 38,
+   "removed": 0
+  },
   "relay-kzlo9t3xyoef": {
    "held": 0,
    "ok": 292,
    "removed": 0
   },
   "u291dfdc68f12x45yfhg": {
-   "held": 26,
-   "ok": 684,
+   "held": 25,
+   "ok": 685,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
@@ -1474,8 +6414,8 @@
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 5,
-   "ok": 298,
-   "removed": 3
+   "ok": 323,
+   "removed": 4
   },
   "u6f984c61879dx6f4kza": {
    "held": 23,
@@ -1486,6 +6426,11 @@
    "held": 0,
    "ok": 150,
    "removed": 12
+  },
+  "u9d49447a6009x6dbsmk": {
+   "held": 665,
+   "ok": 630,
+   "removed": 1
   },
   "ua33bbe570418xqmtcxw": {
    "held": 10,
