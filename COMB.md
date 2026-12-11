@@ -1,10 +1,10 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-11 09:56 UTC against the published database (data 8bc73ad3aeee3b1d). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-11 11:41 UTC against the published database (data ad209967ffbbbd4d). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 5708 |
+| kept | 5710 |
 | held (waiting for 2 players) | 149 |
 | removed (junk / fake) | 43 |
 | recordings checked | 13 |
@@ -19,7 +19,7 @@ Checked 2026-12-11 09:56 UTC against the published database (data 8bc73ad3aeee3b
 | u526e7d695fadxkzlo9t | 781 | 17 | 18 |  |
 | u673856c8f840xup6euf | 566 | 9 | 9 |  |
 | u6dc422ef42baxwfb8tw | 287 | 5 | 3 |  |
-| u6f984c61879dx6f4kza | 664 | 23 | 0 |  |
+| u6f984c61879dx6f4kza | 666 | 23 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
 | ua33bbe570418xqmtcxw | 652 | 10 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
