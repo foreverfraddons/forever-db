@@ -36,7 +36,7 @@ Forever-only entries (only the Forever source has them): npc 5093, obj 760, item
 | item.ilvl | 554 |
 | item.skillRank | 461 |
 | item.races | 297 |
-| quest.minLevel | 291 |
+| quest.minLevel | 290 |
 | item.quality | 289 |
 | item.name | 178 |
 | quest.level | 125 |
