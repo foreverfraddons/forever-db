@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-11 19:30 UTC against the published database (data d3420f4dd9ddbd9b). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-11 20:51 UTC against the published database (data 62badc24d4282ae2). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 6596 |
-| held (waiting for 2 players) | 904 |
-| removed (junk / fake) | 51 |
+| kept | 6679 |
+| held (waiting for 2 players) | 906 |
+| removed (junk / fake) | 54 |
 | recordings checked | 17 |
 
 ## Senders
@@ -16,9 +16,9 @@ Checked 2026-12-11 19:30 UTC against the published database (data d3420f4dd9ddbd
 | relay-fmh2tcimhii3 | 39 | 38 | 0 |  |
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 688 | 25 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 1024 | 41 | 1 |  |
+| u4f815cc1a4b6xhjt8yf | 1057 | 41 | 1 |  |
 | u526e7d695fadxkzlo9t | 781 | 17 | 18 |  |
-| u673856c8f840xup6euf | 576 | 12 | 14 |  |
+| u673856c8f840xup6euf | 626 | 14 | 17 |  |
 | u6dc422ef42baxwfb8tw | 324 | 5 | 5 |  |
 | u6f984c61879dx6f4kza | 678 | 23 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
@@ -26,7 +26,7 @@ Checked 2026-12-11 19:30 UTC against the published database (data d3420f4dd9ddbd
 | ua33bbe570418xqmtcxw | 653 | 9 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
 
-## Removed (51)
+## Removed (54)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -49,6 +49,7 @@ Checked 2026-12-11 19:30 UTC against the published database (data d3420f4dd9ddbd
 - `u526e7d695fadxkzlo9t` resp o32 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c1057 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c11740 - impossible respawn {'lo': 37, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c1826 - impossible respawn {'lo': 66, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c1831 - impossible respawn {'lo': 32, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c2358 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
@@ -59,7 +60,9 @@ Checked 2026-12-11 19:30 UTC against the published database (data d3420f4dd9ddbd
 - `u673856c8f840xup6euf` resp c6514 - impossible respawn {'lo': 50, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c7092 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c9164 - impossible respawn {'lo': 121, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c9622 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c9683 - impossible respawn {'lo': 186, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c9684 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp o166863 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
@@ -80,7 +83,7 @@ Checked 2026-12-11 19:30 UTC against the published database (data d3420f4dd9ddbd
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009x6dbsmk` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (904)
+## Held (906)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -209,6 +212,8 @@ Checked 2026-12-11 19:30 UTC against the published database (data d3420f4dd9ddbd
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
 - `u673856c8f840xup6euf` obj 166863 - name 'Ravasaur Hunter', the database says 'Fresh Threshadon Carcass'
 - `u673856c8f840xup6euf` obj 175802 - name 'Andorhal Watch', the database says 'Small Lockbox'
+- `u673856c8f840xup6euf` qst 8283 - title 'WANTED: Deathclasp, Terror of the Sands', the database says 'Wanted - Deathclasp, Terror of the Sands'
+- `u673856c8f840xup6euf` resp c11735 - 29 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp c9163 - 59 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp c9167 - 46 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp o164778 - 338 s from 1 timing(s) (needs 3, or 2 players)
@@ -380,6 +385,4 @@ Checked 2026-12-11 19:30 UTC against the published database (data d3420f4dd9ddbd
 - `u9d49447a6009x6dbsmk` item 2605 - name 'Grüner Farbstoff', the database says 'Green Dye'
 - `u9d49447a6009x6dbsmk` item 262890 - name 'Versiegelte Verfügung des Fachmanns', the database says "Sealed Artisan's Writ"
 - `u9d49447a6009x6dbsmk` item 265806 - name 'Flusskraut', the database says 'Riverweed'
-- `u9d49447a6009x6dbsmk` item 265808 - name 'Süßbeere', the database says 'Sweetberry'
-- `u9d49447a6009x6dbsmk` item 268505 - name 'Ferngezündete Sprengladung', the database says 'Remote Explosive Charge'
-- ... and 604 more (comb.json has them all)
+- ... and 606 more (comb.json has them all)

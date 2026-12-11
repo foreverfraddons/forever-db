@@ -1026,6 +1026,13 @@
    "name 'Andorhal Watch', the database says 'Small Lockbox'"
   ],
   [
+   "held",
+   "u673856c8f840xup6euf",
+   "qst",
+   "8283",
+   "title 'WANTED: Deathclasp, Terror of the Sands', the database says 'Wanted - Deathclasp, Terror of the Sands'"
+  ],
+  [
    "removed",
    "u673856c8f840xup6euf",
    "resp",
@@ -1038,6 +1045,20 @@
    "resp",
    "c10605",
    "impossible respawn {'lo': 11, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c11735",
+   "29 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c11740",
+   "impossible respawn {'lo': 37, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -1127,8 +1148,22 @@
    "removed",
    "u673856c8f840xup6euf",
    "resp",
+   "c9622",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
    "c9683",
    "impossible respawn {'lo': 186, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c9684",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
   ],
   [
    "held",
@@ -6707,7 +6742,7 @@
   },
   "u4f815cc1a4b6xhjt8yf": {
    "held": 41,
-   "ok": 1024,
+   "ok": 1057,
    "removed": 1
   },
   "u526e7d695fadxkzlo9t": {
@@ -6716,9 +6751,9 @@
    "removed": 18
   },
   "u673856c8f840xup6euf": {
-   "held": 12,
-   "ok": 576,
-   "removed": 14
+   "held": 14,
+   "ok": 626,
+   "removed": 17
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 5,
