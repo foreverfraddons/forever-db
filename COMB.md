@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-11 05:47 UTC against the published database (data 334e9e8203214618). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-11 07:54 UTC against the published database (data a0f1932091fc8426). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 5554 |
-| held (waiting for 2 players) | 143 |
-| removed (junk / fake) | 42 |
+| kept | 5577 |
+| held (waiting for 2 players) | 144 |
+| removed (junk / fake) | 43 |
 | recordings checked | 13 |
 
 ## Senders
@@ -15,7 +15,7 @@ Checked 2026-12-11 05:47 UTC against the published database (data 334e9e82032146
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 551 | 23 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 904 | 30 | 0 |  |
+| u4f815cc1a4b6xhjt8yf | 927 | 31 | 1 |  |
 | u526e7d695fadxkzlo9t | 781 | 17 | 18 |  |
 | u673856c8f840xup6euf | 566 | 9 | 9 |  |
 | u6dc422ef42baxwfb8tw | 287 | 5 | 3 |  |
@@ -24,8 +24,9 @@ Checked 2026-12-11 05:47 UTC against the published database (data 334e9e82032146
 | ua33bbe570418xqmtcxw | 652 | 10 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
 
-## Removed (42)
+## Removed (43)
 
+- `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c122 - impossible respawn {'lo': 62, 'n': 0, 's': 0}
 - `u526e7d695fadxkzlo9t` resp c126 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
@@ -69,7 +70,7 @@ Checked 2026-12-11 05:47 UTC against the published database (data 334e9e82032146
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (143)
+## Held (144)
 
 - `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
@@ -107,6 +108,7 @@ Checked 2026-12-11 05:47 UTC against the published database (data 334e9e82032146
 - `u4f815cc1a4b6xhjt8yf` item 10236 - name 'Engraved Leggings of the Bear', the database says 'Engraved Leggings'
 - `u4f815cc1a4b6xhjt8yf` item 10248 - name "Master's Bracers of Nature Protection", the database says "Master's Bracers"
 - `u4f815cc1a4b6xhjt8yf` item 10380 - name "Commander's Gauntlets of the Owl", the database says "Commander's Gauntlets"
+- `u4f815cc1a4b6xhjt8yf` item 10383 - name "Commander's Pauldrons of the Defender", the database says "Commander's Pauldrons"
 - `u4f815cc1a4b6xhjt8yf` item 10390 - name 'Hyperion Pauldrons of the Wolf', the database says 'Hyperion Pauldrons'
 - `u4f815cc1a4b6xhjt8yf` item 11980 - name 'Opal Ring of Power', the database says 'Opal Ring'
 - `u4f815cc1a4b6xhjt8yf` item 13386 - name 'Archivist Cape of the Elder', the database says 'Archivist Cape'
