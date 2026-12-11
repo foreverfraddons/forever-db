@@ -65,7 +65,9 @@ def road_mask(tex_mcnk, mdid, big):
     return out
 M2MIN = float(os.environ.get("M2MIN", "0"))
 DETAIL = os.environ.get("DETAIL") == "1"
-NO40 = os.environ.get("NO40", "1") == "1"  # faces flagged 0x40 are walk-through (checked: Orgrimmar 20 / 20 and Darnassus 17 / 20 vendor paths without them, 18 and 5 with)   # count "detail" render faces as solid too   # objects smaller than this across (yd) are left out; < 0 = no objects
+DOODADS = os.environ.get("DOODADS", "0") == "1"   # v3: WMOs' own doodads (bridges, stairs) - 0 = v2 behaviour
+NO40 = os.environ.get("NO40", "1") == "1"
+COL40 = os.environ.get("COL40", "0") == "1"         # v3: keep 0x40 faces that are also collision (0x08)  # faces flagged 0x40 are walk-through (checked: Orgrimmar 20 / 20 and Darnassus 17 / 20 vendor paths without them, 18 and 5 with)   # count "detail" render faces as solid too   # objects smaller than this across (yd) are left out; < 0 = no objects
 
 def chunks(d):
     return casc.chunks(d)
@@ -85,6 +87,7 @@ class World:
         self.cache = {}
         self.wmo = {}
         self.m2 = {}
+        self.dset = {}
 
     def read(self, fid):
         return self.s.read(fid) if fid else None
@@ -168,6 +171,7 @@ class World:
                         hi = struct.unpack_from("<3f", body, i * 64 + 44)
                         fl, dset, nset, sc = struct.unpack_from("<4H", body, i * 64 + 56)
                         if fl & 0x8:
+                            self.dset[uid] = dset
                             bx = sorted([O - lo[2], O - hi[2]]); by = sorted([O - lo[0], O - hi[0]])
                             out.append(("wmo", nid, uid, pos, rot, (sc / 1024.0) if (fl & 0x4) else 1.0, (bx[0], bx[1], by[0], by[1])))
                 elif tag == "MDDF":
@@ -181,17 +185,45 @@ class World:
         self.cache[key] = out
         return out
 
-    def wmo_tris(self, fid):
-        if fid in self.wmo: return self.wmo[fid]
+    def wmo_tris(self, fid, dset=0):
+        if (fid, dset) in self.wmo: return self.wmo[(fid, dset)]
         V, T = [], []
         root = self.read(fid)
         groups = []
+        mods = modi = modd = None
         if root:
             ng = 0
             for tag, body in chunks(root):
                 if tag == "MOHD": ng = struct.unpack_from("<I", body, 4)[0]
                 elif tag == "GFID": groups = list(struct.unpack_from("<%dI" % (len(body) // 4), body, 0))
+                elif tag == "MODS": mods = body
+                elif tag == "MODI": modi = struct.unpack_from("<%dI" % (len(body) // 4), body, 0)
+                elif tag == "MODD": modd = body
             groups = groups[:ng] if ng else groups
+        # the model's own doodads (v3, 2026-12-11: the Undercity's bridges are doodads of its WMO): set 0 (always) and
+        # the placement's set; each M2's collision, turned by its quaternion, scaled, moved - in the WMO's own space
+        if DOODADS and mods and modi and modd:
+            sets = [0] + ([dset] if dset and dset * 32 + 32 <= len(mods) else [])
+            for si in sets:
+                start, count = struct.unpack_from("<2I", mods, si * 32 + 20)
+                for k in range(start, min(start + count, len(modd) // 40)):
+                    ni = struct.unpack_from("<I", modd, k * 40)[0] & 0xFFFFFF
+                    if ni >= len(modi) or not modi[ni]: continue
+                    px, py, pz, qx, qy, qz, qw, sc = struct.unpack_from("<8f", modd, k * 40 + 4)
+                    mv, mt = self.m2_tris(modi[ni])
+                    if not mt: continue
+                    if M2MIN > 0:
+                        xs = [v[0] for v in mv]; ys = [v[1] for v in mv]
+                        if max(max(xs) - min(xs), max(ys) - min(ys)) * sc < M2MIN: continue
+                    R = ((1 - 2 * (qy * qy + qz * qz), 2 * (qx * qy - qz * qw), 2 * (qx * qz + qy * qw)),
+                         (2 * (qx * qy + qz * qw), 1 - 2 * (qx * qx + qz * qz), 2 * (qy * qz - qx * qw)),
+                         (2 * (qx * qz - qy * qw), 2 * (qy * qz + qx * qw), 1 - 2 * (qx * qx + qy * qy)))
+                    base = len(V)
+                    for v in mv:
+                        V.append((px + sc * (R[0][0] * v[0] + R[0][1] * v[1] + R[0][2] * v[2]),
+                                  py + sc * (R[1][0] * v[0] + R[1][1] * v[1] + R[1][2] * v[2]),
+                                  pz + sc * (R[2][0] * v[0] + R[2][1] * v[1] + R[2][2] * v[2])))
+                    for t in mt: T.append((base + t[0], base + t[1], base + t[2]))
         for gfid in groups:
             g = self.read(gfid)
             if not g: continue
@@ -211,11 +243,13 @@ class World:
                 for i in range(min(len(mopy) // step, len(movi) // 3)):
                     f = mopy[i * step]
                     render = (f & 0x20) and (DETAIL or not (f & 0x04))
-                    if NO40 and (f & 0x40): continue
+                    # 0x40 marks faces you can walk through - but only render faces; a 0x08 collision face is solid
+                    # whatever else it has (v3: the Undercity's bridge decks are 0x48 collision-only faces)
+                    if NO40 and (f & 0x40) and not (COL40 and (f & 0x08)): continue
                     if (f & 0x08) or render:
                         T.append((base + movi[i * 3], base + movi[i * 3 + 1], base + movi[i * 3 + 2]))
-        self.wmo[fid] = (V, T)
-        return self.wmo[fid]
+        self.wmo[(fid, dset)] = (V, T)
+        return self.wmo[(fid, dset)]
 
     def m2_tris(self, fid):
         if fid in self.m2: return self.m2[fid]
@@ -287,7 +321,7 @@ def tile_geometry(w, tx, ty, border):
                 if ext and (ext[1] < box[0] or ext[0] > box[1] or ext[3] < box[2] or ext[2] > box[3]): continue
                 seen.add(uid)
                 if kind == "wmo":
-                    mv, mt = w.wmo_tris(fid)
+                    mv, mt = w.wmo_tris(fid, w.dset.get(uid, 0))
                 else:
                     P = (O - pos[2], O - pos[0])
                     if P[0] < box[0] - 60 or P[0] > box[1] + 60 or P[1] < box[2] - 60 or P[1] > box[3] + 60: continue

@@ -40,3 +40,12 @@ The reader also takes the target's floor from ForeverDB `spwz` (spawn heights) w
 5. `python3 encode.py out1 1 ForeverDB_Nav_Kalimdor.lua`, `... out0 0 ForeverDB_Nav_EasternKingdoms.lua`.
 Sizes (v2): Kalimdor 13.2 MB, Eastern Kingdoms 11.0 MB of Lua (strings); about 0.42 MB of memory a tile once read
 (the readers keep 40).
+
+## Shared toolkit for every chat (2026-12-11)
+The same tools, ready to run, plus prebuilt CascLib / navtile, the raw tiles of the shipped build, spawn heights,
+Lua path tests and a request list are in the shared PC folder
+`C:\Users\dalej\Documents\ForeverDB Bug Tickets\_Navmesh\` (README.md there: set up with `setup.sh`, look at a place
+with probe.py / draw2.py / drawc.py / section.py, check with reach.py / islands.py / lua/citytest.lua, rebuild and ship).
+Any chat (EverArrow, Questicus, EyeKneed, ForeverDB ...) can work on the navmesh from there; keep `tools/` here and there
+the same. geom.py switches added 2026-12-11 (off by default = v2): `DOODADS=1` (a WMO's own doodads), `COL40=1` (keep
+0x40 faces that are also collision).
