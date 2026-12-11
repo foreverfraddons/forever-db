@@ -266,6 +266,13 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "11980",
+   "name 'Opal Ring of Power', the database says 'Opal Ring'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "13386",
    "name 'Archivist Cape of the Elder', the database says 'Archivist Cape'"
   ],
@@ -1248,13 +1255,13 @@
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 29,
-   "ok": 819,
+   "held": 30,
+   "ok": 823,
    "removed": 0
   },
   "u526e7d695fadxkzlo9t": {
    "held": 15,
-   "ok": 708,
+   "ok": 733,
    "removed": 12
   },
   "u673856c8f840xup6euf": {

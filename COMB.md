@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-11 01:44 UTC against the published database (data 077e36dca6dfa14e). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-11 03:46 UTC against the published database (data 7dd5062bf5b41d3d). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 5396 |
-| held (waiting for 2 players) | 140 |
+| kept | 5425 |
+| held (waiting for 2 players) | 141 |
 | removed (junk / fake) | 36 |
 | recordings checked | 13 |
 
@@ -15,8 +15,8 @@ Checked 2026-12-11 01:44 UTC against the published database (data 077e36dca6dfa1
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 551 | 23 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 819 | 29 | 0 |  |
-| u526e7d695fadxkzlo9t | 708 | 15 | 12 |  |
+| u4f815cc1a4b6xhjt8yf | 823 | 30 | 0 |  |
+| u526e7d695fadxkzlo9t | 733 | 15 | 12 |  |
 | u673856c8f840xup6euf | 566 | 9 | 9 |  |
 | u6dc422ef42baxwfb8tw | 287 | 5 | 3 |  |
 | u6f984c61879dx6f4kza | 664 | 23 | 0 |  |
@@ -63,7 +63,7 @@ Checked 2026-12-11 01:44 UTC against the published database (data 077e36dca6dfa1
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (140)
+## Held (141)
 
 - `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
@@ -102,6 +102,7 @@ Checked 2026-12-11 01:44 UTC against the published database (data 077e36dca6dfa1
 - `u4f815cc1a4b6xhjt8yf` item 10248 - name "Master's Bracers of Nature Protection", the database says "Master's Bracers"
 - `u4f815cc1a4b6xhjt8yf` item 10380 - name "Commander's Gauntlets of the Owl", the database says "Commander's Gauntlets"
 - `u4f815cc1a4b6xhjt8yf` item 10390 - name 'Hyperion Pauldrons of the Wolf', the database says 'Hyperion Pauldrons'
+- `u4f815cc1a4b6xhjt8yf` item 11980 - name 'Opal Ring of Power', the database says 'Opal Ring'
 - `u4f815cc1a4b6xhjt8yf` item 13386 - name 'Archivist Cape of the Elder', the database says 'Archivist Cape'
 - `u4f815cc1a4b6xhjt8yf` item 13409 - name 'Tearfall Bracers of the Eagle', the database says 'Tearfall Bracers'
 - `u4f815cc1a4b6xhjt8yf` item 14315 - name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'
