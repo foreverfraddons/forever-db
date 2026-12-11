@@ -7,8 +7,22 @@
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
+   "10099",
+   "name \"Councillor's Gloves of the Eagle\", the database says \"Councillor's Gloves\""
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
    "10124",
    "name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "10135",
+   "name \"High Councillor's Tunic of the Eagle\", the database says \"High Councillor's Tunic\""
   ],
   [
    "held",
@@ -30,6 +44,13 @@
    "item",
    "10142",
    "name \"High Councillor's Mantle of Spirit\", the database says \"High Councillor's Mantle\""
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "10148",
+   "name 'Mighty Cloak of Nature Protection', the database says 'Mighty Cloak'"
   ],
   [
    "held",
@@ -140,8 +161,22 @@
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
+   "15219",
+   "name 'Dimensional Blade of the Champion', the database says 'Dimensional Blade'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
    "15276",
    "name 'Magus Long Staff of the Sorcerer', the database says 'Magus Long Staff'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "15288",
+   "name 'Blasthorn Bow of the Wolf', the database says 'Blasthorn Bow'"
   ],
   [
    "held",
@@ -1320,8 +1355,8 @@
    "removed": 0
   },
   "u291dfdc68f12x45yfhg": {
-   "held": 23,
-   "ok": 551,
+   "held": 28,
+   "ok": 682,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {

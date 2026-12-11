@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-11 07:54 UTC against the published database (data a0f1932091fc8426). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-11 09:56 UTC against the published database (data 8bc73ad3aeee3b1d). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 5577 |
-| held (waiting for 2 players) | 144 |
+| kept | 5708 |
+| held (waiting for 2 players) | 149 |
 | removed (junk / fake) | 43 |
 | recordings checked | 13 |
 
@@ -14,7 +14,7 @@ Checked 2026-12-11 07:54 UTC against the published database (data a0f1932091fc84
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
-| u291dfdc68f12x45yfhg | 551 | 23 | 0 |  |
+| u291dfdc68f12x45yfhg | 682 | 28 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 927 | 31 | 1 |  |
 | u526e7d695fadxkzlo9t | 781 | 17 | 18 |  |
 | u673856c8f840xup6euf | 566 | 9 | 9 |  |
@@ -70,12 +70,15 @@ Checked 2026-12-11 07:54 UTC against the published database (data a0f1932091fc84
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (144)
+## Held (149)
 
+- `u291dfdc68f12x45yfhg` item 10099 - name "Councillor's Gloves of the Eagle", the database says "Councillor's Gloves"
 - `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
+- `u291dfdc68f12x45yfhg` item 10135 - name "High Councillor's Tunic of the Eagle", the database says "High Councillor's Tunic"
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
 - `u291dfdc68f12x45yfhg` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12x45yfhg` item 10142 - name "High Councillor's Mantle of Spirit", the database says "High Councillor's Mantle"
+- `u291dfdc68f12x45yfhg` item 10148 - name 'Mighty Cloak of Nature Protection', the database says 'Mighty Cloak'
 - `u291dfdc68f12x45yfhg` item 10154 - name 'Mercurial Girdle of the Prophet', the database says 'Mercurial Girdle'
 - `u291dfdc68f12x45yfhg` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
 - `u291dfdc68f12x45yfhg` item 10222 - name 'Nightshade Boots of the Champion', the database says 'Nightshade Boots'
@@ -91,7 +94,9 @@ Checked 2026-12-11 07:54 UTC against the published database (data a0f1932091fc84
 - `u291dfdc68f12x45yfhg` item 12953 - name 'Dragoneye Coif of Frost Resistance', the database says 'Dragoneye Coif'
 - `u291dfdc68f12x45yfhg` item 12960 - name 'Tribal War Feathers of Nature Resistance', the database says 'Tribal War Feathers'
 - `u291dfdc68f12x45yfhg` item 14296 - name 'Arachnidian Pauldrons of Arcane Protection', the database says 'Arachnidian Pauldrons'
+- `u291dfdc68f12x45yfhg` item 15219 - name 'Dimensional Blade of the Champion', the database says 'Dimensional Blade'
 - `u291dfdc68f12x45yfhg` item 15276 - name 'Magus Long Staff of the Sorcerer', the database says 'Magus Long Staff'
+- `u291dfdc68f12x45yfhg` item 15288 - name 'Blasthorn Bow of the Wolf', the database says 'Blasthorn Bow'
 - `u291dfdc68f12x45yfhg` item 22225 - name 'Dragonskin Cowl of Nature Resistance', the database says 'Dragonskin Cowl'
 - `u291dfdc68f12x45yfhg` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
 - `u291dfdc68f12x45yfhg` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
