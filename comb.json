@@ -91,13 +91,6 @@
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
-   "10258",
-   "name \"Adventurer's Cape of Intellect\", the database says \"Adventurer's Cape\""
-  ],
-  [
-   "held",
-   "u291dfdc68f12x45yfhg",
-   "item",
    "10266",
    "name 'Masterwork Breastplate of the Boar', the database says 'Masterwork Breastplate'"
   ],
@@ -161,13 +154,6 @@
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
-   "15219",
-   "name 'Dimensional Blade of the Champion', the database says 'Dimensional Blade'"
-  ],
-  [
-   "held",
-   "u291dfdc68f12x45yfhg",
-   "item",
    "15276",
    "name 'Magus Long Staff of the Sorcerer', the database says 'Magus Long Staff'"
   ],
@@ -198,6 +184,20 @@
    "item",
    "6547",
    "name \"Soldier's Gauntlets of the Falcon\", the database says \"Soldier's Gauntlets\""
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "10065",
+   "name 'Duskwoven Robe of the Channeler', the database says 'Duskwoven Robe'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "10099",
+   "name \"Councillor's Gloves of the Sorcerer\", the database says \"Councillor's Gloves\""
   ],
   [
    "held",
@@ -240,6 +240,20 @@
    "item",
    "10168",
    "name 'Templar Crown of the Bear', the database says 'Templar Crown'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "10170",
+   "name 'Templar Pauldrons of the Owl', the database says 'Templar Pauldrons'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "10187",
+   "name \"Swashbuckler's Eyepatch of Intellect\", the database says \"Swashbuckler's Eyepatch\""
   ],
   [
    "held",
@@ -315,6 +329,13 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "11978",
+   "name 'Jasper Link of the Bear', the database says 'Jasper Link'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "11980",
    "name 'Opal Ring of Power', the database says 'Opal Ring'"
   ],
@@ -371,8 +392,22 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "15278",
+   "name 'Solstice Staff of the Monkey', the database says 'Solstice Staff'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "15280",
    "name \"Wizard's Hand of Frozen Wrath\", the database says \"Wizard's Hand\""
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "15282",
+   "name 'Dragon Finger of Spirit', the database says 'Dragon Finger'"
   ],
   [
    "held",
@@ -707,6 +742,13 @@
    "held",
    "u673856c8f840xup6euf",
    "obj",
+   "166863",
+   "name 'Ravasaur Hunter', the database says 'Fresh Threshadon Carcass'"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "obj",
    "175802",
    "name 'Andorhal Watch', the database says 'Small Lockbox'"
   ],
@@ -770,6 +812,20 @@
    "removed",
    "u673856c8f840xup6euf",
    "resp",
+   "c6512",
+   "impossible respawn {'lo': 38, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c6514",
+   "impossible respawn {'lo': 50, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
    "c7092",
    "impossible respawn {'lo': 14, 'n': 0, 's': 0}"
   ],
@@ -777,8 +833,43 @@
    "held",
    "u673856c8f840xup6euf",
    "resp",
+   "c9163",
+   "59 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c9164",
+   "impossible respawn {'lo': 121, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c9167",
+   "46 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c9683",
+   "impossible respawn {'lo': 186, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "resp",
    "o164778",
    "338 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "o166863",
+   "impossible respawn {'lo': 6, 'n': 0, 's': 0}"
   ],
   [
    "held",
@@ -1362,13 +1453,13 @@
    "removed": 0
   },
   "u291dfdc68f12x45yfhg": {
-   "held": 28,
-   "ok": 682,
+   "held": 26,
+   "ok": 684,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 32,
-   "ok": 966,
+   "held": 39,
+   "ok": 1001,
    "removed": 1
   },
   "u526e7d695fadxkzlo9t": {
@@ -1377,18 +1468,18 @@
    "removed": 18
   },
   "u673856c8f840xup6euf": {
-   "held": 9,
-   "ok": 566,
-   "removed": 9
+   "held": 12,
+   "ok": 576,
+   "removed": 14
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 5,
-   "ok": 287,
+   "ok": 298,
    "removed": 3
   },
   "u6f984c61879dx6f4kza": {
    "held": 23,
-   "ok": 666,
+   "ok": 678,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
