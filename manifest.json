@@ -157,7 +157,7 @@
   "submissions": 131
  },
  "fixes": 8,
- "hash": "2b1e614d4f245d5e",
+ "hash": "67a0b609b2e35612",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -183,7 +183,7 @@
   {
    "licence": "GPL-3.0",
    "name": "cmangos",
-   "ref": "4dbc9f7",
+   "ref": "db82428",
    "repo": "cmangos/classic-db",
    "title": "cMaNGOS classic-db"
   },
