@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-10 23:51 UTC against the published database (data 077e36dca6dfa14e). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-11 01:44 UTC against the published database (data 077e36dca6dfa14e). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 5291 |
-| held (waiting for 2 players) | 138 |
+| kept | 5396 |
+| held (waiting for 2 players) | 140 |
 | removed (junk / fake) | 36 |
 | recordings checked | 13 |
 
@@ -15,11 +15,11 @@ Checked 2026-12-10 23:51 UTC against the published database (data 077e36dca6dfa1
 |---|---|---|---|---|
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | u291dfdc68f12x45yfhg | 551 | 23 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 724 | 27 | 0 |  |
+| u4f815cc1a4b6xhjt8yf | 819 | 29 | 0 |  |
 | u526e7d695fadxkzlo9t | 708 | 15 | 12 |  |
 | u673856c8f840xup6euf | 566 | 9 | 9 |  |
 | u6dc422ef42baxwfb8tw | 287 | 5 | 3 |  |
-| u6f984c61879dx6f4kza | 654 | 23 | 0 |  |
+| u6f984c61879dx6f4kza | 664 | 23 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
 | ua33bbe570418xqmtcxw | 652 | 10 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
@@ -63,7 +63,7 @@ Checked 2026-12-10 23:51 UTC against the published database (data 077e36dca6dfa1
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 
-## Held (138)
+## Held (140)
 
 - `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
 - `u291dfdc68f12x45yfhg` item 10136 - name "High Councillor's Bracers of the Owl", the database says "High Councillor's Bracers"
@@ -105,6 +105,7 @@ Checked 2026-12-10 23:51 UTC against the published database (data 077e36dca6dfa1
 - `u4f815cc1a4b6xhjt8yf` item 13386 - name 'Archivist Cape of the Elder', the database says 'Archivist Cape'
 - `u4f815cc1a4b6xhjt8yf` item 13409 - name 'Tearfall Bracers of the Eagle', the database says 'Tearfall Bracers'
 - `u4f815cc1a4b6xhjt8yf` item 14315 - name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'
+- `u4f815cc1a4b6xhjt8yf` item 15194 - name 'Grand Legguards of the Falcon', the database says 'Grand Legguards'
 - `u4f815cc1a4b6xhjt8yf` item 15255 - name 'Gallant Flamberge of Agility', the database says 'Gallant Flamberge'
 - `u4f815cc1a4b6xhjt8yf` item 15272 - name 'Razor Axe of Intellect', the database says 'Razor Axe'
 - `u4f815cc1a4b6xhjt8yf` item 15276 - name 'Magus Long Staff of Magic', the database says 'Magus Long Staff'
@@ -113,6 +114,7 @@ Checked 2026-12-10 23:51 UTC against the published database (data 077e36dca6dfa1
 - `u4f815cc1a4b6xhjt8yf` item 15325 - name 'Sharpshooter Harquebus of the Bear', the database says 'Sharpshooter Harquebus'
 - `u4f815cc1a4b6xhjt8yf` item 15431 - name 'Peerless Leggings of Strength', the database says 'Peerless Leggings'
 - `u4f815cc1a4b6xhjt8yf` item 15432 - name 'Peerless Shoulders of the Monkey', the database says 'Peerless Shoulders'
+- `u4f815cc1a4b6xhjt8yf` item 15439 - name 'Supreme Crown of the Bandit', the database says 'Supreme Crown'
 - `u4f815cc1a4b6xhjt8yf` item 15693 - name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'
 - `u4f815cc1a4b6xhjt8yf` npc 1756 - name "Onyxia's Elite Guard", the database says 'Stormwind Royal Guard'
 - `u526e7d695fadxkzlo9t` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)

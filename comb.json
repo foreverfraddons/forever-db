@@ -287,6 +287,13 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "15194",
+   "name 'Grand Legguards of the Falcon', the database says 'Grand Legguards'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "15255",
    "name 'Gallant Flamberge of Agility', the database says 'Gallant Flamberge'"
   ],
@@ -338,6 +345,13 @@
    "item",
    "15432",
    "name 'Peerless Shoulders of the Monkey', the database says 'Peerless Shoulders'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "15439",
+   "name 'Supreme Crown of the Bandit', the database says 'Supreme Crown'"
   ],
   [
    "held",
@@ -1234,8 +1248,8 @@
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 27,
-   "ok": 724,
+   "held": 29,
+   "ok": 819,
    "removed": 0
   },
   "u526e7d695fadxkzlo9t": {
@@ -1255,7 +1269,7 @@
   },
   "u6f984c61879dx6f4kza": {
    "held": 23,
-   "ok": 654,
+   "ok": 664,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
