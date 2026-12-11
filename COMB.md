@@ -1,32 +1,32 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-11 18:07 UTC against the published database (data 5f10389094bffa10). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-11 19:30 UTC against the published database (data d3420f4dd9ddbd9b). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 6513 |
-| held (waiting for 2 players) | 861 |
-| removed (junk / fake) | 50 |
-| recordings checked | 16 |
+| kept | 6596 |
+| held (waiting for 2 players) | 904 |
+| removed (junk / fake) | 51 |
+| recordings checked | 17 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
-| relay-fmh2tcimhii3 | 38 | 39 | 0 |  |
+| relay-fmh2tcimhii3 | 39 | 38 | 0 |  |
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
-| u291dfdc68f12x45yfhg | 685 | 25 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 1001 | 39 | 1 |  |
+| u291dfdc68f12x45yfhg | 688 | 25 | 0 |  |
+| u4f815cc1a4b6xhjt8yf | 1024 | 41 | 1 |  |
 | u526e7d695fadxkzlo9t | 781 | 17 | 18 |  |
 | u673856c8f840xup6euf | 576 | 12 | 14 |  |
-| u6dc422ef42baxwfb8tw | 323 | 5 | 4 |  |
+| u6dc422ef42baxwfb8tw | 324 | 5 | 5 |  |
 | u6f984c61879dx6f4kza | 678 | 23 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
-| u9d49447a6009x6dbsmk | 630 | 665 | 1 |  |
-| ua33bbe570418xqmtcxw | 652 | 10 | 0 |  |
+| u9d49447a6009x6dbsmk | 684 | 708 | 1 |  |
+| ua33bbe570418xqmtcxw | 653 | 9 | 0 |  |
 | udee98454002dxa6ptna | 707 | 26 | 0 |  |
 
-## Removed (50)
+## Removed (51)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -65,6 +65,7 @@ Checked 2026-12-11 18:07 UTC against the published database (data 5f10389094bffa
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
+- `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u93a104862ccexlvurli` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
@@ -79,9 +80,8 @@ Checked 2026-12-11 18:07 UTC against the published database (data 5f10389094bffa
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009x6dbsmk` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (861)
+## Held (904)
 
-- `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
 - `relay-fmh2tcimhii3` item 14918 - name 'Jadegürtel des heiligen Zorns', the database says 'Jade Belt'
@@ -146,6 +146,7 @@ Checked 2026-12-11 18:07 UTC against the published database (data 5f10389094bffa
 - `u291dfdc68f12x45yfhg` item 22225 - name 'Dragonskin Cowl of Nature Resistance', the database says 'Dragonskin Cowl'
 - `u291dfdc68f12x45yfhg` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
 - `u4f815cc1a4b6xhjt8yf` item 10065 - name 'Duskwoven Robe of the Channeler', the database says 'Duskwoven Robe'
+- `u4f815cc1a4b6xhjt8yf` item 10097 - name "Councillor's Circlet of Shadow Protection", the database says "Councillor's Circlet"
 - `u4f815cc1a4b6xhjt8yf` item 10099 - name "Councillor's Gloves of the Sorcerer", the database says "Councillor's Gloves"
 - `u4f815cc1a4b6xhjt8yf` item 10113 - name "Wanderer's Shoulders of Power", the database says "Wanderer's Shoulders"
 - `u4f815cc1a4b6xhjt8yf` item 10118 - name 'Ornate Breastplate of Agility', the database says 'Ornate Breastplate'
@@ -167,6 +168,7 @@ Checked 2026-12-11 18:07 UTC against the published database (data 5f10389094bffa
 - `u4f815cc1a4b6xhjt8yf` item 10390 - name 'Hyperion Pauldrons of the Wolf', the database says 'Hyperion Pauldrons'
 - `u4f815cc1a4b6xhjt8yf` item 11978 - name 'Jasper Link of the Bear', the database says 'Jasper Link'
 - `u4f815cc1a4b6xhjt8yf` item 11980 - name 'Opal Ring of Power', the database says 'Opal Ring'
+- `u4f815cc1a4b6xhjt8yf` item 12045 - name 'Swamp Pendant of the Channeler', the database says 'Swamp Pendant'
 - `u4f815cc1a4b6xhjt8yf` item 13386 - name 'Archivist Cape of the Elder', the database says 'Archivist Cape'
 - `u4f815cc1a4b6xhjt8yf` item 13409 - name 'Tearfall Bracers of the Eagle', the database says 'Tearfall Bracers'
 - `u4f815cc1a4b6xhjt8yf` item 14315 - name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'
@@ -277,11 +279,14 @@ Checked 2026-12-11 18:07 UTC against the published database (data 5f10389094bffa
 - `u9d49447a6009x6dbsmk` item 15215 - name 'Wutschäumendes Krummschwert des Adlers', the database says 'Furious Falchion'
 - `u9d49447a6009x6dbsmk` item 15233 - name 'Wilde Axt des Falken', the database says 'Savage Axe of the Bandit'
 - `u9d49447a6009x6dbsmk` item 15263 - name 'Königlicher Schlaghammer der Willenskraft', the database says 'Royal Mallet'
+- `u9d49447a6009x6dbsmk` item 15643 - name 'Eisenhautumhang des Bären', the database says 'Ironhide Cloak'
 - `u9d49447a6009x6dbsmk` item 16059 - name 'Gewöhnliches braunes Hemd', the database says 'Common Brown Shirt'
 - `u9d49447a6009x6dbsmk` item 16060 - name 'Gewöhnliches weißes Hemd', the database says 'Common White Shirt'
 - `u9d49447a6009x6dbsmk` item 1608 - name 'Schädelberstender Streitkolben des heiligen Zorns', the database says 'Skullcrusher Mace'
 - `u9d49447a6009x6dbsmk` item 1639 - name 'Grinseraxt der Heilung', the database says 'Grinning Axe'
 - `u9d49447a6009x6dbsmk` item 1645 - name 'Mondbeerensaft', the database says 'Moonberry Juice'
+- `u9d49447a6009x6dbsmk` item 16738 - name 'Witherseed-Handschuhe', the database says 'Witherseed Gloves'
+- `u9d49447a6009x6dbsmk` item 16739 - name 'Rugwood-Mantel', the database says 'Rugwood Mantle'
 - `u9d49447a6009x6dbsmk` item 1705 - name 'Geringer Mondstein', the database says 'Lesser Moonstone'
 - `u9d49447a6009x6dbsmk` item 1708 - name 'Süßer Nektar', the database says 'Sweet Nectar'
 - `u9d49447a6009x6dbsmk` item 1710 - name 'Großer Heiltrank', the database says 'Greater Healing Potion'
@@ -306,6 +311,7 @@ Checked 2026-12-11 18:07 UTC against the published database (data 5f10389094bffa
 - `u9d49447a6009x6dbsmk` item 193 - name 'Zerlumpte Stoffweste', the database says 'Tattered Cloth Vest'
 - `u9d49447a6009x6dbsmk` item 194 - name 'Zerlumpte Stoffhose', the database says 'Tattered Cloth Pants'
 - `u9d49447a6009x6dbsmk` item 195 - name 'Zerlumpte Stoffstiefel', the database says 'Tattered Cloth Boots'
+- `u9d49447a6009x6dbsmk` item 19935 - name 'Leerer Giftbeutel', the database says 'Empty Venom Sac'
 - `u9d49447a6009x6dbsmk` item 19938 - name 'Schweres Skorpidbein', the database says 'Heavy Scorpid Leg'
 - `u9d49447a6009x6dbsmk` item 20642 - name 'Antiquierte Adligentunika', the database says "Antiquated Nobleman's Tunic"
 - `u9d49447a6009x6dbsmk` item 20643 - name 'Reservistenkappe Undercitys', the database says "Undercity Reservist's Cap"
@@ -376,9 +382,4 @@ Checked 2026-12-11 18:07 UTC against the published database (data 5f10389094bffa
 - `u9d49447a6009x6dbsmk` item 265806 - name 'Flusskraut', the database says 'Riverweed'
 - `u9d49447a6009x6dbsmk` item 265808 - name 'Süßbeere', the database says 'Sweetberry'
 - `u9d49447a6009x6dbsmk` item 268505 - name 'Ferngezündete Sprengladung', the database says 'Remote Explosive Charge'
-- `u9d49447a6009x6dbsmk` item 268506 - name 'Lamoras Beute', the database says "Lamora's Loot"
-- `u9d49447a6009x6dbsmk` item 268520 - name 'Lamoras Schlüssel', the database says "Lamora's Key"
-- `u9d49447a6009x6dbsmk` item 268633 - name 'Kopf des Seeungeheuers', the database says "Sea Monster's Head"
-- `u9d49447a6009x6dbsmk` item 271892 - name 'Guter Stein', the database says 'Good Rock'
-- `u9d49447a6009x6dbsmk` item 271893 - name 'Schlechter Stein', the database says 'Bad Rock'
-- ... and 561 more (comb.json has them all)
+- ... and 604 more (comb.json has them all)

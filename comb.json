@@ -1,15 +1,8 @@
 {
  "blocked": [],
- "checked": 16,
- "combed": 16,
+ "checked": 17,
+ "combed": 17,
  "log": [
-  [
-   "held",
-   "relay-fmh2tcimhii3",
-   "item",
-   "10286",
-   "name 'Herz der Wildnis', the database says 'Heart of the Wild'"
-  ],
   [
    "held",
    "relay-fmh2tcimhii3",
@@ -462,6 +455,13 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "10097",
+   "name \"Councillor's Circlet of Shadow Protection\", the database says \"Councillor's Circlet\""
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "10099",
    "name \"Councillor's Gloves of the Sorcerer\", the database says \"Councillor's Gloves\""
   ],
@@ -604,6 +604,13 @@
    "item",
    "11980",
    "name 'Opal Ring of Power', the database says 'Opal Ring'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "12045",
+   "name 'Swamp Pendant of the Channeler', the database says 'Swamp Pendant'"
   ],
   [
    "held",
@@ -1222,6 +1229,13 @@
    "not a DBCollector table"
   ],
   [
+   "removed",
+   "u6dc422ef42baxwfb8tw",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
    "held",
    "u6f984c61879dx6f4kza",
    "item",
@@ -1722,6 +1736,13 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "item",
+   "15643",
+   "name 'Eisenhautumhang des B\u00e4ren', the database says 'Ironhide Cloak'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
    "16059",
    "name 'Gew\u00f6hnliches braunes Hemd', the database says 'Common Brown Shirt'"
   ],
@@ -1752,6 +1773,20 @@
    "item",
    "1645",
    "name 'Mondbeerensaft', the database says 'Moonberry Juice'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "16738",
+   "name 'Witherseed-Handschuhe', the database says 'Witherseed Gloves'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "16739",
+   "name 'Rugwood-Mantel', the database says 'Rugwood Mantle'"
   ],
   [
    "held",
@@ -1920,6 +1955,13 @@
    "item",
    "195",
    "name 'Zerlumpte Stoffstiefel', the database says 'Tattered Cloth Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "19935",
+   "name 'Leerer Giftbeutel', the database says 'Empty Venom Sac'"
   ],
   [
    "held",
@@ -2905,6 +2947,13 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "item",
+   "3914",
+   "name 'Gesellenrucksack', the database says \"Journeyman's Backpack\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
    "3924",
    "name 'Maurys Klumpfu\u00df', the database says \"Maury's Clubbed Foot\""
   ],
@@ -2961,6 +3010,13 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "item",
+   "4018",
+   "name 'Gewetztes Claymore', the database says 'Whetted Claymore'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
    "4022",
    "name 'Schmetterschl\u00e4gel', the database says 'Crushing Maul'"
   ],
@@ -2977,6 +3033,13 @@
    "item",
    "4082",
    "name 'Schwarzschmiedebrustplatte', the database says 'Blackforge Breastplate'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4093",
+   "name 'Gro\u00dfer Basiliskenschwanz', the database says 'Large Basilisk Tail'"
   ],
   [
    "held",
@@ -3353,6 +3416,13 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "item",
+   "6300",
+   "name 'H\u00fcllenfragment', the database says 'Husk Fragment'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
    "6302",
    "name 'Zierlicher Insektenfl\u00fcgel', the database says 'Delicate Insect Wing'"
   ],
@@ -3675,8 +3745,29 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "item",
+   "8428",
+   "name 'Gef\u00fcllte Taudr\u00fcse', the database says 'Laden Dew Gland'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8429",
+   "name 'Durchstochene Taudr\u00fcse', the database says 'Punctured Dew Gland'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
    "843",
    "name 'Gegerbte Lederstiefel', the database says 'Tanned Leather Boots'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8430",
+   "name 'Leere Taudr\u00fcse', the database says 'Empty Dew Gland'"
   ],
   [
    "held",
@@ -3710,6 +3801,20 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "item",
+   "8587",
+   "name 'Centipaarinsektenteile', the database says 'Centipaar Insect Parts'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8593",
+   "name 'Scrimshanks Feldmesser-Ausstattung', the database says \"Scrimshank's Surveying Gear\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
    "8750",
    "name 'Dicker Lederhut', the database says 'Thick Leather Hat'"
   ],
@@ -3719,6 +3824,20 @@
    "item",
    "8766",
    "name 'Trichterwindentau', the database says 'Morning Glory Dew'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8838",
+   "name 'Sonnengras', the database says 'Sungrass'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "8845",
+   "name 'Geisterpilz', the database says 'Ghost Mushroom'"
   ],
   [
    "held",
@@ -3829,6 +3948,20 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "item",
+   "9638",
+   "name 'Chelonische Manschetten', the database says 'Chelonian Cuffs'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9642",
+   "name 'Band der Gro\u00dfen Schildkr\u00f6te', the database says 'Band of the Great Tortoise'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
    "9891",
    "name 'J\u00e4gersmann-G\u00fcrtel der Macht', the database says \"Huntsman's Belt\""
   ],
@@ -3929,6 +4062,13 @@
    "npc",
    "1197",
    "name 'Schamane der Splittersteintroggs', the database says 'Stonesplinter Shaman'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "12046",
+   "name \"Gor'marok der Verheerer\", the database says \"Gor'marok the Ravager\""
   ],
   [
    "held",
@@ -4970,6 +5110,13 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "npc",
+   "4196",
+   "name 'Silithidschwarm', the database says 'Silithid Swarm'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
    "4316",
    "name 'Rudelhund der Kolkar', the database says 'Kolkar Packhound'"
   ],
@@ -5110,8 +5257,29 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "npc",
+   "5420",
+   "name 'Glashautstarrer', the database says 'Glasshide Gazer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5421",
+   "name 'Glashautversteinerer', the database says 'Glasshide Petrifier'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
    "5422",
    "name 'Skorpidj\u00e4ger', the database says 'Scorpid Hunter'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5423",
+   "name 'Skorpidschwanzpeitscher', the database says 'Scorpid Tail Lasher'"
   ],
   [
    "held",
@@ -5133,6 +5301,69 @@
    "npc",
    "5426",
    "name 'Eiterpfotenhy\u00e4ne', the database says 'Blisterpaw Hyena'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5427",
+   "name 'Tollw\u00fctige Eiterpfote', the database says 'Rabid Blisterpaw'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5429",
+   "name 'Feuerroc', the database says 'Fire Roc'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5441",
+   "name 'Wespe der Hazzali', the database says 'Hazzali Wasp'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5451",
+   "name 'Schw\u00e4rmer der Hazzali', the database says 'Hazzali Swarmer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5452",
+   "name 'Arbeiter der Hazzali', the database says 'Hazzali Worker'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5454",
+   "name 'Sandh\u00e4scher der Hazzali', the database says 'Hazzali Sandreaver'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5455",
+   "name 'Wespe der Centipaar', the database says 'Centipaar Wasp'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5456",
+   "name 'Stecher der Centipaar', the database says 'Centipaar Stinger'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5457",
+   "name 'Schw\u00e4rmer der Centipaar', the database says 'Centipaar Swarmer'"
   ],
   [
    "held",
@@ -5168,6 +5399,34 @@
    "npc",
    "5474",
    "name 'Schl\u00e4ger der D\u00fcnenbrecher', the database says 'Dunemaul Brute'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5475",
+   "name 'Hexenmeister der D\u00fcnenbrecher', the database says 'Dunemaul Warlock'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5481",
+   "name 'Disteltausammler', the database says 'Thistleshrub Dew Collector'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5485",
+   "name 'Distelwurzelformer', the database says 'Thistleshrub Rootshaper'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "5490",
+   "name 'Knorriger Distelwandler', the database says 'Gnarled Thistleshrub'"
   ],
   [
    "held",
@@ -5217,6 +5476,13 @@
    "npc",
    "5953",
    "name 'Grunzerin von Klingenh\u00fcgel', the database says 'Razor Hill Grunt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "6066",
+   "name 'Erdengriff-Totem', the database says 'Earthgrab Totem'"
   ],
   [
    "held",
@@ -5329,6 +5595,20 @@
    "npc",
    "7768",
    "name 'Blutling der Witherbark', the database says 'Witherbark Bloodling'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7769",
+   "name 'Parasit der Hazzali', the database says 'Hazzali Parasite'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "7784",
+   "name 'Leitroboter OOX-17/TN', the database says 'Homing Robot OOX-17/TN'"
   ],
   [
    "held",
@@ -5502,6 +5782,13 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "qst",
+   "10",
+   "title 'Die Erl\u00f6sung von Scrimshank', the database says 'The Scrimshank Redemption'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
    "1061",
    "title 'Die Geister des Steinkrallengebirges', the database says 'The Spirits of Stonetalon'"
   ],
@@ -5546,6 +5833,13 @@
    "qst",
    "1446",
    "title \"Jammal'an der Prophet\", the database says \"Jammal'an the Prophet\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "1560",
+   "title 'Toogas Bitte', the database says \"Tooga's Quest\""
   ],
   [
    "held",
@@ -5663,6 +5957,13 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "qst",
+   "351",
+   "title 'Findet OOX-17/TN!', the database says 'Find OOX-17/TN!'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
    "3568",
    "title 'Verbreitete Verderbnis', the database says 'Seeping Corruption'"
   ],
@@ -5714,6 +6015,13 @@
    "qst",
    "566",
    "title 'GESUCHT: Baron Vardus', the database says 'WANTED: Baron Vardus'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "5863",
+   "title 'Das Truppenlager der D\u00fcnenbrecher', the database says 'The Dunemaul Compound'"
   ],
   [
    "held",
@@ -6104,6 +6412,13 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "qst",
+   "97540",
+   "title 'Oase', the database says 'Oasis'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
    "97663",
    "title 'Vorr\u00e4te und Forscherdrang', the database says 'Supplies and Studies'"
   ],
@@ -6162,13 +6477,6 @@
    "item",
    "9763",
    "name 'Cadet Leggings of the Falcon', the database says 'Cadet Leggings'"
-  ],
-  [
-   "held",
-   "ua33bbe570418xqmtcxw",
-   "npc",
-   "13016",
-   "name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'"
   ],
   [
    "held",
@@ -6383,8 +6691,8 @@
  ],
  "stats": {
   "relay-fmh2tcimhii3": {
-   "held": 39,
-   "ok": 38,
+   "held": 38,
+   "ok": 39,
    "removed": 0
   },
   "relay-kzlo9t3xyoef": {
@@ -6394,12 +6702,12 @@
   },
   "u291dfdc68f12x45yfhg": {
    "held": 25,
-   "ok": 685,
+   "ok": 688,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 39,
-   "ok": 1001,
+   "held": 41,
+   "ok": 1024,
    "removed": 1
   },
   "u526e7d695fadxkzlo9t": {
@@ -6414,8 +6722,8 @@
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 5,
-   "ok": 323,
-   "removed": 4
+   "ok": 324,
+   "removed": 5
   },
   "u6f984c61879dx6f4kza": {
    "held": 23,
@@ -6428,13 +6736,13 @@
    "removed": 12
   },
   "u9d49447a6009x6dbsmk": {
-   "held": 665,
-   "ok": 630,
+   "held": 708,
+   "ok": 684,
    "removed": 1
   },
   "ua33bbe570418xqmtcxw": {
-   "held": 10,
-   "ok": 652,
+   "held": 9,
+   "ok": 653,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
