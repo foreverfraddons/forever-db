@@ -24,7 +24,7 @@
   "dng": 237,
   "drop": 11218,
   "drule": 54,
-  "dstat": 2,
+  "dstat": 3,
   "enc": 7,
   "explore": 43,
   "fcost": 14,
@@ -36,7 +36,7 @@
   "fvend": 347,
   "gevent": 99,
   "gofocus": 2805,
-  "gold": 2331,
+  "gold": 2333,
   "golock": 830,
   "hol": 23,
   "idis": 11708,
@@ -100,12 +100,12 @@
   "repnpc": 42,
   "repquest": 71,
   "resp": 16,
-  "rew": 3224,
+  "rew": 3226,
   "rfac": 75,
   "rfaci": 75,
   "rprice": 1504,
   "sbuild": 1,
-  "seen": 3471,
+  "seen": 3473,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -157,7 +157,7 @@
   "submissions": 130
  },
  "fixes": 8,
- "hash": "8bc73ad3aeee3b1d",
+ "hash": "ad209967ffbbbd4d",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -183,7 +183,7 @@
   {
    "licence": "GPL-3.0",
    "name": "cmangos",
-   "ref": "75b2935",
+   "ref": "4dbc9f7",
    "repo": "cmangos/classic-db",
    "title": "cMaNGOS classic-db"
   },
