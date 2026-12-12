@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 35,
- "combed": 30,
+ "checked": 36,
+ "combed": 31,
  "log": [
   [
    "held",
@@ -1605,6 +1605,13 @@
    "obj",
    "142142",
    "name 'Thunderhead Stagwing', the database says 'Sungrass'"
+  ],
+  [
+   "removed",
+   "u6dc422ef42baxwfb8tw",
+   "cleared",
+   "*",
+   "not a DBCollector table"
   ],
   [
    "held",
@@ -7913,8 +7920,8 @@
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 7,
-   "ok": 378,
-   "removed": 6
+   "ok": 390,
+   "removed": 7
   },
   "u6f984c61879dx6f4kza": {
    "held": 22,
@@ -7933,7 +7940,7 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 8,
-   "ok": 834,
+   "ok": 1223,
    "removed": 0
   },
   "udee98454002dxa6ptna": {

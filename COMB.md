@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-12 21:11 UTC against the published database (data 9efcd317c20ce985). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-12 22:27 UTC against the published database (data 71ac3914adceabbd). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 10540 |
+| kept | 10941 |
 | held (waiting for 2 players) | 1033 |
-| removed (junk / fake) | 90 |
-| recordings checked | 35 |
+| removed (junk / fake) | 91 |
+| recordings checked | 36 |
 
 ## Senders
 
@@ -22,15 +22,15 @@ Checked 2026-12-12 21:11 UTC against the published database (data 9efcd317c20ce9
 | u4f815cc1a4b6xhjt8yf | 1135 | 44 | 1 |  |
 | u526e7d695fadxkzlo9t | 935 | 17 | 18 |  |
 | u673856c8f840xup6euf | 836 | 21 | 21 |  |
-| u6dc422ef42baxwfb8tw | 378 | 7 | 6 |  |
+| u6dc422ef42baxwfb8tw | 390 | 7 | 7 |  |
 | u6f984c61879dx6f4kza | 843 | 22 | 0 |  |
 | u93a104862ccexlvurli | 202 | 0 | 30 |  |
 | u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
-| ua33bbe570418xqmtcxw | 834 | 8 | 0 |  |
+| ua33bbe570418xqmtcxw | 1223 | 8 | 0 |  |
 | udee98454002dxa6ptna | 991 | 26 | 0 |  |
 | ue5e94c147cc3xafgw54 | 1401 | 63 | 13 |  |
 
-## Removed (90)
+## Removed (91)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -72,6 +72,7 @@ Checked 2026-12-12 21:11 UTC against the published database (data 9efcd317c20ce9
 - `u673856c8f840xup6euf` resp c9862 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp o166863 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp o20725 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
+- `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
