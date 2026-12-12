@@ -3,7 +3,13 @@ import sys, os, time, subprocess
 sys.path.insert(0, os.path.expanduser("~/work")); sys.path.insert(0, os.path.expanduser("~/work/nav"))
 import casc, geom
 MAPS = {1: 782779, 0: 775971}
+if os.environ.get("MAPF"): MAPS[int(sys.argv[2])] = int(os.environ["MAPF"])
 SET = os.environ.get("SET", "0.5,0.25,6,12,0,1.6,1.6,0.5").split(",")   # cs, ch, simplification (cells), island, edge, head room, step, radius (v2: cell 0.5 joins narrow stairs)
+# (v3) tiles with buildings / caves (WMO faces): outline error 2 cells instead of 6 - with 6 (3 yd) narrow spiral and
+# tower stairs lost their outline and the floors above them became islands (Stormwind 30_48: tower floor 102 joined)
+SETW = os.environ.get("SETW", "0.5,0.25,2,12,0,1.6,1.6,0.5").split(",")
+MIN_WMO = int(os.environ.get("MIN_WMO", "200"))   # WMO faces in a tile for the finer outline
+# (v3) MAPF=<WDT file id> builds any other map (dungeons: tools/navmesh/dungeons.txt)
 geom.M2MIN = 4.0
 t0 = time.time()
 mid, budget = int(sys.argv[2]), float(sys.argv[3])
@@ -21,7 +27,7 @@ for tx, ty in todo:
     if not T:
         open(out, "w").write("N 0 0\n"); n += 1; continue
     geom.write_input(inp, V, T, A, box, 12.0)
-    r = subprocess.run([os.path.expanduser("~/work/nav/navtile"), inp, out + ".tmp"] + SET)
+    r = subprocess.run([os.path.expanduser("~/work/nav/navtile"), inp, out + ".tmp"] + (SETW if geom.LAST_WMO >= MIN_WMO else SET))
     if r.returncode == 0: os.replace(out + ".tmp", out)
     else: open(out, "w").write("E %d\n" % r.returncode)
     n += 1

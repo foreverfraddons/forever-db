@@ -1,0 +1,12 @@
+## Interface: 16001, 120007
+## Title: ForeverDB Nav - Instances
+## Category: ForeverDB
+## Notes: The walking map (navmesh) of every dungeon, raid and battleground of World of Warcraft: Forever, for path planners (EverArrow, EyeKneed, Questicus). Loaded only when one asks for it inside an instance.
+## Author: Fatedfr
+## Version: 2026.12.12.1
+## LoadOnDemand: 1
+## X-Client-Build: 1.60.1.71346
+## X-License: GPL-3.0 (like ForeverDB). The data comes from the game client's world files.
+## X-Website: https://github.com/foreverfraddons/forever-db
+
+ForeverDB_Nav_Instances.lua

@@ -77,6 +77,11 @@ class World:
         self.s = storage
         self.maid = {}
         self.mphd = 0
+        self.gwmo = []          # the WDT's own WMO placements (a map made of one model)
+        self.dset = {}
+        self.cache = {}
+        self.wmo = {}
+        self.m2 = {}
         for tag, body in chunks(storage.read(wdt_fid)):
             if tag == "MPHD": self.mphd = struct.unpack_from("<I", body, 0)[0]
             if tag == "MAID":
@@ -84,10 +89,34 @@ class World:
                     e = struct.unpack_from("<8I", body, i * 32)
                     if e[0]:
                         self.maid[(i % 64, i // 64)] = e      # (tx, ty) -> root, obj0, obj1, tex0, lod, ...
-        self.cache = {}
-        self.wmo = {}
-        self.m2 = {}
-        self.dset = {}
+            # (v3) a map made of one WMO only (most dungeons: Deadmines, Scholomance ...): the WDT places it itself
+            # (MODF); every tile its box touches gets built, with that WMO as its only geometry
+            if tag == "MODF":
+                for i in range(len(body) // 64):
+                    nid, uid = struct.unpack_from("<2I", body, i * 64)
+                    pos = struct.unpack_from("<3f", body, i * 64 + 8)
+                    rot = struct.unpack_from("<3f", body, i * 64 + 20)
+                    lo = struct.unpack_from("<3f", body, i * 64 + 32)
+                    hi = struct.unpack_from("<3f", body, i * 64 + 44)
+                    fl, dset, nset, sc = struct.unpack_from("<4H", body, i * 64 + 56)
+                    if not nid: continue
+                    self.dset[uid] = dset
+                    bx = sorted([O - lo[2], O - hi[2]]); by = sorted([O - lo[0], O - hi[0]])
+                    # (its own coordinates are the map's: world x, y, z = the model's x, y, z - checked against
+                    # the dungeons' spawns; the box is then the model's own bounds)
+                    self.gwmo.append(("gwmo", nid, uid, pos, rot, (sc / 1024.0) if (fl & 0x4) else 1.0, None))
+        for i, p in enumerate(self.gwmo):
+            mv, mt = self.wmo_tris(p[1], self.dset.get(p[2], 0))
+            if not mv: continue
+            # (checked against the dungeons' spawns - Blackrock Depths, Blackrock Spire, Wailing Caverns, Ragefire
+            # Chasm: world x, y = minus the model's x, y - its placement at the map's middle, turned like any WMO)
+            xs = [v[0] for v in mv]; ys = [v[1] for v in mv]
+            x0, x1, y0, y1 = -max(xs), -min(xs), -max(ys), -min(ys)
+            self.gwmo[i] = ("wmo", p[1], p[2], (O + p[3][0], p[3][1], O + p[3][2]), p[4], p[5], (x0, x1, y0, y1))
+            for tx in range(int((O - y1) // TILE), int((O - y0) // TILE) + 1):
+                for ty in range(int((O - x1) // TILE), int((O - x0) // TILE) + 1):
+                    if 0 <= tx < 64 and 0 <= ty < 64 and (tx, ty) not in self.maid:
+                        self.maid[(tx, ty)] = (0, 0, 0, 0, 0, 0, 0, 0)
 
     def read(self, fid):
         return self.s.read(fid) if fid else None
@@ -292,9 +321,22 @@ def place(V, T, pos, rot, sc, box, Vout, Tout, Aout):
                   P[1] + R[1][0] * x + R[1][1] * y + R[1][2] * z,
                   P[2] + R[2][0] * x + R[2][1] * y + R[2][2] * z))
     x0, x1, y0, y1 = box
+    n = 0
     for a, b, c in T:
         if a >= len(W) or b >= len(W) or c >= len(W): continue
         pa, pb, pc = W[a], W[b], W[c]
+        if max(pa[0], pb[0], pc[0]) < x0 or min(pa[0], pb[0], pc[0]) > x1: continue
+        if max(pa[1], pb[1], pc[1]) < y0 or min(pa[1], pb[1], pc[1]) > y1: continue
+        add_tri(Vout, Tout, Aout, pa, pb, pc, 1)
+        n += 1
+    return n
+
+def place_local(V, T, box, Vout, Tout, Aout):
+    """a map's own WMO (a dungeon): its coordinates are the world's"""
+    x0, x1, y0, y1 = box
+    for a, b, c in T:
+        if a >= len(V) or b >= len(V) or c >= len(V): continue
+        pa, pb, pc = V[a], V[b], V[c]
         if max(pa[0], pb[0], pc[0]) < x0 or min(pa[0], pb[0], pc[0]) > x1: continue
         if max(pa[1], pb[1], pc[1]) < y0 or min(pa[1], pb[1], pc[1]) > y1: continue
         add_tri(Vout, Tout, Aout, pa, pb, pc, 1)
@@ -305,6 +347,7 @@ def add_tri(V, T, A, a, b, c, area):
     T.append((n, n + 1, n + 2))
     A.append(area)
 
+LAST_WMO = 0
 def tile_geometry(w, tx, ty, border):
     """-> V (world xyz), T, A, box (x0, x1, y0, y1) of the tile itself"""
     X1 = O - ty * TILE; X0 = X1 - TILE
@@ -312,11 +355,13 @@ def tile_geometry(w, tx, ty, border):
     box = (X0 - border, X1 + border, Y0 - border, Y1 + border)
     V, T, A = [], [], []
     seen = set()
+    global LAST_WMO
+    LAST_WMO = 0            # (v3) WMO faces in this tile: buildings, cities, dungeons get the finer outline
     for dx in (-1, 0, 1):
         for dy in (-1, 0, 1):
             if (tx + dx, ty + dy) not in w.maid: continue
             w.terrain_tris(tx + dx, ty + dy, box, V, T, A)
-            for kind, fid, uid, pos, rot, sc, ext in w.placements(tx + dx, ty + dy):
+            for kind, fid, uid, pos, rot, sc, ext in w.placements(tx + dx, ty + dy) + w.gwmo:
                 if uid in seen: continue
                 if ext and (ext[1] < box[0] or ext[0] > box[1] or ext[3] < box[2] or ext[2] > box[3]): continue
                 seen.add(uid)
@@ -330,7 +375,9 @@ def tile_geometry(w, tx, ty, border):
                         xs = [v[0] for v in mv]; ys = [v[1] for v in mv]
                         if max(max(xs) - min(xs), max(ys) - min(ys)) * sc < M2MIN: continue
                     if M2MIN < 0: continue
-                if mt: place(mv, mt, pos, rot, sc, box, V, T, A)
+                if mt:
+                    k = place(mv, mt, pos, rot, sc, box, V, T, A)
+                    if kind == "wmo": LAST_WMO += k
     return V, T, A, (X0, X1, Y0, Y1)
 
 def write_input(path, V, T, A, tilebox, border):

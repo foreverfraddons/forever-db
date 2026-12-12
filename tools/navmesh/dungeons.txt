@@ -1,0 +1,59 @@
+33 790796 Shadowfang Keep
+34 791060 Stormwind Stockade
+36 780605 Deadmines
+43 791429 Wailing Caverns
+47 790640 Razorfen Kraul
+48 780169 Blackfathom Deeps
+70 791372 Uldaman
+90 782773 Gnomeregan
+109 791166 Sunken Temple
+129 790517 Razorfen Downs
+189 788662 Scarlet Monastery
+209 791169 Zul'Farrak
+229 780175 Blackrock Spire
+230 780172 Blackrock Depths
+249 789922 Onyxia's Lair
+289 790713 Scholomance
+309 791432 Zul'Gurub
+329 791063 Stratholme
+349 788656 Maraudon
+369 780788 Deeprun Tram
+389 789981 Ragefire Chasm
+409 788659 Molten Core
+429 780814 Dire Maul
+469 780178 Blackwing Lair
+509 775637 Ruins of Ahn'Qiraj
+531 775840 Ahn'Qiraj Temple
+533 827115 Naxxramas
+30 790112 Alterac Valley
+489 790291 Warsong Gulch
+529 790377 Arathi Basin
+2720 5554791 The Searing Basin
+2784 5900942 Demon Fall Canyon
+2789 5922434 The Tainted Scar
+2791 5930564 Storm Cliffs
+2804 6081492 The Crystal Vale
+2806 6099506 Shadow Hold
+2807 6099634 Burning of Andorhal
+2817 6155791 Starfall Barrow Den
+2832 6227405 Nightmare Grove
+2853 6357503 Deadwind Pass
+2856 6372264 Scarlet Enclave
+2875 6420120 Karazhan Crypts
+2902 6635982 The Scarab Dais
+2921 6789271 Naxxramas (Forever)
+2959 6982267 City of Dalaran
+2970 6992746 The Drowned City
+2974 7011642 Blackmaw Hold
+2980 7090844 Dalaran City
+2991 7198644 Zephras Isle
+2994 7244526 Alcaz Prison
+2995 7245741 Hyjal Crater
+2997 7251908 Darkspear Islands
+2998 7252920 Excavation Site: Wetlands
+2999 7255103 Ruins of Lordaeron
+3001 7278158 The Shaper's Terrace
+3005 7338374 Battle for Gilneas
+3039 7540069 Krol'dok Stronghold
+3065 7713294 The Hall of Thanes
+3109 7937200 Manor Mistmantle

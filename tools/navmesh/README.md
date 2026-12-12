@@ -49,3 +49,24 @@ with probe.py / draw2.py / drawc.py / section.py, check with reach.py / islands.
 Any chat (EverArrow, Questicus, EyeKneed, ForeverDB ...) can work on the navmesh from there; keep `tools/` here and there
 the same. geom.py switches added 2026-12-11 (off by default = v2): `DOODADS=1` (a WMO's own doodads), `COL40=1` (keep
 0x40 faces that are also collision).
+
+## v3 (2026-12-11, EverArrow chat) - stairs, spirals, buildings, and every instance
+User: "address stairs, spirals, and stairs inside buildings ... every single little piece of this game needs to be in
+the navmesh for accuracy ... include any dungeons possible even."
+
+- **Cause of the lost stairs:** the outline (contour) simplification of 6 cells = 3 yd. Narrow spiral and tower stairs
+  lost their outline and the floors above them became islands. Tiles with 200+ WMO faces (buildings, caves, cities,
+  dungeons) now use **2 cells** (`SETW`); open terrain keeps 6. Stormwind tower floor 102 joins (30_48); city vendor
+  paths Stormwind 19/20 -> 20/20, no other city path lost. reach.py: Eastern Kingdoms 84.3% -> 86.1% (off 3,198 ->
+  2,813), Kalimdor 80.3% -> 81.9% (off 3,870 -> 3,515). Tried and NOT used (worse on 18 sample tiles): DOODADS=1
+  (the WMOs' own doodads: furniture makes islands), COL40=1, slope 60 / step 2.0. Files: EK 11.0 -> 22.5 MB,
+  Kalimdor 13.2 -> 25.5 MB.
+- **Instances (new folder `ForeverDB_Nav_Instances`, LoadOnDemand):** 53 maps - every classic dungeon and raid, the
+  three battlegrounds, Deeprun Tram, and WoW Forever's own instances (`dungeons.txt`: map id, WDT file id, name; from
+  wago.tools Map.db2 product wowf). geom.py reads the WDT's own `MODF` (a map made of one WMO): placed at the map's
+  middle like any WMO, so world x, y = minus the model's x, y (checked against spawns in Blackrock Depths / Spire,
+  Wailing Caverns, Ragefire Chasm); every tile its bounds touch is built. reach.py per map 67-100% (most 90%+;
+  `spwz_all.py` dumps spwz<map>.txt for every map). Not built: 2970, 2974, 2994, 3001, 3039, 3109 (WDT not in the
+  client's files). 27.7 MB. Readers load it for any instance other than 0 / 1 (EverArrow f3fb717).
+- Build: `MAPF=<wdt> OUT=~/work/nav/dg/m<id> python3 batch.py "$W" <id> 150`, then encode each and join them into
+  one file with a single `ForeverDBNav = ForeverDBNav or {}` line at the top.
