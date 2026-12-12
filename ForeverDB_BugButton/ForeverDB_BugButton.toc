@@ -5,7 +5,7 @@
 ## Notes: A little blue bug on your screen: click it to report a bug in one of Fatedfr's addons. Asks once; untick this addon to turn it off.
 ## IconTexture: Interface\AddOns\ForeverDB_BugButton\icon
 ## Author: Fatedfr
-## Version: 2026.12.12.198
+## Version: 2026.12.12.199
 ## SavedVariables: ForeverDBBugButtonDB
 ## Dependencies: ForeverDB_Collector
 ## X-License: GPL-3.0
