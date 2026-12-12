@@ -17,7 +17,7 @@ const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-d
 const DOWNLOADS = "https://github.com/foreverfraddons/forever-db/releases";
 const ALLOWED_LINKS = ["https://github.com/foreverfraddons/", "https://www.curseforge.com/"];
 
-let win, tray, timer, watcher, quitting = false;
+let win, tray, timer, watcher, quitting = false, resendTimer = null;
 const db = new Database();
 const dataDir = () => app.getPath("userData");
 const file = (name) => path.join(dataDir(), name);
@@ -80,7 +80,7 @@ const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state"
 async function syncNow(reason) {
   if (status.syncing) return publicState();
   status.syncing = true; status.message = "Looking for new data ..."; push();
-  let sent = 0, entries = 0, bugNote = "";
+  let sent = 0, entries = 0, bugNote = "", waiting = 0, capped = 0, retryIn = 0;
   const done = [];
   let bugsSent = 0;
   try { bugsSent = await sendBugs(); } catch (e) { bugNote = " Bug reports: " + String(e.message || e); }
@@ -99,9 +99,18 @@ async function syncNow(reason) {
       if (!b.entries) { done.push(b); continue; }
       status.message = "Sending batch " + b.epoch + " ..."; push();
       const before = history.filter((h) => h.ok && h.id === b.id && h.epoch === b.epoch).reduce((m, h) => Math.max(m, h.total || 0), 0);
-      const r = await api(`upload?id=${b.id}&epoch=${b.epoch}&saved=${b.saved}`, {
-        method: "POST", headers: { "content-type": "text/plain; charset=utf-8", "x-counts": JSON.stringify(b.counts) }, body: b.block,
-      });
+      let r;
+      try {
+        r = await api(`upload?id=${b.id}&epoch=${b.epoch}&saved=${b.saved}`, {
+          method: "POST", headers: { "content-type": "text/plain; charset=utf-8", "x-counts": JSON.stringify(b.counts) }, body: b.block,
+        });
+      } catch (e) {
+        // an older server still had a daily cap: the data stays in the game's file and goes out later - not a failure
+        if (/too many uploads/i.test(String(e.message))) { capped++; continue; }
+        throw e;
+      }
+      // a fresh copy of a batch the server got a few minutes ago (every /reload saves one): it takes the newest later
+      if (r.later) { waiting++; retryIn = Math.max(retryIn, Number(r.retryIn) || 300); continue; }
       const fresh = Math.max(0, b.entries - before);
       history.push({ at: Date.now(), ok: true, id: b.id, epoch: b.epoch, saved: b.saved, total: b.entries, entries: fresh, counts: b.counts, bytes: b.bytes, same: !!r.same });
       sent++; entries += fresh; done.push(b);
@@ -109,7 +118,13 @@ async function syncNow(reason) {
     // the collector learns that this PC uploads, and (if chosen) which batches it may clear
     col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts());
     status.last = { at: Date.now(), ok: true, sent, entries };
-    status.message = (sent ? `Sent ${entries.toLocaleString()} new entr${entries === 1 ? "y" : "ies"}.` : "Everything is already sent.") + bugNote;
+    status.message = (sent ? `Sent ${entries.toLocaleString()} new entr${entries === 1 ? "y" : "ies"}.` : waiting || capped ? "" : "Everything is already sent.")
+      + (waiting ? `${sent ? " " : ""}Your newest data goes out in ${Math.max(1, Math.round(retryIn / 60))} min (the server takes one copy every 5 minutes).` : "")
+      + (capped ? `${sent || waiting ? " " : ""}The server's daily limit for new batches is reached - your data waits on this PC and goes out later. Nothing is lost.` : "")
+      + bugNote;
+    // send the newest copy by itself once the server takes it again
+    if (waiting) { clearTimeout(resendTimer); resendTimer = setTimeout(() => syncNow("resend"), retryIn * 1000 + 5000); }
+    else if (capped) { clearTimeout(resendTimer); resendTimer = setTimeout(() => syncNow("resend"), 60 * 60000); }
   } catch (e) {
     status.last = { at: Date.now(), ok: false, error: String(e.message || e) };
     status.message = String(e.message || e) + bugNote;

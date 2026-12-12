@@ -18,7 +18,7 @@ import { Bugs } from "./bugs.js";
 
 const MAX_UPLOAD = 32 * 1024 * 1024;      // bytes per upload (auction house scans make batches big)
 const CHUNK = 900 * 1024;                  // a SQLite row may hold 2 MB
-const UPLOADS_PER_DAY = 40;
+const RESEND_MS = 5 * 60000;            // a fresh copy of the same batch at most every 5 minutes (each /reload saves one)
 const CHAT_KEEP = 500;
 const CHAT_GAP_MS = 1500;
 const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "relay"];
@@ -64,6 +64,8 @@ export class Hub extends DurableObject {
       CREATE INDEX IF NOT EXISTS syncs_at ON syncs (at);
       CREATE TABLE IF NOT EXISTS chat (id INTEGER PRIMARY KEY AUTOINCREMENT, user TEXT, nick TEXT, text TEXT, at INTEGER);
     `);
+    // syncs.fresh = 1 for a new batch, 0 for a fresh copy of one already sent - only new batches count toward the daily cap
+    try { this.sql.exec("ALTER TABLE syncs ADD COLUMN fresh INTEGER DEFAULT 0"); } catch (e) { /* already there */ }
     this.env = env;
     this.dev = new Dev(this);
     this.bugs = new Bugs(this);
@@ -114,8 +116,14 @@ export class Hub extends DurableObject {
     const epoch = Number(url.searchParams.get("epoch"));
     const saved = Number(url.searchParams.get("saved")) || 0;
     if (!/^[0-9a-z]{12}$/.test(cid) || !Number.isInteger(epoch) || epoch < 1 || epoch > 100000) return fail(400, "bad id or batch number");
-    const day = Date.now() - 86400000;
-    if (this.one("SELECT COUNT(*) AS n FROM syncs WHERE user = ? AND at > ?", u.id, day).n >= UPLOADS_PER_DAY) return fail(429, "too many uploads today");
+    const before = this.one("SELECT entries, saved, at FROM uploads WHERE user = ? AND cid = ? AND epoch = ?", u.id, cid, epoch);
+    if (before && before.saved === saved) return json({ ok: true, same: true, entries: before.entries });
+    if (before) {
+      // every /reload or logout saves a new copy of the same batch: take one every few minutes, not every one
+      const wait = RESEND_MS - (Date.now() - (before.at || 0));
+      if (wait > 0) return json({ ok: true, later: true, retryIn: Math.ceil(wait / 1000) });
+    }
+    // no daily cap (user, 2026-12-12): a player only ever sends what's new
     const body = await request.text();
     if (body.length > MAX_UPLOAD) return fail(413, "too large");
     if (!/^DBCollectorData\s*=\s*\{/.test(body) || !/\}\s*$/.test(body)) return fail(400, "not a DBCollectorData block");
@@ -127,8 +135,6 @@ export class Hub extends DurableObject {
       const n = Math.max(0, Math.min(1000000, Math.floor(Number(counts[t]) || 0)));
       if (n) { kept[t] = n; entries += n; }
     }
-    const before = this.one("SELECT entries, saved FROM uploads WHERE user = ? AND cid = ? AND epoch = ?", u.id, cid, epoch);
-    if (before && before.saved === saved) return json({ ok: true, same: true, entries: before.entries });
     this.ctx.storage.transactionSync(() => {
       this.sql.exec("DELETE FROM blobs WHERE user = ? AND cid = ? AND epoch = ?", u.id, cid, epoch);
       for (let i = 0, seq = 0; i < body.length; i += CHUNK, seq++) {
@@ -138,7 +144,7 @@ export class Hub extends DurableObject {
         ON CONFLICT (user, cid, epoch) DO UPDATE SET saved = excluded.saved, entries = excluded.entries, counts = excluded.counts,
         bytes = excluded.bytes, at = excluded.at`, u.id, cid, epoch, saved, entries, JSON.stringify(kept), body.length, Date.now());
       // a sync counts what is new since the last copy of the same batch
-      this.sql.exec("INSERT INTO syncs (user, at, entries) VALUES (?, ?, ?)", u.id, Date.now(), Math.max(0, entries - (before ? before.entries : 0)));
+      this.sql.exec("INSERT INTO syncs (user, at, entries, fresh) VALUES (?, ?, ?, ?)", u.id, Date.now(), Math.max(0, entries - (before ? before.entries : 0)), before ? 0 : 1);
     });
     this.broadcast({ type: "upload", nick: u.nick, entries: Math.max(0, entries - (before ? before.entries : 0)), at: Date.now() });
     return json({ ok: true, entries });
