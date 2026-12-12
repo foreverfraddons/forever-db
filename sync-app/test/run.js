@@ -207,6 +207,29 @@ const devTests = (async () => {
   check("bugs: export folder name is safe on Windows", bugs.folderName({ id: 7, title: 'Why? "Bags" <don\'t> open: a/b\\c*' }) === "T-0007 Why Bags don't open a b c");
 }
 
+// checking in for the owner's Collectors page: addons (on / off, Fatedfr's), game version, last played
+{
+  const presence = require("../lib/presence");
+  const root = path.join(tmp, "pres"), w = path.join(root, "_forever_"), ao = path.join(w, "Interface", "AddOns");
+  for (const [n, toc] of [["Questicus", "## Title: |cff4fd1c5Questicus|r\n## Version: 0.9.46\n## Author: Fatedfr\n"], ["Details", "## Title: Details!\n## Version: 1.2\n"],
+    ["CCPlates", "## Title: CCPlates\n## X-CommandCenter-Module: 1\n"], ["Bartender4", "## Title: Bartender4\n## Version: 4.1\n"]]) {
+    fs.mkdirSync(path.join(ao, n), { recursive: true }); fs.writeFileSync(path.join(ao, n, n + ".toc"), toc);
+  }
+  fs.mkdirSync(path.join(ao, "NoToc"), { recursive: true });
+  const ch = path.join(w, "WTF", "Account", "ACC", "Forever", "Grim"); fs.mkdirSync(ch, { recursive: true });
+  fs.writeFileSync(path.join(ch, "AddOns.txt"), "Questicus: enabled\r\nBartender4: disabled\r\n");
+  const sv = path.join(w, "WTF", "Account", "ACC", "SavedVariables"); fs.mkdirSync(sv, { recursive: true });
+  fs.writeFileSync(path.join(sv, "X.lua"), "x = 1"); const t = new Date(Date.UTC(2026, 11, 12, 18, 0)); fs.utimesSync(path.join(sv, "X.lua"), t, t);
+  fs.writeFileSync(path.join(root, ".build.info"), "Branch!STRING:0|Active!DEC:1|Version!STRING:0|Product!STRING:0\nus|1|1.15.7.61000|wow_classic_era\nus|1|1.60.1.71346|wow_forever\n");
+  const list = presence.addons(w);
+  check("presence: addons with title (colour codes gone), version, on / off, Fatedfr's marked; folders without a toc skipped",
+    list.map((a) => a.n).join() === "Bartender4,CCPlates,Details,Questicus" && list.find((a) => a.n === "Bartender4").on === false && list.find((a) => a.n === "Details").on === true
+    && list.find((a) => a.n === "Questicus").t === "Questicus" && list.find((a) => a.n === "Questicus").mine && list.find((a) => a.n === "CCPlates").mine && !list.find((a) => a.n === "Details").mine);
+  check("presence: game version from .build.info (the forever row)", presence.gameVersion(w) === "1.60.1.71346");
+  check("presence: last played = newest saved file", presence.lastPlayed(w) === t.getTime());
+  check("presence: the addon list's fingerprint changes only when the list does", presence.hashOf(list) === presence.hashOf(presence.addons(w)) && presence.hashOf(list) !== presence.hashOf(list.slice(1)));
+}
+
 // the published database (the repo's own ForeverDB folder stands in for an installed addon)
 const repoDb = path.join(__dirname, "..", "..", "ForeverDB");
 const fake = path.join(tmp, "wow2");

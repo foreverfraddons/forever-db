@@ -47,6 +47,8 @@ if (!window.api) {
     ownerShot: () => ok({ ok: true, url: "data:image/svg+xml;base64," + btoa('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21414a"/><stop offset="1" stop-color="#0d1b19"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><circle cx="250" cy="40" r="18" fill="#f2c66d" opacity=".7"/><path d="M0 150 L80 100 L140 130 L220 80 L320 140 V180 H0Z" fill="#17332e"/></svg>') }),
     ownerExport: () => ok({ ok: true, dir: "C:\\Users\\you\\Documents\\ForeverDB Bug Tickets\\T-0043 Arrow points through the wall" }), ownerExportOpen: () => ok({ ok: true, count: 3 }),
     bugsMine: () => ok(state.bugs), onGo: () => {},
+    ownerCollectors: () => ok(Object.assign({ ok: true }, window.DEMO_COLS)),
+    ownerCollector: (id) => ok({ ok: true, collector: Object.assign({}, window.DEMO_COLS.collectors.find((c) => c.id === id), window.DEMO_COLDETAIL) }),
     ownerRoutes: (id) => ok({ ok: true, chats: { everarrow: "EverArrow", questicus: "Questicus", "command-center": "Command Center hub", ccplates: "CCPlates", boab: "B.O.A.B." },
       routes: id === 43 ? [{ slug: "everarrow", name: "EverArrow", weight: 42, why: "error in EverArrow/Nav.lua (14x)" }, { slug: "questicus", name: "Questicus", weight: 14, why: "in the stack: Questicus/Arrow.lua; the player picked Questicus" }] : [{ slug: "boab", name: "B.O.A.B.", weight: 0, why: "set as the addon it belongs to" }],
       jobs: id === 40 ? [{ slug: "command-center", name: "Command Center hub", status: "Done", done: "Command Center 3.0.9, commit 1a2b3c: the dock keeps clear of the minimap at any size. Player line: \"The dock no longer covers the minimap.\"", player: "The dock no longer covers the minimap." }] : [] }),
@@ -71,5 +73,21 @@ if (!window.api) {
       preview: "In Ragefire the arrow points into the rock wall", text: "In Ragefire the arrow points into the rock wall instead of down the tunnel. Happens every time after the first boss.\nExpected: it follows the tunnel.", ctx, note: "", reply: "" },
     { id: 42, nick: "Tinkwick", created: now - 3 * 3600000, updated: now - 3 * 3600000, addon: "", addonTitle: "", title: "Bags don't open after /reload", sev: 2, shots: 0, status: "new", guess: "BOAB", preview: "Pressing B does nothing", text: "Pressing B does nothing after a /reload.", ctx: Object.assign({}, ctx, { errors: [] }), note: "", reply: "" },
     { id: 40, nick: "Brakk", created: now - 2 * day, updated: now - day, addon: "CommandCenter", addonTitle: "Command Center", title: "Dock icons overlap the minimap", sev: 1, shots: 1, status: "looking", guess: "CommandCenter", preview: "At 1440p the dock", text: "At 1440p the dock icons sit on top of the minimap border.", ctx, note: "Sent to the hub chat", reply: "" }];
+  const ads = [{ n: "Questicus", t: "Questicus", v: "0.9.046", on: true, mine: true }, { n: "EverArrow", t: "EverArrow", v: "0.6.10", on: true, mine: true },
+    { n: "ForeverDB", t: "ForeverDB", v: "2026.12.12.204", on: true, mine: true }, { n: "CommandCenter", t: "Command Center", v: "3.0.8", on: false, mine: true },
+    { n: "Details", t: "Details! Damage Meter", v: "1.2", on: true, mine: false }, { n: "BugSack", t: "BugSack", v: "10.2", on: true, mine: false }];
+  window.DEMO_COLS = { totals: { collectors: 14, online: 4, playing: 2, inChat: 3, activeToday: 7, activeWeek: 11, entries: 1840211, entriesToday: 12844 },
+    apps: { "1.0.22": 5, "1.0.21": 6, "1.0.19": 3 }, games: { "1.60.1.71346": 9, "1.60.1.71309": 2 },
+    addons: [{ n: "ForeverDB", t: "ForeverDB", mine: true, players: 11 }, { n: "Questicus", t: "Questicus", mine: true, players: 9 }, { n: "Details", t: "Details! Damage Meter", players: 7 },
+      { n: "EverArrow", t: "EverArrow", mine: true, players: 6 }, { n: "BugSack", t: "BugSack", players: 4 }, { n: "CommandCenter", t: "Command Center", mine: true, players: 3 }],
+    collectors: [
+      { id: "a1", nick: "Fatedfr", online: true, playing: true, inChat: true, playingSince: now - 85 * 60000, seen: now - 60000, lastPlayed: now, entries: 942110, syncs: 412, app: "1.0.22", game: "1.60.1.71346", lastSync: now - 4 * 60000, joined: now - 6 * day },
+      { id: "a2", nick: "BritishCynic", online: true, playing: true, inChat: false, playingSince: now - 20 * 60000, seen: now - 120000, lastPlayed: now, entries: 210445, syncs: 88, app: "1.0.21", game: "1.60.1.71346", lastSync: now - 30 * 60000, joined: now - 4 * day },
+      { id: "a3", nick: "Collector-6738", online: true, playing: false, inChat: true, seen: now - 3 * 60000, lastPlayed: now - 5 * 3600000, entries: 51200, syncs: 30, app: "1.0.22", game: "1.60.1.71346", lastSync: now - 6 * 3600000, joined: now - 3 * day },
+      { id: "a4", nick: "Pulse Override", online: false, playing: false, seen: now - 26 * 3600000, lastPlayed: now - 27 * 3600000, entries: 118003, syncs: 51, app: "1.0.19", game: "1.60.1.71309", lastSync: now - 26 * 3600000, joined: now - 5 * day }] };
+  window.DEMO_COLDETAIL = { joined: now - 6 * day, os: "win32 10.0.26100", wowFound: true, share: 0.51, syncsToday: 31, entriesToday: 4410, bugs: 2, chats: 14, tester: false, owner: true,
+    perTable: { loot: 412004, spot: 220112, npc: 88120, vend: 41200, qst: 9120, ah: 140000, ftime: 210, de: 1120 }, addons: ads, addonsOn: 5, addonsAt: now - 2 * 3600000,
+    recent: [{ at: now - 4 * 60000, entries: 182 }, { at: now - 34 * 60000, entries: 611 }, { at: now - 2 * 3600000, entries: 1204 }],
+    tickets: [{ id: 2, title: "Bags don't open after /reload", status: "looking" }, { id: 1, title: "Showing strickly rep quests", status: "fixing" }] };
   window.DEMO_CHAT = [["Morrowgar", "anyone else mapping Zephras Isle today?", 14], ["Tinkwick", "yes - vendors on the north dock are all new", 12], ["Fatedfr", "nice, the rates for the crabs there just went live", 9], ["Ossa", "my sync shows 300+ entries from one evening, love it", 4]];
 }

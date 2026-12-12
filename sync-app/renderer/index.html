@@ -21,6 +21,7 @@
       <button data-page="database"><i class="ic ic-db"></i>Database</button>
       <button data-page="chat"><i class="ic ic-chat"></i>Chat <em id="navOnline"></em></button>
       <button data-page="reports"><i class="ic ic-bug"></i>Bug reports <em id="navReports"></em></button>
+      <button data-page="collectors" id="navCollectors" hidden><i class="ic ic-people"></i>Collectors <em id="navCollectorsOn"></em></button>
       <button data-page="tickets" id="navTickets" hidden><i class="ic ic-ticket"></i>Bug tickets <em class="count" id="navTicketCount" hidden></em></button>
       <button data-page="dev" id="navDev" hidden><i class="ic ic-dev"></i>Dev portal <em class="devdot">DEV</em></button>
       <hr>
@@ -180,7 +181,7 @@
         <h2>You</h2>
         <div class="setrow"><div><b>Name in chat and on the board</b><span class="muted" id="nickMsg">3 to 16 letters or numbers. No account needed.</span></div>
           <form id="nickForm" class="inline"><input class="in" id="sNick" maxlength="16" aria-label="Name"><button class="btn" type="submit">Save</button></form></div>
-        <div class="setrow"><div><b>What is sent</b><span class="muted">Only game data the collector noted: loot, vendors, quests, NPCs, items and map spots. Never your character or account name, chat or settings. A bug report you make with /bug also carries what you wrote, its screenshots, your addon list, recent Lua errors and where you were - your character name only if you tick that box.</span></div></div>
+        <div class="setrow"><div><b>What is sent</b><span class="muted">Game data the collector noted: loot, vendors, quests, NPCs, items and map spots. While the app is open it also tells the ForeverDB developer whether the game is running, when you last played, your game and app versions and your list of installed addons (to help with support). Never your character or account name, chat or settings. A bug report you make with /bug also carries what you wrote, its screenshots, your addon list, recent Lua errors and where you were - your character name only if you tick that box.</span></div></div>
         <div class="setrow"><div><b>Credits</b><span class="muted">ForeverDB and ForeverDB Sync are made by Fatedfr. The database's sources and their licences are listed on the GitHub page.</span></div>
           <span class="inline"><button class="btn" data-link="https://www.curseforge.com/wow/addons/forever-db">CurseForge</button><button class="btn" data-link="https://github.com/foreverfraddons/forever-db">GitHub</button></span></div>
         <div class="setrow"><div><b>Version</b><span class="muted" id="sVersion"></span></div><button class="btn" id="updCheck">Check for updates</button></div>
@@ -200,6 +201,25 @@
       <div class="card">
         <div class="card-head"><h2>Your reports</h2><span class="inline"><span class="muted" id="repMineAt"></span><button class="btn ghost" id="repRefresh">Refresh</button></span></div>
         <div id="repMine"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-collectors" hidden>
+      <div class="coltiles" id="colTiles"></div>
+      <div class="colwrap">
+        <div class="card collist">
+          <div class="card-head"><h2>Collectors</h2><span class="muted" id="colAt"></span></div>
+          <div class="filters">
+            <select class="in" id="colFilter" aria-label="Which collectors">
+              <option value="all">Everyone</option><option value="online">App open</option><option value="playing">Playing now</option>
+              <option value="today">Active today</option><option value="week">Active this week</option>
+            </select>
+            <input class="in grow" id="colSearch" placeholder="Search name or version ..." aria-label="Search collectors">
+          </div>
+          <div class="colrows" id="colRows"></div>
+          <div class="tixfoot"><button class="btn ghost" id="colOverview">Overview</button><span class="muted">Only you see this page.</span></div>
+        </div>
+        <div class="card colview" id="colView"></div>
       </div>
     </section>
 

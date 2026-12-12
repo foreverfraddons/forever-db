@@ -15,6 +15,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { Dev, CORS } from "./dev.js";
 import { Bugs } from "./bugs.js";
+import { Collectors } from "./collectors.js";
 
 const MAX_UPLOAD = 32 * 1024 * 1024;      // bytes per upload (auction house scans make batches big)
 const CHUNK = 900 * 1024;                  // a SQLite row may hold 2 MB
@@ -69,6 +70,7 @@ export class Hub extends DurableObject {
     this.env = env;
     this.dev = new Dev(this);
     this.bugs = new Bugs(this);
+    this.collectors = new Collectors(this);
   }
 
   rows(q, ...args) { return this.sql.exec(q, ...args).toArray(); }
@@ -103,6 +105,7 @@ export class Hub extends DurableObject {
       if (path === "nick" && request.method === "POST") return this.nick(request, u);
       if (path === "upload" && request.method === "POST") return this.upload(request, url, u);
       if (path.startsWith("dev/")) return this.dev.handle(path, request, url, u);
+      if (path === "presence" || path === "owner/collectors" || path === "owner/collector") return this.collectors.handle(path, request, url, u);
       if (path === "bugs" || path.startsWith("bugs/") || path.startsWith("owner/")) return this.bugs.handle(path, request, url, u);
       return fail(404, "not found");
     } catch (e) {
@@ -189,7 +192,7 @@ export class Hub extends DurableObject {
       top: this.rows(`SELECT u.nick AS nick, SUM(p.entries) AS entries, COUNT(*) AS batches FROM uploads p JOIN users u ON u.id = p.user
         GROUP BY p.user ORDER BY entries DESC LIMIT 10`),
       recent: this.rows(`SELECT u.nick AS nick, s.entries AS entries, s.at AS at FROM syncs s JOIN users u ON u.id = s.user ORDER BY s.at DESC LIMIT 12`),
-      online: this.ctx.getWebSockets().length,
+      // no "online" count in public answers (user, 2026-12-12: privacy) - the owner's stats page has it
     };
   }
   async nick(request, u) {
@@ -222,8 +225,7 @@ export class Hub extends DurableObject {
     this.ctx.acceptWebSocket(pair[1]);
     pair[1].serializeAttachment({ id: u.id });
     const history = this.rows("SELECT id, nick, text, at FROM chat ORDER BY id DESC LIMIT 60").reverse();
-    pair[1].send(JSON.stringify({ type: "hello", you: u.nick, history, online: this.ctx.getWebSockets().length }));
-    this.broadcast({ type: "online", online: this.ctx.getWebSockets().length });
+    pair[1].send(JSON.stringify({ type: "hello", you: u.nick, history }));
     return new Response(null, { status: 101, webSocket: pair[0] });
   }
   broadcast(msg) {
@@ -250,7 +252,7 @@ export class Hub extends DurableObject {
     this.sql.exec("DELETE FROM chat WHERE id <= ?", id - CHAT_KEEP);
     this.broadcast({ type: "msg", id, nick: u.nick, text, at: now });
   }
-  webSocketClose() { this.broadcast({ type: "online", online: Math.max(0, this.ctx.getWebSockets().length - 1) }); }
+  webSocketClose() { /* nobody is told who comes and goes (privacy) */ }
   webSocketError() { /* the close handler does the rest */ }
 
   async mod(request) {

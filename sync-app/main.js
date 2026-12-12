@@ -11,6 +11,7 @@ const updater = require("./lib/updater");
 const addon = require("./lib/addon");
 const devrepos = require("./lib/devrepos");
 const bugs = require("./lib/bugs");
+const presence = require("./lib/presence");
 const { spawn } = require("child_process");
 
 const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/sync-app/server.json";
@@ -301,6 +302,8 @@ else {
     setInterval(() => checkAddon(false), 30000);            // every 30 seconds while the app runs
     setInterval(() => devFollowTick(), 30000);              // dev portal: followed branches
     setTimeout(() => ownerMe().then(() => ownerTick()), 9000);
+    setTimeout(() => checkIn(), 6000);
+    setInterval(() => checkIn(), 3 * 60000);                // the owner's Collectors page: app open / playing / addons
     setInterval(() => ownerTick(), 30000);                  // the owner's bug tickets: new ones every 30 seconds
     setTimeout(() => refreshMine(), 12000);
     setInterval(() => refreshMine(), 15 * 60000);           // your own reports: status and the developer's reply
@@ -462,6 +465,25 @@ async function refreshMine() {
   } catch (e) { /* offline */ }
   return bugPublic();
 }
+
+// ------------------------------------------------------------------ checking in (for the owner's Collectors page)
+// Every 3 minutes: app open, game running, last played, game version; the addon list only when it changed.
+let presenceBusy = false;
+async function checkIn() {
+  if (presenceBusy) return;
+  presenceBusy = true;
+  try {
+    const r = await presence.report(col.isWowPath(settings.wowPath) ? settings.wowPath : "", app.getVersion());
+    const { list, ...body } = r;
+    const res = await api("presence", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    if (res.needAddons && list.length) {
+      await api("presence", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign(body, { addons: list })) });
+    }
+  } catch (e) { /* offline - next time */ }
+  presenceBusy = false;
+}
+ipcMain.handle("owner-collectors", async () => ownerCall(() => api("owner/collectors")));
+ipcMain.handle("owner-collector", async (_, id) => ownerCall(() => api("owner/collector?id=" + encodeURIComponent(String(id || "")))));
 
 // ------------------------------------------------------------------ the owner's bug tickets (only his PC)
 // Unlocked once with the admin key (the server marks this install; the key is not kept here). Checked every

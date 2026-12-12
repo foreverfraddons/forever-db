@@ -16,7 +16,7 @@ const newerVersion = (a, b) => { const x = String(a).split(".").map(Number), y =
 const kb = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round((b || 0) / 1024)) + " KB");
 
 let state = null, online = null, dbInfo = null, dismissedUpdate = "";
-const TITLES = { dashboard: "Dashboard", uploads: "My uploads", database: "Database", chat: "Chat", settings: "Settings", dev: "Dev portal", reports: "Bug reports", tickets: "Bug tickets" };
+const TITLES = { dashboard: "Dashboard", uploads: "My uploads", database: "Database", chat: "Chat", settings: "Settings", dev: "Dev portal", reports: "Bug reports", tickets: "Bug tickets", collectors: "Collectors" };
 
 // ------------------------------------------------------------------ navigation
 function go(page) {
@@ -28,6 +28,7 @@ function go(page) {
   if (page === "dev") { openDev(); showOwnerCard(); }
   if (page === "reports") { renderReports(); window.api.bugsMine().then((b) => { if (state) state.bugs = b; renderReports(); }); }
   if (page === "tickets") loadTickets();
+  if (page === "collectors") loadCollectors();
 }
 // ------------------------------------------------------------------ dev portal
 // Opened with Ctrl+Alt+Shift+D. Once this PC is unlocked, a "Dev portal" tab shows in the sidebar too.
@@ -284,6 +285,7 @@ const tNum = (id) => "#" + id;
 function ownerTab() {
   const o = (state && state.owner) || owner;
   $("#navTickets").hidden = !o.on;
+  $("#navCollectors").hidden = !o.on;
   const c = $("#navTicketCount");
   c.hidden = !(o.on && o.fresh); c.textContent = String(o.fresh || "");
 }
@@ -512,6 +514,139 @@ $("#lightClose").addEventListener("click", () => { $("#lightbox").hidden = true;
 $("#lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox") $("#lightbox").hidden = true; });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#lightbox").hidden) $("#lightbox").hidden = true; });
 setInterval(() => { if (!$("#page-tickets").hidden) loadTickets(true); }, 30000);
+
+// ------------------------------------------------------------------ collectors (the owner only)
+// Who has the app open, who is playing, when they last played, their versions, addons and stats. Players never see it.
+let colData = null, colOpen = "", colLoading = false;
+const dur = (ms) => { const m = Math.round(ms / 60000); return m < 60 ? m + " min" : m < 1440 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : Math.floor(m / 1440) + " d"; };
+function colState(c) {
+  if (c.playing) return { cls: "play", text: "Playing" + (c.playingSince ? " for " + dur(Date.now() - c.playingSince) : "") };
+  if (c.online) return { cls: "on", text: "App open" + (c.inChat ? " · in chat" : "") };
+  const last = Math.max(c.seen || 0, c.lastSync || 0);
+  return { cls: "off", text: last ? "Last seen " + ago(last) : "Not seen with this version yet" };
+}
+async function loadCollectors(quiet) {
+  if (colLoading) return;
+  colLoading = true;
+  if (!quiet && !colData) $("#colRows").replaceChildren(el("div", "empty", "Loading ..."));
+  try {
+    const r = await window.api.ownerCollectors();
+    if (!r.ok) { $("#colRows").replaceChildren(el("div", "empty", r.owner === false ? "This PC isn't unlocked (dev portal -> Bug tickets card)." : "Couldn't load: " + r.error)); return; }
+    colData = r;
+    $("#colAt").textContent = "updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    $("#navCollectorsOn").textContent = r.totals.online ? String(r.totals.online) : "";
+    renderColTiles(); listCollectors();
+    if (colOpen) openCollector(colOpen, true); else colOverview();
+  } finally { colLoading = false; }
+}
+function renderColTiles() {
+  const t = colData.totals, box = $("#colTiles"); box.replaceChildren();
+  const tile = (label, value, sub) => { const d = el("div", "card coltile"); d.append(el("span", "", label), el("b", "", fmt(value)), el("small", "", sub || "")); box.append(d); };
+  tile("Playing now", t.playing, "game running");
+  tile("App open", t.online, t.inChat + " in chat");
+  tile("Active today", t.activeToday, t.activeWeek + " this week");
+  tile("Collectors", t.collectors, "all time");
+  tile("Entries today", t.entriesToday, fmt(t.entries) + " all time");
+}
+function listCollectors() {
+  const f = $("#colFilter").value, q = $("#colSearch").value.trim().toLowerCase(), box = $("#colRows");
+  box.replaceChildren();
+  const day = Date.now() - 86400000, week = Date.now() - 7 * 86400000;
+  for (const c of colData.collectors) {
+    const last = Math.max(c.seen || 0, c.lastSync || 0);
+    if (f === "online" && !c.online) continue;
+    if (f === "playing" && !c.playing) continue;
+    if (f === "today" && last < day) continue;
+    if (f === "week" && last < week) continue;
+    if (q && !`${c.nick} ${c.app} ${c.game} ${c.id}`.toLowerCase().includes(q)) continue;
+    const st = colState(c);
+    const b = el("button", "colrow" + (c.id === colOpen ? " on" : ""));
+    const top = el("b"); top.append(el("i", "dot " + st.cls), document.createTextNode(c.nick));
+    b.append(top, el("span", "num", fmt(c.entries)));
+    b.append(el("small", "", st.text + (c.lastPlayed && !c.playing ? " · played " + ago(c.lastPlayed) : "") + (c.app ? " · app " + c.app : "")));
+    b.addEventListener("click", () => openCollector(c.id));
+    box.append(b);
+  }
+  if (!box.children.length) box.append(el("div", "empty", colData.collectors.length ? "Nobody matches." : "No collectors yet."));
+}
+function colOverview() {
+  colOpen = ""; if (colData) listCollectors();
+  const v = $("#colView"); v.replaceChildren();
+  if (!colData) return;
+  v.append(el("h2", "", "Overview"));
+  const grid = el("div", "colgrid");
+  const top = el("div"); top.append(el("h3", "", "Most used addons (switched on)"));
+  const tl = el("div", "addonuse");
+  const max = Math.max(1, ...colData.addons.map((a) => a.players));
+  for (const a of colData.addons) {
+    const r = el("div", "aurow"); const bar = el("i"); bar.style.width = (100 * a.players / max) + "%";
+    r.append(el("span", "", (a.mine ? "★ " : "") + (a.t || a.n)), el("b", "", String(a.players)), bar);
+    tl.append(r);
+  }
+  if (!colData.addons.length) tl.append(el("div", "muted", "No addon lists yet - they come in as collectors open ForeverDB Sync 1.0.22."));
+  top.append(tl);
+  const vers = el("div");
+  const list = (title, obj) => { vers.append(el("h3", "", title)); const ul = el("div", "verlist"); for (const [k, n] of Object.entries(obj).sort((a, b) => b[1] - a[1])) { const r = el("div"); r.append(el("span", "", k), el("b", "", String(n))); ul.append(r); } if (!ul.children.length) ul.append(el("div", "muted", "-")); vers.append(ul); };
+  list("App versions", colData.apps); list("Game versions", colData.games);
+  grid.append(top, vers); v.append(grid);
+}
+const cfact = (label, value) => { const d = el("div"); d.append(el("span", "", label), el("b", "", value == null || value === "" ? "-" : String(value))); return d; };
+async function openCollector(id, quiet) {
+  colOpen = id; listCollectors();
+  const v = $("#colView");
+  if (!quiet) v.replaceChildren(el("div", "empty", "Loading ..."));
+  const r = await window.api.ownerCollector(id);
+  if (colOpen !== id) return;
+  if (!r.ok) { v.replaceChildren(el("div", "empty", "Couldn't load: " + r.error)); return; }
+  const c = r.collector, st = colState(c);
+  const keepScroll = v.scrollTop;
+  v.replaceChildren();
+  const head = el("div", "tkhead"); head.append(el("h2", "", c.nick)); v.append(head);
+  const chips = el("div", "chips");
+  chips.append(el("span", "chip " + (st.cls === "play" ? "good" : st.cls === "on" ? "warn" : ""), st.text));
+  if (c.tester) chips.append(el("span", "chip", "Tester"));
+  if (c.owner) chips.append(el("span", "chip", "Owner"));
+  if (c.muted) chips.append(el("span", "chip bad", "Muted in chat"));
+  v.append(chips);
+  const facts = el("div", "facts");
+  const when = (t) => (t ? new Date(t).toLocaleString() + " (" + ago(t) + ")" : "-");
+  facts.append(cfact("Last played", c.playing ? "now" : when(c.lastPlayed)), cfact("App last open", c.online ? "now" : when(c.seen)),
+    cfact("Joined", when(c.joined)), cfact("App version", c.app), cfact("Game version", c.game), cfact("System", c.os + (c.wowFound ? "" : " · game folder not set")),
+    cfact("Entries sent", fmt(c.entries) + " (" + (100 * c.share).toFixed(1) + "% of all)"), cfact("Syncs", fmt(c.syncs) + " (" + c.syncsToday + " today)"),
+    cfact("Entries today", fmt(c.entriesToday)), cfact("Last sync", when(c.lastSync)), cfact("Bug reports", c.bugs), cfact("Chat messages", c.chats));
+  v.append(facts);
+  // what they sent, table by table
+  const tables = Object.entries(c.perTable || {}).sort((a, b) => b[1] - a[1]);
+  v.append(el("h3", "", "What they sent (" + tables.length + " tables)"));
+  const tb = el("div", "tblchips");
+  for (const [t, n] of tables.slice(0, 40)) { const x = el("span", "chip"); x.append(el("b", "", t), document.createTextNode(" " + fmt(n))); tb.append(x); }
+  if (!tables.length) tb.append(el("span", "muted", "Nothing yet."));
+  v.append(tb);
+  // addons
+  const ads = (c.addons || []).slice().sort((a, b) => (b.mine - a.mine) || (b.on - a.on) || a.n.localeCompare(b.n));
+  v.append(el("h3", "", `Addons (${c.addonsOn} on, ${ads.length} installed)` + (c.addonsAt ? " · list from " + ago(c.addonsAt) : "")));
+  const al = el("div", "addonlist2");
+  for (const a of ads) { const r = el("div", "ad" + (a.on ? "" : " off")); r.append(el("span", "", (a.mine ? "★ " : "") + (a.t || a.n)), el("small", "", (a.v || "") + (a.on ? "" : " · off"))); al.append(r); }
+  if (!ads.length) al.append(el("div", "muted", "No addon list yet (comes with ForeverDB Sync 1.0.22)."));
+  v.append(al);
+  // recent syncs + their tickets
+  v.append(el("h3", "", "Recent syncs"));
+  const rs = el("div", "verlist");
+  for (const x of c.recent || []) { const r = el("div"); r.append(el("span", "", new Date(x.at).toLocaleString()), el("b", "", "+" + fmt(x.entries))); rs.append(r); }
+  if (!(c.recent || []).length) rs.append(el("div", "muted", "None."));
+  v.append(rs);
+  if ((c.tickets || []).length) {
+    v.append(el("h3", "", "Their bug reports"));
+    const tk = el("div", "verlist");
+    for (const t of c.tickets) { const r = el("div"); const a = el("button", "linkbtn", "#" + t.id + " " + t.title); a.addEventListener("click", () => { go("tickets"); openTicket(t.id); }); r.append(a, chipFor(t.status)); tk.append(r); }
+    v.append(tk);
+  }
+  v.scrollTop = quiet ? keepScroll : 0;
+}
+$("#colFilter").addEventListener("change", () => colData && listCollectors());
+$("#colSearch").addEventListener("input", () => colData && listCollectors());
+$("#colOverview").addEventListener("click", colOverview);
+setInterval(() => { if (!$("#page-collectors").hidden) loadCollectors(true); }, 30000);
 
 // ------------------------------------------------------------------ state
 function what(counts) {
@@ -818,7 +953,8 @@ function chatLine(m) {
   }
 }
 const clearChat = () => { $("#chatLog").replaceChildren(); $("#chatLogMini").replaceChildren(); };
-function setOnline(n) { const t = n ? n + " online" : ""; $("#chatOnline").textContent = t; $("#chatOnline2").textContent = t; $("#navOnline").textContent = n ? String(n) : ""; }
+// how many are online isn't shown to players any more (privacy, 2026-12-12); the owner's stats page has it
+function setOnline() { $("#chatOnline").textContent = ""; $("#chatOnline2").textContent = ""; $("#navOnline").textContent = ""; }
 async function connectChat() {
   const info = await window.api.chatInfo();
   if (info.demo) { myNick = "Fatedfr"; setOnline(7); for (const [nick, text, min] of window.DEMO_CHAT) chatLine({ nick, text, at: Date.now() - min * 60000 }); return; }
