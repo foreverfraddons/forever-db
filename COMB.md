@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-12 05:41 UTC against the published database (data 4e67f5db1410cc99). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-12 08:53 UTC against the published database (data e5d83049fa8f1324). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 9378 |
-| held (waiting for 2 players) | 994 |
-| removed (junk / fake) | 61 |
-| recordings checked | 26 |
+| kept | 9505 |
+| held (waiting for 2 players) | 1018 |
+| removed (junk / fake) | 62 |
+| recordings checked | 27 |
 
 ## Senders
 
@@ -20,16 +20,16 @@ Checked 2026-12-12 05:41 UTC against the published database (data 4e67f5db1410cc
 | u291dfdc68f12x45yfhg | 688 | 25 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 1135 | 44 | 1 |  |
 | u526e7d695fadxkzlo9t | 882 | 20 | 18 |  |
-| u673856c8f840xup6euf | 722 | 20 | 18 |  |
-| u6dc422ef42baxwfb8tw | 324 | 5 | 5 |  |
+| u673856c8f840xup6euf | 777 | 18 | 18 |  |
+| u6dc422ef42baxwfb8tw | 350 | 8 | 6 |  |
 | u6f984c61879dx6f4kza | 742 | 23 | 0 |  |
 | u93a104862ccexlvurli | 151 | 0 | 12 |  |
-| u9d49447a6009x6dbsmk | 684 | 708 | 1 |  |
+| u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
 | ua33bbe570418xqmtcxw | 653 | 9 | 0 |  |
 | udee98454002dxa6ptna | 804 | 26 | 0 |  |
 | ue5e94c147cc3xafgw54 | 1136 | 48 | 6 |  |
 
-## Removed (61)
+## Removed (62)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -73,6 +73,7 @@ Checked 2026-12-12 05:41 UTC against the published database (data 4e67f5db1410cc
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
+- `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u93a104862ccexlvurli` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
@@ -93,7 +94,7 @@ Checked 2026-12-12 05:41 UTC against the published database (data 4e67f5db1410cc
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 
-## Held (994)
+## Held (1018)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -252,9 +253,6 @@ Checked 2026-12-12 05:41 UTC against the published database (data 4e67f5db1410cc
 - `u526e7d695fadxkzlo9t` zcrossDel * - 1 entries - zcrossDel only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` item 10788 - name "Atal'ai Girdle of the Tiger", the database says "Atal'ai Girdle"
-- `u673856c8f840xup6euf` item 2320 - name 'Coarse Thread', the database says 'Grober Faden'
-- `u673856c8f840xup6euf` item 4291 - name 'Silken Thread', the database says 'Seidenfaden'
-- `u673856c8f840xup6euf` item 4341 - name 'Yellow Dye', the database says 'Gelber Farbstoff'
 - `u673856c8f840xup6euf` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
 - `u673856c8f840xup6euf` item 7408 - name 'Infiltrator Shoulders of the Channeler', the database says 'Infiltrator Shoulders'
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
@@ -264,6 +262,7 @@ Checked 2026-12-12 05:41 UTC against the published database (data 4e67f5db1410cc
 - `u673856c8f840xup6euf` qst 8283 - title 'WANTED: Deathclasp, Terror of the Sands', the database says 'Wanted - Deathclasp, Terror of the Sands'
 - `u673856c8f840xup6euf` resp c11735 - 29 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp c11740 - 53 s from 1 timing(s) (needs 3, or 2 players)
+- `u673856c8f840xup6euf` resp c11741 - 64 s from 2 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp c9163 - 59 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp c9167 - 46 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp o164778 - 338 s from 1 timing(s) (needs 3, or 2 players)
@@ -275,6 +274,9 @@ Checked 2026-12-12 05:41 UTC against the published database (data 4e67f5db1410cc
 - `u6dc422ef42baxwfb8tw` item 22403 - name 'Nacreous Shell Necklace', the database says "Diana's Pearl Necklace"
 - `u6dc422ef42baxwfb8tw` npc 1863 - name 'Fierlia', the database says 'Bronriel'
 - `u6dc422ef42baxwfb8tw` obj 176215 - name 'Mock Me', the database says 'Cannonball Stack'
+- `u6dc422ef42baxwfb8tw` item 14330 - name 'Eternal Bindings of the Channeler', the database says 'Eternal Bindings'
+- `u6dc422ef42baxwfb8tw` item 14981 - name 'Exalted Epaulets of Strength', the database says 'Exalted Epaulets'
+- `u6dc422ef42baxwfb8tw` item 6260 - name 'Blue Dye', the database says 'Blauer Farbstoff'
 - `u6f984c61879dx6f4kza` item 10092 - name 'Gothic Plate Spaulders of the Beast', the database says 'Gothic Plate Spaulders'
 - `u6f984c61879dx6f4kza` item 14249 - name 'Lunar Vest of the Physician', the database says 'Lunar Vest'
 - `u6f984c61879dx6f4kza` item 14252 - name 'Lunar Coronet of the Whale', the database says 'Lunar Coronet'
@@ -319,11 +321,13 @@ Checked 2026-12-12 05:41 UTC against the published database (data 4e67f5db1410cc
 - `u9d49447a6009x6dbsmk` item 12207 - name 'Riesenei', the database says 'Giant Egg'
 - `u9d49447a6009x6dbsmk` item 12208 - name 'Zartes Wolfsfleisch', the database says 'Tender Wolf Meat'
 - `u9d49447a6009x6dbsmk` item 12365 - name 'Verdichteter Stein', the database says 'Dense Stone'
+- `u9d49447a6009x6dbsmk` item 12469 - name 'Verstümmler', the database says 'Mutilator'
 - `u9d49447a6009x6dbsmk` item 12697 - name 'Pläne: Strahlende Stiefel', the database says 'Plans: Radiant Boots'
 - `u9d49447a6009x6dbsmk` item 13443 - name 'Überragender Manatrank', the database says 'Superior Mana Potion'
 - `u9d49447a6009x6dbsmk` item 14114 - name 'Ureinwohnerfußlappen des arkanen Zorns', the database says 'Aboriginal Footwraps'
 - `u9d49447a6009x6dbsmk` item 14263 - name 'Blutgewebte Maske des Zauberers', the database says 'Bloodwoven Mask'
 - `u9d49447a6009x6dbsmk` item 14341 - name 'Runenfaden', the database says 'Rune Thread'
+- `u9d49447a6009x6dbsmk` item 14431 - name 'Handschützer des Windhetzers', the database says 'Windchaser Handguards'
 - `u9d49447a6009x6dbsmk` item 1464 - name 'Bussardkralle', the database says 'Buzzard Talon'
 - `u9d49447a6009x6dbsmk` item 14727 - name 'Kriegsbemalungsbeinschützer', the database says 'War Paint Legguards'
 - `u9d49447a6009x6dbsmk` item 14791 - name 'Beschützercape', the database says 'Protector Cape'
@@ -392,7 +396,4 @@ Checked 2026-12-12 05:41 UTC against the published database (data 4e67f5db1410cc
 - `u9d49447a6009x6dbsmk` item 2372 - name 'Ramponierte Lederhose', the database says 'Battered Leather Pants'
 - `u9d49447a6009x6dbsmk` item 2373 - name 'Ramponierte Lederstiefel', the database says 'Battered Leather Boots'
 - `u9d49447a6009x6dbsmk` item 2374 - name 'Ramponierte Lederarmschienen', the database says 'Battered Leather Bracers'
-- `u9d49447a6009x6dbsmk` item 2375 - name 'Ramponierte Lederhandschuhe', the database says 'Battered Leather Gloves'
-- `u9d49447a6009x6dbsmk` item 2417 - name 'Aufgebesserte Kettenweste', the database says 'Augmented Chain Vest'
-- `u9d49447a6009x6dbsmk` item 2418 - name 'Aufgebesserte Kettengamaschen', the database says 'Augmented Chain Leggings'
-- ... and 694 more (comb.json has them all)
+- ... and 718 more (comb.json has them all)

@@ -1,6 +1,6 @@
 {
  "blocked": [],
- "checked": 26,
+ "checked": 27,
  "combed": 21,
  "log": [
   [
@@ -1239,27 +1239,6 @@
    "held",
    "u673856c8f840xup6euf",
    "item",
-   "2320",
-   "name 'Coarse Thread', the database says 'Grober Faden'"
-  ],
-  [
-   "held",
-   "u673856c8f840xup6euf",
-   "item",
-   "4291",
-   "name 'Silken Thread', the database says 'Seidenfaden'"
-  ],
-  [
-   "held",
-   "u673856c8f840xup6euf",
-   "item",
-   "4341",
-   "name 'Yellow Dye', the database says 'Gelber Farbstoff'"
-  ],
-  [
-   "held",
-   "u673856c8f840xup6euf",
-   "item",
    "7355",
    "name \"Elder's Bracers of the Prophet\", the database says \"Elder's Bracers\""
   ],
@@ -1339,6 +1318,13 @@
    "resp",
    "c11740",
    "53 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c11741",
+   "64 s from 2 timing(s) (needs 3, or 2 players)"
   ],
   [
    "removed",
@@ -1549,6 +1535,34 @@
    "cleared",
    "*",
    "not a DBCollector table"
+  ],
+  [
+   "removed",
+   "u6dc422ef42baxwfb8tw",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
+   "held",
+   "u6dc422ef42baxwfb8tw",
+   "item",
+   "14330",
+   "name 'Eternal Bindings of the Channeler', the database says 'Eternal Bindings'"
+  ],
+  [
+   "held",
+   "u6dc422ef42baxwfb8tw",
+   "item",
+   "14981",
+   "name 'Exalted Epaulets of Strength', the database says 'Exalted Epaulets'"
+  ],
+  [
+   "held",
+   "u6dc422ef42baxwfb8tw",
+   "item",
+   "6260",
+   "name 'Blue Dye', the database says 'Blauer Farbstoff'"
   ],
   [
    "removed",
@@ -1953,6 +1967,13 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "item",
+   "12469",
+   "name 'Verst\u00fcmmler', the database says 'Mutilator'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
    "12697",
    "name 'Pl\u00e4ne: Strahlende Stiefel', the database says 'Plans: Radiant Boots'"
   ],
@@ -1983,6 +2004,13 @@
    "item",
    "14341",
    "name 'Runenfaden', the database says 'Rune Thread'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "14431",
+   "name 'Handsch\u00fctzer des Windhetzers', the database says 'Windchaser Handguards'"
   ],
   [
    "held",
@@ -2863,6 +2891,48 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "item",
+   "274638",
+   "name 'Schulterst\u00fccke der Sandfury', the database says 'Sandfury Pauldrons'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "274642",
+   "name 'Blutritualring', the database says 'Blood Ritual Ring'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "274643",
+   "name 'Eingeweidebeil', the database says 'Gutcutter Hatchet'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "274648",
+   "name 'Die W\u00fcstenrose', the database says 'The Desert Rose'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "274651",
+   "name 'Zelotenplatte', the database says 'Zealot Plate'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "274654",
+   "name 'Guillotine der Sandfury', the database says 'Sandfury Guillotine'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
    "274948",
    "name 'Flasche vom Hafen von Powderfuse', the database says 'Bottle of Powderfuse Port'"
   ],
@@ -3311,6 +3381,13 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "item",
+   "3964",
+   "name 'Dicker Umhang', the database says 'Thick Cloak'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
    "3966",
    "name 'Dicke Lederhose', the database says 'Thick Leather Pants'"
   ],
@@ -3397,6 +3474,13 @@
    "item",
    "4342",
    "name 'Lila Farbstoff', the database says 'Purple Dye'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "4422",
+   "name 'Rolle der Ausdauer III', the database says 'Scroll of Stamina III'"
   ],
   [
    "held",
@@ -4172,6 +4256,20 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "item",
+   "9242",
+   "name 'Uralte Schrifttafel', the database says 'Ancient Tablet'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9243",
+   "name 'Eingetrocknetes Herz', the database says 'Shriveled Heart'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
    "9259",
    "name 'Troll-Stammeshalskette', the database says 'Troll Tribal Necklace'"
   ],
@@ -4188,6 +4286,13 @@
    "item",
    "9322",
    "name 'Unbesch\u00e4digter Giftbeutel', the database says 'Undamaged Venom Sac'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9379",
+   "name \"Sang'thraze der Schmetterer\", the database says \"Sang'thraze the Deflector\""
   ],
   [
    "held",
@@ -4237,6 +4342,13 @@
    "item",
    "9411",
    "name 'Felssplitter-Schulterst\u00fccke', the database says 'Rockshard Pauldrons'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "item",
+   "9477",
+   "name 'Der Vollstrecker des H\u00e4uptlings', the database says \"The Chief's Enforcer\""
   ],
   [
    "held",
@@ -4909,6 +5021,13 @@
    "npc",
    "2659",
    "name 'Klingenschnabelhimmelsf\u00fcrst', the database says 'Razorbeak Skylord'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
+   "266735",
+   "name 'Erregbarer Schleim', the database says 'Excitable Slime'"
   ],
   [
    "held",
@@ -5880,6 +5999,13 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "npc",
+   "7483",
+   "name 'Totem des Windzorns II', the database says 'Windfury Totem II'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "npc",
    "7724",
    "name 'Leitender Feldmesser Fizzledowser', the database says 'Senior Surveyor Fizzledowser'"
   ],
@@ -6132,6 +6258,20 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "qst",
+   "110",
+   "title 'Insektenteil-Analyse', the database says 'Insect Part Analysis'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "113",
+   "title 'Insektenteil-Analyse', the database says 'Insect Part Analysis'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
    "1166",
    "title \"Oberanf\u00fchrer Mok'Morokks Sorgen\", the database says \"Overlord Mok'Morokk's Concern\""
   ],
@@ -6223,6 +6363,27 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "qst",
+   "2605",
+   "title 'Der durstige Goblin', the database says 'The Thirsty Goblin'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2606",
+   "title 'Dem guten Geschmacke', the database says 'In Good Taste'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "2641",
+   "title 'Sprinkles Geheimzutat', the database says \"Sprinkle's Secret Ingredient\""
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
    "2742",
    "title \"Rin'ji steckt in der Falle!\", the database says \"Rin'ji is Trapped!\""
   ],
@@ -6272,8 +6433,22 @@
    "held",
    "u9d49447a6009x6dbsmk",
    "qst",
+   "32",
+   "title 'Aufstieg der Silithid', the database says 'Rise of the Silithid'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
    "3341",
    "title 'Das Ende bringen', the database says 'Bring the End'"
+  ],
+  [
+   "held",
+   "u9d49447a6009x6dbsmk",
+   "qst",
+   "3362",
+   "title 'Disteltal', the database says 'Thistleshrub Valley'"
   ],
   [
    "held",
@@ -7426,14 +7601,14 @@
    "removed": 18
   },
   "u673856c8f840xup6euf": {
-   "held": 20,
-   "ok": 722,
+   "held": 18,
+   "ok": 777,
    "removed": 18
   },
   "u6dc422ef42baxwfb8tw": {
-   "held": 5,
-   "ok": 324,
-   "removed": 5
+   "held": 8,
+   "ok": 350,
+   "removed": 6
   },
   "u6f984c61879dx6f4kza": {
    "held": 23,
@@ -7446,8 +7621,8 @@
    "removed": 12
   },
   "u9d49447a6009x6dbsmk": {
-   "held": 708,
-   "ok": 684,
+   "held": 731,
+   "ok": 730,
    "removed": 1
   },
   "ua33bbe570418xqmtcxw": {
