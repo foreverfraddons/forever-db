@@ -44,6 +44,7 @@ export class Bugs {
         status TEXT DEFAULT 'new', note TEXT DEFAULT '', reply TEXT DEFAULT '', guess TEXT DEFAULT '');
       CREATE UNIQUE INDEX IF NOT EXISTS bugs_rid ON bugs (user, rid);
       CREATE TABLE IF NOT EXISTS bugshots (bug INTEGER, n INTEGER, data TEXT, PRIMARY KEY (bug, n));
+      CREATE INDEX IF NOT EXISTS bugs_user ON bugs (user, created);
     `);
     try { hub.sql.exec("ALTER TABLE users ADD COLUMN owner INTEGER DEFAULT 0"); } catch (e) { /* already there */ }
     try { hub.sql.exec("ALTER TABLE users ADD COLUMN bugseen INTEGER DEFAULT 0"); } catch (e) { /* already there */ }

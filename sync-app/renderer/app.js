@@ -646,7 +646,7 @@ async function openCollector(id, quiet) {
 $("#colFilter").addEventListener("change", () => colData && listCollectors());
 $("#colSearch").addEventListener("input", () => colData && listCollectors());
 $("#colOverview").addEventListener("click", colOverview);
-setInterval(() => { if (!$("#page-collectors").hidden) loadCollectors(true); }, 30000);
+setInterval(() => { if (!$("#page-collectors").hidden) loadCollectors(true); }, 120000);   // the server works it out once a minute anyway
 
 // ------------------------------------------------------------------ state
 function what(counts) {

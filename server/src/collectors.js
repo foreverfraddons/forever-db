@@ -39,23 +39,27 @@ export class Collectors {
     return json({ ok: true, needAddons: !!hash && (!have.addons || have.addons_hash !== hash) });
   }
 
-  // everything known about each collector (stats from uploads / syncs / bugs, presence, chat)
-  rows(where = "", ...args) {
-    const now = Date.now();
+  // everything known about each collector: one grouped pass over each table (not one query per collector -
+  // that read the whole sync history once per player and used up the free plan's daily reads, 2026-12-12)
+  rows(onlyId) {
+    const now = Date.now(), day = now - 86400000;
     const inChat = new Set(this.hub.ctx.getWebSockets().map((ws) => { try { return (ws.deserializeAttachment() || {}).id; } catch (e) { return null; } }));
-    const totalEntries = this.hub.one("SELECT COALESCE(SUM(entries), 0) AS n FROM uploads").n || 0;
+    const by = (list) => new Map(list.map((r) => [r.user, r]));
+    const one = !!onlyId;
+    const W = one ? "WHERE user = ?" : "", A = one ? [onlyId] : [];
+    // running totals per player (sum_users); "today" only for one collector (index syncs_user) - the list shows it per day overall
+    const up = by(this.hub.rows(`SELECT user, entries, batches, syncs, last_sync AS last FROM sum_users ${W}`, ...A));
+    const sy = new Map();
+    if (one) sy.set(onlyId, this.hub.one(`SELECT COUNT(*) AS today, COALESCE(SUM(entries), 0) AS etoday FROM syncs WHERE user = ? AND at > ?`, onlyId, day));
+    const bg = by(this.hub.rows(`SELECT user, COUNT(*) AS n FROM bugs ${W} GROUP BY user`, ...A));
+    const ch = by(this.hub.rows(`SELECT user, COUNT(*) AS n FROM chat ${W} GROUP BY user`, ...A));
+    const totalEntries = one ? this.hub.everyone().all.entries : [...up.values()].reduce((n, r) => n + r.entries, 0);
     const people = this.hub.rows(`SELECT u.id, u.nick, u.created, u.muted, u.dev, u.owner,
-        p.at AS seen, p.first, p.app, p.wow, p.running, p.playing_since, p.last_played, p.game, p.addons, p.addons_at, p.os,
-        (SELECT COALESCE(SUM(entries), 0) FROM uploads WHERE user = u.id) AS entries,
-        (SELECT COUNT(*) FROM uploads WHERE user = u.id) AS batches,
-        (SELECT COUNT(*) FROM syncs WHERE user = u.id) AS syncs,
-        (SELECT MAX(at) FROM syncs WHERE user = u.id) AS last_sync,
-        (SELECT COUNT(*) FROM syncs WHERE user = u.id AND at > ?) AS syncs_today,
-        (SELECT COALESCE(SUM(entries), 0) FROM syncs WHERE user = u.id AND at > ?) AS entries_today,
-        (SELECT COUNT(*) FROM bugs WHERE user = u.id) AS bugs,
-        (SELECT COUNT(*) FROM chat WHERE user = u.id) AS chats
-      FROM users u LEFT JOIN presence p ON p.user = u.id ${where}`, now - 86400000, now - 86400000, ...args);
-    return people.filter((r) => r.seen || r.entries || r.syncs || r.bugs || r.chats).map((r) => {
+        p.at AS seen, p.first, p.app, p.wow, p.running, p.playing_since, p.last_played, p.game, p.addons, p.addons_at, p.os
+      FROM users u LEFT JOIN presence p ON p.user = u.id ${one ? "WHERE u.id = ?" : ""}`, ...A);
+    return people.map((r) => {
+      const U = up.get(r.id) || {}, S = sy.get(r.id) || {}, B = bg.get(r.id) || {}, C = ch.get(r.id) || {};
+      if (!(r.seen || U.entries || U.syncs || B.n || C.n)) return null;
       let addons = [];
       try { addons = JSON.parse(r.addons || "[]"); } catch (e) { addons = []; }
       const online = !!(r.seen && now - r.seen < ONLINE_MS);
@@ -65,12 +69,13 @@ export class Collectors {
         playingSince: online && r.running ? r.playing_since : null, lastPlayed: r.last_played || null,
         app: r.app || "", game: r.game || "", os: r.os || "", wowFound: !!r.wow,
         addons, addonsOn: addons.filter((a) => a.on).length, addonsAt: r.addons_at || null,
-        entries: r.entries, batches: r.batches, share: totalEntries ? r.entries / totalEntries : 0,
-        syncs: r.syncs, lastSync: r.last_sync || null, syncsToday: r.syncs_today, entriesToday: r.entries_today, bugs: r.bugs, chats: r.chats,
+        entries: U.entries || 0, batches: U.batches || 0, share: totalEntries ? (U.entries || 0) / totalEntries : 0,
+        syncs: U.syncs || 0, lastSync: U.last || null, syncsToday: S.today || 0, entriesToday: S.etoday || 0, bugs: B.n || 0, chats: C.n || 0,
       };
-    });
+    }).filter(Boolean);
   }
-  list() {
+  list() { return this.hub.cached("collectors", 60000, () => this.build()); }
+  build() {
     const all = this.rows();
     const score = (c) => (c.playing ? 3e15 : c.online ? 2e15 : 0) + Math.max(c.seen || 0, c.lastSync || 0, c.joined || 0);
     all.sort((a, b) => score(b) - score(a));
@@ -86,7 +91,8 @@ export class Collectors {
         collectors: all.length, online: all.filter((c) => c.online).length, playing: all.filter((c) => c.playing).length,
         inChat: all.filter((c) => c.inChat).length, activeToday: all.filter((c) => Math.max(c.seen || 0, c.lastSync || 0) > day).length,
         activeWeek: all.filter((c) => Math.max(c.seen || 0, c.lastSync || 0) > week).length,
-        entries: all.reduce((n, c) => n + c.entries, 0), entriesToday: all.reduce((n, c) => n + c.entriesToday, 0),
+        entries: all.reduce((n, c) => n + c.entries, 0),
+        entriesToday: (this.hub.one("SELECT COALESCE(SUM(entries), 0) AS n FROM sum_days WHERE day = ?", Math.floor(Date.now() / 86400000)) || {}).n || 0,
       },
       apps, games,
       addons: Object.values(addonUse).sort((a, b) => b.players - a.players || a.n.localeCompare(b.n)).slice(0, 60),
@@ -95,7 +101,7 @@ export class Collectors {
   }
   one(url) {
     const id = String(url.searchParams.get("id") || "");
-    const c = this.rows("WHERE u.id = ?", id)[0];
+    const c = this.rows(id)[0];
     if (!c) return json({ error: "no such collector" }, 404);
     const perTable = {};
     for (const r of this.hub.rows("SELECT counts FROM uploads WHERE user = ?", id)) {
@@ -103,7 +109,7 @@ export class Collectors {
       try { x = JSON.parse(r.counts || "{}"); } catch (e) { x = {}; }
       for (const [t, n] of Object.entries(x)) perTable[t] = (perTable[t] || 0) + n;
     }
-    const recent = this.hub.rows("SELECT at, entries FROM syncs WHERE user = ? ORDER BY at DESC LIMIT 25", id);
+    const recent = this.hub.rows("SELECT at, entries FROM syncs WHERE user = ? ORDER BY at DESC LIMIT 25", id);   // index syncs_user
     const days = this.hub.rows(`SELECT CAST(at / 86400000 AS INTEGER) AS day, SUM(entries) AS entries, COUNT(*) AS syncs FROM syncs
       WHERE user = ? AND at > ? GROUP BY day ORDER BY day`, id, Date.now() - 30 * 86400000);
     const tickets = this.hub.rows("SELECT id, title, status, created FROM bugs WHERE user = ? ORDER BY id DESC LIMIT 20", id);
