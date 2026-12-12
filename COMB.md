@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-12 16:15 UTC against the published database (data 8360547b5d17ace3). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-12 17:40 UTC against the published database (data 9ffb630b5c243989). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 10033 |
-| held (waiting for 2 players) | 1027 |
-| removed (junk / fake) | 87 |
-| recordings checked | 31 |
+| kept | 10146 |
+| held (waiting for 2 players) | 1028 |
+| removed (junk / fake) | 88 |
+| recordings checked | 32 |
 
 ## Senders
 
@@ -19,17 +19,17 @@ Checked 2026-12-12 16:15 UTC against the published database (data 8360547b5d17ac
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12x45yfhg | 723 | 27 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 1135 | 44 | 1 |  |
-| u526e7d695fadxkzlo9t | 882 | 20 | 18 |  |
+| u526e7d695fadxkzlo9t | 909 | 20 | 18 |  |
 | u673856c8f840xup6euf | 806 | 19 | 21 |  |
 | u6dc422ef42baxwfb8tw | 376 | 9 | 6 |  |
-| u6f984c61879dx6f4kza | 753 | 23 | 0 |  |
+| u6f984c61879dx6f4kza | 804 | 23 | 0 |  |
 | u93a104862ccexlvurli | 202 | 0 | 30 |  |
 | u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
-| ua33bbe570418xqmtcxw | 799 | 9 | 0 |  |
+| ua33bbe570418xqmtcxw | 817 | 9 | 0 |  |
 | udee98454002dxa6ptna | 895 | 26 | 0 |  |
-| ue5e94c147cc3xafgw54 | 1275 | 53 | 10 |  |
+| ue5e94c147cc3xafgw54 | 1292 | 54 | 11 |  |
 
-## Removed (87)
+## Removed (88)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -118,8 +118,9 @@ Checked 2026-12-12 16:15 UTC against the published database (data 8360547b5d17ac
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
+- `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 
-## Held (1027)
+## Held (1028)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -421,4 +422,4 @@ Checked 2026-12-12 16:15 UTC against the published database (data 8360547b5d17ac
 - `u9d49447a6009x6dbsmk` item 2367 - name 'Gewebte Stiefel', the database says 'Woven Boots'
 - `u9d49447a6009x6dbsmk` item 2369 - name 'Gewebte Handschuhe', the database says 'Woven Gloves'
 - `u9d49447a6009x6dbsmk` item 2370 - name 'Ramponierter Lederharnisch', the database says 'Battered Leather Harness'
-- ... and 727 more (comb.json has them all)
+- ... and 728 more (comb.json has them all)

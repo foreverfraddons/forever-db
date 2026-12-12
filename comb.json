@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 31,
- "combed": 26,
+ "checked": 32,
+ "combed": 27,
  "log": [
   [
    "held",
@@ -7755,6 +7755,20 @@
   [
    "held",
    "ue5e94c147cc3xafgw54",
+   "obj",
+   "2849",
+   "name 'Bristleback Water Seeker', the database says 'Battered Chest'"
+  ],
+  [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
    "item",
    "14114",
    "name 'Aboriginal Footwraps of Stamina', the database says 'Aboriginal Footwraps'"
@@ -7835,7 +7849,7 @@
   },
   "u526e7d695fadxkzlo9t": {
    "held": 20,
-   "ok": 882,
+   "ok": 909,
    "removed": 18
   },
   "u673856c8f840xup6euf": {
@@ -7850,7 +7864,7 @@
   },
   "u6f984c61879dx6f4kza": {
    "held": 23,
-   "ok": 753,
+   "ok": 804,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
@@ -7865,7 +7879,7 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 9,
-   "ok": 799,
+   "ok": 817,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
@@ -7874,9 +7888,9 @@
    "removed": 0
   },
   "ue5e94c147cc3xafgw54": {
-   "held": 53,
-   "ok": 1275,
-   "removed": 10
+   "held": 54,
+   "ok": 1292,
+   "removed": 11
   }
  }
 }
