@@ -1,7 +1,7 @@
 {
  "blocked": [],
  "checked": 27,
- "combed": 21,
+ "combed": 22,
  "log": [
   [
    "held",
@@ -583,6 +583,20 @@
    "item",
    "12026",
    "name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "12034",
+   "name 'Marble Necklace of Concentration', the database says 'Marble Necklace'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12x45yfhg",
+   "item",
+   "12035",
+   "name 'Obsidian Pendant of the Knight', the database says 'Obsidian Pendant'"
   ],
   [
    "held",
@@ -1570,6 +1584,20 @@
    "cleared",
    "*",
    "not a DBCollector table"
+  ],
+  [
+   "held",
+   "u6dc422ef42baxwfb8tw",
+   "item",
+   "4338",
+   "name 'Mageweave Cloth', the database says 'Magiestoff'"
+  ],
+  [
+   "held",
+   "u6dc422ef42baxwfb8tw",
+   "obj",
+   "142142",
+   "name 'Thunderhead Stagwing', the database says 'Sungrass'"
   ],
   [
    "held",
@@ -7586,8 +7614,8 @@
    "removed": 0
   },
   "u291dfdc68f12x45yfhg": {
-   "held": 25,
-   "ok": 688,
+   "held": 27,
+   "ok": 723,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
@@ -7606,8 +7634,8 @@
    "removed": 18
   },
   "u6dc422ef42baxwfb8tw": {
-   "held": 8,
-   "ok": 350,
+   "held": 10,
+   "ok": 375,
    "removed": 6
   },
   "u6f984c61879dx6f4kza": {

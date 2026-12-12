@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-12 08:53 UTC against the published database (data e5d83049fa8f1324). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-12 10:27 UTC against the published database (data fc16a0da33a37818). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 9505 |
-| held (waiting for 2 players) | 1018 |
+| kept | 9565 |
+| held (waiting for 2 players) | 1022 |
 | removed (junk / fake) | 62 |
 | recordings checked | 27 |
 
@@ -17,11 +17,11 @@ Checked 2026-12-12 08:53 UTC against the published database (data e5d83049fa8f13
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | relay-m8ua7qb3lt18 | 61 | 1 | 0 |  |
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
-| u291dfdc68f12x45yfhg | 688 | 25 | 0 |  |
+| u291dfdc68f12x45yfhg | 723 | 27 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 1135 | 44 | 1 |  |
 | u526e7d695fadxkzlo9t | 882 | 20 | 18 |  |
 | u673856c8f840xup6euf | 777 | 18 | 18 |  |
-| u6dc422ef42baxwfb8tw | 350 | 8 | 6 |  |
+| u6dc422ef42baxwfb8tw | 375 | 10 | 6 |  |
 | u6f984c61879dx6f4kza | 742 | 23 | 0 |  |
 | u93a104862ccexlvurli | 151 | 0 | 12 |  |
 | u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
@@ -94,7 +94,7 @@ Checked 2026-12-12 08:53 UTC against the published database (data e5d83049fa8f13
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 
-## Held (1018)
+## Held (1022)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -179,6 +179,8 @@ Checked 2026-12-12 08:53 UTC against the published database (data e5d83049fa8f13
 - `u291dfdc68f12x45yfhg` item 10380 - name "Commander's Gauntlets of the Hierophant", the database says "Commander's Gauntlets"
 - `u291dfdc68f12x45yfhg` item 10381 - name "Commander's Girdle of the Falcon", the database says "Commander's Girdle"
 - `u291dfdc68f12x45yfhg` item 12026 - name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant'
+- `u291dfdc68f12x45yfhg` item 12034 - name 'Marble Necklace of Concentration', the database says 'Marble Necklace'
+- `u291dfdc68f12x45yfhg` item 12035 - name 'Obsidian Pendant of the Knight', the database says 'Obsidian Pendant'
 - `u291dfdc68f12x45yfhg` item 12926 - name 'Flaming Band of the Owl', the database says 'Flaming Band'
 - `u291dfdc68f12x45yfhg` item 12953 - name 'Dragoneye Coif of Frost Resistance', the database says 'Dragoneye Coif'
 - `u291dfdc68f12x45yfhg` item 12960 - name 'Tribal War Feathers of Nature Resistance', the database says 'Tribal War Feathers'
@@ -277,6 +279,8 @@ Checked 2026-12-12 08:53 UTC against the published database (data e5d83049fa8f13
 - `u6dc422ef42baxwfb8tw` item 14330 - name 'Eternal Bindings of the Channeler', the database says 'Eternal Bindings'
 - `u6dc422ef42baxwfb8tw` item 14981 - name 'Exalted Epaulets of Strength', the database says 'Exalted Epaulets'
 - `u6dc422ef42baxwfb8tw` item 6260 - name 'Blue Dye', the database says 'Blauer Farbstoff'
+- `u6dc422ef42baxwfb8tw` item 4338 - name 'Mageweave Cloth', the database says 'Magiestoff'
+- `u6dc422ef42baxwfb8tw` obj 142142 - name 'Thunderhead Stagwing', the database says 'Sungrass'
 - `u6f984c61879dx6f4kza` item 10092 - name 'Gothic Plate Spaulders of the Beast', the database says 'Gothic Plate Spaulders'
 - `u6f984c61879dx6f4kza` item 14249 - name 'Lunar Vest of the Physician', the database says 'Lunar Vest'
 - `u6f984c61879dx6f4kza` item 14252 - name 'Lunar Coronet of the Whale', the database says 'Lunar Coronet'
@@ -392,8 +396,4 @@ Checked 2026-12-12 08:53 UTC against the published database (data e5d83049fa8f13
 - `u9d49447a6009x6dbsmk` item 2367 - name 'Gewebte Stiefel', the database says 'Woven Boots'
 - `u9d49447a6009x6dbsmk` item 2369 - name 'Gewebte Handschuhe', the database says 'Woven Gloves'
 - `u9d49447a6009x6dbsmk` item 2370 - name 'Ramponierter Lederharnisch', the database says 'Battered Leather Harness'
-- `u9d49447a6009x6dbsmk` item 2371 - name 'Ramponierter Ledergürtel', the database says 'Battered Leather Belt'
-- `u9d49447a6009x6dbsmk` item 2372 - name 'Ramponierte Lederhose', the database says 'Battered Leather Pants'
-- `u9d49447a6009x6dbsmk` item 2373 - name 'Ramponierte Lederstiefel', the database says 'Battered Leather Boots'
-- `u9d49447a6009x6dbsmk` item 2374 - name 'Ramponierte Lederarmschienen', the database says 'Battered Leather Bracers'
-- ... and 718 more (comb.json has them all)
+- ... and 722 more (comb.json has them all)
