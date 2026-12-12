@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 32,
- "combed": 27,
+ "checked": 33,
+ "combed": 28,
  "log": [
   [
    "held",
@@ -994,13 +994,6 @@
    "held",
    "u526e7d695fadxkzlo9t",
    "item",
-   "3184",
-   "name 'Hook Dagger of Magic', the database says 'Hook Dagger'"
-  ],
-  [
-   "held",
-   "u526e7d695fadxkzlo9t",
-   "item",
    "6539",
    "name 'Willow Belt of Spirit', the database says 'Willow Belt'"
   ],
@@ -1066,13 +1059,6 @@
    "obj",
    "2849",
    "name 'Aurora Lightblessed', the database says 'Battered Chest'"
-  ],
-  [
-   "held",
-   "u526e7d695fadxkzlo9t",
-   "qst",
-   "167",
-   "title 'Oh Brother...', the database says 'Oh Brother. . .'"
   ],
   [
    "removed",
@@ -7767,6 +7753,13 @@
    "not a DBCollector table"
   ],
   [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
    "held",
    "ue5e94c147cc3xafgw54",
    "item",
@@ -7848,8 +7841,8 @@
    "removed": 1
   },
   "u526e7d695fadxkzlo9t": {
-   "held": 20,
-   "ok": 909,
+   "held": 18,
+   "ok": 912,
    "removed": 18
   },
   "u673856c8f840xup6euf": {
@@ -7879,18 +7872,18 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 9,
-   "ok": 817,
+   "ok": 821,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
    "held": 26,
-   "ok": 895,
+   "ok": 991,
    "removed": 0
   },
   "ue5e94c147cc3xafgw54": {
    "held": 54,
-   "ok": 1292,
-   "removed": 11
+   "ok": 1317,
+   "removed": 12
   }
  }
 }
