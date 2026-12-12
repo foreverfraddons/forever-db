@@ -1,6 +1,6 @@
 {
  "blocked": [],
- "checked": 22,
+ "checked": 26,
  "combed": 21,
  "log": [
   [
@@ -414,7 +414,7 @@
    "relay-rx3arspcuu2o",
    "npc",
    "416",
-   "name 'Rultuk', the database says 'Pagmat'"
+   "name 'Rultuk', the database says 'Naltog'"
   ],
   [
    "held",
@@ -1021,6 +1021,20 @@
   [
    "held",
    "u526e7d695fadxkzlo9t",
+   "item",
+   "7412",
+   "name 'Infiltrator Gloves of the Eagle', the database says 'Infiltrator Gloves'"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "item",
+   "7609",
+   "name \"Elder's Amber Stave of the Channeler\", the database says \"Elder's Amber Stave\""
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
    "npc",
    "5683",
    "name 'Corma Villard', the database says 'Comar Villard'"
@@ -1253,6 +1267,13 @@
    "held",
    "u673856c8f840xup6euf",
    "item",
+   "7408",
+   "name 'Infiltrator Shoulders of the Channeler', the database says 'Infiltrator Shoulders'"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "item",
    "9940",
    "name \"Abjurer's Hood of Intellect\", the database says \"Abjurer's Hood\""
   ],
@@ -1269,6 +1290,13 @@
    "obj",
    "175802",
    "name 'Andorhal Watch', the database says 'Small Lockbox'"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "obj",
+   "75299",
+   "name 'Renegade Cloak of the Gorilla', the database says 'Large Solid Chest'"
   ],
   [
    "held",
@@ -1430,6 +1458,13 @@
    "resp",
    "o166863",
    "impossible respawn {'lo': 6, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "o20725",
+   "impossible respawn {'lo': 17, 'n': 0, 's': 0}"
   ],
   [
    "held",
@@ -1667,7 +1702,7 @@
    "u6f984c61879dx6f4kza",
    "npc",
    "416",
-   "name 'Piploz', the database says 'Pagmat'"
+   "name 'Piploz', the database says 'Naltog'"
   ],
   [
    "held",
@@ -6791,7 +6826,7 @@
    "ua33bbe570418xqmtcxw",
    "npc",
    "416",
-   "name 'Volrot', the database says 'Pagmat'"
+   "name 'Volrot', the database says 'Naltog'"
   ],
   [
    "held",
@@ -7284,6 +7319,27 @@
    "not a DBCollector table"
   ],
   [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
    "held",
    "ue5e94c147cc3xafgw54",
    "item",
@@ -7317,6 +7373,13 @@
    "item",
    "4569",
    "name 'Staunch Hammer of Magic', the database says 'Staunch Hammer'"
+  ],
+  [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
   ],
   [
    "removed",
@@ -7358,14 +7421,14 @@
    "removed": 1
   },
   "u526e7d695fadxkzlo9t": {
-   "held": 18,
-   "ok": 826,
+   "held": 20,
+   "ok": 857,
    "removed": 18
   },
   "u673856c8f840xup6euf": {
-   "held": 18,
-   "ok": 694,
-   "removed": 17
+   "held": 20,
+   "ok": 722,
+   "removed": 18
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 5,
@@ -7400,7 +7463,7 @@
   "ue5e94c147cc3xafgw54": {
    "held": 48,
    "ok": 1136,
-   "removed": 2
+   "removed": 6
   }
  }
 }
