@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-12 14:50 UTC against the published database (data 77b029303a99f95d). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-12 16:15 UTC against the published database (data 8360547b5d17ace3). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 9839 |
-| held (waiting for 2 players) | 1028 |
-| removed (junk / fake) | 86 |
-| recordings checked | 30 |
+| kept | 10033 |
+| held (waiting for 2 players) | 1027 |
+| removed (junk / fake) | 87 |
+| recordings checked | 31 |
 
 ## Senders
 
@@ -21,15 +21,15 @@ Checked 2026-12-12 14:50 UTC against the published database (data 77b029303a99f9
 | u4f815cc1a4b6xhjt8yf | 1135 | 44 | 1 |  |
 | u526e7d695fadxkzlo9t | 882 | 20 | 18 |  |
 | u673856c8f840xup6euf | 806 | 19 | 21 |  |
-| u6dc422ef42baxwfb8tw | 375 | 10 | 6 |  |
+| u6dc422ef42baxwfb8tw | 376 | 9 | 6 |  |
 | u6f984c61879dx6f4kza | 753 | 23 | 0 |  |
 | u93a104862ccexlvurli | 202 | 0 | 30 |  |
 | u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
-| ua33bbe570418xqmtcxw | 700 | 9 | 0 |  |
-| udee98454002dxa6ptna | 848 | 26 | 0 |  |
-| ue5e94c147cc3xafgw54 | 1228 | 53 | 9 |  |
+| ua33bbe570418xqmtcxw | 799 | 9 | 0 |  |
+| udee98454002dxa6ptna | 895 | 26 | 0 |  |
+| ue5e94c147cc3xafgw54 | 1275 | 53 | 10 |  |
 
-## Removed (86)
+## Removed (87)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -117,8 +117,9 @@ Checked 2026-12-12 14:50 UTC against the published database (data 77b029303a99f9
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
+- `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 
-## Held (1028)
+## Held (1027)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -303,7 +304,6 @@ Checked 2026-12-12 14:50 UTC against the published database (data 77b029303a99f9
 - `u6dc422ef42baxwfb8tw` obj 176215 - name 'Mock Me', the database says 'Cannonball Stack'
 - `u6dc422ef42baxwfb8tw` item 14330 - name 'Eternal Bindings of the Channeler', the database says 'Eternal Bindings'
 - `u6dc422ef42baxwfb8tw` item 14981 - name 'Exalted Epaulets of Strength', the database says 'Exalted Epaulets'
-- `u6dc422ef42baxwfb8tw` item 6260 - name 'Blue Dye', the database says 'Blauer Farbstoff'
 - `u6dc422ef42baxwfb8tw` item 4338 - name 'Mageweave Cloth', the database says 'Magiestoff'
 - `u6dc422ef42baxwfb8tw` obj 142142 - name 'Thunderhead Stagwing', the database says 'Sungrass'
 - `u6f984c61879dx6f4kza` item 10092 - name 'Gothic Plate Spaulders of the Beast', the database says 'Gothic Plate Spaulders'
@@ -420,4 +420,5 @@ Checked 2026-12-12 14:50 UTC against the published database (data 77b029303a99f9
 - `u9d49447a6009x6dbsmk` item 2366 - name 'Gewebte Hose', the database says 'Woven Pants'
 - `u9d49447a6009x6dbsmk` item 2367 - name 'Gewebte Stiefel', the database says 'Woven Boots'
 - `u9d49447a6009x6dbsmk` item 2369 - name 'Gewebte Handschuhe', the database says 'Woven Gloves'
-- ... and 728 more (comb.json has them all)
+- `u9d49447a6009x6dbsmk` item 2370 - name 'Ramponierter Lederharnisch', the database says 'Battered Leather Harness'
+- ... and 727 more (comb.json has them all)

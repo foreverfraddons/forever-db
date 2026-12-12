@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 30,
- "combed": 25,
+ "checked": 31,
+ "combed": 26,
  "log": [
   [
    "held",
@@ -1598,13 +1598,6 @@
    "item",
    "14981",
    "name 'Exalted Epaulets of Strength', the database says 'Exalted Epaulets'"
-  ],
-  [
-   "held",
-   "u6dc422ef42baxwfb8tw",
-   "item",
-   "6260",
-   "name 'Blue Dye', the database says 'Blauer Farbstoff'"
   ],
   [
    "removed",
@@ -7753,6 +7746,13 @@
    "not a DBCollector table"
   ],
   [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
    "held",
    "ue5e94c147cc3xafgw54",
    "item",
@@ -7844,8 +7844,8 @@
    "removed": 21
   },
   "u6dc422ef42baxwfb8tw": {
-   "held": 10,
-   "ok": 375,
+   "held": 9,
+   "ok": 376,
    "removed": 6
   },
   "u6f984c61879dx6f4kza": {
@@ -7865,18 +7865,18 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 9,
-   "ok": 700,
+   "ok": 799,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
    "held": 26,
-   "ok": 848,
+   "ok": 895,
    "removed": 0
   },
   "ue5e94c147cc3xafgw54": {
    "held": 53,
-   "ok": 1228,
-   "removed": 9
+   "ok": 1275,
+   "removed": 10
   }
  }
 }
