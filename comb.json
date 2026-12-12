@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 33,
- "combed": 28,
+ "checked": 35,
+ "combed": 30,
  "log": [
   [
    "held",
@@ -278,6 +278,13 @@
   ],
   [
    "held",
+   "relay-omfe48s82oc9",
+   "item",
+   "4306",
+   "name 'Silk Cloth', the database says 'Seidenstoff'"
+  ],
+  [
+   "held",
    "relay-rx3arspcuu2o",
    "item",
    "14122",
@@ -323,7 +330,7 @@
    "relay-rx3arspcuu2o",
    "item",
    "3184",
-   "name 'Hook Dagger of Power', the database says 'Hook Dagger'"
+   "name 'Hook Dagger of Power', the database says 'Hook Dagger of Magic'"
   ],
   [
    "held",
@@ -582,28 +589,28 @@
    "u291dfdc68f12x45yfhg",
    "item",
    "12026",
-   "name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant'"
+   "name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant of the Eagle'"
   ],
   [
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
    "12034",
-   "name 'Marble Necklace of Concentration', the database says 'Marble Necklace'"
+   "name 'Marble Necklace of Concentration', the database says 'Marble Necklace of the Bandit'"
   ],
   [
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
    "12035",
-   "name 'Obsidian Pendant of the Knight', the database says 'Obsidian Pendant'"
+   "name 'Obsidian Pendant of the Knight', the database says 'Obsidian Pendant of the Sorcerer'"
   ],
   [
    "held",
    "u291dfdc68f12x45yfhg",
    "item",
    "12926",
-   "name 'Flaming Band of the Owl', the database says 'Flaming Band'"
+   "name 'Flaming Band of the Owl', the database says 'Flaming Band of Intellect'"
   ],
   [
    "held",
@@ -820,21 +827,21 @@
    "u4f815cc1a4b6xhjt8yf",
    "item",
    "11978",
-   "name 'Jasper Link of the Bear', the database says 'Jasper Link'"
+   "name 'Jasper Link of the Bear', the database says 'Jasper Link of Agility'"
   ],
   [
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
    "11980",
-   "name 'Opal Ring of Power', the database says 'Opal Ring'"
+   "name 'Opal Ring of Power', the database says 'Opal Ring of the Monkey'"
   ],
   [
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
    "12045",
-   "name 'Swamp Pendant of the Channeler', the database says 'Swamp Pendant'"
+   "name 'Swamp Pendant of the Channeler', the database says 'Swamp Pendant of Intellect'"
   ],
   [
    "held",
@@ -1042,13 +1049,6 @@
   [
    "held",
    "u526e7d695fadxkzlo9t",
-   "npc",
-   "5683",
-   "name 'Corma Villard', the database says 'Comar Villard'"
-  ],
-  [
-   "held",
-   "u526e7d695fadxkzlo9t",
    "obj",
    "106319",
    "name 'Belgrave', the database says 'Battered Chest'"
@@ -1232,6 +1232,13 @@
    "held",
    "u673856c8f840xup6euf",
    "item",
+   "10787",
+   "name \"Atal'ai Gloves of Arcane Wrath\", the database says \"Atal'ai Gloves\""
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "item",
    "10788",
    "name \"Atal'ai Girdle of the Tiger\", the database says \"Atal'ai Girdle\""
   ],
@@ -1239,8 +1246,22 @@
    "held",
    "u673856c8f840xup6euf",
    "item",
+   "12002",
+   "name 'Marble Circle of Stamina', the database says 'Marble Circle of Fire Protection'"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "item",
    "15394",
    "name 'Jadefire Pants of the Tiger', the database says 'Jadefire Pants'"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "item",
+   "1639",
+   "name 'Grinning Axe of Healing', the database says 'Grinning Axe'"
   ],
   [
    "held",
@@ -1283,13 +1304,6 @@
    "obj",
    "75299",
    "name 'Renegade Cloak of the Gorilla', the database says 'Large Solid Chest'"
-  ],
-  [
-   "held",
-   "u673856c8f840xup6euf",
-   "qst",
-   "8283",
-   "title 'WANTED: Deathclasp, Terror of the Sands', the database says 'Wanted - Deathclasp, Terror of the Sands'"
   ],
   [
    "removed",
@@ -1518,13 +1532,6 @@
   [
    "held",
    "u6dc422ef42baxwfb8tw",
-   "item",
-   "22403",
-   "name 'Nacreous Shell Necklace', the database says \"Diana's Pearl Necklace\""
-  ],
-  [
-   "held",
-   "u6dc422ef42baxwfb8tw",
    "npc",
    "1863",
    "name 'Fierlia', the database says 'Bronriel'"
@@ -1595,13 +1602,6 @@
   [
    "held",
    "u6dc422ef42baxwfb8tw",
-   "item",
-   "4338",
-   "name 'Mageweave Cloth', the database says 'Magiestoff'"
-  ],
-  [
-   "held",
-   "u6dc422ef42baxwfb8tw",
    "obj",
    "142142",
    "name 'Thunderhead Stagwing', the database says 'Sungrass'"
@@ -1647,6 +1647,13 @@
    "item",
    "14909",
    "name 'Brutish Shoulders of the Eagle', the database says 'Brutish Shoulders'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
+   "14923",
+   "name 'Lofty Armguards of the Champion', the database says 'Lofty Armguards'"
   ],
   [
    "held",
@@ -1752,20 +1759,6 @@
    "npc",
    "416",
    "name 'Piploz', the database says 'Naltog'"
-  ],
-  [
-   "held",
-   "u6f984c61879dx6f4kza",
-   "npc",
-   "8479",
-   "name 'Velarok Windblade', the database says 'Kalaran Windblade'"
-  ],
-  [
-   "held",
-   "u6f984c61879dx6f4kza",
-   "npc",
-   "9937",
-   "name 'Corrupted Saber', the database says 'Common Kitten'"
   ],
   [
    "removed",
@@ -2024,7 +2017,7 @@
    "u9d49447a6009x6dbsmk",
    "item",
    "11118",
-   "name 'Archaedischer Stein des Schattenschutzes', the database says 'Archaedic Stone'"
+   "name 'Archaedischer Stein des Schattenschutzes', the database says 'Archaedic Stone of Concentration'"
   ],
   [
    "held",
@@ -7154,13 +7147,6 @@
    "held",
    "ua33bbe570418xqmtcxw",
    "npc",
-   "3571",
-   "name 'Dolanaar Sentinel', the database says 'Teldrassil Sentinel'"
-  ],
-  [
-   "held",
-   "ua33bbe570418xqmtcxw",
-   "npc",
    "416",
    "name 'Volrot', the database says 'Naltog'"
   ],
@@ -7288,7 +7274,7 @@
    "udee98454002dxa6ptna",
    "item",
    "12926",
-   "name 'Flaming Band of the Whale', the database says 'Flaming Band'"
+   "name 'Flaming Band of the Whale', the database says 'Flaming Band of Intellect'"
   ],
   [
    "held",
@@ -7512,35 +7498,35 @@
    "ue5e94c147cc3xafgw54",
    "item",
    "11934",
-   "name \"Emperor's Seal of the Owl\", the database says \"Emperor's Seal\""
+   "name \"Emperor's Seal of the Owl\", the database says \"Emperor's Seal of Magic\""
   ],
   [
    "held",
    "ue5e94c147cc3xafgw54",
    "item",
    "12004",
-   "name 'Obsidian Band of the Tiger', the database says 'Obsidian Band'"
+   "name 'Obsidian Band of the Tiger', the database says 'Obsidian Band of the Gorilla'"
   ],
   [
    "held",
    "ue5e94c147cc3xafgw54",
    "item",
    "12026",
-   "name 'Quicksilver Pendant of Spirit', the database says 'Quicksilver Pendant'"
+   "name 'Quicksilver Pendant of Spirit', the database says 'Quicksilver Pendant of the Eagle'"
   ],
   [
    "held",
    "ue5e94c147cc3xafgw54",
    "item",
    "12035",
-   "name 'Obsidian Pendant of the Whale', the database says 'Obsidian Pendant'"
+   "name 'Obsidian Pendant of the Whale', the database says 'Obsidian Pendant of the Sorcerer'"
   ],
   [
    "held",
    "ue5e94c147cc3xafgw54",
    "item",
    "12046",
-   "name 'Jungle Necklace of the Falcon', the database says 'Jungle Necklace'"
+   "name 'Jungle Necklace of the Falcon', the database says 'Jungle Necklace of the Prophet'"
   ],
   [
    "held",
@@ -7625,13 +7611,6 @@
    "item",
    "6543",
    "name 'Willow Bracers of Intellect', the database says 'Willow Bracers'"
-  ],
-  [
-   "held",
-   "ue5e94c147cc3xafgw54",
-   "npc",
-   "417",
-   "name 'Khaafenn', the database says 'Felhunter'"
   ],
   [
    "held",
@@ -7802,6 +7781,83 @@
    "not a DBCollector table"
   ],
   [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10078",
+   "name \"Lord's Crest of the Bear\", the database says \"Lord's Crest\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10108",
+   "name \"Wanderer's Cloak of Nature Protection\", the database says \"Wanderer's Cloak\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10148",
+   "name 'Mighty Cloak of the Champion', the database says 'Mighty Cloak'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10199",
+   "name \"Crusader's Leggings of the Physician\", the database says \"Crusader's Leggings\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10221",
+   "name 'Nightshade Girdle of Power', the database says 'Nightshade Girdle'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10236",
+   "name 'Engraved Leggings of Spirit', the database says 'Engraved Leggings'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10269",
+   "name 'Masterwork Girdle of the Elder', the database says 'Masterwork Girdle'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10381",
+   "name \"Commander's Girdle of Intellect\", the database says \"Commander's Girdle\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "11990",
+   "name 'Selenium Loop of Regeneration', the database says 'Selenium Loop of Concentration'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "15281",
+   "name 'Glowstar Rod of the Sorcerer', the database says 'Glowstar Rod'"
+  ],
+  [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
    "removed",
    "ue5e94c147cc3xafgw54",
    "cleared",
@@ -7825,6 +7881,11 @@
    "ok": 61,
    "removed": 0
   },
+  "relay-omfe48s82oc9": {
+   "held": 1,
+   "ok": 73,
+   "removed": 0
+  },
   "relay-rx3arspcuu2o": {
    "held": 27,
    "ok": 1065,
@@ -7832,7 +7893,7 @@
   },
   "u291dfdc68f12x45yfhg": {
    "held": 27,
-   "ok": 723,
+   "ok": 725,
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
@@ -7841,23 +7902,23 @@
    "removed": 1
   },
   "u526e7d695fadxkzlo9t": {
-   "held": 18,
-   "ok": 912,
+   "held": 17,
+   "ok": 935,
    "removed": 18
   },
   "u673856c8f840xup6euf": {
-   "held": 19,
-   "ok": 806,
+   "held": 21,
+   "ok": 836,
    "removed": 21
   },
   "u6dc422ef42baxwfb8tw": {
-   "held": 9,
-   "ok": 376,
+   "held": 7,
+   "ok": 378,
    "removed": 6
   },
   "u6f984c61879dx6f4kza": {
-   "held": 23,
-   "ok": 804,
+   "held": 22,
+   "ok": 843,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
@@ -7871,8 +7932,8 @@
    "removed": 1
   },
   "ua33bbe570418xqmtcxw": {
-   "held": 9,
-   "ok": 821,
+   "held": 8,
+   "ok": 834,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
@@ -7881,9 +7942,9 @@
    "removed": 0
   },
   "ue5e94c147cc3xafgw54": {
-   "held": 54,
-   "ok": 1317,
-   "removed": 12
+   "held": 63,
+   "ok": 1401,
+   "removed": 13
   }
  }
 }

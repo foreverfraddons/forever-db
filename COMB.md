@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132be). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-12 21:11 UTC against the published database (data 9efcd317c20ce985). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 10274 |
-| held (waiting for 2 players) | 1026 |
-| removed (junk / fake) | 89 |
-| recordings checked | 33 |
+| kept | 10540 |
+| held (waiting for 2 players) | 1033 |
+| removed (junk / fake) | 90 |
+| recordings checked | 35 |
 
 ## Senders
 
@@ -16,20 +16,21 @@ Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132
 | relay-fmh2tcimhii3 | 39 | 38 | 0 |  |
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | relay-m8ua7qb3lt18 | 61 | 1 | 0 |  |
+| relay-omfe48s82oc9 | 73 | 1 | 0 |  |
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
-| u291dfdc68f12x45yfhg | 723 | 27 | 0 |  |
+| u291dfdc68f12x45yfhg | 725 | 27 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 1135 | 44 | 1 |  |
-| u526e7d695fadxkzlo9t | 912 | 18 | 18 |  |
-| u673856c8f840xup6euf | 806 | 19 | 21 |  |
-| u6dc422ef42baxwfb8tw | 376 | 9 | 6 |  |
-| u6f984c61879dx6f4kza | 804 | 23 | 0 |  |
+| u526e7d695fadxkzlo9t | 935 | 17 | 18 |  |
+| u673856c8f840xup6euf | 836 | 21 | 21 |  |
+| u6dc422ef42baxwfb8tw | 378 | 7 | 6 |  |
+| u6f984c61879dx6f4kza | 843 | 22 | 0 |  |
 | u93a104862ccexlvurli | 202 | 0 | 30 |  |
 | u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
-| ua33bbe570418xqmtcxw | 821 | 9 | 0 |  |
+| ua33bbe570418xqmtcxw | 834 | 8 | 0 |  |
 | udee98454002dxa6ptna | 991 | 26 | 0 |  |
-| ue5e94c147cc3xafgw54 | 1317 | 54 | 12 |  |
+| ue5e94c147cc3xafgw54 | 1401 | 63 | 13 |  |
 
-## Removed (89)
+## Removed (90)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -120,8 +121,9 @@ Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
+- `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 
-## Held (1026)
+## Held (1033)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -162,13 +164,14 @@ Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132
 - `relay-fmh2tcimhii3` qst 96010 - title 'Die Fragmente der Pylonen', the database says 'Fragments of the Pylons'
 - `relay-fmh2tcimhii3` qst 96018 - title 'Energie für die Pylonen', the database says 'Powering the Pylons'
 - `relay-m8ua7qb3lt18` obj 566779 - name 'Chrisi', the database says 'Heavy Thorium Vein'
+- `relay-omfe48s82oc9` item 4306 - name 'Silk Cloth', the database says 'Seidenstoff'
 - `relay-rx3arspcuu2o` item 14122 - name 'Ritual Bands of Intellect', the database says 'Ritual Bands'
 - `relay-rx3arspcuu2o` item 14131 - name 'Ritual Belt of Stamina', the database says 'Ritual Belt'
 - `relay-rx3arspcuu2o` item 14164 - name 'Pagan Belt of Shadow Protection', the database says 'Pagan Belt'
 - `relay-rx3arspcuu2o` item 15306 - name 'Feral Bindings of the Monkey', the database says 'Feral Bindings'
 - `relay-rx3arspcuu2o` item 15310 - name 'Feral Gloves of Stamina', the database says 'Feral Gloves'
 - `relay-rx3arspcuu2o` item 15498 - name "Outrunner's Slippers of Arcane Protection", the database says "Outrunner's Slippers"
-- `relay-rx3arspcuu2o` item 3184 - name 'Hook Dagger of Power', the database says 'Hook Dagger'
+- `relay-rx3arspcuu2o` item 3184 - name 'Hook Dagger of Power', the database says 'Hook Dagger of Magic'
 - `relay-rx3arspcuu2o` item 3192 - name 'Short Bastard Sword of Healing', the database says 'Short Bastard Sword of the Bear'
 - `relay-rx3arspcuu2o` item 4561 - name 'Scalping Tomahawk of Spirit', the database says 'Scalping Tomahawk'
 - `relay-rx3arspcuu2o` item 4562 - name 'Severing Axe of Magic', the database says 'Severing Axe'
@@ -205,10 +208,10 @@ Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132
 - `u291dfdc68f12x45yfhg` item 10267 - name 'Masterwork Cape of Frost Protection', the database says 'Masterwork Cape'
 - `u291dfdc68f12x45yfhg` item 10380 - name "Commander's Gauntlets of the Hierophant", the database says "Commander's Gauntlets"
 - `u291dfdc68f12x45yfhg` item 10381 - name "Commander's Girdle of the Falcon", the database says "Commander's Girdle"
-- `u291dfdc68f12x45yfhg` item 12026 - name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant'
-- `u291dfdc68f12x45yfhg` item 12034 - name 'Marble Necklace of Concentration', the database says 'Marble Necklace'
-- `u291dfdc68f12x45yfhg` item 12035 - name 'Obsidian Pendant of the Knight', the database says 'Obsidian Pendant'
-- `u291dfdc68f12x45yfhg` item 12926 - name 'Flaming Band of the Owl', the database says 'Flaming Band'
+- `u291dfdc68f12x45yfhg` item 12026 - name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant of the Eagle'
+- `u291dfdc68f12x45yfhg` item 12034 - name 'Marble Necklace of Concentration', the database says 'Marble Necklace of the Bandit'
+- `u291dfdc68f12x45yfhg` item 12035 - name 'Obsidian Pendant of the Knight', the database says 'Obsidian Pendant of the Sorcerer'
+- `u291dfdc68f12x45yfhg` item 12926 - name 'Flaming Band of the Owl', the database says 'Flaming Band of Intellect'
 - `u291dfdc68f12x45yfhg` item 12953 - name 'Dragoneye Coif of Frost Resistance', the database says 'Dragoneye Coif'
 - `u291dfdc68f12x45yfhg` item 12960 - name 'Tribal War Feathers of Nature Resistance', the database says 'Tribal War Feathers'
 - `u291dfdc68f12x45yfhg` item 14296 - name 'Arachnidian Pauldrons of Arcane Protection', the database says 'Arachnidian Pauldrons'
@@ -239,9 +242,9 @@ Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132
 - `u4f815cc1a4b6xhjt8yf` item 10380 - name "Commander's Gauntlets of the Owl", the database says "Commander's Gauntlets"
 - `u4f815cc1a4b6xhjt8yf` item 10383 - name "Commander's Pauldrons of the Defender", the database says "Commander's Pauldrons"
 - `u4f815cc1a4b6xhjt8yf` item 10390 - name 'Hyperion Pauldrons of the Wolf', the database says 'Hyperion Pauldrons'
-- `u4f815cc1a4b6xhjt8yf` item 11978 - name 'Jasper Link of the Bear', the database says 'Jasper Link'
-- `u4f815cc1a4b6xhjt8yf` item 11980 - name 'Opal Ring of Power', the database says 'Opal Ring'
-- `u4f815cc1a4b6xhjt8yf` item 12045 - name 'Swamp Pendant of the Channeler', the database says 'Swamp Pendant'
+- `u4f815cc1a4b6xhjt8yf` item 11978 - name 'Jasper Link of the Bear', the database says 'Jasper Link of Agility'
+- `u4f815cc1a4b6xhjt8yf` item 11980 - name 'Opal Ring of Power', the database says 'Opal Ring of the Monkey'
+- `u4f815cc1a4b6xhjt8yf` item 12045 - name 'Swamp Pendant of the Channeler', the database says 'Swamp Pendant of Intellect'
 - `u4f815cc1a4b6xhjt8yf` item 13386 - name 'Archivist Cape of the Elder', the database says 'Archivist Cape'
 - `u4f815cc1a4b6xhjt8yf` item 13409 - name 'Tearfall Bracers of the Eagle', the database says 'Tearfall Bracers'
 - `u4f815cc1a4b6xhjt8yf` item 14315 - name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'
@@ -270,7 +273,6 @@ Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132
 - `u526e7d695fadxkzlo9t` item 6585 - name 'Scouting Cloak of Stamina', the database says 'Scouting Cloak'
 - `u526e7d695fadxkzlo9t` item 7412 - name 'Infiltrator Gloves of the Eagle', the database says 'Infiltrator Gloves'
 - `u526e7d695fadxkzlo9t` item 7609 - name "Elder's Amber Stave of the Channeler", the database says "Elder's Amber Stave"
-- `u526e7d695fadxkzlo9t` npc 5683 - name 'Corma Villard', the database says 'Comar Villard'
 - `u526e7d695fadxkzlo9t` obj 106319 - name 'Belgrave', the database says 'Battered Chest'
 - `u526e7d695fadxkzlo9t` obj 2849 - name 'Aurora Lightblessed', the database says 'Battered Chest'
 - `u526e7d695fadxkzlo9t` resp c517 - 50 s from 1 timing(s) (needs 3, or 2 players)
@@ -279,15 +281,17 @@ Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132
 - `u526e7d695fadxkzlo9t` zbord * - 5 entries - zbord only from your own accounts (fixes.json combtrust)
 - `u526e7d695fadxkzlo9t` zcrossDel * - 1 entries - zcrossDel only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
+- `u673856c8f840xup6euf` item 10787 - name "Atal'ai Gloves of Arcane Wrath", the database says "Atal'ai Gloves"
 - `u673856c8f840xup6euf` item 10788 - name "Atal'ai Girdle of the Tiger", the database says "Atal'ai Girdle"
+- `u673856c8f840xup6euf` item 12002 - name 'Marble Circle of Stamina', the database says 'Marble Circle of Fire Protection'
 - `u673856c8f840xup6euf` item 15394 - name 'Jadefire Pants of the Tiger', the database says 'Jadefire Pants'
+- `u673856c8f840xup6euf` item 1639 - name 'Grinning Axe of Healing', the database says 'Grinning Axe'
 - `u673856c8f840xup6euf` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
 - `u673856c8f840xup6euf` item 7408 - name 'Infiltrator Shoulders of the Channeler', the database says 'Infiltrator Shoulders'
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
 - `u673856c8f840xup6euf` obj 166863 - name 'Ravasaur Hunter', the database says 'Fresh Threshadon Carcass'
 - `u673856c8f840xup6euf` obj 175802 - name 'Andorhal Watch', the database says 'Small Lockbox'
 - `u673856c8f840xup6euf` obj 75299 - name 'Renegade Cloak of the Gorilla', the database says 'Large Solid Chest'
-- `u673856c8f840xup6euf` qst 8283 - title 'WANTED: Deathclasp, Terror of the Sands', the database says 'Wanted - Deathclasp, Terror of the Sands'
 - `u673856c8f840xup6euf` resp c11735 - 29 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp c11740 - 53 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp c11741 - 64 s from 2 timing(s) (needs 3, or 2 players)
@@ -299,12 +303,10 @@ Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132
 - `u673856c8f840xup6euf` zcrossDel * - 1 entries - zcrossDel only from your own accounts (fixes.json combtrust)
 - `u6dc422ef42baxwfb8tw` item 10121 - name 'Ornate Gauntlets of the Tiger', the database says 'Ornate Gauntlets'
 - `u6dc422ef42baxwfb8tw` item 10215 - name 'Elegant Robes of the Elder', the database says 'Elegant Robes'
-- `u6dc422ef42baxwfb8tw` item 22403 - name 'Nacreous Shell Necklace', the database says "Diana's Pearl Necklace"
 - `u6dc422ef42baxwfb8tw` npc 1863 - name 'Fierlia', the database says 'Bronriel'
 - `u6dc422ef42baxwfb8tw` obj 176215 - name 'Mock Me', the database says 'Cannonball Stack'
 - `u6dc422ef42baxwfb8tw` item 14330 - name 'Eternal Bindings of the Channeler', the database says 'Eternal Bindings'
 - `u6dc422ef42baxwfb8tw` item 14981 - name 'Exalted Epaulets of Strength', the database says 'Exalted Epaulets'
-- `u6dc422ef42baxwfb8tw` item 4338 - name 'Mageweave Cloth', the database says 'Magiestoff'
 - `u6dc422ef42baxwfb8tw` obj 142142 - name 'Thunderhead Stagwing', the database says 'Sungrass'
 - `u6f984c61879dx6f4kza` item 10092 - name 'Gothic Plate Spaulders of the Beast', the database says 'Gothic Plate Spaulders'
 - `u6f984c61879dx6f4kza` item 14249 - name 'Lunar Vest of the Physician', the database says 'Lunar Vest'
@@ -312,6 +314,7 @@ Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132
 - `u6f984c61879dx6f4kza` item 14263 - name 'Bloodwoven Mask of the Owl', the database says 'Bloodwoven Mask'
 - `u6f984c61879dx6f4kza` item 14905 - name 'Brutish Gauntlets of the Knight', the database says 'Brutish Gauntlets of the Tiger'
 - `u6f984c61879dx6f4kza` item 14909 - name 'Brutish Shoulders of the Eagle', the database says 'Brutish Shoulders'
+- `u6f984c61879dx6f4kza` item 14923 - name 'Lofty Armguards of the Champion', the database says 'Lofty Armguards'
 - `u6f984c61879dx6f4kza` item 15215 - name 'Furious Falchion of the Boar', the database says 'Furious Falchion'
 - `u6f984c61879dx6f4kza` item 15287 - name 'Crusader Bow of Agility', the database says 'Crusader Bow'
 - `u6f984c61879dx6f4kza` item 15306 - name 'Feral Bindings of Arcane Protection', the database says 'Feral Bindings'
@@ -327,15 +330,13 @@ Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132
 - `u6f984c61879dx6f4kza` npc 12239 - name 'Spirit of Gelk', the database says 'Gelk'
 - `u6f984c61879dx6f4kza` npc 12240 - name 'Spirit of Kolk', the database says 'Kolk'
 - `u6f984c61879dx6f4kza` npc 416 - name 'Piploz', the database says 'Naltog'
-- `u6f984c61879dx6f4kza` npc 8479 - name 'Velarok Windblade', the database says 'Kalaran Windblade'
-- `u6f984c61879dx6f4kza` npc 9937 - name 'Corrupted Saber', the database says 'Common Kitten'
 - `u9d49447a6009x6dbsmk` item 10091 - name 'Gotische Plattengamaschen der Bestie', the database says 'Gothic Plate Leggings'
 - `u9d49447a6009x6dbsmk` item 10285 - name 'Schattenseide', the database says 'Shadow Silk'
 - `u9d49447a6009x6dbsmk` item 10290 - name 'Rosa Farbstoff', the database says 'Pink Dye'
 - `u9d49447a6009x6dbsmk` item 10620 - name 'Thoriumerz', the database says 'Thorium Ore'
 - `u9d49447a6009x6dbsmk` item 1074 - name 'Harte Spinnenbeinspitze', the database says 'Hard Spider Leg Tip'
 - `u9d49447a6009x6dbsmk` item 10858 - name 'Pläne: Robuster Eisenschlägel', the database says 'Plans: Solid Iron Maul'
-- `u9d49447a6009x6dbsmk` item 11118 - name 'Archaedischer Stein des Schattenschutzes', the database says 'Archaedic Stone'
+- `u9d49447a6009x6dbsmk` item 11118 - name 'Archaedischer Stein des Schattenschutzes', the database says 'Archaedic Stone of Concentration'
 - `u9d49447a6009x6dbsmk` item 11284 - name 'Genaue Patronen', the database says 'Accurate Slugs'
 - `u9d49447a6009x6dbsmk` item 11416 - name 'Zierlicher Brustkorb', the database says 'Delicate Ribcage'
 - `u9d49447a6009x6dbsmk` item 11417 - name 'Gefiederter Flügel', the database says 'Feathery Wing'
@@ -423,4 +424,5 @@ Checked 2026-12-12 18:35 UTC against the published database (data 61df630ff61132
 - `u9d49447a6009x6dbsmk` item 2370 - name 'Ramponierter Lederharnisch', the database says 'Battered Leather Harness'
 - `u9d49447a6009x6dbsmk` item 2371 - name 'Ramponierter Ledergürtel', the database says 'Battered Leather Belt'
 - `u9d49447a6009x6dbsmk` item 2372 - name 'Ramponierte Lederhose', the database says 'Battered Leather Pants'
-- ... and 726 more (comb.json has them all)
+- `u9d49447a6009x6dbsmk` item 2373 - name 'Ramponierte Lederstiefel', the database says 'Battered Leather Boots'
+- ... and 733 more (comb.json has them all)
