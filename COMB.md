@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-12 10:27 UTC against the published database (data fc16a0da33a37818). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-12 11:44 UTC against the published database (data c443ae9d914e5a02). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 9565 |
-| held (waiting for 2 players) | 1022 |
-| removed (junk / fake) | 62 |
+| kept | 9656 |
+| held (waiting for 2 players) | 1023 |
+| removed (junk / fake) | 83 |
 | recordings checked | 27 |
 
 ## Senders
@@ -20,16 +20,16 @@ Checked 2026-12-12 10:27 UTC against the published database (data fc16a0da33a378
 | u291dfdc68f12x45yfhg | 723 | 27 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 1135 | 44 | 1 |  |
 | u526e7d695fadxkzlo9t | 882 | 20 | 18 |  |
-| u673856c8f840xup6euf | 777 | 18 | 18 |  |
+| u673856c8f840xup6euf | 806 | 19 | 21 |  |
 | u6dc422ef42baxwfb8tw | 375 | 10 | 6 |  |
-| u6f984c61879dx6f4kza | 742 | 23 | 0 |  |
-| u93a104862ccexlvurli | 151 | 0 | 12 |  |
+| u6f984c61879dx6f4kza | 753 | 23 | 0 |  |
+| u93a104862ccexlvurli | 202 | 0 | 30 |  |
 | u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
 | ua33bbe570418xqmtcxw | 653 | 9 | 0 |  |
 | udee98454002dxa6ptna | 804 | 26 | 0 |  |
 | ue5e94c147cc3xafgw54 | 1136 | 48 | 6 |  |
 
-## Removed (62)
+## Removed (83)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -62,10 +62,13 @@ Checked 2026-12-12 10:27 UTC against the published database (data fc16a0da33a378
 - `u673856c8f840xup6euf` resp c6512 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c6514 - impossible respawn {'lo': 50, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c7092 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c7138 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c7139 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c9164 - impossible respawn {'lo': 121, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c9622 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c9683 - impossible respawn {'lo': 186, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c9684 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c9862 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp o166863 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp o20725 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
@@ -76,15 +79,33 @@ Checked 2026-12-12 10:27 UTC against the published database (data fc16a0da33a378
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u93a104862ccexlvurli` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1501 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1502 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1504 - impossible respawn {'hi': 138, 'lo': 5, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1507 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1508 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1509 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1512 - impossible respawn {'lo': 34, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1513 - impossible respawn {'lo': 48, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1522 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1523 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1525 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1547 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1553 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1656 - impossible respawn {'lo': 31, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1826 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c1831 - impossible respawn {'lo': 39, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c1890 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c251169 - impossible respawn {'lo': 331, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp c271968 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c6511 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c6512 - impossible respawn {'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c7047 - impossible respawn {'lo': 439, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp c9464 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp o164662 - impossible respawn {'lo': 145, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
+- `u93a104862ccexlvurli` resp o176753 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009x6dbsmk` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
@@ -94,7 +115,7 @@ Checked 2026-12-12 10:27 UTC against the published database (data fc16a0da33a378
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 
-## Held (1022)
+## Held (1023)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -255,6 +276,7 @@ Checked 2026-12-12 10:27 UTC against the published database (data fc16a0da33a378
 - `u526e7d695fadxkzlo9t` zcrossDel * - 1 entries - zcrossDel only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
 - `u673856c8f840xup6euf` item 10788 - name "Atal'ai Girdle of the Tiger", the database says "Atal'ai Girdle"
+- `u673856c8f840xup6euf` item 15394 - name 'Jadefire Pants of the Tiger', the database says 'Jadefire Pants'
 - `u673856c8f840xup6euf` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
 - `u673856c8f840xup6euf` item 7408 - name 'Infiltrator Shoulders of the Channeler', the database says 'Infiltrator Shoulders'
 - `u673856c8f840xup6euf` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
@@ -395,5 +417,4 @@ Checked 2026-12-12 10:27 UTC against the published database (data fc16a0da33a378
 - `u9d49447a6009x6dbsmk` item 2366 - name 'Gewebte Hose', the database says 'Woven Pants'
 - `u9d49447a6009x6dbsmk` item 2367 - name 'Gewebte Stiefel', the database says 'Woven Boots'
 - `u9d49447a6009x6dbsmk` item 2369 - name 'Gewebte Handschuhe', the database says 'Woven Gloves'
-- `u9d49447a6009x6dbsmk` item 2370 - name 'Ramponierter Lederharnisch', the database says 'Battered Leather Harness'
-- ... and 722 more (comb.json has them all)
+- ... and 723 more (comb.json has them all)

@@ -1253,6 +1253,13 @@
    "held",
    "u673856c8f840xup6euf",
    "item",
+   "15394",
+   "name 'Jadefire Pants of the Tiger', the database says 'Jadefire Pants'"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "item",
    "7355",
    "name \"Elder's Bracers of the Prophet\", the database says \"Elder's Bracers\""
   ],
@@ -1404,6 +1411,20 @@
    "impossible respawn {'lo': 14, 'n': 0, 's': 0}"
   ],
   [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c7138",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c7139",
+   "impossible respawn {'lo': 25, 'n': 0, 's': 0}"
+  ],
+  [
    "held",
    "u673856c8f840xup6euf",
    "resp",
@@ -1444,6 +1465,13 @@
    "resp",
    "c9684",
    "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c9862",
+   "impossible respawn {'lo': 15, 'n': 0, 's': 0}"
   ],
   [
    "held",
@@ -1778,6 +1806,104 @@
    "removed",
    "u93a104862ccexlvurli",
    "resp",
+   "c1501",
+   "impossible respawn {'lo': 10, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1502",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1504",
+   "impossible respawn {'hi': 138, 'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1507",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1508",
+   "impossible respawn {'lo': 10, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1509",
+   "impossible respawn {'lo': 25, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1512",
+   "impossible respawn {'lo': 34, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1513",
+   "impossible respawn {'lo': 48, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1522",
+   "impossible respawn {'lo': 10, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1523",
+   "impossible respawn {'lo': 11, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1525",
+   "impossible respawn {'lo': 20, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1547",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1553",
+   "impossible respawn {'lo': 20, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1656",
+   "impossible respawn {'lo': 31, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
    "c1809",
    "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
   ],
@@ -1799,8 +1925,22 @@
    "removed",
    "u93a104862ccexlvurli",
    "resp",
+   "c1890",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
    "c251169",
    "impossible respawn {'lo': 331, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c271968",
+   "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -1834,8 +1974,22 @@
    "removed",
    "u93a104862ccexlvurli",
    "resp",
+   "o164662",
+   "impossible respawn {'lo': 145, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
    "o175802",
    "impossible respawn {'lo': 187, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "o176753",
+   "impossible respawn {'lo': 36, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -7629,9 +7783,9 @@
    "removed": 18
   },
   "u673856c8f840xup6euf": {
-   "held": 18,
-   "ok": 777,
-   "removed": 18
+   "held": 19,
+   "ok": 806,
+   "removed": 21
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 10,
@@ -7640,13 +7794,13 @@
   },
   "u6f984c61879dx6f4kza": {
    "held": 23,
-   "ok": 742,
+   "ok": 753,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
    "held": 0,
-   "ok": 151,
-   "removed": 12
+   "ok": 202,
+   "removed": 30
   },
   "u9d49447a6009x6dbsmk": {
    "held": 731,
