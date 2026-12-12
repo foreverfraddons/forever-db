@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-12 22:27 UTC against the published database (data 71ac3914adceabbd). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-12 23:37 UTC against the published database (data fb8e6823662dd361). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 10941 |
-| held (waiting for 2 players) | 1033 |
+| kept | 11105 |
+| held (waiting for 2 players) | 1041 |
 | removed (junk / fake) | 91 |
 | recordings checked | 36 |
 
@@ -23,12 +23,12 @@ Checked 2026-12-12 22:27 UTC against the published database (data 71ac3914adceab
 | u526e7d695fadxkzlo9t | 935 | 17 | 18 |  |
 | u673856c8f840xup6euf | 836 | 21 | 21 |  |
 | u6dc422ef42baxwfb8tw | 390 | 7 | 7 |  |
-| u6f984c61879dx6f4kza | 843 | 22 | 0 |  |
+| u6f984c61879dx6f4kza | 907 | 31 | 0 |  |
 | u93a104862ccexlvurli | 202 | 0 | 30 |  |
 | u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
-| ua33bbe570418xqmtcxw | 1223 | 8 | 0 |  |
+| ua33bbe570418xqmtcxw | 1322 | 8 | 0 |  |
 | udee98454002dxa6ptna | 991 | 26 | 0 |  |
-| ue5e94c147cc3xafgw54 | 1401 | 63 | 13 |  |
+| ue5e94c147cc3xafgw54 | 1402 | 62 | 13 |  |
 
 ## Removed (91)
 
@@ -124,7 +124,7 @@ Checked 2026-12-12 22:27 UTC against the published database (data 71ac3914adceab
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 
-## Held (1033)
+## Held (1041)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -323,13 +323,22 @@ Checked 2026-12-12 22:27 UTC against the published database (data 71ac3914adceab
 - `u6f984c61879dx6f4kza` item 15376 - name "Wolf Rider's Padded Armor of Stamina", the database says "Wolf Rider's Padded Armor"
 - `u6f984c61879dx6f4kza` item 15969 - name 'Beaded Orb of Spirit', the database says 'Beaded Orb'
 - `u6f984c61879dx6f4kza` item 1994 - name 'Ebonclaw Reaver of the Beast', the database says 'Ebonclaw Reaver'
+- `u6f984c61879dx6f4kza` item 3195 - name 'Barbaric Battle Axe of Magic', the database says 'Barbaric Battle Axe'
 - `u6f984c61879dx6f4kza` item 4562 - name 'Severing Axe of the Eagle', the database says 'Severing Axe'
+- `u6f984c61879dx6f4kza` item 6537 - name 'Willow Boots of the Whale', the database says 'Willow Boots'
+- `u6f984c61879dx6f4kza` item 6538 - name 'Willow Robe of Shadow Protection', the database says 'Willow Robe'
+- `u6f984c61879dx6f4kza` item 6542 - name 'Willow Cape of Stamina', the database says 'Willow Cape'
+- `u6f984c61879dx6f4kza` item 6546 - name "Soldier's Leggings of Power", the database says "Soldier's Leggings"
+- `u6f984c61879dx6f4kza` item 6553 - name "Bard's Trousers of Strength", the database says "Bard's Trousers"
 - `u6f984c61879dx6f4kza` item 7535 - name 'Cabalist Belt of the Falcon', the database says 'Cabalist Belt of the Champion'
 - `u6f984c61879dx6f4kza` item 8196 - name 'Ebon Scimitar of the Bandit', the database says 'Ebon Scimitar'
 - `u6f984c61879dx6f4kza` item 9748 - name 'Simple Robe of Nature Protection', the database says 'Simple Robe'
+- `u6f984c61879dx6f4kza` item 9756 - name 'Nomad Trousers of the Bear', the database says 'Nomad Trousers'
+- `u6f984c61879dx6f4kza` item 9785 - name "Raider's Bracers of the Wolf", the database says "Raider's Bracers of Stamina"
 - `u6f984c61879dx6f4kza` npc 11016 - name "Arko'narin", the database says "Captured Arko'narin"
 - `u6f984c61879dx6f4kza` npc 12239 - name 'Spirit of Gelk', the database says 'Gelk'
 - `u6f984c61879dx6f4kza` npc 12240 - name 'Spirit of Kolk', the database says 'Kolk'
+- `u6f984c61879dx6f4kza` npc 15684 - name 'Auctioneer Tricket', the database says 'Auktionator Tricket'
 - `u6f984c61879dx6f4kza` npc 416 - name 'Piploz', the database says 'Naltog'
 - `u9d49447a6009x6dbsmk` item 10091 - name 'Gotische Plattengamaschen der Bestie', the database says 'Gothic Plate Leggings'
 - `u9d49447a6009x6dbsmk` item 10285 - name 'Schattenseide', the database says 'Shadow Silk'
@@ -417,13 +426,4 @@ Checked 2026-12-12 22:27 UTC against the published database (data 71ac3914adceab
 - `u9d49447a6009x6dbsmk` item 2319 - name 'Mittleres Leder', the database says 'Medium Leather'
 - `u9d49447a6009x6dbsmk` item 2321 - name 'Feiner Faden', the database says 'Fine Thread'
 - `u9d49447a6009x6dbsmk` item 2324 - name 'Bleiche', the database says 'Bleach'
-- `u9d49447a6009x6dbsmk` item 2325 - name 'Schwarzer Farbstoff', the database says 'Black Dye'
-- `u9d49447a6009x6dbsmk` item 2364 - name 'Gewebte Weste', the database says 'Woven Vest'
-- `u9d49447a6009x6dbsmk` item 2366 - name 'Gewebte Hose', the database says 'Woven Pants'
-- `u9d49447a6009x6dbsmk` item 2367 - name 'Gewebte Stiefel', the database says 'Woven Boots'
-- `u9d49447a6009x6dbsmk` item 2369 - name 'Gewebte Handschuhe', the database says 'Woven Gloves'
-- `u9d49447a6009x6dbsmk` item 2370 - name 'Ramponierter Lederharnisch', the database says 'Battered Leather Harness'
-- `u9d49447a6009x6dbsmk` item 2371 - name 'Ramponierter Ledergürtel', the database says 'Battered Leather Belt'
-- `u9d49447a6009x6dbsmk` item 2372 - name 'Ramponierte Lederhose', the database says 'Battered Leather Pants'
-- `u9d49447a6009x6dbsmk` item 2373 - name 'Ramponierte Lederstiefel', the database says 'Battered Leather Boots'
-- ... and 733 more (comb.json has them all)
+- ... and 741 more (comb.json has them all)

@@ -1715,8 +1715,50 @@
    "held",
    "u6f984c61879dx6f4kza",
    "item",
+   "3195",
+   "name 'Barbaric Battle Axe of Magic', the database says 'Barbaric Battle Axe'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
    "4562",
    "name 'Severing Axe of the Eagle', the database says 'Severing Axe'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
+   "6537",
+   "name 'Willow Boots of the Whale', the database says 'Willow Boots'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
+   "6538",
+   "name 'Willow Robe of Shadow Protection', the database says 'Willow Robe'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
+   "6542",
+   "name 'Willow Cape of Stamina', the database says 'Willow Cape'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
+   "6546",
+   "name \"Soldier's Leggings of Power\", the database says \"Soldier's Leggings\""
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
+   "6553",
+   "name \"Bard's Trousers of Strength\", the database says \"Bard's Trousers\""
   ],
   [
    "held",
@@ -1742,6 +1784,20 @@
   [
    "held",
    "u6f984c61879dx6f4kza",
+   "item",
+   "9756",
+   "name 'Nomad Trousers of the Bear', the database says 'Nomad Trousers'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "item",
+   "9785",
+   "name \"Raider's Bracers of the Wolf\", the database says \"Raider's Bracers of Stamina\""
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
    "npc",
    "11016",
    "name \"Arko'narin\", the database says \"Captured Arko'narin\""
@@ -1759,6 +1815,13 @@
    "npc",
    "12240",
    "name 'Spirit of Kolk', the database says 'Kolk'"
+  ],
+  [
+   "held",
+   "u6f984c61879dx6f4kza",
+   "npc",
+   "15684",
+   "name 'Auctioneer Tricket', the database says 'Auktionator Tricket'"
   ],
   [
    "held",
@@ -7690,13 +7753,6 @@
    "name 'Nomad Trousers of Stamina', the database says 'Nomad Trousers'"
   ],
   [
-   "held",
-   "ue5e94c147cc3xafgw54",
-   "item",
-   "9786",
-   "name \"Raider's Cloak of Spirit\", the database says \"Raider's Cloak\""
-  ],
-  [
    "removed",
    "ue5e94c147cc3xafgw54",
    "cleared",
@@ -7924,8 +7980,8 @@
    "removed": 7
   },
   "u6f984c61879dx6f4kza": {
-   "held": 22,
-   "ok": 843,
+   "held": 31,
+   "ok": 907,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
@@ -7940,7 +7996,7 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 8,
-   "ok": 1223,
+   "ok": 1322,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
@@ -7949,8 +8005,8 @@
    "removed": 0
   },
   "ue5e94c147cc3xafgw54": {
-   "held": 63,
-   "ok": 1401,
+   "held": 62,
+   "ok": 1402,
    "removed": 13
   }
  }
