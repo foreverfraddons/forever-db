@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 27,
- "combed": 23,
+ "checked": 30,
+ "combed": 25,
  "log": [
   [
    "held",
@@ -7707,6 +7707,55 @@
    "held",
    "ue5e94c147cc3xafgw54",
    "item",
+   "6541",
+   "name 'Willow Gloves of the Whale', the database says 'Willow Gloves'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "6558",
+   "name \"Bard's Belt of the Bear\", the database says \"Bard's Belt\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "9756",
+   "name 'Nomad Trousers of Stamina', the database says 'Nomad Trousers'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "9786",
+   "name \"Raider's Cloak of Spirit\", the database says \"Raider's Cloak\""
+  ],
+  [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
    "14114",
    "name 'Aboriginal Footwraps of Stamina', the database says 'Aboriginal Footwraps'"
   ],
@@ -7821,13 +7870,13 @@
   },
   "udee98454002dxa6ptna": {
    "held": 26,
-   "ok": 804,
+   "ok": 848,
    "removed": 0
   },
   "ue5e94c147cc3xafgw54": {
-   "held": 49,
-   "ok": 1140,
-   "removed": 6
+   "held": 53,
+   "ok": 1228,
+   "removed": 9
   }
  }
 }

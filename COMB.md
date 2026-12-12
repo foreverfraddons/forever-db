@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-12 13:25 UTC against the published database (data 77eca0efb5ba4501). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-12 14:50 UTC against the published database (data 77b029303a99f95d). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 9707 |
-| held (waiting for 2 players) | 1024 |
-| removed (junk / fake) | 83 |
-| recordings checked | 27 |
+| kept | 9839 |
+| held (waiting for 2 players) | 1028 |
+| removed (junk / fake) | 86 |
+| recordings checked | 30 |
 
 ## Senders
 
@@ -26,10 +26,10 @@ Checked 2026-12-12 13:25 UTC against the published database (data 77eca0efb5ba45
 | u93a104862ccexlvurli | 202 | 0 | 30 |  |
 | u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
 | ua33bbe570418xqmtcxw | 700 | 9 | 0 |  |
-| udee98454002dxa6ptna | 804 | 26 | 0 |  |
-| ue5e94c147cc3xafgw54 | 1140 | 49 | 6 |  |
+| udee98454002dxa6ptna | 848 | 26 | 0 |  |
+| ue5e94c147cc3xafgw54 | 1228 | 53 | 9 |  |
 
-## Removed (83)
+## Removed (86)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -114,8 +114,11 @@ Checked 2026-12-12 13:25 UTC against the published database (data 77eca0efb5ba45
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
+- `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
+- `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
+- `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 
-## Held (1024)
+## Held (1028)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -417,4 +420,4 @@ Checked 2026-12-12 13:25 UTC against the published database (data 77eca0efb5ba45
 - `u9d49447a6009x6dbsmk` item 2366 - name 'Gewebte Hose', the database says 'Woven Pants'
 - `u9d49447a6009x6dbsmk` item 2367 - name 'Gewebte Stiefel', the database says 'Woven Boots'
 - `u9d49447a6009x6dbsmk` item 2369 - name 'Gewebte Handschuhe', the database says 'Woven Gloves'
-- ... and 724 more (comb.json has them all)
+- ... and 728 more (comb.json has them all)
