@@ -3,7 +3,7 @@
 ## Category: ForeverDB
 ## Notes: The walking map of World of Warcraft: Forever (a navmesh): where you can walk, round buildings, rocks, cliffs and water, up stairs and ramps, and which ground is road. Built from the game's own world files with Recast. For path planners (EyeKneed, EverArrow, Questicus); loaded only when one asks for it.
 ## Author: Fatedfr
-## Version: 2026.12.12.194
+## Version: 2026.12.12.195
 ## X-Data-Hash: 06ce13786083ae0d
 ## LoadOnDemand: 1
 ## X-Client-Build: 1.60.1.71346
@@ -12,3 +12,4 @@
 
 ForeverDB_Nav_Kalimdor.lua
 ForeverDB_Nav_EasternKingdoms.lua
+ForeverDB_Nav_Links.lua

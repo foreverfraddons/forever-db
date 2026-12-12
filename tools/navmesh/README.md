@@ -70,3 +70,8 @@ the navmesh for accuracy ... include any dungeons possible even."
   client's files). 27.7 MB. Readers load it for any instance other than 0 / 1 (EverArrow f3fb717).
 - Build: `MAPF=<wdt> OUT=~/work/nav/dg/m<id> python3 batch.py "$W" <id> 150`, then encode each and join them into
   one file with a single `ForeverDBNav = ForeverDBNav or {}` line at the top.
+
+## Hand-made links (2026-12-12)
+
+`ForeverDB_Nav/ForeverDB_Nav_Links.lua`: 461 ways the geometry has but the map lost (tower / spiral stairs, bridge
+ends), walked through the world's own floors. How, and how readers use them: `links/README.md`.
