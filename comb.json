@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 17,
- "combed": 17,
+ "checked": 20,
+ "combed": 20,
  "log": [
   [
    "held",
@@ -268,6 +268,202 @@
    "qst",
    "96018",
    "title 'Energie f\u00fcr die Pylonen', the database says 'Powering the Pylons'"
+  ],
+  [
+   "held",
+   "relay-m8ua7qb3lt18",
+   "obj",
+   "566779",
+   "name 'Chrisi', the database says 'Heavy Thorium Vein'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "14122",
+   "name 'Ritual Bands of Intellect', the database says 'Ritual Bands'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "14131",
+   "name 'Ritual Belt of Stamina', the database says 'Ritual Belt'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "14164",
+   "name 'Pagan Belt of Shadow Protection', the database says 'Pagan Belt'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "15306",
+   "name 'Feral Bindings of the Monkey', the database says 'Feral Bindings'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "15310",
+   "name 'Feral Gloves of Stamina', the database says 'Feral Gloves'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "15498",
+   "name \"Outrunner's Slippers of Arcane Protection\", the database says \"Outrunner's Slippers\""
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "3184",
+   "name 'Hook Dagger of Power', the database says 'Hook Dagger'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "3192",
+   "name 'Short Bastard Sword of Healing', the database says 'Short Bastard Sword of the Bear'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "4561",
+   "name 'Scalping Tomahawk of Spirit', the database says 'Scalping Tomahawk'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "4562",
+   "name 'Severing Axe of Magic', the database says 'Severing Axe'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "4566",
+   "name 'Sturdy Quarterstaff of the Bear', the database says 'Sturdy Quarterstaff'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "4575",
+   "name 'Medicine Staff of Frost Protection', the database says 'Medicine Staff'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "6543",
+   "name 'Willow Bracers of the Eagle', the database says 'Willow Bracers'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "6586",
+   "name 'Scouting Gloves of the Tiger', the database says 'Scouting Gloves'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "727",
+   "name 'Notched Shortsword of Healing', the database says 'Notched Shortsword'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "9749",
+   "name 'Simple Blouse of the Whale', the database says 'Simple Blouse'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "item",
+   "9785",
+   "name \"Raider's Bracers of the Owl\", the database says \"Raider's Bracers of Stamina\""
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "npc",
+   "1860",
+   "name 'Hukthak', the database says 'Kraknuz'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "npc",
+   "1863",
+   "name '\u0410\u043d\u043d\u0435\u0440\u0438', the database says 'Bronriel'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "npc",
+   "416",
+   "name 'Rultuk', the database says 'Pagmat'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "obj",
+   "13891",
+   "name 'Pabro Mist', the database says 'Serpentbloom'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "obj",
+   "142140",
+   "name 'Gordunni Mauler', the database says 'Purple Lotus'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "obj",
+   "1594",
+   "name 'Bane of Agony', the database says \"Berard's Bookshelf\""
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "obj",
+   "164662",
+   "name 'Rattlecage Skeleton', the database says 'Equipment Boxes'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "obj",
+   "175566",
+   "name 'Gordo', the database says 'Gloom Weed'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "obj",
+   "176753",
+   "name 'Levi Baldur', the database says 'Doom Weed'"
+  ],
+  [
+   "held",
+   "relay-rx3arspcuu2o",
+   "obj",
+   "673933",
+   "name 'Martha Alliestar', the database says 'Blisterweed'"
   ],
   [
    "held",
@@ -807,6 +1003,13 @@
    "item",
    "6585",
    "name 'Scouting Cloak of Stamina', the database says 'Scouting Cloak'"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
+   "npc",
+   "5683",
+   "name 'Corma Villard', the database says 'Comar Villard'"
   ],
   [
    "held",
@@ -6729,6 +6932,307 @@
    "item",
    "22225",
    "name 'Dragonskin Cowl of Shadow Resistance', the database says 'Dragonskin Cowl'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10057",
+   "name 'Duskwoven Tunic of Intellect', the database says 'Duskwoven Tunic'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10095",
+   "name \"Councillor's Boots of Frost Protection\", the database says \"Councillor's Boots\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10105",
+   "name \"Wanderer's Armor of the Wolf\", the database says \"Wanderer's Armor\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10106",
+   "name \"Wanderer's Boots of the Bandit\", the database says \"Wanderer's Boots\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10123",
+   "name 'Ornate Circlet of the Eagle', the database says 'Ornate Circlet'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10135",
+   "name \"High Councillor's Tunic of Arcane Wrath\", the database says \"High Councillor's Tunic\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10138",
+   "name \"High Councillor's Cloak of the Champion\", the database says \"High Councillor's Cloak\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10150",
+   "name 'Mighty Helmet of the Physician', the database says 'Mighty Helmet'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10160",
+   "name 'Mercurial Circlet of Intellect', the database says 'Mercurial Circlet'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10161",
+   "name 'Mercurial Gauntlets of the Wolf', the database says 'Mercurial Gauntlets'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10165",
+   "name 'Templar Gauntlets of Magic', the database says 'Templar Gauntlets'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10197",
+   "name \"Crusader's Belt of the Prophet\", the database says \"Crusader's Belt\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10210",
+   "name 'Elegant Mantle of the Sorcerer', the database says 'Elegant Mantle'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10213",
+   "name 'Elegant Bracers of the Eagle', the database says 'Elegant Bracers'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10233",
+   "name 'Engraved Girdle of the Bandit', the database says 'Engraved Girdle'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10236",
+   "name 'Engraved Leggings of the Owl', the database says 'Engraved Leggings'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10258",
+   "name \"Adventurer's Cape of the Knight\", the database says \"Adventurer's Cape of Intellect\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10263",
+   "name \"Adventurer's Shoulders of Power\", the database says \"Adventurer's Shoulders\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10279",
+   "name 'Emerald Helm of Spirit', the database says 'Emerald Helm'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10380",
+   "name \"Commander's Gauntlets of Shadow Protection\", the database says \"Commander's Gauntlets\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10385",
+   "name 'Hyperion Greaves of the Hierophant', the database says 'Hyperion Greaves'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10387",
+   "name 'Hyperion Girdle of Power', the database says 'Hyperion Girdle'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "11766",
+   "name 'Flameweave Cuffs of Stamina', the database says 'Flameweave Cuffs'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "11934",
+   "name \"Emperor's Seal of the Owl\", the database says \"Emperor's Seal\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "12004",
+   "name 'Obsidian Band of the Tiger', the database says 'Obsidian Band'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "12026",
+   "name 'Quicksilver Pendant of Spirit', the database says 'Quicksilver Pendant'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "12035",
+   "name 'Obsidian Pendant of the Whale', the database says 'Obsidian Pendant'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "12046",
+   "name 'Jungle Necklace of the Falcon', the database says 'Jungle Necklace'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "12960",
+   "name 'Tribal War Feathers of Arcane Resistance', the database says 'Tribal War Feathers'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "13386",
+   "name 'Archivist Cape of Magic', the database says 'Archivist Cape'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "13409",
+   "name 'Tearfall Bracers of Intellect', the database says 'Tearfall Bracers'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "14982",
+   "name 'Exalted Shield of the Falcon', the database says 'Exalted Shield'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "15238",
+   "name \"Warlord's Axe of Agility\", the database says \"Warlord's Axe\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "15264",
+   "name 'Backbreaker of Agility', the database says 'Backbreaker'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "15265",
+   "name 'Painbringer of the Gorilla', the database says 'Painbringer'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "15278",
+   "name 'Solstice Staff of the Elder', the database says 'Solstice Staff'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "15666",
+   "name 'Impenetrable Pauldrons of the Boar', the database says 'Impenetrable Pauldrons'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "15940",
+   "name 'Elegant Scepter of the Physician', the database says 'Elegant Scepter'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "22225",
+   "name 'Dragonskin Cowl of Fire Resistance', the database says 'Dragonskin Cowl'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "6543",
+   "name 'Willow Bracers of Intellect', the database says 'Willow Bracers'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "npc",
+   "417",
+   "name 'Khaafenn', the database says 'Felhunter'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "obj",
+   "181074",
+   "name 'Sergeant Fortey Tide', the database says 'Arena Spoils'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "obj",
+   "181083",
+   "name 'Ayo Twin', the database says \"Sothos and Jarien's Heirlooms\""
   ]
  ],
  "stats": {
@@ -6742,6 +7246,16 @@
    "ok": 292,
    "removed": 0
   },
+  "relay-m8ua7qb3lt18": {
+   "held": 1,
+   "ok": 61,
+   "removed": 0
+  },
+  "relay-rx3arspcuu2o": {
+   "held": 27,
+   "ok": 1065,
+   "removed": 0
+  },
   "u291dfdc68f12x45yfhg": {
    "held": 25,
    "ok": 688,
@@ -6749,12 +7263,12 @@
   },
   "u4f815cc1a4b6xhjt8yf": {
    "held": 42,
-   "ok": 1106,
+   "ok": 1118,
    "removed": 1
   },
   "u526e7d695fadxkzlo9t": {
-   "held": 17,
-   "ok": 787,
+   "held": 18,
+   "ok": 826,
    "removed": 18
   },
   "u673856c8f840xup6euf": {
@@ -6789,7 +7303,12 @@
   },
   "udee98454002dxa6ptna": {
    "held": 26,
-   "ok": 785,
+   "ok": 804,
+   "removed": 0
+  },
+  "ue5e94c147cc3xafgw54": {
+   "held": 43,
+   "ok": 1055,
    "removed": 0
   }
  }

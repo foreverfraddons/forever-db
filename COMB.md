@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-11 23:40 UTC against the published database (data 82e6e6368bc119cf). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-12 00:41 UTC against the published database (data bc80012db66f9711). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 6812 |
-| held (waiting for 2 players) | 907 |
+| kept | 9063 |
+| held (waiting for 2 players) | 979 |
 | removed (junk / fake) | 54 |
-| recordings checked | 17 |
+| recordings checked | 20 |
 
 ## Senders
 
@@ -15,16 +15,19 @@ Checked 2026-12-11 23:40 UTC against the published database (data 82e6e6368bc119
 |---|---|---|---|---|
 | relay-fmh2tcimhii3 | 39 | 38 | 0 |  |
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
+| relay-m8ua7qb3lt18 | 61 | 1 | 0 |  |
+| relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12x45yfhg | 688 | 25 | 0 |  |
-| u4f815cc1a4b6xhjt8yf | 1106 | 42 | 1 |  |
-| u526e7d695fadxkzlo9t | 787 | 17 | 18 |  |
+| u4f815cc1a4b6xhjt8yf | 1118 | 42 | 1 |  |
+| u526e7d695fadxkzlo9t | 826 | 18 | 18 |  |
 | u673856c8f840xup6euf | 626 | 14 | 17 |  |
 | u6dc422ef42baxwfb8tw | 324 | 5 | 5 |  |
 | u6f984c61879dx6f4kza | 678 | 23 | 0 |  |
 | u93a104862ccexlvurli | 150 | 0 | 12 |  |
 | u9d49447a6009x6dbsmk | 684 | 708 | 1 |  |
 | ua33bbe570418xqmtcxw | 653 | 9 | 0 |  |
-| udee98454002dxa6ptna | 785 | 26 | 0 |  |
+| udee98454002dxa6ptna | 804 | 26 | 0 |  |
+| ue5e94c147cc3xafgw54 | 1055 | 43 | 0 |  |
 
 ## Removed (54)
 
@@ -83,7 +86,7 @@ Checked 2026-12-11 23:40 UTC against the published database (data 82e6e6368bc119
 - `u93a104862ccexlvurli` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009x6dbsmk` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (907)
+## Held (979)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -123,6 +126,34 @@ Checked 2026-12-11 23:40 UTC against the published database (data 82e6e6368bc119
 - `relay-fmh2tcimhii3` qst 79096 - title 'Ataeric: Arkane Merkwürdigkeiten', the database says 'Ataeric: On Arcane Curiosities'
 - `relay-fmh2tcimhii3` qst 96010 - title 'Die Fragmente der Pylonen', the database says 'Fragments of the Pylons'
 - `relay-fmh2tcimhii3` qst 96018 - title 'Energie für die Pylonen', the database says 'Powering the Pylons'
+- `relay-m8ua7qb3lt18` obj 566779 - name 'Chrisi', the database says 'Heavy Thorium Vein'
+- `relay-rx3arspcuu2o` item 14122 - name 'Ritual Bands of Intellect', the database says 'Ritual Bands'
+- `relay-rx3arspcuu2o` item 14131 - name 'Ritual Belt of Stamina', the database says 'Ritual Belt'
+- `relay-rx3arspcuu2o` item 14164 - name 'Pagan Belt of Shadow Protection', the database says 'Pagan Belt'
+- `relay-rx3arspcuu2o` item 15306 - name 'Feral Bindings of the Monkey', the database says 'Feral Bindings'
+- `relay-rx3arspcuu2o` item 15310 - name 'Feral Gloves of Stamina', the database says 'Feral Gloves'
+- `relay-rx3arspcuu2o` item 15498 - name "Outrunner's Slippers of Arcane Protection", the database says "Outrunner's Slippers"
+- `relay-rx3arspcuu2o` item 3184 - name 'Hook Dagger of Power', the database says 'Hook Dagger'
+- `relay-rx3arspcuu2o` item 3192 - name 'Short Bastard Sword of Healing', the database says 'Short Bastard Sword of the Bear'
+- `relay-rx3arspcuu2o` item 4561 - name 'Scalping Tomahawk of Spirit', the database says 'Scalping Tomahawk'
+- `relay-rx3arspcuu2o` item 4562 - name 'Severing Axe of Magic', the database says 'Severing Axe'
+- `relay-rx3arspcuu2o` item 4566 - name 'Sturdy Quarterstaff of the Bear', the database says 'Sturdy Quarterstaff'
+- `relay-rx3arspcuu2o` item 4575 - name 'Medicine Staff of Frost Protection', the database says 'Medicine Staff'
+- `relay-rx3arspcuu2o` item 6543 - name 'Willow Bracers of the Eagle', the database says 'Willow Bracers'
+- `relay-rx3arspcuu2o` item 6586 - name 'Scouting Gloves of the Tiger', the database says 'Scouting Gloves'
+- `relay-rx3arspcuu2o` item 727 - name 'Notched Shortsword of Healing', the database says 'Notched Shortsword'
+- `relay-rx3arspcuu2o` item 9749 - name 'Simple Blouse of the Whale', the database says 'Simple Blouse'
+- `relay-rx3arspcuu2o` item 9785 - name "Raider's Bracers of the Owl", the database says "Raider's Bracers of Stamina"
+- `relay-rx3arspcuu2o` npc 1860 - name 'Hukthak', the database says 'Kraknuz'
+- `relay-rx3arspcuu2o` npc 1863 - name 'Аннери', the database says 'Bronriel'
+- `relay-rx3arspcuu2o` npc 416 - name 'Rultuk', the database says 'Pagmat'
+- `relay-rx3arspcuu2o` obj 13891 - name 'Pabro Mist', the database says 'Serpentbloom'
+- `relay-rx3arspcuu2o` obj 142140 - name 'Gordunni Mauler', the database says 'Purple Lotus'
+- `relay-rx3arspcuu2o` obj 1594 - name 'Bane of Agony', the database says "Berard's Bookshelf"
+- `relay-rx3arspcuu2o` obj 164662 - name 'Rattlecage Skeleton', the database says 'Equipment Boxes'
+- `relay-rx3arspcuu2o` obj 175566 - name 'Gordo', the database says 'Gloom Weed'
+- `relay-rx3arspcuu2o` obj 176753 - name 'Levi Baldur', the database says 'Doom Weed'
+- `relay-rx3arspcuu2o` obj 673933 - name 'Martha Alliestar', the database says 'Blisterweed'
 - `u291dfdc68f12x45yfhg` item 10099 - name "Councillor's Gloves of the Eagle", the database says "Councillor's Gloves"
 - `u291dfdc68f12x45yfhg` item 10124 - name 'Ornate Legguards of the Bandit', the database says 'Ornate Legguards'
 - `u291dfdc68f12x45yfhg` item 10135 - name "High Councillor's Tunic of the Eagle", the database says "High Councillor's Tunic"
@@ -199,6 +230,7 @@ Checked 2026-12-11 23:40 UTC against the published database (data 82e6e6368bc119
 - `u526e7d695fadxkzlo9t` item 6552 - name "Bard's Tunic of Agility", the database says "Bard's Tunic"
 - `u526e7d695fadxkzlo9t` item 6564 - name 'Shimmering Cloak of the Owl', the database says 'Shimmering Cloak'
 - `u526e7d695fadxkzlo9t` item 6585 - name 'Scouting Cloak of Stamina', the database says 'Scouting Cloak'
+- `u526e7d695fadxkzlo9t` npc 5683 - name 'Corma Villard', the database says 'Comar Villard'
 - `u526e7d695fadxkzlo9t` obj 106319 - name 'Belgrave', the database says 'Battered Chest'
 - `u526e7d695fadxkzlo9t` obj 2849 - name 'Aurora Lightblessed', the database says 'Battered Chest'
 - `u526e7d695fadxkzlo9t` qst 167 - title 'Oh Brother...', the database says 'Oh Brother. . .'
@@ -356,33 +388,4 @@ Checked 2026-12-11 23:40 UTC against the published database (data 82e6e6368bc119
 - `u9d49447a6009x6dbsmk` item 2426 - name 'Brigantinenstiefel', the database says 'Brigandine Boots'
 - `u9d49447a6009x6dbsmk` item 2427 - name 'Brigantinenarmschienen', the database says 'Brigandine Bracers'
 - `u9d49447a6009x6dbsmk` item 2428 - name 'Brigantinenhandschuhe', the database says 'Brigandine Gloves'
-- `u9d49447a6009x6dbsmk` item 2445 - name 'Großer Metallschild', the database says 'Large Metal Shield'
-- `u9d49447a6009x6dbsmk` item 2448 - name 'Schwere Pavese', the database says 'Heavy Pavise'
-- `u9d49447a6009x6dbsmk` item 2451 - name 'Wappenlangschild', the database says 'Crested Heater Shield'
-- `u9d49447a6009x6dbsmk` item 248683 - name 'Abgefangene Kiste: Erz des Lehrlings', the database says 'Waylaid Crate: Apprentice Ore'
-- `u9d49447a6009x6dbsmk` item 248691 - name 'Abgefangene Kiste: Blühende Kräuter des Experten', the database says 'Waylaid Crate: Flowering Expert Herbs'
-- `u9d49447a6009x6dbsmk` item 248692 - name 'Abgefangene Kiste: Erz des Experten', the database says 'Waylaid Crate: Expert Ore'
-- `u9d49447a6009x6dbsmk` item 248694 - name 'Abgefangene Kiste: Kuriositäten des Experten', the database says 'Waylaid Crate: Expert Curiosities'
-- `u9d49447a6009x6dbsmk` item 248698 - name 'Abgefangene Kiste: Textilien des Fachmanns', the database says 'Waylaid Crate: Artisan Textiles'
-- `u9d49447a6009x6dbsmk` item 249425 - name 'Bauxit', the database says 'Bauxite'
-- `u9d49447a6009x6dbsmk` item 2509 - name 'Verschnörkelte Donnerbüchse', the database says 'Ornate Blunderbuss'
-- `u9d49447a6009x6dbsmk` item 2511 - name 'Jägerschießeisen', the database says "Hunter's Boomstick"
-- `u9d49447a6009x6dbsmk` item 251460 - name 'Pläne: Mithrilkriegshammer', the database says 'Plans: Mithril Warhammer'
-- `u9d49447a6009x6dbsmk` item 2516 - name 'Leichtes Geschoss', the database says 'Light Shot'
-- `u9d49447a6009x6dbsmk` item 2519 - name 'Schweres Geschoss', the database says 'Heavy Shot'
-- `u9d49447a6009x6dbsmk` item 2520 - name 'Breitschwert', the database says 'Broadsword'
-- `u9d49447a6009x6dbsmk` item 2521 - name 'Flamberg', the database says 'Flamberge'
-- `u9d49447a6009x6dbsmk` item 2522 - name 'Sichelaxt', the database says 'Crescent Axe'
-- `u9d49447a6009x6dbsmk` item 2524 - name 'Schlagstock', the database says 'Truncheon'
-- `u9d49447a6009x6dbsmk` item 2525 - name 'Kriegshammer', the database says 'War Hammer'
-- `u9d49447a6009x6dbsmk` item 2526 - name 'Parierdolch', the database says 'Main Gauche'
-- `u9d49447a6009x6dbsmk` item 2527 - name 'Kampfstab', the database says 'Battle Staff'
-- `u9d49447a6009x6dbsmk` item 252843 - name 'Muster: Lederschuhe des Streuners', the database says "Pattern: Prowler's Leather Shoes"
-- `u9d49447a6009x6dbsmk` item 253665 - name 'Muster: Leinenreagenzientasche', the database says 'Pattern: Linen Reagent Bag'
-- `u9d49447a6009x6dbsmk` item 253668 - name 'Muster: Wollreagenzientasche', the database says 'Pattern: Woolen Reagent Bag'
-- `u9d49447a6009x6dbsmk` item 2589 - name 'Leinenstoff', the database says 'Linen Cloth'
-- `u9d49447a6009x6dbsmk` item 2592 - name 'Wollstoff', the database says 'Wool Cloth'
-- `u9d49447a6009x6dbsmk` item 2604 - name 'Roter Farbstoff', the database says 'Red Dye'
-- `u9d49447a6009x6dbsmk` item 2605 - name 'Grüner Farbstoff', the database says 'Green Dye'
-- `u9d49447a6009x6dbsmk` item 262890 - name 'Versiegelte Verfügung des Fachmanns', the database says "Sealed Artisan's Writ"
-- ... and 607 more (comb.json has them all)
+- ... and 679 more (comb.json has them all)
