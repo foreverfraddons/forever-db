@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 20,
- "combed": 20,
+ "checked": 22,
+ "combed": 21,
  "log": [
   [
    "held",
@@ -770,6 +770,20 @@
    "held",
    "u4f815cc1a4b6xhjt8yf",
    "item",
+   "10274",
+   "name 'Masterwork Pauldrons of Spirit', the database says 'Masterwork Pauldrons'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
+   "10367",
+   "name 'Hyperion Shield of the Whale', the database says 'Hyperion Shield'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6xhjt8yf",
+   "item",
    "10380",
    "name \"Commander's Gauntlets of the Owl\", the database says \"Commander's Gauntlets\""
   ],
@@ -1211,6 +1225,27 @@
    "held",
    "u673856c8f840xup6euf",
    "item",
+   "2320",
+   "name 'Coarse Thread', the database says 'Grober Faden'"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "item",
+   "4291",
+   "name 'Silken Thread', the database says 'Seidenfaden'"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "item",
+   "4341",
+   "name 'Yellow Dye', the database says 'Gelber Farbstoff'"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "item",
    "7355",
    "name \"Elder's Bracers of the Prophet\", the database says \"Elder's Bracers\""
   ],
@@ -1267,8 +1302,15 @@
    "removed",
    "u673856c8f840xup6euf",
    "resp",
+   "c11738",
+   "impossible respawn {'lo': 40, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u673856c8f840xup6euf",
+   "resp",
    "c11740",
-   "impossible respawn {'lo': 37, 'n': 0, 's': 0}"
+   "53 s from 1 timing(s) (needs 3, or 2 players)"
   ],
   [
    "removed",
@@ -7233,6 +7275,55 @@
    "obj",
    "181083",
    "name 'Ayo Twin', the database says \"Sothos and Jarien's Heirlooms\""
+  ],
+  [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "14114",
+   "name 'Aboriginal Footwraps of Stamina', the database says 'Aboriginal Footwraps'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "15485",
+   "name 'War Torn Pants of the Eagle', the database says 'War Torn Pants'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "15487",
+   "name 'War Torn Tunic of Agility', the database says 'War Torn Tunic'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "15489",
+   "name 'Bloodspattered Sabatons of Agility', the database says 'Bloodspattered Sabatons'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "4569",
+   "name 'Staunch Hammer of Magic', the database says 'Staunch Hammer'"
+  ],
+  [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
   ]
  ],
  "stats": {
@@ -7262,8 +7353,8 @@
    "removed": 0
   },
   "u4f815cc1a4b6xhjt8yf": {
-   "held": 42,
-   "ok": 1118,
+   "held": 44,
+   "ok": 1135,
    "removed": 1
   },
   "u526e7d695fadxkzlo9t": {
@@ -7272,8 +7363,8 @@
    "removed": 18
   },
   "u673856c8f840xup6euf": {
-   "held": 14,
-   "ok": 626,
+   "held": 18,
+   "ok": 694,
    "removed": 17
   },
   "u6dc422ef42baxwfb8tw": {
@@ -7283,12 +7374,12 @@
   },
   "u6f984c61879dx6f4kza": {
    "held": 23,
-   "ok": 678,
+   "ok": 742,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
    "held": 0,
-   "ok": 150,
+   "ok": 151,
    "removed": 12
   },
   "u9d49447a6009x6dbsmk": {
@@ -7307,9 +7398,9 @@
    "removed": 0
   },
   "ue5e94c147cc3xafgw54": {
-   "held": 43,
-   "ok": 1055,
-   "removed": 0
+   "held": 48,
+   "ok": 1136,
+   "removed": 2
   }
  }
 }
