@@ -9,9 +9,9 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | clientloc | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | spells | 189 (3 only here) | 0 (0 only here) | 19403 (0 only here) | 0 (0 only here) |
 | client | 0 (0 only here) | 0 (0 only here) | 32011 (5036 only here) | 0 (0 only here) |
-| questie | 15579 (5082 only here) | 7500 (756 only here) | 24227 (246 only here) | 6112 (164 only here) |
-| att | 1766 (16 only here) | 256 (2 only here) | 14884 (3 only here) | 5213 (120 only here) |
-| vmangos | 10381 (0 only here) | 9368 (507 only here) | 17707 (0 only here) | 4433 (0 only here) |
+| questie | 15587 (5084 only here) | 7564 (757 only here) | 24235 (246 only here) | 6113 (164 only here) |
+| att | 1766 (16 only here) | 256 (2 only here) | 14886 (3 only here) | 5213 (119 only here) |
+| vmangos | 10381 (0 only here) | 9368 (503 only here) | 17707 (0 only here) | 4433 (0 only here) |
 | cmangos | 10384 (0 only here) | 10743 (650 only here) | 17718 (0 only here) | 4245 (0 only here) |
 | pfquest | 10385 (4 only here) | 8985 (19 only here) | 17712 (0 only here) | 4433 (0 only here) |
 | legacy | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
@@ -19,14 +19,15 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | terrain | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | inflight | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 
-Merged: npc 15864, obj 12131, item 32280, quest 6413, qg 5719, qe 6083, vend 3943, rew 3215, drop 11316, odrop 3766, idrop 2750, qx 6112, nfac 7661, dng 237, ind 257, spwz 15114, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3409, mtree 2895, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 43, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 488, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3862, toy 22, spell 32532, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17607, golock 830, smake 3371, lockpick 49, tcost 313, iflight 2, slagone 1127, sbuild 1, sobj 435, isparse 19403, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19403, qclient 6627, start 832, world 3136, spw 15879, spz 16559, qtext 6064
+Merged: npc 15866, obj 12132, item 32280, quest 6413, qg 5719, qe 6084, vend 3943, rew 3215, drop 11317, odrop 3766, idrop 2750, qx 6113, nfac 7665, dng 237, ind 260, spwz 15114, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3409, mtree 2895, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 43, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 488, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3862, toy 22, spell 32532, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17607, golock 830, smake 3371, lockpick 49, tcost 313, iflight 2, slagone 1127, sbuild 1, sobj 435, isparse 19403, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19403, qclient 6627, start 832, world 3136, spw 15879, spz 16555, qtext 6065
 
-Forever-only entries (only the Forever source has them): npc 5101, obj 758, item 5285, quest 284
+Forever-only entries (only the Forever source has them): npc 5103, obj 759, item 5285, quest 283
 
 ## Disagreements
 
 | Field | Entries where sources disagree |
 |---|---|
+| item.name | 1768 |
 | item.subclass | 1742 |
 | item.classes | 1247 |
 | item.reqLevel | 869 |
@@ -38,13 +39,12 @@ Forever-only entries (only the Forever source has them): npc 5101, obj 758, item
 | item.races | 297 |
 | quest.minLevel | 290 |
 | item.quality | 289 |
-| item.name | 178 |
+| npc.name | 134 |
 | quest.level | 125 |
 | item.slot | 64 |
 | item.skill | 44 |
-| obj.name | 41 |
-| npc.name | 40 |
-| quest.title | 36 |
+| obj.name | 42 |
+| quest.title | 41 |
 | npc.rank | 18 |
 | npc.sub | 11 |
 | start | 1 |
@@ -52,6 +52,16 @@ Forever-only entries (only the Forever source has them): npc 5101, obj 758, item
 Drop rates compared across 2+ sources: 231978, differing more than 3x: 6776
 
 ## Examples
+
+**item.name**
+- 727: {"client": "Notched Shortsword", "questie": "Notched Shortsword of the Falcon", "vmangos": "Notched Shortsword", "cmangos": "Notched Shortsword", "pfquest": "Notched Shortsword"} -> chose 'Notched Shortsword'
+- 789: {"client": "Stout Battlehammer", "questie": "Stout Battlehammer of Nature Protection", "vmangos": "Stout Battlehammer", "cmangos": "Stout Battlehammer", "pfquest": "Stout Battlehammer"} -> chose 'Stout Battlehammer'
+- 790: {"client": "Forester's Axe", "questie": "Forester's Axe of the Whale", "vmangos": "Forester's Axe", "cmangos": "Forester's Axe", "pfquest": "Forester's Axe"} -> chose "Forester's Axe"
+- 862: {"questie": "Runed Ring of Intellect", "vmangos": "Runed Ring", "cmangos": "Runed Ring", "pfquest": "Runed Ring"} -> chose 'Runed Ring of Intellect'
+- 863: {"client": "Gloom Reaper", "questie": "Gloom Reaper of the Defender", "vmangos": "Gloom Reaper", "cmangos": "Gloom Reaper", "pfquest": "Gloom Reaper"} -> chose 'Gloom Reaper'
+- 865: {"client": "Leaden Mace", "questie": "Leaden Mace of the Falcon", "vmangos": "Leaden Mace", "cmangos": "Leaden Mace", "pfquest": "Leaden Mace"} -> chose 'Leaden Mace'
+- 866: {"client": "Monk's Staff", "questie": "Monk's Staff of Spirit", "vmangos": "Monk's Staff", "cmangos": "Monk's Staff", "pfquest": "Monk's Staff"} -> chose "Monk's Staff"
+- 1207: {"client": "Murphstar", "questie": "Murphstar of Agility", "vmangos": "Murphstar", "cmangos": "Murphstar", "pfquest": "Murphstar"} -> chose 'Murphstar'
 
 **item.subclass**
 - 40: {"spells": 1, "client": 1, "vmangos": 0, "cmangos": 0} -> chose 1
@@ -163,15 +173,15 @@ Drop rates compared across 2+ sources: 231978, differing more than 3x: 6776
 - 1604: {"client": 3, "vmangos": 2, "cmangos": 2} -> chose 3
 - 1913: {"spells": 2, "client": 2, "vmangos": 1, "cmangos": 1} -> chose 2
 
-**item.name**
-- 1262: {"spells": "Keg of Thunderbrew", "questie": "Keg of Thunderbrew", "vmangos": "Keg of Thunderbrew Lager", "cmangos": "Keg of Thunderbrew Lager", "pfquest": "Keg of Thunderbrew Lager"} -> chose 'Keg of Thunderbrew'
-- 2315: {"spells": "Gray Leather Boots", "client": "Gray Leather Boots", "questie": "Dark Leather Boots", "vmangos": "Dark Leather Boots", "cmangos": "Dark Leather Boots", "pfquest": "Dark Leather Boots"} -> chose 'Gray Leather Boots'
-- 2454: {"spells": "Elixir of Minor Strength", "questie": "Elixir of Lion's Strength", "vmangos": "Elixir of Lion's Strength", "cmangos": "Elixir of Lion's Strength", "pfquest": "Elixir of Lion's Strength"} -> chose 'Elixir of Minor Strength'
-- 2550: {"spells": "Monster - Bow, Short", "client": "Monster - Bow, Short", "questie": "Monster - Bow, Brown", "vmangos": "Monster - Bow, Short", "cmangos": "Monster - Bow, Brown", "pfquest": "Monster - Bow, Short"} -> chose 'Monster - Bow, Short'
-- 2593: {"spells": "Flask of Stormwind Tawny", "questie": "Flask of Port", "vmangos": "Flask of Port", "cmangos": "Flask of Port", "pfquest": "Flask of Port"} -> chose 'Flask of Stormwind Tawny'
-- 2594: {"spells": "Flagon of Dwarven Honeymead", "questie": "Flagon of Mead", "vmangos": "Flagon of Mead", "cmangos": "Flagon of Mead", "pfquest": "Flagon of Mead"} -> chose 'Flagon of Dwarven Honeymead'
-- 2595: {"spells": "Jug of Badlands Bourbon", "questie": "Jug of Bourbon", "vmangos": "Jug of Bourbon", "cmangos": "Jug of Bourbon", "pfquest": "Jug of Bourbon"} -> chose 'Jug of Badlands Bourbon'
-- 2695: {"spells": "Monster - Mace, Spiked Club", "client": "Monster - Mace, Spiked Club", "questie": "Monster - Mace, Board with Nail Club", "vmangos": "Monster - Mace, Spiked Club", "cmangos": "Monster - Mace, Board with Nail Club", "pfquest": "Monster - Mace, Spiked Club"} -> chose 'Monster - Mace, Spiked Club'
+**npc.name**
+- 72: {"questie": "Antaris the Trader", "vmangos": "[UNUSED] Antaris the Trader", "cmangos": "[UNUSED] Antaris the Trader", "pfquest": "[UNUSED] Antaris the Trader"} -> chose 'Antaris the Trader'
+- 75: {"questie": "Vasha Iceveil", "vmangos": "[UNUSED] Vashaum Nightwither", "cmangos": "[UNUSED] Vashaum Nightwither", "pfquest": "[UNUSED] Vashaum Nightwither"} -> chose 'Vasha Iceveil'
+- 150: {"questie": "Brother Milius", "vmangos": "[UNUSED] Brother Milius", "cmangos": "[UNUSED] Brother Milius", "pfquest": "[UNUSED] Brother Milius"} -> chose 'Brother Milius'
+- 207: {"questie": "Narasim Aluswynd", "vmangos": "[UNUSED] Riverpaw Hideflayer", "cmangos": "[UNUSED] Riverpaw Hideflayer", "pfquest": "[UNUSED] Riverpaw Hideflayer"} -> chose 'Narasim Aluswynd'
+- 219: {"questie": "Groundskeeper Lomar", "vmangos": "[UNUSED] Logan Mar", "cmangos": "[UNUSED] Logan Mar", "pfquest": "[UNUSED] Logan Mar"} -> chose 'Groundskeeper Lomar'
+- 416: {"questie": "Unknown", "vmangos": "Imp", "cmangos": "Imp", "pfquest": "Imp"} -> chose 'Unknown'
+- 417: {"questie": "Unknown", "vmangos": "Felhunter", "cmangos": "Felhunter", "pfquest": "Felhunter"} -> chose 'Unknown'
+- 1233: {"vmangos": "Shaethis Darkoak", "cmangos": "[UNUSED] Shaethis Darkoak", "pfquest": "Shaethis Darkoak"} -> chose 'Shaethis Darkoak'
 
 **quest.level**
 - 172: {"questie": 60, "vmangos": 60, "cmangos": 60, "pfquest": 29} -> chose 60
@@ -213,25 +223,15 @@ Drop rates compared across 2+ sources: 231978, differing more than 3x: 6776
 - 48404: {"questie": "Campfire", "vmangos": "Dwarven Campfire", "cmangos": "Campfire", "pfquest": "Campfire"} -> chose 'Campfire'
 - 152093: {"questie": "Talon Den", "vmangos": "Kadrak Flag Spell Focus (DND)", "cmangos": "Talon Den", "pfquest": "Talon Den"} -> chose 'Talon Den'
 
-**npc.name**
-- 219: {"questie": "Groundskeeper Lomar", "vmangos": "[UNUSED] Logan Mar", "cmangos": "[UNUSED] Logan Mar", "pfquest": "[UNUSED] Logan Mar"} -> chose 'Groundskeeper Lomar'
-- 1233: {"vmangos": "Shaethis Darkoak", "cmangos": "[UNUSED] Shaethis Darkoak", "pfquest": "Shaethis Darkoak"} -> chose 'Shaethis Darkoak'
-- 2614: {"questie": "Argent Medic", "vmangos": "[UNUSED] Stromgarde Horseman", "cmangos": "[UNUSED] Stromgarde Horseman", "pfquest": "[UNUSED] Stromgarde Horseman"} -> chose 'Argent Medic'
-- 2756: {"questie": "Grund Drokda", "vmangos": "UNUSED Grund Drokda", "cmangos": "UNUSED Grund Drokda", "pfquest": "UNUSED Grund Drokda"} -> chose 'Grund Drokda'
-- 7383: {"spells": "Black Tabby", "questie": "Black Tabby", "vmangos": "Black Tabby", "cmangos": "Black Tabby", "pfquest": "Maine Coon"} -> chose 'Black Tabby'
-- 7559: {"spells": "Arctic Hare", "questie": "Spotted Rabbit", "vmangos": "Spotted Rabbit", "cmangos": "Spotted Rabbit", "pfquest": "Spotted Rabbit"} -> chose 'Arctic Hare'
-- 10776: {"questie": "Pip Quickwit", "vmangos": "Finkle Einhorn", "cmangos": "Finkle Einhorn", "pfquest": "Finkle Einhorn"} -> chose 'Pip Quickwit'
-- 11058: {"questie": "Ezra Grimm", "vmangos": "Fras Siabi", "cmangos": "Fras Siabi", "pfquest": "Fras Siabi"} -> chose 'Ezra Grimm'
-
 **quest.title**
 - 117: {"questie": "Thunderbrew", "vmangos": "Thunderbrew", "cmangos": "Thunderbrew Lager", "pfquest": "Thunderbrew"} -> chose 'Thunderbrew'
+- 167: {"questie": "Oh Brother...", "vmangos": "Oh Brother. . .", "cmangos": "Oh Brother. . .", "pfquest": "Oh Brother. . ."} -> chose 'Oh Brother...'
 - 172: {"questie": "Children's Week", "vmangos": "Children's Week", "cmangos": "Children's Week", "pfquest": "Ambushed In The Forest"} -> chose "Children's Week"
 - 490: {"questie": "Bounty: Gnarlpine Furbolg", "vmangos": "<UNUSED>", "pfquest": "<UNUSED>"} -> chose 'Bounty: Gnarlpine Furbolg'
 - 636: {"questie": "Legends of the Earth", "vmangos": "Legends of the Earth <NYI>", "cmangos": "Legends of the Earth", "pfquest": "Legends of the Earth <NYI>"} -> chose 'Legends of the Earth'
 - 684: {"questie": "WANTED: Marez Cowl", "vmangos": "Wanted!  Marez Cowl", "cmangos": "Wanted!  Marez Cowl", "pfquest": "Wanted!  Marez Cowl"} -> chose 'WANTED: Marez Cowl'
 - 685: {"questie": "WANTED: Otto and Falconcrest", "vmangos": "Wanted!  Otto and Falconcrest", "cmangos": "Wanted!  Otto and Falconcrest", "pfquest": "Wanted!  Otto and Falconcrest"} -> chose 'WANTED: Otto and Falconcrest'
-- 1658: {"questie": "Crashing the Wickerman Festival", "vmangos": "Crashing the Wickerman Festival", "cmangos": "Crashing the Wickerman Festival (PvP)", "pfquest": "Crashing the Wickerman Festival"} -> chose 'Crashing the Wickerman Festival'
-- 4002: {"questie": "The Eastern Kingdom", "vmangos": "The Eastern Kingdoms", "cmangos": "The Eastern Kingdom", "pfquest": "The Eastern Kingdoms"} -> chose 'The Eastern Kingdom'
+- 1425: {"questie": "Deliver the First Shipment", "vmangos": "Deliver the Shipment", "cmangos": "Deliver the Shipment", "pfquest": "Deliver the Shipment"} -> chose 'Deliver the First Shipment'
 
 **npc.rank**
 - 219: {"questie": 1, "vmangos": 0, "cmangos": 0} -> chose 1

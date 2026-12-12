@@ -7,6 +7,8 @@ if not L or ForeverDBLocaleAll then W = setmetatable({}, { __index = function() 
 D.loc = D.loc or {}
 if W["deDE"] then D.loc["deDE"] = D.loc["deDE"] or {}; D.loc["deDE"]["qtext"] = D.loc["deDE"]["qtext"] or {} end
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["qtext"]
+t[421]={d="Lady Sylvanas hat Varimathras damit beauftragt, die Gebiete der Menschen und Zwerge im Süden zu erobern.$b$bAber dieser Idiot Arugal - ein Scharlatan aus Dalaran und heutzutage eine verfluchte Kreatur der Burg Shadowfang - hat auf verantwortungslose Weise mit seiner Magie den strategischen Stützpunkt des Silberwaldes verheert.$b$bIch brauche einen geschickten Kämpfer, der dabei hilft, die Suppe auszulöffeln, die Arugal uns eingebrockt hat. Beweist Euch mir, indem Ihr 5 Moonrage-Weißskalps tötet. Man findet die elenden Bestien oft nur ein kleines Stück abseits der Straße, am Fuße des Hügels dort unten.",o="Dalar Dawnweaver auf dem Grabmal will, dass Ihr 5 Moonrage-Weißskalps tötet."}
+t[422]={d="Wie Arugal in die Kirin Tor aufgenommen wurde, ist mir schleierhaft. Seine Zauberkunst schien so billig wie schlecht nachgemachter Schmuck.$b$bAm wichtigsten ist es erst einmal, herauszufinden, welche Art von Magie Arugal genau verwendet hat, damit ich sie gegen ihn verwenden und den Silberwald für die Dunkle Fürstin einnehmen kann.$b$bArugal hielt sich zuerst auf der Weizenfarm etwas nördlich der Brücke auf. Einer der Todespirscher berichtete, dass er einige Zauberbücher gesehen hätte, sie aber nicht beschaffen konnte. Beschafft mir den Zauber namens 'Arznei des Arugal' aus diesen Büchern.",o="Beschafft Dalar Dawnweaver auf dem Grabmal die Arznei des Arugal."}
 t[4223]={d="<Magistrat Solomon seufzt.>$B$BIhr müsst in die brennende Steppe zurückkehren, $N. Als Deputy von Stormwind erwartet man von Euch, dass Ihr Euch bei Marshal Maxwell meldet. Viel Glück.",o="Sprecht mit Marshal Maxwell in der brennenden Steppe."}
 t[4224]={d="Was? Ihr dachtet, Ihr wärt der Erste? Wie viele Soldaten müssen wir noch verlieren, bevor Stormwind handelt?$B$BWir hatten riesige Mengen an Informationen über die Blackrockbedrohung zusammengetragen, doch dann verloren wir unseren befehlshabenden Offizier, Marshal Windsor. Zusammen mit Marshal Windsor gingen auch all unsere wertvollen Informationen verloren.$B$BWas wir brauchen, ist diese Dokumentation. Sprecht mit dem struppigen John, $N. Er war mit Windsor zusammen, als sie von einem Stoßtrupp der Blackrock überfallen wurden. Er wurde zuletzt in einer Höhle im Norden gesehen.",o="Sprecht mit dem struppigen John, um etwas über Marshal Windsors Schicksal zu erfahren, und kehrt dann zu Marshal Maxwell zurück, wenn Ihr diese Aufgabe erledigt habt. Ihr erinnert Euch daran, dass Marshal Maxwell Euch geraten hat, ihn in einer Höhle im Norden zu suchen."}
 t[423]={d="Bei der Untersuchung von Arugals Arbeit haben sich meine schlimmsten Befürchtungen bestätigt. Der alte Taugenichts war nicht einmal qualifiziert genug, um die Nachttöpfe in Dalaran zu leeren, davon, die Kirin Tor in ihrer schwersten Stunde zu repräsentieren, ganz zu schweigen. Narren!$b$bArugal benutzte verzauberte Gegenstände, um seine schwache Magie zu verstärken. Ich muss diese Gegenstände selbst untersuchen. Zieht los und erschlagt so lange Moonrage-Nimmersatts und Moonrage-Dunkelseelen, bis Ihr genug ihrer verzauberten Fesseln für meine Nachforschungen gesammelt habt. Man hat diese üblen Kreaturen im Norden und Osten gesehen.",o="Bringt Dalar Dawnweaver am Grabmal 6 Nimmersattfesseln und 3 Dunkelseelenfesseln."}
@@ -650,10 +652,10 @@ t[5931]={d="Es ist an der Zeit für uns, getrennte Wege zu gehen, denn die Anwen
 t[5932]={d="Es ist an der Zeit für uns, getrennte Wege zu gehen, denn die Anwendung Eurer Lektionen bringt Euch zurück zu demjenigen, der Euch zu mir geschickt hat. Auch wenn die Tauren auf den Wegen des Cenarius als jung angesehen werden, wandelt Turak Runetotem doch mit großem Gleichgewicht in Gegenwart der Natur. Achtet auf seine Anweisungen und Ihr werdet bald die ersten Lektionen Eurer Rolle als Beschützer des Gleichgewichts beenden.$B$BGeht jetzt. Wir sehen uns wieder.",o="Kehrt nach Thunder Bluff zurück und sprecht mit Turak Runetotem auf der Anhöhe der Ältesten."}
 t[594]={d="In der Notiz steht Folgendes in recht guter Handschrift:$B$BAn alle, die mir helfen können:$B$BBitte, ich benötige dringend Hilfe. Ein großer Blaumähnengorilla hält mich auf einer Insel in den südlichen Meeren gefangen.$B$BDie Sternbilder am Nachthimmel sind mir nicht vertraut und von Dschungelbäumen verdeckt, aber an klaren Tagen kann ich die wilden Ufer im Nordwesten erkennen und im Südwesten etwas, das große Segelschiffe sein könnten.$B$BIch flehe Euch an, mein möglicher Retter, bitte helft mir.",o="Findet den Schreiber dieser Flaschenpost."}
 t[5941]={d="Ihr habt viele Relikte der Schlacht von Darrowshire gesammelt. Jedes Mal, wenn Ihr mit weiteren zurückgekehrt seid, sehnte sich mein Herz nach meinem Dorf... sehnte es sich danach, es vor seinem Schicksal zu bewahren.$B$BIch weiß, dass das nicht sein kann, aber Chromie, diese seltsame Gnomin in Andorhal, behauptet, es wäre möglich. Sie sagt, dass Ihr Darrowshire retten könnt!$B$BSie hat mich gebeten, die Relikte zu sammeln und sie von Euch zu ihr bringen zu lassen. Sie sagte, dass sie Euch im zerstörten Gasthaus von Andorhal erwartet.",o="Bringt das Reliktbündel zu Chromie nach Andorhal."}
-t[5942]={d="Papa sagte, ich solle Euch diesen Schlüssel geben. Er sagte, er öffnet eine Truhe draußen hinter dem Haus.$B$BEr wollte außerdem, dass ich Euch danke. Habt Ihr ihm einen Gefallen getan? Habt Ihr ihm gesagt, dass Ihr meine Puppe gefunden habt?$B$BNun, hier ist jedenfalls der Schlüssel. Und habt Dank, $n. Danke! Ihr seid $gein sehr netter Mann:eine sehr nette Dame;!",o="Bringt Josephs Schlüssel zu Josephs Truhe."}
-t[5943]={d="Ihr seht fähig aus, $R. Vielleicht wollt Ihr Euch etwas Geld verdienen? Cork und ich haben mit dieser Karawane angefangen, um einen Haufen Geld zu scheffeln. Doch wir hatten keine Ahnung von den Gefahren, die das schnelle Geld mit sich bringen würde!$B$BDa vor uns liegt Mannorocs Koven ... normalerweise ignorieren die Dämonen uns, aber dieses Mal verängstigt irgendetwas die Kodos. Ich werde Euch dafür bezahlen, wenn Ihr die Karawane auf dem Weg an Mannorocs Koven vorbei beschützt. Sobald wir sicher daran vorbei sind, könnt Ihr Euch Eure Belohnung bei unserem Geschäftspartner Smeed in Scrabblescrews' Lager abholen.",o="Geleitet Gizeltons Karawane durch Mannorocs Koven. Sprecht in Scrabblescrews Lager mit Smeed, um Eure Belohnung zu erhalten."}
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["qtext"]
+t[5942]={d="Papa sagte, ich solle Euch diesen Schlüssel geben. Er sagte, er öffnet eine Truhe draußen hinter dem Haus.$B$BEr wollte außerdem, dass ich Euch danke. Habt Ihr ihm einen Gefallen getan? Habt Ihr ihm gesagt, dass Ihr meine Puppe gefunden habt?$B$BNun, hier ist jedenfalls der Schlüssel. Und habt Dank, $n. Danke! Ihr seid $gein sehr netter Mann:eine sehr nette Dame;!",o="Bringt Josephs Schlüssel zu Josephs Truhe."}
+t[5943]={d="Ihr seht fähig aus, $R. Vielleicht wollt Ihr Euch etwas Geld verdienen? Cork und ich haben mit dieser Karawane angefangen, um einen Haufen Geld zu scheffeln. Doch wir hatten keine Ahnung von den Gefahren, die das schnelle Geld mit sich bringen würde!$B$BDa vor uns liegt Mannorocs Koven ... normalerweise ignorieren die Dämonen uns, aber dieses Mal verängstigt irgendetwas die Kodos. Ich werde Euch dafür bezahlen, wenn Ihr die Karawane auf dem Weg an Mannorocs Koven vorbei beschützt. Sobald wir sicher daran vorbei sind, könnt Ihr Euch Eure Belohnung bei unserem Geschäftspartner Smeed in Scrabblescrews' Lager abholen.",o="Geleitet Gizeltons Karawane durch Mannorocs Koven. Sprecht in Scrabblescrews Lager mit Smeed, um Eure Belohnung zu erhalten."}
 t[5944]={d="Über so lange Zeit war ich eine Marionette des obersten Kreuzzüglers. Welchen Grund gab es, gegen das anzukämpfen, was aus dem scharlachroten Kreuzzug geworden ist? Es ist Jahrzehnte her, doch die Erinnerungen an meinen Vater - diese kostbaren Erinnerungen - waren es, die mich am Leben erhielten.$B$BIch habe Träume, $gFremder:Fremde;. In diesen Träumen ist mein Vater bei mir. Er steht stolz an meiner Seite, während ich in den Orden aufgenommen werde. Wir bekämpfen Legionen der Geißel, Seite an Seite. Wir bringen der Allianz und Lordaeron Ehre.$B$BIch möchte nicht mehr träumen.$B$BBringt mich zu ihm.",o="Geleitet Taelan Fordring aus Hearthglen hinaus."}
 t[595]={d="Ihr scheint ja sehr erpicht auf Arbeit zu sein, Kumpel. Bin nicht sicher, warum eine Landratte wie Ihr, $R, und ein $C noch dazu, den Schwarzmeerräubern Hilfe anbietet, aber ich werd Euch nicht fortschicken.$b$bUnser Schiff hat gerade hier in Booty Bay angedockt und es heißt, dass unsere Rivalen - diese verdammten, dreckigen Blutsegelbukaniere - sich im gesamten Süden des Schlingendorntals herumtreiben.$b$bMeine Jungs sind aber zu beschäftigt, sich einen anzusaufen und Mädchen nachzugaffen! Was ich brauch, ist ein Späher.$b$bBegebt Euch zur Bucht im Norden von Booty Bay an der ungezähmten Küste und schaut, was Ihr so findet.",o="Erster Maat Crazz will, dass Ihr die Bucht nördlich von Booty Bay überprüft."}
 t[596]={d="Ich wurde nach Grom'gol geschickt, um Nimboya auf seiner Suche zu begleiten, aber... Ich habe meine eigenen Gründe, hier zu sein.$B$BDer Bloodscalpstamm ist der Feind unseres Stammes. Wenn wir Trophäen unserer Feinde sammeln, erhalten wir Macht über sie. Ihr könnt unserem Stamm behilflich sein, indem Ihr unsere Feinde jagt.$B$BSie leben im Norden. Erschlagt die Trolle der Bloodscalp und nehmt ihre blutigen Knochenhalsketten mit. Wenn Ihr viele davon sammelt, wird Eure Belohnung groß sein.",o="Bringt 25 blutige Knochenhalsketten zu Kin'weelay in das Basislager von Grom'gol."}
@@ -1361,10 +1363,10 @@ t[8058]={d="Rache ist Macht. Der Vollstrecker der Zandalari ist solch eine Macht
 t[8059]={d="Hexenmeister begeben sich bei ihrem Umgang mit Dämonen auf ein gefährliches Terrain, unsere Besessenen gehen jedoch noch einen Schritt weiter. Mithilfe eines uralten, arkanen Rituals erlauben sie es einem Dämon, in ihre Gestalt zu schlüpfen. Anstelle von ihm besessen zu werden, versklaven sie den Dämon von innen heraus und absorbieren die Macht des Ungetüms für ihre eigenen Zwecke. Es ist eine Fähigkeit, die nur wenige zu meistern verstehen.$B$BDamit Ihr von der Macht der Besessenen lernen könnt, müsst Ihr mir ein Symbol der Macht von Zul'Gurub beschaffen. Geht und bringt mir, wonach ich verlange.",o="Bringt eine urzeitliche Hakkaristütze zu Al'tabim dem Allsehenden. Die Einstellung des Stammes der Zandalar muss Euch gegenüber wenigstens freundlich oder höher sein. Al'tabim der Allsehende befindet sich auf der Insel Yojamba im Schlingendorntal."}
 t[806]={d="Wir können den Burning Blade nicht erlauben, in Durotar Fuß zu fassen! Wir müssen sie vernichten, bevor das Böse zu schwären beginnt!$B$BIch habe selbst Nachforschungen unternommen und herausgefunden, dass ein Hexenmeister der Burning Blade, der Goblin Fizzle Dunkelsturm, nahe dem Donnergrat im Nordwesten kampiert. Er und seine Kultdiener verbreiten dort Chaos.$B$BSucht und besiegt Fizzle und bringt mir seine Klaue!",o="Bringt Fizzles Klaue zu Orgnil Soulscar in Klingenhügel."}
 t[8060]={d="Magier sind in unserem Stamm als Illusionisten bekannt. Sie setzen bei ihren Beschwörungen mächtiges Mojo ein, bringen die Feinde des Stamms oft durcheinander und machen sie konfus!$B$B<Al'tabim lacht gehässig.>$B$BEs ist schon ein ziemliches Spektakel, wenn man einem mächtigen Illusionisten bei der Arbeit zusieht und beobachtet wie er unsere Feinde mithilfe ihres eigenen Wahnsinns in die Knie zwingt!$B$BWenn Ihr mehr über den Weg unserer Illusionisten lernen möchtet, dann geht nach Zul'Gurub und bringt ein bestimmtes Symbol der Macht zu mir zurück. Ich werde Euch dafür mit Handlappen belohnen, die unsere Illusionisten zum Weben ihrer Zauber verwenden.",o="Bringt urzeitliche Hakkaribindungen zu Al'tabim dem Allsehenden. Die Einstellung des Stammes der Zandalar muss Euch gegenüber wenigstens freundlich oder höher sein. Al'tabim der Allsehende befindet sich auf der Insel Yojamba im Schlingendorntal."}
-t[8061]={d="Wir Zandalari investieren Macht in diejenigen, die mit der Gewalt des Göttlichen sprechen. Unsere Priester sind mehr als nur Heiler; sie sind auch unsere Hüter des Glaubens. Das Böse kommt von äußeren Bedrohungen, wie zum Beispiel Hakkar, wie auch von innerhalb des Stammes. Unsere Glaubenshüter agieren wie die Richter unter uns, sie schützen uns vor dem gleichen Übel, das bereits die Gurubashi sich selbst hat zerstören lassen.$B$BGeht nach Zul'Gurub und bringt die Symbole der Macht von den Gurubashi zurück. Lernt, was es heißt, ein Glaubenshüter zu sein, und schützt uns vor dem Bösen.",o="Bringt eine urzeitliche Hakkaristütze zu Al'tabim dem Allsehenden. Die Einstellung des Stammes der Zandalar muss Euch gegenüber wenigstens freundlich oder höher sein. Al'tabim der Allsehende befindet sich auf der Insel Yojamba im Schlingendorntal."}
-t[8062]={d="In den dunklen Zeiten nach dem Fall des Imperiums der Gurubashi setzten die Jäger der Zandalari ihre Tapferkeit ein, um den Lebensunterhalt für den Stamm zu sichern. Man vergleicht sich gerne mit den Jägern unseres Stammes: Das Streben nach der Jagd bedeutet das Einswerden mit der Essenz des Jägers, ja. Eure Jagd in Zul'Gurub wird uns zeigen, in welchem Verhältnis Ihr zu unseren besten Jägern steht.$B$BBringt mir ein Muster der Symbole der Macht aus Zul'Gurub. Ihr werdet damit Eure ersten Schritte tun, die es braucht, um vorletzter Jäger zu werden.",o="Bringt das folgende Symbol der Macht aus Zul'Gurub zu Falthir dem Blinden: Urzeitliche Hakkaribindungen. Die Einstellung des Stammes der Zandalar muss Euch gegenüber wenigstens freundlich oder höher sein. Falthir der Blinde befindet sich auf der Insel Yojamba im Schlingendorntal."}
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["qtext"]
+t[8061]={d="Wir Zandalari investieren Macht in diejenigen, die mit der Gewalt des Göttlichen sprechen. Unsere Priester sind mehr als nur Heiler; sie sind auch unsere Hüter des Glaubens. Das Böse kommt von äußeren Bedrohungen, wie zum Beispiel Hakkar, wie auch von innerhalb des Stammes. Unsere Glaubenshüter agieren wie die Richter unter uns, sie schützen uns vor dem gleichen Übel, das bereits die Gurubashi sich selbst hat zerstören lassen.$B$BGeht nach Zul'Gurub und bringt die Symbole der Macht von den Gurubashi zurück. Lernt, was es heißt, ein Glaubenshüter zu sein, und schützt uns vor dem Bösen.",o="Bringt eine urzeitliche Hakkaristütze zu Al'tabim dem Allsehenden. Die Einstellung des Stammes der Zandalar muss Euch gegenüber wenigstens freundlich oder höher sein. Al'tabim der Allsehende befindet sich auf der Insel Yojamba im Schlingendorntal."}
+t[8062]={d="In den dunklen Zeiten nach dem Fall des Imperiums der Gurubashi setzten die Jäger der Zandalari ihre Tapferkeit ein, um den Lebensunterhalt für den Stamm zu sichern. Man vergleicht sich gerne mit den Jägern unseres Stammes: Das Streben nach der Jagd bedeutet das Einswerden mit der Essenz des Jägers, ja. Eure Jagd in Zul'Gurub wird uns zeigen, in welchem Verhältnis Ihr zu unseren besten Jägern steht.$B$BBringt mir ein Muster der Symbole der Macht aus Zul'Gurub. Ihr werdet damit Eure ersten Schritte tun, die es braucht, um vorletzter Jäger zu werden.",o="Bringt das folgende Symbol der Macht aus Zul'Gurub zu Falthir dem Blinden: Urzeitliche Hakkaribindungen. Die Einstellung des Stammes der Zandalar muss Euch gegenüber wenigstens freundlich oder höher sein. Falthir der Blinde befindet sich auf der Insel Yojamba im Schlingendorntal."}
 t[8063]={d="Die Wildfänge von Zandalar ähneln den Schurken, vertraut sind sie vor allem aber mit dem Wahnsinn... dem Chaos... der Unberechenbarkeit des Lebens. Als unvergesslicher Anblick des Terrors auf dem Schlachtfeld, säten sie in den wilden Zeiten nach Aufsplittung der Stämme Verwirrung und Chaos unter unseren Feinden. Ohne sie, würde es uns heute nicht geben.$B$BBringt mir das gewünschte Symbol der Macht von Zul'Gurub und ich werde Euch mit den so begehrten Armschienen des Wildfangs belohnen. Gebt Euch dem Wahnsinn hin!",o="Bringt urzeitliche Hakkariarmsplinte zu Falthir dem Blinden. Die Einstellung des Stammes der Zandalar muss Euch gegenüber wenigstens freundlich oder höher sein. Falthir der Blinde befindet sich auf der Insel Yojamba im Schlingendorntal."}
 t[8064]={d="Die Zandalari kennen die Wege der Druiden nicht; die Natur soll nach unseren Bedürfnissen geformt werden und nicht umgekehrt. Dennoch gehören die Haruspex zu denen, die am meisten mit der Natur im Einklang leben, und das mit Recht. Den Geist eines Wildtiers zu opfern, bedeutet zu wissen, wie es ist einer von ihnen zu sein. Das ist die wahre Macht der Natur.$B$BBringt mir ein Opfer der Symbole der Macht aus Zul'Gurub und erweist Euch als uns würdig. Solltet Ihr erfolgreich sein, so werde ich Euch mit einem mächtigen Gegenstand belohnen: einem Gürtel, wie ihn viele Haruspex der Zandalari verwenden.$B$BStarkes Mojo, ja!",o="Bringt eine urzeitliche Hakkarischärpe zu Maywiki von Zuldazar. Maywiki von Zuldazar befindet sich auf der Insel Yojamba im Schlingendorntal. Die Einstellung des Stammes der Zandalar muss Euch gegenüber außerdem wohlwollend sein."}
 t[8065]={d="Das ultimative Symbol der Macht eines Haruspex ist die Kleidung, die er trägt, $n. Die Tunika symbolisiert die Verbindung zwischen ihnen selbst und der göttlichen Weisheit, nach der sie streben. Oft werden in die Tunika Teile der geopferten Tiere eingewoben, die sie an die Verbundenheit mit deren Talenten erinnern.$B$BBringt mir ein Opfer der Symbole der Macht aus Zul'Gurub und erweist Euch als uns würdig. Solltet Ihr erfolgreich sein, so wird Euch eine wie von mir beschriebene Tunika gehören.",o="Bringt einen urzeitlichen Hakkariwaffenrock zu Maywiki von Zuldazar. Maywiki von Zuldazar befindet sich auf der Insel Yojamba im Schlingendorntal. Die Einstellung des Stammes der Zandalar muss Euch gegenüber außerdem respektvoll sein."}
@@ -1626,11 +1628,13 @@ t[84189]={o="Kehrt mit einem Paar Stiefel des Magisters, Gamaschen des Magisters
 t[8419]={d="$n, ein Wichtel im Teufelswald namens Impsy hat nach Euch verlangt. Seine Bitte ist etwas merkwürdig, da er möchte, dass Ihr ihm ein Stück Teufelsstoff als Zeichen des guten Willens bringt. Bedenkt man die Macht, die Ihr bereits als Hexenmeister besitzt, kann ich nur vermuten, dass Ihr wisst, dass die Satyrn des Teufelswalds diesen Teufelsstoff bei sich tragen.$b$bIhr findet Impsy nördlich der Blutgiftfälle, von denen ich hörte, dass sie um diese Jahreszeit recht schön sein sollen.",o="Bringt ein Stück Teufelsstoff zu Impsy im Teufelswald."}
 t[84192]={o="Kehrt mit einem Paar Stiefel der Elemente, einem Kilt der Elemente und Schulterstücken der Elemente zu Mokvar in Orgrimmar zurück."}
 t[84194]={o="Kehrt mit einem Paar Stiefel der Ehre, Beinplatten der Ehre und einer Schiftung der Ehre zu Mokvar in Orgrimmar zurück."}
+t[84195]={o="Gebt Deliana Eure Gugel des Wildherzens und Eure Weste des Wildherzens."}
 t[84197]={o="Gebt Deliana Eure Krone des Magisters und Eure Roben des Magisters."}
 t[84198]={o="Gebt Deliana Euren Helm des Lichts und Eure Brustplatte des Lichts."}
 t[842]={d="Bringt diesen unterzeichneten Anwerbungsbrief nach Crossroads.$B$BSergra Darkthorn, verflucht sei sie, hat dort das Kommando. Sie ist eine grässliche Schamanin, die Euch erst schwindelig redet, bevor Sie Euch etwas Nützliches tun lässt. Thrall ist davon überzeugt, dass sie etwas ganz Besonderes ist, aber ich bin mir da nicht so sicher.$B$BMacht Euch selbst ein Bild davon, Jungspund ...",o="Folgt der Straße von Kargals fernem Farwatch-Außenposten nach Westen. Wendet Euch bei der Einmündung nach links und folgt dann der Straße in südliche Richtung. Sucht Sergra Darkthorn an der Kreuzung zweier Straßen in Crossroads auf."}
 t[8420]={d="Vielleicht klingt es ja etwas komisch bei einem Wichtel, aber ich würde gerne meinen eigenen Begleiter haben. Das hätte ich wirklich gerne. Es ist nicht gerecht, dass Niby mich hat und ich niemanden!$b$bEs braucht ja gar nicht lebendig zu sein. Ich bräuchte etwas, um mit der Anfertigung beginnen zu können, zum Beispiel etwas Teufelsstoff. Die Satyrn hier im Teufelswald haben manchmal Teufelsstoff, Ihr müsstet also nur genug von ihnen töten, um welchen zu finden. Das hört sich doch gut an, oder?",o="Bringt ein Stück Teufelsstoff zu Impsy im Teufelswald."}
 t[84203]={o="Gebt Mokvar Eure Gugel des Wildherzens und Eure Weste des Wildherzens."}
+t[84204]={o="Gebt Mokvar Eure Bestienjägerkappe und Eure Bestienjägertunika."}
 t[84208]={o="Gebt Mokvar Eure Helmkappe der Elemente und Eure Weste der Elemente."}
 t[8421]={d="Jetzt, da ich meinen Teufelsstoff habe, kann ich wirklich mit der Anfertigung *meines* Begleiters beginnen.$b$bIch werde etwas für die Augen brauchen. Vielleicht könnt Ihr mir etwas faules Holz vom Stamm der Eisenstämme besorgen, damit ich daraus ein Paar wunderschöne Augen schnitzen kann. Ihr findet sie im Norden, im Eisenwald.$b$bIch brauche auch etwas Blutgiftessenz, um meinem Begleiter diesen neuen dämonischen Duft zu verleihen. Die besudelten Schlamme haben diese Essenz und Ihr könnt sie gleich hier in der Nähe von Niby und mir finden.",o="Bringt 10 Stück faules Holz und 4 Blutgiftessenzen zu Impsy im Teufelswald."}
 t[84210]={o="Gebt Mokvar Euren Helm der Ehre und Eure Brustplatte der Ehre."}
@@ -2110,10 +2114,10 @@ t[8988]={d="Hört mir gut zu, $C. Jetzt, da wir wissen, wo das letzte Stück des
 t[8989]={d="Ein Freund von mir, Mor Grauhuf, war der Erste, der Lord Valthalaks Amulett und dem darin enthaltenen, korrumpierenden Seelenfragment zum Opfer fiel. Nachdem wir Valthalaks Zauberbuch und Amulett gestohlen hatten, flohen wir um unser Leben aus dem oberen Teil der Schwarzfelsspitze. Während unserer überstürzten Flucht fiel Mor in den unteren Teil der Schwarzfelsspitze hinab.$B$BWir erfuhren später, dass er den Fall überlebt hatte und von Kriegsmeister Voone gefangen genommen und gefoltert worden war. Später schlichen sich spektrale Assassine in die Schwarzfelsspitze ein und erschlugen Mor vor Voones Augen.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Mor Grayhoof zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[899]={d="Vielleicht kennt Ihr diesen Schmerz der Ungewissheit, $C, vielleicht auch nicht. Doch wisset: Ich stehe hier jeden Tag, vom Aufgang der Sonne bis zu ihrem Untergang, und suche den Horizont nach diesen Monstern ab. Ich habe jeden Schweinemenschen getötet, den ich seitdem gesehen habe, doch der Durst nach ihrem Blut ist noch lange nicht gestillt. Vielleicht hätte ich mich nach Taurajo begeben sollen, statt nördlich nach Crossroads.$B$BIhr, $C, könntet mir helfen.$B$BTötet sie. Tötet so viele Ihr könnt und bringt mir ihre Hauer, dann werden wir ihren Tod miteinander feiern.",o="Bringt Mankrik in Crossroads 60 Stacheleberhauer der Borstennacken."}
 t[8990]={d="Wir erfuhren später, während wir alle unser Bestes taten, um zu überleben, dass Isalien, eine Nachtelfenpriesterin, die unserer Gruppe angehörte, in die Heimatstadt der Urahnen der Nachtelfen zurückgekehrt war - jetzt als Düsterbruch bekannt. Demzufolge, was uns berichtet wurde, zog es sie sowohl aus persönlichen Gründen dorthin zurück, als auch weil sie die Geheimnisse ihres Stücks des Amuletts ergründen wollte.$B$BAllerdings gelang es ihr nicht, dieses Wissen zu erlangen. Wie uns zugetragen wurde, wurde sie am Schrein von Eldretharr von Alzzin dem Wildformer und seinen Schergen in einen Hinterhalt gelockt.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Isalien zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
-t[8991]={d="Die Geschwister, Jarien und Sothos, beschlossen, sich dem Scharlachroten Kreuzzug anzuschließen, nachdem sich unser Söldnerbund aufgelöst hatte. Das rechte Stück von Valthalaks Amulett nahmen sie mit sich. Ich war froh, sie los zu sein, aber jetzt brauchen wir dieses Stück zurück.$B$BUnseren Informationen zufolge, wurden sie vom Obersten Kreuzfahrer Dathrohan höchstpersönlich hingerichtet, da sie die Initiationsriten in seiner Kammer in der Scharlachroten Bastion nicht bestanden hatten. $B$BWie dem auch sei, wir... und damit meine ich Ihr, müssen dieses Stück des Amuletts zurückbekommen.",o="Benutzt das Räuchergefäß der Beschwörung, um die Geister von Jarien und Sothos zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
-t[8992]={d="Jetzt, wo wir alles beisammen haben, was wir benötigen, wird es Zeit, uns darüber zu unterhalten, wen Ihr als Nächstes beschwören werdet.$B$BKormok war für einen Oger ganz okay, bis er sich der Nekromantie zuwandte. Von da ab wurde es für jeden im Bund ganz schön gruselig. Es überraschte also niemanden, dass er mit seinem Stück des Amuletts in sein neues Zuhause verschwand, Scholomance.$B$BAber selbst dort, oder vielleicht gerade dort, war er nicht vor den spektralen Assassinen sicher. Sie erschlugen ihn vor den Augen seines Meisters, Ras Frostraunen.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Kormok zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["qtext"]
+t[8991]={d="Die Geschwister, Jarien und Sothos, beschlossen, sich dem Scharlachroten Kreuzzug anzuschließen, nachdem sich unser Söldnerbund aufgelöst hatte. Das rechte Stück von Valthalaks Amulett nahmen sie mit sich. Ich war froh, sie los zu sein, aber jetzt brauchen wir dieses Stück zurück.$B$BUnseren Informationen zufolge, wurden sie vom Obersten Kreuzfahrer Dathrohan höchstpersönlich hingerichtet, da sie die Initiationsriten in seiner Kammer in der Scharlachroten Bastion nicht bestanden hatten. $B$BWie dem auch sei, wir... und damit meine ich Ihr, müssen dieses Stück des Amuletts zurückbekommen.",o="Benutzt das Räuchergefäß der Beschwörung, um die Geister von Jarien und Sothos zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
+t[8992]={d="Jetzt, wo wir alles beisammen haben, was wir benötigen, wird es Zeit, uns darüber zu unterhalten, wen Ihr als Nächstes beschwören werdet.$B$BKormok war für einen Oger ganz okay, bis er sich der Nekromantie zuwandte. Von da ab wurde es für jeden im Bund ganz schön gruselig. Es überraschte also niemanden, dass er mit seinem Stück des Amuletts in sein neues Zuhause verschwand, Scholomance.$B$BAber selbst dort, oder vielleicht gerade dort, war er nicht vor den spektralen Assassinen sicher. Sie erschlugen ihn vor den Augen seines Meisters, Ras Frostraunen.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Kormok zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[8994]={d="Wir sind nun beinah bereit, $C. Ich brauche nur noch einige weitere Komponenten, um das Räuchergefäß darauf abzustimmen, Lord Valthalak herbeizurufen.$B$BFür den Anfang würde ich Euch darum bitten, Euch in die Schwarzfelsspitze zu begeben und die dort heimischen Orcs zu töten. Ihre Armschienen enthalten Metallspuren, die ich benötigen werde. Da diese Armschienen nur Spuren des Metalls enthalten, werde ich eine Menge von ihnen benötigen. Um den Abstimmungsprozess abzuschließen, brauche ich weiterhin noch ein Fläschchen der obersten Macht.$B$BViel Glück, $n!",o="Bringt Bodley im Blackrock 40 Blackrockarmschienen und ein Fläschchen mit oberster Macht."}
 t[8995]={d="Die nötigen Vorbereitungen sind nun getroffen, $n.$B$BZu seinen Lebzeiten bewohnte Lord Valthalak die Kammer, in der sich nun die Bestie aufhält. Geht dorthin und benutzt dann das Räuchergefäß der Beschwörung, um Lord Valthalak herbeizurufen. Es wird ihn wiederbeleben, also werdet Ihr ihn erneut töten müssen. Es wäre sinnvoll, zuerst die Bestie zu erledigen. Bringt außerdem genug Kameraden mit, um Euch durch den oberen Teil der Schwarzfelsspitze zu kämpfen.$B$BBenutzt, sobald Ihr ihn ausgeschaltet habt, das Amulett bei seiner Leiche. Nachdem seine Seele wieder vollständig ist, wird er es vermutlich zurückverlangen.$B$BViel Glück!",o="Benutzt das Räuchergefäß der Beschwörung, um Lord Valthalak zu beschwören. Macht ihn unschädlich und benutzt dann Lord Valthalaks Amulett bei seiner Leiche. Danach werdet Ihr dem Geist von Lord Valthalak sein Amulett zurückgeben müssen."}
 t[8996]={d="Ich werde Euch Eure Unverschämtheit dieses eine Mal vergeben, $C, da Ihr heute eine noble Tat vollbracht habt. Ihr habt mich wieder mit dem Rest meiner gestohlenen Seele vereint. Obgleich Eurer offensichtlich schwachen Natur, $R, habt Ihr den Mut bewiesen, über den jene, die es wagten mich zu bestehlen, nicht verfügten und vermutlich niemals werden.$B$BKehret schnell zu ihnen zurück, bevor ich es mir anders überlege und Euch dort niederstrecke, wo Ihr steht. Kehret zurück und richtet ihnen aus, dass sie vor mir sicher sind... Momentan zumindest.",o="Bringt das Räuchergefäß der Beschwörung zurück zu Bodley im Blackrock."}
@@ -3424,6 +3428,7 @@ t[96913]={o="Schließt 3 Schlachten in der Warsongschlucht ab."}
 t[96914]={o="Tötet 25 Spielercharaktere der gegnerischen Fraktion in der Warsongschlucht."}
 t[96915]={o="Schließt 3 Schlachten im Arathibecken ab."}
 t[96916]={o="Tötet 25 Spielercharaktere der gegnerischen Fraktion im Arathibecken."}
+t[96917]={o="Schließt 3 Schlachten auf den Darkspear-Inseln ab."}
 t[96930]={o="Kehrt zur seltsamen Krähe zurück."}
 t[96931]={o="Berührt das Krähenbildnis auf der Brücke über der Wiege der Ruhe, um die Wilde Göttin Jereman zu rufen."}
 t[96939]={o="Sprecht mit dem wilden Gott, Marrosis."}
@@ -3856,6 +3861,10 @@ t[1001]="Dröhnkiste 411"
 t[1002]="Dröhnkiste 323"
 t[100282]="Erneut im großen Ossuarium"
 t[1003]="Dröhnkiste 525"
+t[100360]="Ihr seid eingestellt!"
+t[100361]="Ihr seid eingestellt!"
+t[100362]="Speziallieferungen"
+t[100363]="Speziallieferungen"
 t[1004]="Die neue Grenze"
 t[1007]="Die antike Statuette"
 t[1008]="Der Zoramstrand"
@@ -6844,12 +6853,12 @@ t[78149]="Zorn des Landes"
 t[7815]="Schnappkiefer, Alter!"
 t[78150]="Freund der Bibliothek"
 t[7816]="Gammerita, Alter!"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[7817]="Spendet Magiestoff"
 t[7818]="Spendet Runenstoff"
 t[7819]="Noch mehr Runenstoff"
 t[782]="Zerbrochene Allianzen"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[7820]="Spendet Wolle"
 t[7821]="Spendet Seide"
 t[7822]="Spendet Magiestoff"
@@ -7420,11 +7429,13 @@ t[84189]="Anthions Abschiedsworte"
 t[8419]="Die Bitte eines Wichtels"
 t[84192]="Anthions Abschiedsworte"
 t[84194]="Anthions Abschiedsworte"
+t[84195]="Das Beste gibt's zum Schluss"
 t[84197]="Das Beste gibt's zum Schluss"
 t[84198]="Das Beste gibt's zum Schluss"
 t[842]="Crossroads-Wehrpflicht"
 t[8420]="Heiß und brennend"
 t[84203]="Das Beste gibt's zum Schluss"
+t[84204]="Das Beste gibt's zum Schluss"
 t[84208]="Das Beste gibt's zum Schluss"
 t[8421]="Das richtige Zeug"
 t[84210]="Das Beste gibt's zum Schluss"
@@ -9463,6 +9474,7 @@ t[96913]="Feld der Ehre: Woche 2"
 t[96914]="Feld der Ehre: Woche 3"
 t[96915]="Feld der Ehre: Woche 4"
 t[96916]="Feld der Ehre: Woche 5"
+t[96917]="Feld der Ehre: Woche 6"
 t[96930]="Ein verschmitzter Vogel"
 t[96931]="Hoch oben auf dem Berg"
 t[96939]="Der Grat zwischen Leben und Tod"
@@ -9843,6 +9855,8 @@ t[99048]="Hand vermisst"
 t[99049]="Bedrohung von unten"
 t[99050]="Gaben des Großen Baums"
 t[99051]="Bedrohung von unten"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[99052]="Bedrohung von unten"
 t[99053]="Flucht aus Ban'ethil"
 t[99073]="Leidlinderung"
@@ -9850,8 +9864,6 @@ t[99079]="Langläuferin Malah"
 t[99080]="Vertreibt sie"
 t[99081]="Schwieriges Unterfangen"
 t[99082]="Der Oberhäuptling"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[991]="Raenes Säuberung"
 t[99101]="Unser uralter Feind"
 t[99108]="Sparringskampf"
@@ -43787,6 +43799,7 @@ t[14708]="Decaying Warrior"
 t[14709]="Blighted Dead"
 t[1471]="Jannos Ironwill"
 t[14710]="Dread Sorcerer"
+t[14711]="Plagued Eater UNUSED"
 t[14712]="Midden Ghoul"
 t[14713]="Putrid Flyer"
 t[14714]="Winged Horror"
@@ -43974,6 +43987,7 @@ t[1499]="Magistrate Sevren"
 t[14990]="Defilers Emissary"
 t[14991]="League of Arathor Emissary"
 t[14994]="Zandalarian Event Generator"
+t[150]="[UNUSED] Brother Milius"
 t[1500]="Coleman Farthing"
 t[15001]="PvP A-Mid Credit Marker"
 t[15002]="PvP Mid Credit Marker"
@@ -44235,10 +44249,10 @@ t[15363]="Spirit Totem"
 t[15364]="RC Mortar Tank <PH>"
 t[15368]="Tonk Mine"
 t[15369]="Ayamiss the Hunter"
-t[1537]="Scarlet Zealot"
-t[15370]="Buru the Gorger"
 end)()
 ;(function() if not W["enUS"] then return end local t = D.loc["enUS"]["npc"]
+t[1537]="Scarlet Zealot"
+t[15370]="Buru the Gorger"
 t[15373]="Halloween Pirate Captain"
 t[15374]="Halloween Undead Pirate"
 t[15375]="Halloween Pirate Female"
@@ -45545,6 +45559,7 @@ t[2066]="Councilman Higarth"
 t[2067]="Councilman Brunswick"
 t[2068]="Lord Mayor Morrison"
 t[2069]="Moonstalker"
+t[207]="[UNUSED] Riverpaw Hideflayer"
 t[2070]="Moonstalker Runt"
 t[2071]="Moonstalker Matriarch"
 t[2077]="Melithar Staghelm"
@@ -47236,11 +47251,11 @@ t[3836]="Mountaineer Pebblebitty"
 t[3837]="Riding Hippogryph"
 t[3838]="Vesprystus"
 t[3839]="Voidlasher"
+end)()
+;(function() if not W["enUS"] then return end local t = D.loc["enUS"]["npc"]
 t[384]="Katie Hunter"
 t[3840]="Druid of the Fang"
 t[3841]="Caylais Moonfeather"
-end)()
-;(function() if not W["enUS"] then return end local t = D.loc["enUS"]["npc"]
 t[3842]="Brombar Higgleby"
 t[3843]="Anaya"
 t[3844]="Healing Ward IV"
@@ -49720,6 +49735,7 @@ t[7172]="Lore Keeper of Norgannon"
 t[7175]="Stonevault Ambusher"
 t[718]="Sir S. J. Erlgadin"
 t[7186]="A"
+t[72]="[UNUSED] Antaris the Trader"
 t[7206]="Ancient Stone Keeper"
 t[7207]="Doc Mixilpixil"
 t[7208]="Noarm"
@@ -49938,6 +49954,7 @@ t[7487]="Grace of Air Totem II"
 t[7488]="Haka'wani"
 t[7489]="Silverpine Deathguard"
 t[749]="Marsh Murkdweller"
+t[75]="[UNUSED] Vashaum Nightwither"
 t[750]="Marsh Inkspewer"
 t[7503]="Curse of the Eye (Male)"
 t[7504]="Curse of the Eye (Female)"
@@ -50236,13 +50253,13 @@ t[805]="Cameron"
 t[8055]="Thelsamar Mountaineer"
 t[806]="John"
 t[807]="Lisa"
+end)()
+;(function() if not W["enUS"] then return end local t = D.loc["enUS"]["npc"]
 t[8075]="Edana Hatetalon"
 t[808]="Grik'nir the Cold"
 t[8095]="Sul'lithuz Sandcrawler"
 t[8096]="Protector of the People"
 t[810]="Aaron"
-end)()
-;(function() if not W["enUS"] then return end local t = D.loc["enUS"]["npc"]
 t[811]="Jose"
 t[8115]="Witch Doctor Uzer'i"
 t[8116]="Ziggle Sparks"
