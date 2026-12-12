@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-12 11:44 UTC against the published database (data c443ae9d914e5a02). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-12 13:25 UTC against the published database (data 77eca0efb5ba4501). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 9656 |
-| held (waiting for 2 players) | 1023 |
+| kept | 9707 |
+| held (waiting for 2 players) | 1024 |
 | removed (junk / fake) | 83 |
 | recordings checked | 27 |
 
@@ -25,9 +25,9 @@ Checked 2026-12-12 11:44 UTC against the published database (data c443ae9d914e5a
 | u6f984c61879dx6f4kza | 753 | 23 | 0 |  |
 | u93a104862ccexlvurli | 202 | 0 | 30 |  |
 | u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
-| ua33bbe570418xqmtcxw | 653 | 9 | 0 |  |
+| ua33bbe570418xqmtcxw | 700 | 9 | 0 |  |
 | udee98454002dxa6ptna | 804 | 26 | 0 |  |
-| ue5e94c147cc3xafgw54 | 1136 | 48 | 6 |  |
+| ue5e94c147cc3xafgw54 | 1140 | 49 | 6 |  |
 
 ## Removed (83)
 
@@ -115,7 +115,7 @@ Checked 2026-12-12 11:44 UTC against the published database (data c443ae9d914e5a
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 
-## Held (1023)
+## Held (1024)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -417,4 +417,4 @@ Checked 2026-12-12 11:44 UTC against the published database (data c443ae9d914e5a
 - `u9d49447a6009x6dbsmk` item 2366 - name 'Gewebte Hose', the database says 'Woven Pants'
 - `u9d49447a6009x6dbsmk` item 2367 - name 'Gewebte Stiefel', the database says 'Woven Boots'
 - `u9d49447a6009x6dbsmk` item 2369 - name 'Gewebte Handschuhe', the database says 'Woven Gloves'
-- ... and 723 more (comb.json has them all)
+- ... and 724 more (comb.json has them all)

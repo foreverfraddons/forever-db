@@ -1,7 +1,7 @@
 {
  "blocked": [],
  "checked": 27,
- "combed": 22,
+ "combed": 23,
  "log": [
   [
    "held",
@@ -7690,6 +7690,13 @@
    "not a DBCollector table"
   ],
   [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "4567",
+   "name 'Merc Sword of the Boar', the database says 'Merc Sword of Healing'"
+  ],
+  [
    "removed",
    "ue5e94c147cc3xafgw54",
    "cleared",
@@ -7809,7 +7816,7 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 9,
-   "ok": 653,
+   "ok": 700,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
@@ -7818,8 +7825,8 @@
    "removed": 0
   },
   "ue5e94c147cc3xafgw54": {
-   "held": 48,
-   "ok": 1136,
+   "held": 49,
+   "ok": 1140,
    "removed": 6
   }
  }
