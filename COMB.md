@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-13 02:55 UTC against the published database (data d9c362829c49e2f1). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-13 04:57 UTC against the published database (data 8807606bd61637de). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 11471 |
-| held (waiting for 2 players) | 1054 |
-| removed (junk / fake) | 98 |
+| kept | 11571 |
+| held (waiting for 2 players) | 1056 |
+| removed (junk / fake) | 99 |
 | recordings checked | 38 |
 
 ## Senders
@@ -20,9 +20,9 @@ Checked 2026-12-13 02:55 UTC against the published database (data d9c362829c49e2
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12x45yfhg | 725 | 27 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 1135 | 44 | 1 |  |
-| u526e7d695fadxkzlo9t | 1037 | 18 | 18 |  |
-| u61d6b1f8015ax8aqh3k | 41 | 0 | 0 |  |
-| u673856c8f840xup6euf | 867 | 21 | 22 |  |
+| u526e7d695fadxkzlo9t | 1116 | 18 | 18 |  |
+| u61d6b1f8015ax8aqh3k | 50 | 0 | 0 |  |
+| u673856c8f840xup6euf | 879 | 23 | 23 |  |
 | u6dc422ef42baxwfb8tw | 390 | 7 | 7 |  |
 | u6f984c61879dx6f4kza | 946 | 31 | 0 |  |
 | u93a104862ccexlvurli | 215 | 0 | 35 |  |
@@ -31,7 +31,7 @@ Checked 2026-12-13 02:55 UTC against the published database (data d9c362829c49e2
 | udee98454002dxa6ptna | 991 | 26 | 0 |  |
 | ue5e94c147cc3xafgw54 | 1458 | 69 | 14 |  |
 
-## Removed (98)
+## Removed (99)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -66,7 +66,8 @@ Checked 2026-12-13 02:55 UTC against the published database (data d9c362829c49e2
 - `u673856c8f840xup6euf` resp c7092 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c7138 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c7139 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
-- `u673856c8f840xup6euf` resp c7155 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c8956 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
+- `u673856c8f840xup6euf` resp c8959 - impossible respawn {'lo': 23, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c9164 - impossible respawn {'lo': 121, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c9622 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp c9683 - impossible respawn {'lo': 186, 'n': 0, 's': 0}
@@ -132,7 +133,7 @@ Checked 2026-12-13 02:55 UTC against the published database (data d9c362829c49e2
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 
-## Held (1054)
+## Held (1056)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -310,6 +311,8 @@ Checked 2026-12-13 02:55 UTC against the published database (data d9c362829c49e2
 - `u673856c8f840xup6euf` resp c11735 - 29 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp c11740 - 53 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp c11741 - 64 s from 2 timing(s) (needs 3, or 2 players)
+- `u673856c8f840xup6euf` resp c7154 - 350 s from 1 timing(s) (needs 3, or 2 players)
+- `u673856c8f840xup6euf` resp c7155 - 42 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp c9163 - 59 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp c9167 - 46 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840xup6euf` resp o164778 - 338 s from 1 timing(s) (needs 3, or 2 players)
@@ -432,6 +435,4 @@ Checked 2026-12-13 02:55 UTC against the published database (data d9c362829c49e2
 - `u9d49447a6009x6dbsmk` item 209 - name 'Schmutzige Lederhose', the database says 'Dirty Leather Pants'
 - `u9d49447a6009x6dbsmk` item 210 - name 'Schmutzige Lederstiefel', the database says 'Dirty Leather Boots'
 - `u9d49447a6009x6dbsmk` item 21150 - name 'Eisenbeschlagener Koffer', the database says 'Iron Bound Trunk'
-- `u9d49447a6009x6dbsmk` item 213543 - name 'Schriftrolle: UPDOG', the database says 'Scroll: UPDOG'
-- `u9d49447a6009x6dbsmk` item 213546 - name 'Schriftrolle: SCHUBIDU', the database says 'Scroll: SHOOBEEDOOP'
-- ... and 754 more (comb.json has them all)
+- ... and 756 more (comb.json has them all)

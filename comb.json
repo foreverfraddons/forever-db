@@ -1467,11 +1467,32 @@
    "impossible respawn {'lo': 25, 'n': 0, 's': 0}"
   ],
   [
-   "removed",
+   "held",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c7154",
+   "350 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "held",
    "u673856c8f840xup6euf",
    "resp",
    "c7155",
-   "impossible respawn {'lo': 6, 'n': 0, 's': 0}"
+   "42 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c8956",
+   "impossible respawn {'lo': 53, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c8959",
+   "impossible respawn {'lo': 23, 'n': 0, 's': 0}"
   ],
   [
    "held",
@@ -8106,18 +8127,18 @@
   },
   "u526e7d695fadxkzlo9t": {
    "held": 18,
-   "ok": 1037,
+   "ok": 1116,
    "removed": 18
   },
   "u61d6b1f8015ax8aqh3k": {
    "held": 0,
-   "ok": 41,
+   "ok": 50,
    "removed": 0
   },
   "u673856c8f840xup6euf": {
-   "held": 21,
-   "ok": 867,
-   "removed": 22
+   "held": 23,
+   "ok": 879,
+   "removed": 23
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 7,
