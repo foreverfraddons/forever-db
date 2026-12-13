@@ -292,15 +292,18 @@ jobs:
           # the navmesh (built by hand on the user's PC from the client's files, tools/navmesh) keeps its OWN version:
           # stamped with this build's version only when its map files changed (X-Data-Hash), so the sync app downloads
           # the ~16 MB map only when there is a new one; warn when Forever's newest client build isn't the one it was made from
-          NAVH=$(cat ForeverDB_Nav/*.lua | sha256sum | cut -c1-16)
-          if [ "$(sed -n 's/^## X-Data-Hash: *//p' ForeverDB_Nav/ForeverDB_Nav.toc | tr -d '\r')" != "$NAVH" ]; then
-            sed -i "s/^## Version:.*/## Version: $VERSION/" ForeverDB_Nav/ForeverDB_Nav.toc
-            if grep -q '^## X-Data-Hash:' ForeverDB_Nav/ForeverDB_Nav.toc; then
-              sed -i "s/^## X-Data-Hash:.*/## X-Data-Hash: $NAVH/" ForeverDB_Nav/ForeverDB_Nav.toc
-            else
-              sed -i "/^## Version:/a ## X-Data-Hash: $NAVH" ForeverDB_Nav/ForeverDB_Nav.toc
+          for NAVD in ForeverDB_Nav ForeverDB_Nav_Instances; do
+            [ -f "$NAVD/$NAVD.toc" ] || continue
+            NAVH=$(cat $NAVD/*.lua | sha256sum | cut -c1-16)
+            if [ "$(sed -n 's/^## X-Data-Hash: *//p' $NAVD/$NAVD.toc | tr -d '\r')" != "$NAVH" ]; then
+              sed -i "s/^## Version:.*/## Version: $VERSION/" $NAVD/$NAVD.toc
+              if grep -q '^## X-Data-Hash:' $NAVD/$NAVD.toc; then
+                sed -i "s/^## X-Data-Hash:.*/## X-Data-Hash: $NAVH/" $NAVD/$NAVD.toc
+              else
+                sed -i "/^## Version:/a ## X-Data-Hash: $NAVH" $NAVD/$NAVD.toc
+              fi
             fi
-          fi
+          done
           NAVB=$(sed -n 's/^## X-Client-Build: *//p' ForeverDB_Nav/ForeverDB_Nav.toc | tr -d '\r')
           LBN=$(curl -sSf -A "forever-db/1" https://wago.tools/api/builds | python -c "import json,sys; print(json.load(sys.stdin)['wowf'][0]['version'])" 2>/dev/null || true)
           if [ -n "$LBN" ] && [ -n "$NAVB" ] && [ "$LBN" != "$NAVB" ]; then
@@ -311,7 +314,7 @@ jobs:
           git config user.name "forever-db bot"
           git config user.email "actions@users.noreply.github.com"
           cp dist/report.md REPORT.md
-          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector ForeverDB_BugButton ForeverDB_Nav REPORT.md recorded incoming
+          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector ForeverDB_BugButton ForeverDB_Nav ForeverDB_Nav_Instances REPORT.md recorded incoming
           git commit -m "ForeverDB $VERSION (data ${{ steps.diff.outputs.new }})" || true
           # main may have moved while this built (the 30-minute data checkup, a push): put this commit on top
           git pull -q --rebase -X theirs origin main

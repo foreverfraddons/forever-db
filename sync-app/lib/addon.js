@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 
 const RAW = "https://raw.githubusercontent.com/foreverfraddons/forever-db/";
-const ALWAYS = ["ForeverDB", "ForeverDB_Collector", "ForeverDB_BugButton", "ForeverDB_Nav"];   // installed for every sync user
+const ALWAYS = ["ForeverDB", "ForeverDB_Collector", "ForeverDB_BugButton", "ForeverDB_Nav", "ForeverDB_Nav_Instances"];   // installed for every sync user
 // (ForeverDB_BugButton: a player who doesn't want it unticks it in the game's AddOns list - that stays as they set it)
 // ForeverDB_Nav (the walking map, ~16 MB) keeps its own version: it only changes when the map is rebuilt, so it is
 // downloaded only when the tag's ForeverDB_Nav.toc names a version the player doesn't have

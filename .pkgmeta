@@ -7,6 +7,7 @@ move-folders:
   ForeverDB/ForeverDB_Collector: ForeverDB_Collector
   ForeverDB/ForeverDB_BugButton: ForeverDB_BugButton
   ForeverDB/ForeverDB_Nav: ForeverDB_Nav
+  ForeverDB/ForeverDB_Nav_Instances: ForeverDB_Nav_Instances
 
 ignore:
   - tools
