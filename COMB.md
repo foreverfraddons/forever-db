@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-13 04:57 UTC against the published database (data 8807606bd61637de). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-13 09:04 UTC against the published database (data af285dc990ce4bd3). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 11571 |
+| kept | 11592 |
 | held (waiting for 2 players) | 1056 |
-| removed (junk / fake) | 99 |
-| recordings checked | 38 |
+| removed (junk / fake) | 100 |
+| recordings checked | 39 |
 
 ## Senders
 
@@ -21,9 +21,9 @@ Checked 2026-12-13 04:57 UTC against the published database (data 8807606bd61637
 | u291dfdc68f12x45yfhg | 725 | 27 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 1135 | 44 | 1 |  |
 | u526e7d695fadxkzlo9t | 1116 | 18 | 18 |  |
-| u61d6b1f8015ax8aqh3k | 50 | 0 | 0 |  |
+| u61d6b1f8015ax8aqh3k | 70 | 0 | 0 |  |
 | u673856c8f840xup6euf | 879 | 23 | 23 |  |
-| u6dc422ef42baxwfb8tw | 390 | 7 | 7 |  |
+| u6dc422ef42baxwfb8tw | 391 | 7 | 8 |  |
 | u6f984c61879dx6f4kza | 946 | 31 | 0 |  |
 | u93a104862ccexlvurli | 215 | 0 | 35 |  |
 | u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
@@ -31,7 +31,7 @@ Checked 2026-12-13 04:57 UTC against the published database (data 8807606bd61637
 | udee98454002dxa6ptna | 991 | 26 | 0 |  |
 | ue5e94c147cc3xafgw54 | 1458 | 69 | 14 |  |
 
-## Removed (99)
+## Removed (100)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -75,6 +75,7 @@ Checked 2026-12-13 04:57 UTC against the published database (data 8807606bd61637
 - `u673856c8f840xup6euf` resp c9862 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp o166863 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u673856c8f840xup6euf` resp o20725 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
+- `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table
 - `u6dc422ef42baxwfb8tw` cleared * - not a DBCollector table

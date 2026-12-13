@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 38,
- "combed": 33,
+ "checked": 39,
+ "combed": 34,
  "log": [
   [
    "held",
@@ -1612,6 +1612,13 @@
    "obj",
    "176215",
    "name 'Mock Me', the database says 'Cannonball Stack'"
+  ],
+  [
+   "removed",
+   "u6dc422ef42baxwfb8tw",
+   "cleared",
+   "*",
+   "not a DBCollector table"
   ],
   [
    "removed",
@@ -8132,7 +8139,7 @@
   },
   "u61d6b1f8015ax8aqh3k": {
    "held": 0,
-   "ok": 50,
+   "ok": 70,
    "removed": 0
   },
   "u673856c8f840xup6euf": {
@@ -8142,8 +8149,8 @@
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 7,
-   "ok": 390,
-   "removed": 7
+   "ok": 391,
+   "removed": 8
   },
   "u6f984c61879dx6f4kza": {
    "held": 31,
