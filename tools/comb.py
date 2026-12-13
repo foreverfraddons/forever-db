@@ -36,7 +36,8 @@ ILVL_GAP = 15          # item level this far above the creature's level is unusu
 SPOT_MAX = 400
 TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de",
           "ftime", "zcross", "walls", "fpath", "zbord", "zcrossDel", "floors", "links", "resp",   # EverArrow's ("nav")
-          "drun", "kxp")                                                                          # dungeon runs, XP per kill
+          "drun", "kxp",                                                                          # dungeon runs, XP per kill
+          "gift")                                                                                 # gossip hand-overs (v7)
 NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp")   # what EverArrow's nav
                                                                        # shares (avoid / pathk / trail are personal)
 OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel", "floors", "links")   # bend roads: only from the user's accounts
@@ -387,6 +388,27 @@ class Comb:
                 keep["q"] = qs[:50]
             out[str(k)] = keep
             self.note("ok", s, "drun", k, "", st)
+        return out
+
+    def t_gift(self, tbl, s, st):
+        # gift["c123" / "o456"] = {item: times}: an item handed over right after a gossip pick
+        out = {}
+        for k, e in tbl.items():
+            m = re.match(r"^([co])(\d+)$", str(k))
+            if not m or not good_id(m.group(2)):
+                self.note("removed", s, "gift", k, "not a creature / object key", st)
+                continue
+            keep = {}
+            for it, n in as_dict(e).items():
+                if good_id(it) and num(n) and 0 < n <= 1000:
+                    keep[str(good_id(it))] = int(n)
+                else:
+                    self.note("removed", s, "gift", k, "bad item %r = %r" % (it, n), st)
+            if keep and len(keep) <= 20:
+                out[m.group(1) + str(good_id(m.group(2)))] = keep
+                self.note("ok", s, "gift", k, "", st)
+            elif keep:
+                self.note("removed", s, "gift", k, "too many items for one hand-over (%d)" % len(keep), st)
         return out
 
     def t_kxp(self, tbl, s, st):

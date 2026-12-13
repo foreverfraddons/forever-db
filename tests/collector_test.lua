@@ -88,6 +88,9 @@ ForeverDB = { npc = { [6] = { "Kobold Vermin", nil, 1, 2, 0 } }, item = { [25] =
 
 ME = "Sender"
 local function load() local chunk = assert(loadfile(path)); chunk("ForeverDB_Collector", {}) end
+C_GossipInfo = { SelectOption = function() end }
+LOOT_ITEM_PUSHED_SELF = "You receive item: %s."
+LOOT_ITEM_SELF_MULTIPLE = "You receive loot: %sx%d."
 load()
 local C = DBCollector
 fire("PLAYER_LOGIN"); advance(13)
@@ -399,6 +402,28 @@ do
   for k in pairs(DBCollectorData.drun) do key = k end
   check("run: closed 15 min after leaving, saved in drun", C:CurrentRun() == nil and key and DBCollectorData.drun[key].act >= 90 and DBCollectorData.drun[key].lv0 == 20 and DBCollectorData.drun[key].inAt == nil)
   units.target, units.player = nil, nil
+end
+
+-- v7: gossip gifts + soft-interact objects
+do
+  local oldG = UnitGUID
+  UnitGUID = function(u) if u == "npc" then return "Creature-0-1-1-1-3616-0" end return oldG(u) end
+  units.npc = { guid = "Creature-0-1-1-1-3616-0", name = "Onu", lvl = 55 }
+  fire("GOSSIP_SHOW")
+  hooks.SelectOption(1)
+  fire("CHAT_MSG_LOOT", "You receive item: |cffffffff|Hitem:282337::::::::55:::::|h[Befouled Water Globe]|h|r.")
+  check("gift: item after a gossip pick", DBCollectorData.gift.c3616 and DBCollectorData.gift.c3616[282337] == 1)
+  hooks.SelectOption(1); fire("MERCHANT_SHOW")
+  fire("CHAT_MSG_LOOT", "You receive item: |cffffffff|Hitem:159::::::::55:::::|h[Refreshing Spring Water]|h|r.")
+  check("gift: a purchase after opening the shop is not a gift", DBCollectorData.gift.c3616[159] == nil)
+  hooks.SelectOption(1); advance(10)
+  fire("CHAT_MSG_LOOT", "You receive item: |cffffffff|Hitem:160::::::::55:::::|h[Something]|h|r.")
+  check("gift: too late is not a gift", DBCollectorData.gift.c3616[160] == nil)
+  units.npc = nil; UnitGUID = oldG
+  units.softinteract = { name = "Shen'dralar Vault Switch" }
+  fire("PLAYER_SOFT_INTERACT_CHANGED", nil, "GameObject-0-1-1-1-700001-0")
+  check("soft interact: object spot + name", DBCollectorData.sp["o:700001"] and DBCollectorData.obj[700001] and DBCollectorData.obj[700001][1] == "Shen'dralar Vault Switch")
+  units.softinteract = nil
 end
 
 -- receipt: clear after sending

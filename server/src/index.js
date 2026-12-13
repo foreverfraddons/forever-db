@@ -22,7 +22,7 @@ const CHUNK = 900 * 1024;                  // a SQLite row may hold 2 MB
 const RESEND_MS = 5 * 60000;            // a fresh copy of the same batch at most every 5 minutes (each /reload saves one)
 const CHAT_KEEP = 500;
 const CHAT_GAP_MS = 1500;
-const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "relay"];
+const TABLES = ["loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold", "drun", "kxp", "gift", "relay"];
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 const fail = (status, error) => json({ error }, status);

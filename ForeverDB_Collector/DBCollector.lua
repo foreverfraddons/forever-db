@@ -47,7 +47,7 @@
 --
 -- Saved in DBCollectorData (account-wide). /dbc (or /dbcollector): status, on, off, hub on|off, ask.
 local ADDON = ...
-local VERSION = 6
+local VERSION = 7
 
 local old = rawget(_G, "DBCollector")
 if type(old) == "table" and (old.version or 0) >= VERSION then return end
@@ -57,7 +57,7 @@ local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
 local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold",
-  "drun", "kxp" }
+  "drun", "kxp", "gift" }
 local STATE = { "recent", "pend", "rpend", "relay", "ahseen" }
 local SPOT_NEAR, SPOT_MAX = 15, 40          -- 1.5% of a map = the same spot; spots kept per map
 local WORLD_NEAR = 60                       -- yards: a known spawn this close = the same spot
@@ -1640,6 +1640,76 @@ C.AuctionScanning = function() return ahScan ~= nil end
 ---------------------------------------------------------------------------
 local f = CreateFrame("Frame")
 C.frame = f
+---------------------------------------------------------------------------
+-- v7: what guides can't fill in, picked up as players do it
+--  * gift: an item that arrives right after picking a gossip option (a secret's hand-over that isn't a
+--    quest, e.g. Onu's Befouled Water Globe, Rethiel's Malignant Root): gift["c123" / "o456"][item] = times
+--  * objects the player walks up to (soft interact): their id, name and spot - switches, shrines, gongs,
+--    leyline foci that are clicked without a loot window; gossip objects too
+---------------------------------------------------------------------------
+local gossipKey, gossipAt = nil, 0
+local function gossipClear() gossipKey = nil end
+local function onGossipPick()
+  if not coreOn() or not UnitExists or not UnitExists("npc") then return end
+  local kind, id = parseGUID(UnitGUID("npc"))
+  if (kind == "c" or kind == "o") and id then gossipKey, gossipAt = kind .. id, GetTime() end
+end
+if hooksecurefunc then
+  local function hook(tbl, fn)
+    if tbl and type(tbl[fn]) == "function" then
+      hooksecurefunc(tbl, fn, function() if rawget(_G, "DBCollector") == C then pcall(onGossipPick) end end)
+    end
+  end
+  hook(rawget(_G, "C_GossipInfo"), "SelectOption")
+  hook(rawget(_G, "C_GossipInfo"), "SelectOptionByIndex")
+  hook(_G, "SelectGossipOption")
+end
+local SELF_PATS
+local function selfPats()
+  if SELF_PATS then return SELF_PATS end
+  SELF_PATS = {}
+  for _, g in ipairs({ "LOOT_ITEM_PUSHED_SELF_MULTIPLE", "LOOT_ITEM_PUSHED_SELF", "LOOT_ITEM_SELF_MULTIPLE", "LOOT_ITEM_SELF" }) do
+    local f = rawget(_G, g)
+    if type(f) == "string" then
+      f = f:gsub("([%(%)%.%+%-%*%?%[%]%^%$])", "%%%1"):gsub("%%s", "(.+)"):gsub("%%d", "(%%d+)")
+      SELF_PATS[#SELF_PATS + 1] = "^" .. f .. "$"
+    end
+  end
+  return SELF_PATS
+end
+local function onLootMsg(text, lootOpen)
+  if not gossipKey or lootOpen or GetTime() - gossipAt > 8 then return end
+  text = clean(text)
+  if type(text) ~= "string" then return end
+  for _, p in ipairs(selfPats()) do
+    local link = text:match(p)
+    if link then
+      local item = noteItem(link)
+      if item then
+        local d = D()
+        local g = d.gift[gossipKey] or {}
+        d.gift[gossipKey] = g
+        g[item] = (g[item] or 0) + 1
+      end
+      return
+    end
+  end
+end
+C.OnLootMessage = onLootMsg            -- for tests
+local function noteSoftObject(guid)
+  if not coreOn() then return end
+  local kind, id = parseGUID(guid)
+  if kind ~= "o" or not id then return end
+  noteSpot("o", id)
+  local name = clean(UnitName and UnitName("softinteract"))
+  local d = D()
+  if name and name ~= "" and name ~= UNKNOWNOBJECT and not K.obj(id, name) and not (d.obj[id] and d.obj[id][1] == name) then
+    d.obj[id] = { name }
+    mark("o", id)
+  end
+end
+C.NoteSoftObject = noteSoftObject
+
 local lootDone, lastMo = false, 0
 local H = {}
 H.LOOT_OPENED = function() pcall(runLoot); if lootDone then return end lootDone = true; onLoot() end
@@ -1654,12 +1724,19 @@ H.QUEST_TURNED_IN = function(quest, xp, money) onQuestDone(quest, xp, money) end
 H.PLAYER_DEAD = function() local r = D().runCur; if r and r.inAt then r.dd = (r.dd or 0) + 1 end end
 H.NAME_PLATE_UNIT_ADDED = function(unit) noteName(unit) end
 H.UNIT_SPELLCAST_SUCCEEDED = onCast
-H.MERCHANT_SHOW = function() if C_Timer and C_Timer.After then C_Timer.After(0.3, function() pcall(onMerchant) end) else onMerchant() end end
+H.MERCHANT_SHOW = function() gossipClear(); if C_Timer and C_Timer.After then C_Timer.After(0.3, function() pcall(onMerchant) end) else onMerchant() end end
 H.MERCHANT_UPDATE = function() if MerchantFrame and MerchantFrame:IsShown() then onMerchant() end end
-H.QUEST_DETAIL = function() onQuest(false) end
-H.QUEST_COMPLETE = function() onQuest(true) end
+H.QUEST_DETAIL = function() gossipClear(); onQuest(false) end
+H.QUEST_COMPLETE = function() gossipClear(); onQuest(true) end
 H.QUEST_PROGRESS = function() if coreOn() then local _, kind, id = questNPC(); if id then noteSpot(kind, id) end end end
-H.GOSSIP_SHOW = function() if coreOn() then local id = noteUnit("npc"); if id then noteSpot("c", id) end end end
+H.GOSSIP_SHOW = function()
+  if not coreOn() then return end
+  local id = noteUnit("npc"); if id then noteSpot("c", id) end
+  if UnitExists and UnitExists("npc") then local k, oid = parseGUID(UnitGUID("npc")); if k == "o" then noteSoftObject(UnitGUID("npc")) end end
+end
+H.CHAT_MSG_LOOT = function(text) onLootMsg(text, lootDone) end
+H.PLAYER_SOFT_INTERACT_CHANGED = function(_, new) noteSoftObject(new) end
+H.QUEST_FINISHED = gossipClear
 H.PLAYER_TARGET_CHANGED = function() noteName("target"); if coreOn() then noteUnit("target") end end
 H.UPDATE_MOUSEOVER_UNIT = function()
   if GetTime() - lastMo < 0.25 then return end
@@ -1668,9 +1745,9 @@ H.UPDATE_MOUSEOVER_UNIT = function()
   lastMo = GetTime()
   noteUnit("mouseover")
 end
-H.TRAINER_SHOW = function() noteSvc("npc", "t") end
-H.TAXIMAP_OPENED = function() noteSvc("npc", "f") end
-H.BANKFRAME_OPENED = function() noteSvc("npc", "b") end
+H.TRAINER_SHOW = function() gossipClear(); noteSvc("npc", "t") end
+H.TAXIMAP_OPENED = function() gossipClear(); noteSvc("npc", "f") end
+H.BANKFRAME_OPENED = function() gossipClear(); noteSvc("npc", "b") end
 H.AUCTION_HOUSE_SHOW = function()
   pcall(noteSvc, "npc", "a")
   local g = UnitGUID and clean(UnitGUID("npc"))

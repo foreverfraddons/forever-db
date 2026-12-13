@@ -39,7 +39,7 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift")   # DBCollectorData
 
 
 def keyed(d):
@@ -208,7 +208,7 @@ def load_combed(folder):
 
 def merge_recordings(recs):
     agg = {"loot": {}, "vend": {}, "qst": {}, "npc": {}, "obj": {}, "sp": {}, "item": {}, "qsp": {}, "qsrc": {},
-           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}}
+           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}, "gift": {}}
     for _, _, r in recs:
         for key, e in as_dict(r.get("loot")).items():
             e = as_dict(e)
@@ -232,6 +232,12 @@ def merge_recordings(recs):
                     cur[it] = row
                     seen_at[str(it)] = t
             cur["t"] = max(cur["t"], t)
+        for key, e in as_dict(r.get("gift")).items():          # gossip hand-overs (DBCollector v7)
+            if re.match(r"^[co]\d+$", str(key)):
+                g = agg["gift"].setdefault(str(key), {})
+                for it, n in as_dict(e).items():
+                    if str(it).isdigit():
+                        g[int(it)] = g.get(int(it), 0) + int(n or 0)
         for npc, s in as_dict(r.get("svc")).items():          # services seen in game (DBCollector)
             if isinstance(s, str) and str(npc).isdigit():
                 agg["svc"][int(npc)] = "".join(sorted(set(agg["svc"].get(int(npc), "")) | {c for c in s if c in "vritbasf"}))
@@ -1142,6 +1148,15 @@ def build(base, agg):
                 vl.append(npc)
             v = v if isinstance(v, list) else [as_dict(v).get(k) for k in range(1, 5)]
             db["vp"].setdefault(npc, {})[it] = (v + [None] * 4)[:4]
+    # gossip hand-overs: gift[key] = [items] (creature "c123" / object "o456"), only for known npcs / objects / items
+    for key, items in (agg.get("gift") or {}).items():
+        tbl = "npc" if key[0] == "c" else "obj"
+        if key[1:] not in (db.get(tbl) or {}) and int(key[1:]) not in (db.get(tbl) or {}):
+            continue
+        keep = sorted(it for it in items if str(it) in (db.get("item") or {}) or it in (db.get("item") or {}))
+        if keep:
+            gl = db.setdefault("gift", {}).setdefault(key, [])
+            gl.extend(it for it in keep if it not in gl)
     # services seen in game add to the server databases' npcflag letters
     order = "vritbasfq"
     for npc, s in (agg.get("svc") or {}).items():

@@ -754,6 +754,8 @@ def main():
           [4242, 5000] in dj["drop"]["5523"])
     check("collector: vendor rows from every recording", dj["vp"]["200"]["7000"][:2] == [55, 1] and dj["vp"]["200"]["8001"][:2] == [9, 1]
           and dj["vp"]["200"]["5523"][:2] == [125, 5])
+    check("collector: gossip hand-over kept for a known npc + item, unknown npc / bad key left out",
+          dj.get("gift", {}).get("c200") == [5523] and "c999999" not in dj.get("gift", {}) and "x1" not in dj.get("gift", {}))
     check("collector: services added", "r" in dj["nsvc"].get("200", dj["nsvc"].get(200, "")) and "v" in dj["nsvc"]["4242"])
     check("collector: working lists and unknown relay tables left out",
           all("pend" not in json.load(open(os.path.join(dinc, f))) and "rpend" not in json.load(open(os.path.join(dinc, f))) and "junk" not in json.load(open(os.path.join(dinc, f)))
