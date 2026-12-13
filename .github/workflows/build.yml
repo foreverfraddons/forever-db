@@ -280,6 +280,8 @@ jobs:
             (cd "out/$name" && zip -qr "../../dist/$name.zip" "$target")
           done
           gzip -kf dist/forever.json
+          # the API on the real folder before anything is published
+          lua5.1 tests/api_test.lua slices/ForeverDB_API.lua out/forever/ForeverDB
 
       - name: Publish
         if: steps.diff.outputs.changed == 'true'

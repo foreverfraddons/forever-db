@@ -327,9 +327,11 @@ class Comb:
         cur = int(time.time() // 604800)
         for wk, t in tbl.items():
             w = good_id(wk) if not isinstance(wk, int) else wk
-            if not w or not cur - LOOTW_WEEKS <= w <= cur + 1:
-                self.note("removed", s, "lootw", wk, "not a recent week", st)
+            if not w:
+                self.note("removed", s, "lootw", wk, "not a week number", st)
                 continue
+            if not cur - LOOTW_WEEKS <= w <= cur + 1:
+                continue        # an old (or clock-ahead) week: left out quietly - its age isn't the sender's fault
             res = self.t_loot(as_dict(t), s, st, what="lootw")
             if res:
                 out[w] = res

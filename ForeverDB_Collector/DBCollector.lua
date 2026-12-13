@@ -1030,7 +1030,8 @@ local function member(sender)
       end
     end
   end
-  if rosterAt < 0 then readRoster() end
+  -- (read again when it was empty - the guild list arrives a moment after login - or older than 5 minutes)
+  if rosterAt < 0 or not next(roster) or GetTime() - rosterAt > 300 then readRoster() end
   if roster[sender] then return true end
   return rosterShort[s] and sameRealm(sender) or false
 end
@@ -1639,20 +1640,18 @@ function C:CheckInstall(quiet)
     end
   end
   local n = (C_AddOns and C_AddOns.GetNumAddOns or rawget(_G, "GetNumAddOns") or function() return 0 end)()
+  -- (only required folders: an addon that can use ForeverDB_Full when it's there must not nag the players without it)
   local deps = (C_AddOns and C_AddOns.GetAddOnDependencies) or rawget(_G, "GetAddOnDependencies")
-  local optional = (C_AddOns and C_AddOns.GetAddOnOptionalDependencies) or rawget(_G, "GetAddOnOptionalDependencies")
   local want = {}
   for i = 1, tonumber(n) or 0 do
     local info = (C_AddOns and C_AddOns.GetAddOnInfo or rawget(_G, "GetAddOnInfo"))
     local ok, name = pcall(info, i)
     local a = ok and name and addon(name)
     if a and a.on and not tostring(name):match("^ForeverDB") then
-      for _, f in ipairs({ deps, optional }) do
-        if f then
-          local list = { pcall(f, i) }
-          for j = 2, #list do
-            for _, folder in ipairs(C.FOLDERS) do if list[j] == folder then want[folder] = want[folder] or name end end
-          end
+      if deps then
+        local list = { pcall(deps, i) }
+        for j = 2, #list do
+          for _, folder in ipairs(C.FOLDERS) do if list[j] == folder then want[folder] = want[folder] or name end end
         end
       end
     end
@@ -1666,6 +1665,10 @@ function C:CheckInstall(quiet)
     end
   end
   C.installIssues = issues
+  -- at login: said once a day for the same problems (PLAYER_LOGIN also fires on every /reload)
+  local sig, d = table.concat(issues, "|"), D()
+  if quiet and #issues > 0 and d.installSaid == sig and now() - (tonumber(d.installAt) or 0) < 86400 then return issues end
+  if #issues > 0 then d.installSaid, d.installAt = sig, now() else d.installSaid, d.installAt = nil, nil end
   if #issues > 0 then
     say("install check - " .. #issues .. (#issues == 1 and " thing" or " things") .. " to fix (/dbc check):")
     for _, s in ipairs(issues) do say("  " .. s) end

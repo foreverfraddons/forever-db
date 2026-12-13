@@ -225,13 +225,13 @@ Tables:
 | `spm` | map spots (uiMap, 0-1000): Forever positions for things without world coordinates + recordings |
 | `seen` | `{"c123" / "o45" / "i67": {item: [drops, looted corpses / opens]}}` the **sample size** behind every recorded drop rate (Drop Tables + the collector): a rate from 3 corpses and one from 3,000 look the same in `drop` - check here |
 | `seenr` | the same, for the **last 4 weeks** only (ForeverDB_Collector v8's weekly tallies): a recent rate beside the all-time one |
-| `qflag` | `{quest: letters}` b breadcrumb, x part of an exclusive group (`qx[5]` lists the others), u unobtainable (never implemented / the newest client doesn't know it), n no known way to start yet (no giver, no item starts it - a data gap), e only during a game event (every giver is an event NPC), c class-only, A / H one faction's races only, p repeatable |
+| `qflag` | `{quest: letters}` b breadcrumb, x part of an exclusive group (`qx[5]` lists the others), u unobtainable (never implemented, the newest client doesn't know it, a `<UNUSED>` / `<NYI>` / `<TEST>` title or none), n no known way to start yet (no giver, no item starts it - a data gap), e only during a game event (every giver is an event NPC), c class-only, A / H one faction's races only, p repeatable |
 | `gaps` | `{"q<quest>" / "c<npc>" / "o<object>": letters}` what the database still lacks - quests: g giver, e ender, s a giver's spot, t an ender's spot, x details (`qx`), n title; quest givers / enders, vendors, trainers: n name, s spot. Per zone in COVERAGE.md |
-| `recipe` | `{spell: {s = skill line, l = learnable at, y / g / r = yellow / green / grey at, m = item made, re = {reagent item: count}, t = {trainer npc, ...}, i = {recipe item that teaches it, ...}}}` every profession recipe (the client's SkillLineAbility + spells, the servers' trainers, recipe items' "teaches" effect) |
+| `recipe` | `{spell: {s = skill line, l = learnable at, y / g / r = yellow / green / grey at, m = item made, re = {reagent item: count}, t = {trainer npc, ...}, i = {recipe item that teaches it, ...}}}` every profession recipe that makes an item or uses reagents (the client's SkillLineAbility + spells, the servers' trainers, recipe items' "teaches" effect); not the rank / ability spells, nor recipes for items the database has no name for |
 | `rmade` | `{item: {recipe spell, ...}}` what makes an item |
-| `gnode` | `{object: {k = "h" herb / "m" ore / "f" fishing pool, sk = skill needed (nil = not known), z = {uiMap: spawns}, i = {items it gives}}}` gathering nodes: the skill from the client's locks, fishing pools from the server databases, spots in `spw` / `spm` (servers + recordings) |
-| `rarenpc` | `{npc: {r = 2 rare elite / 4 rare, lv = {min, max}, z = {uiMap: spawns}, n = sightings recorded, gap = shortest gap between two sightings in seconds (a respawn hint), i = {items it drops}}}` |
-| `treasure` | `{object: {lp = lockpicking skill (0 = none), z = {uiMap: spawns}, i = {items}}}` lootable objects that aren't gathering nodes, quest objects, crafting spots or crates holding only quest items (chests, footlockers, clams ...) |
+| `gnode` | `{object: {k = "h" herb / "m" ore / "f" fishing pool, sk = skill needed (nil = not known), z = {uiMap: spawns}, i = {items it gives}}}` gathering nodes: the skill from the client's locks, fishing pools from the server databases, else (no lock) by what it gives; spots in `spw` / `spm` (servers + recordings) |
+| `rarenpc` | hostile rares (NPCs friendly to a side are left out): `{npc: {r = 2 rare elite / 4 rare, lv = {min, max}, z = {uiMap: spawns}, n = sightings recorded, gap = shortest gap between two sightings in seconds (a respawn hint), i = {items it drops}}}` |
+| `treasure` | `{object: {lp = lockpicking skill (0 = none), z = {uiMap: spawns}, i = {items}}}` lootable objects with a known spot that aren't gathering nodes, quest givers / objectives, crafting spots or containers whose most likely item is a quest item or key (chests, footlockers, clams ...) |
 | `secret` | `{"o<object>" / "c<npc>" / "q<quest>" / "i<item>": text}` hidden objects and secret chains, entered by hand in `fixes.json` with the source of each |
 
 The master `forever.json` (release asset) also has `spz` (all Forever map positions), `loc`
@@ -304,9 +304,9 @@ the build only stamps its version.
 - **Only new data:** every fact is checked against the loaded ForeverDB and skipped when the database already has
   it. Kills are counted (drop rates need them); the same corpse is never counted twice.
 - **Consent:** recording is on; the first login asks "Yes, help / No thanks". `/dbc on`, `/dbc off`, `/dbc` (status).
-- **Install check (v8):** 20 s after login it says once (only when something is wrong) if this isn't the WoW Forever
+- **Install check (v8):** 20 s after login it says (only when something is wrong; the same problems once a day) if this isn't the WoW Forever
   1.60 client, if the ForeverDB folder is missing, switched off or from another build than the collector, or if an
-  addon that uses ForeverDB_Full / _Locales / _Nav / _Nav_Instances finds that folder missing or switched off.
+  addon that requires ForeverDB_Full / _Locales / _Nav / _Nav_Instances (RequiredDeps) finds that folder missing or switched off.
   `/dbc check` runs it any time. `DBCollector:CheckInstall()` returns the list.
 - **Recent loot (v8):** `lootw[week][key] = { n, i }` - the same loot tallies per week (`time() / 604800`), the last 5
   weeks kept; the database turns them into `seenr` (the last 4 weeks). Not shared in game, not counted separately by

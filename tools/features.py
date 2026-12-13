@@ -6,8 +6,9 @@ client's tables, the server databases and players' recordings (never a website):
                     during a game event, c class-only, A / H one faction's races only, p repeatable
   gaps[key]         what the database still lacks: "q<id>" g giver, e ender, s giver spot, t ender spot, x details,
                     n title; "c<id>" / "o<id>" (quest givers / enders, vendors, trainers) n name, s spot
-  recipe[spell]     {s skill line, l learnable at, y / g / r yellow / green / grey, m item made, r {reagent: count},
-                    t [trainer npcs], i [recipe items that teach it]}  (professions)
+  recipe[spell]     {s skill line, l learnable at, y / g / r yellow / green / grey, m item made, re {reagent: count},
+                    t [trainer npcs], i [recipe items that teach it]}  (profession spells that make an item or use
+                    reagents - not the rank / ability spells)
   rmade[item]       [recipe spells that make it]
   gnode[object]     {k "h" herb / "m" ore / "f" fishing pool, sk skill (None = unknown), z {uiMap: spawns}, i [items]}
   rarenpc[npc]      {r rank (2 rare elite, 4 rare), lv [min, max], z {uiMap: spawns}, n sightings, gap respawn hint s,
@@ -17,7 +18,9 @@ client's tables, the server databases and players' recordings (never a website):
 import re
 
 PROFESSIONS = {164, 165, 171, 185, 186, 197, 202, 333, 129, 356, 182, 393, 755}
-HORDE, ALLIANCE = 2 | 16 | 32 | 128, 1 | 4 | 8 | 64
+# race bits; Forever also marks its own faction quests with bit 32 (Alliance) / bit 33 (Horde) (independent review 1)
+HORDE, ALLIANCE = 2 | 16 | 32 | 128 | (1 << 33), 1 | 4 | 8 | 64 | (1 << 32)
+JUNK_TITLE = re.compile(r"<\s*(unused|nyi|test|txt)\s*>|^\s*\[?(unused|test)\b", re.I)
 ZONE_SAMPLE = 400            # spawn points looked at per object / npc for its zones
 TOP_ITEMS = 8
 
@@ -66,7 +69,8 @@ def quest_flags(db):
         if excl:
             f += "x"
         givers = _get(db.get("qg") or {}, qi) or []
-        if qi in nyi or qi in noclient:
+        title = _name(_get(db.get("quest") or {}, qi))
+        if qi in nyi or qi in noclient or not title or JUNK_TITLE.search(str(title)):
             f += "u"
         elif not givers and qi not in started:
             f += "n"
@@ -126,7 +130,7 @@ def coverage(db):
         want.update(x for x in g + e if isinstance(x, str))
         z = _qx(db, qi, 11)
         zname = _name(_get(area, z)) if isinstance(z, int) and z > 0 else None
-        zone = zname or "(no zone)"
+        zone = zname or ("(quest category %d: class / profession / event)" % -z if isinstance(z, int) and z < 0 else "(no zone)")
         rep = zones.setdefault(zone, {"quests": 0, "g": 0, "e": 0, "s": 0, "t": 0, "x": 0, "n": 0, "ex": []})
         rep["quests"] += 1
         for letter in gaps.get(key, ""):
@@ -193,6 +197,10 @@ def recipes(db):
         reag = (_get(spell, si) or {}).get("reag") if isinstance(_get(spell, si), dict) else None
         if reag:
             e["re"] = {_k(k): v for k, v in reag.items()}
+        if not made and not reag:
+            continue                          # a profession rank / ability spell (Apprentice Blacksmithing, Find Herbs)
+        if made and not _name(_get(db.get("item") or {}, made)):
+            continue                          # makes an item the database has no name for (not in WoW Forever)
         rec[si] = e
     for npc, tr in (db.get("trainer") or {}).items():
         for k in ((tr or {}).get("s") or {}):
@@ -266,15 +274,22 @@ def gather_nodes(db, place, loot=None):
             out[_k(obj)] = {"k": g[0], "sk": g[1]}
     for obj in (db.get("gofish") or {}):
         out.setdefault(_k(obj), {"k": "f", "sk": None})
-    # not in the lock tables: what it gives most surely (herb = trade goods / herb 7.9, ore = trade goods / metal &
-    # stone 7.7; gems and quest items beside them don't count)
+    # no lock at all (chests and crates have one): what it gives - the most likely item is a herb (trade goods / herb
+    # 7.9) or ore (metal & stone 7.7) at 50%+, or every item is a herb / every item is ore when the rates aren't known
+    # (Forever's own herb nodes)
+    def kind(it):
+        r = _get(items, it)
+        return ("h" if r[5] == 9 else "m" if r[5] == 7 else None) if isinstance(r, list) and len(r) > 5 and r[4] == 7 else None
     for key, rows in loot.items():
-        if key[0] != "o" or _k(key[1:]) in out or not rows:
+        oid = _k(key[1:])
+        if key[0] != "o" or oid in out or not rows or (glock and _get(golock, oid) is not None):     # (no lock table: all)
             continue
         best = max(rows, key=lambda p: p[0])
-        r = _get(items, best[1])
-        if best[0] >= 5000 and isinstance(r, list) and len(r) > 5 and r[4] == 7 and r[5] in (7, 9):
-            out[_k(key[1:])] = {"k": "h" if r[5] == 9 else "m", "sk": None}
+        kinds = {kind(it) for _, it in rows}
+        if best[0] >= 5000 and kind(best[1]):
+            out[oid] = {"k": kind(best[1]), "sk": None}
+        elif all(c == 0 for c, _ in rows) and len(kinds) == 1 and None not in kinds:
+            out[oid] = {"k": kinds.pop(), "sk": None}
     for obj, e in out.items():
         z = zones(db, "o%s" % obj, place)
         if z:
@@ -294,6 +309,8 @@ def rares(db, place, loot=None):
         if not isinstance(row, list) or len(row) < 5 or row[4] not in (2, 4):
             continue
         n = _k(npc)
+        if _get(db.get("nfac") or {}, n):
+            continue                          # friendly to a side: a guard / officer the client ranks rare elite
         e = {"r": row[4], "lv": [row[2], row[3]]}
         z = zones(db, "c%s" % n, place)
         if z:
@@ -324,6 +341,7 @@ def treasures(db, place, gnodes, loot=None):
             if isinstance(oid, int):
                 quest_objs.add("o%d" % oid)
     skip = set(map(_k, (db.get("gofocus") or {}))) | set(gnodes)
+    qsrc_objs = {x for lst in (db.get("qsrc") or {}).values() for x in (lst or []) if isinstance(x, str)}
     lp = db.get("oskill") or db.get("lockpicking") or {}
     out = {}
     for key, rows in loot.items():
@@ -332,14 +350,19 @@ def treasures(db, place, gnodes, loot=None):
         oid = _k(key[1:])
         if oid in skip or key in quest_objs:
             continue
-        # a container that only holds quest items belongs to its quest, not a treasure
-        real = [it for _, it in rows if isinstance(_get(items, it), list) and len(_get(items, it)) > 4 and _get(items, it)[4] != 12]
-        if not real:
+        # judged by what it most likely gives: a quest item / key at 50%+ makes it the quest's container
+        best = max(rows, key=lambda p: p[0])
+        br = _get(items, best[1])
+        if not isinstance(br, list) or len(br) < 5 or (br[4] in (12, 13) and best[0] >= 5000):
             continue
-        e = {"lp": _get(lp, oid) or 0}
+        if all(isinstance(_get(items, it), list) and len(_get(items, it)) > 4 and _get(items, it)[4] in (12, 13) for _, it in rows):
+            continue
+        if key in qsrc_objs:
+            continue                          # players saw a quest objective count up after looting it
         z = zones(db, key, place)
-        if z:
-            e["z"] = z
+        if not z:
+            continue                          # nobody knows where it stands: no use as a treasure
+        e = {"lp": _get(lp, oid) or 0, "z": z}
         e["i"] = _top(loot, key)
         out[oid] = e
     return out

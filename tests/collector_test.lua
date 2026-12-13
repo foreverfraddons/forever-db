@@ -511,7 +511,16 @@ do
   GetAddOnDependencies = function(i) local a = addons[order[i]]; return unpack(a.deps or {}) end
   GetAddOnOptionalDependencies = function(i) local a = addons[order[i]]; return unpack(a.opt or {}) end
   local iss = C:CheckInstall(true)
-  check("install check: a missing ForeverDB_Nav another addon uses is named", #iss == 1 and iss[1]:find("Questicus uses ForeverDB_Nav"))
+  check("install check: an optional folder that isn't installed is fine", #iss == 0)
+  addons.Questicus.deps = { "ForeverDB", "ForeverDB_Nav" }
+  iss = C:CheckInstall(true)
+  check("install check: a missing ForeverDB_Nav another addon requires is named", #iss == 1 and iss[1]:find("Questicus uses ForeverDB_Nav"))
+  local said = 0
+  local real = DEFAULT_CHAT_FRAME.AddMessage
+  DEFAULT_CHAT_FRAME.AddMessage = function(self, m) said = said + 1; return real(self, m) end
+  C:CheckInstall(true)
+  DEFAULT_CHAT_FRAME.AddMessage = real
+  check("install check: the same problems aren't said again at the next /reload", said == 0)
   addons.ForeverDB_Nav = { v = "x", on = 1 }
   check("install check: all in place = nothing said", #C:CheckInstall(true) == 0)
   addons.ForeverDB.v = "2026.12.12.200"

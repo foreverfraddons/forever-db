@@ -6,7 +6,8 @@ file `ForeverDB_API.lua` in the `ForeverDB` folder, loaded after the data.
 ```lua
 -- your .toc:  ## OptionalDeps: ForeverDB   (or RequiredDeps)
 -- your .pkgmeta (CurseForge): required-dependencies: - forever-db
-local loaded = C_AddOns and C_AddOns.LoadAddOn("ForeverDB") or LoadAddOn("ForeverDB")   -- ForeverDB is LoadOnDemand
+local load = (C_AddOns and C_AddOns.LoadAddOn) or LoadAddOn   -- ForeverDB is LoadOnDemand
+if load then load("ForeverDB") end
 local DB = ForeverDBAPI
 if DB then
   local npc = DB.GetNPC(61)                 -- { id, name = "Thuros Lightfingers", minLevel = 11, ..., rare = {...} }
@@ -16,8 +17,10 @@ if DB then
 end
 ```
 
-Every function takes a number (or a numeric string) and returns a **copy** (change it as you like) or `nil` when the
-database doesn't know the id. The raw tables stay in the `ForeverDB` global; their layout is in the README.
+Every function takes a number (or a numeric string) and returns a **copy** (change it as you like). The `Get...`
+functions return `nil` when the database doesn't know the id; the list functions (`GetDrops`, `RecipesFor`, `...In`)
+return an empty list, and `QuestFlags` returns `{ letters = "" }`. The raw tables stay in the `ForeverDB` global;
+their layout is in the README.
 
 ## Versions
 
@@ -54,8 +57,9 @@ for at least one more schema before it goes. Changes are announced in the releas
 
 ## Where the data comes from
 
-The WoW Forever client's own tables first, then the server databases (VMaNGOS, cMaNGOS), QuestieDB's Forever data,
-AllTheThings, Drop Tables and players' recordings - checked every 30 minutes before they reach a release. No website's
-data. See [TRUST.md](TRUST.md) and the README.
+The WoW Forever client's own tables first, then players' recordings (other players' only after the 30-minute checkup),
+the server databases (VMaNGOS, cMaNGOS), QuestieDB's Forever data, AllTheThings and Drop Tables. No website is scraped;
+the one website source, Kovarel's reputation reference, is used with its author's permission. See [TRUST.md](TRUST.md)
+and the README.
 
 Questions and requests: open an issue on GitHub, or `/bug` in game (ForeverDB_Collector).

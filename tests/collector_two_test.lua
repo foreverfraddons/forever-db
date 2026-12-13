@@ -6,6 +6,7 @@ local T = 1000
 local bus = {}
 local envs = {}
 ROSTER = { "Alice-Realm", "Kay-Realm" }
+math.randomseed(tonumber(os.getenv("SEED") or "") or 7)   -- the collectors' random delays and ids: the same every run
 local function mk(name, sink)
   local env = setmetatable({}, { __index = _G })
   env._G = env

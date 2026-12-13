@@ -100,7 +100,7 @@ function API.GetDrops(item)
         if s and s[item] then e.looted = s[item][2] end
         local sr = row("seenr", key)
         if sr and sr[item] and sr[item][2] > 0 then
-          e.recent = { chance = sr[item][1] / sr[item][2], looted = sr[item][2] }
+          e.recent = { chance = math.min(1, sr[item][1] / sr[item][2]), looted = sr[item][2] }
         end
         out[#out + 1] = e
       end

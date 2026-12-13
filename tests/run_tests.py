@@ -1007,6 +1007,26 @@ def feature_checks(tmp, check):
     lw = (list(out.values())[0] or {}).get("lootw") or {}
     check("comb: lootw keeps recent weeks (checked like loot), drops old / future weeks and bad keys",
           list(map(int, lw)) == [cur] and list(lw[cur if cur in lw else str(cur)]) == ["c:6"])
+    # review round 1: Forever's faction bits, junk titles, rank spells, crates with locks, quest containers, old weeks
+    d3 = {"quest": {93963: ["Exploring the Alliance"], 93739: ["Exploring the Horde"], 50: ["<UNUSED> Old"], 51: [None]},
+          "qg": {93963: ["c10"], 93739: ["c10"]}, "qx": {93963: [1 << 32], 93739: [1 << 33]},
+          "sla": {2018: [[164, 1, 0, 0, 0, 0, 0, 0]]}, "item": {2770: ["Copper Ore", 1, 0, 10, 7, 7], 3000: ["Key", 1, 0, 1, 13, 0],
+                                                               118: ["Potion", 1, 0, 5, 0, 0]},
+          "golock": {3689: 57}, "glock": {7: ["m", 1]}, "odrop": {2770: [[3689, 6000]], 3000: [[2689, 9000]], 118: [[2689, 200]]},
+          "spw": {"o2689": [[0, 1, 1]], "o3689": [[0, 1, 1]]}, "obj": {3689: ["Weapon Crate"], 2689: ["Stone of Binding"]}}
+    F.build_all(d3, place)
+    check("review 1: Forever's own faction bits (32 Alliance, 33 Horde)", d3["qflag"].get(93963) == "A" and d3["qflag"].get(93739) == "H")
+    check("review 1: <UNUSED> titles and blank rows are unobtainable, not gaps", "u" in d3["qflag"][50] and "u" in d3["qflag"][51]
+          and "q50" not in d3["gaps"] and "q51" not in d3["gaps"])
+    check("review 1: a profession rank spell isn't a recipe", 2018 not in d3["recipe"])
+    check("review 1: a crate with a (non-gathering) lock isn't ore; a container of a key isn't a treasure",
+          3689 not in d3["gnode"] and 2689 not in d3["treasure"] and 3689 in d3["treasure"])
+    old = {"id": "aaaaaaaaaaaa", "lootw": {str(cur - 30): {"c:6": {"n": 3, "i": {"2589": 1}}}}}
+    cmb2 = CB.Comb({"npc": {"6": ["Kobold Vermin", None, 1, 2, 0]}, "item": {"2589": ["Linen Cloth", 1]}}, {})
+    cmb2.files = []
+    _, stats2, blocked2 = cmb2.run([("dbc-u222222222222xbbbbbb-e%d" % i, "DBCollectorData", old) for i in range(1, 13)])
+    check("review 1: weeks that aged out aren't junk (an honest sender isn't blocked)",
+          not blocked2 and all(v.get("removed", 0) == 0 for v in stats2.values()))
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))
