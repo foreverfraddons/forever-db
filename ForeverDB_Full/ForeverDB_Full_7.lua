@@ -2595,6 +2595,8 @@ t[94373]={o="Bring 2 Frostmane Bear Pendants to Teo Hammerstorm in Anvilmar."}
 t[94374]={o="Find the Spirit Stone and drink the Earth Sapta."}
 t[94375]={o="Bring the Rough Quartz to Teo Hammerstorm in Anvilmar."}
 t[94399]={o="Collect 5 Diemetradon Meats and 5 Pterrodax Meats for Mor'vek in Un'Goro Crater."}
+t[94400]={o="Mor'vek wants you to slay 5 Gorishi Wasps and 5 Gorishi Tunnelers."}
+t[94401]={o="Mor'vek wants you to kill 8 Stegodons in Terror Run."}
 t[94411]={o="Slay 6 High Order Apprentices in Shen'dar Highlands."}
 t[94413]={o="Slay 6 Windshaper Novice Seers in Shen'dar Highlands."}
 t[94414]={o="Speak with Halaan Hawk-Eye and borrow his gift to view the anchor pylon in the distance."}
