@@ -53,10 +53,20 @@ def _has_spot(db, key):
     return bool(_get(db.get("spw") or {}, key) or _get(db.get("spm") or {}, key))
 
 
+def _started(db):
+    """quests an item starts: start, and the client's own item "starts quest" field (iinfo row[7]) - 131 quests only
+    the client names (review of Questicus R-3: Heart of the Obliterator 93163, Stomping Giants 96265)"""
+    s = {_k(q) for q in (db.get("start") or {}).values() if q is not None}
+    for row in (db.get("iinfo") or {}).values():
+        if isinstance(row, list) and len(row) > 7 and isinstance(row[7], int) and row[7] > 0:
+            s.add(row[7])
+    return s
+
+
 # ------------------------------------------------------------------ #6 quest flags
 def quest_flags(db):
     out = {}
-    started = {_k(q) for q in (db.get("start") or {}).values() if q is not None}
+    started = _started(db)
     nevent = db.get("nevent") or {}
     nyi = {int(k[1:]) for k in (db.get("nyi") or {}) if str(k).startswith("q") and str(k)[1:].isdigit()}
     for q in (db.get("quest") or {}):
@@ -72,7 +82,9 @@ def quest_flags(db):
         # (Questicus V2 R-3: qnoclient isn't proof - 751 of its quests have givers / are Forever's own; only what's
         # certain: marked never implemented in fixes.json, a <UNUSED> / <NYI> / <TEST> / <TXT> title, or no title)
         # (no title: certain only when nothing gives it either - 96087, a real Forever weekly, has a giver but no title)
-        if qi in nyi or JUNK_TITLE.search(str(title or "")) or (not title and not givers and qi not in started):
+        # (a quest with a known reputation reward - qrep - is real even without a title: 98830)
+        if qi in nyi or JUNK_TITLE.search(str(title or "")) or (
+                not title and not givers and qi not in started and not _get(db.get("qrep") or {}, qi)):
             f += "u"
         elif not givers and qi not in started:
             f += "n"
@@ -102,7 +114,7 @@ def coverage(db):
     """-> (gaps table, report). The report counts the gaps per zone (QuestieDB's zoneOrSort, area names)."""
     gaps, zones = {}, {}
     area = db.get("area") or {}
-    started = {_k(q) for q in (db.get("start") or {}).values() if q is not None}
+    started = _started(db)
     flags = db.get("qflag") or {}
 
     def add(key, letter):

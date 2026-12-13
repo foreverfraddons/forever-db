@@ -1024,10 +1024,13 @@ def feature_checks(tmp, check):
     F.build_all(d4, place)
     check("review 2: 'Test of Faith' is a real quest, '<TEST> Thing' isn't", "u" not in d4["qflag"].get(1149, "") and "u" in d4["qflag"][52])
     d5 = {"quest": {308: ["Distracting Jarven"], 96087: [None], 92454: [None]}, "qg": {308: ["c1"], 96087: ["c227853"]},
-          "qnoclient": {308: 1, 96087: 1}}
+          "qnoclient": {308: 1, 96087: 1}, "iinfo": {257126: [1, 1, 1, 0, 0, None, None, 93163]}, "qrep": {98830: {"59": 250}}}
+    d5["quest"].update({93163: [None], 98830: [None]})
     F.build_all(d5, place)
     check("Questicus R-3: qnoclient isn't 'never in the game'; a giver without a title isn't either; no title + no giver is",
           "u" not in d5["qflag"].get(308, "") and "u" not in d5["qflag"].get(96087, "") and "u" in d5["qflag"].get(92454, ""))
+    check("review of R-3: a quest the client says an item starts, or with a reputation reward, isn't 'never in the game'",
+          "u" not in d5["qflag"].get(93163, "") and "n" not in d5["qflag"].get(93163, "") and "u" not in d5["qflag"].get(98830, ""))
     check("review 2: a rare friendly to both lists (killable) stays, a one-side guard goes", 5 in d4["rarenpc"] and 6 not in d4["rarenpc"])
     check("review 1: a crate with a (non-gathering) lock isn't ore; a container of a key isn't a treasure",
           3689 not in d3["gnode"] and 2689 not in d3["treasure"] and 3689 in d3["treasure"])
