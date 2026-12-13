@@ -7,7 +7,6 @@ if not L or ForeverDBLocaleAll then W = setmetatable({}, { __index = function() 
 D.loc = D.loc or {}
 if W["koKR"] then D.loc["koKR"] = D.loc["koKR"] or {}; D.loc["koKR"]["qtext"] = D.loc["koKR"]["qtext"] or {} end
 ;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
-t[7795]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Clavicus Knavingham."}
 t[78]={d="자넬 도와줄 만한 사람을 알고 있네. 내가 스톰윈드 경비병을 지휘하던 시절에 우리는 다크샤이어에 있는 진홍 까마귀 선술집에서 술을 마시곤 했지. 선술집주인 스미츠는 그 지역에서 일어나는 일이라면 모르는 게 없었다네. 그에게 이 일지를 보여주고 뭔가 알고 있는지 물어보게나.",o="선술집주인 스미츠에게 색 바랜 일지 페이지를 가져가야 합니다."}
 t[780]={d="동쪽에 있는 칼날가시 협곡의 전투멧돼지들이 우리 부족의 사냥터를 침범하고 있소. 그 전투맷돼지들은 우리와 전쟁 중인 뾰족털 가시멧돼지 놈들이 조련시킨 것이오.$b$b이 괘씸한 짐승들을 처치하고 우리 아이들을 위해 스튜를 만들 수 있도록 주둥이와 갈비살을 몇 점 가져다주시오.",o="나라체 야영지에 있는 그룰 호크윈드가 전투멧돼지를 처치하고 전투멧돼지 주둥이 8개와 전투멧돼지 갈비살 8점을 가져다 달라고 부탁했습니다."}
 t[7800]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Raedon Duskstriker."}
@@ -2034,8 +2033,6 @@ t[95951]={o="터너의 벌목지에 있는 인부 장작더미에서 목재 묶�
 t[95955]={o="민물악어 10마리를 꿰뚫은 후 로그마에 있는 탄자니에게 가야 합니다."}
 t[95957]={o="지즈플링크의 거품 이는 잔을 화약심지 항구에 있는 그레이 돈브라이트에게 전달해야 합니다."}
 t[95961]={o="화약심지 항구에서 그레이 돈브라이트를 찾아야 합니다."}
-end)()
-;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
 t[95975]={o="야생화 20송이를 채집해 파홀드 성채의 테사 돈브라이트에게 전달해야 합니다."}
 t[95981]={o="공동묘지에 있는 어둠의 사제 알리스터를 위해 달라란 마술사 8명과 달라란 파수꾼 8명을 처치해야 합니다."}
 t[95982]={o="짭짤한 해산물 스튜 10개를 화약심지 항구에 있는 야스퍼 기어토글에게 전달해야 합니다."}
@@ -2043,6 +2040,8 @@ t[95983]={o="갉아 먹힌 해골을 테랄의 감시터에 있는 감시자 코
 t[95984]={o="온전한 타조 부리를 테랄의 감시터에 있는 감시자 코넬리우스에게 가져가야 합니다."}
 t[95986]={o="타조의 부름을 사용해 사자 무리의 우두머리를 불러내야 합니다. 야수를 처치한 후 그 가죽을 테랄의 감시터에 있는 감시자 코넬리우스에게 가져가야 합니다."}
 t[95988]={o="포복자 타액 3개, 신선한 미끼, 고블린 탈지제, 기한이 지난 독극물을 모아 화약심지 항구의 여관주인 지즈플링크에게 전달해야 합니다."}
+end)()
+;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
 t[95991]={o="유령아귀 송곳니를 파홀드 성채에 있는 휘틀리에게 가져가야 합니다."}
 t[95992]={o="유령아귀 송곳니를 로그마에 있는 탄자니에게 가져가야 합니다."}
 t[95998]={o="샘의 작은 모닥불 주위에 앉은 다음, \"휴식 강화\" 강화 효과를 받을 때까지 기다려야 합니다."}
@@ -3874,7 +3873,6 @@ t[3502]="어느 드레나이의 잡동사니..."
 t[3503]="사나스의 스승"
 t[3504]="배신"
 t[3505]="배신"
-t[3506]="배신"
 t[3507]="배신"
 t[3508]="보호막 파괴"
 t[3509]="악마의 이름"
@@ -5618,9 +5616,9 @@ t[7815]="무쇠턱바다거북 처치"
 t[78150]="도서관의 친구"
 t[7816]="감메리타 처치"
 t[7817]="마법 옷감 기부"
+t[7818]="룬무늬 옷감 기부"
 end)()
 ;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["quest"]
-t[7818]="룬무늬 옷감 기부"
 t[7819]="룬무늬 옷감 추가 기부"
 t[782]="깨어진 동맹"
 t[7820]="양모 옷감 기부"

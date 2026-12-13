@@ -80329,7 +80329,6 @@ t[3501]={d="儘管你可能找不到純淨無暇德萊尼水晶，但是在你�
 t[3502]={d="Well, after that display of voracious greed, I feel nauseous.$B$BRegardless, I shall not dwell too long on your material addiction.$B$BFor each imperfect draenethyst fragment you turn in, I shall reward you with more junk. My junk heap gets smaller while your junk heap gets larger. On Draenor we call this a 'win-win' situation.",o="將有瑕疵的德萊尼水晶碎片交給庫米沙。詛咒之地的任何怪物都有可能攜帶著這樣的碎片。"}
 t[3504]={d="Betraying, thieving woman! That's what I call her--that's all she'll ever be!$B$BI may have made a grave mistake, $N. I trusted a blood elf. What's worse, I trusted a woman!$B$BShe claimed Azshara would hold great riches... powerful items. I simply send some warriors with her to protect her and I would be rewarded. Well, look who's the fool--she's killed them all.$B$BI want vengeance, $N, but I can't afford to send anyone else. Find Ag'tor at Valormok, north of the Haldarr Encampment. He'll tell you more.",o="把這封給阿格圖的密信交給艾薩拉的阿格圖·血拳。"}
 t[3505]={d="I thought as much.$B$BWe start our crusade against her workers along the southern bluffs on the northern peninsula of Azshara. Kill them with bloody rage--let them know they've betrayed the wrong allies.$B$BDo not concern yourself with her yet--she spends most of her time with her bodyguards searching Azshara. It would be prudent after you've slain her workers to find her personal camp. Scouting out where we can attack her would be wise. Perhaps there is something there we can use to provoke her.",o="擊殺6個血精靈搜尋者和6個血精靈勘測員，然後找到雷姆托里的力量來源。"}
-t[3506]={d="A few more moments of thought brings a few ideas to mind, one of which brings a smile to your face: perhaps destroying the crystals would upset the blood elf responsible for the slaughter of so many orcs and the betrayal of Belgrom?$B$BYou continue to decipher more of the script and pictures and realize that one of the crystals is tied to the creator of the circle--the others are tied to something far more sinister.$B$BYou close the book and begin to decide which crystal to destroy. ",o="摧毀大法師雷姆托裏攜帶的奧術聚焦水晶並殺死她。然後把她的腦袋交給艾薩拉的阿格圖·血拳。"}
 t[3507]={d="Return to Belgrom in Orgrimmar. He will want to see her head for himself! We'll return there shortly.$B$BAh, this is indeed a good day. Thank you for your help, $N.",o="與奧格瑞瑪的貝爾戈洛姆·石槌談壹談。"}
 t[3508]={d="You are foolhardy, $N. It is an admirable quality of your kind - to blindly enter battle when you have little to no chance of success. I will assist you, if only to see just one of Razelikh's minions fall.$B$BTo break the ward placed over Razelikh's subordinates will take time and require the acquisition of rare artifacts.$B$BBe still, I must first perform the enlightenment ritual. The information I gather will assist me in forging weapons of great power.",o="等待洛拉姆斯完成啟迪法術。"}
 t[3509]={d="There is only one way to harm the demon lord and his minions. A weapon of power must be forged bearing his true name.$B$BWhen such a weapon is forged, the demon and all under his command are vulnerable.$B$BA lesser deity resides in Azshara: Lord Arkkoroc. You must seek him out but be warned, his minions will stop at nothing to destroy you if you are discovered.$B$BUndoubtedly, you will have to pay a price for such information. ",o="與艾薩拉的亞考羅克談一談。你應該在海邊搜索亞考蘭神殿。"}
@@ -80440,10 +80439,10 @@ t[380]={d="我們的一項最重要的任務就是獲取賴以生存的自然資
 t[3801]={d="你好，$N。我是弗蘭克羅恩·鑄鐵。沒錯，正是我創造了以石頭為基礎的建築方法。在探索這個飽受戰爭創傷的世界的旅途中，你一定見過了不少由我設計建造的建築物。$B$B你也許想要知道我為什麼在這裡，以及我想要你幫我做些什麼——這些問題都很合理。$B$B我當然需要你的幫助。作為請求你幫助我的交換條件，我會給你一把鑰匙，讓你得以進入這座由我建造的……被詛咒的城市。",o="如果你想要得到進入這座城市主城區的鑰匙，就去和弗蘭克羅恩·鑄鐵談話。"}
 t[3802]={d="你可以在秩序競技場外的工匠大廳裡找到弗諾斯·達克維爾。殺掉那個卑鄙的傢伙，拿回我的鐵膽之錘。$B$B把鐵膽之錘拿到索瑞森神殿去，然後把它放在正確的地方——就是我的雕像的手裡。$B$B當你把鐵膽之錘放上去之後，我存放主宰鑰匙的那個小機關將會打開。更重要的是，鐵膽之錘將會永遠掌握在我的手中。如果有人想要拿走戰錘的話，那整座雕像和戰錘都會碎裂，永遠無法修復。",o="殺掉弗諾斯·達克維爾並拿回戰錘鐵膽。把鐵膽之錘拿到索瑞森神殿去，將其放在弗蘭克羅恩·鑄鐵的雕像上。"}
 t[381]={d="得知我們在金礦的進展非常順利，你一定很開心吧？得益於你的幫助，我們終於可以把注意力放到別的事情上了。$b$b我的斥候報告說，一支血色十字軍的小分隊在東南方建立了營地。血色十字軍是一個卑鄙的組織，他們視我們為死敵，只要有一個亡靈——無論是巫妖王的爪牙還是我們被遺忘者——還活著，他們就不會停止追殺我們的行動。所以我們必須先發制人！$b$b你要多加小心，這些邪惡而狂妄的十字軍是一群非常危險的傢伙。",o="從血色信徒和血色新兵身上收集12枚血色十字軍臂章，把它們交給執行官阿倫。"}
-end)()
-;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["qtext"]
 t[382]={d="布瑞爾那邊的上級發來給我的檔案顯示，有一個從血色修道院出發的血色十字軍斥候已經潛入了喪鐘鎮。有報告說這個人攜帶著非常重要的情報。至於更多的細節，我不得而知。但不管怎麼樣，我們必須得到這份情報！$b$b你是我眼前能配合調動的最適人選，$n。找到那個信差，帶回你能取得的任何情報。",o="到十字軍營地去殺掉信差邁文·考加爾，將你發現的情報交給執行官阿倫。"}
 t[3821]={d="Sha'ni was sent to investigate reports of strange ritualistic activity coming from the Firegut ogres of the Burning Steppes over three weeks ago.$B$BGoretooth tells me that he hasn't heard from anyone in that platoon and that it's best that I move on and focus on the task at hand. Can you believe it? That's my wife!$B$BI can't leave my post, $N, but I must know what became of Sha'ni. Travel to the Burning Steppes and search for her.",o="到燃燒平原去找到沙妮·長齒。"}
+end)()
+;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["qtext"]
 t[3822]={d="My whole platoon was captured, $N. All were slain - except me.$B$BTheir leader, Krom'Grul, wanted to save me for some sort of ritual.$B$BI was chained to this altar and brutalized by the beast. My physical being ceased functioning after an hour of this torture. The beast then ripped my wedding nose-ring off of my face and stuck it on his finger. I had never seen such savagery!$B$BFind Krom'Grul and kill him! Take my ring back to Thal'trak.$B$BAnd $N, tell him that we will meet again... in another life. ",o="從克羅格盧爾手中拿回沙妮的鼻環，把它還給卡加斯的薩特拉克。搜尋巨槌石的每一處山洞和礦坑。"}
 t[3823]={d="We must strike at our enemies before they strike at us!$B$BI'll make this brief, soldier.$B$BThe Firegut ogres of the Burning Steppes are allies of the Blackrock orcs. They work closely with those vile orcs, keeping the mineral rich Dreadmaul Rock guarded and the supply lines open at all times.$B$BLeave your mark, $N. Cripple their forces and return to me when the job is done.$B$B<Oralius grabs at the air and makes a choking motion.>$B$BI WILL KILL YOU, WINKY!",o="殺掉15個火腹巨魔法師、7個火腹巨魔和7個火腹蠻兵，完成任務之後向奧拉留斯報告。"}
 t[3824]={d="They're reeling I tell you! Our next strike must be decisive.$B$BThe brute lord, Gor'tesh, must be slain. More importantly, his head must be returned to me so that I may prepare the third phase of our attack on the Firegut ogres.$B$BBe warned, soldier, Gor'tesh rules not from Dreadmaul Rock but from a Blackrock orc structure to the west of Dreadmaul Rock.$B$BYour orders, then, are simple. Find Gor'tesh and chop off his fat head. Return to me when the job is done.$B$BSHUT UP, WINKY!",o="找到戈泰什，他應該在巨槌石西面的某處。殺掉戈泰什並把他的頭顱交給燃燒平原的奧拉留斯。"}
@@ -81632,9 +81631,9 @@ t[736]={d="You need Yagyin's Digest?  Your plan, then, is to gather another floc
 t[7361]={d="<Najak snarls.>$B$BBefore the night elves existed there was troll. It was from troll that the night elves came.$B$BTheir mutinous attacks against my people will not be tolerated. Staghelm seeks to wipe us out - to leave no trace of those that bore him and his ilk. It will not happen!$B$BFor every night elf that you slay and decapitate, Najak will grant you favor amongst the Darkspear. Word of your deeds will be spread across Kalimdor and the Eastern Kingdoms. Go now and serve the Darkspear!",o="You have been tasked with slaying opposing night elf players in Alterac Valley.$B$BKill a night elf and return to Najak Hexxen at Frostwolf Keep with a Severed Night Elf Head."}
 t[7362]={d="The Elder Crone has sent me to this warzone to research the other races. More specifically, I am to collect gnome samples. Magatha is primarily interested in their survivability. Aye, the gnomes - while pitifully weak and miniscule - exude great resilience both in and out of combat.$B$BFortunately for you, I am looking for ruffians to do Magatha's bidding. Return to me with tufts of gnome hair and you shall be known to the tauren as an ally.",o="You have been tasked with slaying opposing gnome players in Alterac Valley.$B$BKill a gnome and return to Ravak Grimtotem at Frostwolf Keep with a Tuft of Gnome Hair."}
 t[7363]={d="Humans are so utterly detestable.$B$B<Commander Philips grimaces.>$B$BWhile it is true that I am a soldier of Frostwolf, I remain a servant of Sylvanas.$B$BDuring my tour of duty, I do extra work on the side for the Dark Apothecaries of the Undercity.$B$BI have been tasked with collecting human bone chips that are to be used in curing the human condition.$B$BI am authorized to pass that task on to my subordinates.$B$BFind them. Kill them. Return their bone chips to me.",o="You have been tasked with slaying opposing human players in Alterac Valley.$B$BKill a human and return to Commander Louis Philips (who wanders between the front lines and Frostwolf keep) with a  Human Bone Chip.$B$BA cure for the human condition is close at hand!"}
+t[7364]={d="The High Tinkerer himself has sent me to this field of battle to defend my gnomish brothers and sisters. We have received word that the tauren are singling out and slaying gnomes. Worst of all, they are removing tufts of glorious gnome hair from the corpses of the fallen. These atrocities must be stopped. We must reciprocate!$B$BI want them de-hoofed, $c. Bring me their hooves! Show yourself as an ally of the gnomes.",o="妳被指派去殺死奧特蘭克山谷中的牛頭人玩家。 殺死壹個牛頭人，然後把牛頭人的蹄子交給丹巴達爾的德爾克。"}
 end)()
 ;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["qtext"]
-t[7364]={d="The High Tinkerer himself has sent me to this field of battle to defend my gnomish brothers and sisters. We have received word that the tauren are singling out and slaying gnomes. Worst of all, they are removing tufts of glorious gnome hair from the corpses of the fallen. These atrocities must be stopped. We must reciprocate!$B$BI want them de-hoofed, $c. Bring me their hooves! Show yourself as an ally of the gnomes.",o="妳被指派去殺死奧特蘭克山谷中的牛頭人玩家。 殺死壹個牛頭人，然後把牛頭人的蹄子交給丹巴達爾的德爾克。"}
 t[7365]={d="Staghelm has given the order. All trolls on the field of battle must be exterminated. Their preposterous claims of birthing night elves must be met with force and due prejudice.$B$BSlay them and return to me with their mojo. To reiterate: I want you to steal their mojo.",o="妳被指派去殺死奧特蘭克山谷中的巨魔玩家。 殺死壹個巨魔，將暗矛巨魔魔精交給丹巴達爾的亞斯拉瑪尼斯。"}
 t[7366]={d="The Archbishop is as kind as he is wise. For a man to look mercifully on such a wretched lot...$B$B<Commander Philips shakes his head in disbelief.>$B$BToo kind... Just too kind.$B$BThe Archbishop asks that we take pity on the undead and grant them swift and permanent deaths. For this grand display of mercy, we merely require their black, disease ridden hearts.$B$BBring me the hearts of the Forsaken so that they may be ceremoniously incinerated at the Cathedral of Light. Make haste, $N!",o="妳被指派去殺死奧特蘭克山谷中的被遺忘者玩家。 殺死壹個被遺忘者，然後把壹枚被遺忘者的精華交給指揮官卡爾·菲利普（他壹般在伐木場和礦井之間徘徊）。"}
 t[7367]={d="The Frostwolf have their front lines and bases booby trapped, $c. You have to watch your step when invading enemy territory.$B$BIf you want to make a solid strike against them, you must destroy their source of anti personnel munitions - I'm talking about their explosives expert. If you kill him, you are safe to disarm the mines. As long as he is kept down, the mines will also stay down.$B$BYou will probably find him in a tower near the Iceblood Garrison. Good luck!",o="找到霜狼爆破專家並幹掉他。完成任務之後向雷矛爆破專家復命。"}
@@ -83161,8 +83160,6 @@ t[93429]={o="到農田避難所殺死10個失落者。"}
 t[93430]={o="找到偷走佩魯克誘餌的失落者漁夫，並取回誘餌。"}
 t[93443]={o="前往大河林地的火線港，將遺失的貨箱交給佛利茲‧焦炫。"}
 t[93444]={o="擊殺夜刃豹守護者，然後再到山頂的北方山脊，用夜刃豹守護者的腰肉引出並殺死剛蘇羅克。 帶著奇美拉的心臟返回。"}
-end)()
-;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["qtext"]
 t[93450]={o="找到把范戴爾未完成的劍送到靈魂國度的辦法，接著再把幻魅之刃帶回申德拉斯，然後交給他。"}
 t[93461]={o="在申德村與拉斯里爾‧日槍和珂瑞菈‧靜風交談。"}
 t[93464]={o="到淒涼之地找到了解德萊尼水晶之力的法師。"}
@@ -83171,6 +83168,8 @@ t[935]={d="沒有生命守縛者雅立史卓莎和時間之王諾茲多姆的祝
 t[93510]={o="在止水湖尋找戰爭老兵兒時回憶中的錨。"}
 t[93521]={o="將維漢的研究報告帶去給提雅拉‧白鬃。"}
 t[93546]={o="在申德拉斯附近尋找鬼靈鐵礦床，並收集10個鬼靈鐵礦石。收集夠了之後，再回到申德拉斯找范戴爾。"}
+end)()
+;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["qtext"]
 t[93547]={o="在旅店、儲藏塔和忠誠派德魯伊營地的樹叢附近種下荊棘種子。"}
 t[93551]={o="前往海加爾山，在哀悼之眠的壞掉的火砲附近使用鑲邊劍鞘，與第三次大戰的精兵碰面。"}
 t[93552]={o="在坦德爾林地從原始風石身上收集15個風石簇。"}
@@ -85543,7 +85542,6 @@ t[3502]="德萊尼的垃圾……"
 t[3503]="見到主人"
 t[3504]="叛徒"
 t[3505]="叛徒"
-t[3506]="叛徒"
 t[3507]="叛徒"
 t[3508]="破壞結界"
 t[3509]="惡魔之名"
@@ -87287,9 +87285,9 @@ t[7815]="鉗嘴龜！"
 t[78150]="圖書館的朋友"
 t[7816]="加莫里塔！"
 t[7817]="捐獻魔紋布"
+t[7818]="捐獻符文布"
 end)()
 ;(function() if not W["zhTW"] then return end local t = D.loc["zhTW"]["quest"]
-t[7818]="捐獻符文布"
 t[7819]="更多的符文布"
 t[782]="破碎的聯盟"
 t[7820]="捐獻毛料"

@@ -7,7 +7,6 @@ if not L or ForeverDBLocaleAll then W = setmetatable({}, { __index = function() 
 D.loc = D.loc or {}
 if W["frFR"] then D.loc["frFR"] = D.loc["frFR"] or {}; D.loc["frFR"]["qtext"] = D.loc["frFR"]["qtext"] or {} end
 ;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["qtext"]
-t[9072]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera des bottes de Brise-terre si vous lui apportez les objets suivants : 1 paire de Bottes désacralisées, 12 Débris d'armure en mailles, 1 Barre d'arcanite et 3 Cristaux de nexus."}
 t[9073]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera des garde-mains de Brise-terre si vous lui apportez les objets suivants : 1 paire de Garde-mains désacralisés, 8 Débris d'armure en mailles, 1 Barre d'arcanite et 5 Peaux robustes traitées."}
 t[9074]={d="Me ferez-vous l'honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d'autres débris d'armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d'armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l'armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera un ceinturon de Brise-terre si vous lui apportez les objets suivants : 1 Ceinturon désacralisé, 8 Débris d'armure en mailles, 1 Barre d'arcanite et 3 Cristaux de nexus."}
 t[9075]={d="Me ferez-vous l’honneur de me rapporter les armures de ceux qui sont tombés en défendant ces terres ?$B$BLes armures ont été désacralisées et sont sans nul doute utilisées à mauvais escient, mais en combinant ces pièces désacralisées avec d’autres débris d’armures datant de la guerre, on peut les renouveler et en faire des armures efficace pour les batailles à venir.$B$BApportez-moi les restes d’armure de nos disparus et quelques ingrédients de purification, et vous pourrez porter l’armure de Brise-terre.$B$BCherchez dans Naxxramas.",o="Rimblat Brise-terre à la chapelle de l'Espoir de Lumière dans les Maleterres de l'est vous fabriquera des protège-poignets de Brise-terre si vous lui apportez les objets suivants : 1 paire de Protège-poignets désacralisés, 6 Débris d'armure en mailles, 1 Barre d'arcanite et 2 Peaux robustes traitées."}
@@ -2909,7 +2908,6 @@ t[3502]="Au rebut pour les draeneï"
 t[3503]="Réunion avec le Maître"
 t[3504]="Trahison"
 t[3505]="Trahison"
-t[3506]="Trahison"
 t[3507]="Trahison"
 t[3508]="Briser l'Amulette"
 t[3509]="Le nom de la bête"
@@ -4651,9 +4649,9 @@ t[7815]="Les Gueules d'acier, l'ami !"
 t[78150]="Ami de la bibliothèque"
 t[7816]="Gammerita, l'ami !"
 t[7817]="Un don de tisse-mage"
+t[7818]="Un don d'étoffe runique"
 end)()
 ;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["quest"]
-t[7818]="Un don d'étoffe runique"
 t[7819]="Encore de l'étoffe runique"
 t[782]="Alliances rompues"
 t[7820]="Un don de laine"
@@ -7653,9 +7651,9 @@ t[99142]="Herbes sépulcrales"
 t[99143]="Appâts de pacotille"
 t[99144]="Demande d’asile"
 t[99152]="L’ombre sous le val"
+t[99153]="Celui qui s’échappa"
 end)()
 ;(function() if not W["frFR"] then return end local t = D.loc["frFR"]["quest"]
-t[99153]="Celui qui s’échappa"
 t[99156]="Patrouille d’arrière-garde"
 t[99158]="Aube sur les montagnes"
 t[99159]="Un peu de chaleur"
@@ -90233,7 +90231,6 @@ t[3501]={d="완전무결한 드레니시스트 구슬을 찾기란 하늘에서 
 t[3502]={d="음, 탐욕스러운 욕심을 보여주니 구역질이 나네요.$B$B아무튼, 당신의 물질 중독에 너무 오래 연연하지 않겠습니다.$B$B불완전한 드레니시스트 조각을 제출할 때마다 더 많은 쓰레기로 보상하겠습니다.  내 정크 힙은 작아지고 정크 힙은 커집니다.  드레노어에서는 이를 '윈-윈' 상황이라고 부릅니다.",o="굼이샤에게 불완전한 드레니시스트 조각을 가져가십시오. 그 조각은 저주받은 땅에 있는 모든 야수가 지니고 있을 수도 있습니다."}
 t[3504]={d="배신자, 도둑! 나는 그녀를 그렇게 부르지. 그 정도밖에 안 되는 여자니까 말이오!$B$B블러드 엘프를 믿은 내 잘못도 크지만 그보다 더한 건 여자를 믿었다는 거겠지!$B$B그녀의 말만 믿은 내가 바보지! 아즈샤라에 엄청난 재물과 귀한 물건들이 있으니 그녀를 보호할 전사 몇을 보내면 그 대가로 보상을 받기로 했었단 말이오. 이런, 그녀가 그 전사들을 모조리 죽여 버렸으니!$B$B복수를 해야겠소. 하지만 병력을 보낼 여력은 없소이다. 할다르 야영지의 북쪽에 있는 발로르모크에서 아그토르를 찾아보시오. 그 친구가 더 자세한 얘기를 해줄 거요.",o="아즈샤라에 있는 아그토르 블러드피스트에게 아그토르에게 보내는 봉인된 편지를 전해야 합니다."}
 t[3505]={d="우선 아즈샤라 북부 반도의 남부 절벽을 따라 그녀의 일꾼들을 처치하는 것부터 시작합시다. 피의 분노를 담아 녀석들을 처치하시오. 배신은 옳지 않다는 사실을 뉘우치게 하시오.$B$B림토리는 신경 쓰지 않아도 될 것이오. 자신의 호위병들을 거느리고 아즈샤라를 수색하는데 바쁠 테니 말이오. 그녀의 개인 야영지는 그 일꾼들을 처치한 후에 찾는 게 더 신중한 처사일 거요. 그녀를 어디서부터 공격하는 게 좋을지 미리 파악해두는 것도 현명한 일이겠지. 그리고 그곳엔 아마도 그녀를 자극하는데 쓸 만한 물건이 있을지 모르오.",o="블러드 엘프 수색병 6명과 블러드 엘프 감정관 6명을 처치한 후, 림토리의 힘의 근원을 밝혀내야 합니다."}
-t[3506]={d="곰곰이 생각하다 보니 좋은 생각이 떠오릅니다. 어쩌면 앞에 놓인 수정들을 파괴하면 벨그롬을 배신하고 수많은 오크를 학살한 블러드 엘프를 화나게 할지도 모릅니다.$B$B계속 책 안의 글과 그림들을 해독하다 보니 이 수정들 중 하나는 이 원을 만든 자와, 다른 것은 그보다 훨씬 더 사악한 존재와 연결되어 있음을 알 수 있습니다.$B$B책을 덮고 어느 수정을 파괴할지 결정합니다.",o="학자 림토리와 연결된 비전 집중의 수정을 파괴하고 그녀를 처치하십시오. 그런 다음 그 증거로 아즈샤라에 있는 아그토르 블러드피스트에게 학자 림토리의 머리카락을 가져가야 합니다."}
 t[3507]={d="오그리마에 있는 벨그롬에게 돌아가시오. 이 머리카락을 직접 보고 싶어할 테니까! 우리도 곧 그곳으로 돌아가겠소.$B$B$B",o="오그리마에 있는 벨그롬 록마울과 대화하십시오."}
 t[3508]={d="정말 무모한 $r|1이로군;로군;. 하지만 그런 점이 바로 자네 같은 종족에게서 본받을 만한 점이야. 성공할 가능성이 턱없이 낮은데도 맹목적으로 뛰어드는 그 무모함 말이네. 라젤리크의 부하를 하나만이라도 쓰러뜨릴 수 있다면 내, 기꺼이 도움을 주지.$B$B라젤리크의 심복들을 감싸고 있는 보호막을 깨뜨리려면 시간도 오래 걸리고 희귀한 유물도 얻어야 한다네.$B$B움직이지 말고 가만히 있게나. 깨우침의 의식부터 수행해야 하네. 먼저 정보를 모아서 엄청난 힘을 지닌 무기를 만들어야 해.",o="로라무스가 깨우침의 마법을 마칠 때까지 기다려야 합니다."}
 t[3509]={d="악마의 군주와 그의 심복들을 해치울 수 있는 방법은 단 한 가지뿐이지. 악마의 진짜 이름이 새겨진 마력의 무기를 만드는 거야.$B$B그 무기만이 악마의 군주와 그를 따르는 모든 부하들을 처치할 수 있지.$B$B아즈샤라에 제왕 아크코로크라는 하급 신이 살고 있네. 그를 만나서 얘기를 들어야 하는데, 그 부하들이 자네를 보면 즉시 해치려고 덤벼들 테니 조심하게.$B$B그에게 정보를 얻으려면 합당한 대가도 치러야 할 거야.",o="아즈샤라에 있는 제왕 아크코로크와 대화해야 합니다. 아크코란의 신전을 찾으려면 물가부터 조사해 보십시오."}
@@ -90414,9 +90411,9 @@ t[4023]={d="용군단을 찾는 것인가? 내게 너의 가치를 입증하라,
 t[4024]={d="난 불의 산에서 나오는 격렬한 화염을 맛보고 싶다. 검은바위가 녹아 들어가는 화염의 폭포를 직접 맞아 보고 싶다. 그 정기, 그 격렬한 화염이 바로 내가 원하는 것이다.$B$B검은바위 나락에는 라그나로스의 불로 태어난 밸가르라는 순수한 화염의 존재가 살고 있다. 밸가르를 처치하고 그의 불타는 시체에서 그 내면의 불 일부를 내게 가져와라.$B$B그의 시체에 검은용군단 허물을 사용해 내면의 화염을 안전하게 추출하도록 해라. 성공하면 보상받게 될 것이다.",o="검은바위 나락으로 가서 밸가르를 처치하십시오. 이 거인이 검은바위 나락 내에 살고 있다는 것만 알고 있으며 밸가르의 시체에 변형된 검은용군단 허물을 사용해 불의 정수를 추출해야만 합니다. 키루스 테레펜터스에게 담겨진 불의 정수를 가져가야 합니다."}
 t[404]={d="스컬지가 티리스팔 숲에 침투하여 브릴 서쪽 지역에 있는 오래된 다리 근처를 완전히 오염시켰네.$B$B그곳으로 가서 썩어 문드러진 망자와 심하게 훼손된 시체들을 눈에 띄는 대로 처치한 다음 내게 썩은 발톱을 가져오게. 그리하면 죽음의경비대에서 보상이 있을 것이네.",o="브릴에 있는 죽음경비병 딜링거에게 썩은 발톱 7개를 가져가야 합니다."}
 t[405]={d="남쪽 언더시티에 계신 강력한 고위 마법사 베소르 아이스샤드님께서 스컬지를 상대할 수 있는 실력 있는 요원을 보내 달라고 명하셨네. 그래서 자네를 보내려고 하는데 말이야.$B$B이 명령서를 베소르님께 드리면 임무를 내리실 걸세. 정확한 내용은 나도 모르지만 대충 듣기로는 마음이 흔들리고 있는 마술사를 포섭하는 것과 관련된 일이라고 하니 위험한 일이 될 거야.$B$B단단히 준비하도록 하고 절대로 실패해서는 안 된다는 것을 명심하게. 베소르님을 찾으려면 언더시티의 마법 지구로 가보도록 하게.",o="언더시티에 있는 베소르 아이스샤드에게 세브렌의 명령서를 보여 줘야 합니다."}
+t[4061]={d="우리가 이글거리는 협곡에 처음 급습했을 때 기계들이 나타났었네. 더 자세히 조사한 결과, 그 기계들이 불타는 평원에서 수입되고 있다는 사실을 알게 됐지. 아마 검은바위 나락에서 오는걸게야. 바로 이 때문에 자네가 필요한 것일세.$B$B자네의 첫 임무는 불타는 평원으로 가서 그 지역의 바위 골렘류나 하급 바위 정령류에게서 원소 파편을 구해 오는 것이야. 충분한 양을 모아 내게 가져오면 녀석들의 근원을 파악할 수 있을 것일세.",o="불타는 평원으로 가서 제사장 테오도라 뮬바다니아에게 가져갈 부서진 원소 파편 10개를 모아야 합니다. 그 지역의 골렘과 정령들에게서 이 파편을 구할 수 있을 거라고 테오도라가 말했던 것이 기억납니다."}
 end)()
 ;(function() if not W["koKR"] then return end local t = D.loc["koKR"]["qtext"]
-t[4061]={d="우리가 이글거리는 협곡에 처음 급습했을 때 기계들이 나타났었네. 더 자세히 조사한 결과, 그 기계들이 불타는 평원에서 수입되고 있다는 사실을 알게 됐지. 아마 검은바위 나락에서 오는걸게야. 바로 이 때문에 자네가 필요한 것일세.$B$B자네의 첫 임무는 불타는 평원으로 가서 그 지역의 바위 골렘류나 하급 바위 정령류에게서 원소 파편을 구해 오는 것이야. 충분한 양을 모아 내게 가져오면 녀석들의 근원을 파악할 수 있을 것일세.",o="불타는 평원으로 가서 제사장 테오도라 뮬바다니아에게 가져갈 부서진 원소 파편 10개를 모아야 합니다. 그 지역의 골렘과 정령들에게서 이 파편을 구할 수 있을 거라고 테오도라가 말했던 것이 기억납니다."}
 t[4062]={d="G.L.A.$B$B이 '약자'가 정령 파편에 새겨져 있군. 약자 밑에는 어떤 계급 표시 같은 게 있네. 자네가 불타는 평원에서 파괴한 기계들은 'IV 계급' 이었지만 아마도 이건 낮은 계급일 것일세.$B$B이 파편 견본을 동쪽 야영지에 있는 로트윌 베리아투스에게 가져가 보시게. 그는 정령과학 분야에서 꽤 이름이 높은 학자이니 우리 연구를 도와 줄 수 있을지 모르네.",o="로트윌 베리아투스에게 원소 파편 견본을 가져가야 합니다. 테오도라가 로트윌은 동쪽 야영지에 있다고 얘기했던 것이 기억납니다."}
 t[4063]={d="이건... 아젤마크일 리가 없어! 아젤마크는 10년 전에 살해당했단 말이에요. 어떻게 확신하느냐고요? 아젤마크를 처치한 자가 바로 나니까요.$B$B녀석은 아주 비열한 드워프였죠. 내가 평생 동안 이룬 업적을 자신의 사악한 목적에 악용하려고 수단 방법을 가리지 않았어요. 사악한 자들은 항상 정의를 피해 가는 길을 찾아내는 것 같군요.$B$B이게 분명 아젤마크의 솜씨라면 녀석을 반드시 없애야 해요. 그러려면 녀석이 가장 최근에 만든 것들의 견본이 필요해요. 제대로 된 견본만 있다면 이 봉기를 제압할 수 있을지도 몰라요. 검은바위 나락에 아젤마크가 부하들의 경호를 받으며 있을 거예요.",o="골렘 군주 아젤마크를 찾아 처치하고 그 증거로 그의 머리카락을 로트윌에게 가져가야 합니다. 그리고 아젤마크를 호위하는 재앙의 피조물과 맹위의 전투골렘들에게서 온전한 원소핵 10개도 모아야 합니다."}
 t[407]={d="당신이 가져온 호박들은 겉으론 그냥 호박이지. 하지만 북쪽에서 전진해 오는 아서스의 진군을 막아내고, 남쪽에서 점점 늘어나고 있는 인간의 수를 줄이려면 우리 언데드의 잠재된 능력을 모두 발휘해야 하오.$b$b약간의 재주만 발휘하면 평범한 호박을 어둠의 여왕님의 위대한 계획에 큰 도움이 되는 재료로 만들 수 있소. 방금 이 호박에 내 최신 처방을 했으니 이제 꽤 쓸만한 물건이 될 것이오.$b$b아직 붉은십자군 광신도 중 한 명이 포로로 잡혀서 갤로우 선술집 지하실에 갇혀 있을 거요. 이 호박을 그 얼간이에게 가져다주시오.",o="사로잡힌 붉은십자군 광신도에게 줄무늬 호박을 가져다주십시오. 갤로우 선술집 지하실에 갇혀 있습니다."}
@@ -91701,4 +91698,5 @@ t[7787]={d="바람추적자를 물리쳤습니다. 애처롭게 쓰러져 있는
 t[7788]={d="젊은 $C|1이여;여;, 이 터널 너머에서 그대는 투쟁과 동요의 현장을 경험하게 될 것입니다. 호드는 신성한 숲을 더럽히고 울창한 푸른 나무들을 베어내며 자신들의 전쟁 기계를 가동시키는 동력으로 사용하고 있습니다.$B$B이 길을 따라 전쟁노래 협곡으로 가서 은빛날개 요새를 지켜 주십시오. 침략자인 호드 군대를 이 땅에서 몰아내 주십시오!$B$B호드를 몰아내고 무공 훈장을 얻으십시오. 훈장을 가져오시면 보상을 지급하겠습니다.",o="전쟁노래 협곡으로 들어가 호드를 무찌르고 전쟁노래 협곡 명예 훈장을 얻어 은빛날개 숲에 있는 파수꾼 파송에게 돌아가야 합니다."}
 t[7789]={d="The wilds of the Ashenvale forest will succumb to the might of the Horde, $r. Nothing the Silverwing say or do can stop our sovereign imperative. Kalimdor belongs to the Horde. How dare they attempt to prevent us from harvesting what is rightfully ours!$B$BLet the pride swell in your chest as you cut down their weak attempts at slowing our progress. Destroy the Silverwing Sentinels, and earn a Mark of Honor.  Return to me with such a Mark, $N, and you will be rewarded.",o="전쟁노래 협곡으로 진입하여 얼라이언스 진영을 무찌르고 전쟁노래 협곡 명예 훈장을 얻으십시오. 몰샨 주둔지에 있는 부대장 쉐터스컬에게 가져가야 합니다."}
 t[7790]={d="Defeat the Warsong Mill, then return to me.",o="톤드로릴 강 일대에서 스카이본이 힘겨워하는 원인을 알아내야 합니다."}
+t[7795]={d="$N, you've been a tremendous contributor to our cloth drive. As we work hard to replenish our reserves, I must impart news upon you the most severe of our deficiencies - runecloth. We are in absolutely dire need of runecloth, and we hope that you will be able to help us as you have in the past.$BIf you are willing, please bring me what runecloth you can spare. We'll initially accept a single donation of sixty, and then we'll go from there.",o="Deliver 60 runecloth to Clavicus Knavingham."}
 end)()

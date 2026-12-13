@@ -26881,7 +26881,6 @@ t[3501]={o="Llévale a Kum'isha trozos draenetistas imperfectos y te recompensar
 t[3502]={o="Llévale a Kum'isha trozos draenetistas imperfectos. Cualquier forma de monstruo de Las Tierras Devastadas podría llevar uno de estos fragmentos.|n"}
 t[3504]={o="Entrega la carta lacrada a Ag'tor Puñosangre en Azshara."}
 t[3505]={o="Mata a 6 reivindicadores y 6 peritos elfos de sangre, y luego busca la fuente del poder de Rimtori."}
-t[3506]={o="Destruye el cristal de enfoque Arcano de Maga Rimtori y entonces mátala. Lleva su cabeza a Ag'tor Puñosangre a Azshara."}
 t[3507]={o="Habla con Belgrom Destrozarroca en Orgrimmar."}
 t[3508]={o="Espera que Loramus acabe el hechizo de ilustración."}
 t[3509]={o="Habla con Lord Arkkoroc en Azshara. Empieza tu búsqueda en la orilla para encontrar el Templo de Arkkoran."}
@@ -28716,9 +28715,9 @@ t[849]={o="Destruye la máquina voladora de Bael Modan y regresa junto a Gann Pi
 t[8492]={o="Llévale 20 lingotes de cobre al sargento Petrocejas en La Sala Militar de Forjaz."}
 t[8493]={o="Llévale 20 lingotes de cobre al sargento Petrocejas en la base aérea de Dun Morogh."}
 t[8494]={o="Llévale 20 barras de hierro al cabo Carnes en La Sala Militar de Forjaz."}
+t[8495]={o="Llévale 20 barras de hierro al cabo Carnes en la base aérea de Dun Morogh."}
 end)()
 ;(function() if not W["esMX"] then return end local t = D.loc["esMX"]["qtext"]
-t[8495]={o="Llévale 20 barras de hierro al cabo Carnes en la base aérea de Dun Morogh."}
 t[8496]={o="Lleva 30 vendas de paño rúnico gruesas, 30 vendas de seda gruesas y 30 vendas de tejido mágico gruesas a Clamavientos Cuerno Digno en el Fuerte Cenarion, en Silithus. También debes llevar el Informe de tareas logísticas X para poder completar la misión."}
 t[8498]={o="Consigue las órdenes de batalla Crepusculares y llévaselas al comandante Mar'alith en el Fuerte Cenarion, en Silithus. También debes llevar el Informe de tareas tácticas X para poder completar la misión."}
 t[8499]={o="Llévale 20 barras de torio a Dama Trenzado en La Sala Militar de Forjaz."}
@@ -32020,7 +32019,6 @@ t[3502]="Un trasto de Draenei..."
 t[3503]="Encuentro con el maestro"
 t[3504]="Traición"
 t[3505]="Traición"
-t[3506]="Traición"
 t[3507]="Traición"
 t[3508]="Romper el amuleto"
 t[3509]="El nombre de la bestia"
@@ -33779,9 +33777,9 @@ t[7839]="Los vándalos de Vilrama"
 t[784]="Vencer a los traidores"
 t[7840]="Lard perdió su almuerzo"
 t[7841]="Un mensaje para los Martillo Salvaje"
+t[7842]="Un nuevo mensaje para los Martillo Salvaje"
 end)()
 ;(function() if not W["esMX"] then return end local t = D.loc["esMX"]["quest"]
-t[7842]="Un nuevo mensaje para los Martillo Salvaje"
 t[7843]="Un mensaje final para los Martillo Salvaje"
 t[7844]="Unos primos caníbales"
 t[7845]="El secuestro del anciano Colmillopartido"
