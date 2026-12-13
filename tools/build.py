@@ -104,14 +104,19 @@ def load_recordings(folders):
                                 # arrive by several players and in several batches. They are whole tallies,
                                 # so every copy of one collector is one recording (dbc-relay-<id>), merged
                                 # with the high-water mark - never added up.
+                                # (merged oldest carrier first - by the carrying upload's "saved" - so the newest
+                                # copy is the one that wins rows; audit 2026-12-13)
                                 name = os.path.join(os.path.dirname(path), "dbc-relay-%s.lua" % h)
-                                if name in relayed:
-                                    relayed[name] = high_water(relayed[name], json_keys(r))
-                                else:
-                                    relayed[name] = json_keys(r)
+                                saved = v.get("saved") if isinstance(v.get("saved"), (int, float)) else 0
+                                relayed.setdefault(name, []).append((saved, path, json_keys(r)))
                             else:
                                 recs.append((path[:-4] + "-relay-" + str(h) + ".lua", var, r))
-    recs += [(name, "DBCollectorData", r) for name, r in sorted(relayed.items())]
+    for name, copies in sorted(relayed.items()):
+        copies.sort(key=lambda c: (c[0], c[1]))
+        merged = copies[0][2]
+        for c in copies[1:]:
+            merged = high_water(merged, c[2])
+        recs.append((name, "DBCollectorData", merged))
     return recs
 
 
@@ -133,6 +138,8 @@ def drop_relayed_uploaders(recs):
 # row (a vendor's [price, stack], an npc's [name, levels ...], a wall's points, a route): the newest snapshot
 # replaces it whole (audit 2026-12-13: the old rule mixed old and new rows into nonsense like [82, 1, 73, 1])
 SPOT_TABLES = ("sp", "qsp", "area", "zcross", "zcrossDel", "rare")
+# append-only logs the recorder rotates (Questicus' route[char], rotated at 4,000 steps): every step seen is kept
+LOG_TABLES = ("route",)
 
 
 def high_water(old, new, path=()):
@@ -144,6 +151,14 @@ def high_water(old, new, path=()):
             out[k] = high_water(old[k], v, path + (k,)) if k in old else v
         return out
     if isinstance(old, list) and isinstance(new, list):
+        if len(path) == 2 and path[0] in LOG_TABLES:
+            out, seen = list(old), {json.dumps(v, sort_keys=True) for v in old}
+            for v in new:
+                k = json.dumps(v, sort_keys=True)
+                if k not in seen:
+                    out.append(v)
+                    seen.add(k)
+            return out
         spots = bool(path) and path[0] in SPOT_TABLES
         nums = all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in old + new)
         if not spots:
@@ -230,10 +245,14 @@ def load_combed(folder):
     return recs
 
 
-def merge_recordings(recs):
+def merge_recordings(recs, others=()):
+    """others = paths of other players' (combed) recordings: their names only fill a name nobody else gave
+    (audit 2026-12-13: a German client's "Seidenstoff" must never replace "Silk Cloth")."""
     agg = {"loot": {}, "vend": {}, "qst": {}, "npc": {}, "obj": {}, "sp": {}, "item": {}, "qsp": {}, "qsrc": {},
-           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}, "gift": {}}
-    for _, _, r in recs:
+           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}, "gift": {}, "_oname": set()}
+    others = set(others)
+    for path, _, r in recs:
+        other = path in others
         for key, e in as_dict(r.get("loot")).items():
             e = as_dict(e)
             a = agg["loot"].setdefault(key, {"n": 0, "i": {}})
@@ -282,8 +301,15 @@ def merge_recordings(recs):
             a = agg["npc"].get(int(npc))
             if a is None:
                 agg["npc"][int(npc)] = list(e)
+                if other:
+                    agg["_oname"].add(("npc", int(npc)))
             else:
-                a[0] = e[0] or a[0]
+                if e[0] and (not other or not a[0] or ("npc", int(npc)) in agg["_oname"]):
+                    a[0] = e[0]
+                    if other:
+                        agg["_oname"].add(("npc", int(npc)))
+                    else:
+                        agg["_oname"].discard(("npc", int(npc)))
                 if isinstance(e[1], int) and e[1] > 0:
                     a[1] = min(a[1], e[1]) if isinstance(a[1], int) and a[1] > 0 else e[1]
                 if isinstance(e[2], int) and e[2] > 0:
@@ -292,8 +318,12 @@ def merge_recordings(recs):
                 a[4] = e[4] if e[4] is not None else a[4]
         for oid, e in as_dict(r.get("obj")).items():
             e = e if isinstance(e, list) else [as_dict(e).get(1)]
-            if e and e[0]:
+            if e and e[0] and (not other or int(oid) not in agg["obj"] or ("obj", int(oid)) in agg["_oname"]):
                 agg["obj"][int(oid)] = [e[0]]
+                if other:
+                    agg["_oname"].add(("obj", int(oid)))
+                else:
+                    agg["_oname"].discard(("obj", int(oid)))
         for key, maps in as_dict(r.get("sp")).items():
             a = agg["sp"].setdefault(key, {})
             for m, pts in as_dict(maps).items():
@@ -344,8 +374,12 @@ def merge_recordings(recs):
                 a[1] += n
         for it, e in as_dict(r.get("item")).items():
             e = e if isinstance(e, list) else [as_dict(e).get(1), as_dict(e).get(2)]
-            if e and e[0]:
+            if e and e[0] and (not other or int(it) not in agg["item"] or ("item", int(it)) in agg["_oname"]):
                 agg["item"][int(it)] = [e[0], e[1] if len(e) > 1 else None]
+                if other:
+                    agg["_oname"].add(("item", int(it)))
+                else:
+                    agg["_oname"].discard(("item", int(it)))
     return agg
 
 
@@ -1114,22 +1148,35 @@ def build(base, agg):
             del e["i"][it]
             removed += 1
     print("never implemented: %d items, %d source rows left out" % (len(nyi), removed))
+    # quests never in the game (fixes.json "q<id>", e.g. 7741 "<NYI> <TXT>"): no quest row, giver, ender or chain
+    nyq = {int(k[1:]) for k in (db.get("nyi") or {}) if str(k).startswith("q") and str(k)[1:].isdigit()}
+    for q in nyq:
+        for t in ("quest", "qg", "qe", "qx", "qsp", "qtxt", "rew"):
+            if isinstance(db.get(t), dict):
+                db[t].pop(q, None)
+                db[t].pop(str(q), None)
+    print("never implemented: %d quests left out" % len(nyq))
     # names / levels
+    oname = agg.get("_oname") or set()       # names only other players gave: fill a missing name, never replace one
     for npc, e in agg["npc"].items():
         b = db["npc"].get(npc)
         if b is None:
             db["npc"][npc] = [e[0], None, e[1], e[2], e[3] or 0]
         else:
-            if e[0]:
+            if e[0] and not (("npc", npc) in oname and b[0]):
                 b[0] = e[0]
             if isinstance(e[1], int) and e[1] != 0:
                 b[2], b[3] = e[1], e[2]
             if e[3] is not None:
                 b[4] = e[3]
     for oid, e in agg["obj"].items():
+        if ("obj", oid) in oname and (db["obj"].get(oid) or [None])[0]:
+            continue
         db["obj"][oid] = [e[0]]
     for it, e in agg["item"].items():
         b = db["item"].get(it)
+        if ("item", it) in oname and b and b[0]:
+            continue
         # what we saw in game wins name and quality; every other field (level, class, slot ...) stays
         row = list(b) if b else [None, None, None]
         row[0] = e[0]
@@ -2227,7 +2274,7 @@ def main():
     recs = [r for r in keep_recordings([r for r in raw if not from_others(r[0], r[1])], a.keep) if not from_others(r[0], r[1])]
     combed = drop_relayed_uploaders(load_combed(a.combed))     # a relayed copy of a collector that uploads itself: once
     recs += combed
-    agg = merge_recordings(recs)
+    agg = merge_recordings(recs, {p for p, _, _ in combed})
     merge_extra(recs, agg)
     dt = load_droptables(a.droptables)
     dts = merge_droptables(agg, dt)

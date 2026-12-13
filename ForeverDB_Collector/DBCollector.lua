@@ -933,8 +933,11 @@ end
 ---------------------------------------------------------------------------
 local PREFIX = "DBCollector"
 local HELLO_EVERY, PEER_FRESH, GAP, PER_SESSION = 600, 900, 0.5, 400
-local MAX_ORIGINS, MAX_ORIGINS_SINK = 300, 2000
-local MAX_ROWS_ORIGIN = 8000          -- (audit 2026-12-13) rows kept under one relayed collector id
+-- (audit 2026-12-13) caps on what others' findings can take in saved data: collectors per carrier / uploader,
+-- rows under one collector id (the biggest real batch had ~1,200 rows), rows for every relayed collector together
+local MAX_ORIGINS, MAX_ORIGINS_SINK = 200, 1000
+local MAX_ROWS_ORIGIN = 3000
+local MAX_RELAY_ROWS = 200000
 local RELAY_DAYS = 30                 -- a relayed collector not heard from for this long is dropped
 local R = {}
 C.Relay = R
@@ -976,6 +979,34 @@ local function sendOne()
   return true
 end
 R.SendOne = sendOne
+-- (audit 2026-12-13) a guild member or a member of our group / raid, by the game's own lists (not by what we
+-- happened to hear): only they may whisper findings to us, and only they get ours
+local roster, rosterAt = {}, -1
+local function short(name) return (tostring(name or ""):match("^([^%-]+)")) end
+local function readRoster()
+  roster, rosterAt = {}, GetTime()
+  if not (IsInGuild and IsInGuild() and GetNumGuildMembers and GetGuildRosterInfo) then return end
+  local n = tonumber(clean(GetNumGuildMembers())) or 0
+  for i = 1, math.min(n, 2000) do
+    local name = clean(GetGuildRosterInfo(i))
+    if type(name) == "string" and name ~= "" then roster[name] = true; roster[short(name) or name] = true end
+  end
+end
+R.ReadRoster = readRoster
+local function member(sender)
+  local s = short(sender)
+  if not s then return false end
+  for _, f in pairs({ raid = UnitInRaid, party = UnitInParty }) do      -- (pairs: either may be missing)
+    if type(f) == "function" then
+      local ok, v = pcall(f, s)
+      v = ok and clean(v)
+      if v and v ~= 0 then return true end
+    end
+  end
+  if rosterAt < 0 then readRoster() end
+  return roster[sender] or roster[s] or false
+end
+R.Member = member
 local function dropPeer(name)
   peers[name], told[name] = nil, nil
   for k in pairs(pending) do if k:sub(1, #name + 1) == name .. "/" then pending[k] = nil end end
@@ -1098,6 +1129,7 @@ local function store(origin, body)
     local n = 0
     for _ in pairs(d.relay) do n = n + 1 end
     if n >= (isSink() and MAX_ORIGINS_SINK or MAX_ORIGINS) then return false end
+    if (R.rows or 0) >= MAX_RELAY_ROWS then return false end
     r = {}
     d.relay[origin] = r
   end
@@ -1106,9 +1138,10 @@ local function store(origin, body)
   if not r.k or r.c >= 100 then
     local k = 0
     for name, t in pairs(r) do if type(t) == "table" then for _ in pairs(t) do k = k + 1 end end end
+    R.rows = math.max(0, (R.rows or 0) - (r.k or 0) + k)
     r.k, r.c = k, 0
   end
-  if r.k >= MAX_ROWS_ORIGIN then return false end
+  if r.k >= MAX_ROWS_ORIGIN or (R.rows or 0) >= MAX_RELAY_ROWS then return false end
   r.t = now()
   local kind, rest = body:match("^(%a)|(.*)$")
   local function tbl(name) r[name] = r[name] or {}; return r[name] end
@@ -1262,7 +1295,10 @@ function R.OnMessage(prefix, msg, channel, sender)
   local flag = msg:match("^C([01])$")
   -- (audit 2026-12-13) only players heard on the guild / group channels are peers: a whisper from anyone on the realm
   -- could otherwise fill this player's saved data, or claim to upload and make it drop its own findings
-  local grouped = channel ~= "WHISPER" or (peers[sender] and peers[sender].grouped) or false
+  local was = peers[sender] and peers[sender].grouped
+  local grouped = channel ~= "WHISPER" or was or member(sender) or false
+  -- a collector that just became one of ours gets everything again (anything sent before was thrown away)
+  if grouped and not was then told[sender] = nil end
   if msg == "?" then
     if C:IsHub() and channel ~= "WHISPER" then
       peers[sender] = peers[sender] or { at = now() }; peers[sender].grouped = true
@@ -1390,12 +1426,14 @@ local function applyReceipt()
   local sent = rawget(_G, "DBCollectorSent")
   local r = type(sent) == "table" and sent[d.id]
   if type(r) ~= "table" then return false end
-  if r.ah and (tonumber(r.e) == nil or tonumber(r.e) == d.epoch) then
+  if not r.clear then return false end
+  if tonumber(r.e) ~= d.epoch or tonumber(r.s) ~= d.saved or not d.saved then return false end
+  -- (independent review 2026-12-13) auction scans go only together with the clear: dropped before this check, a
+  -- /reload after the upload lost them while the batch went on (the next copy then replaced the server's)
+  if r.ah then
     local n = dropSentAuctions(r.ah)
     if n > 0 then C.ahWiped = n end
   end
-  if not r.clear then return false end
-  if tonumber(r.e) ~= d.epoch or tonumber(r.s) ~= d.saved or not d.saved then return false end
   for _, k in ipairs(TABLES) do if k ~= "ah" then d[k] = {} end end   -- (audit) auction scans: dropSentAuctions keeps the newest
   d.pend, d.rpend, d.relay = {}, {}, {}
   d.epoch = d.epoch + 1
@@ -1805,6 +1843,7 @@ H.PET_STABLE_SHOW = function() gossipClear(); noteSvc("npc", "s") end
 H.CONFIRM_BINDER = function() gossipClear(); noteSvc("npc", "i") end
 H.CHAT_MSG_ADDON = function(...) R.OnMessage(...) end
 H.GROUP_ROSTER_UPDATE = function() R.helloAt = GetTime() + 10 end
+H.GUILD_ROSTER_UPDATE = function() rosterAt = -1 end       -- read again the next time it's needed
 H.PLAYER_LOGOUT = function()
   local d = D()
   d.saved = now()
@@ -1820,12 +1859,22 @@ H.PLAYER_LOGIN = function()
   d.build = tostring(v or "") .. "-" .. tostring(b or "")
   pruneRecent()
   -- (audit 2026-12-13) relayed collectors not heard from in RELAY_DAYS are dropped (r.t was written, never read)
-  local cut = now() - RELAY_DAYS * 86400
+  local cut, gone = now() - RELAY_DAYS * 86400, {}
+  R.rows = 0
   for origin, r in pairs(d.relay) do
     if type(r) ~= "table" or (tonumber(r.t) or 0) < cut then
-      d.relay[origin] = nil
-      for k in pairs(d.rpend) do if k:sub(1, #origin + 1) == origin .. "|" then d.rpend[k] = nil end end
+      d.relay[origin], gone[origin] = nil, true
+    else
+      local k = 0
+      for _, t in pairs(r) do if type(t) == "table" then for _ in pairs(t) do k = k + 1 end end end
+      r.k, r.c, R.rows = k, 0, R.rows + k
     end
+  end
+  if next(gone) then
+    for k in pairs(d.rpend) do if gone[k:match("^(%w+)|") or ""] then d.rpend[k] = nil end end
+  end
+  if IsInGuild and IsInGuild() then
+    if C_GuildInfo and C_GuildInfo.GuildRoster then pcall(C_GuildInfo.GuildRoster) elseif GuildRoster then pcall(GuildRoster) end
   end
   restedBefore = tonumber(clean(GetXPExhaustion and GetXPExhaustion())) or 0
   pcall(runTick)

@@ -861,6 +861,48 @@ def audit_checks(tmp, check):
         UR.urlopen = real; T.sleep = sleep
     check("audit: a table that can't be fetched is noted as failed (not 'not in this client')", got is None and src.failed == ["ItemSparse.enUS"])
 
+    # --- independent review, round 1 ---
+    # R1-1: other players' names only fill a missing name (a German client's "Seidenstoff" never replaces "Silk Cloth")
+    own = ("recorded/rec-16d32a1151c7.json", "CommandCenterCollect", {"item": {"4306": ["Silk Cloth", 1]}})
+    de = ("combed/dbc-u9d49447a6009x6dbsmk-e1.json", "DBCollectorData", {"item": {"4306": ["Seidenstoff", 1], "4338": ["Magiestoff", 1], "9": ["Neu", 1]},
+                                                                      "npc": {"15684": ["Auktionator Tricket", 1, 1, 0, 0]}})
+    agg = B.merge_recordings([own, de], {de[0]})
+    base = {"item": {"4306": ["Silk Cloth", 1, 1], "4338": ["Mageweave Cloth", 1, 1]}, "npc": {"15684": ["Auctioneer Tricket", None, 1, 1, 0]}}
+    db = B.build(base, agg)
+    check("audit R1: other players' names never replace a name (own or the sources')",
+          db["item"][4306][0] == "Silk Cloth" and db["item"][4338][0] == "Mageweave Cloth" and db["npc"][15684][0] == "Auctioneer Tricket")
+    check("audit R1: other players' names still fill a name nobody had", db["item"][9][0] == "Neu")
+    agg = B.merge_recordings([de, own], {de[0]})          # order doesn't matter: own still wins
+    check("audit R1: our own recorded name wins whatever the order", agg["item"][4306][0] == "Silk Cloth")
+    # R1-7: a quest marked nyi (q7741) is left out with its giver / ender
+    db = B.build({"quest": {"7741": ["Praise <NYI>"], "5": ["Real"]}, "qg": {"7741": ["c10920"]}, "qe": {"7741": ["c10920"]}, "nyi": {"q7741": 1}}, B.merge_recordings([]))
+    check("audit R1: nyi quests are left out (quest, giver, ender)", 7741 not in db["quest"] and 7741 not in db["qg"] and 7741 not in db["qe"] and 5 in db["quest"])
+    # R1-5: two players carry the same collector: the newer carrier's copy wins, whatever the file names
+    rd = os.path.join(d, "relay2"); os.makedirs(rd)
+    open(os.path.join(rd, "dbc-uzzzzzzzzzzzzxaaaaaa-e1.lua"), "w").write(
+        'DBCollectorData = {\n\t["id"] = "aaaaaaaaaaaa",\n\t["saved"] = 100,\n\t["relay"] = { ["kzlo9t3xyoef"] = { ["vend"] = { [54] = { [7] = {82, 1}, ["t"] = 100 } } } },\n}\n')
+    open(os.path.join(rd, "dbc-uaaaaaaaaaaaaxbbbbbb-e1.lua"), "w").write(
+        'DBCollectorData = {\n\t["id"] = "bbbbbbbbbbbb",\n\t["saved"] = 900,\n\t["relay"] = { ["kzlo9t3xyoef"] = { ["vend"] = { [54] = { [7] = {73, 1}, ["t"] = 900 } } } },\n}\n')
+    rel = [v for p, var, v in B.load_recordings([rd]) if "relay-kzlo9t3xyoef" in p]
+    check("audit R1: a relayed collector's newest carrier wins rows", len(rel) == 1 and rel[0]["vend"]["54"]["7"] == [73, 1])
+    # R1-6: an append-only log (Questicus' route, rotated at 4,000) keeps every step
+    old = {"route": {"Kay": [[1, 1], [2, 2], [3, 3]]}}
+    new = {"route": {"Kay": [[2, 2], [3, 3], [4, 4]]}}
+    check("audit R1: route logs keep every step across rotations", B.high_water(old, new)["route"]["Kay"] == [[1, 1], [2, 2], [3, 3], [4, 4]])
+    # R1-8: the server reads a body piece by piece and stops past its limit (also without a content-length)
+    import shutil, subprocess
+    if shutil.which("node"):
+        js = os.path.join(d, "rc.mjs")
+        open(js, "w").write(
+            'import fs from "fs";\nconst src = fs.readFileSync(process.argv[2], "utf8");\n'
+            'const m = src.match(/async function readCapped[\\s\\S]*?\\n}\\n/)[0];\n'
+            'const readCapped = eval("(" + m.replace("async function readCapped", "async function") + ")");\n'
+            'const mk = (c) => new Request("http://x", { method: "POST", duplex: "half", body: new ReadableStream({ start(k) { for (const x of c) k.enqueue(new TextEncoder().encode(x)); k.close(); } }) });\n'
+            'const a = await readCapped(mk(["DBCollectorData = {", "}"]), 100), b = await readCapped(mk(["a".repeat(60), "b".repeat(60)]), 100);\n'
+            'console.log(a === "DBCollectorData = {}" && b === null ? "OK" : "BAD");\n')
+        out = subprocess.run(["node", js, os.path.join(ROOT, "server", "src", "index.js")], capture_output=True, text=True).stdout.strip()
+        check("audit R1: the server stops reading an upload past its limit (chunked too)", out == "OK")
+
 
 if __name__ == "__main__":
     main()

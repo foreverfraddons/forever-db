@@ -39,6 +39,24 @@ check("auction scans receipt with clear-after-sending", fs.readFileSync(path.joi
   const txt = 'DBCollectorData = {\n["id"] = "abc123abc123",\n["epoch"] = 3,\n["saved"] = 5,\n["ah"] = { ["RP-PvP||6936|Horde"] = { ["scans"] = { [1800000040] = { ["rows"] = "1:1:1:1:1" }, [1800000020] = { ["rows"] = "1:1:1:1:1" } } } },\n["ahsold"] = { ["RP-PvP||6936"] = { ["x"] = { ["t"] = 1700000000, ["at"] = 1800000045 } } },\n}\n';
   const f = path.join(tmp, "ah.lua"); fs.writeFileSync(f, txt);
   check("newest auction scan / sale found in a batch", col.readBatch(f, "acc").ahUpTo === 1800000045);
+  // (independent review 2026-12-13) a scan the game already sent (kept as its newest local copy) isn't uploaded again
+  const wow = 'DBCollectorData = {\n\t["id"] = "abc123abc123",\n\t["epoch"] = 4,\n\t["ah"] = {\n\t\t["RP||6936|Horde"] = {\n\t\t\t["scans"] = {\n'
+    + '\t\t\t\t[1800000040] = {\n\t\t\t\t\t["rows"] = "1:1:1:1:1",\n\t\t\t\t\t["sent"] = true,\n\t\t\t\t},\n'
+    + '\t\t\t\t[1800000090] = {\n\t\t\t\t\t["rows"] = "2:2:2:2:2",\n\t\t\t\t},\n\t\t\t},\n\t\t},\n'
+    + '\t\t["Other||1|Alliance"] = {\n\t\t\t["scans"] = {\n\t\t\t\t[1800000010] = {\n\t\t\t\t\t["sent"] = true,\n\t\t\t\t\t["rows"] = "3:3:3:3:3",\n\t\t\t\t},\n\t\t\t},\n\t\t},\n'
+    + '\t},\n\t["npc"] = {\n\t\t[5] = {\n\t\t\t"A", -- [1]\n\t\t},\n\t},\n}\n';
+  const f2 = path.join(tmp, "ah2.lua"); fs.writeFileSync(f2, wow);
+  const b2 = col.readBatch(f2, "acc");
+  check("auction scans already sent are left out of the upload (and its counts)",
+    b2.counts.ah === 1 && !/1800000040|1800000010/.test(b2.block) && /1800000090/.test(b2.block) && b2.counts.npc === 1);
+  check("nothing sent: the block is unchanged", col.dropSentScans(txt) === txt);
+  // a rename the antivirus blocks is tried again, then the file is copied over (Windows)
+  const rn = fs.renameSync; let tries = 0;
+  fs.renameSync = () => { tries++; const e = new Error("busy"); e.code = "EBUSY"; throw e; };
+  const dst = path.join(tmp, "rf.txt"), src = dst + ".tmp";
+  fs.writeFileSync(dst, "old"); fs.writeFileSync(src, "new");
+  try { col.replaceFile(src, dst); } finally { fs.renameSync = rn; }
+  check("a busy file is retried, then replaced by a copy", tries === 5 && fs.readFileSync(dst, "utf8") === "new" && !fs.existsSync(src));
 }
 
 // updater: picks the newest sync-app release above the running version, only from this repo's downloads

@@ -29,7 +29,7 @@ const writeJson = (name, value) => {
   fs.mkdirSync(dataDir(), { recursive: true });
   const tmp = file(name) + ".tmp";
   fs.writeFileSync(tmp, JSON.stringify(value, null, 1));
-  fs.renameSync(tmp, file(name));
+  require("./lib/collector").replaceFile(tmp, file(name));
 };
 
 let settings, history, status = { syncing: false, last: null, message: "", server: "" };

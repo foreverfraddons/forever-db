@@ -37,6 +37,46 @@ function svFiles(wowPath) {
     .filter((a) => fs.existsSync(a.file));
 }
 
+// auction house scans the game already sent (kept in game, sent = true, as its newest local copy) are left out
+// of the next batch, so each new batch doesn't upload every house's newest scan again (independent review,
+// 2026-12-13). Works on the game's own layout (ah > house > scans > [time] = { ... }); if the result doesn't
+// read back, the block is sent as it was.
+function dropSentScans(block) {
+  const lines = block.split(/\r?\n/);
+  const out = [];
+  let inAh = false, inScans = false, scan = null, sent = false;
+  for (const line of lines) {
+    if (!inAh) { if (/^\t\["ah"\] = \{$/.test(line)) inAh = true; out.push(line); continue; }
+    if (/^\t\},?/.test(line)) { inAh = false; inScans = false; out.push(line); continue; }
+    if (!inScans) { if (/^\t\t\t\["scans"\] = \{$/.test(line)) inScans = true; out.push(line); continue; }
+    if (scan === null) {
+      if (/^\t\t\t\},?/.test(line)) { inScans = false; out.push(line); continue; }
+      if (/^\t\t\t\t\[[^\]]+\] = \{$/.test(line)) { scan = [line]; sent = false; continue; }
+      out.push(line);
+      continue;
+    }
+    scan.push(line);
+    if (/^\t\t\t\t\t\["sent"\] = true,$/.test(line)) sent = true;
+    if (/^\t\t\t\t\},?/.test(line)) { if (!sent) out.push(...scan); scan = null; }
+  }
+  if (scan) out.push(...scan);
+  const next = out.join("\n");
+  try { return lua.parse(next.slice(next.indexOf("{"))) ? next : block; } catch (e) { return block; }
+}
+
+// put tmp in dest's place. On Windows a rename over a file the antivirus / indexer has open fails with
+// EPERM / EBUSY for a moment: try again a few times, then copy over it (independent review 2026-12-13)
+function replaceFile(tmp, dest) {
+  for (let i = 0; i < 5; i++) {
+    try { fs.renameSync(tmp, dest); return; } catch (e) {
+      if (!["EPERM", "EBUSY", "EACCES"].includes(e.code)) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50 * (i + 1));
+    }
+  }
+  fs.copyFileSync(tmp, dest);
+  try { fs.unlinkSync(tmp); } catch (e) { /* left for next time */ }
+}
+
 // one account's batch, ready to send: the block without its working lists, and what's in it
 function readBatch(file, account) {
   let text = fs.readFileSync(file, "utf8");
@@ -44,6 +84,7 @@ function readBatch(file, account) {
   let block = lua.block(text, "DBCollectorData");
   if (!block) return null;
   for (const k of ["recent", "pend", "rpend", "ahseen"]) block = lua.dropKey(block, k);
+  block = dropSentScans(block);
   const data = lua.parse(block.slice(block.indexOf("{")));
   if (!data || typeof data.id !== "string" || !/^[0-9a-z]{12}$/.test(data.id)) return null;
   const counts = {};
@@ -103,7 +144,7 @@ function writeSent(wowPath, receipts, clear, bugs) {
   // written whole or not at all (a cut-off Sent.lua is a Lua error in game)
   const tmp = path.join(dir, "Sent.lua.tmp");
   fs.writeFileSync(tmp, lines.join("\r\n") + "\r\n", "ascii");
-  fs.renameSync(tmp, path.join(dir, "Sent.lua"));
+  replaceFile(tmp, path.join(dir, "Sent.lua"));
   return true;
 }
 // a Lua string literal that stays plain ASCII: every byte outside printable ASCII (UTF-8 included) as \ddd
@@ -140,4 +181,4 @@ function writeNews(wowPath, reports, outDone) {
 }
 const collectorInstalled = (wowPath) => fs.existsSync(path.join(wowPath, "Interface", "AddOns", "ForeverDB_Collector", "DBCollector.lua"));
 
-module.exports = { TABLES, LABELS, findWow, isWowPath, svFiles, readBatch, readBatches, writeSent, writeNews, luaStr, collectorInstalled };
+module.exports = { TABLES, LABELS, dropSentScans, replaceFile, findWow, isWowPath, svFiles, readBatch, readBatches, writeSent, writeNews, luaStr, collectorInstalled };

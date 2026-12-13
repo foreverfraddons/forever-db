@@ -37,6 +37,11 @@ function ChatFrame_AddMessageEventFilter() end
 function GetBuildInfo() return "1.60.1", "71037" end
 function InCombatLockdown() return false end
 function IsInGuild() return true end
+-- the guild's roster as the game lists it (independent review 2026-12-13: guild members are known from the roster,
+-- not from having heard them first)
+GUILD = { "Sender-Realm", "Carrier-Realm", "Kay-Realm", "Alice-Realm" }
+function GetNumGuildMembers() return #GUILD end
+function GetGuildRosterInfo(i) return GUILD[i] end
 function IsInGroup() return false end
 function IsInRaid() return false end
 local units = {}
@@ -213,7 +218,7 @@ sentMsgs = {}
 -- (audit 2026-12-13) a whisper from someone never heard in the guild / group is not taken
 for _, m in ipairs(w1) do fire("CHAT_MSG_ADDON", "DBCollector", m[2], "WHISPER", "Stranger-Realm") end
 check("a stranger's whispered findings are not taken", next(DBCollectorData.relay or {}) == nil)
-fire("CHAT_MSG_ADDON", "DBCollector", "C0", "GUILD", "Sender-Realm")      -- every collector says hello in the guild
+-- Sender is never heard on the guild channel here (logged in earlier): the roster says it's a guildmate
 sentMsgs = {}
 for _, m in ipairs(w1) do fire("CHAT_MSG_ADDON", "DBCollector", m[2], "WHISPER", "Sender-Realm") end
 advance(5)
@@ -228,8 +233,8 @@ check("carrier acknowledges", #carrierAcks >= 1)
 -- (audit 2026-12-13) a flood under one made-up id stops at the cap
 local before = 0 for _, t in pairs(DBCollectorData.relay) do before = before + 1 end
 local stored = 0
-for i = 1, 8200 do if C.Relay.Store("floodfloodfl", "x|" .. i .. "|v") then stored = stored + 1 end end
-check("one relayed id keeps at most 8000 rows", stored > 7000 and stored <= 8100 and C.Relay.Store("floodfloodfl", "x|99999|v") == false)
+for i = 1, 3300 do if C.Relay.Store("floodfloodfl", "x|" .. i .. "|v") then stored = stored + 1 end end
+check("one relayed id keeps at most 3000 rows", stored > 2800 and stored <= 3100 and C.Relay.Store("floodfloodfl", "x|99999|v") == false)
 DBCollectorData.relay.floodfloodfl = nil
 check("carrier queues them for a sink", count(DBCollectorData.rpend) >= pend)
 -- the same findings arriving again change nothing (whole tallies)
@@ -369,19 +374,29 @@ do
   local m = 0 for _, e in pairs(sold or {}) do m = m + 1 end
   check("ah: sold / won auctions from mail, once each, buyer / seller names not kept", m == 2
     and not (function() for _, e in pairs(sold) do if e.name == "Zed" or e.who then return true end end end)())
-  -- the sync tool's receipt wipes what reached the server (scans + sales up to that time), even without clearing
+  -- the sync tool's receipt wipes what reached the server (scans + sales up to that time) - only together with a clear
+  -- (independent review 2026-12-13: without one, or with a copy saved after the upload, the scans stay)
   local h2 = DBCollectorData.ah["RP-PvP|Forever|6936|Neutral"]
   local newest = 0 for t in pairs(h2.scans) do if t > newest then newest = t end end
   local oldest = newest for t in pairs(h2.scans) do if t < oldest then oldest = t end end
+  local all = 0 for _ in pairs(h2.scans) do all = all + 1 end
+  local saveD = {} for k, v in pairs(DBCollectorData) do saveD[k] = v end
+  DBCollectorData.saved = DBCollectorData.saved or 12345
   DBCollectorSent = { [DBCollectorData.id] = { e = DBCollectorData.epoch, ah = oldest } }
   C.ApplyReceipt()
   local left = 0 for _ in pairs(h2.scans) do left = left + 1 end
-  check("ah: receipt wipes scans up to the time the server has, keeps newer ones", left == 1 and h2.scans[newest] ~= nil and C.ahWiped == 1)
-  DBCollectorSent = { [DBCollectorData.id] = { e = DBCollectorData.epoch, ah = time() + 10 } }
+  check("ah: a receipt without clear keeps the scans", left == all and all >= 2)
+  DBCollectorSent = { [DBCollectorData.id] = { e = DBCollectorData.epoch, s = DBCollectorData.saved - 1, clear = true, ah = time() + 10 } }
+  C.ApplyReceipt()
+  left = 0 for _ in pairs(h2.scans) do left = left + 1 end
+  check("ah: a /reload after the upload (another copy) keeps the scans and the batch", left == all and DBCollectorData.epoch == saveD.epoch)
+  DBCollectorSent = { [DBCollectorData.id] = { e = DBCollectorData.epoch, s = DBCollectorData.saved, clear = true, ah = time() + 10 } }
   C.ApplyReceipt()
   left = 0 for _ in pairs(h2.scans) do left = left + 1 end
   check("ah: everything uploaded = sales gone, only each house's newest scan stays (marked sent) for addons",
-    left == 1 and h2.scans[newest] and h2.scans[newest].sent == true and next(DBCollectorData.ahsold) == nil)
+    left == 1 and h2.scans[newest] and h2.scans[newest].sent == true and next(DBCollectorData.ahsold) == nil and DBCollectorData.epoch == saveD.epoch + 1)
+  for k, v in pairs(saveD) do if k ~= "ah" and k ~= "ahsold" then DBCollectorData[k] = v end end    -- the rest of the tests go on
+  DBCollectorData.cleared = nil
   local latest = C:LatestAuction("RP-PvP|Forever|6936|Neutral")
   check("ah: LatestAuction parses the newest scan", latest and latest.t == newest and latest.items[2589] and latest.items[2589][1] == 100
     and latest.items["15210.1017"] ~= nil)

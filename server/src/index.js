@@ -19,6 +19,25 @@ import { Bugs } from "./bugs.js";
 import { Collectors } from "./collectors.js";
 import { Talk } from "./talk.js";
 
+// the body as text, or null once it passes max bytes (read piece by piece, so a body sent without a
+// content-length can't be bigger than max in memory either; audit 2026-12-13)
+async function readCapped(request, max) {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const parts = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) { try { await reader.cancel(); } catch (e) { /* closed */ } return null; }
+    parts.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) { all.set(p, at); at += p.byteLength; }
+  return new TextDecoder().decode(all);
+}
 const MAX_UPLOAD = 32 * 1024 * 1024;      // bytes per upload (auction house scans make batches big)
 const NEW_BATCHES_PER_DAY = 200;     // new (collector id, batch) pairs one user may start in 24 h
 const CHUNK = 900 * 1024;                  // a SQLite row may hold 2 MB
@@ -168,8 +187,8 @@ export class Hub extends DurableObject {
       const fresh = this.one("SELECT COUNT(*) AS n FROM uploads WHERE user = ? AND at > ?", u.id, Date.now() - 86400000);
       if (fresh && fresh.n >= NEW_BATCHES_PER_DAY) return fail(429, "too many new batches today");
     }
-    const body = await request.text();
-    if (body.length > MAX_UPLOAD) return fail(413, "too large");
+    const body = await readCapped(request, MAX_UPLOAD);     // also a chunked body (no content-length)
+    if (body === null || body.length > MAX_UPLOAD) return fail(413, "too large");
     if (!/^DBCollectorData\s*=\s*\{/.test(body) || !/\}\s*$/.test(body)) return fail(400, "not a DBCollectorData block");
     // one block only: anything else at the top level (CommandCenterCollect = {...}) is refused
     if (/^(?!DBCollectorData\b)[A-Za-z_][A-Za-z0-9_]*\s*=/m.test(body)) return fail(400, "only a DBCollectorData block");

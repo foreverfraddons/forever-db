@@ -49,6 +49,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1 >/dev/null
           python tests/run_tests.py
           lua5.1 tests/collector_test.lua ForeverDB_Collector/DBCollector.lua
+          lua5.1 tests/collector_two_test.lua ForeverDB_Collector/DBCollector.lua
           lua5.1 tests/bugreport_test.lua ForeverDB_Collector/BugReport.lua
           lua5.1 tests/bugbutton_test.lua ForeverDB_BugButton/BugButton.lua
 
@@ -138,6 +139,7 @@ jobs:
           # wago.tools for the client build ATT ships; only a small grid per continent is kept in the cache)
           CB=$(ls work/src/att/.contrib/.db/forever/.config/.wago/AreaTable.*.csv 2>/dev/null | sed -E 's/.*AreaTable\.([0-9.]+)\.csv/\1/' | head -1)
           if [ -n "$CB" ]; then
+            echo "NEED_CLIENT_TABLES=1" >> "$GITHUB_ENV"   # the merge then requires terrain / clientloc / spells
             mkdir -p work/terrain-csv
             cp work/src/att/.contrib/.db/forever/.config/.wago/{AreaTable,UiMap,UiMapAssignment}.$CB.csv work/terrain-csv/
             [ -s "work/terrain-csv/Map.$CB.csv" ] || curl -sSfL -A "forever-db/1" -o "work/terrain-csv/Map.$CB.csv" "https://wago.tools/db2/Map/csv?build=$CB" \
@@ -165,6 +167,14 @@ jobs:
           for s in client questie att vmangos cmangos pfquest legacy spf; do
             [ -f "work/cache/src-$s.json" ] || { echo "::error::source $s is missing - not publishing"; exit 1; }
           done
+          # the client's own tables are imported whenever ATT ships its client build: a failed import with nothing
+          # cached would publish without zone borders / translations / spells, so that stops the release too
+          # (audit 2026-12-13; a retry that works is used in its own run even when the cache can't be saved again)
+          if [ -n "$NEED_CLIENT_TABLES" ]; then
+            for s in terrain clientloc spells; do
+              [ -f "work/cache/src-$s.json" ] || { echo "::error::client tables $s are missing - not publishing"; exit 1; }
+            done
+          fi
           # priority order: Forever data first, then the most accurate vanilla databases
           python tools/merge.py --out work/base.json --report dist/report.json \
             $( [ -f work/cache/src-clientloc.json ] && echo clientloc=work/cache/src-clientloc.json ) \
