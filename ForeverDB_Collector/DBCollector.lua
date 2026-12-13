@@ -586,6 +586,7 @@ local function onLoot()
   local n = GetNumLootItems() or 0
   if n == 0 or (IsFishingLoot and IsFishingLoot()) then return end
   local spell = (GetTime() - lastSpellAt < 4) and lastSpell or nil
+  lastSpell = nil      -- (audit 2026-12-13) one gather cast = one loot window, not every corpse looted in the next 4 s
   local guids, copper, items, amounts = {}, {}, {}, {}
   for slot = 1, n do
     local id = noteItem(GetLootSlotLink and GetLootSlotLink(slot))
@@ -933,6 +934,8 @@ end
 local PREFIX = "DBCollector"
 local HELLO_EVERY, PEER_FRESH, GAP, PER_SESSION = 600, 900, 0.5, 400
 local MAX_ORIGINS, MAX_ORIGINS_SINK = 300, 2000
+local MAX_ROWS_ORIGIN = 8000          -- (audit 2026-12-13) rows kept under one relayed collector id
+local RELAY_DAYS = 30                 -- a relayed collector not heard from for this long is dropped
 local R = {}
 C.Relay = R
 
@@ -1098,6 +1101,14 @@ local function store(origin, body)
     r = {}
     d.relay[origin] = r
   end
+  -- (audit 2026-12-13) a cap per origin: a flood under one made-up id can't grow SavedVariables without end
+  r.c = (r.c or 0) + 1
+  if not r.k or r.c >= 100 then
+    local k = 0
+    for name, t in pairs(r) do if type(t) == "table" then for _ in pairs(t) do k = k + 1 end end end
+    r.k, r.c = k, 0
+  end
+  if r.k >= MAX_ROWS_ORIGIN then return false end
   r.t = now()
   local kind, rest = body:match("^(%a)|(.*)$")
   local function tbl(name) r[name] = r[name] or {}; return r[name] end
@@ -1249,11 +1260,19 @@ function R.OnMessage(prefix, msg, channel, sender)
   if (sender:match("^([^%-]+)") or sender) == me() or not C:Enabled() then return end
   local d = D()
   local flag = msg:match("^C([01])$")
+  -- (audit 2026-12-13) only players heard on the guild / group channels are peers: a whisper from anyone on the realm
+  -- could otherwise fill this player's saved data, or claim to upload and make it drop its own findings
+  local grouped = channel ~= "WHISPER" or (peers[sender] and peers[sender].grouped) or false
   if msg == "?" then
-    if C:IsHub() then peers[sender] = peers[sender] or { at = now() }; push(helloText(), "WHISPER", sender) end
+    if C:IsHub() and channel ~= "WHISPER" then
+      peers[sender] = peers[sender] or { at = now() }; peers[sender].grouped = true
+      push(helloText(), "WHISPER", sender)
+    end
   elseif flag then
-    peers[sender] = { at = now(), sink = flag == "1" }
-    if C_Timer and C_Timer.After then C_Timer.After(2 + math.random() * 8, function() R.SendTo(sender) end) else R.SendTo(sender) end
+    peers[sender] = { at = now(), sink = flag == "1" and grouped, grouped = grouped }
+    if grouped then      -- our findings go to guild / group collectors only
+      if C_Timer and C_Timer.After then C_Timer.After(2 + math.random() * 8, function() R.SendTo(sender) end) else R.SendTo(sender) end
+    end
   elseif msg == "B" then
     dropPeer(sender)
   elseif msg:sub(1, 2) == "A|" then
@@ -1273,7 +1292,7 @@ function R.OnMessage(prefix, msg, channel, sender)
         end
       end
     end
-  elseif channel == "WHISPER" and C:IsHub() then
+  elseif channel == "WHISPER" and C:IsHub() and grouped then
     local id, origin, body = msg:match("^([%w%-]+);(%w+);(.+)$")
     if not id or #origin ~= 12 or origin == d.id then return end
     local ok, pk = store(origin, body)
@@ -1283,7 +1302,7 @@ function R.OnMessage(prefix, msg, channel, sender)
       if id ~= "-" then
         acks[sender] = acks[sender] or {}
         table.insert(acks[sender], id)
-        peers[sender] = peers[sender] or { at = now() }
+        peers[sender] = peers[sender] or { at = now(), grouped = true }
         R.ackAt = GetTime() + 1.5
       end
     end
@@ -1377,7 +1396,7 @@ local function applyReceipt()
   end
   if not r.clear then return false end
   if tonumber(r.e) ~= d.epoch or tonumber(r.s) ~= d.saved or not d.saved then return false end
-  for _, k in ipairs(TABLES) do d[k] = {} end
+  for _, k in ipairs(TABLES) do if k ~= "ah" then d[k] = {} end end   -- (audit) auction scans: dropSentAuctions keeps the newest
   d.pend, d.rpend, d.relay = {}, {}, {}
   d.epoch = d.epoch + 1
   d.cleared = now()
@@ -1527,7 +1546,10 @@ local function command(msg)
     else say(("%d of your findings wait for a collector that uploads. Carrying %d other collectors' findings%s."):format(s.pending, s.senders,
       C:IsHub() and "" or " (taking new ones is off)")) end
     local houses, days = 0, 0
-    for _, h in pairs(d.ah) do houses = houses + 1; if type(h.days) == "table" then for _ in pairs(h.days) do days = days + 1 end end end
+    for _, h in pairs(d.ah) do
+      houses = houses + 1
+      if type(h.scans) == "table" then for _, sc in pairs(h.scans) do if type(sc) ~= "table" or not sc.sent then days = days + 1 end end end
+    end
     say(("auction house prices: %s, %d scans of %d houses waiting to be sent%s."):format(d.ahscan == false and "off" or "on", days, houses,
       taken("ah") and " (EyeKneed scans and hands them in)" or ""))
     say("/dbc on | off | ask | help | hub on | hub off | ah on | ah off")
@@ -1648,7 +1670,10 @@ C.frame = f
 --    leyline foci that are clicked without a loot window; gossip objects too
 ---------------------------------------------------------------------------
 local gossipKey, gossipAt = nil, 0
+local GIFT_WINDOW = 5                  -- seconds after the gossip pick
 local function gossipClear() gossipKey = nil end
+-- (audit 2026-12-13) the window closing ends it soon after (the hand-over's chat line can come just after the close)
+local function gossipClosed() if gossipKey then gossipAt = min(gossipAt, GetTime() - GIFT_WINDOW + 1.5) end end
 local function onGossipPick()
   if not coreOn() or not UnitExists or not UnitExists("npc") then return end
   local kind, id = parseGUID(UnitGUID("npc"))
@@ -1668,7 +1693,7 @@ local SELF_PATS
 local function selfPats()
   if SELF_PATS then return SELF_PATS end
   SELF_PATS = {}
-  for _, g in ipairs({ "LOOT_ITEM_PUSHED_SELF_MULTIPLE", "LOOT_ITEM_PUSHED_SELF", "LOOT_ITEM_SELF_MULTIPLE", "LOOT_ITEM_SELF" }) do
+  for _, g in ipairs({ "LOOT_ITEM_PUSHED_SELF_MULTIPLE", "LOOT_ITEM_PUSHED_SELF" }) do   -- "You receive item", not "loot"
     local f = rawget(_G, g)
     if type(f) == "string" then
       f = f:gsub("([%(%)%.%+%-%*%?%[%]%^%$])", "%%%1"):gsub("%%s", "(.+)"):gsub("%%d", "(%%d+)")
@@ -1678,30 +1703,32 @@ local function selfPats()
   return SELF_PATS
 end
 local function onLootMsg(text, lootOpen)
-  if not gossipKey or lootOpen or GetTime() - gossipAt > 8 then return end
+  if not gossipKey or lootOpen or GetTime() - gossipAt > GIFT_WINDOW then return end
   text = clean(text)
   if type(text) ~= "string" then return end
   for _, p in ipairs(selfPats()) do
-    local link = text:match(p)
+    local link, count = text:match(p)
     if link then
       local item = noteItem(link)
       if item then
         local d = D()
         local g = d.gift[gossipKey] or {}
         d.gift[gossipKey] = g
-        g[item] = (g[item] or 0) + 1
+        g[item] = (g[item] or 0) + max(1, tonumber(count) or 1)
       end
       return
     end
   end
 end
 C.OnLootMessage = onLootMsg            -- for tests
-local function noteSoftObject(guid)
+local function noteSoftObject(guid, unit)
   if not coreOn() then return end
   local kind, id = parseGUID(guid)
   if kind ~= "o" or not id then return end
   noteSpot("o", id)
-  local name = clean(UnitName and UnitName("softinteract"))
+  -- the name of that very object (audit 2026-12-13: a gossip object was saved as "Mailbox", the soft target's name)
+  local name
+  if UnitGUID and clean(UnitGUID(unit)) == guid then name = clean(UnitName and UnitName(unit)) end
   local d = D()
   if name and name ~= "" and name ~= UNKNOWNOBJECT and not K.obj(id, name) and not (d.obj[id] and d.obj[id][1] == name) then
     d.obj[id] = { name }
@@ -1712,7 +1739,7 @@ C.NoteSoftObject = noteSoftObject
 
 local lootDone, lastMo = false, 0
 local H = {}
-H.LOOT_OPENED = function() pcall(runLoot); if lootDone then return end lootDone = true; onLoot() end
+H.LOOT_OPENED = function() gossipClear(); pcall(runLoot); if lootDone then return end lootDone = true; onLoot() end
 H.LOOT_CLOSED = function() lootDone = false end
 H.PLAYER_ENTERING_WORLD = function() lootDone = false; runTick() end
 H.ZONE_CHANGED_NEW_AREA = function() runTick() end
@@ -1732,10 +1759,11 @@ H.QUEST_PROGRESS = function() if coreOn() then local _, kind, id = questNPC(); i
 H.GOSSIP_SHOW = function()
   if not coreOn() then return end
   local id = noteUnit("npc"); if id then noteSpot("c", id) end
-  if UnitExists and UnitExists("npc") then local k, oid = parseGUID(UnitGUID("npc")); if k == "o" then noteSoftObject(UnitGUID("npc")) end end
+  if UnitExists and UnitExists("npc") then local g = clean(UnitGUID("npc")); if parseGUID(g) == "o" then noteSoftObject(g, "npc") end end
 end
+H.GOSSIP_CLOSED = gossipClosed
 H.CHAT_MSG_LOOT = function(text) onLootMsg(text, lootDone) end
-H.PLAYER_SOFT_INTERACT_CHANGED = function(_, new) noteSoftObject(new) end
+H.PLAYER_SOFT_INTERACT_CHANGED = function(_, new) noteSoftObject(clean(new), "softinteract") end
 H.QUEST_FINISHED = gossipClear
 H.PLAYER_TARGET_CHANGED = function() noteName("target"); if coreOn() then noteUnit("target") end end
 H.UPDATE_MOUSEOVER_UNIT = function()
@@ -1773,8 +1801,8 @@ H.REPLICATE_ITEM_LIST_UPDATE = function()
   if s.n == 0 then ahScan = nil return end
   ahWorker:Show()
 end
-H.PET_STABLE_SHOW = function() noteSvc("npc", "s") end
-H.CONFIRM_BINDER = function() noteSvc("npc", "i") end
+H.PET_STABLE_SHOW = function() gossipClear(); noteSvc("npc", "s") end
+H.CONFIRM_BINDER = function() gossipClear(); noteSvc("npc", "i") end
 H.CHAT_MSG_ADDON = function(...) R.OnMessage(...) end
 H.GROUP_ROSTER_UPDATE = function() R.helloAt = GetTime() + 10 end
 H.PLAYER_LOGOUT = function()
@@ -1791,6 +1819,14 @@ H.PLAYER_LOGIN = function()
   local v, b = GetBuildInfo and GetBuildInfo()
   d.build = tostring(v or "") .. "-" .. tostring(b or "")
   pruneRecent()
+  -- (audit 2026-12-13) relayed collectors not heard from in RELAY_DAYS are dropped (r.t was written, never read)
+  local cut = now() - RELAY_DAYS * 86400
+  for origin, r in pairs(d.relay) do
+    if type(r) ~= "table" or (tonumber(r.t) or 0) < cut then
+      d.relay[origin] = nil
+      for k in pairs(d.rpend) do if k:sub(1, #origin + 1) == origin .. "|" then d.rpend[k] = nil end end
+    end
+  end
   restedBefore = tonumber(clean(GetXPExhaustion and GetXPExhaustion())) or 0
   pcall(runTick)
   if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then pcall(C_ChatInfo.RegisterAddonMessagePrefix, PREFIX) end
@@ -1834,7 +1870,7 @@ f:SetScript("OnUpdate", function(_, el)
   if helloAcc >= HELLO_EVERY then
     helloAcc = 0
     R.Hello()
-    for name in pairs(peers) do R.SendTo(name) end
+    for name, p in pairs(peers) do if p.grouped then R.SendTo(name) end end
   end
 end)
 

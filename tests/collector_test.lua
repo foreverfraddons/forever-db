@@ -90,6 +90,7 @@ ME = "Sender"
 local function load() local chunk = assert(loadfile(path)); chunk("ForeverDB_Collector", {}) end
 C_GossipInfo = { SelectOption = function() end }
 LOOT_ITEM_PUSHED_SELF = "You receive item: %s."
+LOOT_ITEM_PUSHED_SELF_MULTIPLE = "You receive item: %sx%d."
 LOOT_ITEM_SELF_MULTIPLE = "You receive loot: %sx%d."
 load()
 local C = DBCollector
@@ -131,6 +132,15 @@ fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613)
 loot = { { link = link(2318, "Light Leather"), guid = cguid(6, "B1") } }
 fire("LOOT_OPENED"); fire("LOOT_CLOSED")
 check("skinning separate", DBCollectorData.skinl[6].n == 1 and DBCollectorData.loot["c:6"].n == 1 and DBCollectorData.loot["c:6"].i[2318] == nil)
+-- (audit 2026-12-13) a fresh corpse looted right after skinning is kill loot, not skinning
+fire("UNIT_SPELLCAST_SUCCEEDED", "player", nil, 8613)
+loot = { { link = link(2318, "Light Leather"), guid = cguid(6, "B1") } }
+fire("LOOT_OPENED"); fire("LOOT_CLOSED")                       -- (the same corpse again: counted once)
+loot = { { link = link(25, "Worn Shortsword"), guid = cguid(8888, "B9") } }
+fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+check("loot right after a skin is kill loot", DBCollectorData.loot["c:8888"] and DBCollectorData.loot["c:8888"].n == 1 and DBCollectorData.skinl[8888] == nil)
+DBCollectorData.loot["c:8888"], DBCollectorData.gold[8888], DBCollectorData.sp["c:8888"] = nil, nil, nil
+for k in pairs(DBCollectorData.pend) do if k:find("8888", 1, true) then DBCollectorData.pend[k] = nil end end
 advance(10)
 -- disenchanting: Disenchant waits for a target, the item is clicked, the cast succeeds, its loot window opens
 targeting = true
@@ -179,6 +189,14 @@ local function ackLines() local a = {} for _, m in ipairs(sentMsgs) do if m[2]:s
 local pend = count(DBCollectorData.pend)
 check("findings pending", pend >= 8)
 check("hub by default", C:IsHub() and not C:IsSink())
+-- (audit 2026-12-13) a whisperer who claims to upload ("C1") and acks doesn't make us drop our findings
+sentMsgs = {}
+fire("CHAT_MSG_ADDON", "DBCollector", "C1", "WHISPER", "Evil-Realm")
+advance(11); advance(60)
+local evilIds = {}
+for _, m in ipairs(sentMsgs) do if m[3] == "WHISPER" and m[4] == "Evil-Realm" and m[2]:match("^[%w%-]+;") then evilIds[#evilIds + 1] = m[2]:match("^([%w%-]+);") end end
+if #evilIds > 0 then fire("CHAT_MSG_ADDON", "DBCollector", "A|" .. table.concat(evilIds, ";"), "WHISPER", "Evil-Realm") end
+check("a whispered 'I upload' + acks doesn't drop pending findings", count(DBCollectorData.pend) == pend)
 sentMsgs = {}
 fire("CHAT_MSG_ADDON", "DBCollector", "C0", "GUILD", "Carrier-Realm")
 advance(11); advance(60)
@@ -192,6 +210,11 @@ local sid = senderData.id
 -- the carrier takes them, acknowledges, and keeps them to pass on
 DBCollectorData = { asked = 1 }; ME = "Carrier"
 sentMsgs = {}
+-- (audit 2026-12-13) a whisper from someone never heard in the guild / group is not taken
+for _, m in ipairs(w1) do fire("CHAT_MSG_ADDON", "DBCollector", m[2], "WHISPER", "Stranger-Realm") end
+check("a stranger's whispered findings are not taken", next(DBCollectorData.relay or {}) == nil)
+fire("CHAT_MSG_ADDON", "DBCollector", "C0", "GUILD", "Sender-Realm")      -- every collector says hello in the guild
+sentMsgs = {}
 for _, m in ipairs(w1) do fire("CHAT_MSG_ADDON", "DBCollector", m[2], "WHISPER", "Sender-Realm") end
 advance(5)
 local carrierAcks = ackLines()
@@ -202,6 +225,12 @@ check("carrier stored the rest", r.npc[777][1] == "Sea Crawler" and r.vend[54][9
 check("no character name kept", DBCollectorData.relay["Sender-Realm"] == nil and count(DBCollectorData.relay) == 1)
 check("junk refused", C.Relay.Store("abcdefghijkl", "l|c:6|abc|") == false and C.Relay.Store("abcdefghijkl", "z|1") == false)
 check("carrier acknowledges", #carrierAcks >= 1)
+-- (audit 2026-12-13) a flood under one made-up id stops at the cap
+local before = 0 for _, t in pairs(DBCollectorData.relay) do before = before + 1 end
+local stored = 0
+for i = 1, 8200 do if C.Relay.Store("floodfloodfl", "x|" .. i .. "|v") then stored = stored + 1 end end
+check("one relayed id keeps at most 8000 rows", stored > 7000 and stored <= 8100 and C.Relay.Store("floodfloodfl", "x|99999|v") == false)
+DBCollectorData.relay.floodfloodfl = nil
 check("carrier queues them for a sink", count(DBCollectorData.rpend) >= pend)
 -- the same findings arriving again change nothing (whole tallies)
 for _, m in ipairs(w1) do fire("CHAT_MSG_ADDON", "DBCollector", m[2], "WHISPER", "Sender-Realm") end
@@ -419,10 +448,31 @@ do
   hooks.SelectOption(1); advance(10)
   fire("CHAT_MSG_LOOT", "You receive item: |cffffffff|Hitem:160::::::::55:::::|h[Something]|h|r.")
   check("gift: too late is not a gift", DBCollectorData.gift.c3616[160] == nil)
-  units.npc = nil; UnitGUID = oldG
-  units.softinteract = { name = "Shen'dralar Vault Switch" }
+  units.softinteract = { guid = "GameObject-0-1-1-1-700001-0", name = "Shen'dralar Vault Switch" }
   fire("PLAYER_SOFT_INTERACT_CHANGED", nil, "GameObject-0-1-1-1-700001-0")
   check("soft interact: object spot + name", DBCollectorData.sp["o:700001"] and DBCollectorData.obj[700001] and DBCollectorData.obj[700001][1] == "Shen'dralar Vault Switch")
+  -- (audit 2026-12-13) a gossip object is named by its own name, not by whatever the soft target is
+  units.softinteract = { guid = "GameObject-0-1-1-1-700009-0", name = "Mailbox" }
+  UnitGUID = function(u) if u == "npc" then return "GameObject-0-1-1-1-700002-0" end return oldG(u) end
+  units.npc = { guid = "GameObject-0-1-1-1-700002-0", name = "Ancient Shrine" }
+  fire("GOSSIP_SHOW")
+  check("gossip object keeps its own name", DBCollectorData.obj[700002] and DBCollectorData.obj[700002][1] == "Ancient Shrine")
+  -- an innkeeper's gossip, then corpse loot / a roll: not a gift; a "x5" hand-over counts 5
+  UnitGUID = function(u) if u == "npc" then return "Creature-0-1-1-1-6929-0" end return oldG(u) end
+  units.npc = { guid = "Creature-0-1-1-1-6929-0", name = "Innkeeper Gryshka", lvl = 30 }
+  fire("GOSSIP_SHOW"); hooks.SelectOption(1); fire("CONFIRM_BINDER")
+  fire("CHAT_MSG_LOOT", "You receive item: |cffffffff|Hitem:4306::::::::55:::::|h[Silk Cloth]|h|r.")
+  check("gift: setting your hearthstone isn't a hand-over", not (DBCollectorData.gift.c6929 or {})[4306])
+  hooks.SelectOption(1); fire("LOOT_OPENED"); fire("LOOT_CLOSED")
+  fire("CHAT_MSG_LOOT", "You receive item: |cffffffff|Hitem:4306::::::::55:::::|h[Silk Cloth]|h|r.")
+  check("gift: an item after a loot window isn't a hand-over", not (DBCollectorData.gift.c6929 or {})[4306])
+  hooks.SelectOption(1)
+  fire("CHAT_MSG_LOOT", "You receive loot: |cffffffff|Hitem:4306::::::::55:::::|h[Silk Cloth]|h|r.")
+  check("gift: a 'You receive loot' line (corpse, roll) isn't a hand-over", not (DBCollectorData.gift.c6929 or {})[4306])
+  hooks.SelectOption(1)
+  fire("CHAT_MSG_LOOT", "You receive item: |cffffffff|Hitem:4306::::::::55:::::|h[Silk Cloth]|h|rx5.")
+  check("gift: a stack counts its size", (DBCollectorData.gift.c6929 or {})[4306] == 5)
+  units.npc = nil; UnitGUID = oldG
   units.softinteract = nil
 end
 
