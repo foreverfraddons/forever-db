@@ -4,13 +4,13 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 | | count |
 | --- | --- |
-| quests with a gap | 110 |
+| quests with a gap | 111 |
 | npcs with a gap | 73 |
 | objects with a gap | 5 |
 
 | Zone | Quests | g | e | s | t | x | n | Examples |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| (no zone) | 42 | 16 | 29 | 1 | 0 | 31 | 10 | 1 The "Chow" Quest (123)aa (ex), 912 Stonesplinter Trogg Disguise (gex), 1288 Vimes's Report (x) |
+| (no zone) | 43 | 16 | 30 | 1 | 0 | 32 | 11 | 1 The "Chow" Quest (123)aa (ex), 912 Stonesplinter Trogg Disguise (gex), 1288 Vimes's Report (x) |
 | (quest category 141: class / profession / event) | 133 | 0 | 2 | 4 | 4 | 0 | 0 | 7643 Ancient Equine Spirit (t), 7644 Blessed Arcanite Barding (s), 7647 Judgment and Redemption (t) |
 | Alcaz Prison | 15 | 0 | 0 | 5 | 5 | 0 | 0 | 95262 The Secret Prison (t), 95263 Somber News (s), 95309 No Orc Left Behind (t) |
 | Riverglades | 174 | 4 | 4 | 0 | 0 | 0 | 0 | 95181 Twilight Scouting Report (ge), 96027 Might Over Magic (ge), 96028 Magic Over Might (ge) |
