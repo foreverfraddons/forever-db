@@ -80,7 +80,7 @@
   5726,
   9207,
   9228,
-  "q7741"
+  "q7741", "q8274"
  ],
  "_about_nyi": "Grimoires that were never in the game (Blood Boil, Curse of Mannoroth, Pestilence, Create (Lesser) Bloodstone) - user's report 2026-12-06",
  "dropnpc": [
@@ -187,6 +187,7 @@
  "_about_qe_98685": "Libram of Binding 98685 starts and ends at Lorekeeper Lydros c14368 (Dire Maul). Source: warcraft.wiki.gg/wiki/Libram_of_Binding_(quest) (Questicus V2 R-2 #5).",
  "_about_note_r2": "Questicus V2 R-2 #5 gossip trades, 2026-12-13. Sources: lfcarry.com/guides/wow-forever-malignant-root-ring, method.gg/wow-forever/how-to-get-malignant-root-powerful-rare-ring-in-wow-forever (Rethiel); guided.news/en/guides/wow-forever-dawn-waker-eluviana-cleanse-water-globe (Onu, Je'neu Sancrea).",
  "_about_nyi_7741": "Praise from the Emerald Circle 7741: the game's own title says '<NYI> <TXT>' and it still had a giver (c10920) - audit 2026-12-13 data sweep.",
+ "_about_nyi_8274": "Quest 8274 \"Test Kill Quest\": a developer test quest by its own title (independent review of the Ivy features, 2026-12-13); kept out of the quest tables and the missing-data report.",
  "combtrustFull": ["u93a104862cce66ef1ccd"],
  "secret": {},
  "_about_secret": "Hidden objects / secret chains for addons (ForeverDB secret table, API.Secret): {\"o<object>\" / \"c<npc>\" / \"q<quest>\" / \"i<item>\": short text}. Single facts from public guides only, entered by hand, each with its own \"_about_secret_<key>\": \"source\" line - an entry without one is left out (Ivy #12, 2026-12-13).",
