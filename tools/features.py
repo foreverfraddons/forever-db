@@ -1,8 +1,8 @@
 """Derived tables for addons (Ivy's suggestions, 2026-12-13), built from the finished database - the WoW Forever
 client's tables, the server databases and players' recordings (never a website):
 
-  qflag[quest]      letters: b breadcrumb, x part of an exclusive group, u unobtainable (never implemented / the
-                    client doesn't know it), n no known way to start yet (no giver, no item - a data gap), e only
+  qflag[quest]      letters: b breadcrumb, x part of an exclusive group, u unobtainable (marked never implemented,
+                    a <UNUSED> / <NYI> / <TEST> / <TXT> title, or no title and no giver), n no known way to start yet (no giver, no item - a data gap), e only
                     during a game event, c class-only, A / H one faction's races only, p repeatable
   gaps[key]         what the database still lacks: "q<id>" g giver, e ender, s giver spot, t ender spot, x details,
                     n title; "c<id>" / "o<id>" (quest givers / enders, vendors, trainers) n name, s spot
@@ -59,7 +59,6 @@ def quest_flags(db):
     started = {_k(q) for q in (db.get("start") or {}).values() if q is not None}
     nevent = db.get("nevent") or {}
     nyi = {int(k[1:]) for k in (db.get("nyi") or {}) if str(k).startswith("q") and str(k)[1:].isdigit()}
-    noclient = {_k(q) for q in (db.get("qnoclient") or {})}
     for q in (db.get("quest") or {}):
         qi = _k(q)
         f = ""
@@ -70,7 +69,10 @@ def quest_flags(db):
             f += "x"
         givers = _get(db.get("qg") or {}, qi) or []
         title = _name(_get(db.get("quest") or {}, qi))
-        if qi in nyi or qi in noclient or not title or JUNK_TITLE.search(str(title)):
+        # (Questicus V2 R-3: qnoclient isn't proof - 751 of its quests have givers / are Forever's own; only what's
+        # certain: marked never implemented in fixes.json, a <UNUSED> / <NYI> / <TEST> / <TXT> title, or no title)
+        # (no title: certain only when nothing gives it either - 96087, a real Forever weekly, has a giver but no title)
+        if qi in nyi or JUNK_TITLE.search(str(title or "")) or (not title and not givers and qi not in started):
             f += "u"
         elif not givers and qi not in started:
             f += "n"

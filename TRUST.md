@@ -40,7 +40,8 @@ What it kept, held and removed is in `COMB.md` with every build. A build only us
 - **Cross-check report** (`REPORT.md`): where the sources disagree (names, levels, drop rates), with examples.
 - **Missing-data report** (`COVERAGE.md`, and `gaps` in the database): per zone, the quests without a giver, ender,
   spot or details, and the NPCs / objects without a name or spot - what the collector should look for next. Quests
-  that were never in the game (`<UNUSED>` / `<NYI>` / `<TEST>` titles, no title, unknown to the client) are left out.
+  that were never in the game (marked never implemented, `<UNUSED>` / `<NYI>` / `<TEST>` / `<TXT>` titles, no title and nothing gives it)
+  are left out.
 - **Release notes** name every source version and the data's hash. A build whose data didn't change isn't published.
 - Every upload to CurseForge is tagged for WoW Forever 1.60.1 only.
 
@@ -51,7 +52,7 @@ code before it:
 
 | Suite | What it covers |
 | --- | --- |
-| `tests/run_tests.py` (237 checks) | the importers, the merge, the build, the checkup, the slices, every hand-correction key, the derived tables (quest flags, gaps, recipes, gathering nodes, rares, treasures, recent drop rates) |
+| `tests/run_tests.py` (238 checks) | the importers, the merge, the build, the checkup, the slices, every hand-correction key, the derived tables (quest flags, gaps, recipes, gathering nodes, rares, treasures, recent drop rates) |
 | `tests/collector_test.lua` | ForeverDB_Collector in a mock of the game: recording, the database check, sharing, receipts, auction scans, dungeon runs, the install check |
 | `tests/collector_two_test.lua` | two collectors talking to each other: sharing within a guild or group only, late logins, a full guildmate |
 | `tests/api_test.lua` | `ForeverDBAPI` on a test database, and on the real ForeverDB folder of every build before it's published |
