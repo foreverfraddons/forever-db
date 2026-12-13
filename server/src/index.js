@@ -24,6 +24,7 @@ import { Talk } from "./talk.js";
 async function readCapped(request, max) {
   if (!request.body) return "";
   const reader = request.body.getReader();
+  const dec = new TextDecoder();
   const parts = [];
   let size = 0;
   for (;;) {
@@ -31,12 +32,10 @@ async function readCapped(request, max) {
     if (done) break;
     size += value.byteLength;
     if (size > max) { try { await reader.cancel(); } catch (e) { /* closed */ } return null; }
-    parts.push(value);
+    parts.push(dec.decode(value, { stream: true }));     // text as it comes: the bytes aren't kept (memory)
   }
-  const all = new Uint8Array(size);
-  let at = 0;
-  for (const p of parts) { all.set(p, at); at += p.byteLength; }
-  return new TextDecoder().decode(all);
+  parts.push(dec.decode());
+  return parts.join("");
 }
 const MAX_UPLOAD = 32 * 1024 * 1024;      // bytes per upload (auction house scans make batches big)
 const NEW_BATCHES_PER_DAY = 200;     // new (collector id, batch) pairs one user may start in 24 h

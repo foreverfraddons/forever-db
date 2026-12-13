@@ -41,7 +41,9 @@ function svFiles(wowPath) {
 // of the next batch, so each new batch doesn't upload every house's newest scan again (independent review,
 // 2026-12-13). Works on the game's own layout (ah > house > scans > [time] = { ... }); if the result doesn't
 // read back, the block is sent as it was.
-function dropSentScans(block) {
+function dropSentScans(block) { return dropSent(block).text; }
+// -> { text, data }: data = the parsed result when something was dropped (so it isn't parsed twice), else null
+function dropSent(block) {
   const lines = block.split(/\r?\n/);
   const out = [];
   let inAh = false, inScans = false, scan = null, sent = false;
@@ -60,8 +62,12 @@ function dropSentScans(block) {
     if (/^\t\t\t\t\},?/.test(line)) { if (!sent) out.push(...scan); scan = null; }
   }
   if (scan) out.push(...scan);
+  if (out.length === lines.length) return { text: block, data: null };          // nothing was sent: unchanged
   const next = out.join("\n");
-  try { return lua.parse(next.slice(next.indexOf("{"))) ? next : block; } catch (e) { return block; }
+  try {
+    const data = lua.parse(next.slice(next.indexOf("{")));
+    return data ? { text: next, data } : { text: block, data: null };
+  } catch (e) { return { text: block, data: null }; }
 }
 
 // put tmp in dest's place. On Windows a rename over a file the antivirus / indexer has open fails with
@@ -84,8 +90,9 @@ function readBatch(file, account) {
   let block = lua.block(text, "DBCollectorData");
   if (!block) return null;
   for (const k of ["recent", "pend", "rpend", "ahseen"]) block = lua.dropKey(block, k);
-  block = dropSentScans(block);
-  const data = lua.parse(block.slice(block.indexOf("{")));
+  const ds = dropSent(block);
+  block = ds.text;
+  const data = ds.data || lua.parse(block.slice(block.indexOf("{")));
   if (!data || typeof data.id !== "string" || !/^[0-9a-z]{12}$/.test(data.id)) return null;
   const counts = {};
   let entries = 0;
@@ -110,10 +117,18 @@ function readBatch(file, account) {
     recording: data.on !== false, counts, entries, block, bytes: Buffer.byteLength(block), ahUpTo,
   };
 }
+// the last read of each SavedVariables file, by its time and size: the app asks for its status often
+const batchCache = new Map();
 function readBatches(wowPath) {
   const out = [];
   for (const a of svFiles(wowPath)) {
-    try { const b = readBatch(a.file, a.account); if (b) out.push(b); } catch (e) { out.push({ error: String(e.message || e), file: a.file }); }
+    try {
+      const st = fs.statSync(a.file), c = batchCache.get(a.file);
+      let b;
+      if (c && c.mtime === st.mtimeMs && c.size === st.size) b = c.b;
+      else { b = readBatch(a.file, a.account); batchCache.set(a.file, { mtime: st.mtimeMs, size: st.size, b }); }
+      if (b) out.push(b);
+    } catch (e) { out.push({ error: String(e.message || e), file: a.file }); }
   }
   return out;
 }

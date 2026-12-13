@@ -25,7 +25,8 @@ local function mk(name, sink)
   env.InCombatLockdown = function() return false end
   env.IsInGuild = function() return true end
   local G = ROSTER
-  env.GetNumGuildMembers = function() return #G end
+  env.GetNumGuildMembers = function() if ROSTER_FROM and T < ROSTER_FROM then return 0 end return #G end
+  env.GetNormalizedRealmName = function() return REALM end
   env.GetGuildRosterInfo = function(i) return G[i] end
   env.IsInGroup = function() return false end
   env.IsInRaid = function() return false end
@@ -95,6 +96,29 @@ ROSTER = { "Alice-Realm" }
 A = mk("Alice", false); fire(A, "PLAYER_LOGIN"); advance(100); find(A)
 K = mk("Kay", true); fire(K, "PLAYER_LOGIN"); advance(120)
 check("not a guildmate: nothing is taken and nothing is dropped", count(K.DBCollectorData.relay) == 0 and count(A.DBCollectorData.pend) == 2)
+
+-- 4. (independent review 2) the uploader's guild roster arrives a minute after login: findings it threw away
+--    are sent again when they aren't acknowledged
+reset()
+ROSTER = { "Alice-Realm", "Kay-Realm" }
+A = mk("Alice", false); fire(A, "PLAYER_LOGIN"); advance(100); find(A)
+ROSTER_FROM = T + 60
+K = mk("Kay", true); fire(K, "PLAYER_LOGIN"); advance(30); fire(K, "GUILD_ROSTER_UPDATE"); advance(300)
+check("roster late: the findings still arrive within minutes", count(K.DBCollectorData.relay) == 1 and count(A.DBCollectorData.pend) == 0)
+ROSTER_FROM = nil
+
+-- 5. a bare roster name is a player of my realm: the same name from another realm isn't a guildmate
+reset()
+ROSTER, REALM = { "Bob", "Kay" }, "Realm"
+K = mk("Kay", true); fire(K, "PLAYER_LOGIN"); fire(K, "GUILD_ROSTER_UPDATE")
+check("same name, other realm: not a guildmate", K.DBCollector.Relay.Member("Bob-OtherRealm") == false
+  and K.DBCollector.Relay.Member("Bob-Realm") == true and K.DBCollector.Relay.Member("Bob") == true)
+REALM = nil
+
+-- 6. an uploader with clear-after-sending off keeps taking a guildmate's findings past the row caps
+local took = 0
+for i = 1, 3500 do if K.DBCollector.Relay.Store("abcdefghijkl", "x|" .. i .. "|v") then took = took + 1 end end
+check("an uploader isn't stopped by the row caps", took == 3500)
 
 if fails > 0 then print(fails .. " FAILED"); os.exit(1) end
 print("ALL OK")

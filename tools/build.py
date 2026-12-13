@@ -249,7 +249,7 @@ def merge_recordings(recs, others=()):
     """others = paths of other players' (combed) recordings: their names only fill a name nobody else gave
     (audit 2026-12-13: a German client's "Seidenstoff" must never replace "Silk Cloth")."""
     agg = {"loot": {}, "vend": {}, "qst": {}, "npc": {}, "obj": {}, "sp": {}, "item": {}, "qsp": {}, "qsrc": {},
-           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}, "gift": {}, "_oname": set()}
+           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}, "gift": {}, "_oname": set(), "_ovote": {}}
     others = set(others)
     for path, _, r in recs:
         other = path in others
@@ -380,7 +380,52 @@ def merge_recordings(recs, others=()):
                     agg["_oname"].add(("item", int(it)))
                 else:
                     agg["_oname"].discard(("item", int(it)))
+    # which other players (directly, not relayed) gave which name: a real rename needs two of them (build)
+    from comb import sender_of
+    for path, _, r in recs:
+        if path not in others:
+            continue
+        who_ = sender_of(path)
+        if who_.startswith("relay-"):
+            continue
+        for kind in ("npc", "obj", "item"):
+            for k, e in as_dict(r.get(kind)).items():
+                name = (e[0] if isinstance(e, list) and e else as_dict(e).get(1)) if e else None
+                if isinstance(name, str) and name and str(k).isdigit():
+                    agg["_ovote"].setdefault((kind, int(k)), {}).setdefault(name, set()).add(who_)
     return agg
+
+
+PLACEHOLDER = re.compile(r"^\s*(unknown|\[unused\]|<nyi>|\[ph\]|\[dnt\])", re.I)
+
+
+def placeholder(name):
+    """a source's stand-in, not a real name ("Unknown", "[UNUSED] Gozwin Vilesprocket", "<NYI> ...")"""
+    return not isinstance(name, str) or not name.strip() or bool(PLACEHOLDER.match(name))
+
+
+def others_name(db, agg, kind, key, current):
+    """the name other players' recordings may set, or None. Fills a missing / placeholder name; replaces a real
+    one only when two players agree and it isn't the client's own name in another language (independent review
+    round 2: Forever renames like Dolanaar Sentinel, never Seidenstoff for Silk Cloth)."""
+    rec = (agg.get(kind) or {}).get(key)
+    if not rec or not rec[0]:
+        return None
+    if placeholder(current):
+        return rec[0]
+    votes = (agg.get("_ovote") or {}).get((kind, key)) or {}
+    best = max(votes.items(), key=lambda kv: (len(kv[1]), kv[0]), default=(None, ()))
+    if len(best[1]) < 2 or best[0] == current or placeholder(best[0]):
+        return None
+    if kind == "item" and best[0].startswith(str(current) + " of "):      # a random-suffix copy ("... of Spirit")
+        return None
+    for lc, t in (db.get("loc") or {}).items():
+        if lc != "enUS" and isinstance(t, dict):
+            names = t.get(kind) or {}
+            v = names.get(str(key), names.get(key)) if isinstance(names, dict) else None
+            if v == best[0] or (isinstance(v, list) and best[0] in v):
+                return None
+    return best[0]
 
 
 # ------------------------------------------------------------------ Questicus recorder, part 2 (Record.lua)
@@ -1151,10 +1196,22 @@ def build(base, agg):
     # quests never in the game (fixes.json "q<id>", e.g. 7741 "<NYI> <TXT>"): no quest row, giver, ender or chain
     nyq = {int(k[1:]) for k in (db.get("nyi") or {}) if str(k).startswith("q") and str(k)[1:].isdigit()}
     for q in nyq:
-        for t in ("quest", "qg", "qe", "qx", "qsp", "qtxt", "rew"):
+        for t in ("quest", "qg", "qe", "qx", "qsp", "qtxt"):
             if isinstance(db.get(t), dict):
                 db[t].pop(q, None)
                 db[t].pop(str(q), None)
+    # ... and items don't point at them as a reward (rew = {item: [quests]}) or a quest they start (start = {item: quest})
+    # (removed before the recordings go in: a quest our own recordings saw in game is real - THE RULE)
+    for it, qs in list((db.get("rew") or {}).items()):
+        if isinstance(qs, list) and any(int(x) in nyq for x in qs if str(x).isdigit()):
+            left = [x for x in qs if not (str(x).isdigit() and int(x) in nyq)]
+            if left:
+                db["rew"][it] = left
+            else:
+                del db["rew"][it]
+    for it, q in list((db.get("start") or {}).items()):
+        if str(q).isdigit() and int(q) in nyq:
+            del db["start"][it]
     print("never implemented: %d quests left out" % len(nyq))
     # names / levels
     oname = agg.get("_oname") or set()       # names only other players gave: fill a missing name, never replace one
@@ -1163,19 +1220,29 @@ def build(base, agg):
         if b is None:
             db["npc"][npc] = [e[0], None, e[1], e[2], e[3] or 0]
         else:
-            if e[0] and not (("npc", npc) in oname and b[0]):
+            if ("npc", npc) in oname:
+                n = others_name(db, agg, "npc", npc, b[0])
+                if n:
+                    b[0] = n
+            elif e[0]:
                 b[0] = e[0]
             if isinstance(e[1], int) and e[1] != 0:
                 b[2], b[3] = e[1], e[2]
             if e[3] is not None:
                 b[4] = e[3]
     for oid, e in agg["obj"].items():
-        if ("obj", oid) in oname and (db["obj"].get(oid) or [None])[0]:
+        if ("obj", oid) in oname and oid in db["obj"]:
+            n = others_name(db, agg, "obj", oid, (db["obj"].get(oid) or [None])[0])
+            if n:
+                db["obj"][oid] = [n] + list(db["obj"][oid] or [])[1:]
             continue
         db["obj"][oid] = [e[0]]
     for it, e in agg["item"].items():
         b = db["item"].get(it)
-        if ("item", it) in oname and b and b[0]:
+        if ("item", it) in oname and b:
+            n = others_name(db, agg, "item", it, b[0])
+            if n:
+                b[0] = n
             continue
         # what we saw in game wins name and quality; every other field (level, class, slot ...) stays
         row = list(b) if b else [None, None, None]

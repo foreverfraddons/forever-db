@@ -981,30 +981,49 @@ end
 R.SendOne = sendOne
 -- (audit 2026-12-13) a guild member or a member of our group / raid, by the game's own lists (not by what we
 -- happened to hear): only they may whisper findings to us, and only they get ours
-local roster, rosterAt = {}, -1
+local roster, rosterShort, rosterAt = {}, {}, -1
 local function short(name) return (tostring(name or ""):match("^([^%-]+)")) end
+local function realmOf(name) return (tostring(name or ""):match("^[^%-]+%-(.+)$")) end
+local function myRealm()
+  local ok, r = pcall(function() return GetNormalizedRealmName and GetNormalizedRealmName() end)
+  r = ok and clean(r)
+  return type(r) == "string" and r or ""
+end
 local function readRoster()
-  roster, rosterAt = {}, GetTime()
+  roster, rosterShort, rosterAt = {}, {}, GetTime()
   if not (IsInGuild and IsInGuild() and GetNumGuildMembers and GetGuildRosterInfo) then return end
   local n = tonumber(clean(GetNumGuildMembers())) or 0
   for i = 1, math.min(n, 2000) do
     local name = clean(GetGuildRosterInfo(i))
-    if type(name) == "string" and name ~= "" then roster[name] = true; roster[short(name) or name] = true end
+    if type(name) == "string" and name ~= "" then
+      roster[name] = true
+      if not realmOf(name) then rosterShort[name] = true end
+    end
   end
 end
 R.ReadRoster = readRoster
+-- a bare name stands for "on my realm": it only matches a sender from my realm (or when the game won't say the realm)
+local function sameRealm(sender)
+  local r, mine = realmOf(sender), myRealm()
+  return not r or mine == "" or r:gsub("[%s%-]", "") == mine:gsub("[%s%-]", "")
+end
 local function member(sender)
   local s = short(sender)
   if not s then return false end
-  for _, f in pairs({ raid = UnitInRaid, party = UnitInParty }) do      -- (pairs: either may be missing)
-    if type(f) == "function" then
-      local ok, v = pcall(f, s)
-      v = ok and clean(v)
-      if v and v ~= 0 then return true end
+  local names = { sender }
+  if s ~= sender and sameRealm(sender) then names[2] = s end
+  for _, who in ipairs(names) do
+    for _, f in pairs({ raid = UnitInRaid, party = UnitInParty }) do      -- (pairs: either may be missing)
+      if type(f) == "function" then
+        local ok, v = pcall(f, who)
+        v = ok and clean(v)
+        if v and v ~= 0 then return true end
+      end
     end
   end
   if rosterAt < 0 then readRoster() end
-  return roster[sender] or roster[s] or false
+  if roster[sender] then return true end
+  return rosterShort[s] and sameRealm(sender) or false
 end
 R.Member = member
 local function dropPeer(name)
@@ -1095,7 +1114,7 @@ function R.SendTo(name)
     local bodies = encode(pk, src)
     if not bodies then return false end
     local id = tag .. hash(entry)
-    pending[name .. "/" .. id] = { tag, entry, s }
+    pending[name .. "/" .. id] = { tag, entry, s, GetTime() }
     t[tag .. entry] = s
     for i, b in ipairs(bodies) do
       push((i == #bodies and id or "-") .. ";" .. origin .. ";" .. b, "WHISPER", name)
@@ -1129,7 +1148,7 @@ local function store(origin, body)
     local n = 0
     for _ in pairs(d.relay) do n = n + 1 end
     if n >= (isSink() and MAX_ORIGINS_SINK or MAX_ORIGINS) then return false end
-    if (R.rows or 0) >= MAX_RELAY_ROWS then return false end
+    if not isSink() and (R.rows or 0) >= MAX_RELAY_ROWS then return false end
     r = {}
     d.relay[origin] = r
   end
@@ -1141,7 +1160,9 @@ local function store(origin, body)
     R.rows = math.max(0, (R.rows or 0) - (r.k or 0) + k)
     r.k, r.c = k, 0
   end
-  if r.k >= MAX_ROWS_ORIGIN or (R.rows or 0) >= MAX_RELAY_ROWS then return false end
+  -- (an uploader keeps what it carries until its batch is cleared, which is off by default in the app: the row caps
+  -- would stall a guildmate's findings for a month there, so it only has the collector cap; independent review 2)
+  if not isSink() and (r.k >= MAX_ROWS_ORIGIN or (R.rows or 0) >= MAX_RELAY_ROWS) then return false end
   r.t = now()
   local kind, rest = body:match("^(%a)|(.*)$")
   local function tbl(name) r[name] = r[name] or {}; return r[name] end
@@ -1903,9 +1924,25 @@ f:SetScript("OnEvent", function(_, ev, ...)
     if not ok then C.lastError = tostring(err) end
   end
 end)
-local gapAcc, helloAcc, runAcc = 0, 0, 0
+local gapAcc, helloAcc, runAcc, retryAcc = 0, 0, 0, 0
+-- (independent review 2) findings a collector never acknowledged (its guild roster wasn't loaded yet, a whisper
+-- was lost) are sent again: after RETRY_AFTER seconds they're no longer "told"
+local RETRY_AFTER = 90
+function R.Retry()
+  local t, again = GetTime(), {}
+  for k, e in pairs(pending) do
+    if t - (e[4] or t) >= RETRY_AFTER then
+      local name = k:match("^(.*)/[^/]+$")
+      if name and told[name] then told[name][e[1] .. e[2]] = nil end
+      pending[k] = nil
+      if name then again[name] = true end
+    end
+  end
+  for name in pairs(again) do if peers[name] and peers[name].grouped then R.SendTo(name) end end
+end
 f:SetScript("OnUpdate", function(_, el)
-  gapAcc, helloAcc = gapAcc + el, helloAcc + el
+  gapAcc, helloAcc, retryAcc = gapAcc + el, helloAcc + el, retryAcc + el
+  if retryAcc >= 30 then retryAcc = 0; R.Retry() end
   runAcc = runAcc + el
   if runAcc >= 60 then
     runAcc = 0

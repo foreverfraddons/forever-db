@@ -874,9 +874,30 @@ def audit_checks(tmp, check):
     check("audit R1: other players' names still fill a name nobody had", db["item"][9][0] == "Neu")
     agg = B.merge_recordings([de, own], {de[0]})          # order doesn't matter: own still wins
     check("audit R1: our own recorded name wins whatever the order", agg["item"][4306][0] == "Silk Cloth")
+    # R2-A: a source's placeholder name is filled by other players; a real rename needs two players (and isn't a translation)
+    def oth(name, recs):
+        return ("combed/%s.json" % name, "DBCollectorData", recs)
+    p1 = oth("dbc-u111111111111xaaaaaa-e1", {"npc": {"271867": ["Pachimari", 1, 1, 0, 0], "3571": ["Dolanaar Sentinel", 1, 1, 0, 0]},
+                                              "item": {"4306": ["Seidenstoff", 1], "90": ["Raider's Cloak of Spirit", 2]}})
+    p2 = oth("dbc-u222222222222xbbbbbb-e1", {"npc": {"3571": ["Dolanaar Sentinel", 1, 1, 0, 0]},
+                                              "item": {"4306": ["Seidenstoff", 1], "90": ["Raider's Cloak of Spirit", 2]}})
+    p3 = oth("dbc-u333333333333xcccccc-e1", {"npc": {"6046": ["Gozwin Halfsprocket", 1, 1, 0, 0], "8479": ["Velarok Windblade", 1, 1, 0, 0]}})
+    base2 = {"npc": {"271867": ["Unknown", None, 1, 1, 0], "3571": ["Teldrassil Sentinel", None, 1, 1, 0],
+                     "6046": ["[UNUSED] Gozwin Vilesprocket", None, 1, 1, 0], "8479": ["Kalaran Windblade", None, 1, 1, 0]},
+             "item": {"4306": ["Silk Cloth", 1, 1], "90": ["Raider's Cloak", 2, 1]},
+             "loc": {"deDE": {"item": {"4306": "Seidenstoff"}}}}
+    db = B.build(base2, B.merge_recordings([p1, p2, p3], {p1[0], p2[0], p3[0]}))
+    check("audit R2: a placeholder name ('Unknown', '[UNUSED] ...') is filled by another player's name",
+          db["npc"][271867][0] == "Pachimari" and db["npc"][6046][0] == "Gozwin Halfsprocket")
+    check("audit R2: a real rename needs two players", db["npc"][3571][0] == "Dolanaar Sentinel" and db["npc"][8479][0] == "Kalaran Windblade")
+    check("audit R2: never a translation or a random-suffix copy, even from two players",
+          db["item"][4306][0] == "Silk Cloth" and db["item"][90][0] == "Raider's Cloak")
     # R1-7: a quest marked nyi (q7741) is left out with its giver / ender
-    db = B.build({"quest": {"7741": ["Praise <NYI>"], "5": ["Real"]}, "qg": {"7741": ["c10920"]}, "qe": {"7741": ["c10920"]}, "nyi": {"q7741": 1}}, B.merge_recordings([]))
+    db = B.build({"quest": {"7741": ["Praise <NYI>"], "5": ["Real"]}, "qg": {"7741": ["c10920"]}, "qe": {"7741": ["c10920"]}, "nyi": {"q7741": 1},
+                  "rew": {"19065": [7741], "6": [5, 7741]}, "start": {"5555": 7741}}, B.merge_recordings([]))
     check("audit R1: nyi quests are left out (quest, giver, ender)", 7741 not in db["quest"] and 7741 not in db["qg"] and 7741 not in db["qe"] and 5 in db["quest"])
+    check("audit R2: ... and no item names them as a reward or a quest it starts",
+          19065 not in db["rew"] and db["rew"][6] == [5] and 5555 not in db["start"])
     # R1-5: two players carry the same collector: the newer carrier's copy wins, whatever the file names
     rd = os.path.join(d, "relay2"); os.makedirs(rd)
     open(os.path.join(rd, "dbc-uzzzzzzzzzzzzxaaaaaa-e1.lua"), "w").write(
