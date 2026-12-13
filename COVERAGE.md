@@ -4,7 +4,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 | | count |
 | --- | --- |
-| quests with a gap | 103 |
+| quests with a gap | 102 |
 | npcs with a gap | 71 |
 | objects with a gap | 5 |
 
@@ -25,7 +25,6 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | The Maul | 3 | 3 | 1 | 0 | 0 | 0 | 0 | 97270 Brawl at the Maul (g), 99233 Brawl at the Maul (g), 99234 Brawl at the Maul (ge) |
 | Dire Maul | 32 | 2 | 1 | 0 | 0 | 0 | 0 | 1318 Unfinished Gordok Business (ge), 84555 Nostro's Compendium (g) |
 | Shen'dralas | 38 | 0 | 0 | 0 | 3 | 0 | 0 | 93394 Meeting the Magister (t), 93568 Partially Digested Collar (t), 93606 Not on Squealing Terms (t) |
-| Elwynn Forest | 65 | 1 | 1 | 0 | 0 | 0 | 0 | 99367 An Epic Ride (ge) |
 | Arathi Highlands | 58 | 1 | 1 | 0 | 0 | 0 | 0 | 636 Legends of the Earth (ge) |
 | Blackfathom Deeps | 14 | 2 | 0 | 0 | 0 | 0 | 0 | 78916 The Heart of the Void (g), 78917 The Heart of the Void (g) |
 | (quest category 121: class / profession / event) | 46 | 1 | 1 | 0 | 0 | 0 | 0 | 8869 Sweet Serenity (ge) |

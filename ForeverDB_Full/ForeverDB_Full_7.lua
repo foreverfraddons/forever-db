@@ -1813,6 +1813,7 @@ t[78090]={o="Find the warlock sanctum within Stormwind and seek advice on the or
 t[78091]={o="Collect 14 Summoner's Salt from Blackrock Summoners in Redridge Mountains, then return to Ursula Deline in Stormwind."}
 t[78092]={o="Gather 12 Motes of Mannoroth from demons in Ashenvale. Bring them along with the Orb of Althalaxx to the Spear of Mannoroth at Demon Fall Canyon."}
 t[78093]={o="Return the Orb Shards to Delgren."}
+t[78150]={o="You will need to hand in 10 books to complete this quest, however you can hand 1 in at any time."}
 t[78261]={o="Find The Horn of Xelthos inside of Shadowfang Keep. Then, return it to C's dead drop near Pyrewood Village. You must complete the job alone."}
 t[78270]={o="Find The Horn of Xelthos inside of Shadowfang Keep. Then, return it to C's dead drop near Pyrewood Village."}
 t[78307]={o="Log"}
@@ -1844,6 +1845,7 @@ t[79482]={o="Locate the Smokywood Pastures investigator that has gone missing in
 t[79483]={o="Locate the Smokywood Pastures investigator that has gone missing in the snowy regions of the Alterac Mountains."}
 t[79492]={o="Find Metzen the Reindeer. Use the notes provided to you for clues as to where he is being held. When you find Metzen, have the Pouch of Reindeer Dust in your possession so you can sprinkle some of the dust on him; this should free Metzen from his bonds of captivity. Return the Pouch of Reindeer Dust to Wulmort Jinglepocket in Ironforge once Metzen is freed."}
 t[79495]={o="Find Metzen the Reindeer. Use the notes provided to you for clues as to where he is being held. When you find Metzen, have the Pouch of Reindeer Dust in your possession so you can sprinkle some of the dust on him; this should free Metzen from his bonds of captivity. Return the Pouch of Reindeer Dust to Kaymard Copperpinch in Orgrimmar once Metzen is freed."}
+t[79536]={o="You will need to hand in 20 books to complete this quest, however you can hand 1 in at any time."}
 t[79624]={o="Find an ogre who can read the Illegible Recipe."}
 t[79677]={o="Gather the ingredients for Skonk's dish, then bring them to him in Arathi Highlands"}
 t[79678]={o="Taste test the recipe with Skonk."}
@@ -2016,6 +2018,7 @@ t[84318]={o="Find Orthas' missing hammer in Corrin's Crossing."}
 t[84319]={o="Orthas needs you to recover his missing armor from the corpse of an Abomination somewhere in Plaguewood."}
 t[84330]={o="Obtain a Necrotic Runestone from Maleki the Pallid in Stratholme, then find the Rotting Dwarf Corpse near the Undercroft in southwestern Eastern Plaguelands."}
 t[84377]={o="Take the Head of Rend Blackhand to Master Mathias Shaw in Stormwind."}
+t[84394]={o="You will need to hand in 35 books to complete this quest, however you can hand 1 in at any time."}
 t[84414]={o="Observe Orthas as he moves on from this world."}
 t[84555]={o="Return Nostro's Compendium of Dragon Slaying to the Athenaeum."}
 t[85712]={o="To become an armorsmith, you must make the following items and return them to Okothos: 4 Ornate Mithril Helms, 2 Ornate Mithril Boots, 1 Ornate Mithril Breastplate."}
@@ -9792,6 +9795,7 @@ t[17080]="q"
 t[17081]="q"
 t[17082]="q"
 t[17598]="v"
+t[32631]="v"
 t[41861]="f"
 t[214954]="vr"
 t[227853]="vr"
@@ -9802,6 +9806,7 @@ t[248198]="v"
 t[248199]="v"
 t[248200]="v"
 t[248202]="v"
+t[251684]="t"
 t[252376]="t"
 t[254695]="vr"
 t[255993]="f"
