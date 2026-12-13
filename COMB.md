@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-13 19:56 UTC against the published database (data 335d97e83e204625). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-13 21:05 UTC against the published database (data 09fe226aa77438b6). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 12077 |
-| held (waiting for 2 players) | 1113 |
-| removed (junk / fake) | 79 |
+| kept | 12263 |
+| held (waiting for 2 players) | 1126 |
+| removed (junk / fake) | 80 |
 | recordings checked | 42 |
 
 ## Senders
@@ -20,19 +20,19 @@ Checked 2026-12-13 19:56 UTC against the published database (data 335d97e83e2046
 | u291dfdc68f12 | 839 | 33 | 0 |  |
 | u4d75d9779c1b | 4 | 0 | 0 |  |
 | u4f815cc1a4b6 | 1179 | 46 | 1 |  |
-| u526e7d695fad | 1101 | 33 | 18 |  |
+| u526e7d695fad | 1199 | 38 | 19 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
 | u673856c8f840 | 877 | 26 | 23 |  |
-| u6dc422ef42ba | 454 | 9 | 0 |  |
+| u6dc422ef42ba | 462 | 9 | 0 |  |
 | u6f984c61879d | 1003 | 31 | 1 |  |
 | u93a104862cce | 217 | 0 | 35 |  |
 | u9d49447a6009 | 717 | 744 | 1 |  |
-| ua33bbe570418 | 1791 | 11 | 0 |  |
+| ua33bbe570418 | 1871 | 19 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | udee98454002d | 991 | 26 | 0 |  |
 | ue5e94c147cc3 | 1456 | 71 | 0 |  |
 
-## Removed (79)
+## Removed (80)
 
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -41,13 +41,14 @@ Checked 2026-12-13 19:56 UTC against the published database (data 335d97e83e2046
 - `u526e7d695fad` resp c127 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c14270 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c171 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c424 - impossible respawn {'lo': 27, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c422 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c440 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c442 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c449 - impossible respawn {'lo': 8, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c485 - impossible respawn {'lo': 110, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c504 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c545 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
-- `u526e7d695fad` resp c548 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c547 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c578 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c590 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c626 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
@@ -114,7 +115,7 @@ Checked 2026-12-13 19:56 UTC against the published database (data 335d97e83e2046
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1113)
+## Held (1126)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -286,6 +287,7 @@ Checked 2026-12-13 19:56 UTC against the published database (data 335d97e83e2046
 - `u526e7d695fad` item 3184 - name 'Hook Dagger of Magic', the database says 'Hook Dagger'
 - `u526e7d695fad` item 3185 - name 'Acrobatic Staff of Agility', the database says 'Acrobatic Staff'
 - `u526e7d695fad` item 4567 - name 'Merc Sword of Healing', the database says 'Merc Sword'
+- `u526e7d695fad` item 4570 - name 'Birchwood Maul of the Wolf', the database says 'Birchwood Maul'
 - `u526e7d695fad` item 6539 - name 'Willow Belt of Spirit', the database says 'Willow Belt'
 - `u526e7d695fad` item 6540 - name 'Willow Pants of Spirit', the database says 'Willow Pants'
 - `u526e7d695fad` item 6545 - name "Soldier's Armor of the Bear", the database says "Soldier's Armor"
@@ -306,7 +308,11 @@ Checked 2026-12-13 19:56 UTC against the published database (data 335d97e83e2046
 - `u526e7d695fad` obj 106319 - name 'Belgrave', the database says 'Battered Chest'
 - `u526e7d695fad` obj 1732 - name 'Rhynne Rhavynsclaw', the database says 'Tin Vein'
 - `u526e7d695fad` obj 2849 - name 'Aurora Lightblessed', the database says 'Battered Chest'
+- `u526e7d695fad` resp c1083 - 24 s from 1 timing(s) (needs 3, or 2 players)
+- `u526e7d695fad` resp c424 - 306 s from 1 timing(s) (needs 3, or 2 players)
+- `u526e7d695fad` resp c441 - 22 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c517 - 50 s from 1 timing(s) (needs 3, or 2 players)
+- `u526e7d695fad` resp c548 - 26 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c589 - 21 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` walls * - 2 entries - walls only from your own accounts (fixes.json combtrust)
 - `u526e7d695fad` zbord * - 5 entries - zbord only from your own accounts (fixes.json combtrust)
@@ -411,9 +417,4 @@ Checked 2026-12-13 19:56 UTC against the published database (data 335d97e83e2046
 - `u9d49447a6009` item 14791 - name 'Beschützercape', the database says 'Protector Cape'
 - `u9d49447a6009` item 14923 - name 'Festliche Armschützer der Bestie', the database says 'Lofty Armguards'
 - `u9d49447a6009` item 15175 - name 'Potenter Helm des Champions', the database says 'Potent Helmet'
-- `u9d49447a6009` item 15177 - name 'Potente Schultern der Bestie', the database says 'Potent Shoulders'
-- `u9d49447a6009` item 1520 - name 'Trollschweiß', the database says 'Troll Sweat'
-- `u9d49447a6009` item 15215 - name 'Wutschäumendes Krummschwert des Adlers', the database says 'Furious Falchion'
-- `u9d49447a6009` item 15233 - name 'Wilde Axt des Falken', the database says 'Savage Axe of the Bandit'
-- `u9d49447a6009` item 15263 - name 'Königlicher Schlaghammer der Willenskraft', the database says 'Royal Mallet'
-- ... and 813 more (comb.json has them all)
+- ... and 826 more (comb.json has them all)

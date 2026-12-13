@@ -1204,6 +1204,13 @@
    "held",
    "u526e7d695fad",
    "item",
+   "4570",
+   "name 'Birchwood Maul of the Wolf', the database says 'Birchwood Maul'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
    "6539",
    "name 'Willow Belt of Spirit', the database says 'Willow Belt'"
   ],
@@ -1341,6 +1348,13 @@
    "name 'Aurora Lightblessed', the database says 'Battered Chest'"
   ],
   [
+   "held",
+   "u526e7d695fad",
+   "resp",
+   "c1083",
+   "24 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
    "removed",
    "u526e7d695fad",
    "resp",
@@ -1386,14 +1400,35 @@
    "removed",
    "u526e7d695fad",
    "resp",
+   "c422",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "resp",
    "c424",
-   "impossible respawn {'lo': 27, 'n': 0, 's': 0}"
+   "306 s from 1 timing(s) (needs 3, or 2 players)"
   ],
   [
    "removed",
    "u526e7d695fad",
    "resp",
    "c440",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "resp",
+   "c441",
+   "22 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "removed",
+   "u526e7d695fad",
+   "resp",
+   "c442",
    "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
   ],
   [
@@ -1435,8 +1470,15 @@
    "removed",
    "u526e7d695fad",
    "resp",
+   "c547",
+   "impossible respawn {'lo': 6, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "resp",
    "c548",
-   "impossible respawn {'lo': 16, 'n': 0, 's': 0}"
+   "26 s from 1 timing(s) (needs 3, or 2 players)"
   ],
   [
    "removed",
@@ -7595,8 +7637,57 @@
    "held",
    "ua33bbe570418",
    "item",
+   "2632",
+   "name 'Curved Dagger of the Tiger', the database says 'Curved Dagger'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "item",
+   "3196",
+   "name 'Edged Bastard Sword of Holy Wrath', the database says 'Edged Bastard Sword'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "item",
+   "4567",
+   "name 'Merc Sword of Frost Protection', the database says 'Merc Sword'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "item",
    "4570",
    "name 'Birchwood Maul of the Monkey', the database says 'Birchwood Maul'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "item",
+   "6268",
+   "name 'Pioneer Tunic of the Owl', the database says 'Pioneer Tunic'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "item",
+   "6539",
+   "name 'Willow Belt of the Owl', the database says 'Willow Belt'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "item",
+   "6541",
+   "name 'Willow Gloves of Spirit', the database says 'Willow Gloves'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "item",
+   "6546",
+   "name \"Soldier's Leggings of the Wolf\", the database says \"Soldier's Leggings\""
   ],
   [
    "held",
@@ -7617,7 +7708,7 @@
    "ua33bbe570418",
    "item",
    "9756",
-   "name 'Nomad Trousers of Arcane Protection', the database says 'Nomad Trousers'"
+   "name 'Nomad Trousers of the Eagle', the database says 'Nomad Trousers'"
   ],
   [
    "held",
@@ -7625,6 +7716,13 @@
    "item",
    "9763",
    "name 'Cadet Leggings of the Falcon', the database says 'Cadet Leggings'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "item",
+   "9788",
+   "name \"Raider's Belt of the Boar\", the database says \"Raider's Belt\""
   ],
   [
    "held",
@@ -8385,9 +8483,9 @@
    "removed": 1
   },
   "u526e7d695fad": {
-   "held": 33,
-   "ok": 1101,
-   "removed": 18
+   "held": 38,
+   "ok": 1199,
+   "removed": 19
   },
   "u61d6b1f8015a": {
    "held": 0,
@@ -8401,7 +8499,7 @@
   },
   "u6dc422ef42ba": {
    "held": 9,
-   "ok": 454,
+   "ok": 462,
    "removed": 0
   },
   "u6f984c61879d": {
@@ -8420,8 +8518,8 @@
    "removed": 1
   },
   "ua33bbe570418": {
-   "held": 11,
-   "ok": 1791,
+   "held": 19,
+   "ok": 1871,
    "removed": 0
   },
   "ubd6262608c0c": {
