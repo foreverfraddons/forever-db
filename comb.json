@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 37,
- "combed": 32,
+ "checked": 38,
+ "combed": 33,
  "log": [
   [
    "held",
@@ -1084,6 +1084,13 @@
   [
    "held",
    "u526e7d695fadxkzlo9t",
+   "npc",
+   "1863",
+   "name 'Vilva', the database says 'Bronriel'"
+  ],
+  [
+   "held",
+   "u526e7d695fadxkzlo9t",
    "obj",
    "106319",
    "name 'Belgrave', the database says 'Battered Chest'"
@@ -1458,6 +1465,13 @@
    "resp",
    "c7139",
    "impossible respawn {'lo': 25, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840xup6euf",
+   "resp",
+   "c7155",
+   "impossible respawn {'lo': 6, 'n': 0, 's': 0}"
   ],
   [
    "held",
@@ -1960,6 +1974,34 @@
    "removed",
    "u93a104862ccexlvurli",
    "resp",
+   "c1529",
+   "impossible respawn {'lo': 9, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1536",
+   "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1537",
+   "impossible respawn {'lo': 57, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c1538",
+   "impossible respawn {'lo': 24, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
    "c1547",
    "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
   ],
@@ -2011,6 +2053,13 @@
    "resp",
    "c251169",
    "impossible respawn {'lo': 331, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862ccexlvurli",
+   "resp",
+   "c267006",
+   "impossible respawn {'lo': 197, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -8056,14 +8105,19 @@
    "removed": 1
   },
   "u526e7d695fadxkzlo9t": {
-   "held": 17,
-   "ok": 935,
+   "held": 18,
+   "ok": 1037,
    "removed": 18
+  },
+  "u61d6b1f8015ax8aqh3k": {
+   "held": 0,
+   "ok": 41,
+   "removed": 0
   },
   "u673856c8f840xup6euf": {
    "held": 21,
-   "ok": 836,
-   "removed": 21
+   "ok": 867,
+   "removed": 22
   },
   "u6dc422ef42baxwfb8tw": {
    "held": 7,
@@ -8072,13 +8126,13 @@
   },
   "u6f984c61879dx6f4kza": {
    "held": 31,
-   "ok": 907,
+   "ok": 946,
    "removed": 0
   },
   "u93a104862ccexlvurli": {
    "held": 0,
-   "ok": 202,
-   "removed": 30
+   "ok": 215,
+   "removed": 35
   },
   "u9d49447a6009x6dbsmk": {
    "held": 731,
