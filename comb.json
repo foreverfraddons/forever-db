@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 36,
- "combed": 31,
+ "checked": 37,
+ "combed": 32,
  "log": [
   [
    "held",
@@ -280,8 +280,43 @@
    "held",
    "relay-omfe48s82oc9",
    "item",
+   "15214",
+   "name 'Nobles Brand of Defense', the database says 'Nobles Brand'"
+  ],
+  [
+   "held",
+   "relay-omfe48s82oc9",
+   "item",
    "4306",
    "name 'Silk Cloth', the database says 'Seidenstoff'"
+  ],
+  [
+   "held",
+   "relay-omfe48s82oc9",
+   "item",
+   "7486",
+   "name \"Captain's Breastplate of Agility\", the database says \"Captain's Breastplate\""
+  ],
+  [
+   "held",
+   "relay-omfe48s82oc9",
+   "item",
+   "8196",
+   "name 'Ebon Scimitar of the Hierophant', the database says 'Ebon Scimitar'"
+  ],
+  [
+   "held",
+   "relay-omfe48s82oc9",
+   "obj",
+   "620422",
+   "name 'Black Skeletal Horse', the database says 'Riverweed'"
+  ],
+  [
+   "held",
+   "relay-omfe48s82oc9",
+   "obj",
+   "649094",
+   "name 'Black Skeletal Horse', the database says 'Rock Pile'"
   ],
   [
    "held",
@@ -7921,6 +7956,62 @@
    "not a DBCollector table"
   ],
   [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10150",
+   "name 'Mighty Helmet of Stamina', the database says 'Mighty Helmet'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10215",
+   "name 'Elegant Robes of Spirit', the database says 'Elegant Robes'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10256",
+   "name \"Adventurer's Bracers of the Elder\", the database says \"Adventurer's Bracers\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10261",
+   "name \"Adventurer's Bandana of Strength\", the database says \"Adventurer's Bandana\""
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10265",
+   "name 'Masterwork Bracers of the Channeler', the database says 'Masterwork Bracers'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "10281",
+   "name 'Emerald Pauldrons of the Wolf', the database says 'Emerald Pauldrons'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3xafgw54",
+   "item",
+   "15266",
+   "name 'Fierce Mauler of Intellect', the database says 'Fierce Mauler'"
+  ],
+  [
+   "removed",
+   "ue5e94c147cc3xafgw54",
+   "cleared",
+   "*",
+   "not a DBCollector table"
+  ],
+  [
    "removed",
    "ue5e94c147cc3xafgw54",
    "cleared",
@@ -7945,8 +8036,8 @@
    "removed": 0
   },
   "relay-omfe48s82oc9": {
-   "held": 1,
-   "ok": 73,
+   "held": 6,
+   "ok": 148,
    "removed": 0
   },
   "relay-rx3arspcuu2o": {
@@ -7996,7 +8087,7 @@
   },
   "ua33bbe570418xqmtcxw": {
    "held": 8,
-   "ok": 1322,
+   "ok": 1331,
    "removed": 0
   },
   "udee98454002dxa6ptna": {
@@ -8005,9 +8096,9 @@
    "removed": 0
   },
   "ue5e94c147cc3xafgw54": {
-   "held": 62,
-   "ok": 1402,
-   "removed": 13
+   "held": 69,
+   "ok": 1458,
+   "removed": 14
   }
  }
 }

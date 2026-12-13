@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-12 23:37 UTC against the published database (data fb8e6823662dd361). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-13 00:46 UTC against the published database (data 7078129bdcbb46d4). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 11105 |
-| held (waiting for 2 players) | 1041 |
-| removed (junk / fake) | 91 |
-| recordings checked | 36 |
+| kept | 11245 |
+| held (waiting for 2 players) | 1053 |
+| removed (junk / fake) | 92 |
+| recordings checked | 37 |
 
 ## Senders
 
@@ -16,7 +16,7 @@ Checked 2026-12-12 23:37 UTC against the published database (data fb8e6823662dd3
 | relay-fmh2tcimhii3 | 39 | 38 | 0 |  |
 | relay-kzlo9t3xyoef | 292 | 0 | 0 |  |
 | relay-m8ua7qb3lt18 | 61 | 1 | 0 |  |
-| relay-omfe48s82oc9 | 73 | 1 | 0 |  |
+| relay-omfe48s82oc9 | 148 | 6 | 0 |  |
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12x45yfhg | 725 | 27 | 0 |  |
 | u4f815cc1a4b6xhjt8yf | 1135 | 44 | 1 |  |
@@ -26,11 +26,11 @@ Checked 2026-12-12 23:37 UTC against the published database (data fb8e6823662dd3
 | u6f984c61879dx6f4kza | 907 | 31 | 0 |  |
 | u93a104862ccexlvurli | 202 | 0 | 30 |  |
 | u9d49447a6009x6dbsmk | 730 | 731 | 1 |  |
-| ua33bbe570418xqmtcxw | 1322 | 8 | 0 |  |
+| ua33bbe570418xqmtcxw | 1331 | 8 | 0 |  |
 | udee98454002dxa6ptna | 991 | 26 | 0 |  |
-| ue5e94c147cc3xafgw54 | 1402 | 62 | 13 |  |
+| ue5e94c147cc3xafgw54 | 1458 | 69 | 14 |  |
 
-## Removed (91)
+## Removed (92)
 
 - `u4f815cc1a4b6xhjt8yf` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fadxkzlo9t` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -123,8 +123,9 @@ Checked 2026-12-12 23:37 UTC against the published database (data fb8e6823662dd3
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 - `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
+- `ue5e94c147cc3xafgw54` cleared * - not a DBCollector table
 
-## Held (1041)
+## Held (1053)
 
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
 - `relay-fmh2tcimhii3` item 11386 - name 'Matschiges Basiliskenauge', the database says 'Squishy Basilisk Eye'
@@ -165,7 +166,12 @@ Checked 2026-12-12 23:37 UTC against the published database (data fb8e6823662dd3
 - `relay-fmh2tcimhii3` qst 96010 - title 'Die Fragmente der Pylonen', the database says 'Fragments of the Pylons'
 - `relay-fmh2tcimhii3` qst 96018 - title 'Energie für die Pylonen', the database says 'Powering the Pylons'
 - `relay-m8ua7qb3lt18` obj 566779 - name 'Chrisi', the database says 'Heavy Thorium Vein'
+- `relay-omfe48s82oc9` item 15214 - name 'Nobles Brand of Defense', the database says 'Nobles Brand'
 - `relay-omfe48s82oc9` item 4306 - name 'Silk Cloth', the database says 'Seidenstoff'
+- `relay-omfe48s82oc9` item 7486 - name "Captain's Breastplate of Agility", the database says "Captain's Breastplate"
+- `relay-omfe48s82oc9` item 8196 - name 'Ebon Scimitar of the Hierophant', the database says 'Ebon Scimitar'
+- `relay-omfe48s82oc9` obj 620422 - name 'Black Skeletal Horse', the database says 'Riverweed'
+- `relay-omfe48s82oc9` obj 649094 - name 'Black Skeletal Horse', the database says 'Rock Pile'
 - `relay-rx3arspcuu2o` item 14122 - name 'Ritual Bands of Intellect', the database says 'Ritual Bands'
 - `relay-rx3arspcuu2o` item 14131 - name 'Ritual Belt of Stamina', the database says 'Ritual Belt'
 - `relay-rx3arspcuu2o` item 14164 - name 'Pagan Belt of Shadow Protection', the database says 'Pagan Belt'
@@ -421,9 +427,4 @@ Checked 2026-12-12 23:37 UTC against the published database (data fb8e6823662dd3
 - `u9d49447a6009x6dbsmk` item 213543 - name 'Schriftrolle: UPDOG', the database says 'Scroll: UPDOG'
 - `u9d49447a6009x6dbsmk` item 213546 - name 'Schriftrolle: SCHUBIDU', the database says 'Scroll: SHOOBEEDOOP'
 - `u9d49447a6009x6dbsmk` item 21358 - name 'Muster: Seelenbeutel', the database says 'Pattern: Soul Pouch'
-- `u9d49447a6009x6dbsmk` item 2287 - name 'Fleischschenkel', the database says 'Haunch of Meat'
-- `u9d49447a6009x6dbsmk` item 2318 - name 'Leichtes Leder', the database says 'Light Leather'
-- `u9d49447a6009x6dbsmk` item 2319 - name 'Mittleres Leder', the database says 'Medium Leather'
-- `u9d49447a6009x6dbsmk` item 2321 - name 'Feiner Faden', the database says 'Fine Thread'
-- `u9d49447a6009x6dbsmk` item 2324 - name 'Bleiche', the database says 'Bleach'
-- ... and 741 more (comb.json has them all)
+- ... and 753 more (comb.json has them all)
