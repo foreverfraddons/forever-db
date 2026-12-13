@@ -1785,6 +1785,27 @@
    "removed",
    "u673856c8f840",
    "resp",
+   "c7440",
+   "impossible respawn {'lo': 55, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c7442",
+   "impossible respawn {'hi': 159, 'lo': 65, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c7451",
+   "impossible respawn {'lo': 195, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
    "c8956",
    "impossible respawn {'lo': 53, 'n': 0, 's': 0}"
   ],
@@ -1920,6 +1941,13 @@
    "item",
    "10260",
    "name \"Adventurer's Gloves of the Sorcerer\", the database says \"Adventurer's Gloves\""
+  ],
+  [
+   "held",
+   "u6dc422ef42ba",
+   "item",
+   "15267",
+   "name 'Brutehammer of the Hierophant', the database says 'Brutehammer'"
   ],
   [
    "held",
@@ -8479,12 +8507,12 @@
   },
   "u4f815cc1a4b6": {
    "held": 46,
-   "ok": 1179,
+   "ok": 1186,
    "removed": 1
   },
   "u526e7d695fad": {
    "held": 38,
-   "ok": 1199,
+   "ok": 1212,
    "removed": 19
   },
   "u61d6b1f8015a": {
@@ -8494,12 +8522,12 @@
   },
   "u673856c8f840": {
    "held": 26,
-   "ok": 877,
-   "removed": 23
+   "ok": 890,
+   "removed": 26
   },
   "u6dc422ef42ba": {
-   "held": 9,
-   "ok": 462,
+   "held": 10,
+   "ok": 481,
    "removed": 0
   },
   "u6f984c61879d": {
@@ -8509,7 +8537,7 @@
   },
   "u93a104862cce": {
    "held": 0,
-   "ok": 217,
+   "ok": 219,
    "removed": 35
   },
   "u9d49447a6009": {

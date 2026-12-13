@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-13 21:05 UTC against the published database (data 09fe226aa77438b6). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-13 22:15 UTC against the published database (data 713edad7c8c75586). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 12263 |
-| held (waiting for 2 players) | 1126 |
-| removed (junk / fake) | 80 |
+| kept | 12317 |
+| held (waiting for 2 players) | 1127 |
+| removed (junk / fake) | 83 |
 | recordings checked | 42 |
 
 ## Senders
@@ -19,20 +19,20 @@ Checked 2026-12-13 21:05 UTC against the published database (data 09fe226aa77438
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12 | 839 | 33 | 0 |  |
 | u4d75d9779c1b | 4 | 0 | 0 |  |
-| u4f815cc1a4b6 | 1179 | 46 | 1 |  |
-| u526e7d695fad | 1199 | 38 | 19 |  |
+| u4f815cc1a4b6 | 1186 | 46 | 1 |  |
+| u526e7d695fad | 1212 | 38 | 19 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
-| u673856c8f840 | 877 | 26 | 23 |  |
-| u6dc422ef42ba | 462 | 9 | 0 |  |
+| u673856c8f840 | 890 | 26 | 26 |  |
+| u6dc422ef42ba | 481 | 10 | 0 |  |
 | u6f984c61879d | 1003 | 31 | 1 |  |
-| u93a104862cce | 217 | 0 | 35 |  |
+| u93a104862cce | 219 | 0 | 35 |  |
 | u9d49447a6009 | 717 | 744 | 1 |  |
 | ua33bbe570418 | 1871 | 19 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | udee98454002d | 991 | 26 | 0 |  |
 | ue5e94c147cc3 | 1456 | 71 | 0 |  |
 
-## Removed (80)
+## Removed (83)
 
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -68,6 +68,9 @@ Checked 2026-12-13 21:05 UTC against the published database (data 09fe226aa77438
 - `u673856c8f840` resp c7092 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7138 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7139 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
+- `u673856c8f840` resp c7440 - impossible respawn {'lo': 55, 'n': 0, 's': 0}
+- `u673856c8f840` resp c7442 - impossible respawn {'hi': 159, 'lo': 65, 'n': 0, 's': 0}
+- `u673856c8f840` resp c7451 - impossible respawn {'lo': 195, 'n': 0, 's': 0}
 - `u673856c8f840` resp c8956 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
 - `u673856c8f840` resp c8959 - impossible respawn {'lo': 23, 'n': 0, 's': 0}
 - `u673856c8f840` resp c9164 - impossible respawn {'lo': 121, 'n': 0, 's': 0}
@@ -115,7 +118,7 @@ Checked 2026-12-13 21:05 UTC against the published database (data 09fe226aa77438
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1126)
+## Held (1127)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -348,6 +351,7 @@ Checked 2026-12-13 21:05 UTC against the published database (data 09fe226aa77438
 - `u6dc422ef42ba` npc 1863 - name 'Fierlia', the database says 'Bronriel'
 - `u6dc422ef42ba` obj 176215 - name 'Mock Me', the database says 'Cannonball Stack'
 - `u6dc422ef42ba` item 10260 - name "Adventurer's Gloves of the Sorcerer", the database says "Adventurer's Gloves"
+- `u6dc422ef42ba` item 15267 - name 'Brutehammer of the Hierophant', the database says 'Brutehammer'
 - `u6dc422ef42ba` item 15278 - name 'Solstice Staff of Spirit', the database says 'Solstice Staff'
 - `u6dc422ef42ba` item 14330 - name 'Eternal Bindings of the Channeler', the database says 'Eternal Bindings'
 - `u6dc422ef42ba` item 14981 - name 'Exalted Epaulets of Strength', the database says 'Exalted Epaulets'
@@ -416,5 +420,4 @@ Checked 2026-12-13 21:05 UTC against the published database (data 09fe226aa77438
 - `u9d49447a6009` item 14727 - name 'Kriegsbemalungsbeinschützer', the database says 'War Paint Legguards'
 - `u9d49447a6009` item 14791 - name 'Beschützercape', the database says 'Protector Cape'
 - `u9d49447a6009` item 14923 - name 'Festliche Armschützer der Bestie', the database says 'Lofty Armguards'
-- `u9d49447a6009` item 15175 - name 'Potenter Helm des Champions', the database says 'Potent Helmet'
-- ... and 826 more (comb.json has them all)
+- ... and 827 more (comb.json has them all)
