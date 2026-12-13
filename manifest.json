@@ -34,13 +34,13 @@
   "ftime": 924,
   "ftimeEst": 257,
   "fvend": 347,
-  "gaps": 178,
+  "gaps": 188,
   "gevent": 99,
   "glock": 53,
   "gnode": 192,
   "gofish": 33,
   "gofocus": 2805,
-  "gold": 2537,
+  "gold": 2540,
   "golock": 830,
   "hol": 23,
   "idis": 11708,
@@ -82,7 +82,7 @@
   "ptl": 0,
   "ptrn": 237,
   "qe": 6071,
-  "qflag": 5020,
+  "qflag": 5003,
   "qg": 5704,
   "qgone": 55,
   "qgreet": 205,
@@ -114,7 +114,7 @@
   "rprice": 1514,
   "sbuild": 1,
   "secret": 0,
-  "seen": 3418,
+  "seen": 3421,
   "seenr": 10,
   "seff": 3931,
   "sfitem": 18,
@@ -163,17 +163,17 @@
  },
  "dropTables": {
   "built": 1797186383,
-  "kills": 162337,
-  "mobs": 3490,
+  "kills": 162751,
+  "mobs": 3492,
   "submissions": 160
  },
  "fixes": 62,
  "gaps": {
-  "npcs with a gap": 71,
+  "npcs with a gap": 73,
   "objects with a gap": 5,
-  "quests with a gap": 102
+  "quests with a gap": 110
  },
- "hash": "37fd7d3c5cac6ad3",
+ "hash": "335d97e83e204625",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -247,7 +247,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "7e4732b",
+   "ref": "ff47f29",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
