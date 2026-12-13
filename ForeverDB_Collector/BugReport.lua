@@ -351,6 +351,61 @@ local function oldApp()
   return isSink() and not SV().newApp
 end
 B.OldApp = oldApp
+
+-- What was already in the saved file when the UI loaded (user 2026-12-13, "Send now"): the game hands files over only at a
+-- reload or logout, and reads ForeverDB Sync's receipts (Sent.lua) at the same moment - before the app has seen the report.
+-- So a report saved by the last reload has gone to the app, but its ticket number only shows at the reload after.
+-- (table refs, this session only - nothing extra is saved)
+local onDisk = setmetatable({}, { __mode = "k" })
+local loadedAt = 0
+local function markOnDisk()
+  local d = SV()
+  loadedAt = now()
+  for _, r in ipairs(d.reports) do onDisk[r] = true end
+  for _, o in ipairs(d.out) do onDisk[o] = true end
+end
+B.MarkOnDisk = markOnDisk
+-- the app ran around the last reload: it wrote Sent.lua within its sync interval (+15 min) before the UI loaded
+local function appLive()
+  local s = tonumber(rawget(_G, "DBCollectorSync"))
+  local every = tonumber(rawget(_G, "DBCollectorSyncEvery")) or 30
+  return s ~= nil and (loadedAt > 0 and loadedAt or now()) - s < (every + 15) * 60
+end
+B.AppLive = appLive
+-- why the server turned a report away (DBCollectorBugsFailed) or why it isn't sent yet (DBCollectorBugsRetry: no answer,
+-- a server error - the app tries again), from the app's last try; or nil
+local function listWhy(name, r)
+  local f = rawget(_G, name)
+  local why = type(f) == "table" and type(r) == "table" and f[r.id]
+  return type(why) == "string" and why or nil
+end
+local function refusedWhy(r) return listWhy("DBCollectorBugsFailed", r) end
+local function retryWhy(r) return listWhy("DBCollectorBugsRetry", r) end
+-- a waiting report's state: "new" (made this session), "sent" (gone to the app at the last reload), "refused", "retry",
+-- "noapp" (the app hasn't run lately), "wait" (an app older than 1.0.30: it doesn't say when a send fails, so no "Sent")
+local function waitState(r)
+  if not onDisk[r] then return "new" end
+  -- (the app not running comes first: an old refusal / failed try means nothing until it runs again - review T1)
+  if not appLive() then return "noapp" end
+  if refusedWhy(r) then return "refused" end
+  if retryWhy(r) then return "retry" end
+  return rawget(_G, "DBCollectorSyncEvery") and "sent" or "wait"
+end
+B.WaitState = waitState
+-- what only a reload can send: reports / answers / thanks made this session (and the app runs on this PC)
+local function sendable()
+  if not isSink() then return 0 end
+  local d, n = SV(), 0
+  for _, r in ipairs(d.reports) do if not onDisk[r] then n = n + 1 end end
+  for _, o in ipairs(d.out) do if o.k ~= "seen" and not onDisk[o] then n = n + 1 end end
+  return n
+end
+B.Sendable = sendable
+local function sendNow()
+  if InCombatLockdown and InCombatLockdown() then say("Send now works after the fight (it reloads your UI).") return end
+  if ReloadUI then ReloadUI() end
+end
+B.SendNow = sendNow
 local OLD_APP = "Your ForeverDB Sync is older than 1.0.26 and can't send answers yet - update it (Settings > Check for updates in the app), then /reload."
 
 -- queue an answer / thanks / read for ForeverDB Sync
@@ -558,7 +613,7 @@ local function safe(t) return (tostring(t or ""):gsub("|", "||")) end        -- 
 -- every report of yours: waiting ones, then the ones the app has news of, then arrived ones without news yet
 local function myReports()
   local d, n, out, have = SV(), news(), {}, {}
-  for _, r in ipairs(d.reports) do out[#out + 1] = { wait = true, title = r.title } end
+  for _, r in ipairs(d.reports) do out[#out + 1] = { wait = true, title = r.title, w = waitState(r) } end
   local list = {}
   for t, x in pairs(n) do
     if type(t) == "number" and type(x) == "table" then list[#list + 1] = { ticket = t, title = x.t, s = x.s, u = unreadOf(t, x), th = x.th }; have[t] = true end
@@ -580,7 +635,10 @@ local function drawMine()
     local row, r = win.rows[i], list[i]
     if r then
       row.left:SetText(r.wait and ("|cff808080-|r  " .. safe(r.title)) or ("|cffaaaaaa#" .. r.ticket .. "|r  " .. safe(r.title)))
-      local st = r.wait and "|cffffd100Waiting to be sent|r" or r.s == "arrived" and "|cff808080Arrived|r"
+      local WAIT = { new = "|cffffd100Waiting to be sent|r", sent = "|cff6fe3a5Sent - number after next /reload|r",
+        refused = "|cffff6060Couldn't be sent|r", retry = "|cffffd100Not sent yet - trying again|r",
+        noapp = "|cffffd100Waiting for ForeverDB Sync|r", wait = "|cffffd100On its way - check after /reload|r" }
+      local st = r.wait and (WAIT[r.w] or WAIT.new) or r.s == "arrived" and "|cff808080Arrived|r"
         or ((r.s == "need-info" and "|cffffd100" or r.s == "fixed" and "|cff6fe3a5" or "|cffffffff") .. (STATUS[r.s] or safe(r.s)) .. "|r")
       if r.u and r.u > 0 then st = st .. "  |cffff6060(" .. r.u .. " new)|r" end
       row.right:SetText(st)
@@ -817,6 +875,23 @@ local function build()
   f.homeNote:SetPoint("TOP", 0, -190)
   f.homeNote:SetWidth(480)
   f.homeNote:SetJustifyH("CENTER")
+  -- "Send now" while something made this session waits (user 2026-12-13): a reload is how the game hands it over
+  local function sendBtn(parent)
+    local b = button(parent, "Send now (reloads)", 190)
+    b:SetScript("OnClick", sendNow)
+    b:SetScript("OnEnter", function(self)
+      if not GameTooltip then return end
+      GameTooltip:SetOwner(self, "ANCHOR_TOP")
+      GameTooltip:SetText("Send now", 1, 1, 1)
+      GameTooltip:AddLine("Reloads your UI so the game saves what's waiting - ForeverDB Sync sends it a few seconds later. Not during a fight.", nil, nil, nil, true)
+      GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+    b:Hide()
+    return b
+  end
+  f.homeSend = sendBtn(home)
+  f.homeSend:SetPoint("TOP", f.homeNote, "BOTTOM", 0, -12)
   local hint2 = label(home, "Your reports, their status and the developer's answers come through ForeverDB Sync (the free Windows app) after a /reload. "
     .. "You can answer the developer and say thanks here or in the app.", "GameFontDisableSmall")
   hint2:SetPoint("BOTTOM", 0, 60)
@@ -849,6 +924,8 @@ local function build()
   f.mineEmpty:SetWidth(500)
   f.mineNew = button(mine, "Report a bug", 150)
   f.mineNew:SetPoint("BOTTOM", f, "BOTTOM", 0, 16)
+  f.mineSend = sendBtn(mine)
+  f.mineSend:SetPoint("BOTTOMLEFT", f, "BOTTOM", 4, 16)
   f.mineNew:SetScript("OnClick", function() B:Report() end)
 
   -- one report: the conversation and your answer
@@ -971,6 +1048,24 @@ local function open()
   return f
 end
 
+-- one line per kind of waiting report (start page, /bug status count)
+local function plural(n, one, many) return n .. " " .. (n == 1 and one or many) end
+function B:WaitingText()
+  local c = { new = 0, sent = 0, refused = 0, retry = 0, noapp = 0, wait = 0 }
+  local why, rwhy
+  for _, r in ipairs(SV().reports) do
+    local w = waitState(r); c[w] = c[w] + 1
+    if w == "refused" then why = why or refusedWhy(r) elseif w == "retry" then rwhy = rwhy or retryWhy(r) end
+  end
+  local t = {}
+  if c.new > 0 then t[#t + 1] = plural(c.new, "report", "reports") .. " waiting to be sent" .. (isSink() and " - press Send now." or ".") end
+  if c.sent > 0 then t[#t + 1] = "|cff6fe3a5" .. plural(c.sent, "report", "reports") .. " sent|r - the ticket number shows after your next /reload." end
+  if c.refused > 0 then t[#t + 1] = "|cffff6060" .. plural(c.refused, "report", "reports") .. " couldn't be sent|r: " .. safe(why) .. " (ForeverDB Sync tries again at every sync)." end
+  if c.retry > 0 then t[#t + 1] = "|cffffd100" .. plural(c.retry, "report", "reports") .. " not sent yet|r (" .. safe(rwhy) .. ") - ForeverDB Sync tries again at every sync." end
+  if c.wait > 0 then t[#t + 1] = (c.wait == 1 and "1 report is on its way" or (c.wait .. " reports are on their way")) .. " to ForeverDB Sync - /reload later to see the ticket number." end
+  if c.noapp > 0 then t[#t + 1] = plural(c.noapp, "report waits", "reports wait") .. " for ForeverDB Sync - it hasn't run on this PC lately." end
+  return table.concat(t, "\n")
+end
 -- /bug: the start page (My reports / Report a bug). With an addon (other addons, /bug <folder>): the form for it.
 function B:Open(folder, title)
   if folder then return B:Report(folder, title) end
@@ -985,10 +1080,11 @@ function B:Home()
   f.mineBtn:SetText(u > 0 and ("My reports  |cffff6060(" .. u .. " new)|r") or "My reports")
   local waitingOut = 0
   for _, o in ipairs(SV().out) do if o.k ~= "seen" then waitingOut = waitingOut + 1 end end
-  local waiting = #SV().reports
   f.homeNote:SetText(u > 0 and "|cffffd100There's news on your reports - open My reports.|r"
     or (waitingOut > 0 and oldApp()) and ("|cffffd100" .. OLD_APP .. "|r")
-    or waiting > 0 and (waiting .. " report" .. (waiting == 1 and "" or "s") .. " waiting to be sent.") or "")
+    or B:WaitingText())
+  local n = sendable()
+  if n > 0 then f.homeSend:Show() else f.homeSend:Hide() end
   showPage("home")
 end
 function B:Mine()
@@ -998,6 +1094,8 @@ function B:Mine()
   applyOutDone()
   showPage("mine")
   drawMine()
+  if sendable() > 0 then f.mineSend:Show(); f.mineNew:ClearAllPoints(); f.mineNew:SetPoint("BOTTOMRIGHT", f, "BOTTOM", -4, 16)
+  else f.mineSend:Hide(); f.mineNew:ClearAllPoints(); f.mineNew:SetPoint("BOTTOM", f, "BOTTOM", 0, 16) end
 end
 function B:View(ticket)
   ticket = tonumber(ticket)
@@ -1129,8 +1227,15 @@ end
 local function status()
   local d = SV()
   if #d.reports == 0 and #d.done == 0 then say("no bug reports yet. /bug opens the window.") return end
-  for _, r in ipairs(d.reports) do say(("waiting to be sent: \"%s\" (%s)"):format(r.title or "?", r.id)) end
-  for i = 1, min(5, #d.done) do local r = d.done[i]; say(("arrived: \"%s\" - ticket #%s"):format(r.title or "?", tostring(r.ticket))) end
+  local SAY = { new = isSink() and "waiting to be sent (Send now on /bug, or /reload)" or "waiting for ForeverDB Sync",
+    sent = "sent - the ticket number shows after your next /reload", wait = "on its way to ForeverDB Sync - /reload later for the ticket number",
+    noapp = "waiting for ForeverDB Sync (it hasn't run on this PC lately)" }
+  for _, r in ipairs(d.reports) do
+    local w = waitState(r)
+    say(("%s: \"%s\" (%s)"):format(w == "refused" and ("couldn't be sent - the server said: " .. safe(refusedWhy(r)) .. " (tried again at every sync)")
+      or w == "retry" and ("not sent yet (" .. safe(retryWhy(r)) .. ") - tried again at every sync") or SAY[w], safe(r.title or "?"), r.id))
+  end
+  for i = 1, min(5, #d.done) do local r = d.done[i]; say(("arrived: \"%s\" - ticket #%s"):format(safe(r.title or "?"), tostring(r.ticket))) end
   if #d.reports > 0 and not isSink() then say("ForeverDB Sync (Windows app) sends waiting reports: https://github.com/foreverfraddons/forever-db/releases?q=sync-app") end
 end
 local function command(msg)
@@ -1180,6 +1285,7 @@ end
 ev:SetScript("OnEvent", function(_, e, a1, a2)
   if e == "ADDON_LOADED" and a1 == ADDON then
     SV()
+    pcall(markOnDisk)                                -- what the last reload / logout saved (see onDisk)
   elseif e == "PLAYER_LOGIN" then
     pcall(applyReceipts)
     pcall(applyOutDone)
@@ -1211,8 +1317,18 @@ ev:SetScript("OnEvent", function(_, e, a1, a2)
     local d = SV()
     if #d.reports > 0 and C_Timer and C_Timer.After then
       C_Timer.After(15, function()
-        if isSink() then say(("%d bug report%s will be sent by ForeverDB Sync after your next /reload or logout."):format(#d.reports, #d.reports == 1 and "" or "s"))
-        else say(("%d bug report%s wait%s for ForeverDB Sync. /bug status for the link."):format(#d.reports, #d.reports == 1 and "" or "s", #d.reports == 1 and "s" or "")) end
+        -- (they were saved by this reload: with the app running they're on their way now - user 2026-12-13)
+        local c = { sent = 0, refused = 0, retry = 0, noapp = 0, wait = 0, new = 0 }
+        for _, r in ipairs(d.reports) do local w = waitState(r); c[w] = c[w] + 1 end
+        if c.sent > 0 then say(("%d bug report%s sent to ForeverDB Sync - the ticket number shows after your next /reload."):format(c.sent, c.sent == 1 and "" or "s")) end
+        if c.refused + c.retry > 0 then local k = c.refused + c.retry; say(("%d bug report%s couldn't be sent yet - /bug status says why."):format(k, k == 1 and "" or "s")) end
+        if c.wait > 0 then say(("%d bug report%s on %s way to ForeverDB Sync - /reload later to see the ticket number."):format(c.wait, c.wait == 1 and " is" or "s are", c.wait == 1 and "its" or "their")) end
+        -- (reports made in the first seconds of this session aren't counted here: they go out at the next reload)
+        if c.noapp > 0 then
+          local k = c.noapp
+          if isSink() then say(("%d bug report%s wait%s for ForeverDB Sync - start it, then /reload."):format(k, k == 1 and "" or "s", k == 1 and "s" or ""))
+          else say(("%d bug report%s wait%s for ForeverDB Sync. /bug status for the link."):format(k, k == 1 and "" or "s", k == 1 and "s" or "")) end
+        end
       end)
     end
   elseif e == "PLAYER_LOGOUT" then

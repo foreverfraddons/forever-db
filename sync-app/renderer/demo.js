@@ -70,7 +70,7 @@ if (!window.api) {
   window.DEMO_DEV = new URLSearchParams(location.search).get("dev") === "open"
     ? { dev: "Kovarel", installed: { "foreverfraddons/Questicus": { repo: "foreverfraddons/Questicus", branch: "main", sha: "8".repeat(40), number: 311, version: "0.9.041", message: "Escort steps keep their pin after /reload", at: Date.now() - 600000 } }, release: { iNeed: "1.4.2" }, appVersion: "1.0.14", follow: { "foreverfraddons/Questicus": "main" } }
     : { dev: null, installed: {}, follow: {} };
-  state.bugs = { waiting: [{ rid: "k2", title: "Bags don't open after /reload", addon: "B.O.A.B.", at: now - 3 * 60000, shots: 1 }],
+  state.bugs = { waiting: [{ rid: "k2", title: "Bags don't open after /reload", addon: "B.O.A.B.", at: now - 3 * 60000, shots: 1 }, { rid: "k3", title: "Map pins vanish", addon: "Questicus", at: now - 40 * 60000, shots: 0, refused: "Too many reports from this PC today - try again tomorrow." }],
     mine: [{ ticket: 43, title: "Arrow points through the wall in Ragefire", addonTitle: "Questicus", status: "need-info", unread: 2, reply: "Which floor were you on when it happened?", created: now - 2 * day, updated: now - 0.3 * day },
       { ticket: 31, title: "Quest log tooltip flickers", addonTitle: "Questicus", status: "fixed", unread: 0, thanked: false, reply: "", created: now - 6 * day, updated: now - 4 * day }], mineAt: now - 60000,
     inbox: { unread: 3, dm: 1, dmOwner: 2, notes: [

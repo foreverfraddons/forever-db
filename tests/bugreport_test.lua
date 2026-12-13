@@ -360,7 +360,83 @@ check("/bug button without the addon says how to turn it on", chat[#chat]:find("
 
 -- /bug status
 SlashCmdList.FDBBUG("status")
-check("/bug status lists waiting and arrived", table.concat(chat, "\n"):find("waiting to be sent") and table.concat(chat, "\n"):find("arrived"))
+check("/bug status lists waiting and arrived", table.concat(chat, "\n"):find("waiting") and table.concat(chat, "\n"):find("arrived"))
+
+-- "Send now" and the status after a reload (user 2026-12-13): a report saved by the last reload has gone to ForeverDB Sync,
+-- but its receipt only comes with the reload after - it must not say "Waiting to be sent" then
+do
+  local keep = { reports = ForeverDBBugs.reports, out = ForeverDBBugs.out, sync = DBCollectorSync, every = DBCollectorSyncEvery,
+    failed = DBCollectorBugsFailed, retry = DBCollectorBugsRetry, sent = DBCollectorBugsSent, news = DBCollectorBugNews }
+  local function rep(id, title) return { id = id, title = title, addon = "Questicus", at = time(), shots = {}, ctx = {} } end
+  local made = rep("aaaaaaaaaaaa", "Made this session")
+  ForeverDBBugs.reports = { made }
+  ForeverDBBugs.out = {}
+  DBCollectorBugNews, DBCollectorBugsSent, DBCollectorBugsFailed, DBCollectorBugsRetry, DBCollectorSyncEvery = {}, {}, nil, nil, 30
+  DBCollectorSync = time() - 60
+  check("send-now: a report made this session waits, and Send now shows", B.WaitState(made) == "new" and B.Sendable() == 1)
+  B:Open()
+  check("send-now: the start page shows Send now and says to press it", win.homeSend.shown and win.homeNote.text:find("press Send now"))
+  B:Mine()
+  check("send-now: My reports says waiting and shows Send now beside Report a bug", win.rows[1].right.text:find("Waiting to be sent") and win.mineSend.shown)
+  reloaded = false
+  InCombatLockdown = function() return true end
+  local n0 = #chat
+  win.homeSend.scripts.OnClick()
+  check("send-now: not in a fight (says so, doesn't reload)", not reloaded and #chat == n0 + 1 and chat[#chat]:find("after the fight"))
+  InCombatLockdown = function() return false end
+  win.homeSend.scripts.OnClick()
+  check("send-now: the button reloads the UI", reloaded)
+  -- the reload: the report is in the saved file now; the app ran (Sent.lua 1 minute old) but hasn't written its receipt yet
+  B.MarkOnDisk()
+  check("send-now: after the reload it says Sent (number at the next reload), no Send now", B.WaitState(made) == "sent" and B.Sendable() == 0)
+  B:Open()
+  check("send-now: start page says it was sent, no button", not win.homeSend.shown and win.homeNote.text:find("1 report sent") and not win.homeNote.text:find("waiting to be sent"))
+  B:Mine()
+  check("send-now: My reports row says Sent", win.rows[1].right.text:find("Sent %- number after next /reload") and not win.mineSend.shown)
+  -- the login line no longer promises a reload that already happened
+  n0 = #chat
+  fire("PLAYER_LOGIN"); advance(16)
+  local said = table.concat(chat, "\n", n0 + 1)
+  check("send-now: the login line says sent, not \"after your next /reload or logout\"", said:find("sent to ForeverDB Sync") and not said:find("will be sent by ForeverDB Sync after"))
+  -- the server refused it (the app says why): never "Sent"
+  DBCollectorBugsFailed = { aaaaaaaaaaaa = "Too many reports today|cffff0000 - try tomorrow" }
+  check("send-now: a refused report says so, with the reason (no colour codes from it)", B.WaitState(made) == "refused" and B:WaitingText():find("couldn't be sent") and B:WaitingText():find("Too many reports today||cff"))
+  n0 = #chat
+  SlashCmdList.FDBBUG("status")
+  check("send-now: /bug status gives the reason", table.concat(chat, "\n", n0 + 1):find("the server said: Too many reports today"))
+  DBCollectorBugsFailed = nil
+  -- the app's last try got no clear answer (offline, a server error): "not sent yet - trying again", never "Sent" (review S1)
+  DBCollectorBugsRetry = { aaaaaaaaaaaa = "The server answered 502" }
+  check("send-now: a report the app couldn't send yet says so, not Sent", B.WaitState(made) == "retry" and B:WaitingText():find("not sent yet|r %(The server answered 502%) %- ForeverDB Sync tries again") and not B:WaitingText():find(" sent|r"))
+  B:Mine()
+  check("send-now: ... and its row says trying again", win.rows[1].right.text:find("trying again"))
+  -- ... but if the app hasn't run since (closed after the failed try), it asks for the app, not "trying again" (review T1)
+  DBCollectorSync = time() - 5 * 86400
+  check("send-now: a failed try with the app closed since -> waiting for ForeverDB Sync", B.WaitState(made) == "noapp" and B:WaitingText():find("hasn't run on this PC lately"))
+  DBCollectorSync = time() - 60
+  DBCollectorBugsRetry = nil
+  -- an app older than 1.0.30 (no DBCollectorSyncEvery) can't say when a send fails: "on its way", not "Sent"
+  DBCollectorSyncEvery = nil
+  check("send-now: an older app -> on its way, not Sent", B.WaitState(made) == "wait" and B:WaitingText():find("1 report is on its way"))
+  ForeverDBBugs.reports = { made, rep("cccccccccccc", "Two") }; B.MarkOnDisk()
+  check("send-now: ... two of them: \"on their way\"", B:WaitingText():find("2 reports are on their way"))
+  ForeverDBBugs.reports = { made }
+  DBCollectorSyncEvery = 30
+  -- the app hasn't run around the last reload: waiting for ForeverDB Sync, not Sent
+  DBCollectorSync = time() - 3 * 3600
+  check("send-now: app not running lately -> waiting for ForeverDB Sync", B.WaitState(made) == "noapp" and B:WaitingText():find("hasn't run on this PC lately"))
+  -- a longer sync interval counts (the app writes it into Sent.lua)
+  DBCollectorSyncEvery = 240
+  check("send-now: the app's own sync interval is used", B.WaitState(made) == "sent")
+  -- an answer written this session needs a reload too; one already on disk doesn't
+  local o = { id = "bbbbbbbbbbbb", k = "reply", t = 42, x = "more", at = time() }
+  ForeverDBBugs.out = { o }
+  check("send-now: a new answer shows Send now", B.Sendable() == 1)
+  B.MarkOnDisk()
+  check("send-now: ... not after the reload", B.Sendable() == 0)
+  ForeverDBBugs.reports, ForeverDBBugs.out = keep.reports, keep.out
+  DBCollectorSync, DBCollectorSyncEvery, DBCollectorBugsFailed, DBCollectorBugsRetry, DBCollectorBugsSent, DBCollectorBugNews = keep.sync, keep.every, keep.failed, keep.retry, keep.sent, keep.news
+end
 
 -- optional: write ForeverDBBugs the way the game saves it (for the sync app's end-to-end check)
 if arg[2] then

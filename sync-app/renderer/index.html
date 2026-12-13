@@ -72,6 +72,7 @@
 
     <section class="page" id="page-dashboard">
       <div class="notice" id="setupNotice" hidden></div>
+      <div class="notice bugbar" id="bugBar" hidden><span id="bugBarText"></span><button class="btn primary" id="bugBarSend">Send now</button></div>
       <div class="addonbar" id="addonBar">
         <i class="light" id="addonLight" aria-hidden="true"></i>
         <div><b id="addonTitle">ForeverDB addon</b><span id="addonText">Checking ...</span></div>
@@ -210,7 +211,7 @@
           <p class="muted">Type <code>/bug</code> in game (or <code>/bugreport</code>). Pick the addon, say what happened, add a screenshot if it helps, then <code>/reload</code> - this app sends it a few seconds later. Your report, its status and any reply from the developer show up here.</p></div></div>
       </div>
       <div class="card">
-        <div class="card-head"><h2>Waiting to send</h2><span class="muted" id="repWaitNote"></span></div>
+        <div class="card-head"><h2>Waiting to send</h2><span class="muted" id="repWaitNote"></span><button class="btn primary" id="repSendNow" hidden>Send now</button></div>
         <div id="repWaiting"></div>
       </div>
       <div class="repwrap">

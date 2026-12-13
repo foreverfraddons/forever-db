@@ -262,11 +262,15 @@ function renderReports() {
   if (!b.waiting.length) w.append(el("div", "empty", "Nothing waiting. Reports you make with /bug show here until they're sent."));
   for (const r of b.waiting) {
     const row = el("div", "rep");
-    row.append(el("span", "tnum", "-"), el("b", "", r.title), el("span", "chip warn", "Waiting"));
-    row.append(el("span", "sub", (r.addon || "Not sure which addon") + " · made " + ago(r.at) + (r.shots ? " · " + r.shots + " screenshot" + (r.shots === 1 ? "" : "s") : "")));
+    row.append(el("span", "tnum", "-"), el("b", "", r.title), el("span", "chip warn", r.refused ? "Refused" : r.retry ? "Trying again" : "Waiting"));
+    row.append(el("span", "sub", (r.addon || "Not sure which addon") + " · made " + ago(r.at) + (r.shots ? " · " + r.shots + " screenshot" + (r.shots === 1 ? "" : "s") : "")
+      + (r.refused ? " · the server said: " + r.refused.replace(/[.\s]+$/, "") + " (tried again at every sync)" : r.retry ? " · not sent yet: " + r.retry + " (tried again at every sync)" : "")));
     w.append(row);
   }
   $("#repWaitNote").textContent = b.waiting.length ? "goes out at the next sync (a few seconds after /reload)" : "";
+  $("#repSendNow").hidden = !b.waiting.length;
+  $("#repSendNow").disabled = !!(state.status && state.status.syncing);
+  $("#repSendNow").textContent = state.status && state.status.syncing ? "Sending ..." : "Send now";
   const m = $("#repMine"); m.replaceChildren();
   if (!b.mine.length) m.append(el("div", "empty", "No reports sent yet."));
   for (const r of b.mine) {
@@ -709,6 +713,15 @@ function render() {
   // bug reports: waiting count for everyone, the owner's ticket tab + count
   const waitingBugs = ((s.bugs && s.bugs.waiting) || []).length;
   $("#navReports").textContent = waitingBugs ? String(waitingBugs) : "";
+  // "Send now" on the dashboard while bug reports wait (user, 2026-12-13)
+  $("#bugBar").hidden = !waitingBugs;
+  if (waitingBugs) {
+    const refused = s.bugs.waiting.filter((r) => r.refused).length, retry = s.bugs.waiting.filter((r) => r.retry).length;
+    const why = [refused ? `${refused} refused by the server` : "", retry ? `${retry} not sent yet, trying again` : ""].filter(Boolean).join(", ");
+    $("#bugBarText").textContent = `${waitingBugs} bug report${waitingBugs === 1 ? " is" : "s are"} waiting to be sent` + (why ? ` (${why}; see Bug reports)` : "") + ".";
+    $("#bugBarSend").disabled = s.status.syncing;
+    $("#bugBarSend").textContent = s.status.syncing ? "Sending ..." : "Send now";
+  }
   ownerTab();
   renderReports();
   renderBell();
@@ -1004,6 +1017,8 @@ $$("form[data-chat]").forEach((f) => f.addEventListener("submit", (e) => {
 // ------------------------------------------------------------------ actions
 async function refreshOnline() { online = await window.api.online(); render(); }
 $("#syncBtn").addEventListener("click", async () => { state = await window.api.syncNow(); render(); refreshOnline(); });
+// "Send now" for waiting bug reports: the same sync (reports go first in every sync)
+for (const id of ["#bugBarSend", "#repSendNow"]) $(id).addEventListener("click", async () => { state = await window.api.syncNow(); render(); refreshOnline(); });
 $("#pickBtn").addEventListener("click", async () => { const r = await window.api.pickFolder(); if (r.ok) { state = r.state; dbInfo = null; render(); } else if (r.error) $("#sPath").textContent = r.error; });
 const save = async (patch) => { state = await window.api.setSettings(patch); render(); };
 $("#sEvery").addEventListener("change", (e) => save({ everyMinutes: Number(e.target.value) }));

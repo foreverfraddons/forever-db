@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.30",
+    "date": "2026-12-13",
+    "lines": [
+      "Bug reports waiting to be sent: a \"Send now\" button on the Dashboard and on Bug reports.",
+      "If the server turns a report away (for example too many in a day), the app says why - here and in the game - and tries again at every sync.",
+      "In game (with the next ForeverDB update): a report you sent with /reload now says \"Sent\" right away instead of \"Waiting to be sent\", and /bug has a Send now button."
+    ]
+  },
+  {
     "version": "1.0.29",
     "date": "2026-12-13",
     "lines": [

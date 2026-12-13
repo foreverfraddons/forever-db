@@ -134,11 +134,17 @@ function readBatches(wowPath) {
 }
 
 // Sent.lua tells the collector that this PC uploads, which auction scans arrived, (with "clear after sending") which batches,
-// and which bug reports reached the server (bugs = { report id: ticket number })
-function writeSent(wowPath, receipts, clear, bugs) {
+// and which bug reports reached the server (bugs = { report id: ticket number }). extra (2026-12-13, "Send now"):
+// every = the app's sync interval in minutes (the game tells from it that the app is running), failed = { report id: why
+// the server refused it }, retry = { report id: why it isn't sent yet } (no answer / a server error - tried again). From
+// the reload after a try, the game shows these instead of "Sent" (the reload that saved a report can't know yet).
+function writeSent(wowPath, receipts, clear, bugs, extra = {}) {
   const dir = path.join(wowPath, "Interface", "AddOns", "ForeverDB_Collector");
   if (!fs.existsSync(dir)) return false;
-  const lines = ["-- written by ForeverDB Sync", "DBCollectorSync = " + Math.floor(Date.now() / 1000), "DBCollectorSent = {"];
+  const lines = ["-- written by ForeverDB Sync", "DBCollectorSync = " + Math.floor(Date.now() / 1000)];
+  const every = Math.floor(Number(extra.every));
+  if (every > 0) lines.push("DBCollectorSyncEvery = " + Math.min(every, 1440));
+  lines.push("DBCollectorSent = {");
   // clear = the whole batch may go ("clear after sending"); ah = auction scans up to this time reached the server
   // (always - they only wait on the player's PC to be delivered)
   for (const r of receipts) {
@@ -155,6 +161,12 @@ function writeSent(wowPath, receipts, clear, bugs) {
   lines.push("}");
   lines.push("DBCollectorBugsSent = {");
   for (const [rid, ticket] of Object.entries(bugs || {})) if (/^[0-9a-z]{12}$/.test(rid) && Number.isInteger(Number(ticket))) lines.push(`  ["${rid}"] = ${Number(ticket)},`);
+  lines.push("}");
+  lines.push("DBCollectorBugsFailed = {");
+  for (const [rid, why] of Object.entries(extra.failed || {})) if (/^[0-9a-z]{12}$/.test(rid)) lines.push(`  ["${rid}"] = ${luaStr(String(why || "refused").slice(0, 120))},`);
+  lines.push("}");
+  lines.push("DBCollectorBugsRetry = {");
+  for (const [rid, why] of Object.entries(extra.retry || {})) if (/^[0-9a-z]{12}$/.test(rid)) lines.push(`  ["${rid}"] = ${luaStr(String(why || "not sent yet").slice(0, 120))},`);
   lines.push("}");
   // written whole or not at all (a cut-off Sent.lua is a Lua error in game)
   const tmp = path.join(dir, "Sent.lua.tmp");

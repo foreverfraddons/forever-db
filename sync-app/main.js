@@ -98,6 +98,8 @@ async function syncNow(reason) {
   let bugsSent = 0;
   try { bugsSent = await sendBugs(); } catch (e) { bugNote = " Bug reports: " + String(e.message || e); }
   if (bugsSent) bugNote = ` Sent ${bugsSent} bug report${bugsSent === 1 ? "" : "s"}.`;
+  const refused = Object.keys(sentExtra().failed).length;     // (the "trying again" ones are in the error message already)
+  if (refused) bugNote += ` ${refused} bug report${refused === 1 ? " was" : "s were"} refused by the server - see Bug reports.`;
   try {
     if (!col.isWowPath(settings.wowPath)) throw new Error("Choose your WoW: Forever folder in Settings first.");
     const batches = col.readBatches(settings.wowPath).filter((b) => !b.error);
@@ -134,7 +136,7 @@ async function syncNow(reason) {
       sent++; entries += fresh; done.push(b);
     }
     // the collector learns that this PC uploads, and (if chosen) which batches it may clear
-    col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts());
+    col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts(), sentExtra());
     status.last = { at: Date.now(), ok: true, sent, entries };
     status.message = (sent ? `Sent ${entries.toLocaleString()} new entr${entries === 1 ? "y" : "ies"}.` : waiting || capped ? "" : "Everything is already sent.")
       + (waiting ? `${sent ? " " : ""}Your newest data goes out in ${Math.max(1, Math.round(retryIn / 60))} min (the server takes one copy every 5 minutes).` : "")
@@ -149,7 +151,7 @@ async function syncNow(reason) {
     status.message = String(e.message || e) + bugNote;
     if (reason === "manual") history.push({ at: Date.now(), ok: false, error: status.message });
     // bug reports that went out still need their receipt in game
-    if (bugsSent && col.isWowPath(settings.wowPath)) { try { col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts()); } catch (err) { /* next sync */ } }
+    if ((bugsSent || Object.keys(sentExtra().failed).length || Object.keys(sentExtra().retry).length) && col.isWowPath(settings.wowPath)) { try { col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts(), sentExtra()); } catch (err) { /* next sync */ } }
   }
   // what the game queued (answers, thanks, read) after the data: a slow file never holds the sync up (review-4)
   try {
@@ -424,10 +426,19 @@ ipcMain.handle("bg-image", () => {
 // ticket number goes back into Sent.lua so the game can tell the player it arrived.
 let bugStore = null;
 const bugData = () => {
-  if (!bugStore) bugStore = Object.assign({ sent: {}, notified: 0, mine: [], mineAt: 0, outDone: {}, noteSeen: -1, inbox: null }, readJson("bugs.json", {}));
+  if (!bugStore) bugStore = Object.assign({ sent: {}, failed: {}, notified: 0, mine: [], mineAt: 0, outDone: {}, noteSeen: -1, inbox: null }, readJson("bugs.json", {}));
+  if (!bugStore.failed || typeof bugStore.failed !== "object") bugStore.failed = {};
   return bugStore;
 };
 const saveBugs = () => writeJson("bugs.json", bugData());
+// what Sent.lua tells the game besides the receipts: the sync interval and the reports the server refused (with why) - only
+// those still in the game's file
+function sentExtra() {
+  const failed = {}, d = bugData(), here = new Set(bugWaiting.map((r) => r.rid));
+  const retry = {};
+  for (const [rid, f] of Object.entries(d.failed)) if (here.has(rid) && f && f.why) (f.soft ? retry : failed)[rid] = f.why;
+  return { every: Math.max(5, Number(settings.everyMinutes) || 30), failed, retry };
+}
 function bugReceipts() {
   const out = {}, old = Date.now() - 90 * 86400000;
   for (const [rid, r] of Object.entries(bugData().sent)) if (r && r.ticket && (r.at || 0) > old) out[rid] = r.ticket;
@@ -437,7 +448,9 @@ let bugWaiting = [];
 function bugPublic() {
   const d = bugData();
   const ib = d.inbox || {};
-  return { waiting: bugWaiting.map((r) => ({ rid: r.rid, title: r.title, addon: r.addonTitle || r.addon, at: r.at * 1000, shots: r.shots.length })),
+  return { waiting: bugWaiting.map((r) => ({ rid: r.rid, title: r.title, addon: r.addonTitle || r.addon, at: r.at * 1000, shots: r.shots.length,
+      refused: (d.failed[r.rid] && !d.failed[r.rid].soft && d.failed[r.rid].why) || "",
+      retry: (d.failed[r.rid] && d.failed[r.rid].soft && d.failed[r.rid].why) || "" })),
     mine: d.mine || [], mineAt: d.mineAt || 0,
     inbox: { notes: ib.notes || [], unread: ib.unread || 0, dm: ib.dm || 0, dmOwner: ib.dmOwner || 0, hasDms: !!ib.hasDms } };
 }
@@ -446,8 +459,19 @@ async function sendBugs() {
   const d = bugData();
   const reports = bugs.readReports(settings.wowPath);
   bugWaiting = reports.filter((r) => !d.sent[r.rid]);
+  // reports that left the game's file (sent, or deleted there) need no "refused" note any more
+  const inFile = new Set(reports.map((r) => r.rid));
+  for (const rid of Object.keys(d.failed)) if (!inFile.has(rid) || d.sent[rid]) delete d.failed[rid];
   if (!bugWaiting.length) return 0;
-  await serverUrl();
+  // a try that got no clear answer (offline, a 5xx, a proxy page, no ticket): every report not sent yet is marked "not sent
+  // yet - trying again", so the game never says "Sent" for it (review send-now S1); a refusal stays a refusal
+  const notYet = (e) => {
+    const raw = (e && e.message) || e || "";
+    const why = (/fetch failed|aborted|timeout|ENOTFOUND|ECONN|network/i.test(String(raw)) ? "no answer from the server - offline?" : String(raw || "no answer")).replace(/[\s.]*-?\s*tried again at the next sync\.?$/i, "").replace(/[\s.]+$/, "").slice(0, 100);
+    for (const x of bugWaiting) if (!d.sent[x.rid] && !(d.failed[x.rid] && !d.failed[x.rid].soft)) d.failed[x.rid] = { why, soft: true, at: Date.now() };
+    saveBugs();
+  };
+  await serverUrl();       // (it never throws: no server address shows up as a failed send below)
   let files = [];
   try { files = fs.readdirSync(path.join(settings.wowPath, "Screenshots")); } catch (e) { files = []; }
   let n = 0;
@@ -460,8 +484,21 @@ async function sendBugs() {
       if (data) shots.push({ name: path.basename(f), data }); else missing.push(sh && sh.name);
     }
     const ctx = Object.assign({}, r.ctx, missing.length ? { missingShots: missing } : {}, { app: app.getVersion() });
-    const res = await api("bugs", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ rid: r.rid, at: r.at, addon: r.addon, addonTitle: r.addonTitle, title: r.title, text: r.text, sev: r.sev, ctx, shots }) });
+    let res;
+    try {
+      res = await api("bugs", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ rid: r.rid, at: r.at, addon: r.addon, addonTitle: r.addonTitle, title: r.title, text: r.text, sev: r.sev, ctx, shots }) });
+    } catch (e) {
+      // the server answered "no" (a daily limit, too big ...): remember why - the game shows it instead of "Sent" - and go on
+      // with the other reports; it's tried again at the next sync. No answer at all (offline): stop, as before.
+      if (e.answered && e.status >= 400 && e.status < 500) {
+        d.failed[r.rid] = { why: String(e.message || "refused").slice(0, 120), at: Date.now() }; saveBugs(); continue;
+      }
+      notYet(e);
+      throw e;
+    }
+    if (!res || !res.ticket) { const e = new Error("The server's answer had no ticket number"); notYet(e); throw e; }
+    delete d.failed[r.rid];
     d.sent[r.rid] = { ticket: res.ticket, at: Date.now(), title: r.title, addon: r.addonTitle || r.addon };
     bugWaiting = bugWaiting.filter((x) => x.rid !== r.rid);
     saveBugs(); n++;

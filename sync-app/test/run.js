@@ -191,6 +191,16 @@ const devTests = (async () => {
   const sent = fs.readFileSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8");
   check("bugs: receipt with the ticket number in Sent.lua (bad ones left out)", sent.includes('DBCollectorBugsSent = {\r\n  ["k3v9x0q2m7ab"] = 42,\r\n}') && !sent.includes("junk") && /DBCollectorSync = \d+/.test(sent));
   check("bugs: the receipt file is valid Lua for the reader", lua.parse(lua.block(sent, "DBCollectorBugsSent").slice(lua.block(sent, "DBCollectorBugsSent").indexOf("{"))).k3v9x0q2m7ab === 42);
+  // "Send now" (2026-12-13): Sent.lua also says how often the app syncs and which reports the server refused, and why
+  col.writeSent(w, [], false, { k3v9x0q2m7ab: 42 }, { every: 45, failed: { aaaabbbbcccc: "Too many \"reports\" today\n]] -- x", "bad id": "y" } });
+  const sent2 = fs.readFileSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8");
+  const fb = lua.block(sent2, "DBCollectorBugsFailed");
+  check("send-now: Sent.lua has the sync interval and the refused reports (as safe Lua strings)", /DBCollectorSyncEvery = 45\r\n/.test(sent2) && fb
+    && lua.parse(fb.slice(fb.indexOf("{"))).aaaabbbbcccc === "Too many \"reports\" today\n]] -- x" && !sent2.includes("bad id"));
+  col.writeSent(w, [], false, {}, { every: 30, retry: { ddddeeeeffff: "The server answered 502" } });
+  const sent3 = fs.readFileSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8"), rb = lua.block(sent3, "DBCollectorBugsRetry");
+  check("send-now: Sent.lua lists reports not sent yet (trying again) apart from refused ones", rb && lua.parse(rb.slice(rb.indexOf("{"))).ddddeeeeffff.includes("502") && sent3.includes("DBCollectorBugsFailed = {\r\n}"));
+  check("send-now: Sent.lua without extras still has an empty refused list (old calls)", (() => { col.writeSent(w, [], false, {}); const t = fs.readFileSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8"); return t.includes("DBCollectorBugsFailed = {\r\n}") && !t.includes("DBCollectorSyncEvery"); })());
   // 1.0.24: the game's queue (answers, thanks, read) and the news file the game reads
   const svOut = sv.replace('\t["done"] = {', ['\t["out"] = {', '\t\t{', '\t\t\t["id"] = "o1a2b3c4d5e6",', '\t\t\t["k"] = "reply",', '\t\t\t["t"] = 43,', '\t\t\t["x"] = "Bottom floor, after the \\"lift\\".",',
     '\t\t\t["shots"] = {', '\t\t\t\t{', '\t\t\t\t\t["name"] = "121026_161602",', '\t\t\t\t\t["t"] = 1800000000,', '\t\t\t\t}, -- [1]', '\t\t\t},', '\t\t\t["at"] = 1800000500,', '\t\t}, -- [1]',
