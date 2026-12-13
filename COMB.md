@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-13 22:15 UTC against the published database (data 713edad7c8c75586). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-13 23:34 UTC against the published database (data ee7660aa7da2a354). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 12317 |
-| held (waiting for 2 players) | 1127 |
+| kept | 12868 |
+| held (waiting for 2 players) | 1164 |
 | removed (junk / fake) | 83 |
 | recordings checked | 42 |
 
@@ -18,16 +18,16 @@ Checked 2026-12-13 22:15 UTC against the published database (data 713edad7c8c755
 | relay-omfe48s82oc9 | 149 | 5 | 0 |  |
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12 | 839 | 33 | 0 |  |
-| u4d75d9779c1b | 4 | 0 | 0 |  |
+| u4d75d9779c1b | 380 | 11 | 0 |  |
 | u4f815cc1a4b6 | 1186 | 46 | 1 |  |
-| u526e7d695fad | 1212 | 38 | 19 |  |
+| u526e7d695fad | 1250 | 39 | 19 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
 | u673856c8f840 | 890 | 26 | 26 |  |
 | u6dc422ef42ba | 481 | 10 | 0 |  |
 | u6f984c61879d | 1003 | 31 | 1 |  |
 | u93a104862cce | 219 | 0 | 35 |  |
 | u9d49447a6009 | 717 | 744 | 1 |  |
-| ua33bbe570418 | 1871 | 19 | 0 |  |
+| ua33bbe570418 | 2008 | 44 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | udee98454002d | 991 | 26 | 0 |  |
 | ue5e94c147cc3 | 1456 | 71 | 0 |  |
@@ -118,7 +118,7 @@ Checked 2026-12-13 22:15 UTC against the published database (data 713edad7c8c755
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1127)
+## Held (1164)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -236,6 +236,17 @@ Checked 2026-12-13 22:15 UTC against the published database (data 713edad7c8c755
 - `u291dfdc68f12` item 22225 - name 'Dragonskin Cowl of Nature Resistance', the database says 'Dragonskin Cowl'
 - `u291dfdc68f12` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
 - `u291dfdc68f12` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
+- `u4d75d9779c1b` item 14174 - name "Buccaneer's Boots of Stamina", the database says "Buccaneer's Boots"
+- `u4d75d9779c1b` item 2078 - name 'Northern Shortsword of Magic', the database says 'Northern Shortsword'
+- `u4d75d9779c1b` item 3184 - name 'Hook Dagger of Magic', the database says 'Hook Dagger'
+- `u4d75d9779c1b` item 3195 - name 'Barbaric Battle Axe of Arcane Protection', the database says 'Barbaric Battle Axe'
+- `u4d75d9779c1b` item 4575 - name 'Medicine Staff of the Monkey', the database says 'Medicine Staff'
+- `u4d75d9779c1b` item 6583 - name 'Scouting Bracers of Magic', the database says 'Scouting Bracers'
+- `u4d75d9779c1b` item 7554 - name 'Willow Branch of Intellect', the database says 'Willow Branch'
+- `u4d75d9779c1b` item 9777 - name 'Bandit Bracers of the Monkey', the database says 'Bandit Bracers'
+- `u4d75d9779c1b` item 9806 - name 'Superior Gloves of the Gorilla', the database says 'Superior Gloves'
+- `u4d75d9779c1b` item 9916 - name "Tracker's Belt of the Gorilla", the database says "Tracker's Belt"
+- `u4d75d9779c1b` obj 2040 - name 'Feathery Wing', the database says 'Mithril Deposit'
 - `u4f815cc1a4b6` item 10065 - name 'Duskwoven Robe of the Channeler', the database says 'Duskwoven Robe'
 - `u4f815cc1a4b6` item 10097 - name "Councillor's Circlet of Shadow Protection", the database says "Councillor's Circlet"
 - `u4f815cc1a4b6` item 10099 - name "Councillor's Gloves of the Sorcerer", the database says "Councillor's Gloves"
@@ -308,6 +319,7 @@ Checked 2026-12-13 22:15 UTC against the published database (data 713edad7c8c755
 - `u526e7d695fad` item 9867 - name 'Renegade Cloak of the Gorilla', the database says 'Renegade Cloak'
 - `u526e7d695fad` npc 1860 - name 'Sarkresh', the database says 'Bizjub'
 - `u526e7d695fad` npc 1863 - name 'Vilva', the database says 'Bronriel'
+- `u526e7d695fad` npc 416 - name 'Pagnip', the database says 'Pagmat'
 - `u526e7d695fad` obj 106319 - name 'Belgrave', the database says 'Battered Chest'
 - `u526e7d695fad` obj 1732 - name 'Rhynne Rhavynsclaw', the database says 'Tin Vein'
 - `u526e7d695fad` obj 2849 - name 'Aurora Lightblessed', the database says 'Battered Chest'
@@ -408,16 +420,4 @@ Checked 2026-12-13 22:15 UTC against the published database (data 713edad7c8c755
 - `u9d49447a6009` item 12205 - name 'Weißes Spinnenfleisch', the database says 'White Spider Meat'
 - `u9d49447a6009` item 12207 - name 'Riesenei', the database says 'Giant Egg'
 - `u9d49447a6009` item 12208 - name 'Zartes Wolfsfleisch', the database says 'Tender Wolf Meat'
-- `u9d49447a6009` item 12365 - name 'Verdichteter Stein', the database says 'Dense Stone'
-- `u9d49447a6009` item 12469 - name 'Verstümmler', the database says 'Mutilator'
-- `u9d49447a6009` item 12697 - name 'Pläne: Strahlende Stiefel', the database says 'Plans: Radiant Boots'
-- `u9d49447a6009` item 13443 - name 'Überragender Manatrank', the database says 'Superior Mana Potion'
-- `u9d49447a6009` item 14114 - name 'Ureinwohnerfußlappen des arkanen Zorns', the database says 'Aboriginal Footwraps'
-- `u9d49447a6009` item 14263 - name 'Blutgewebte Maske des Zauberers', the database says 'Bloodwoven Mask'
-- `u9d49447a6009` item 14341 - name 'Runenfaden', the database says 'Rune Thread'
-- `u9d49447a6009` item 14431 - name 'Handschützer des Windhetzers', the database says 'Windchaser Handguards'
-- `u9d49447a6009` item 1464 - name 'Bussardkralle', the database says 'Buzzard Talon'
-- `u9d49447a6009` item 14727 - name 'Kriegsbemalungsbeinschützer', the database says 'War Paint Legguards'
-- `u9d49447a6009` item 14791 - name 'Beschützercape', the database says 'Protector Cape'
-- `u9d49447a6009` item 14923 - name 'Festliche Armschützer der Bestie', the database says 'Lofty Armguards'
-- ... and 827 more (comb.json has them all)
+- ... and 864 more (comb.json has them all)

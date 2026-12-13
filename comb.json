@@ -817,6 +817,83 @@
   ],
   [
    "held",
+   "u4d75d9779c1b",
+   "item",
+   "14174",
+   "name \"Buccaneer's Boots of Stamina\", the database says \"Buccaneer's Boots\""
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "2078",
+   "name 'Northern Shortsword of Magic', the database says 'Northern Shortsword'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "3184",
+   "name 'Hook Dagger of Magic', the database says 'Hook Dagger'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "3195",
+   "name 'Barbaric Battle Axe of Arcane Protection', the database says 'Barbaric Battle Axe'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "4575",
+   "name 'Medicine Staff of the Monkey', the database says 'Medicine Staff'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "6583",
+   "name 'Scouting Bracers of Magic', the database says 'Scouting Bracers'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "7554",
+   "name 'Willow Branch of Intellect', the database says 'Willow Branch'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "9777",
+   "name 'Bandit Bracers of the Monkey', the database says 'Bandit Bracers'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "9806",
+   "name 'Superior Gloves of the Gorilla', the database says 'Superior Gloves'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "9916",
+   "name \"Tracker's Belt of the Gorilla\", the database says \"Tracker's Belt\""
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "obj",
+   "2040",
+   "name 'Feathery Wing', the database says 'Mithril Deposit'"
+  ],
+  [
+   "held",
    "u4f815cc1a4b6",
    "item",
    "10065",
@@ -1325,6 +1402,13 @@
    "npc",
    "1863",
    "name 'Vilva', the database says 'Bronriel'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "npc",
+   "416",
+   "name 'Pagnip', the database says 'Pagmat'"
   ],
   [
    "held",
@@ -7665,6 +7749,13 @@
    "held",
    "ua33bbe570418",
    "item",
+   "2073",
+   "name 'Dwarven Hatchet of the Wolf', the database says 'Dwarven Hatchet'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "item",
    "2632",
    "name 'Curved Dagger of the Tiger', the database says 'Curved Dagger'"
   ],
@@ -7721,6 +7812,13 @@
    "held",
    "ua33bbe570418",
    "item",
+   "6556",
+   "name \"Bard's Bracers of the Gorilla\", the database says \"Bard's Bracers\""
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "item",
    "6558",
    "name \"Bard's Belt of the Owl\", the database says \"Bard's Belt\""
   ],
@@ -7763,13 +7861,6 @@
    "held",
    "ua33bbe570418",
    "npc",
-   "1756",
-   "name \"Onyxia's Elite Guard\", the database says 'Stormwind Royal Guard'"
-  ],
-  [
-   "held",
-   "ua33bbe570418",
-   "npc",
    "1863",
    "name 'Carrva', the database says 'Bronriel'"
   ],
@@ -7793,6 +7884,174 @@
    "obj",
    "1732",
    "name 'Moss Agate', the database says 'Tin Vein'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175001",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175004",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175005",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175006",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175007",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175010",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175013",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175014",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175015",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175016",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175017",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175018",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175019",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175020",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175021",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175022",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175023",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175024",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175025",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175026",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175027",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175028",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175029",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "175030",
+   "name 'Chair', the database says 'Wooden Chair'"
   ],
   [
    "held",
@@ -8501,8 +8760,8 @@
    "removed": 0
   },
   "u4d75d9779c1b": {
-   "held": 0,
-   "ok": 4,
+   "held": 11,
+   "ok": 380,
    "removed": 0
   },
   "u4f815cc1a4b6": {
@@ -8511,8 +8770,8 @@
    "removed": 1
   },
   "u526e7d695fad": {
-   "held": 38,
-   "ok": 1212,
+   "held": 39,
+   "ok": 1250,
    "removed": 19
   },
   "u61d6b1f8015a": {
@@ -8546,8 +8805,8 @@
    "removed": 1
   },
   "ua33bbe570418": {
-   "held": 19,
-   "ok": 1871,
+   "held": 44,
+   "ok": 2008,
    "removed": 0
   },
   "ubd6262608c0c": {
