@@ -4,7 +4,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 | | count |
 | --- | --- |
-| quests with a gap | 105 |
+| quests with a gap | 103 |
 | npcs with a gap | 71 |
 | objects with a gap | 5 |
 
@@ -14,7 +14,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | (quest category 141: class / profession / event) | 122 | 2 | 2 | 4 | 4 | 0 | 0 | 7643 Ancient Equine Spirit (t), 7644 Blessed Arcanite Barding (s), 7647 Judgment and Redemption (t) |
 | Alcaz Prison | 15 | 0 | 0 | 5 | 5 | 0 | 0 | 95262 The Secret Prison (t), 95263 Somber News (s), 95309 No Orc Left Behind (t) |
 | Riverglades | 174 | 5 | 4 | 0 | 0 | 0 | 0 | 93971 Farholde Scouting Report (g), 95181 Twilight Scouting Report (ge), 96027 Might Over Magic (ge) |
-| Darkspear Islands | 23 | 4 | 5 | 0 | 0 | 0 | 0 | 98913 Theramore Basic Care Package (ge), 98914 Darkspear's Standard Care Package (ge), 98915 Darkspear's Advanced Care Package (ge) |
+| Darkspear Islands | 25 | 3 | 3 | 0 | 0 | 0 | 0 | 98913 Theramore Basic Care Package (ge), 98914 Darkspear's Standard Care Package (ge), 98915 Darkspear's Advanced Care Package (ge) |
 | (quest category 262: class / profession / event) | 80 | 3 | 2 | 0 | 0 | 0 | 0 | 94779 Divine Grace (g), 94825 Confounding Flash (ge), 94826 Confounding Flash (ge) |
 | Eastern Plaguelands | 71 | 1 | 2 | 1 | 0 | 0 | 0 | 8152 Rapid Escape (e), 8946 Proof of Life (s), 9378 DND FLAG The Dread Citadel - Naxxramas (ge) |
 | Warsong Gulch | 34 | 2 | 2 | 0 | 0 | 0 | 0 | 8290 Vanquish the Invaders (ge), 8295 Quell the Silverwing Usurpers (ge) |
