@@ -7575,7 +7575,7 @@
    "ua33bbe570418",
    "item",
    "4570",
-   "name 'Birchwood Maul of Spirit', the database says 'Birchwood Maul'"
+   "name 'Birchwood Maul of the Monkey', the database says 'Birchwood Maul'"
   ],
   [
    "held",
@@ -7625,6 +7625,13 @@
    "npc",
    "416",
    "name 'Chotik', the database says 'Pagmat'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "obj",
+   "1732",
+   "name 'Moss Agate', the database says 'Tin Vein'"
   ],
   [
    "held",
@@ -8373,8 +8380,8 @@
    "removed": 1
   },
   "ua33bbe570418": {
-   "held": 8,
-   "ok": 1348,
+   "held": 9,
+   "ok": 1371,
    "removed": 0
   },
   "udee98454002d": {

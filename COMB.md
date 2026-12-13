@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-13 10:33 UTC against the published database (data 412ed30206aa4068). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-13 11:52 UTC against the published database (data 0343f6a21682f9f9). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 11459 |
-| held (waiting for 2 players) | 1108 |
+| kept | 11482 |
+| held (waiting for 2 players) | 1109 |
 | removed (junk / fake) | 78 |
 | recordings checked | 39 |
 
@@ -26,7 +26,7 @@ Checked 2026-12-13 10:33 UTC against the published database (data 412ed30206aa40
 | u6f984c61879d | 946 | 31 | 0 |  |
 | u93a104862cce | 215 | 0 | 35 |  |
 | u9d49447a6009 | 717 | 744 | 1 |  |
-| ua33bbe570418 | 1348 | 8 | 0 |  |
+| ua33bbe570418 | 1371 | 9 | 0 |  |
 | udee98454002d | 991 | 26 | 0 |  |
 | ue5e94c147cc3 | 1456 | 71 | 0 |  |
 
@@ -111,7 +111,7 @@ Checked 2026-12-13 10:33 UTC against the published database (data 412ed30206aa40
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1108)
+## Held (1109)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -413,4 +413,4 @@ Checked 2026-12-13 10:33 UTC against the published database (data 412ed30206aa40
 - `u9d49447a6009` item 15263 - name 'Königlicher Schlaghammer der Willenskraft', the database says 'Royal Mallet'
 - `u9d49447a6009` item 15643 - name 'Eisenhautumhang des Bären', the database says 'Ironhide Cloak'
 - `u9d49447a6009` item 159 - name 'Erfrischendes Quellwasser', the database says 'Refreshing Spring Water'
-- ... and 808 more (comb.json has them all)
+- ... and 809 more (comb.json has them all)
