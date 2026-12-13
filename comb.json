@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 41,
- "combed": 34,
+ "checked": 42,
+ "combed": 36,
  "log": [
   [
    "held",
@@ -1871,6 +1871,20 @@
    "obj",
    "176215",
    "name 'Mock Me', the database says 'Cannonball Stack'"
+  ],
+  [
+   "held",
+   "u6dc422ef42ba",
+   "item",
+   "10260",
+   "name \"Adventurer's Gloves of the Sorcerer\", the database says \"Adventurer's Gloves\""
+  ],
+  [
+   "held",
+   "u6dc422ef42ba",
+   "item",
+   "15278",
+   "name 'Solstice Staff of Spirit', the database says 'Solstice Staff'"
   ],
   [
    "held",
@@ -7616,6 +7630,20 @@
    "held",
    "ua33bbe570418",
    "npc",
+   "1749",
+   "name 'Lady Onyxia', the database says 'Lady Katrana Prestor'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "npc",
+   "1756",
+   "name \"Onyxia's Elite Guard\", the database says 'Stormwind Royal Guard'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "npc",
    "1863",
    "name 'Carrva', the database says 'Bronriel'"
   ],
@@ -8368,12 +8396,12 @@
   },
   "u673856c8f840": {
    "held": 26,
-   "ok": 876,
+   "ok": 877,
    "removed": 23
   },
   "u6dc422ef42ba": {
-   "held": 7,
-   "ok": 391,
+   "held": 9,
+   "ok": 454,
    "removed": 0
   },
   "u6f984c61879d": {
@@ -8392,8 +8420,13 @@
    "removed": 1
   },
   "ua33bbe570418": {
-   "held": 9,
-   "ok": 1707,
+   "held": 11,
+   "ok": 1791,
+   "removed": 0
+  },
+  "ubd6262608c0c": {
+   "held": 0,
+   "ok": 2,
    "removed": 0
   },
   "udee98454002d": {

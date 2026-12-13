@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-13 18:38 UTC against the published database (data 66bdbb97f019e162). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-13 19:56 UTC against the published database (data 335d97e83e204625). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 11927 |
-| held (waiting for 2 players) | 1109 |
+| kept | 12077 |
+| held (waiting for 2 players) | 1113 |
 | removed (junk / fake) | 79 |
-| recordings checked | 41 |
+| recordings checked | 42 |
 
 ## Senders
 
@@ -22,12 +22,13 @@ Checked 2026-12-13 18:38 UTC against the published database (data 66bdbb97f019e1
 | u4f815cc1a4b6 | 1179 | 46 | 1 |  |
 | u526e7d695fad | 1101 | 33 | 18 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
-| u673856c8f840 | 876 | 26 | 23 |  |
-| u6dc422ef42ba | 391 | 7 | 0 |  |
+| u673856c8f840 | 877 | 26 | 23 |  |
+| u6dc422ef42ba | 454 | 9 | 0 |  |
 | u6f984c61879d | 1003 | 31 | 1 |  |
 | u93a104862cce | 217 | 0 | 35 |  |
 | u9d49447a6009 | 717 | 744 | 1 |  |
-| ua33bbe570418 | 1707 | 9 | 0 |  |
+| ua33bbe570418 | 1791 | 11 | 0 |  |
+| ubd6262608c0c | 2 | 0 | 0 |  |
 | udee98454002d | 991 | 26 | 0 |  |
 | ue5e94c147cc3 | 1456 | 71 | 0 |  |
 
@@ -113,7 +114,7 @@ Checked 2026-12-13 18:38 UTC against the published database (data 66bdbb97f019e1
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1109)
+## Held (1113)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -340,6 +341,8 @@ Checked 2026-12-13 18:38 UTC against the published database (data 66bdbb97f019e1
 - `u6dc422ef42ba` item 10215 - name 'Elegant Robes of the Elder', the database says 'Elegant Robes'
 - `u6dc422ef42ba` npc 1863 - name 'Fierlia', the database says 'Bronriel'
 - `u6dc422ef42ba` obj 176215 - name 'Mock Me', the database says 'Cannonball Stack'
+- `u6dc422ef42ba` item 10260 - name "Adventurer's Gloves of the Sorcerer", the database says "Adventurer's Gloves"
+- `u6dc422ef42ba` item 15278 - name 'Solstice Staff of Spirit', the database says 'Solstice Staff'
 - `u6dc422ef42ba` item 14330 - name 'Eternal Bindings of the Channeler', the database says 'Eternal Bindings'
 - `u6dc422ef42ba` item 14981 - name 'Exalted Epaulets of Strength', the database says 'Exalted Epaulets'
 - `u6dc422ef42ba` obj 142142 - name 'Thunderhead Stagwing', the database says 'Sungrass'
@@ -413,6 +416,4 @@ Checked 2026-12-13 18:38 UTC against the published database (data 66bdbb97f019e1
 - `u9d49447a6009` item 15215 - name 'Wutschäumendes Krummschwert des Adlers', the database says 'Furious Falchion'
 - `u9d49447a6009` item 15233 - name 'Wilde Axt des Falken', the database says 'Savage Axe of the Bandit'
 - `u9d49447a6009` item 15263 - name 'Königlicher Schlaghammer der Willenskraft', the database says 'Royal Mallet'
-- `u9d49447a6009` item 15643 - name 'Eisenhautumhang des Bären', the database says 'Ironhide Cloak'
-- `u9d49447a6009` item 159 - name 'Erfrischendes Quellwasser', the database says 'Refreshing Spring Water'
-- ... and 809 more (comb.json has them all)
+- ... and 813 more (comb.json has them all)
