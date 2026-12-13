@@ -12,13 +12,16 @@ local function widget(kind, name)
   local w = { kind = kind, name = name, shown = true, text = "", ev = {}, scripts = {} }
   local m = {
     SetText = function(self, t) self.text = t end, GetText = function(self) return self.text end,
+    SetFrameStrata = function(self, v) self.strata = v end, SetToplevel = function(self, v) self.toplevel = v end,
+    SetFrameLevel = function(self, v) self.level = v end, GetFrameLevel = function(self) return rawget(self, "level") or 5 end,
+    Raise = function(self) self.raised = (rawget(self, "raised") or 0) + 1 end,
     Show = function(self) self.shown = true end, Hide = function(self) self.shown = false; if self.scripts.OnHide then self.scripts.OnHide(self) end end,
     IsShown = function(self) return self.shown end,
     SetChecked = function(self, v) self.checked = v end, GetChecked = function(self) return self.checked end,
     RegisterEvent = function(self, e) self.ev[e] = true end, UnregisterAllEvents = function(self) self.ev = {} end,
     SetScript = function(self, k, fn) self.scripts[k] = fn end,
     CreateFontString = function() return widget("FontString") end,
-    GetFrameLevel = function() return 5 end, GetStringHeight = function() return 40 end,
+    GetStringHeight = function() return 40 end,
     GetVerticalScroll = function() return 0 end, GetHeight = function() return 100 end,
     Disable = function(self) self.disabled = true end, Enable = function(self) self.disabled = false end,
   }
@@ -109,6 +112,10 @@ check("/bug taken when no other addon has it", SLASH_FDBBUG3 == "/bug")
 B:Open("questicus")
 local win = ForeverDBBugWindow
 check("window opens with the addon picked (any letter case)", win.shown and win.addonBtn.text == "Questicus")
+check("window sits on the top layer, above other addons' windows, and comes to the front", win.strata == "TOOLTIP" and win.toplevel == true and (rawget(win, "raised") or 0) >= 1)
+win.addonBtn.scripts.OnClick()
+check("addon picker list on the top layer too, above the window", ForeverDBBugPicker.strata == "TOOLTIP" and ForeverDBBugPicker.level > win.level and ForeverDBBugPicker.shown)
+ForeverDBBugPicker:Hide()
 win.titleBox:SetText("Arr")
 B:Submit()
 check("too short a title is refused", #ForeverDBBugs.reports == 0 and win.status.text:find("title"))

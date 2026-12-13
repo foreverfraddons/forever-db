@@ -302,6 +302,16 @@ local function backdrop(f, a)
   end
 end
 
+-- the report window sits on top of everything: the highest layer the game has (other addons' windows are DIALOG /
+-- FULLSCREEN_DIALOG), brought to the front whenever it opens; the picker list sits above the window
+local TOP_STRATA, TOP_LEVEL = "TOOLTIP", 100
+local function toFront(f)
+  if not f then return end
+  f:SetFrameStrata(TOP_STRATA)
+  if f.Raise then f:Raise() end
+end
+B.ToFront = toFront
+
 local refresh
 local function setAddon(folder, title)
   form.addon, form.addonTitle = folder, title
@@ -313,7 +323,7 @@ local function buildPicker()
   if picker then return picker end
   local p = CreateFrame("Frame", "ForeverDBBugPicker", win, BackdropTemplateMixin and "BackdropTemplate" or nil)
   backdrop(p, 1)
-  p:SetFrameStrata("FULLSCREEN_DIALOG")
+  p:SetFrameStrata(TOP_STRATA)                       -- above the window itself
   p:SetWidth(250)
   p:EnableMouse(true)
   p.buttons = {}
@@ -351,7 +361,9 @@ local function showPicker()
   p:SetHeight(rows * 20 + 20)
   p:ClearAllPoints()
   p:SetPoint("TOPLEFT", win.addonBtn, "BOTTOMLEFT", 0, -2)
+  p:SetFrameLevel(win:GetFrameLevel() + 50)           -- above everything inside the window
   p:Show()
+  if p.Raise then p:Raise() end
 end
 
 local function shotsText()
@@ -407,7 +419,9 @@ local function build()
   backdrop(f)
   f:SetSize(540, 520)
   f:SetPoint("CENTER", 0, 60)
-  f:SetFrameStrata("DIALOG")
+  f:SetFrameStrata(TOP_STRATA)                       -- on top of every other addon's window (user, 2026-12-12)
+  f:SetToplevel(true)
+  f:SetFrameLevel(TOP_LEVEL)
   f:EnableMouse(true)
   f:SetMovable(true)
   f:SetClampedToScreen(true)
@@ -583,6 +597,7 @@ function B:Open(folder, title)
   f.page:Show(); f.done:Hide()
   refresh()
   f:Show()
+  toFront(f)
   f.titleBox:SetFocus()
 end
 
@@ -614,6 +629,7 @@ function B:ShotDone(ok)
   end
   if win then
     win:Show()
+    toFront(win)
     if not ok then win.status:SetText("The screenshot didn't work - try again, or press Print Screen and use \"Add the one I just took\".") end
     refresh()
   end

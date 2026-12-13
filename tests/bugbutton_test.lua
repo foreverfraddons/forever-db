@@ -10,6 +10,9 @@ local function widget(kind, name)
   local w = { kind = kind, name = name, shown = true, text = "", ev = {}, scripts = {}, points = {} }
   local m = {
     SetText = function(self, t) self.text = t end, GetText = function(self) return self.text end,
+    SetFrameStrata = function(self, v) self.strata = v end, SetToplevel = function(self, v) self.toplevel = v end,
+    SetFrameLevel = function(self, v) self.level = v end, GetFrameLevel = function(self) return rawget(self, "level") or 5 end,
+    Raise = function(self) self.raised = (rawget(self, "raised") or 0) + 1 end,
     Show = function(self) self.shown = true end, Hide = function(self) self.shown = false end,
     IsShown = function(self) return self.shown end,
     RegisterEvent = function(self, e) self.ev[e] = true end, SetScript = function(self, k, fn) self.scripts[k] = fn end,
@@ -52,6 +55,7 @@ check("waits while the collector's question is on screen", not ForeverDBBugButto
 DBCollectorWindow.shown = false
 advance(11)
 check("then asks once", ForeverDBBugButtonAsk and ForeverDBBugButtonAsk.shown and ForeverDBBugButtonAsk.text.text:find("AddOns list"))
+check("the first-launch question sits on the top layer, brought to the front", ForeverDBBugButtonAsk.strata == "TOOLTIP" and ForeverDBBugButtonAsk.toplevel == true and (rawget(ForeverDBBugButtonAsk, "raised") or 0) >= 1)
 ForeverDBBugButtonAsk.yes.scripts.OnClick()
 local b = ForeverDBBugButtonFrame
 check("yes: the bug shows, top centre, with its art", b and b.shown and not ForeverDBBugButtonAsk.shown and b.points[1][1] == "TOP" and b.icon.texture:find("ForeverDB_BugButton\\Media\\bug", 1, true))

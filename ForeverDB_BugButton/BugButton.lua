@@ -106,7 +106,8 @@ local function showAsk()
     local f = CreateFrame("Frame", "ForeverDBBugButtonAsk", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
     f:SetSize(440, 196)
     f:SetPoint("CENTER", 0, 140)
-    f:SetFrameStrata("DIALOG")
+    f:SetFrameStrata("TOOLTIP")                      -- on top of every other addon's window, like the report window
+    f:SetToplevel(true)
     f:EnableMouse(true)
     f:SetMovable(true)
     f:RegisterForDrag("LeftButton")
@@ -146,6 +147,7 @@ local function showAsk()
     ask = f
   end
   ask:Show()
+  if ask.Raise then ask:Raise() end
 end
 BB.Ask = showAsk
 
