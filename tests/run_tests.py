@@ -261,6 +261,18 @@ def main():
     ck = cb.t_kxp({"3840": {"20:1": {"n": 2, "s": 240, "r": 40}, "20:99": {"n": 1, "s": 5}}, "abc": {}}, "s", {})
     check("comb: drun keeps sane runs (bad items / bosses dropped), removes impossible ones; kxp bounded",
           list(cr) == ["1-43"] and cr["1-43"]["it"] == {"6446": 1} and cr["1-43"]["b"] == {"585": 600} and ck == {"3840": {"20:1": {"n": 2, "s": 240, "r": 40}}})
+    # breadcrumbs are never prerequisites; fixes classes / qeDrop / ind
+    bdb = {"qx": {33: [1, None, [5261], None, None, None, None] + [None] * 12 + [[5261]], 5261: [1, None, None, None, None, 33],
+                  40: [1, None, [39, 5261]], 39: [1, None, None, None, None, 41]},
+           "qe": {3505: ["o151286", "c247449"]}}
+    nb = _b.drop_breadcrumb_prereqs(bdb)
+    fxp = os.path.join(tmp, "fx-test.json")
+    json.dump({"classes": {"91858": 2}, "qeDrop": {"3505": ["o151286"]}, "ind": {"c12876": [719]}}, open(fxp, "w"))
+    bdb["qx"][91858] = [8589934770, 0]
+    _b.apply_fixes(bdb, fxp)
+    check("breadcrumbs out of prerequisites (own breadcrumb list or breadcrumbFor), others kept; fixes classes / qeDrop / ind",
+          nb == 1 and bdb["qx"][33][2] is None and bdb["qx"][40][2] == [39, 5261] and bdb["qx"][91858][1] == 2
+          and bdb["qe"][3505] == ["c247449"] and bdb["ind"]["c12876"] == [719])
     # mailboxes: height + in-game map; Undercity (under Tirisfal's ruins) only when the mailbox is underground
     import build as _b
     mdb = {"obj": {"177044": ["Mailbox"]}, "spwz": {"o177044": [[0, 1633, 219, -43]]},

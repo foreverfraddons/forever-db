@@ -48,7 +48,13 @@ was built by the Questie team from Wowhead's Forever pages; set the repository v
 
 `fixes.json` is applied last and wins over every source and recording: `spm` replaces an npc's or object's
 map spots (`"c257001": {"2548": [771, 728]}`, uiMap with 0-1000 coordinates, i.e. map % x 10), `qg` / `qe` add
-quest givers / enders, `note` adds a short tip. Add a line there whenever a location is confirmed in game.
+quest givers / enders, `note` adds a short tip, `pre` / `races` / `classes` set a quest's prerequisites / race mask /
+class mask (qx 3 / 1 / 2), `qgDrop` / `qeDrop` remove wrong givers / enders, `qgone` removes quests gone from WoW Forever
+(listed in `qgone` like the confirmed-deleted ones), `ind` puts a creature / object inside a dungeon (`{key: [area id]}`),
+`nyi` / `dropnpc` mark items / quests never in the game and remove creatures that aren't real. Every entry has an
+`_about_*` line saying where it was checked. Add a line there whenever something is confirmed in game.
+Also at build time: a breadcrumb is never its target's prerequisite (QuestieDB lists some in the target's qx 3; the
+build drops qx 3 entries that are the quest's own breadcrumbs - qx 20 - or whose breadcrumbFor - qx 6 - is the quest).
 
 ## How it updates
 

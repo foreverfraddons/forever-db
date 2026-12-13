@@ -1928,6 +1928,11 @@ def more_tables(db, agg, recs=()):
         qsrcm = src.get("quest") or {}
         gone = sorted(q for q in db["qnoclient"]
                       if names and not ((qsrcm.get(q) if q in qsrcm else qsrcm.get(str(q), 0)) or 0) & fbits and q not in recorded)
+        # fixes.json "qgone": quests checked by hand as gone from WoW Forever (e.g. a classic follow-up Forever replaced)
+        hand = {str(q) for q in ((db.get("_fixes") or {}).get("qgone") or [])}
+        if hand:
+            have = {str(q): q for q in (db.get("quest") or {})}
+            gone = sorted(set(gone) | {have[q] for q in hand if q in have}, key=lambda q: int(q))
         for q in gone:
             for t in ("quest", "qg", "qe", "qtext", "qrw", "qwk", "qx", "qsp", "qsrc", "qrep", "qnoclient"):
                 (db.get(t) or {}).pop(q, None)
@@ -2007,6 +2012,29 @@ def more_tables(db, agg, recs=()):
           % (len(ptrn), len(fvend), len(mside), len(ftime), len(bpitem), len(replaced), made, len(osk), costs, len(avend)))
 
 
+def drop_breadcrumb_prereqs(db):
+    """A breadcrumb (qx[6] = the quest it leads to, or listed in that quest's qx[20]) only points the way: the target is
+    takeable without it. QuestieDB lists some as the target's preQuestSingle (qx[3]) too - e.g. Wolves Across the Border
+    33 had Eagan Peltskinner 5261 - so planners thought the target needed it (Questicus audit, R-1)."""
+    qx = db.get("qx") or {}
+    look = {str(k): v for k, v in qx.items()}
+    n = 0
+    for q, x in qx.items():
+        if not (isinstance(x, list) and len(x) > 2 and isinstance(x[2], list) and x[2]):
+            continue
+        own = set(x[19]) if len(x) > 19 and isinstance(x[19], list) else set()
+        keep = []
+        for p in x[2]:
+            px = look.get(str(abs(p))) if isinstance(p, int) else None
+            if p in own or (isinstance(px, list) and len(px) > 5 and px[5] == int(q)):
+                continue
+            keep.append(p)
+        if len(keep) != len(x[2]):
+            x[2] = keep or None
+            n += 1
+    return n
+
+
 def drop_test_npcs(db, recorded, force=()):
     """remove test creatures and every reference to them (recorded creatures stay; fixes.json dropnpc always goes)"""
     gone = {k for k, v in (db.get("npc") or {}).items()
@@ -2077,6 +2105,23 @@ def apply_fixes(db, path, recorded_sp=None):
             row.append(None)
         row[2] = list(pre)
         n += 1
+    for q, mask in (fx.get("classes") or {}).items():  # class quests: class mask (1 warrior 2 paladin 4 hunter 8 rogue
+        row = db.setdefault("qx", {}).setdefault(int(q), [])   # 16 priest 64 shaman 128 mage 256 warlock 1024 druid)
+        while len(row) < 2:
+            row.append(None)
+        row[1] = int(mask)
+        n += 1
+    for t in ("qg", "qe"):                             # qgDrop / qeDrop: givers / enders that are wrong (Forever moved it)
+        tbl = db.get(t) or {}
+        for q, keys in (fx.get(t + "Drop") or {}).items():
+            for key in (int(q), str(q)):
+                if isinstance(tbl.get(key), list):
+                    tbl[key] = [k for k in tbl[key] if k not in keys]
+                    n += 1
+    ind = db.setdefault("ind", {})
+    for key, areas in (fx.get("ind") or {}).items():  # creatures / objects inside a dungeon: {key: [dungeon area id]}
+        ind[key] = [int(a) for a in areas]
+        n += 1
     for q, mask in (fx.get("races") or {}).items():  # who can take the quest (race mask, 0 = everyone)
         row = db.setdefault("qx", {}).setdefault(int(q), [])
         while len(row) < 1:
@@ -2130,6 +2175,7 @@ def main():
     nd, ndr, ndl, nds = disenchanting(db, agg.get("x"))
     print("disenchanting: %d items (%d by the client's rules), %d loot tables, %d recorded in game" % (nd, ndr, ndl, nds))
     chained = chain_prereqs(db)
+    print("breadcrumbs taken out of their target's prerequisites:", drop_breadcrumb_prereqs(db))
     recorded_npcs = {int(k.split(":")[1]) for k in list(agg["loot"]) + list(agg["sp"]) if str(k).startswith("c:") and str(k).split(":")[1].isdigit()}
     recorded_npcs |= {k for k in agg.get("npc", {}) if isinstance(k, int)}
     recorded_npcs |= {k for t in ("trn", "vendx") for k in (db.get(t) or {}) if isinstance(k, int)}

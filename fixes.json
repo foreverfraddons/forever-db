@@ -1,5 +1,5 @@
 {
- "_about": "Hand-checked corrections, applied last (they win over every source and recording). spm: replaces an npc/object's map spots (uiMap -> [x, y, ...] in 0-1000). qg / qe: extra quest givers / enders. note: a short tip shown by questing addons. pre: prerequisite quests (any one of them) when the data has none. races: who can take a quest (race mask, 0 = everyone).",
+ "_about": "Hand-checked corrections, applied last (they win over every source and recording). spm: replaces an npc/object's map spots (uiMap -> [x, y, ...] in 0-1000). qg / qe: extra quest givers / enders. note: a short tip shown by questing addons. pre: prerequisite quests (any one of them) when the data has none. races: who can take a quest (race mask, 0 = everyone). classes: class mask of a class quest. qgDrop / qeDrop: givers / enders to remove. qgone: quests gone from WoW Forever (removed like the confirmed-deleted ones, listed in qgone). ind: creatures / objects inside a dungeon {key: [area id]}.",
  "spm": {
   "c257001": {
    "2548": [
@@ -11,6 +11,30 @@
    "1413": [
     634,
     588
+   ]
+  },
+  "c228956": {
+   "1446": [
+    592,
+    996
+   ]
+  },
+  "o702301": {
+   "2548": [
+    266,
+    456
+   ]
+  },
+  "o665289": {
+   "1432": [
+    457,
+    432,
+    481,
+    397,
+    494,
+    539,
+    506,
+    533
    ]
   }
  },
@@ -52,7 +76,9 @@
  ],
  "_about_nyi": "Grimoires that were never in the game (Blood Boil, Curse of Mannoroth, Pestilence, Create (Lesser) Bloodstone) - user's report 2026-12-06",
  "dropnpc": [
-  17078
+  17078,
+  233335,
+  233428
  ],
  "_about_dropnpc": "17078 Jimmy McWeaksauce <Cool Guy>: a developer joke NPC listed as a Soul Shard vendor - user's report 2026-12-06",
  "_about_comb": "Weekly checkup of other players' data (tools/comb.py, comb.yml). combtrust: senders whose 'held' entries pass without a second player (account hash of dbc-<hash>-e<n> / rec-<hash> files; relays are relay-<hash>) - the user's own accounts. combblock: senders that are always left out.",
@@ -63,5 +89,84 @@
  ],
  "combblock": [],
  "_about_spm_c263569": "Location from a public guide (conquestcapped.com, Darkspear Islands reputation guide: Northwatch Hold, The Barrens 63.4, 58.8), not yet seen in game - Questicus' recording replaces it.",
- "_about_combtrust_u93a104862cce": "The user's own PC in the ForeverDB Sync app (sender u93a104862cce...): its EverArrow nav carries exactly the 192 walls the user drew (recorded/ QuesticusCollect walls), checked 2026-12-07."
+ "_about_combtrust_u93a104862cce": "The user's own PC in the ForeverDB Sync app (sender u93a104862cce...): its EverArrow nav carries exactly the 192 walls the user drew (recorded/ QuesticusCollect walls), checked 2026-12-07.",
+ "_about_dropnpc_rune_broker": "233428 / 233335 Rune Broker: Season of Discovery engraving-rune vendors (QuestieDB only, 229-231 'Rune of ...' items); the user confirmed in game that the Rune vendor doesn't exist in WoW Forever (EyeKneed chat, 2026-12-10).",
+ "qeDrop": {
+  "3505": [
+   "o151286"
+  ]
+ },
+ "qgone": [
+  3506
+ ],
+ "_about_betrayed": "Betrayed 3505 (Horde, Azshara): WoW Forever moved the chain - it ends at Sin'dorei Tome of Summoning c247449 (-> Seals of the Sin'dorei 91497), not the Kaldorei Tome o151286; classic follow-up Betrayed 3506 is gone. The user's own recordings agree (3505 e = c:247449, 91497 g = c:247449). Questicus V2 R-1 #2 / bug job T-0007.",
+ "classes": {
+  "91858": 2,
+  "91859": 2,
+  "91860": 2,
+  "91861": 2,
+  "91862": 2,
+  "96204": 2,
+  "95034": 2,
+  "95036": 2,
+  "95111": 2,
+  "95125": 2,
+  "95126": 2,
+  "95140": 2,
+  "78088": 2,
+  "78089": 2,
+  "78090": 2,
+  "78091": 2,
+  "78092": 2,
+  "78093": 2,
+  "78261": 8,
+  "78307": 8,
+  "78676": 8,
+  "78699": 8,
+  "80526": 8,
+  "80411": 8,
+  "80453": 8,
+  "80454": 8,
+  "80455": 8,
+  "79358": 64,
+  "79360": 64,
+  "79361": 64,
+  "79364": 64,
+  "79366": 64,
+  "79442": 64,
+  "94789": 64,
+  "96016": 64,
+  "96135": 64,
+  "96264": 64,
+  "94411": 1088
+ },
+ "_about_classes": "Class quests with no class mask in the sources (they were offered to every class). From the Questicus V2 chat's Secrets research (Questicus repo audit/secrets research.md, guides), R-2 #1: Wolfsbane chain 91858-91862 / 96204 / 95034 > 95036 > 95111 > 95125 > 95126 > 95140 (Horde paladin; the chain's own next links), Cloak of the Divine Storm 78088-78093 (Alliance paladin), rogue 78261 / 78307 / 78676 / 78699 / 80526 / 80411 / 80453-80455, shaman 79358 / 79360 / 79361 / 79364 / 79366 / 79442 / 94789 / 96016 / 96135 / 96264, Meddlesome Mages 94411 (druid / shaman). Masks: 2 paladin, 8 rogue, 64 shaman, 1024 druid.",
+ "_about_spm_r2": "Questicus V2 R-2 #4 (guides): Sebastian Jurgens c228956 had Tanaris' 59.2, 99.6 filed under the Kalimdor continent map 1414 -> Tanaris 1446; 'A Small Pack' o702301 (Stone Key) is in the Riverglades (uiMap 2548) 26.6, 45.6 now, not Burning Steppes; Discarded Fishing Toolbox o665289 rotates between 4 spots in Loch Modan (45.7,43.2 / 48.1,39.7 / 49.4,53.9 / 50.6,53.3).",
+ "ind": {
+  "c222530": [
+   1584
+  ],
+  "c12876": [
+   719
+  ],
+  "o659376": [
+   209
+  ],
+  "o424266": [
+   796
+  ],
+  "o424373": [
+   796
+  ],
+  "c250631": [
+   16611
+  ],
+  "c256035": [
+   16611
+  ],
+  "c247032": [
+   16558
+  ]
+ },
+ "_about_ind": "Creatures / objects inside a dungeon (no spawn in any source), from the Questicus V2 chat's Secrets research (R-2 #2): Rugged Traveler -> Blackrock Depths 1584, Baron Aquanis -> Blackfathom Deeps 719, Black Tome -> Shadowfang Keep 209, Scarlet Monastery grave o424266 / banner o424373 -> 796, The Abandoned / Viktor the Vile -> Ruins of Lordaeron 16611, Lyn the Ignored -> City of Dalaran 16558."
 }
