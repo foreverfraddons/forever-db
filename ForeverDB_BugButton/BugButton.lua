@@ -2,10 +2,11 @@
 -- Click it to report a bug in one of Fatedfr's addons (opens ForeverDB_Collector's /bug window).
 -- Asked once at the first login (opt in); off again any time: untick "ForeverDB - Bug Button" in the AddOns list,
 -- or /bug button. Drag to move; right-click: hide until the next login.
+-- A red number on the bug = updates on your reports (answers, status changes) (ForeverDB_Collector tells it: SetCount).
 local ADDON = ...
 local MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\"
 local ACCENT = "|cff4fd1c5"
-local BB = { version = 1 }
+local BB = { version = 2, count = 0 }
 _G.ForeverDBBugButton = BB
 
 local function say(msg) if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage(ACCENT .. "ForeverDB|r: " .. msg) end end
@@ -49,6 +50,19 @@ local function build()
   b.icon = b:CreateTexture(nil, "ARTWORK")
   b.icon:SetTexture(MEDIA .. "bug")
   b.icon:SetAllPoints()
+  -- the number of new answers (1, 2, 3 ...): a red dot at the top right
+  b.badge = CreateFrame("Frame", nil, b)
+  b.badge:SetSize(18, 18)
+  b.badge:SetPoint("TOPRIGHT", 6, 5)
+  b.badge:SetFrameLevel(b:GetFrameLevel() + 5)
+  b.badge.bg = b.badge:CreateTexture(nil, "ARTWORK")
+  b.badge.bg:SetTexture("Interface\\Buttons\\WHITE8x8")
+  b.badge.bg:SetVertexColor(0.86, 0.18, 0.18, 1)
+  b.badge.bg:SetAllPoints()
+  if b.badge.bg.SetMask then pcall(b.badge.bg.SetMask, b.badge.bg, "Interface\\CharacterFrame\\TempPortraitAlphaMask") end   -- round
+  b.badge.text = b.badge:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  b.badge.text:SetPoint("CENTER", 0, 0)
+  b.badge:Hide()
   b:SetScript("OnDragStart", function(self) self.moving = true; self:StartMoving() end)
   b:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); self.moving = nil; savePos() end)
   b:SetScript("OnEnter", function(self)
@@ -56,6 +70,9 @@ local function build()
     if GameTooltip then
       GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
       GameTooltip:AddLine("Report a bug", 0.45, 0.75, 1)
+      if (BB.count or 0) > 0 then
+        GameTooltip:AddLine(BB.count .. " update" .. (BB.count == 1 and "" or "s") .. " on your bug reports - click, then My reports.", 1, 0.82, 0, true)
+      end
       GameTooltip:AddLine("Found something broken in Command Center, Questicus, EyeKneed, EverArrow, ForeverDB or another of Fatedfr's addons? Click to tell the developer.", 1, 1, 1, true)
       GameTooltip:AddLine(" ")
       GameTooltip:AddDoubleLine("Click", "report a bug", 0.6, 0.6, 0.6, 1, 1, 1)
@@ -86,7 +103,17 @@ local function build()
   return b
 end
 
-function BB:Show() if build() then btn:Show() end end
+-- the number on the bug (0 = none)
+function BB:SetCount(n)
+  n = math.max(0, math.floor(tonumber(n) or 0))
+  BB.count = n
+  if not btn then return end
+  if n > 0 then
+    btn.badge.text:SetText(n > 9 and "9+" or tostring(n))
+    btn.badge:Show()
+  else btn.badge:Hide() end
+end
+function BB:Show() if build() then btn:Show(); BB:SetCount(BB.count) end end
 function BB:Hide() if btn then btn:Hide() end end
 function BB:IsShown() return btn and btn:IsShown() or false end
 function BB:SetOn(on)
@@ -178,6 +205,9 @@ BB.frame = ev
 ev:RegisterEvent("PLAYER_LOGIN")
 ev:SetScript("OnEvent", function()
   local d = DB()
+  -- the number of new answers, from the report window (it also tells us when it changes)
+  local r = report()
+  if r and r.Unread then local ok, n = pcall(r.Unread, r); if ok then BB.count = tonumber(n) or 0 end end
   if d.on then BB:Show()
   elseif not d.asked and C_Timer and C_Timer.After then C_Timer.After(25, askWhenQuiet) end
 end)

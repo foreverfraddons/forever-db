@@ -13,8 +13,13 @@
 -- errors caught this session (and the last one). Your character name only when you tick the box.
 --
 -- Other addons can open it pre-filled: ForeverDBBugReport:Open("Questicus").
+--
+-- My reports (2026-12-12): /bug opens on "My reports" / "Report a bug". ForeverDB Sync writes BugNews.lua
+-- (DBCollectorBugNews = { [ticket] = { s = status, u = unread answers, t = title, th = thanked, m = last messages } });
+-- answering the developer (text + screenshots), Thanks on a fixed report and "read it" wait in ForeverDBBugs.out until
+-- the app sends them (it lists what it sent in DBCollectorBugsOutDone). The blue bug shows the number of new answers.
 local ADDON = ...
-local VERSION = 1
+local VERSION = 2
 
 local old = rawget(_G, "ForeverDBBugReport")
 if type(old) == "table" and (old.version or 0) >= VERSION then return end
@@ -26,6 +31,7 @@ local MAX_WAITING, MAX_SHOTS, SHOT_RECENT = 10, 3, 15 * 60
 local MAX_TEXT, MAX_TITLE = 3000, 120
 local ACCENT = "|cff4fd1c5"
 local floor, min, max = math.floor, math.min, math.max
+local unpack = unpack or table.unpack
 local function now() return time and time() or 0 end
 local function say(msg) if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage(ACCENT .. "ForeverDB|r: " .. msg) end end
 local function trim(s) return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
@@ -38,6 +44,8 @@ local function SV()
   if type(d.reports) ~= "table" then d.reports = {} end
   if type(d.done) ~= "table" then d.done = {} end
   if type(d.lastErrors) ~= "table" then d.lastErrors = {} end
+  if type(d.out) ~= "table" then d.out = {} end             -- answers / thanks / read, waiting for ForeverDB Sync
+  if type(d.seen) ~= "table" then d.seen = {} end           -- [ticket] = when you last read it here
   return d
 end
 
@@ -257,12 +265,103 @@ local function applyReceipts()
 end
 B.ApplyReceipts = applyReceipts
 
+---------------------------------------------------------------------------
+-- My reports: the news ForeverDB Sync wrote (BugNews.lua) and what waits to go back
+---------------------------------------------------------------------------
+local MAX_OUT = 30
+local STATUS = { new = "New", looking = "Looking into it", fixing = "Being fixed", fixed = "Fixed", wontfix = "Won't fix",
+  duplicate = "Duplicate", ["need-info"] = "Need more info" }
+local function news() local n = rawget(_G, "DBCollectorBugNews"); return type(n) == "table" and n or {} end
+local function newsAt()
+  local at = tonumber(rawget(_G, "DBCollectorBugNewsAt")) or 0
+  if at > 0 then SV().newApp = true end            -- a 1.0.26+ app has written news here (see oldApp)
+  return at
+end
+-- the newest message the app passed on for a report (the developer's, or any)
+local function newest(n, devOnly)
+  local t = 0
+  if type(n) == "table" and type(n.m) == "table" then
+    for _, m in ipairs(n.m) do
+      if type(m) == "table" and (not devOnly or m.w == "d") then t = max(t, tonumber(m.at) or 0) end
+    end
+  end
+  return t
+end
+-- updates you haven't read: the app's count, unless you read the report here after its newest message from the
+-- developer (not after the file was written: the app may write it again before the server hears you read it)
+local function unreadOf(ticket, n)
+  n = n or news()[ticket]
+  if type(n) ~= "table" then return 0 end
+  local u = tonumber(n.u) or 0
+  if u <= 0 then return 0 end
+  local seen = tonumber(SV().seen[ticket])
+  if seen and seen >= newest(n, true) then return 0 end
+  return u
+end
+B.UnreadOf = unreadOf
+function B:Unread()
+  local total = 0
+  for t, n in pairs(news()) do if type(t) == "number" then total = total + unreadOf(t, n) end end
+  return total
+end
+local function queued(kind, ticket)
+  for _, o in ipairs(SV().out) do if o.k == kind and o.t == ticket then return o end end
+end
+-- the blue bug's number
+local function notifyCount()
+  local bb = rawget(_G, "ForeverDBBugButton")
+  if type(bb) == "table" and bb.SetCount then pcall(bb.SetCount, bb, B:Unread()) end
+end
+B.NotifyCount = notifyCount
+-- the app sent these: drop them (and anything older than 30 days)
+local function applyOutDone()
+  local d, done = SV(), rawget(_G, "DBCollectorBugsOutDone")
+  done = type(done) == "table" and done or {}
+  for i = #d.out, 1, -1 do
+    local o = d.out[i]
+    if type(o) ~= "table" or done[o.id] or (tonumber(o.at) or 0) < now() - 30 * 86400 then table.remove(d.out, i) end
+  end
+  -- reports that are gone from the news don't need a "read" time
+  local n = news()
+  if next(n) then for t in pairs(d.seen) do if not n[t] then d.seen[t] = nil end end end
+end
+B.ApplyOutDone = applyOutDone
+
 local function isSink()
   local c = rawget(_G, "DBCollector")
   if type(c) == "table" and c.IsSink then local ok, v = pcall(c.IsSink, c); if ok then return v end end
   local s = tonumber(rawget(_G, "DBCollectorSync"))
   return s ~= nil and now() - s < 30 * 86400
 end
+-- ForeverDB Sync runs here but is older than 1.0.26: it doesn't send answers / thanks yet (it writes no BugNews.lua)
+-- (once a new app has written news here, an addon update resetting BugNews.lua doesn't make it look old)
+local function oldApp()
+  if newsAt() > 0 then SV().newApp = true return false end
+  return isSink() and not SV().newApp
+end
+B.OldApp = oldApp
+local OLD_APP = "Your ForeverDB Sync is older than 1.0.26 and can't send answers yet - update it (Settings > Check for updates in the app), then /reload."
+
+-- queue an answer / thanks / read for ForeverDB Sync
+local function queue(kind, ticket, text, shots)
+  local d = SV()
+  ticket = tonumber(ticket)
+  if not ticket then return nil, "That report has no ticket number yet." end
+  if kind == "seen" then
+    local o = queued("seen", ticket)
+    if o then o.at = now() return o end
+  elseif kind == "thanks" and queued("thanks", ticket) then return queued("thanks", ticket) end
+  if #d.out >= MAX_OUT then return nil, "A lot is waiting to be sent already - /reload with ForeverDB Sync running first." end
+  local o = { id = rid(), k = kind, t = ticket, at = now() }
+  if kind == "reply" then
+    o.x = text or ""
+    o.shots = {}
+    for i, sh in ipairs(shots or {}) do if i <= MAX_SHOTS then o.shots[i] = { t = sh.t, name = sh.name } end end
+  end
+  d.out[#d.out + 1] = o
+  return o
+end
+B.Queue = queue
 
 local function saveReport(r)
   local d = SV()
@@ -366,8 +465,15 @@ local function showPicker()
   if p.Raise then p:Raise() end
 end
 
+local mode = "form"             -- the page showing: home | form | done | mine | view
+local view = { shots = {} }     -- the report being read: { ticket, shots = the answer's screenshots }
+local function curShots()
+  if mode == "view" then return view.shots end
+  form.shots = form.shots or {}
+  return form.shots
+end
 local function shotsText()
-  local n = #(form.shots or {})
+  local n = #curShots()
   return ("Screenshots: %d of %d"):format(n, MAX_SHOTS)
 end
 local function recentShot()
@@ -375,7 +481,7 @@ local function recentShot()
   for _, s in ipairs(recentShots) do
     if not s.ours and now() - s.t <= SHOT_RECENT then
       local used = false
-      for _, x in ipairs(form.shots or {}) do if x.name == s.name then used = true end end
+      for _, x in ipairs(curShots()) do if x.name == s.name then used = true end end
       if not used and (not newest or s.t > newest.t) then newest = s end
     end
   end
@@ -384,15 +490,18 @@ end
 
 refresh = function()
   if not win then return end
-  local n = #(form.shots or {})
-  win.shotLabel:SetText(shotsText())
-  if n >= MAX_SHOTS then win.snapBtn:Disable() else win.snapBtn:Enable() end
+  local n = #curShots()
+  -- the screenshot buttons of the page showing (the form's, or the answer's on a report)
+  local lbl, snap, last = win.shotLabel, win.snapBtn, win.lastBtn
+  if mode == "view" then lbl, snap, last = win.vShotLabel, win.vSnapBtn, win.vLastBtn end
+  lbl:SetText(shotsText())
+  if n >= MAX_SHOTS then snap:Disable() else snap:Enable() end
   local r = recentShot()
   if r and n < MAX_SHOTS then
     local mins = floor((now() - r.t) / 60)
-    win.lastBtn:SetText(mins < 1 and "Add the one I just took" or ("Add the one from " .. mins .. " min ago"))
-    win.lastBtn:Show()
-  else win.lastBtn:Hide() end
+    last:SetText(mins < 1 and "Add the one I just took" or ("Add the one from " .. mins .. " min ago"))
+    last:Show()
+  else last:Hide() end
   for _, b in ipairs(win.sevBtns) do
     if b.sev == form.sev then b:LockHighlight() else b:UnlockHighlight() end
   end
@@ -411,6 +520,109 @@ end
 
 local function resetForm(folder, title)
   form = { addon = folder, addonTitle = title, sev = 2, shots = {} }
+end
+
+local PAGE_TITLE = { home = "Bug reports", form = "Report a bug", done = "Report a bug", mine = "My reports", view = "My reports" }
+local function showPage(name)
+  mode = name
+  for _, k in ipairs({ "home", "page", "done", "mine", "view" }) do
+    local pg = win[k]
+    if pg then if (k == "page" and name == "form") or k == name then pg:Show() else pg:Hide() end end
+  end
+  win.title:SetText(ACCENT .. (PAGE_TITLE[name] or "Bug reports") .. "|r")
+  if name == "form" or name == "home" then win.sub:Show() else win.sub:Hide() end
+  if name == "home" then win.back:Hide() else win.back:Show() end
+  if picker then picker:Hide() end
+end
+
+local function ago(t)
+  if (tonumber(t) or 0) <= 0 then return "" end              -- no time known
+  local d = now() - (tonumber(t) or 0)
+  if d < 90 then return "just now" elseif d < 3600 then return floor(d / 60) .. " min ago"
+  elseif d < 86400 then return floor(d / 3600) .. " h ago" else return floor(d / 86400) .. " d ago" end
+end
+local function safe(t) return (tostring(t or ""):gsub("|", "||")) end        -- text from others: no colour / texture codes
+
+-- every report of yours: waiting ones, then the ones the app has news of, then arrived ones without news yet
+local function myReports()
+  local d, n, out, have = SV(), news(), {}, {}
+  for _, r in ipairs(d.reports) do out[#out + 1] = { wait = true, title = r.title } end
+  local list = {}
+  for t, x in pairs(n) do
+    if type(t) == "number" and type(x) == "table" then list[#list + 1] = { ticket = t, title = x.t, s = x.s, u = unreadOf(t, x), th = x.th }; have[t] = true end
+  end
+  for _, r in ipairs(d.done) do
+    local t = tonumber(r.ticket)
+    if t and not have[t] then list[#list + 1] = { ticket = t, title = r.title, s = "arrived" }; have[t] = true end
+  end
+  table.sort(list, function(a, b) return a.ticket > b.ticket end)
+  for _, x in ipairs(list) do out[#out + 1] = x end
+  return out
+end
+B.MyReports = myReports
+
+local MINE_ROWS = 12
+local function drawMine()
+  local list = myReports()
+  for i = 1, MINE_ROWS do
+    local row, r = win.rows[i], list[i]
+    if r then
+      row.left:SetText(r.wait and ("|cff808080-|r  " .. safe(r.title)) or ("|cffaaaaaa#" .. r.ticket .. "|r  " .. safe(r.title)))
+      local st = r.wait and "|cffffd100Waiting to be sent|r" or r.s == "arrived" and "|cff808080Arrived|r"
+        or ((r.s == "need-info" and "|cffffd100" or r.s == "fixed" and "|cff6fe3a5" or "|cffffffff") .. (STATUS[r.s] or safe(r.s)) .. "|r")
+      if r.u and r.u > 0 then st = st .. "  |cffff6060(" .. r.u .. " new)|r" end
+      row.right:SetText(st)
+      row.ticket = (not r.wait) and r.ticket or nil
+      row:Show()
+    else row:Hide() end
+  end
+  win.mineEmpty:SetText(#list == 0 and "No reports yet. Found a bug? Go back and press \"Report a bug\"."
+    or #list > MINE_ROWS and ("... and " .. (#list - MINE_ROWS) .. " older ones (ForeverDB Sync's Bug reports page has them all).")
+    or "Answers from the developer arrive with ForeverDB Sync, after a /reload.")
+end
+
+-- one report: its conversation (the last messages the app passed on) and your answer
+local function convoText(t)
+  local n, lines = news()[t], {}
+  local msgs = type(n) == "table" and type(n.m) == "table" and n.m or {}
+  if #msgs >= 6 then lines[#lines + 1] = "|cff808080Older messages: the Bug reports page in ForeverDB Sync.|r" end
+  for _, m in ipairs(msgs) do
+    if type(m) == "table" then
+      local when = "|cff808080" .. ago(m.at) .. "|r"
+      if m.k == "status" then lines[#lines + 1] = "|cff9d9d9dStatus: " .. (STATUS[m.x] or safe(m.x)) .. "|r  " .. when
+      elseif m.k == "thanks" then lines[#lines + 1] = "|cff6fe3a5You said thanks|r  " .. when
+      else
+        local who = m.w == "d" and (ACCENT .. "Developer|r") or "|cffffd100You|r"
+        local files = (tonumber(m.f) or 0) > 0 and ("  |cff808080(+" .. m.f .. " file" .. (m.f == 1 and "" or "s") .. ")|r") or ""
+        lines[#lines + 1] = who .. "  " .. when .. "\n" .. safe(m.x) .. files
+      end
+    end
+  end
+  for _, o in ipairs(SV().out) do
+    if o.t == t and o.k == "reply" then
+      lines[#lines + 1] = "|cffffd100You|r  |cff808080(on its way to the developer)|r\n" .. safe(o.x) .. (#(o.shots or {}) > 0 and ("  |cff808080(+" .. #o.shots .. " screenshot" .. (#o.shots == 1 and "" or "s") .. ")|r") or "")
+    elseif o.t == t and o.k == "thanks" then lines[#lines + 1] = "|cff6fe3a5You said thanks|r  |cff808080(on its way to the developer)|r" end
+  end
+  if #lines == 0 then lines[1] = "|cff808080No messages yet. The developer's answers show here once ForeverDB Sync brings them (after a /reload).|r" end
+  return table.concat(lines, "\n\n")
+end
+local function drawView()
+  newsAt()                                         -- (notes a new app, see oldApp)
+  local t = view.ticket
+  local n = news()[t]
+  local st = type(n) == "table" and n.s or "arrived"
+  local title = type(n) == "table" and n.t or ""
+  if title == "" then for _, r in ipairs(SV().done) do if tonumber(r.ticket) == t then title = r.title or "" end end end
+  win.title:SetText(ACCENT .. "Report #" .. t .. "|r  " .. safe(title))
+  local need = st == "need-info" and not queued("reply", t)
+  win.vStatus:SetText("Status: |cffffffff" .. (STATUS[st] or (st == "arrived" and "Arrived" or safe(st))) .. "|r"
+    .. (need and "   |cffffd100The developer needs more info - answer below.|r" or ""))
+  win.vConvo:SetText(convoText(t))
+  win.vChild:SetHeight(max(10, (win.vConvo:GetStringHeight() or 10) + 8))
+  local thanked = (type(n) == "table" and n.th) or queued("thanks", t)
+  if st == "fixed" and not thanked then win.vThanks:Show() else win.vThanks:Hide() end
+  if C_Timer and C_Timer.After then C_Timer.After(0, function() if win.vScroll.GetVerticalScrollRange then win.vScroll:SetVerticalScroll(win.vScroll:GetVerticalScrollRange()) end end) end
+  refresh()
 end
 
 local function build()
@@ -433,10 +645,15 @@ local function build()
 
   f.title = label(f, ACCENT .. "Report a bug|r", "GameFontNormalLarge")
   f.title:SetPoint("TOPLEFT", 18, -16)
+  f.title:SetWidth(400)                              -- a long report title stops before the Back button
+  f.title:SetWordWrap(false)
   f.sub = label(f, "Goes straight to the developer. Thank you for taking the time!", "GameFontHighlightSmall")
   f.sub:SetPoint("TOPLEFT", f.title, "BOTTOMLEFT", 0, -4)
   f.close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
   f.close:SetPoint("TOPRIGHT", -4, -4)
+  f.back = button(f, "< Back", 80)
+  f.back:SetPoint("TOPRIGHT", -36, -10)
+  f.back:SetScript("OnClick", function() if mode == "view" then B:Mine() else B:Home() end end)
 
   -- page 1: the form
   local page = CreateFrame("Frame", nil, f)
@@ -565,21 +782,244 @@ local function build()
   f.later:SetScript("OnClick", function() f:Hide() end)
   f.another = button(done, "Report another", 150)
   f.another:SetPoint("BOTTOM", f, "BOTTOM", 0, 48)
-  f.another:SetScript("OnClick", function() B:Open() end)
+  f.another:SetScript("OnClick", function() B:Report() end)
+
+  -- the start page: My reports / Report a bug
+  local home = CreateFrame("Frame", nil, f)
+  home:SetAllPoints()
+  home:Hide()
+  f.home = home
+  local q = label(home, "What would you like to do?", "GameFontHighlight")
+  q:SetPoint("TOP", 0, -84)
+  f.mineBtn = button(home, "My reports", 230)
+  f.mineBtn:SetHeight(48)
+  f.mineBtn:SetPoint("TOPRIGHT", home, "TOP", -8, -120)
+  f.mineBtn:SetScript("OnClick", function() B:Mine() end)
+  f.newBtn = button(home, "Report a bug", 230)
+  f.newBtn:SetHeight(48)
+  f.newBtn:SetPoint("TOPLEFT", home, "TOP", 8, -120)
+  f.newBtn:SetScript("OnClick", function() B:Report() end)
+  f.homeNote = label(home, "", "GameFontHighlightSmall")
+  f.homeNote:SetPoint("TOP", 0, -190)
+  f.homeNote:SetWidth(480)
+  f.homeNote:SetJustifyH("CENTER")
+  local hint2 = label(home, "Your reports, their status and the developer's answers come through ForeverDB Sync (the free Windows app) after a /reload. "
+    .. "You can answer the developer and say thanks here or in the app.", "GameFontDisableSmall")
+  hint2:SetPoint("BOTTOM", 0, 60)
+  hint2:SetWidth(480)
+  hint2:SetJustifyH("CENTER")
+
+  -- My reports
+  local mine = CreateFrame("Frame", nil, f)
+  mine:SetAllPoints()
+  mine:Hide()
+  f.mine = mine
+  f.rows = {}
+  for i = 1, MINE_ROWS do
+    local row = CreateFrame("Button", nil, mine)
+    row:SetSize(504, 26)
+    row:SetPoint("TOPLEFT", 18, -60 - (i - 1) * 28)
+    row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+    row.left = label(row, "", "GameFontHighlight")
+    row.left:SetPoint("LEFT", 6, 0)
+    row.left:SetWidth(300)
+    row.left:SetWordWrap(false)
+    row.right = label(row, "", "GameFontHighlightSmall")
+    row.right:SetPoint("RIGHT", -6, 0)
+    row.right:SetJustifyH("RIGHT")
+    row:SetScript("OnClick", function(self) if self.ticket then B:View(self.ticket) end end)
+    f.rows[i] = row
+  end
+  f.mineEmpty = label(mine, "", "GameFontDisableSmall")
+  f.mineEmpty:SetPoint("BOTTOMLEFT", 18, 52)
+  f.mineEmpty:SetWidth(500)
+  f.mineNew = button(mine, "Report a bug", 150)
+  f.mineNew:SetPoint("BOTTOM", f, "BOTTOM", 0, 16)
+  f.mineNew:SetScript("OnClick", function() B:Report() end)
+
+  -- one report: the conversation and your answer
+  local vw = CreateFrame("Frame", nil, f)
+  vw:SetAllPoints()
+  vw:Hide()
+  f.view = vw
+  f.vStatus = label(vw, "", "GameFontHighlightSmall")
+  f.vStatus:SetPoint("TOPLEFT", 18, -44)
+  f.vStatus:SetWidth(420)
+  local cs = CreateFrame("ScrollFrame", "ForeverDBBugConvo", vw, "UIPanelScrollFrameTemplate")
+  cs:SetPoint("TOPLEFT", 18, -66)
+  cs:SetSize(480, 176)
+  local cbg = CreateFrame("Frame", nil, vw, BackdropTemplateMixin and "BackdropTemplate" or nil)
+  cbg:SetPoint("TOPLEFT", cs, -4, 4)
+  cbg:SetPoint("BOTTOMRIGHT", cs, 24, -4)
+  if cbg.SetBackdrop then
+    cbg:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 10,
+      insets = { left = 2, right = 2, top = 2, bottom = 2 } })
+    cbg:SetBackdropColor(0, 0, 0, 0.35)
+    cbg:SetBackdropBorderColor(0.3, 0.3, 0.3, 0.8)
+  end
+  cbg:SetFrameLevel(max(0, cs:GetFrameLevel() - 1))
+  local child = CreateFrame("Frame", nil, cs)
+  child:SetSize(468, 10)
+  cs:SetScrollChild(child)
+  f.vConvo = label(child, "", "GameFontHighlightSmall")
+  f.vConvo:SetPoint("TOPLEFT", 4, -4)
+  f.vConvo:SetWidth(460)
+  f.vConvo:SetSpacing(2)
+  f.vScroll, f.vChild = cs, child
+  local al = label(vw, "Your answer to the developer")
+  al:SetPoint("TOPLEFT", 18, -256)
+  local asf = CreateFrame("ScrollFrame", "ForeverDBBugAnswerScroll", vw, "UIPanelScrollFrameTemplate")
+  asf:SetPoint("TOPLEFT", al, "BOTTOMLEFT", 0, -6)
+  asf:SetSize(480, 66)
+  local abg = CreateFrame("Frame", nil, vw, BackdropTemplateMixin and "BackdropTemplate" or nil)
+  abg:SetPoint("TOPLEFT", asf, -4, 4)
+  abg:SetPoint("BOTTOMRIGHT", asf, 24, -4)
+  if abg.SetBackdrop then
+    abg:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 10,
+      insets = { left = 2, right = 2, top = 2, bottom = 2 } })
+    abg:SetBackdropColor(0, 0, 0, 0.5)
+    abg:SetBackdropBorderColor(0.4, 0.4, 0.4, 0.8)
+  end
+  abg:SetFrameLevel(max(0, asf:GetFrameLevel() - 1))
+  local ab = CreateFrame("EditBox", nil, asf)
+  ab:SetMultiLine(true)
+  ab:SetFontObject(ChatFontNormal or GameFontHighlight)
+  ab:SetWidth(470)
+  ab:SetAutoFocus(false)
+  ab:SetMaxLetters(MAX_TEXT)
+  ab:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+  ab:SetScript("OnCursorChanged", function(self, _, y, _, h)
+    local top, height = asf:GetVerticalScroll(), asf:GetHeight()
+    y = -y
+    if y < top then asf:SetVerticalScroll(y) elseif y + h > top + height then asf:SetVerticalScroll(y + h - height) end
+  end)
+  asf:SetScrollChild(ab)
+  asf:EnableMouse(true)
+  asf:SetScript("OnMouseDown", function() ab:SetFocus() end)
+  f.answerBox = ab
+  f.vShotLabel = label(vw, shotsText())
+  f.vShotLabel:SetPoint("TOPLEFT", 18, -356)
+  f.vSnapBtn = button(vw, "Take a screenshot", 150)
+  f.vSnapBtn:SetPoint("LEFT", f.vShotLabel, "RIGHT", 12, 0)
+  f.vSnapBtn:SetScript("OnClick", function() B:Snap() end)
+  f.vLastBtn = button(vw, "Add the one I just took", 180)
+  f.vLastBtn:SetPoint("LEFT", f.vSnapBtn, "RIGHT", 6, 0)
+  f.vLastBtn:SetScript("OnClick", function()
+    local s = recentShot()
+    if s and #view.shots < MAX_SHOTS then table.insert(view.shots, { t = s.t, name = s.name }) end
+    refresh()
+  end)
+  f.vMsg = label(vw, "", "GameFontHighlightSmall")
+  f.vMsg:SetPoint("TOPLEFT", 18, -390)
+  f.vMsg:SetWidth(500)
+  f.vSend = button(vw, "Send answer", 150)
+  f.vSend:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -18, 16)
+  f.vSend:SetScript("OnClick", function() B:Answer() end)
+  f.vThanks = button(vw, "Say thanks", 150)
+  f.vThanks:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 18, 16)
+  f.vThanks:SetScript("OnClick", function() B:Thanks() end)
+  f.vReload = button(vw, "Reload now (sends it)", 180)
+  f.vReload:SetPoint("BOTTOM", f, "BOTTOM", 0, 16)
+  f.vReload:SetScript("OnClick", function() if ReloadUI then ReloadUI() end end)
+  f.vReload:Hide()
 
   f:Hide()
   win = f
   return f
 end
 
-function B:Open(folder, title)
+-- after a fight: windows wait (never opened in combat)
+local function later(fn, ...)
   if InCombatLockdown and InCombatLockdown() then
     say("the bug report window opens when the fight is over.")
+    local args = { ... }
     local w = CreateFrame("Frame")
     w:RegisterEvent("PLAYER_REGEN_ENABLED")
-    w:SetScript("OnEvent", function(self) self:UnregisterAllEvents(); B:Open(folder, title) end)
-    return
+    w:SetScript("OnEvent", function(self) self:UnregisterAllEvents(); fn(unpack(args)) end)
+    return true
   end
+end
+local function open()
+  local f = build()
+  if not f then return end
+  if not f:IsShown() then f:Show() end
+  toFront(f)
+  return f
+end
+
+-- /bug: the start page (My reports / Report a bug). With an addon (other addons, /bug <folder>): the form for it.
+function B:Open(folder, title)
+  if folder then return B:Report(folder, title) end
+  B:Home()
+end
+function B:Home()
+  if later(B.Home, B) then return end
+  local f = open()
+  if not f then return end
+  applyOutDone()
+  local u = B:Unread()
+  f.mineBtn:SetText(u > 0 and ("My reports  |cffff6060(" .. u .. " new)|r") or "My reports")
+  local waitingOut = 0
+  for _, o in ipairs(SV().out) do if o.k ~= "seen" then waitingOut = waitingOut + 1 end end
+  local waiting = #SV().reports
+  f.homeNote:SetText(u > 0 and "|cffffd100There's news on your reports - open My reports.|r"
+    or (waitingOut > 0 and oldApp()) and ("|cffffd100" .. OLD_APP .. "|r")
+    or waiting > 0 and (waiting .. " report" .. (waiting == 1 and "" or "s") .. " waiting to be sent.") or "")
+  showPage("home")
+end
+function B:Mine()
+  if later(B.Mine, B) then return end
+  local f = open()
+  if not f then return end
+  applyOutDone()
+  showPage("mine")
+  drawMine()
+end
+function B:View(ticket)
+  ticket = tonumber(ticket)
+  if not ticket then return end
+  if later(B.View, B, ticket) then return end
+  local f = open()
+  if not f then return end
+  if view.ticket ~= ticket then view = { ticket = ticket, shots = {} }; f.answerBox:SetText("") end
+  f.vMsg:SetText(""); f.vReload:Hide()
+  showPage("view")
+  -- read: its number goes (here at once, on the server after the next sync). The server is told the time of the
+  -- newest message shown here - an answer that came in since stays new (review-1 #5)
+  local n = news()[ticket]
+  if unreadOf(ticket, n) > 0 then
+    local shown = newest(n)
+    SV().seen[ticket] = max(now(), shown)        -- (a PC clock behind the server's still counts it read)
+    local o = queue("seen", ticket)
+    -- at stays the time it was queued (old items are dropped by it); m = the newest message shown (review-3 #2)
+    if o and shown > 0 then o.m = shown end
+  end
+  notifyCount()
+  drawView()
+end
+function B:Answer()
+  if not win or not view.ticket then return end
+  local text = trim(win.answerBox:GetText())
+  if #text < 2 and #view.shots == 0 then win.vMsg:SetText("|cffff6060Write your answer first (or add a screenshot).|r"); win.answerBox:SetFocus() return end
+  local o, err = queue("reply", view.ticket, text, view.shots)
+  if not o then win.vMsg:SetText("|cffff6060" .. err .. "|r") return end
+  win.answerBox:SetText(""); view.shots = {}
+  win.vMsg:SetText(oldApp() and ("Saved. " .. OLD_APP) or isSink() and "Saved - it goes to the developer after |cffffffff/reload|r (or logout)."
+    or "Saved - it goes to the developer with ForeverDB Sync (the free Windows app) once it runs on this PC.")
+  win.vReload:Show()
+  drawView()
+end
+function B:Thanks()
+  if not win or not view.ticket then return end
+  local o, err = queue("thanks", view.ticket)
+  if not o then win.vMsg:SetText("|cffff6060" .. err .. "|r") return end
+  win.vMsg:SetText(oldApp() and ("Thank you! " .. OLD_APP) or "Thank you! The developer gets your thanks after |cffffffff/reload|r.")
+  win.vReload:Show()
+  drawView()
+end
+-- the report form (an addon can be picked in advance)
+function B:Report(folder, title)
+  if later(B.Report, B, folder, title) then return end
   local f = build()
   if not f then return end
   local name
@@ -594,7 +1034,7 @@ function B:Open(folder, title)
   f.textBox:SetText("")
   f.nameCheck:SetChecked(false)
   f.status:SetText("")
-  f.page:Show(); f.done:Hide()
+  showPage("form")
   refresh()
   f:Show()
   toFront(f)
@@ -603,7 +1043,7 @@ end
 
 function B:Snap()
   if not win or not Screenshot then return end
-  if #form.shots >= MAX_SHOTS then return end
+  if #curShots() >= MAX_SHOTS then return end
   local cvar = (C_CVar and C_CVar.GetCVar) or GetCVar
   local setCvar = (C_CVar and C_CVar.SetCVar) or SetCVar
   pendingShot = { format = cvar and cvar("screenshotFormat") or nil, t = now() }
@@ -611,8 +1051,10 @@ function B:Snap()
   win:Hide()
   local function go() pcall(Screenshot) end
   if C_Timer and C_Timer.After then C_Timer.After(0.15, go) else go() end
-  -- should the game not answer, bring the window back anyway
-  if C_Timer and C_Timer.After then C_Timer.After(4, function() if pendingShot then B:ShotDone(false) end end) end
+  -- should the game not answer, bring the window back anyway (only for this screenshot: an older timer must not
+  -- cancel a newer one taken within 4 seconds)
+  local this = pendingShot
+  if C_Timer and C_Timer.After then C_Timer.After(4, function() if pendingShot and pendingShot == this then B:ShotDone(false) end end) end
 end
 
 function B:ShotDone(ok)
@@ -625,12 +1067,15 @@ function B:ShotDone(ok)
     local t = now()
     local s = { t = t, name = stamp(t), ours = true }
     table.insert(recentShots, s)
-    table.insert(form.shots, { t = t, name = s.name })
+    table.insert(curShots(), { t = t, name = s.name })
   end
   if win then
     win:Show()
     toFront(win)
-    if not ok then win.status:SetText("The screenshot didn't work - try again, or press Print Screen and use \"Add the one I just took\".") end
+    if not ok then
+      local msg = "The screenshot didn't work - try again, or press Print Screen and use \"Add the one I just took\"."
+      if mode == "view" then win.vMsg:SetText("|cffff6060" .. msg .. "|r") else win.status:SetText(msg) end
+    end
     refresh()
   end
 end
@@ -645,7 +1090,7 @@ function B:Submit()
   if not ok then ctx = { failed = tostring(ctx) } end
   local r, err = saveReport({ addon = form.addon or "", addonTitle = form.addonTitle or "", title = title, text = text, sev = form.sev or 2, shots = form.shots, ctx = ctx })
   if not r then win.status:SetText(err) return end
-  win.page:Hide(); win.done:Show()
+  showPage("done")
   win.doneText:SetText(finishMessage(r))
   local sink = isSink()
   local url = "https://github.com/foreverfraddons/forever-db/releases?q=sync-app"
@@ -672,7 +1117,9 @@ local function command(msg)
   elseif low == "button" or low:match("^button%s") then
     if type(bb) == "table" and bb.Command then bb:Command(msg:sub(7))
     else say("the bug button is its own addon: tick \"ForeverDB - Bug Button\" in the AddOns list (character select screen), then /reload.") end
-  elseif low == "help" then say("/bug - report a bug | /bug <addon folder> - pre-pick the addon (e.g. /bug Questicus) | /bug status - your reports | /bug button - show / hide the blue bug button")
+  elseif low == "mine" or low == "reports" then B:Mine()
+  elseif low == "new" or low == "report" then B:Report()
+  elseif low == "help" then say("/bug - your reports or a new one | /bug new - report a bug | /bug mine - your reports | /bug <addon folder> - report, addon picked (e.g. /bug Questicus) | /bug status - in chat | /bug button - show / hide the blue bug button")
   elseif msg ~= "" then B:Open(msg) else B:Open() end
 end
 B.Command = command
@@ -696,6 +1143,26 @@ ev:SetScript("OnEvent", function(_, e, a1, a2)
     SV()
   elseif e == "PLAYER_LOGIN" then
     pcall(applyReceipts)
+    pcall(applyOutDone)
+    pcall(oldApp)                                    -- notes that a 1.0.26+ app has written news here
+    -- the blue bug's number, and a line in chat when the developer answered
+    if C_Timer and C_Timer.After then
+      C_Timer.After(1, function() pcall(notifyCount) end)
+      C_Timer.After(12, function()
+        local ok, u = pcall(B.Unread, B)
+        if ok and u > 0 then
+          local need = false
+          for t, x in pairs(news()) do if type(x) == "table" and x.s == "need-info" and unreadOf(t, x) > 0 then need = true end end
+          say(need and "the developer needs more info on one of your bug reports - type /bug and open My reports."
+            or ("news on your bug reports (%d update%s) - type /bug to read."):format(u, u == 1 and "" or "s"))
+        end
+        -- answers / thanks that an older ForeverDB Sync can't send (user, 2026-12-12: say so)
+        local d = SV()
+        local waitingOut = 0
+        for _, o in ipairs(d.out) do if o.k ~= "seen" then waitingOut = waitingOut + 1 end end
+        if waitingOut > 0 and oldApp() then say(OLD_APP) end
+      end)
+    end
     -- /bug only when no other addon uses it (checked once everything has loaded)
     if C_Timer and C_Timer.After then
       C_Timer.After(2, function()

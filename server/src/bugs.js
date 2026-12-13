@@ -109,8 +109,12 @@ export class Bugs {
     return json({ ok: true, ticket: id, shots: shots.length });
   }
   mine(u) {
-    return json({ reports: this.hub.rows(`SELECT id AS ticket, rid, title, addon, addon_title AS addonTitle, status, reply, created, updated
-      FROM bugs WHERE user = ? ORDER BY id DESC LIMIT 50`, u.id) });
+    const unread = this.hub.talk.unreadTickets(u.id);
+    const reports = this.hub.rows(`SELECT id AS ticket, rid, title, addon, addon_title AS addonTitle, status, reply, created, updated, thanked
+      FROM bugs WHERE user = ? ORDER BY id DESC LIMIT 50`, u.id);
+    const last = this.hub.talk.lastMessages(u.id);
+    for (const r of reports) { r.unread = unread[r.ticket] || 0; r.thanked = !!r.thanked; r.last = last[r.ticket] || []; }
+    return json({ reports });
   }
 
   // ------------------------------------------------------------------ the owner
@@ -131,8 +135,11 @@ export class Bugs {
     const where = ["id > ?"], args = [since];
     if (status === "open") where.push("status NOT IN ('fixed', 'wontfix', 'duplicate')");
     else if (STATUSES.includes(status)) { where.push("status = ?"); args.push(status); }
-    const bugs = this.hub.rows(`SELECT id, nick, created, updated, addon, addon_title AS addonTitle, title, sev, shots, status, guess,
-      substr(body, 1, 160) AS preview FROM bugs WHERE ${where.join(" AND ")} ORDER BY id DESC LIMIT 300`, ...args);
+    const bugs = this.hub.rows(`SELECT id, nick, created, updated, addon, addon_title AS addonTitle, title, sev, shots, status, guess, thanked,
+      substr(body, 1, 160) AS preview,
+      (SELECT COUNT(*) FROM bugmsgs m WHERE m.bug = bugs.id AND m.who = 'player' AND m.at > COALESCE(bugs.owner_seen, 0)) AS unread
+      FROM bugs WHERE ${where.join(" AND ")} ORDER BY id DESC LIMIT 300`, ...args);
+    for (const b of bugs) b.thanked = !!b.thanked;
     const counts = {};
     for (const r of this.hub.rows("SELECT status, COUNT(*) AS n FROM bugs GROUP BY status")) counts[r.status] = r.n;
     const newest = this.hub.one("SELECT MAX(id) AS id FROM bugs").id || 0;
@@ -148,7 +155,8 @@ export class Bugs {
     try { shotNames = JSON.parse(r.shot_names || "[]"); } catch (e) { shotNames = []; }
     const same = this.hub.one("SELECT COUNT(*) AS n FROM bugs WHERE user = ?", r.user).n;
     return json({ bug: { id: r.id, nick: r.nowNick || r.nick, reporter: r.user.slice(0, 8), reporterReports: same, at: r.at, created: r.created, updated: r.updated,
-      addon: r.addon, addonTitle: r.addon_title, title: r.title, text: r.body, sev: r.sev, ctx, shots: r.shots, shotNames, status: r.status, note: r.note, reply: r.reply, guess: r.guess } });
+      addon: r.addon, addonTitle: r.addon_title, title: r.title, text: r.body, sev: r.sev, ctx, shots: r.shots, shotNames, status: r.status, note: r.note, reply: r.reply, guess: r.guess,
+      thanked: !!r.thanked, reporterId: r.user, messages: this.hub.talk.thread(r.id) } });
   }
   shot(url) {
     const s = this.hub.one("SELECT data FROM bugshots WHERE bug = ? AND n = ?", Number(url.searchParams.get("id")) || 0, Number(url.searchParams.get("n")) || 0);
@@ -160,7 +168,7 @@ export class Bugs {
   }
   async change(request) {
     const b = await request.json().catch(() => ({}));
-    const r = this.hub.one("SELECT id FROM bugs WHERE id = ?", Number(b.id) || 0);
+    const r = this.hub.one("SELECT id, user, title, status, reply FROM bugs WHERE id = ?", Number(b.id) || 0);
     if (!r) return json({ error: "no such ticket" }, 404);
     const sets = [], args = [];
     if (b.status !== undefined) { if (!STATUSES.includes(b.status)) return json({ error: "unknown status" }, 400); sets.push("status = ?"); args.push(b.status); }
@@ -170,7 +178,15 @@ export class Bugs {
     if (!sets.length) return json({ ok: true });
     sets.push("updated = ?"); args.push(Date.now());
     this.hub.sql.exec(`UPDATE bugs SET ${sets.join(", ")} WHERE id = ?`, ...args, r.id);
-    return this.one(new URL("https://x/?id=" + r.id));
+    // the player hears about a new status or a reply (bell, My reports, the number on the bug in game)
+    this.hub.talk.ownerChanged(r, r, { status: b.status, reply: b.reply });
+    const res = this.one(new URL("https://x/?id=" + r.id));
+    // the same words as the last message aren't sent again - the app says so (review-1 #9)
+    if (b.reply !== undefined && block(b.reply, 600) && block(b.reply, 600) === block(r.reply, 600)) {
+      const data = await res.json();
+      return json(Object.assign(data, { sameReply: true }));
+    }
+    return res;
   }
 
   async handle(path, request, url, u) {

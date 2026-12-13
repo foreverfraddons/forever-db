@@ -16,7 +16,7 @@ const newerVersion = (a, b) => { const x = String(a).split(".").map(Number), y =
 const kb = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round((b || 0) / 1024)) + " KB");
 
 let state = null, online = null, dbInfo = null, dismissedUpdate = "";
-const TITLES = { dashboard: "Dashboard", uploads: "My uploads", database: "Database", chat: "Chat", settings: "Settings", dev: "Dev portal", reports: "Bug reports", tickets: "Bug tickets", collectors: "Collectors" };
+const TITLES = { dashboard: "Dashboard", uploads: "My uploads", database: "Database", chat: "Chat", settings: "Settings", dev: "Dev portal", reports: "Bug reports", tickets: "Bug tickets", collectors: "Collectors", messages: "Messages" };
 
 // ------------------------------------------------------------------ navigation
 function go(page) {
@@ -29,6 +29,7 @@ function go(page) {
   if (page === "reports") { renderReports(); window.api.bugsMine().then((b) => { if (state) state.bugs = b; renderReports(); }); }
   if (page === "tickets") loadTickets();
   if (page === "collectors") loadCollectors();
+  if (page === "messages") loadMessages();
 }
 // ------------------------------------------------------------------ dev portal
 // Opened with Ctrl+Alt+Shift+D. Once this PC is unlocked, a "Dev portal" tab shows in the sidebar too.
@@ -269,8 +270,13 @@ function renderReports() {
   const m = $("#repMine"); m.replaceChildren();
   if (!b.mine.length) m.append(el("div", "empty", "No reports sent yet."));
   for (const r of b.mine) {
-    const row = el("div", "rep");
-    row.append(el("span", "tnum", "#" + r.ticket), el("b", "", r.title), chipFor(r.status));
+    // click: the conversation with the developer (answer, attach pictures / videos, Thanks)
+    const row = el("div", "rep click" + (r.ticket === repOpen ? " on" : ""));
+    row.tabIndex = 0; row.setAttribute("role", "button"); row.setAttribute("aria-label", "Report #" + r.ticket + " " + r.title + (r.unread ? ", " + r.unread + " new" : ""));
+    row.addEventListener("click", () => openReport(r.ticket));
+    row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openReport(r.ticket); } });
+    const st = el("span"); st.append(chipFor(r.status)); if (r.unread) st.append(el("span", "unread", String(r.unread)));
+    row.append(el("span", "tnum", "#" + r.ticket), el("b", "", r.title), st);
     row.append(el("span", "sub", (r.addonTitle || r.addon || "Not sure which addon") + " · sent " + ago(r.created) + (r.updated && r.updated - r.created > 60000 ? " · updated " + ago(r.updated) : "")));
     if (r.reply) { const rp = el("div", "reply"); rp.append(el("b", "", "From the developer: "), document.createTextNode(r.reply)); row.append(rp); }
     m.append(row);
@@ -330,7 +336,10 @@ function listTickets() {
     if (q && !`${t.id} ${t.title} ${t.addon} ${t.addonTitle} ${t.guess} ${t.nick} ${t.preview}`.toLowerCase().includes(q)) continue;
     const b = el("button", "tix" + (t.id === tixOpen ? " on" : ""));
     const top = el("b"); const dot = el("i", "dotsev sev" + t.sev); dot.title = SEV[t.sev]; top.append(dot, document.createTextNode(t.title));
-    b.append(top, chipFor(t.status));
+    const stc = el("span"); stc.append(chipFor(t.status));
+    if (t.unread) stc.append(el("span", "unread chip bad", t.unread + " new"));
+    if (t.thanked) stc.append(el("span", "heart", "♥"));
+    b.append(top, stc);
     b.append(el("small", "", `${tNum(t.id)} · ${t.addonTitle || t.addon || "not sure"}${t.guess && t.guess !== t.addon ? " → errors: " + t.guess : ""} · ${t.nick} · ${ago(t.created)}${t.shots ? " · " + t.shots + " pic" : ""}`));
     b.addEventListener("click", () => openTicket(t.id));
     box.append(b);
@@ -373,6 +382,7 @@ function renderTicket() {
     view.append(th);
     if (c.missingShots && c.missingShots.length) view.append(el("p", "muted", c.missingShots.length + " screenshot(s) weren't found on the player's PC."));
   }
+  view.append(ticketThread(b));
   const errs = Array.isArray(c.errors) ? c.errors : [];
   view.append(el("h3", "", "Lua errors (" + errs.length + ")"));
   const eb = el("div", "errs");
@@ -394,19 +404,20 @@ function renderTicket() {
   const form = el("div", "tkedit");
   const stL = el("label", "", "Status"); const st = el("select", "in"); for (const [k, v] of Object.entries(STATUS)) { const o = el("option", "", v); o.value = k; o.selected = k === b.status; st.append(o); } stL.append(st);
   const adL = el("label", "", "Addon it belongs to (for the triage)"); const adIn = el("input", "in"); adIn.value = b.guess || b.addon || ""; adIn.placeholder = "folder, e.g. Questicus"; adL.append(adIn);
-  const rpL = el("label", "wide", "Reply to the player (shows in their app)"); const rp = el("textarea"); rp.maxLength = 600; rp.value = b.reply || ""; rp.placeholder = "e.g. Thanks! Fixed in the next update."; rpL.append(rp);
+  const rpL = el("label", "wide", "Message to the player, sent with Save (their app, the game and a notification)"); const rp = el("textarea"); rp.maxLength = 600; rp.value = ""; rp.placeholder = "e.g. Thanks! Fixed in the next update."; rpL.append(rp);
   const ntL = el("label", "wide", "Private note (only you see it; goes into the export for Claude)"); const nt = el("textarea"); nt.value = b.note || ""; ntL.append(nt);
   const acts = el("div", "tkactions wide");
   const save = el("button", "btn", "Save");
   const exp = el("button", "btn ghost", "Export only");
   exp.title = "Saves ticket.md + screenshots in Documents\\ForeverDB Bug Tickets and copies the text, without sending it to a chat";
-  const note = el("div", "note", "Save keeps the status, reply and note. Sending to Claude is in the box above.");
+  const note = el("div", "note", "Save keeps the status, message and note - a new status or message reaches the player. Sending to Claude is in the box above.");
   save.addEventListener("click", async () => {
     save.disabled = true;
-    const r = await window.api.ownerChange({ id: b.id, status: st.value, reply: rp.value, note: nt.value, addon: adIn.value.trim() });
+    const r = await window.api.ownerChange({ id: b.id, status: st.value, reply: rp.value.trim() ? rp.value : undefined, note: nt.value, addon: adIn.value.trim() });
     save.disabled = false;
     if (!r.ok) { note.className = "note bad"; note.textContent = "Couldn't save: " + r.error; return; }
     tixBug = r.bug; renderTicket(); loadTickets(true);
+    if (r.sameReply) { const n2 = $("#tixView .tkactions .note"); if (n2) { n2.className = "note warn"; n2.textContent = "Saved - your message is the same as your last one, so it wasn't sent again."; } }
   });
   exp.addEventListener("click", async () => {
     exp.disabled = true; note.className = "note"; note.textContent = "Exporting ...";
@@ -601,7 +612,9 @@ async function openCollector(id, quiet) {
   const c = r.collector, st = colState(c);
   const keepScroll = v.scrollTop;
   v.replaceChildren();
-  const head = el("div", "tkhead"); head.append(el("h2", "", c.nick)); v.append(head);
+  const head = el("div", "tkhead"); head.append(el("h2", "", c.nick));
+  const dmb = el("button", "btn", "Message"); dmb.addEventListener("click", () => { go("messages"); loadMessages(c.id); });
+  head.append(dmb); v.append(head);
   const chips = el("div", "chips");
   chips.append(el("span", "chip " + (st.cls === "play" ? "good" : st.cls === "on" ? "warn" : ""), st.text));
   if (c.tester) chips.append(el("span", "chip", "Tester"));
@@ -693,6 +706,7 @@ function render() {
   $("#navReports").textContent = waitingBugs ? String(waitingBugs) : "";
   ownerTab();
   renderReports();
+  renderBell();
   // status
   const pill = $("#statusPill");
   pill.className = "pill " + (s.status.syncing ? "busy" : s.status.last ? (s.status.last.ok ? "ok" : "bad") : "");
@@ -1033,7 +1047,8 @@ $("#nickForm").addEventListener("submit", async (e) => {
   if (r.ok) { refreshOnline(); if (ws) ws.close(); }
 });
 
-(async function start() {
+// after every script of the page has run (talk.js comes after this file)
+document.addEventListener("DOMContentLoaded", async function start() {
   $("#demo").hidden = !window.DEMO;
   state = await window.api.state();
   render();
@@ -1044,10 +1059,10 @@ $("#nickForm").addEventListener("submit", async (e) => {
     if (devPageOpen() && was && !(s.dev && s.dev.busy)) loadDevRepos(true);
     else if (devPageOpen() && before !== JSON.stringify(s.dev)) renderDev();
   });
-  if (window.api.onGo) window.api.onGo((page, id) => { if (TITLES[page]) { go(page); if (page === "tickets" && id) openTicket(id); } });
+  if (window.api.onGo) window.api.onGo((page, id) => { if (TITLES[page]) { go(page); if (page === "tickets" && id) openTicket(id); if (page === "reports" && id) openReport(id); if (page === "messages" && id) loadMessages(id); } });
   refreshOnline(); setInterval(refreshOnline, 5 * 60000);
   setInterval(render, 60000);
   connectChat();
   window.api.dbOverview().then((d) => { if (d.ok) { dbInfo = null; loadDatabase(); } });
   const want = new URLSearchParams(location.search).get("page"); if (want && TITLES[want]) go(want);
-})();
+});

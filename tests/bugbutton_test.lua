@@ -83,6 +83,27 @@ check("/bug button toggles it back on", b.shown and ForeverDBBugButtonDB.on == t
 ForeverDBBugButton:Command("reset")
 check("/bug button reset: back to the top", ForeverDBBugButtonDB.pos == nil and b.points[1][1] == "TOP")
 
+-- the number of new answers (1, 2, 3 ...) on the bug (2026-12-12)
+ForeverDBBugButton:SetCount(2)
+check("number on the bug", b.badge.shown and b.badge.text.text == "2")
+tip = {}; b.scripts.OnEnter(b)
+check("tooltip says there are updates", table.concat(tip, "\n"):find("2 updates on your bug reports"))
+ForeverDBBugButton:SetCount(14)
+check("more than 9: 9+", b.badge.text.text == "9+")
+ForeverDBBugButton:SetCount(0)
+check("none: no number", not b.badge.shown)
+ForeverDBBugButton:SetCount("junk")
+check("bad input: no number, no error", not b.badge.shown and ForeverDBBugButton.count == 0)
+-- at login it asks the report window for the number (the collector loads first)
+ForeverDBBugReport.Unread = function() return 3 end
+load(); fire("PLAYER_LOGIN")
+check("login: number from the report window", ForeverDBBugButtonFrame.badge.shown and ForeverDBBugButtonFrame.badge.text.text == "3")
+ForeverDBBugReport.Unread = function() error("broken") end
+load(); fire("PLAYER_LOGIN")
+check("login: a failing report window doesn't break the bug", ForeverDBBugButtonFrame.shown and not ForeverDBBugButtonFrame.badge.shown)
+ForeverDBBugReport.Unread = nil
+b = ForeverDBBugButtonFrame
+
 -- "No thanks" on a fresh install
 ForeverDBBugButtonDB = nil
 load()

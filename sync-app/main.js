@@ -60,7 +60,12 @@ async function api(pathname, options = {}) {
   const r = await fetch(base + "/v1/" + pathname, Object.assign({ signal: AbortSignal.timeout(30000) }, options,
     { headers: Object.assign({ "x-install": settings.install }, options.headers || {}) }));
   const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(body.error || "The server answered " + r.status);
+  if (!r.ok) {
+    const e = new Error(body.error || "The server answered " + r.status);
+    // "answered" = the server itself said no (its own JSON error under 500), not an error page on the way (review-6)
+    // (507 = the server's own "file space is full")
+    e.answered = !!body.error && (r.status < 500 || r.status === 507); e.status = r.status; throw e;
+  }
   return body;
 }
 
@@ -133,6 +138,11 @@ async function syncNow(reason) {
     // bug reports that went out still need their receipt in game
     if (bugsSent && col.isWowPath(settings.wowPath)) { try { col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts()); } catch (err) { /* next sync */ } }
   }
+  // what the game queued (answers, thanks, read) after the data: a slow file never holds the sync up (review-4)
+  try {
+    const o = await sendOut();
+    if (o) status.message = (status.message ? status.message + " " : "") + `Sent ${o} answer${o === 1 ? "" : "s"} from the game.`;
+  } catch (e) { /* next sync */ }
   history = history.slice(-500);
   writeJson("history.json", history);
   status.syncing = false; push();
@@ -306,6 +316,8 @@ else {
     setInterval(() => checkIn(), 3 * 60000);                // the owner's Collectors page: app open / playing / addons
     setInterval(() => ownerTick(), 30000);                  // the owner's bug tickets: new ones every 30 seconds
     setTimeout(() => refreshMine(), 12000);
+    setTimeout(() => inboxTick(), 10000);
+    setInterval(() => inboxTick(), 90000);                  // the bell: notes, answers, messages
     setInterval(() => refreshMine(), 15 * 60000);           // your own reports: status and the developer's reply
     if (app.isPackaged) {
       // shortly after start, every 30 minutes, and when the window is brought up after a while
@@ -399,7 +411,7 @@ ipcMain.handle("bg-image", () => {
 // ticket number goes back into Sent.lua so the game can tell the player it arrived.
 let bugStore = null;
 const bugData = () => {
-  if (!bugStore) bugStore = Object.assign({ sent: {}, notified: 0, mine: [], mineAt: 0 }, readJson("bugs.json", {}));
+  if (!bugStore) bugStore = Object.assign({ sent: {}, notified: 0, mine: [], mineAt: 0, outDone: {}, noteSeen: -1, inbox: null }, readJson("bugs.json", {}));
   return bugStore;
 };
 const saveBugs = () => writeJson("bugs.json", bugData());
@@ -411,8 +423,10 @@ function bugReceipts() {
 let bugWaiting = [];
 function bugPublic() {
   const d = bugData();
+  const ib = d.inbox || {};
   return { waiting: bugWaiting.map((r) => ({ rid: r.rid, title: r.title, addon: r.addonTitle || r.addon, at: r.at * 1000, shots: r.shots.length })),
-    mine: d.mine || [], mineAt: d.mineAt || 0 };
+    mine: d.mine || [], mineAt: d.mineAt || 0,
+    inbox: { notes: ib.notes || [], unread: ib.unread || 0, dm: ib.dm || 0, dmOwner: ib.dmOwner || 0, hasDms: !!ib.hasDms } };
 }
 async function sendBugs() {
   if (!col.isWowPath(settings.wowPath)) return 0;
@@ -446,25 +460,231 @@ async function refreshMine() {
   try {
     const r = await api("bugs/mine");
     const d = bugData();
-    const before = new Map((d.mine || []).map((m) => [m.ticket, m]));
     d.mine = r.reports || []; d.mineAt = Date.now(); saveBugs();
-    // the developer answered or changed the status of one of your reports
-    for (const m of d.mine) {
-      const was = before.get(m.ticket);
-      if (was && (was.status !== m.status || was.reply !== m.reply)) {
-        try {
-          if (Notification.isSupported()) {
-            const nt = new Notification({ title: "Your bug report #" + m.ticket + ": " + (bugs.STATUS[m.status] || m.status), body: m.reply || m.title, icon: path.join(__dirname, "build", "icon.png") });
-            nt.on("click", () => { win.show(); win.focus(); win.webContents.send("go", "reports"); });
-            nt.show();
-          }
-        } catch (e) { /* the page shows it */ }
-      }
-    }
+    // (status changes and answers are announced by the bell - inboxTick)
+    writeNewsFile();
     push();
   } catch (e) { /* offline */ }
   return bugPublic();
 }
+
+// ------------------------------------------------------------------ talking about reports, messages, the bell
+// The game learns its reports' news from BugNews.lua (written here); what the player does in game (answer the developer,
+// Thanks, read an answer) waits in ForeverDBBugs.out until this app sends it. outDone tells the game what went out.
+const IMG_EXT = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif" };
+const VID_EXT = { ".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime" };
+const MAX_IMG = 10 * 1024 * 1024, MAX_VID = 60 * 1024 * 1024, MAX_FILES = 5;
+function writeNewsFile() {
+  if (!col.isWowPath(settings.wowPath)) return;
+  const d = bugData(), old = Date.now() - 30 * 86400000;
+  for (const [id, at] of Object.entries(d.outDone || {})) if (!(at > old)) delete d.outDone[id];
+  for (const id of Object.keys(d.outTries || {})) if (d.outDone[id] || !(d.outTries[id] > 0)) delete d.outTries[id];
+  try { col.writeNews(settings.wowPath, d.mine || [], d.outDone || {}); } catch (e) { /* the next refresh writes it */ }
+}
+const newCid = () => crypto.randomBytes(9).toString("hex").slice(0, 12).replace(/[^0-9a-z]/g, "0");
+const fileType = (f) => { const e = path.extname(f).toLowerCase(); return IMG_EXT[e] || VID_EXT[e] || ""; };
+async function uploadFile(msg, n, filePath, name, type, bytes) {
+  const body = bytes || fs.readFileSync(filePath);
+  return api(`bugs/file?msg=${msg}&n=${n}&name=${encodeURIComponent(String(name || "file").slice(0, 80))}&type=${encodeURIComponent(type)}`,
+    { method: "POST", headers: { "content-type": type }, body, signal: AbortSignal.timeout(15 * 60000) });
+}
+// an answer with files: text first (cid = resend-proof), then each file; files already stored are skipped by the server
+async function sendAnswer(ticket, text, files, cid, src) {
+  // bytes: the server checks today's upload allowance before the text goes in
+  const bytes = files.reduce((n, f) => n + (f.bytes ? f.bytes.length : f.size || 0), 0);
+  const r = await api("bugs/reply", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ ticket: Number(ticket), text: String(text || ""), files: files.length, bytes, cid, src }) });
+  let refused = "";
+  const before = status.message;             // (put back after: the sync's own result line)
+  try {
+   try {
+    for (let i = 0; i < files.length && !refused; i++) {
+      status.message = `Sending file ${i + 1} of ${files.length} ...`; push();
+      for (let tries = 0; ; tries++) {
+        try { await uploadFile(r.msg, i + 1, files[i].path, files[i].name, files[i].type, files[i].bytes); break; }
+        catch (e) {
+          const why = String(e.message || e);
+          // busy (another file of yours, or many at once) or the line dropped mid-file: wait and try again
+          if (/one file at a time|server is busy|fetch failed|terminated|ECONNRESET|socket|network/i.test(why) && tries < 6) { await new Promise((ok) => setTimeout(ok, 5000)); continue; }
+          // the server won't store them (space / daily caps / size): the text stays sent, the files are given up and the
+          // answer says so - never retried (user, 2026-12-12)
+          if (/too much uploaded today|file space is full|lots of files came in|too large/i.test(why)) { refused = why; break; }
+          throw e;
+        }
+      }
+    }
+    if (refused) await api("bugs/files-refused", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ msg: r.msg, reason: refused }) });
+   } catch (e) { e.posted = true; e.msg = r.msg; throw e; }       // anything after the text reached the server (review-5 #3)
+  } finally { status.message = before; push(); }
+  return Object.assign({}, r, refused ? { refused } : {});
+}
+async function sendOut() {
+  if (!col.isWowPath(settings.wowPath)) return 0;
+  const d = bugData();
+  const todo = bugs.readOut(settings.wowPath).filter((o) => !d.outDone[o.id]);
+  if (!todo.length) return 0;
+  let n = 0, sent = 0, shotFiles;            // n = answers (for the status line), sent = everything that went out
+  try { shotFiles = fs.readdirSync(path.join(settings.wowPath, "Screenshots")); } catch (e) { shotFiles = []; }
+  for (const o of todo) {
+    try {
+      if (o.k === "reply") {
+        const files = [];
+        for (const sh of o.shots) {
+          const f = bugs.findShot(settings.wowPath, sh, shotFiles);
+          if (!f) continue;
+          let bytes = fs.readFileSync(f), type = fileType(f);
+          if (!/^image\/(jpeg|png)$/.test(type) || bytes.length > MAX_IMG) {     // a .tga or a huge one: made a JPEG
+            const img = nativeImage.createFromPath(f);
+            if (img.isEmpty()) continue;
+            bytes = (img.getSize().width > 2560 ? img.resize({ width: 2560 }) : img).toJPEG(85); type = "image/jpeg";
+          }
+          files.push({ name: path.basename(f), type, bytes });
+        }
+        // screenshots that can't be found / read on this PC: said in the answer, never dropped silently (review-2 #5)
+        let text = o.text;
+        const lost = o.shots.length - files.length;
+        if (lost > 0) text = (text ? text + "\n\n" : "") + `(${lost} screenshot${lost === 1 ? "" : "s"} from the game couldn't be found on this PC, so ${lost === 1 ? "it isn't" : "they aren't"} attached)`;
+        try { await sendAnswer(o.ticket, text, files, o.id, "game"); }
+        catch (e) {
+          // a cap refused the files before the text went in: the text goes without them and it's done (round-3 decision)
+          if (files.length && e.answered && !e.posted && /too much uploaded today|file space is full|lots of files came in|too large/i.test(String(e.message))) {
+            await sendAnswer(o.ticket, (text ? text + "\n\n" : "") + `(screenshots not attached: ${String(e.message)})`, [], o.id, "game");
+          } else throw e;
+        }
+        n++;
+      } else if (o.k === "thanks") {
+        await api("bugs/thanks", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ticket: o.ticket }) });
+      } else if (o.k === "seen") {
+        await api("bugs/seen", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ticket: o.ticket, at: (o.m || o.at) * 1000 + 999 }) });
+      }
+      d.outDone[o.id] = Date.now(); sent++;
+    } catch (e) {
+      // not your report / not fixed (thanks) etc.: it will never go through - done, so the game drops it
+      if (/no such report|thanks are for|write something/i.test(String(e.message))) d.outDone[o.id] = Date.now();
+      // an answer whose files keep failing: after 5 syncs the text stays sent, the files are given up (review-4 #3)
+      else if (o.k === "reply" && e.posted) {
+        d.outTries = d.outTries || {};
+        d.outTries[o.id] = (d.outTries[o.id] || 0) + 1;
+        if (d.outTries[o.id] >= 5) {
+          try {
+            const r = await api("bugs/reply", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ticket: o.ticket, text: o.text, files: o.shots.length, cid: o.id, src: "game" }) });
+            await api("bugs/files-refused", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ msg: r.msg, reason: "the screenshots couldn't be uploaded" }) });
+            d.outDone[o.id] = Date.now(); delete d.outTries[o.id];
+          } catch (x) { /* next sync */ }
+        }
+      }
+    }
+  }
+  saveBugs();
+  if (sent) await refreshMine(); else writeNewsFile();
+  return n;
+}
+// the bell: every 90 seconds; new notes -> a Windows notification
+const NOTE_PAGE = { dm: "messages", player: "tickets", thanks: "tickets" };
+let inboxBusy = null;
+// one at a time: two at once could raise the same Windows notification twice (review-3)
+function inboxTick() { if (!inboxBusy) inboxBusy = inboxCheck().finally(() => { inboxBusy = null; }); return inboxBusy; }
+async function inboxCheck() {
+  const d = bugData();
+  let r;
+  // nothing changed since the last look: one row read on the server (review-1 #3)
+  try { r = await api("inbox" + (d.inbox && d.inbox.v ? "?v=" + encodeURIComponent(d.inbox.v) : "")); } catch (e) { return; }
+  if (r.same) return;
+  const before = d.inbox || {};
+  d.inbox = r;
+  const newest = Math.max(0, ...(r.notes || []).map((x) => x.id));
+  const fresh = d.noteSeen < 0 ? [] : (r.notes || []).filter((x) => x.id > d.noteSeen && !x.read);
+  d.noteSeen = Math.max(d.noteSeen, newest);
+  saveBugs();
+  // a ticket changed: My reports and the game's copy follow
+  const tickets = JSON.stringify(r.tickets || {}) !== JSON.stringify(before.tickets || {}) || fresh.some((x) => x.ticket && !x.owner);
+  if (tickets) await refreshMine();
+  if (fresh.length) {
+    try {
+      if (Notification.isSupported()) {
+        const x = fresh[0];
+        const title = fresh.length > 2 ? fresh.length + " new notifications" : x.kind === "needinfo" ? "The developer needs more info" : x.kind === "dm" ? "New message" : x.kind === "reply" ? "The developer answered" : x.kind === "thanks" ? "A player says thanks" : x.kind === "player" ? "A player answered" : "Bug report update";
+        const nt = new Notification({ title, body: fresh.length > 2 ? "Open ForeverDB Sync to read them." : x.text, icon: path.join(__dirname, "build", "icon.png") });
+        nt.on("click", () => { win.show(); win.focus(); win.webContents.send("go", NOTE_PAGE[x.kind] || "reports", x.kind === "dm" ? x.ref || "" : x.ticket || 0); });
+        nt.show();
+      }
+      if (win && !win.isDestroyed() && !win.isFocused()) win.flashFrame(true);
+    } catch (e) { /* the bell shows it */ }
+  }
+  push();
+}
+const okCall = async (fn) => { try { return Object.assign({ ok: true }, await fn()); } catch (e) { return Object.assign({ ok: false, error: String(e.message || e) }, e.extra || {}); } };
+const jsonPost = (p, body) => api(p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body || {}) });
+ipcMain.handle("inbox", async () => { await inboxTick(); return bugPublic().inbox; });
+ipcMain.handle("inbox-read", async (_, ids) => okCall(async () => { await jsonPost("inbox/read", ids === "all" ? { all: true } : { ids: (ids || []).map(Number) }); await inboxTick(); return bugPublic().inbox; }));
+ipcMain.handle("bug-thread", async (_, ticket) => okCall(async () => { const r = await api("bugs/thread?ticket=" + Number(ticket)); inboxTick(); refreshMine(); return r; }));
+const picked = new Set();                 // only files the player chose in the file dialog may be sent
+ipcMain.handle("pick-attach", async () => {
+  const r = await dialog.showOpenDialog(win, { title: "Attach pictures or videos", properties: ["openFile", "multiSelections"],
+    filters: [{ name: "Pictures and videos", extensions: ["jpg", "jpeg", "png", "webp", "gif", "mp4", "webm", "mov"] }] });
+  if (r.canceled) return { ok: false, files: [] };
+  for (const f of r.filePaths) picked.add(f);
+  const files = [];
+  for (const f of r.filePaths.slice(0, MAX_FILES)) {
+    const type = fileType(f);
+    let size = 0;
+    try { size = fs.statSync(f).size; } catch (e) { continue; }
+    const max = type.startsWith("video/") ? MAX_VID : MAX_IMG;
+    files.push({ path: f, name: path.basename(f), type, size, error: !type ? "not a picture or video" : size > max ? `too large (max ${max / 1048576} MB)` : "" });
+  }
+  return { ok: true, files };
+});
+ipcMain.handle("bug-reply", async (_, ticket, text, paths, cid) => okCall(async () => {
+  try { return await bugReply(ticket, text, paths, cid); }
+  catch (e) { const x = new Error(String(e.message || e)); x.extra = { posted: !!e.posted, answered: !!e.answered, msg: e.msg || 0 }; throw x; }
+}));
+async function bugReply(ticket, text, paths, cid) {
+  // the paths come back from pick-attach; checked again here
+  const files = [];
+  for (const p of (Array.isArray(paths) ? paths : []).slice(0, MAX_FILES)) {
+    if (!picked.has(String(p))) throw new Error("Attach the file again with the button");
+    const type = fileType(String(p));
+    const st = fs.statSync(String(p));
+    if (!type || st.size > (type.startsWith("video/") ? MAX_VID : MAX_IMG)) throw new Error(path.basename(String(p)) + " can't be sent (type or size)");
+    files.push({ path: String(p), name: path.basename(String(p)), type, size: st.size });
+  }
+  // the page keeps one id per draft: pressing Send again after a failed upload finishes that answer, never posts it twice
+  const id = /^[0-9a-z]{8,24}$/.test(String(cid || "")) ? String(cid) : newCid();
+  const r = await sendAnswer(Number(ticket), String(text || ""), files, id, "app");
+  await refreshMine();
+  return r;
+}
+// a locked answer whose files can't go (deleted from disk, too slow a line): send it without them
+ipcMain.handle("bug-drop-files", async (_, msg) => okCall(async () => {
+  const r = await api("bugs/files-refused", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ msg: Number(msg), reason: "the player sent the answer without them" }) });
+  await refreshMine();
+  return { lost: r.same ? 0 : r.lost || 0 };
+}));
+ipcMain.handle("bug-thanks", async (_, ticket) => okCall(async () => { await jsonPost("bugs/thanks", { ticket: Number(ticket) }); await refreshMine(); return {}; }));
+// a file of a ticket's conversation: bytes for a blob: URL in the page
+ipcMain.handle("bug-file", async (_, msg, n, asOwner) => okCall(async () => {
+  const base = await serverUrl();
+  const r = await fetch(`${base}/v1/${asOwner ? "owner/file" : "bugs/file"}?msg=${Number(msg)}&n=${Number(n)}`, { headers: { "x-install": settings.install }, signal: AbortSignal.timeout(10 * 60000) });
+  if (!r.ok) throw new Error("The server answered " + r.status);
+  return { type: r.headers.get("content-type") || "application/octet-stream", bytes: new Uint8Array(await r.arrayBuffer()) };
+}));
+ipcMain.handle("dm-get", async () => okCall(async () => { const r = await api("dm"); inboxTick(); return r; }));
+ipcMain.handle("dm-send", async (_, text) => okCall(() => jsonPost("dm", { text: String(text || "") })));
+ipcMain.handle("owner-dms", async () => ownerCall(() => api("owner/dms")));
+ipcMain.handle("owner-dm", async (_, user) => ownerCall(async () => { const r = await api("owner/dm?user=" + encodeURIComponent(String(user || ""))); inboxTick(); return r; }));
+ipcMain.handle("owner-dm-send", async (_, to, text) => ownerCall(() => jsonPost("owner/dm", { to: String(to || ""), text: String(text || "") })));
+ipcMain.handle("owner-msg", async (_, id, text) => ownerCall(() => jsonPost("owner/bug/msg", { id: Number(id), text: String(text || "") })));
+ipcMain.handle("owner-files-delete", async (_, id) => ownerCall(() => api("owner/bug/files", { method: "DELETE", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: Number(id) }) })));
+ipcMain.handle("owner-bug-seen", async (_, id) => ownerCall(async () => { await jsonPost("owner/bug/seen", { id: Number(id) }); inboxTick(); return {}; }));
+// What's new: shown once after an update
+ipcMain.handle("whatsnew", () => {
+  let list = [];
+  try { list = JSON.parse(fs.readFileSync(path.join(__dirname, "renderer", "whatsnew.json"), "utf8")); } catch (e) { list = []; }
+  // updating from 1.0.23 or older (no "seen" yet, but the app was used before): show it once (review-1 #6)
+  const used = history.length > 0;           // (the game folder is found by itself on a fresh install - not a sign of use)
+  return { list, version: app.getVersion(), seen: settings.whatsNewSeen || (used ? "1.0.23" : "") };
+});
+ipcMain.handle("whatsnew-seen", () => { settings.whatsNewSeen = app.getVersion(); writeJson("settings.json", settings); return { ok: true }; });
 
 // ------------------------------------------------------------------ checking in (for the owner's Collectors page)
 // Every 3 minutes: app open, game running, last played, game version; the addon list only when it changed.

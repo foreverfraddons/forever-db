@@ -1,0 +1,77 @@
+[
+  {
+    "version": "1.0.26",
+    "date": "2026-12-12",
+    "lines": [
+      "Notifications: a bell next to the window buttons shows answers to your bug reports, status changes, when the developer needs more info, and new messages.",
+      "Bug reports: click one of your reports to see its whole conversation with the developer, answer, and attach pictures or videos.",
+      "Say thanks on a report that was fixed.",
+      "Messages: write to the developer directly, and read his messages to you.",
+      "In game: /bug now opens on My reports or Report a bug - see your reports, answer the developer with screenshots, and say thanks. The blue bug shows a number when something new came in.",
+      "What's new: this window, so you can see what came with each update."
+    ]
+  },
+  {
+    "version": "1.0.25",
+    "date": "2026-12-13",
+    "lines": [
+      "Counts the collector's new records: items NPCs hand you when you talk to them, and objects you click to interact with."
+    ]
+  },
+  {
+    "version": "1.0.24",
+    "date": "2026-12-13",
+    "lines": [
+      "Installs the dungeon and raid walking maps (ForeverDB_Nav_Instances) for addons that guide you inside dungeons."
+    ]
+  },
+  {
+    "version": "1.0.23",
+    "date": "2026-12-12",
+    "lines": [
+      "Faster and lighter on the server, so syncing keeps working when lots of people are online."
+    ]
+  },
+  {
+    "version": "1.0.22",
+    "date": "2026-12-12",
+    "lines": [
+      "For your privacy, chat no longer shows how many people are online."
+    ]
+  },
+  {
+    "version": "1.0.21",
+    "date": "2026-12-12",
+    "lines": [
+      "No more \"too many uploads today\": there's no daily limit any more. A /reload right after a sync just goes out a few minutes later by itself."
+    ]
+  },
+  {
+    "version": "1.0.20",
+    "date": "2026-12-10",
+    "lines": [
+      "Bug reports reach the right addon's fix list faster, and old errors from earlier sessions no longer point at the wrong addon."
+    ]
+  },
+  {
+    "version": "1.0.19",
+    "date": "2026-12-10",
+    "lines": [
+      "Counts the new dungeon run and XP-per-kill records from the collector."
+    ]
+  },
+  {
+    "version": "1.0.18",
+    "date": "2026-12-10",
+    "lines": [
+      "Installs the blue bug button: click it in game to report a bug. You're asked once if you want it; untick \"ForeverDB - Bug Button\" in the AddOns list to turn it off."
+    ]
+  },
+  {
+    "version": "1.0.17",
+    "date": "2026-12-10",
+    "lines": [
+      "Bug reports: type /bug in game to report a bug in any of Fatedfr's addons, with screenshots. This app sends it and shows its status on the Bug reports page."
+    ]
+  }
+]

@@ -54,14 +54,34 @@ if (!window.api) {
       jobs: id === 40 ? [{ slug: "command-center", name: "Command Center hub", status: "Done", done: "Command Center 3.0.9, commit 1a2b3c: the dock keeps clear of the minimap at any size. Player line: \"The dock no longer covers the minimap.\"", player: "The dock no longer covers the minimap." }] : [] }),
     ownerSend: (id, slugs) => ok({ ok: true, sent: slugs, already: [], dir: "C:\\Users\\you\\Documents\\ForeverDB Bug Tickets\\_Chat Jobs" }),
     ownerJobs: () => ok({ ok: true, jobs: [{ slug: "everarrow", name: "EverArrow", status: "Open", done: "", player: "" }] }), ownerOpenJobs: () => ok({ ok: true }),
+    inbox: () => ok(state.bugs.inbox), inboxRead: () => ok(Object.assign(state.bugs.inbox, { unread: 0, notes: state.bugs.inbox.notes.map((n) => Object.assign(n, { read: true })) })),
+    bugThread: (t) => ok({ ok: true, report: Object.assign({}, state.bugs.mine.find((m) => m.ticket === t), { ticket: t }), messages: window.DEMO_THREAD[t] || [] }),
+    pickAttach: () => ok({ ok: true, files: [{ path: "C:\\clip.mp4", name: "ragefire-arrow.mp4", type: "video/mp4", size: 18400000, error: "" }, { path: "C:\\big.mp4", name: "whole-run.mp4", type: "video/mp4", size: 91000000, error: "too large (max 60 MB)" }] }),
+    bugReply: () => ok({ ok: true }), bugThanks: () => ok({ ok: true }), bugDropFiles: () => ok({ ok: true }),
+    bugFile: () => ok({ ok: true, type: "image/svg+xml", bytes: new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#21414a"/><path d="M0 150 L80 100 L140 130 L220 80 L320 140 V180 H0Z" fill="#17332e"/></svg>') }),
+    dmGet: () => ok({ ok: true, messages: [{ owner: 0, text: "Hey! Love Questicus. Any chance of a dark theme for the tracker?", at: now - 3 * 3600000 }, { owner: 1, text: "Thanks! A darker tracker is on the list for the next update.", at: now - 2 * 3600000 }] }),
+    dmSend: () => ok({ ok: true }),
+    ownerDms: () => ok({ ok: true, conversations: [{ user: "a2", nick: "Thistlewick", last: now - 20 * 60000, unread: 2, preview: "Could the arrow ignore flight paths?" }, { user: "a3", nick: "Collector-0a0a", last: now - 5 * 3600000, unread: 0, preview: "Thanks, works now!" }] }),
+    ownerDm: (u) => ok({ ok: true, user: u, nick: u === "a2" ? "Thistlewick" : "Collector-0a0a", messages: [{ owner: 0, text: "Hi Fatedfr, quick one", at: now - 25 * 60000 }, { owner: 0, text: "Could the arrow ignore flight paths?", at: now - 20 * 60000 }] }),
+    ownerDmSend: () => ok({ ok: true }), ownerMsg: () => ok({ ok: true }), ownerBugSeen: () => ok({ ok: true }), ownerFilesDelete: () => ok({ ok: true, deleted: 2 }),
+    whatsNew: () => ok({ list: window.DEMO_WN || [], version: "1.0.26", seen: new URLSearchParams(location.search).get("wn") ? "1.0.23" : "1.0.26" }), whatsNewSeen: () => ok({ ok: true }),
     devFollow: () => ok(window.DEMO_DEV), shots: () => ok({ files: [] }), setBg: () => ok(state), pickImage: () => ok({ ok: false }), bgImage: () => ok({ ok: false }), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},
   };
   window.DEMO_DEV = new URLSearchParams(location.search).get("dev") === "open"
     ? { dev: "Kovarel", installed: { "foreverfraddons/Questicus": { repo: "foreverfraddons/Questicus", branch: "main", sha: "8".repeat(40), number: 311, version: "0.9.041", message: "Escort steps keep their pin after /reload", at: Date.now() - 600000 } }, release: { iNeed: "1.4.2" }, appVersion: "1.0.14", follow: { "foreverfraddons/Questicus": "main" } }
     : { dev: null, installed: {}, follow: {} };
   state.bugs = { waiting: [{ rid: "k2", title: "Bags don't open after /reload", addon: "B.O.A.B.", at: now - 3 * 60000, shots: 1 }],
-    mine: [{ ticket: 43, title: "Arrow points through the wall in Ragefire", addonTitle: "Questicus", status: "fixing", reply: "Thanks! Found it - the fix goes out with the next EverArrow update.", created: now - 2 * day, updated: now - 0.3 * day },
-      { ticket: 31, title: "Quest log tooltip flickers", addonTitle: "Questicus", status: "fixed", reply: "", created: now - 6 * day, updated: now - 4 * day }], mineAt: now - 60000 };
+    mine: [{ ticket: 43, title: "Arrow points through the wall in Ragefire", addonTitle: "Questicus", status: "need-info", unread: 2, reply: "Which floor were you on when it happened?", created: now - 2 * day, updated: now - 0.3 * day },
+      { ticket: 31, title: "Quest log tooltip flickers", addonTitle: "Questicus", status: "fixed", unread: 0, thanked: false, reply: "", created: now - 6 * day, updated: now - 4 * day }], mineAt: now - 60000,
+    inbox: { unread: 3, dm: 1, dmOwner: 2, notes: [
+      { id: 9, kind: "needinfo", ticket: 43, text: "The developer needs more info on #43 \"Arrow points through the wall in Ragefire\" - answer in My reports", at: now - 18 * 60000, read: false },
+      { id: 8, kind: "reply", ticket: 43, text: "The developer answered on #43: Which floor were you on when it happened?", at: now - 18 * 60000, read: false },
+      { id: 7, kind: "dm", text: "Message from the developer: Thanks! A darker tracker is on the list.", at: now - 2 * 3600000, read: false },
+      { id: 5, kind: "status", ticket: 31, text: "#31 \"Quest log tooltip flickers\" is now: Fixed", at: now - 4 * day, read: true }] } };
+  window.DEMO_THREAD = {
+    43: [{ id: 1, who: "dev", kind: "status", text: "looking", at: now - 1.5 * day }, { id: 2, who: "dev", kind: "status", text: "need-info", at: now - 0.3 * day },
+      { id: 3, who: "dev", kind: "msg", text: "Which floor were you on when it happened? A short video would help a lot.", at: now - 0.3 * day }],
+    31: [{ id: 4, who: "dev", kind: "status", text: "fixed", at: now - 4 * day }, { id: 5, who: "dev", kind: "msg", text: "Fixed in Questicus 0.9.040 - thanks for the report!", at: now - 4 * day }] };
   state.owner = { on: new URLSearchParams(location.search).get("owner") === "1", fresh: 2, counts: { new: 2 } };
   window.DEMO_OWNER = { on: state.owner.on, fresh: 2 };
   const ctx = { game: "1.60.1 (71309, 11507)", locale: "enUS", realm: "Forever", class: "WARRIOR", race: "Orc", level: 23, faction: "Horde", zone: "Orgrimmar", sub: "Ragefire Chasm", map: 1454, x: 52.1, y: 30, group: "party", fps: 58, combat: false,
@@ -70,7 +90,9 @@ if (!window.api) {
       { m: "Blocked: CCPlates tried to call SetAttribute()", n: 1, a: "CCPlates", k: "blocked", prev: true }] };
   window.DEMO_TICKETS = [
     { id: 43, nick: "Ossa", created: now - 25 * 60000, updated: now - 25 * 60000, addon: "Questicus", addonTitle: "Questicus", title: "Arrow points through the wall in Ragefire", sev: 3, shots: 2, status: "new", guess: "EverArrow", reporterReports: 2,
-      preview: "In Ragefire the arrow points into the rock wall", text: "In Ragefire the arrow points into the rock wall instead of down the tunnel. Happens every time after the first boss.\nExpected: it follows the tunnel.", ctx, note: "", reply: "" },
+      preview: "In Ragefire the arrow points into the rock wall", text: "In Ragefire the arrow points into the rock wall instead of down the tunnel. Happens every time after the first boss.\nExpected: it follows the tunnel.", ctx, note: "", reply: "", unread: 1,
+      messages: [{ id: 2, who: "dev", kind: "status", text: "need-info", at: now - 20 * 60000 }, { id: 3, who: "dev", kind: "msg", text: "Which floor were you on? A short video would help.", at: now - 20 * 60000 },
+        { id: 6, who: "player", kind: "msg", text: "The bottom one, right after the lift. Clip attached.", at: now - 4 * 60000, files: 2, src: "app", list: [{ n: 1, name: "arrow.jpg", type: "image/jpeg", size: 480000 }, { n: 2, name: "ragefire.mp4", type: "video/mp4", size: 18400000 }] }] },
     { id: 42, nick: "Tinkwick", created: now - 3 * 3600000, updated: now - 3 * 3600000, addon: "", addonTitle: "", title: "Bags don't open after /reload", sev: 2, shots: 0, status: "new", guess: "BOAB", preview: "Pressing B does nothing", text: "Pressing B does nothing after a /reload.", ctx: Object.assign({}, ctx, { errors: [] }), note: "", reply: "" },
     { id: 40, nick: "Brakk", created: now - 2 * day, updated: now - day, addon: "CommandCenter", addonTitle: "Command Center", title: "Dock icons overlap the minimap", sev: 1, shots: 1, status: "looking", guess: "CommandCenter", preview: "At 1440p the dock", text: "At 1440p the dock icons sit on top of the minimap border.", ctx, note: "Sent to the hub chat", reply: "" }];
   const ads = [{ n: "Questicus", t: "Questicus", v: "0.9.046", on: true, mine: true }, { n: "EverArrow", t: "EverArrow", v: "0.6.10", on: true, mine: true },
@@ -82,9 +104,9 @@ if (!window.api) {
       { n: "EverArrow", t: "EverArrow", mine: true, players: 6 }, { n: "BugSack", t: "BugSack", players: 4 }, { n: "CommandCenter", t: "Command Center", mine: true, players: 3 }],
     collectors: [
       { id: "a1", nick: "Fatedfr", online: true, playing: true, inChat: true, playingSince: now - 85 * 60000, seen: now - 60000, lastPlayed: now, entries: 942110, syncs: 412, app: "1.0.22", game: "1.60.1.71346", lastSync: now - 4 * 60000, joined: now - 6 * day },
-      { id: "a2", nick: "BritishCynic", online: true, playing: true, inChat: false, playingSince: now - 20 * 60000, seen: now - 120000, lastPlayed: now, entries: 210445, syncs: 88, app: "1.0.21", game: "1.60.1.71346", lastSync: now - 30 * 60000, joined: now - 4 * day },
-      { id: "a3", nick: "Collector-6738", online: true, playing: false, inChat: true, seen: now - 3 * 60000, lastPlayed: now - 5 * 3600000, entries: 51200, syncs: 30, app: "1.0.22", game: "1.60.1.71346", lastSync: now - 6 * 3600000, joined: now - 3 * day },
-      { id: "a4", nick: "Pulse Override", online: false, playing: false, seen: now - 26 * 3600000, lastPlayed: now - 27 * 3600000, entries: 118003, syncs: 51, app: "1.0.19", game: "1.60.1.71309", lastSync: now - 26 * 3600000, joined: now - 5 * day }] };
+      { id: "a2", nick: "Thistlewick", online: true, playing: true, inChat: false, playingSince: now - 20 * 60000, seen: now - 120000, lastPlayed: now, entries: 210445, syncs: 88, app: "1.0.21", game: "1.60.1.71346", lastSync: now - 30 * 60000, joined: now - 4 * day },
+      { id: "a3", nick: "Collector-0a0a", online: true, playing: false, inChat: true, seen: now - 3 * 60000, lastPlayed: now - 5 * 3600000, entries: 51200, syncs: 30, app: "1.0.22", game: "1.60.1.71346", lastSync: now - 6 * 3600000, joined: now - 3 * day },
+      { id: "a4", nick: "Ember Quill", online: false, playing: false, seen: now - 26 * 3600000, lastPlayed: now - 27 * 3600000, entries: 118003, syncs: 51, app: "1.0.19", game: "1.60.1.71309", lastSync: now - 26 * 3600000, joined: now - 5 * day }] };
   window.DEMO_COLDETAIL = { joined: now - 6 * day, os: "win32 10.0.26100", wowFound: true, share: 0.51, syncsToday: 31, entriesToday: 4410, bugs: 2, chats: 14, tester: false, owner: true,
     perTable: { loot: 412004, spot: 220112, npc: 88120, vend: 41200, qst: 9120, ah: 140000, ftime: 210, de: 1120 }, addons: ads, addonsOn: 5, addonsAt: now - 2 * 3600000,
     recent: [{ at: now - 4 * 60000, entries: 182 }, { at: now - 34 * 60000, entries: 611 }, { at: now - 2 * 3600000, entries: 1204 }],

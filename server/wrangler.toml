@@ -1,5 +1,5 @@
 # ForeverDB Sync server: takes recordings from the sync app, keeps the all-users totals and runs the chatroom.
-# One SQLite-backed Durable Object holds everything (works on Cloudflare's free plan).
+# One SQLite-backed Durable Object holds everything (on Workers Paid since 2026-12-12: 10 GB, 128 MB memory).
 name = "forever-db-sync"
 main = "src/index.js"
 compatibility_date = "2026-01-01"

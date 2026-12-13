@@ -11,5 +11,6 @@
 ## X-Website: https://github.com/foreverfraddons/forever-db
 
 Sent.lua
+BugNews.lua
 DBCollector.lua
 BugReport.lua

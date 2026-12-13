@@ -99,8 +99,11 @@ async function fetchFolder(get, version, folder, dir, haveVersion) {
 // Sent.lua belongs to this PC (written by the sync): keep it through an update of the collector
 function carryOver(folder, from, to) {
   if (folder !== "ForeverDB_Collector") return;
-  const mine = path.join(from, "Sent.lua");
-  try { if (fs.existsSync(mine) && /written by/.test(fs.readFileSync(mine, "utf8"))) fs.copyFileSync(mine, path.join(to, "Sent.lua")); } catch (e) { /* the next sync writes it again */ }
+  // (BugNews.lua too: the player's bug report news, written by this app)
+  for (const name of ["Sent.lua", "BugNews.lua"]) {
+    const mine = path.join(from, name);
+    try { if (fs.existsSync(mine) && /written by/.test(fs.readFileSync(mine, "utf8"))) fs.copyFileSync(mine, path.join(to, name)); } catch (e) { /* the next sync writes it again */ }
+  }
 }
 
 // bring the game's copy to `version`. Folders are swapped whole, so the game never sees half an addon.

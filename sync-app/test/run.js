@@ -69,6 +69,7 @@ const addonTests = (async () => {
   fs.mkdirSync(path.join(ao, "ForeverDB_Collector"));
   fs.writeFileSync(path.join(ao, "ForeverDB_Collector", "ForeverDB_Collector.toc"), "## Version: 1\n\nSent.lua\nDBCollector.lua\n");
   fs.writeFileSync(path.join(ao, "ForeverDB_Collector", "Sent.lua"), "-- written by ForeverDB Sync\nDBCollectorSync = 5\n");
+  fs.writeFileSync(path.join(ao, "ForeverDB_Collector", "BugNews.lua"), "-- written by ForeverDB Sync\nDBCollectorBugNewsAt = 7\n");
   check("addon: installed versions read", addon.installed(w).ForeverDB === "2026.12.06.83" && !addon.installed(w).ForeverDB_Full);
   check("addon: version order", addon.newer("2026.12.07.1", "2026.12.06.83") && addon.newer("2026.12.06.100", "2026.12.06.83") && !addon.newer("2026.12.06.83", "2026.12.06.83"));
   const r = await addon.update(w, "9999.01.01.1", { get: fakeGet });
@@ -83,6 +84,7 @@ const addonTests = (async () => {
   let badExtra = false; try { addon.extrasOf("## X-Extra-Files: ../evil.tga"); } catch (e) { badExtra = true; }
   check("addon: extra files can't leave the folder", badExtra && addon.extrasOf("x").length === 0);
   check("addon: this PC's Sent.lua kept", fs.readFileSync(path.join(ao, "ForeverDB_Collector", "Sent.lua"), "utf8").includes("DBCollectorSync = 5"));
+  check("addon: this PC's BugNews.lua kept", fs.readFileSync(path.join(ao, "ForeverDB_Collector", "BugNews.lua"), "utf8").includes("DBCollectorBugNewsAt = 7"));
   let threw = false;
   try { await addon.update(w, "9999.01.01.1", { get: fakeGet }); } catch (e) { threw = true; }
   check("addon: already up to date does nothing", !threw);
@@ -166,6 +168,27 @@ const devTests = (async () => {
   const sent = fs.readFileSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8");
   check("bugs: receipt with the ticket number in Sent.lua (bad ones left out)", sent.includes('DBCollectorBugsSent = {\r\n  ["k3v9x0q2m7ab"] = 42,\r\n}') && !sent.includes("junk") && /DBCollectorSync = \d+/.test(sent));
   check("bugs: the receipt file is valid Lua for the reader", lua.parse(lua.block(sent, "DBCollectorBugsSent").slice(lua.block(sent, "DBCollectorBugsSent").indexOf("{"))).k3v9x0q2m7ab === 42);
+  // 1.0.24: the game's queue (answers, thanks, read) and the news file the game reads
+  const svOut = sv.replace('\t["done"] = {', ['\t["out"] = {', '\t\t{', '\t\t\t["id"] = "o1a2b3c4d5e6",', '\t\t\t["k"] = "reply",', '\t\t\t["t"] = 43,', '\t\t\t["x"] = "Bottom floor, after the \\"lift\\".",',
+    '\t\t\t["shots"] = {', '\t\t\t\t{', '\t\t\t\t\t["name"] = "121026_161602",', '\t\t\t\t\t["t"] = 1800000000,', '\t\t\t\t}, -- [1]', '\t\t\t},', '\t\t\t["at"] = 1800000500,', '\t\t}, -- [1]',
+    '\t\t{', '\t\t\t["id"] = "o9z8y7x6w5v4",', '\t\t\t["k"] = "thanks",', '\t\t\t["t"] = 31,', '\t\t}, -- [2]', '\t\t{', '\t\t\t["id"] = "bad",', '\t\t\t["k"] = "reply",', '\t\t\t["t"] = 1,', '\t\t}, -- [3]',
+    '\t\t{', '\t\t\t["id"] = "o000000000xx",', '\t\t\t["k"] = "delete",', '\t\t\t["t"] = 1,', '\t\t}, -- [4]', '\t\t{', '\t\t\t["id"] = "o000000000yy",', '\t\t\t["k"] = "seen",', '\t\t\t["t"] = -3,', '\t\t}, -- [5]', '\t},', '\t["done"] = {'].join("\r\n"));
+  fs.writeFileSync(path.join(svb, "ForeverDB_Collector.lua"), svOut);
+  const outs = bugs.readOut(w);
+  check("talk: the game's queue read (bad id / unknown kind / bad ticket skipped)", outs.length === 2 && outs[0].k === "reply" && outs[0].ticket === 43 && outs[0].text === 'Bottom floor, after the "lift".' && outs[0].shots.length === 1 && outs[0].at === 1800000500 && outs[1].k === "thanks" && outs[1].ticket === 31);
+  check("talk: reports still read next to the queue", bugs.readReports(w).length === 1);
+  check("talk: luaStr keeps the file ASCII (accents, quotes, new lines as escapes)", col.luaStr('é "q" \\ \n') === '"\\195\\169 \\"q\\" \\\\ \\010"');
+  col.writeNews(w, [{ ticket: 43, rid: "k3v9x0q2m7ab", status: "need-info", unread: 2, title: "Arrow \"wall\" é", thanked: false, updated: 1800000000000,
+    last: [{ who: "dev", kind: "status", text: "need-info", at: 1800000000000, files: 0 }, { who: "dev", kind: "msg", text: "Which floor?\nThanks", at: 1800000001000 }, { who: "player", kind: "msg", text: "", at: 1800000002000, files: 2 }] },
+    { ticket: "x", status: "new" }, { ticket: 31, status: "fixed", thanked: true, rid: "nope", last: [] }], { o1a2b3c4d5e6: Date.now(), bad: 1 });
+  const news = fs.readFileSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "BugNews.lua"), "utf8");
+  check("talk: BugNews.lua is plain ASCII, written by the app, nothing left over", /^[\x00-\x7f]*$/.test(news) && news.startsWith("-- written by ForeverDB Sync") && !fs.existsSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "BugNews.lua.tmp")));
+  const nb = lua.parse(lua.block(news, "DBCollectorBugNews").slice(lua.block(news, "DBCollectorBugNews").indexOf("{")));
+  check("talk: news per ticket (bad ticket skipped, bad rid blanked)", nb[43] && nb[31] && !nb.x && nb[43].s === "need-info" && nb[43].u === 2 && nb[43].r === "k3v9x0q2m7ab" && nb[31].r === "" && nb[31].th === true);
+  check("talk: the last messages, who / kind / text / files", nb[43].m.length === 3 && nb[43].m[0].w === "d" && nb[43].m[0].k === "status" && nb[43].m[1].x === "Which floor?\nThanks" && nb[43].m[2].w === "p" && nb[43].m[2].f === 2 && nb[43].m[1].at === 1800000001);
+  check("talk: accented titles come back as the same UTF-8 bytes", Buffer.from(nb[43].t, "latin1").toString("utf8") === 'Arrow "wall" é');
+  const od = lua.parse(lua.block(news, "DBCollectorBugsOutDone").slice(lua.block(news, "DBCollectorBugsOutDone").indexOf("{")));
+  check("talk: sent queue items listed for the game (bad ids left out)", od.o1a2b3c4d5e6 === true && Object.keys(od).length === 1 && /DBCollectorBugNewsAt = \d+/.test(news));
   const sus = bugs.suspects(reps[0].ctx);
   check("bugs: errors point at EverArrow first (where it happens), then the others", sus[0].folder === "EverArrow" && sus.map((x) => x.folder).join() === "EverArrow,Questicus,CCPlates");
   const md = bugs.ticketMarkdown({ id: 42, title: "Arrow points through the wall", addon: "Questicus", addonTitle: "Questicus", guess: "EverArrow", sev: 3, status: "new", nick: "Ossa", created: Date.UTC(2026, 11, 10, 21, 0),

@@ -82,7 +82,7 @@ function ReloadUI() reloaded = true end
 -- load as the game does
 assert(loadfile(path))("ForeverDB_Collector", {})
 local B = ForeverDBBugReport
-check("global API", type(B) == "table" and type(B.Open) == "function" and B.version == 1)
+check("global API", type(B) == "table" and type(B.Open) == "function" and B.version == 2)
 check("slash commands /fdbbug and /bugreport", SLASH_FDBBUG1 == "/fdbbug" and SLASH_FDBBUG2 == "/bugreport" and type(SlashCmdList.FDBBUG) == "function")
 fire("ADDON_LOADED", "ForeverDB_Collector")
 check("saved variable made", type(ForeverDBBugs) == "table" and type(ForeverDBBugs.reports) == "table")
@@ -159,6 +159,9 @@ BugGrabber = { GetSessionId = function() return 7 end, GetDB = function() return
   { message = "Interface/AddOns/EverArrow/Nav.lua:12: old one", stack = "", counter = 1077, session = 4, time = "2026/12/07 07:06:00" },
   { message = "Interface/AddOns/Questicus/Route.lua:5: new one", stack = "", counter = 2, session = 7, time = "2026/12/10 17:00:00" } } end }
 B:Open()
+check("/bug without an addon opens the start page: My reports / Report a bug", win.home.shown and not win.page.shown and win.mineBtn.shown and win.newBtn.text == "Report a bug" and not win.back.shown)
+win.newBtn.scripts.OnClick()
+check("Report a bug: the form, empty, with a Back button", win.page.shown and not win.home.shown and win.back.shown and win.titleBox.text == "" and win.addonBtn.text == "Not sure / other")
 win.titleBox:SetText("Bags don't open")
 win.textBox:SetText("Pressing B does nothing after a /reload.")
 B:Submit()
@@ -175,6 +178,103 @@ check("old errors come last", r2.ctx.errors[#r2.ctx.errors].old == true)
 BugGrabber = nil
 win.reload.scripts.OnClick()
 check("reload button", reloaded)
+
+-- My reports (2026-12-12): news from ForeverDB Sync (BugNews.lua), answers / thanks / read queued for it
+local d = ForeverDBBugs
+DBCollectorBugNewsAt = time() - 5
+DBCollectorBugNews = {
+  [42] = { s = "need-info", u = 2, t = "Arrow points through the wall", r = d.done[1].id, th = false, up = time() - 600, m = {
+    { w = "d", k = "status", x = "need-info", at = time() - 600, f = 0 },
+    { w = "d", k = "msg", x = "Which floor? |cffff0000red|r |TInterface\\Icons\\x:0|t", at = time() - 600, f = 0 } } },
+  [17] = { s = "fixed", u = 0, t = "Old tooltip bug", r = "", th = false, up = time() - 86400 * 3, m = { { w = "d", k = "msg", x = "Fixed!", at = time() - 86400 * 3, f = 0 } } },
+}
+check("unread answers counted from the news", B:Unread() == 2 and B.UnreadOf(42) == 2 and B.UnreadOf(17) == 0)
+local count
+ForeverDBBugButton = { SetCount = function(_, n) count = n end }
+B.NotifyCount()
+check("the blue bug gets the number", count == 2)
+B:Open()
+check("start page: My reports shows the number, a note says there's news", win.mineBtn.text:find("2 new") and win.homeNote.text:find("news on your reports"))
+win.mineBtn.scripts.OnClick()
+check("My reports: every report with its status and new answers", win.mine.shown and win.rows[1].shown and win.rows[1].left.text:find("Bags don't open") and win.rows[1].right.text:find("Waiting")
+  and win.rows[2].left.text:find("#42") and win.rows[2].right.text:find("Need more info") and win.rows[2].right.text:find("2 new")
+  and win.rows[3].left.text:find("#17") and win.rows[3].right.text:find("Fixed") and not win.rows[4].shown)
+check("a waiting report can't be opened (no ticket yet)", rawget(win.rows[1], "ticket") == nil and rawget(win.rows[2], "ticket") == 42)
+win.rows[2].scripts.OnClick(win.rows[2])
+check("a report: its conversation and the ask for more info", win.view.shown and win.title.text:find("#42") and win.vStatus.text:find("needs more info") and win.vConvo.text:find("Which floor"))
+DBCollectorBugNews[99] = { s = "|cffff0000odd|r", u = 0, t = "Odd status", m = {} }
+B:Mine()
+local oddRow
+for i = 1, 12 do if win.rows[i].shown and win.rows[i].left.text:find("#99") then oddRow = win.rows[i] end end
+check("a status from the news can't colour the list either", oddRow and oddRow.right.text:find("||cffff0000odd||r"))
+DBCollectorBugNews[99] = nil
+B:View(42)
+check("others' text can't colour / draw in the window (| doubled)", win.vConvo.text:find("||cffff0000red||r") and win.vConvo.text:find("||TInterface"))
+check("read: its number goes at once, the read goes to the app, the bug's number follows", B:Unread() == 0 and count == 0 and #d.out == 1 and d.out[1].k == "seen" and d.out[1].t == 42)
+check("the read carries the time of the newest message shown (m), queued now (at)", d.out[1].m == time() - 600 and d.out[1].at == time())
+check("read time here is at least the newest message's (a PC clock behind the server's still counts it read)", d.seen[42] >= time())
+check("no Thanks on a report that isn't fixed", not win.vThanks.shown)
+B:Answer()
+check("an empty answer is refused", #d.out == 1 and win.vMsg.text:find("Write your answer"))
+win.answerBox:SetText("The bottom floor, right after the lift.")
+B:Snap()
+advance(0.2)
+fire("SCREENSHOT_SUCCEEDED")
+check("a screenshot for the answer (window back on the report); an older screenshot's 4-second timer doesn't cancel it", win.view.shown and win.vShotLabel.text == "Screenshots: 1 of 3" and #ForeverDBBugs.reports == 1)
+B:Answer()
+local o = d.out[2]
+check("answer queued for ForeverDB Sync with its screenshot", o and o.k == "reply" and o.t == 42 and o.x == "The bottom floor, right after the lift." and #o.shots == 1 and #o.id == 12)
+check("answer shown as waiting, box emptied, reload offered", win.vConvo.text:find("on its way") and win.answerBox.text == "" and win.vReload.shown and not win.vStatus.text:find("needs more info"))
+win.back.scripts.OnClick()
+check("Back from a report: My reports", win.mine.shown and not win.view.shown)
+win.rows[3].scripts.OnClick(win.rows[3])
+check("a fixed report: Say thanks", win.view.shown and win.vThanks.shown)
+B:Thanks(); B:Thanks()
+local th = 0
+for _, x in ipairs(d.out) do if x.k == "thanks" then th = th + 1 end end
+check("thanks queued once, button gone", th == 1 and not win.vThanks.shown)
+check("reading a report with nothing new queues nothing", #d.out == 3)
+-- the app sent them: they leave the queue at the next login
+DBCollectorBugsOutDone = { [d.out[1].id] = true, [d.out[2].id] = true }
+B.ApplyOutDone()
+check("sent items leave the queue, the rest wait", #d.out == 1 and d.out[1].k == "thanks")
+-- /reload before the server heard about the read: the app wrote the file again, still with u = 2 (review-1 #4)
+DBCollectorBugNewsAt = time() + 50; T = T + 60
+check("after a /reload with the same messages, a report you read stays read", B:Unread() == 0)
+-- a later news file without new answers: still read
+DBCollectorBugNews[42].u = 0
+check("nothing new after the app caught up", B:Unread() == 0)
+-- newer news (the developer answered again after you read it)
+T = T + 200; DBCollectorBugNewsAt = time()
+DBCollectorBugNews[42].u = 1
+table.insert(DBCollectorBugNews[42].m, { w = "d", k = "msg", x = "Thanks - fixed in the next update.", at = time() - 10, f = 0 })
+check("a newer answer counts again", B:Unread() == 1)
+-- /bug mine, /bug new
+SlashCmdList.FDBBUG("mine")
+check("/bug mine opens My reports", win.mine.shown)
+SlashCmdList.FDBBUG("new")
+check("/bug new opens the form", win.page.shown)
+-- the login line
+chat = {}
+fire("PLAYER_LOGIN"); advance(13)
+check("login: says there's news", table.concat(chat, "\n"):find("news on your bug reports") or table.concat(chat, "\n"):find("needs more info"))
+check("login: no old-app line while the app is new", not table.concat(chat, "\n"):find("older than 1.0.26"))
+-- an addon update reset BugNews.lua, but a new app wrote news here before: not "older" (review-2 #4)
+local savedAt, savedSync = DBCollectorBugNewsAt, DBCollectorSync
+DBCollectorBugNewsAt, DBCollectorSync = 0, time()
+check("BugNews.lua reset by an addon update after a new app wrote it: not called old", not B.OldApp())
+-- an older ForeverDB Sync (no BugNews.lua from it ever) can't send answers: the game says so (user, 2026-12-12)
+ForeverDBBugs.newApp = nil
+DBCollectorBugNewsAt = nil
+DBCollectorBugNews[42].u = 0                 -- (news would come first on the start page)
+B:Open()
+check("old app: the start page says answers wait for its update", B.OldApp() and win.homeNote.text:find("older than 1.0.26"))
+chat = {}
+fire("PLAYER_LOGIN"); advance(13)
+check("old app: a line in chat at login", table.concat(chat, "\n"):find("older than 1.0.26"))
+DBCollectorBugNewsAt, DBCollectorSync = savedAt, savedSync
+ForeverDBBugButton = nil
+DBCollectorBugNews = nil
 
 -- combat: opens after the fight
 InCombatLockdown = function() return true end

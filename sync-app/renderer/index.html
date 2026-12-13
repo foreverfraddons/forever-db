@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src wss: ws://localhost:*; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src wss: ws://localhost:*; img-src 'self' data: blob:; media-src blob:">
 <title>ForeverDB Sync</title>
 <link rel="stylesheet" href="app.css">
 </head>
@@ -20,7 +20,8 @@
       <button data-page="uploads"><i class="ic ic-up"></i>My uploads</button>
       <button data-page="database"><i class="ic ic-db"></i>Database</button>
       <button data-page="chat"><i class="ic ic-chat"></i>Chat <em id="navOnline"></em></button>
-      <button data-page="reports"><i class="ic ic-bug"></i>Bug reports <em id="navReports"></em></button>
+      <button data-page="reports"><i class="ic ic-bug"></i>Bug reports <em id="navReports"></em><em class="count" id="navRepUnread" hidden></em></button>
+      <button data-page="messages"><i class="ic ic-mail"></i>Messages <em class="count" id="navMsgCount" hidden></em></button>
       <button data-page="collectors" id="navCollectors" hidden><i class="ic ic-people"></i>Collectors <em id="navCollectorsOn"></em></button>
       <button data-page="tickets" id="navTickets" hidden><i class="ic ic-ticket"></i>Bug tickets <em class="count" id="navTicketCount" hidden></em></button>
       <button data-page="dev" id="navDev" hidden><i class="ic ic-dev"></i>Dev portal <em class="devdot">DEV</em></button>
@@ -45,9 +46,23 @@
         <span class="pill" id="statusPill"><i></i><span class="clip"><span id="statusText">Starting ...</span></span></span>
         <button class="btn update" id="updateBtn" hidden>Restart to update</button>
         <button class="btn primary" id="syncBtn">Sync now</button>
+        <div class="notibtns" id="notiBtns">
+          <button id="wnBtn" aria-label="What's new" title="What's new in this version"><i class="ic ic-gift"></i><em class="wndot" id="wnDot" hidden></em></button>
+          <button id="bellBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" title="Notifications"><i class="ic ic-bell"></i><em class="bellcount" id="bellCount" hidden></em></button>
+        </div>
         <div class="winbtns"><button data-win="min" aria-label="Minimise">&#x2013;</button><button data-win="max" aria-label="Maximise">&#x25A1;</button><button data-win="close" aria-label="Close">&#x2715;</button></div>
       </div>
     </header>
+    <div class="bellpanel" id="bellPanel" hidden role="dialog" aria-label="Notifications">
+      <div class="bellhead"><b>Notifications</b><button class="btn ghost" id="bellAll">Mark all read</button></div>
+      <div class="belllist" id="bellList"></div>
+    </div>
+    <div class="modal" id="wnModal" hidden role="dialog" aria-modal="true" aria-labelledby="wnTitle">
+      <div class="modalbox">
+        <div class="card-head"><h2 id="wnTitle">What's new</h2><button class="btn ghost" id="wnClose">Close</button></div>
+        <div class="wnlist" id="wnList"></div>
+      </div>
+    </div>
     <div class="updbar" id="updBar" hidden role="status">
       <span class="updicon" aria-hidden="true">&#x2191;</span>
       <div><b id="updTitle">An update is ready</b><span id="updText">Restart ForeverDB Sync to finish installing it.</span></div>
@@ -198,9 +213,22 @@
         <div class="card-head"><h2>Waiting to send</h2><span class="muted" id="repWaitNote"></span></div>
         <div id="repWaiting"></div>
       </div>
-      <div class="card">
-        <div class="card-head"><h2>Your reports</h2><span class="inline"><span class="muted" id="repMineAt"></span><button class="btn ghost" id="repRefresh">Refresh</button></span></div>
-        <div id="repMine"></div>
+      <div class="repwrap">
+        <div class="card">
+          <div class="card-head"><h2>Your reports</h2><span class="inline"><span class="muted" id="repMineAt"></span><button class="btn ghost" id="repRefresh">Refresh</button></span></div>
+          <div id="repMine"></div>
+        </div>
+        <div class="card thread" id="repThread"><div class="empty">Pick one of your reports to see its conversation with the developer.</div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-messages" hidden>
+      <div class="msgwrap" id="msgWrap">
+        <div class="card msglist" id="msgListCard" hidden>
+          <div class="card-head"><h2>Conversations</h2><span class="muted" id="msgListAt"></span></div>
+          <div class="msgrows" id="msgRows"></div>
+        </div>
+        <div class="card thread" id="msgView"><div class="empty">Loading ...</div></div>
       </div>
     </section>
 
@@ -282,5 +310,6 @@
 <script src="demo.js"></script>
 <script src="fx.js"></script>
 <script src="app.js"></script>
+<script src="talk.js"></script>
 </body>
 </html>

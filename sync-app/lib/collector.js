@@ -99,6 +99,38 @@ function writeSent(wowPath, receipts, clear, bugs) {
   fs.writeFileSync(path.join(dir, "Sent.lua"), lines.join("\r\n") + "\r\n", "ascii");
   return true;
 }
+// a Lua string literal that stays plain ASCII: every byte outside printable ASCII (UTF-8 included) as \ddd
+function luaStr(v) {
+  let out = '"';
+  for (const b of Buffer.from(String(v == null ? "" : v), "utf8")) {
+    if (b === 34 || b === 92) out += "\\" + String.fromCharCode(b);
+    else if (b >= 32 && b < 127) out += String.fromCharCode(b);
+    else out += "\\" + String(b).padStart(3, "0");
+  }
+  return out + '"';
+}
+// BugNews.lua: the player's bug reports as the server has them (status, unread answers, the last messages) and which of
+// the game's queued answers / thanks the app has sent (outDone). Its own file so writing it never touches Sent.lua.
+function writeNews(wowPath, reports, outDone) {
+  const dir = path.join(wowPath, "Interface", "AddOns", "ForeverDB_Collector");
+  if (!fs.existsSync(dir)) return false;
+  const sec = (ms) => Math.floor((Number(ms) || 0) / 1000);
+  const L = ["-- written by ForeverDB Sync", "DBCollectorBugNewsAt = " + sec(Date.now()), "DBCollectorBugNews = {"];
+  for (const r of (reports || []).slice(0, 50)) {
+    const t = Number(r.ticket);
+    if (!Number.isInteger(t) || t <= 0) continue;
+    const msgs = (r.last || []).slice(-6).map((m) => `{ w = ${luaStr(m.who === "dev" ? "d" : "p")}, k = ${luaStr(m.kind || "msg")}, x = ${luaStr(String(m.text || "").slice(0, 400))}, at = ${sec(m.at)}, f = ${Math.max(0, Number(m.files) || 0)} }`);
+    L.push(`  [${t}] = { s = ${luaStr(r.status || "new")}, u = ${Math.max(0, Number(r.unread) || 0)}, t = ${luaStr(String(r.title || "").slice(0, 120))}, r = ${luaStr(/^[0-9a-z]{12}$/.test(String(r.rid || "")) ? r.rid : "")}, th = ${r.thanked ? "true" : "false"}, up = ${sec(r.updated)}, m = { ${msgs.join(", ")} } },`);
+  }
+  L.push("}");
+  L.push("DBCollectorBugsOutDone = {");
+  for (const id of Object.keys(outDone || {})) if (/^[0-9a-z]{12}$/.test(id)) L.push(`  [${luaStr(id)}] = true,`);
+  L.push("}");
+  const file = path.join(dir, "BugNews.lua"), tmp = file + ".tmp";
+  fs.writeFileSync(tmp, L.join("\r\n") + "\r\n", "ascii");
+  fs.renameSync(tmp, file);
+  return true;
+}
 const collectorInstalled = (wowPath) => fs.existsSync(path.join(wowPath, "Interface", "AddOns", "ForeverDB_Collector", "DBCollector.lua"));
 
-module.exports = { TABLES, LABELS, findWow, isWowPath, svFiles, readBatch, readBatches, writeSent, collectorInstalled };
+module.exports = { TABLES, LABELS, findWow, isWowPath, svFiles, readBatch, readBatches, writeSent, writeNews, luaStr, collectorInstalled };

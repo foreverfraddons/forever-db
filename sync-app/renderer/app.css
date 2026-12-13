@@ -354,3 +354,63 @@ nav button[hidden] { display: none; }
 .addonlist2 .ad.off span { color: var(--text3); text-decoration: line-through; }
 .linkbtn { background: none; border: 0; padding: 0; color: var(--mint); cursor: pointer; font: inherit; text-align: left; } .linkbtn:hover { text-decoration: underline; }
 @media (max-width: 1150px) { .coltiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .colwrap { grid-template-columns: 300px 1fr; } .colgrid { grid-template-columns: 1fr; } }
+
+/* 1.0.24: the bell, What's new, ticket conversations, messages */
+.ic-mail { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h18v14H3zm2 2v.6l7 4.6 7-4.6V7zm0 3v7h14v-7l-7 4.6z'/%3E%3C/svg%3E"); }
+.ic-bell { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a1.5 1.5 0 011.5 1.5v.7A6 6 0 0118 10v4.5l2 2.5v1H4v-1l2-2.5V10a6 6 0 014.5-5.8v-.7A1.5 1.5 0 0112 2zm-2 18h4a2 2 0 01-4 0z'/%3E%3C/svg%3E"); }
+.ic-gift { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 2A2.5 2.5 0 0112 3.4 2.5 2.5 0 0115.5 2 2.5 2.5 0 0118 5.5c0 .5-.1 1-.4 1.5H21v4h-1v10H4V11H3V7h3.4A2.5 2.5 0 016 5.5 2.5 2.5 0 018.5 2zM11 9H5v1h6zm2 0v1h6V9zm-2 3H6v7h5zm2 0v7h5v-7zM8.5 4a1.5 1.5 0 000 3H11V6.5A2.5 2.5 0 008.5 4zm7 0A2.5 2.5 0 0013 6.5V7h2.5a1.5 1.5 0 000-3z'/%3E%3C/svg%3E"); }
+.notibtns { position: fixed; top: 0; right: 138px; z-index: 8; display: flex; }
+.notibtns button { position: relative; width: 42px; height: 32px; background: none; border: 0; color: var(--text2); cursor: pointer; display: grid; place-items: center; }
+.notibtns button:hover, .notibtns button[aria-expanded="true"] { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+.notibtns button:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+.notibtns .ic { width: 17px; height: 17px; }
+.bellcount { position: absolute; top: 3px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--bad); color: #2a0808; font: 800 10.5px/16px "Segoe UI", sans-serif; font-style: normal; text-align: center; }
+.wndot { position: absolute; top: 7px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.25); }
+.bellcount[hidden], .wndot[hidden], .bellpanel[hidden], .modal[hidden] { display: none; }
+.bellpanel { position: fixed; top: 34px; right: 96px; z-index: 12; width: 380px; max-height: min(70vh, 520px); display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
+.bellhead { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 8px; border-bottom: 1px solid var(--line); }
+.belllist { overflow: auto; padding: 4px 0; }
+.belllist button { display: grid; grid-template-columns: 10px 1fr; gap: 2px 10px; width: 100%; text-align: left; background: none; border: 0; padding: 10px 14px; cursor: pointer; color: var(--text2); border-bottom: 1px solid var(--line); }
+.belllist button:hover { background: var(--panel2); } .belllist button:last-child { border-bottom: 0; }
+.belllist button i { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: transparent; }
+.belllist button.unread i { background: var(--mint); } .belllist button.unread span { color: var(--text); }
+.belllist button.k-needinfo.unread i { background: var(--warn); }
+.belllist small { grid-column: 2; color: var(--text3); font-size: 11.5px; }
+.modal { position: fixed; inset: 0; z-index: 20; background: rgba(3, 8, 8, 0.75); display: grid; place-items: center; padding: 40px; }
+.modalbox { width: min(640px, 100%); max-height: 80vh; overflow: auto; background: var(--panel); border: 1px solid var(--line2); border-radius: var(--r); padding: 18px 22px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
+.wnlist section { border-top: 1px solid var(--line); padding: 12px 0 6px; } .wnlist section:first-child { border-top: 0; }
+.wnlist h3 { margin: 0 0 6px; font-size: 14px; } .wnlist h3 small { color: var(--text3); font-weight: 400; margin-left: 8px; }
+.wnlist ul { margin: 0; padding-left: 18px; color: var(--text2); line-height: 1.55; } .wnlist .now { color: var(--mint); font-size: 11px; font-weight: 700; margin-left: 8px; letter-spacing: 0.04em; }
+.repwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.rep.click { cursor: pointer; border-radius: 10px; } .rep.click:hover { background: var(--panel2); } .rep.on { background: var(--panel2); outline: 1px solid var(--line2); }
+.rep .unread, .msgrows .unread { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--bad); color: #2a0808; font-weight: 800; font-size: 11.5px; display: inline-grid; place-items: center; margin-left: 6px; }
+.thread { display: flex; flex-direction: column; gap: 10px; min-height: 320px; }
+.thread .msgs { display: flex; flex-direction: column; gap: 8px; max-height: 52vh; overflow: auto; padding-right: 4px; }
+.msg { max-width: 86%; padding: 9px 12px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.dev { align-self: flex-start; border-left: 3px solid var(--mint); } .msg.me { align-self: flex-end; background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.25); }
+.msg small { display: block; color: var(--text3); font-size: 11px; margin-top: 4px; white-space: normal; }
+.msg.sys { align-self: center; background: none; border: 0; color: var(--text3); font-size: 12px; padding: 2px; }
+.msg.thanks { align-self: center; color: var(--good); background: rgba(111, 227, 165, 0.1); border-color: rgba(111, 227, 165, 0.25); }
+.files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.files button { padding: 0; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); overflow: hidden; cursor: pointer; width: 120px; height: 72px; display: grid; place-items: center; color: var(--text3); font-size: 11.5px; }
+.files img { width: 100%; height: 100%; object-fit: cover; } .files video { max-width: 320px; max-height: 200px; border-radius: 8px; background: #000; }
+.compose { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.compose textarea { background: var(--bg); border: 1px solid var(--line2); border-radius: 10px; padding: 9px 12px; color: var(--text); font: inherit; resize: vertical; min-height: 64px; }
+.compose textarea:focus-visible { outline: 2px solid var(--mint); outline-offset: 1px; }
+.compose .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .compose .row .note { flex: 1; color: var(--text3); font-size: 12.5px; }
+.compose .note.bad { color: var(--bad); } .compose .note.good { color: var(--good); }
+.attach { display: flex; flex-wrap: wrap; gap: 6px; } .attach span { background: var(--panel2); border: 1px solid var(--line2); border-radius: 8px; padding: 3px 8px; font-size: 12px; color: var(--text2); }
+.attach span.bad { color: var(--bad); border-color: rgba(255, 143, 143, 0.4); } .attach span button { background: none; border: 0; color: var(--text3); cursor: pointer; margin-left: 4px; }
+.askbox { border: 1px solid rgba(242, 198, 109, 0.4); background: rgba(242, 198, 109, 0.08); border-radius: 10px; padding: 9px 12px; color: var(--warn); font-size: 13px; }
+.btn.thanks { border-color: rgba(111, 227, 165, 0.45); color: var(--good); }
+.msgwrap { display: grid; grid-template-columns: 1fr; gap: 16px; } .msgwrap.owner { grid-template-columns: 300px minmax(0, 1fr); }
+.msgrows button { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 6px; cursor: pointer; color: var(--text); }
+.msgrows button:first-child { border-top: 0; } .msgrows button.on, .msgrows button:hover { background: var(--panel2); border-radius: 8px; }
+.msgrows small { grid-column: 1 / -1; color: var(--text3); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tix .unread { margin-left: auto; } .tix .heart { color: var(--good); margin-left: 6px; }
+@media (max-width: 1150px) { .repwrap, .msgwrap.owner { grid-template-columns: 1fr; } }
+.compose .row .note { background: none; border: 0; padding: 0; margin: 0; min-height: 0; }
+/* review-1 #12: the bell list and What's new take clicks, not window drags */
+.bellpanel, .modal, .modalbox { -webkit-app-region: no-drag; }
+.note.warn { background: rgba(242, 198, 109, 0.12); color: var(--warn); }
+.compose .row.locked .btn.ghost:not(.dropfiles) { opacity: 0.45; pointer-events: none; }

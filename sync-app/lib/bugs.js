@@ -33,6 +33,29 @@ function readReports(wowPath) {
   return out;
 }
 
+// what the game queued for the app (ForeverDBBugs.out): answers to the developer, thanks, "read it in game"
+// { id, k = "reply" | "thanks" | "seen", t = ticket, x = text, shots = { {name, t} }, at = seconds }
+function readOut(wowPath) {
+  const out = [];
+  for (const a of col.svFiles(wowPath)) {
+    let text;
+    try { text = fs.readFileSync(a.file, "utf8"); } catch (e) { continue; }
+    if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+    const b = lua.block(text, "ForeverDBBugs");
+    if (!b) continue;
+    let data;
+    try { data = lua.parse(b.slice(b.indexOf("{"))); } catch (e) { continue; }
+    for (const o of arr(data && data.out)) {
+      if (!o || typeof o !== "object" || !/^[0-9a-z]{12}$/.test(String(o.id || ""))) continue;
+      const k = String(o.k || ""), t = Number(o.t);
+      if (!["reply", "thanks", "seen"].includes(k) || !Number.isInteger(t) || t <= 0) continue;
+      // at = when it was queued; m = (a read) the time of the newest message the game showed
+      out.push({ account: a.account, id: o.id, k, ticket: t, text: String(o.x || "").slice(0, 3000), shots: arr(o.shots).slice(0, 3), at: Number(o.at) || 0, m: Number(o.m) || 0 });
+    }
+  }
+  return out;
+}
+
 // WoWScrnShot_MMDDYY_HHMMSS.jpg (local time) -> ms
 function shotTime(name) {
   const m = /(\d\d)(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)/.exec(String(name || ""));
@@ -263,5 +286,5 @@ function ticketMarkdown(b, shotFiles = []) {
 }
 
 const bugs_folderName = (b) => folderName(b);
-module.exports = { SEV, STATUS, CHATS, readReports, shotTime, findShot, prepareShot, suspects, ticketMarkdown, ticketName, folderName, safe,
+module.exports = { SEV, STATUS, CHATS, readReports, readOut, shotTime, findShot, prepareShot, suspects, ticketMarkdown, ticketName, folderName, safe,
   isStale, chatOf, chatsFor, jobsFile, jobHeader, jobText, addJob, jobStatus, SLUG_OK };
