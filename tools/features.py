@@ -20,7 +20,7 @@ import re
 PROFESSIONS = {164, 165, 171, 185, 186, 197, 202, 333, 129, 356, 182, 393, 755}
 # race bits; Forever also marks its own faction quests with bit 32 (Alliance) / bit 33 (Horde) (independent review 1)
 HORDE, ALLIANCE = 2 | 16 | 32 | 128 | (1 << 33), 1 | 4 | 8 | 64 | (1 << 32)
-JUNK_TITLE = re.compile(r"<\s*(unused|nyi|test|txt)\s*>|^\s*\[?(unused|test)\b", re.I)
+JUNK_TITLE = re.compile(r"<\s*(unused|nyi|test|txt)\s*>", re.I)     # (not "Test of Faith": only the <...> tags)
 ZONE_SAMPLE = 400            # spawn points looked at per object / npc for its zones
 TOP_ITEMS = 8
 
@@ -309,8 +309,8 @@ def rares(db, place, loot=None):
         if not isinstance(row, list) or len(row) < 5 or row[4] not in (2, 4):
             continue
         n = _k(npc)
-        if _get(db.get("nfac") or {}, n):
-            continue                          # friendly to a side: a guard / officer the client ranks rare elite
+        if _get(db.get("nfac") or {}, n) in ("A", "H"):
+            continue                          # friendly to one side: a guard / officer the client ranks rare elite
         e = {"r": row[4], "lv": [row[2], row[3]]}
         z = zones(db, "c%s" % n, place)
         if z:

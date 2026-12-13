@@ -1019,6 +1019,11 @@ def feature_checks(tmp, check):
     check("review 1: <UNUSED> titles and blank rows are unobtainable, not gaps", "u" in d3["qflag"][50] and "u" in d3["qflag"][51]
           and "q50" not in d3["gaps"] and "q51" not in d3["gaps"])
     check("review 1: a profession rank spell isn't a recipe", 2018 not in d3["recipe"])
+    d4 = {"quest": {1149: ["Test of Faith"], 52: ["<TEST> Thing"]}, "qg": {1149: ["c10"], 52: ["c10"]},
+          "npc": {5: ["Brontus", None, 27, 27, 4], 6: ["Peacekeeper", None, 60, 60, 2]}, "nfac": {5: "AH", 6: "A"}}
+    F.build_all(d4, place)
+    check("review 2: 'Test of Faith' is a real quest, '<TEST> Thing' isn't", "u" not in d4["qflag"].get(1149, "") and "u" in d4["qflag"][52])
+    check("review 2: a rare friendly to both lists (killable) stays, a one-side guard goes", 5 in d4["rarenpc"] and 6 not in d4["rarenpc"])
     check("review 1: a crate with a (non-gathering) lock isn't ore; a container of a key isn't a treasure",
           3689 not in d3["gnode"] and 2689 not in d3["treasure"] and 3689 in d3["treasure"])
     old = {"id": "aaaaaaaaaaaa", "lootw": {str(cur - 30): {"c:6": {"n": 3, "i": {"2589": 1}}}}}

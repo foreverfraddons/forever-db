@@ -1666,7 +1666,11 @@ function C:CheckInstall(quiet)
   end
   C.installIssues = issues
   -- at login: said once a day for the same problems (PLAYER_LOGIN also fires on every /reload)
-  local sig, d = table.concat(issues, "|"), D()
+  -- (kept in its own saved variable, never in the uploaded DBCollectorData - review 2: it named the player's addons
+  -- and the checkup counted the unknown keys as junk)
+  local sig = table.concat(issues, "|")
+  local d = rawget(_G, "DBCollectorLocal")
+  if type(d) ~= "table" then d = {}; DBCollectorLocal = d end
   if quiet and #issues > 0 and d.installSaid == sig and now() - (tonumber(d.installAt) or 0) < 86400 then return issues end
   if #issues > 0 then d.installSaid, d.installAt = sig, now() else d.installSaid, d.installAt = nil, nil end
   if #issues > 0 then

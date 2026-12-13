@@ -202,7 +202,8 @@ class Comb:
         keep = {}
         relay_q = var == "QuesticusCollect"
         for t, v in data.items():
-            if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink", "ahseen", "runCur", "cleared", "peers"):   # the collector's own state
+            if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink", "ahseen", "runCur", "cleared", "peers",
+                     "installSaid", "installAt"):   # the collector's own state
                 continue
             if t in ("ah", "ahsold", "ahscan"):         # auction house: checked and archived by tools/economy.py
                 continue

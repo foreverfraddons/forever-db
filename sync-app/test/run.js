@@ -50,6 +50,9 @@ check("auction scans receipt with clear-after-sending", fs.readFileSync(path.joi
   check("auction scans already sent are left out of the upload (and its counts)",
     b2.counts.ah === 1 && !/1800000040|1800000010/.test(b2.block) && /1800000090/.test(b2.block) && b2.counts.npc === 1);
   check("nothing sent: the block is unchanged", col.dropSentScans(txt) === txt);
+  const f3 = path.join(tmp, "inst.lua");
+  fs.writeFileSync(f3, 'DBCollectorData = {\n\t["id"] = "abc123abc123",\n\t["installSaid"] = "Questicus uses ForeverDB_Nav",\n\t["installAt"] = 1800000000,\n\t["npc"] = {\n\t},\n}\n');
+  check("an old collector's install-check memory isn't uploaded", !/install/.test(col.readBatch(f3, "acc").block));
   // a rename the antivirus blocks is tried again, then the file is copied over (Windows)
   const rn = fs.renameSync; let tries = 0;
   fs.renameSync = () => { tries++; const e = new Error("busy"); e.code = "EBUSY"; throw e; };

@@ -230,7 +230,7 @@ Tables:
 | `recipe` | `{spell: {s = skill line, l = learnable at, y / g / r = yellow / green / grey at, m = item made, re = {reagent item: count}, t = {trainer npc, ...}, i = {recipe item that teaches it, ...}}}` every profession recipe that makes an item or uses reagents (the client's SkillLineAbility + spells, the servers' trainers, recipe items' "teaches" effect); not the rank / ability spells, nor recipes for items the database has no name for |
 | `rmade` | `{item: {recipe spell, ...}}` what makes an item |
 | `gnode` | `{object: {k = "h" herb / "m" ore / "f" fishing pool, sk = skill needed (nil = not known), z = {uiMap: spawns}, i = {items it gives}}}` gathering nodes: the skill from the client's locks, fishing pools from the server databases, else (no lock) by what it gives; spots in `spw` / `spm` (servers + recordings) |
-| `rarenpc` | hostile rares (NPCs friendly to a side are left out): `{npc: {r = 2 rare elite / 4 rare, lv = {min, max}, z = {uiMap: spawns}, n = sightings recorded, gap = shortest gap between two sightings in seconds (a respawn hint), i = {items it drops}}}` |
+| `rarenpc` | rares you can fight (NPCs friendly to only one side - guards, officers - are left out): `{npc: {r = 2 rare elite / 4 rare, lv = {min, max}, z = {uiMap: spawns}, n = sightings recorded, gap = shortest gap between two sightings in seconds (a respawn hint), i = {items it drops}}}` |
 | `treasure` | `{object: {lp = lockpicking skill (0 = none), z = {uiMap: spawns}, i = {items}}}` lootable objects with a known spot that aren't gathering nodes, quest givers / objectives, crafting spots or containers whose most likely item is a quest item or key (chests, footlockers, clams ...) |
 | `secret` | `{"o<object>" / "c<npc>" / "q<quest>" / "i<item>": text}` hidden objects and secret chains, entered by hand in `fixes.json` with the source of each |
 
@@ -307,7 +307,8 @@ the build only stamps its version.
 - **Install check (v8):** 20 s after login it says (only when something is wrong; the same problems once a day) if this isn't the WoW Forever
   1.60 client, if the ForeverDB folder is missing, switched off or from another build than the collector, or if an
   addon that requires ForeverDB_Full / _Locales / _Nav / _Nav_Instances (RequiredDeps) finds that folder missing or switched off.
-  `/dbc check` runs it any time. `DBCollector:CheckInstall()` returns the list.
+  `/dbc check` runs it any time. `DBCollector:CheckInstall()` returns the list. What it last said is kept in its own
+  saved variable, `DBCollectorLocal`, never in the uploaded `DBCollectorData`.
 - **Recent loot (v8):** `lootw[week][key] = { n, i }` - the same loot tallies per week (`time() / 604800`), the last 5
   weeks kept; the database turns them into `seenr` (the last 4 weeks). Not shared in game, not counted separately by
   the sync app (it mirrors `loot`).

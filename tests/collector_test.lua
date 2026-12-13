@@ -521,6 +521,8 @@ do
   C:CheckInstall(true)
   DEFAULT_CHAT_FRAME.AddMessage = real
   check("install check: the same problems aren't said again at the next /reload", said == 0)
+  check("install check: its memory isn't in the uploaded data", DBCollectorData.installSaid == nil and DBCollectorData.installAt == nil
+    and type(DBCollectorLocal) == "table" and DBCollectorLocal.installSaid)
   addons.ForeverDB_Nav = { v = "x", on = 1 }
   check("install check: all in place = nothing said", #C:CheckInstall(true) == 0)
   addons.ForeverDB.v = "2026.12.12.200"

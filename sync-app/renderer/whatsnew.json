@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.0.28",
+    "date": "2026-12-13",
+    "lines": [
+      "Leaves the collector's install-check notes out of uploads (they stay on your PC)."
+    ]
+  },
+  {
     "version": "1.0.27",
     "date": "2026-12-13",
     "lines": [

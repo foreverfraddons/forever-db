@@ -89,7 +89,7 @@ function readBatch(file, account) {
   if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
   let block = lua.block(text, "DBCollectorData");
   if (!block) return null;
-  for (const k of ["recent", "pend", "rpend", "ahseen"]) block = lua.dropKey(block, k);
+  for (const k of ["recent", "pend", "rpend", "ahseen", "installSaid", "installAt"]) block = lua.dropKey(block, k);   // (installs of collector v8 before DBCollectorLocal)
   const ds = dropSent(block);
   block = ds.text;
   const data = ds.data || lua.parse(block.slice(block.indexOf("{")));
