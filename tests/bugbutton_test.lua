@@ -41,7 +41,7 @@ function InCombatLockdown() return false end
 local opened = 0
 ForeverDBBugReport = { Open = function() opened = opened + 1 end }
 
-local function load() frames = {}; timers = {}; ForeverDBBugButtonFrame, ForeverDBBugButtonAsk = nil, nil; assert(loadfile(path))("ForeverDB_BugButton", {}) end
+local function load() frames = {}; timers = {}; assert(loadfile(path))("ForeverDB_BugButton", {}) end
 
 -- first login: nothing on screen, asks after a while (waits while the collector's own question shows)
 load()
@@ -49,16 +49,16 @@ local BB = ForeverDBBugButton
 check("global API", type(BB) == "table" and BB.Command and BB.SetOn)
 DBCollectorWindow = widget("Frame"); DBCollectorWindow.shown = true
 fire("PLAYER_LOGIN")
-check("no bug before the player says yes", not (ForeverDBBugButtonFrame and ForeverDBBugButtonFrame.shown))
+check("no bug before the player says yes", not (ForeverDBBugButton.btn and ForeverDBBugButton.btn.shown))
 advance(26)
-check("waits while the collector's question is on screen", not ForeverDBBugButtonAsk)
+check("waits while the collector's question is on screen", not ForeverDBBugButton.ask)
 DBCollectorWindow.shown = false
 advance(11)
-check("then asks once", ForeverDBBugButtonAsk and ForeverDBBugButtonAsk.shown and ForeverDBBugButtonAsk.text.text:find("AddOns list"))
-check("the first-launch question sits on the top layer, brought to the front", ForeverDBBugButtonAsk.strata == "TOOLTIP" and ForeverDBBugButtonAsk.toplevel == true and (rawget(ForeverDBBugButtonAsk, "raised") or 0) >= 1)
-ForeverDBBugButtonAsk.yes.scripts.OnClick()
-local b = ForeverDBBugButtonFrame
-check("yes: the bug shows, top centre, with its art", b and b.shown and not ForeverDBBugButtonAsk.shown and b.points[1][1] == "TOP" and b.icon.texture:find("ForeverDB_BugButton\\Media\\bug", 1, true))
+check("then asks once", ForeverDBBugButton.ask and ForeverDBBugButton.ask.shown and ForeverDBBugButton.ask.text.text:find("AddOns list"))
+check("the first-launch question sits on the top layer, brought to the front", ForeverDBBugButton.ask.strata == "TOOLTIP" and ForeverDBBugButton.ask.toplevel == true and (rawget(ForeverDBBugButton.ask, "raised") or 0) >= 1)
+ForeverDBBugButton.ask.yes.scripts.OnClick()
+local b = ForeverDBBugButton.btn
+check("yes: the bug shows, top centre, with its art", b and b.shown and not ForeverDBBugButton.ask.shown and b.points[1][1] == "TOP" and b.icon.texture:find("ForeverDB_BugButton\\Media\\bug", 1, true))
 check("choice saved", ForeverDBBugButtonDB.on == true and ForeverDBBugButtonDB.asked)
 b.scripts.OnEnter(b)
 check("tooltip says what it does and how to turn it off", table.concat(tip, "\n"):find("Report a bug") and table.concat(tip, "\n"):find("AddOns list"))
@@ -72,10 +72,10 @@ check("right-click hides it for now, setting kept", not b.shown and ForeverDBBug
 -- next login: shows straight away where it was left, no question
 load()
 fire("PLAYER_LOGIN")
-b = ForeverDBBugButtonFrame
+b = ForeverDBBugButton.btn
 check("next login: shown at once at its saved spot", b and b.shown and b.points[1][1] == "TOPLEFT" and b.points[1][4] == 300)
 advance(60)
-check("no second question", not ForeverDBBugButtonAsk)
+check("no second question", not ForeverDBBugButton.ask)
 ForeverDBBugButton:Command("off")
 check("/bug button off", not b.shown and ForeverDBBugButtonDB.on == false)
 ForeverDBBugButton:Command("")
@@ -97,22 +97,22 @@ check("bad input: no number, no error", not b.badge.shown and ForeverDBBugButton
 -- at login it asks the report window for the number (the collector loads first)
 ForeverDBBugReport.Unread = function() return 3 end
 load(); fire("PLAYER_LOGIN")
-check("login: number from the report window", ForeverDBBugButtonFrame.badge.shown and ForeverDBBugButtonFrame.badge.text.text == "3")
+check("login: number from the report window", ForeverDBBugButton.btn.badge.shown and ForeverDBBugButton.btn.badge.text.text == "3")
 ForeverDBBugReport.Unread = function() error("broken") end
 load(); fire("PLAYER_LOGIN")
-check("login: a failing report window doesn't break the bug", ForeverDBBugButtonFrame.shown and not ForeverDBBugButtonFrame.badge.shown)
+check("login: a failing report window doesn't break the bug", ForeverDBBugButton.btn.shown and not ForeverDBBugButton.btn.badge.shown)
 ForeverDBBugReport.Unread = nil
-b = ForeverDBBugButtonFrame
+b = ForeverDBBugButton.btn
 
 -- "No thanks" on a fresh install
 ForeverDBBugButtonDB = nil
 load()
 fire("PLAYER_LOGIN")
 advance(26)
-ForeverDBBugButtonAsk.no.scripts.OnClick()
-check("no thanks: nothing shows, never asked again", not (ForeverDBBugButtonFrame and ForeverDBBugButtonFrame.shown) and ForeverDBBugButtonDB.on == false and ForeverDBBugButtonDB.asked)
+ForeverDBBugButton.ask.no.scripts.OnClick()
+check("no thanks: nothing shows, never asked again", not (ForeverDBBugButton.btn and ForeverDBBugButton.btn.shown) and ForeverDBBugButtonDB.on == false and ForeverDBBugButtonDB.asked)
 load(); fire("PLAYER_LOGIN"); advance(60)
-check("still nothing after the next login", not ForeverDBBugButtonAsk and not (ForeverDBBugButtonFrame and ForeverDBBugButtonFrame.shown))
+check("still nothing after the next login", not ForeverDBBugButton.ask and not (ForeverDBBugButton.btn and ForeverDBBugButton.btn.shown))
 
 print(fails == 0 and "all bug button checks passed" or (fails .. " FAILED"))
 os.exit(fails == 0 and 0 or 1)

@@ -371,7 +371,8 @@ function renderTicket() {
   facts.append(fact("Character", `level ${c.level || "?"} ${c.race || ""} ${c.class || ""}`), fact("Group / fight", (c.group || "solo") + (c.combat ? " · in combat" : "") + (c.fps ? " · " + c.fps + " fps" : "")));
   view.append(facts);
   view.append(el("h3", "", "What the player wrote"), el("div", "said", b.text));
-  if (b.shots) {
+  if (b.shots && b.shotsGone) view.append(el("h3", "", "Screenshots"), el("p", "muted", b.shots + " screenshot(s) - deleted from the server (30 days after the ticket closed, or by you)."));
+  else if (b.shots) {
     view.append(el("h3", "", "Screenshots"));
     const th = el("div", "thumbs");
     for (let n = 1; n <= b.shots; n++) {
@@ -381,6 +382,10 @@ function renderTicket() {
     }
     view.append(th);
     if (c.missingShots && c.missingShots.length) view.append(el("p", "muted", c.missingShots.length + " screenshot(s) weren't found on the player's PC."));
+  }
+  if (c.shotsRefused) {
+    if (!b.shots) view.append(el("h3", "", "Screenshots"));
+    view.append(el("p", "muted", c.shotsRefused + " screenshot(s) couldn't be stored - the server had no room that day."));
   }
   view.append(ticketThread(b));
   const errs = Array.isArray(c.errors) ? c.errors : [];

@@ -33,7 +33,8 @@ local function place()
 end
 local function build()
   if btn or not CreateFrame or not UIParent then return btn end
-  local b = CreateFrame("Button", "ForeverDBBugButtonFrame", UIParent)
+  local b = CreateFrame("Button", nil, UIParent)          -- (no global name - audit 2026-12-13 #16; BB.btn)
+  BB.btn = b
   b:SetSize(34, 34)
   b:SetFrameStrata("MEDIUM")
   b:SetClampedToScreen(true)
@@ -90,7 +91,7 @@ local function build()
   b:SetScript("OnMouseUp", function(self) self.icon:ClearAllPoints(); self.icon:SetAllPoints() end)
   b:SetScript("OnClick", function(_, mouse)
     if mouse == "RightButton" then
-      BB:Hide(true)
+      BB:Hide()
       say("bug button hidden until your next login. /bug button brings it back; untick \"ForeverDB - Bug Button\" in the AddOns list to turn it off for good.")
       return
     end
@@ -130,7 +131,8 @@ local ask
 local function closeAsk() if ask then ask:Hide() end end
 local function showAsk()
   if not ask then
-    local f = CreateFrame("Frame", "ForeverDBBugButtonAsk", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+    local f = CreateFrame("Frame", nil, UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)   -- (BB.ask)
+    BB.ask = f
     f:SetSize(440, 196)
     f:SetPoint("CENTER", 0, 140)
     f:SetFrameStrata("TOOLTIP")                      -- on top of every other addon's window, like the report window

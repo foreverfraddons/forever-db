@@ -83,6 +83,17 @@ $("#wnModal").addEventListener("click", (e) => { if (e.target.id === "wnModal") 
 
 // ------------------------------------------------------------------ files in a conversation (pictures, videos)
 const blobs = new Map();          // "msg/n/owner" -> blob: URL (kept while the app runs)
+// at most 20 kept in memory (videos are big): the oldest that isn't on screen goes (audit 2026-12-13 #18). Leaving a
+// conversation lets go of everything no longer shown (review R-1 F4).
+const onScreen = () => new Set([...document.querySelectorAll("img[src^='blob:'], video[src^='blob:']")].map((x) => x.src));
+function trimBlobs(all, keep) {
+  const shown = onScreen();
+  for (const [k, u] of [...blobs]) {
+    if (!all && blobs.size <= 20) break;
+    if (k === keep || shown.has(u) || u === ($("#lightImg") && $("#lightImg").src)) continue;   // (keep = the one just loaded - review R-1 N4)
+    blobs.delete(k); URL.revokeObjectURL(u);
+  }
+}
 // two at a time, like the server allows; "busy" is waited out (review-5 #1)
 let fetching = 0;
 const waiting = [];
@@ -90,7 +101,7 @@ const slot = () => new Promise((ok) => { if (fetching < 2) { fetching++; ok(); }
 const unslot = () => { const next = waiting.shift(); if (next) next(); else fetching--; };
 async function fileUrl(msg, n, asOwner) {
   const k = msg + "/" + n + "/" + (asOwner ? 1 : 0);
-  if (blobs.has(k)) return blobs.get(k);
+  if (blobs.has(k)) { const u0 = blobs.get(k); blobs.delete(k); blobs.set(k, u0); return u0; }      // (most recently used last)
   let r;
   await slot();
   try {
@@ -104,6 +115,7 @@ async function fileUrl(msg, n, asOwner) {
   if (!r.ok) throw new Error(r.error);
   const url = URL.createObjectURL(new Blob([r.bytes], { type: r.type }));
   blobs.set(k, url);
+  trimBlobs(false, k);
   return url;
 }
 function filesOf(m, asOwner) {
@@ -231,6 +243,7 @@ async function openReport(ticket) {
   drawReport(r.report, r.messages);
 }
 function drawReport(rep, messages) {
+  setTimeout(() => trimBlobs(true), 0);           // (the old conversation is gone from the page now)
   const v = $("#repThread"); v.replaceChildren();
   const head = el("div", "tkhead"); head.append(el("span", "tnum", "#" + rep.ticket), el("h2", "", rep.title)); v.append(head);
   const chips = el("div", "chips"); chips.append(chipFor(rep.status), el("span", "chip", rep.addonTitle || rep.addon || "Not sure which addon")); v.append(chips);
@@ -306,12 +319,14 @@ async function drawPlayerDm() {
 
 // ------------------------------------------------------------------ the owner's ticket view: the conversation
 function ticketThread(b) {
+  setTimeout(() => trimBlobs(true), 0);           // (the old conversation is gone from the page now)
   const wrap = el("div");
   wrap.append(el("h3", "", "Conversation with the player"));
   wrap.append(threadView(b.messages || [], "dev", true));
   if (b.thanked) wrap.append(el("p", "muted", "♥ The player said thanks."));
   // free the server's space now instead of 30 days after the ticket closes (user, 2026-12-12)
-  const live = (b.messages || []).reduce((n, m) => n + (m.list || []).filter((f) => !f.gone).length, 0);
+  // (the report's own screenshots count too)
+  const live = (b.messages || []).reduce((n, m) => n + (m.list || []).filter((f) => !f.gone).length, 0) + (b.shots && !b.shotsGone ? b.shots : 0);
   if (live) {
     const del = el("button", "btn ghost", `Delete this ticket's ${live} file${live === 1 ? "" : "s"} now`);
     del.title = "Pictures and videos the player attached - the messages stay. Otherwise they go 30 days after the ticket is closed.";

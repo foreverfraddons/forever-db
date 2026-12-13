@@ -1,3 +1,4 @@
+import { Tries, checkAdminKey } from "./guard.js";
 // Dev portal: tester accounts and direct access to the addons' GitHub repositories.
 //
 // Accounts are made only by the owner, with his admin tool (Bearer ADMIN_KEY, or MOD_KEY when no ADMIN_KEY is set).
@@ -59,7 +60,7 @@ export class Dev {
   constructor(hub) {
     this.hub = hub;
     this.cache = new Map();
-    this.tries = new Map();         // sign-in attempts: key -> [count, since]
+    this.tries = new Tries();       // sign-in attempts in time windows (old ones dropped - audit 2026-12-13 #3)
     const sql = hub.sql;
     sql.exec(`
       CREATE TABLE IF NOT EXISTS devs (name TEXT PRIMARY KEY, salt TEXT, hash TEXT, created INTEGER, last INTEGER);
@@ -77,24 +78,21 @@ export class Dev {
     if (!u || !u.dev) return null;
     return this.hub.one("SELECT name FROM devs WHERE name = ?", u.dev) ? u.dev : null;
   }
-  limited(key, max, windowMs) {
-    const now = Date.now();
-    const t = this.tries.get(key);
-    if (!t || now - t[1] > windowMs) { this.tries.set(key, [1, now]); return false; }
-    t[0]++;
-    return t[0] > max;
-  }
+  limited(key, max, windowMs) { return this.tries.hit(key, max, windowMs); }
   async login(request, u) {
     const b = await request.json().catch(() => ({}));
     const name = cleanName(b.name);
     const password = String(b.password || "");
-    if (this.limited("u:" + u.id, 8, 15 * 60000) || this.limited("n:" + name.toLowerCase(), 20, 60 * 60000)) {
-      return json({ error: "Too many tries - wait a few minutes." }, 429);
-    }
+    if (this.limited("u:" + u.id, 8, 15 * 60000)) return json({ error: "Too many tries - wait a few minutes." }, 429);
     const d = name && this.hub.one("SELECT * FROM devs WHERE lower(name) = lower(?)", name);
-    // the same amount of work whether or not the name exists
-    const hash = await hashPassword(password, d ? d.salt : "00".repeat(16));
-    if (!d || !safeEqual(hash, d.hash)) return json({ error: "That name and password don't match." }, 403);
+    // a name that doesn't exist: no hashing, just a short wait (the server's time matters more than the timing hint)
+    if (!d) { await new Promise((r) => setTimeout(r, 25)); return json({ error: "That name and password don't match." }, 403); }
+    // per name first: tries at one tester's name stop at 20 an hour and never reach the shared count, so nobody can
+    // lock every tester out (review R-1 N3); the shared 120 a minute only caps the hashing for real names (audit #2)
+    if (this.limited("n:" + d.name.toLowerCase(), 20, 60 * 60000)) return json({ error: "Too many tries - wait a few minutes." }, 429);
+    if (this.limited("all", 120, 60000)) return json({ error: "Too many tries - wait a few minutes." }, 429);
+    const hash = await hashPassword(password, d.salt);
+    if (!safeEqual(hash, d.hash)) return json({ error: "That name and password don't match." }, 403);
     this.hub.sql.exec("UPDATE users SET dev = ? WHERE id = ?", d.name, u.id);
     this.hub.sql.exec("UPDATE devs SET last = ? WHERE name = ?", Date.now(), d.name);
     return json({ ok: true, dev: d.name });
@@ -194,9 +192,12 @@ export class Dev {
 
   // ------------------------------------------------------------------ the owner's admin tool
   async admin(path, request) {
-    const key = this.hub.env.ADMIN_KEY || this.hub.env.MOD_KEY;
     const auth = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-    if (!key || !safeEqual(auth, key)) {
+    // shared with owner/login: wrong keys limited for everyone, the right one always gets in (audit #10, #11)
+    const k = checkAdminKey(this.hub, auth);
+    if (!k.ok) {
+      if (k.short) return json({ error: "the server's admin key is too short (24 characters at least) - set a longer SYNC_ADMIN_KEY" }, 503, CORS);
+      if (k.limited) return json({ error: "too many wrong keys - wait a minute" }, 429, CORS);
       await new Promise((r) => setTimeout(r, 400));
       return json({ error: "wrong admin key" }, 403, CORS);
     }

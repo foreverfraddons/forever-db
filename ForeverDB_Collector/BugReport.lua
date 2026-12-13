@@ -57,19 +57,21 @@ local function folderOf(text)
   local f = tostring(text or ""):match("[Ii]nterface[/\\][Aa]dd[Oo]ns[/\\]([^/\\]+)[/\\]")
   return f
 end
-local function noteError(msg, stack, kind)
+-- returns the entry (new or the one it repeats), so a caller can add to it (audit 2026-12-13 #8)
+local function noteError(msg, stack, kind, addon)
   msg = tostring(msg or "?")
   local key = msg:sub(1, 300)
   local e = errIndex[key]
-  if e then e.n = e.n + 1; e.t = now(); return end
+  if e then e.n = e.n + 1; e.t = now(); return e end
   stack = tostring(stack or "")
-  e = { m = msg:sub(1, 600), s = stack:sub(1, 1500), n = 1, t = now(), k = kind, a = folderOf(msg) or folderOf(stack) }
+  e = { m = msg:sub(1, 600), s = stack:sub(1, 1500), n = 1, t = now(), k = kind, a = folderOf(msg) or folderOf(stack) or addon }
   errIndex[key] = e
   errors[#errors + 1] = e
   if #errors > 40 then
     local gone = table.remove(errors, 1)
     errIndex[gone.m:sub(1, 300)] = nil
   end
+  return e
 end
 B.NoteError = noteError
 B.errors = errors
@@ -77,15 +79,18 @@ B.errors = errors
 do
   -- wrap the current error handler (Blizzard's or another addon's): note the error, then let it do its job.
   -- BugGrabber keeps the handler for itself; then its own list is read when a report is made.
-  local ok = pcall(function()
+  local hooked = false
+  pcall(function()
     local prev = geterrorhandler and geterrorhandler()
     if not (prev and seterrorhandler) then return end
-    seterrorhandler(function(msg, ...)
+    local ours = function(msg, ...)
       pcall(noteError, msg, debugstack and debugstack(3) or "", "error")
       return prev(msg, ...)
-    end)
+    end
+    seterrorhandler(ours)
+    hooked = geterrorhandler() == ours              -- (BugGrabber may keep the handler: then it isn't ours - audit #14)
   end)
-  B.hooked = ok
+  B.hooked = hooked
 end
 
 -- BugGrabber keeps errors for days: only this session's count; older ones ride along marked `old` (with their time),
@@ -166,11 +171,14 @@ local function where()
     local ok, m = pcall(mapFn, "player")
     if ok and m then
       w.map = m
-      local okp, pos = pcall(C_Map.GetPlayerMapPosition, m, "player")
-      if okp and pos and pos.GetXY then
-        local x, y = pos:GetXY()
-        if x and y then w.x, w.y = floor(x * 1000 + 0.5) / 10, floor(y * 1000 + 0.5) / 10 end
-      end
+      -- each read on its own: a value the game won't share (retail "secret" values) loses only that field (audit #17)
+      pcall(function()
+        local pos = C_Map.GetPlayerMapPosition(m, "player")
+        if pos and pos.GetXY then
+          local x, y = pos:GetXY()
+          if x and y then w.x, w.y = floor(x * 1000 + 0.5) / 10, floor(y * 1000 + 0.5) / 10 end
+        end
+      end)
     end
   end
   return w
@@ -197,7 +205,10 @@ local function context(withName)
     addons = all,
     errorsHooked = B.hooked and true or false,
   }
-  if withName then ctx.character = UnitName and UnitName("player") or nil end
+  if withName then
+    local okn, n = pcall(function() local x = UnitName and UnitName("player"); return x ~= nil and tostring(x) or nil end)
+    ctx.character = okn and n or nil                -- (nil when the game hasn't the name yet - not the text "nil")
+  end
   -- this session's errors (newest first; ours + BugGrabber's), then the last session's, then BugGrabber's older ones.
   -- Each is marked so the guess and the fixing chat can tell fresh from stale: prev (last session), old (an earlier
   -- BugGrabber session, with its time), vOld (its addon was updated since), off (its addon isn't loaded now).
@@ -420,7 +431,8 @@ end
 
 local function buildPicker()
   if picker then return picker end
-  local p = CreateFrame("Frame", "ForeverDBBugPicker", win, BackdropTemplateMixin and "BackdropTemplate" or nil)
+  local p = CreateFrame("Frame", nil, win, BackdropTemplateMixin and "BackdropTemplate" or nil)   -- (no global name - audit #16)
+  B.picker = p
   backdrop(p, 1)
   p:SetFrameStrata(TOP_STRATA)                       -- above the window itself
   p:SetWidth(250)
@@ -743,13 +755,15 @@ local function build()
   local nl = label(page, "Add my character name, so the developer can find me in game", "GameFontHighlightSmall")
   nl:SetPoint("LEFT", f.nameCheck, "RIGHT", 2, 0)
 
-  local info = label(page, "Also sent so the bug can be found: game version, zone and map position, class / race / level, your addon list with versions "
-    .. "and recent Lua errors. Nothing else - no chat, no account.", "GameFontDisableSmall")
-  info:SetPoint("TOPLEFT", 18, -436)
+  -- every field that goes with a report (audit 2026-12-13 #9)
+  -- (3 lines at most: it ends above the red status line - review R-1 F8)
+  local info = label(page, "Also sent: game version + language, realm, zone + position, class, race, level, faction, group, combat, fps, "
+    .. "your addons, Lua errors (may hold other addons' text), if errors are caught. Read by the developer and his bug-fixing chats.", "GameFontDisableSmall")
+  info:SetPoint("TOPLEFT", 18, -430)
   info:SetWidth(504)
 
   f.status = label(page, "", "GameFontRedSmall")
-  f.status:SetPoint("BOTTOMLEFT", 18, 50)
+  f.status:SetPoint("BOTTOMLEFT", 18, 42)
   f.status:SetWidth(500)
 
   f.send = button(page, "Send report", 150)
@@ -929,13 +943,23 @@ local function build()
 end
 
 -- after a fight: windows wait (never opened in combat)
+-- one waiting frame and one pending action: asking again in the fight replaces it, the window opens once (audit #13)
+local laterFrame, laterDo
 local function later(fn, ...)
   if InCombatLockdown and InCombatLockdown() then
-    say("the bug report window opens when the fight is over.")
+    if not laterDo then say("the bug report window opens when the fight is over.") end
     local args = { ... }
-    local w = CreateFrame("Frame")
-    w:RegisterEvent("PLAYER_REGEN_ENABLED")
-    w:SetScript("OnEvent", function(self) self:UnregisterAllEvents(); fn(unpack(args)) end)
+    laterDo = function() fn(unpack(args)) end
+    if not laterFrame then
+      laterFrame = CreateFrame("Frame")
+      laterFrame:SetScript("OnEvent", function(self)
+        self:UnregisterAllEvents()
+        local go = laterDo
+        laterDo = nil
+        if go then go() end
+      end)
+    end
+    laterFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
     return true
   end
 end
@@ -1124,12 +1148,27 @@ local function command(msg)
 end
 B.Command = command
 
+-- is /cmd another addon's? The game's own table of slash words when it has one, else each command's SLASH_<NAME>n
+-- names - never a walk over all of _G (audit #15)
 local function slashTaken(cmd)
-  for k, v in pairs(_G) do
-    if type(k) == "string" and k:sub(1, 6) == "SLASH_" and type(v) == "string" and v:lower() == cmd and not k:find("^SLASH_FDBBUG") then return true end
+  local hash = rawget(_G, "hash_SlashCmdList")
+  if type(hash) == "table" then
+    local f = hash[cmd:upper()]
+    if f ~= nil then return f ~= (SlashCmdList and SlashCmdList.FDBBUG) end
+  end
+  if type(SlashCmdList) ~= "table" then return false end
+  for name in pairs(SlashCmdList) do
+    if type(name) == "string" and name ~= "FDBBUG" then
+      for i = 1, 20 do
+        local v = rawget(_G, "SLASH_" .. name .. i)
+        if v == nil then break end
+        if type(v) == "string" and v:lower() == cmd then return true end
+      end
+    end
   end
   return false
 end
+B.SlashTaken = slashTaken
 SLASH_FDBBUG1, SLASH_FDBBUG2 = "/fdbbug", "/bugreport"
 if type(rawget(_G, "SlashCmdList")) == "table" then SlashCmdList["FDBBUG"] = command end
 
@@ -1195,8 +1234,7 @@ ev:SetScript("OnEvent", function(_, e, a1, a2)
   elseif e == "SCREENSHOT_FAILED" then
     if pendingShot then B:ShotDone(false) end
   elseif e == "ADDON_ACTION_BLOCKED" or e == "ADDON_ACTION_FORBIDDEN" then
-    pcall(noteError, ("%s: %s tried to call %s"):format(e == "ADDON_ACTION_BLOCKED" and "Blocked" or "Forbidden", tostring(a1), tostring(a2)), "", "blocked")
-    local last = errors[#errors]
-    if last and not last.a then last.a = tostring(a1) end
+    -- the blocked addon goes on this error's own entry (a repeat used to mark whichever error came last - audit #8)
+    pcall(noteError, ("%s: %s tried to call %s"):format(e == "ADDON_ACTION_BLOCKED" and "Blocked" or "Forbidden", tostring(a1), tostring(a2)), "", "blocked", a1 and tostring(a1) or nil)
   end
 end)

@@ -22,6 +22,7 @@ const OWNER = "*owner";                     // notifications for whoever holds t
 const PART = 1536 * 1024;                   // bytes per stored piece of an attachment (a row may hold 2 MB)
 const MAX_IMG = 10 * 1024 * 1024, MAX_VID = 60 * 1024 * 1024, MAX_DAY = 250 * 1024 * 1024, MAX_FILES = 5;
 const NEW_DAY = 50 * 1024 * 1024, NEW_MS = 7 * 86400000;   // installs younger than a week: 50 MB a day (user, 2026-12-12)
+const NEW_TALK_ALL = 150;                   // messages + answers a day from all first-week installs together (user, 2026-12-13: 150)
 const MAX_AT_ONCE = 6;                      // uploads running at the same time, all players
 const UP_MS = 5 * 60000, IDLE_MS = 30000;   // an upload may take 5 minutes, with no 30-second gaps (user, 2026-12-13)
 const DL_EACH = 2, DL_ALL = 8;              // downloads at the same time: per player / everyone (user, 2026-12-13)
@@ -33,7 +34,7 @@ const VID = { "video/mp4": 1, "video/webm": 1, "video/quicktime": 1 };
 const STATUS = { new: "New", looking: "Looking into it", fixing: "Being fixed", fixed: "Fixed", wontfix: "Won't fix", duplicate: "Duplicate", "need-info": "Need more info" };
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
-const block = (s, n) => String(s == null ? "" : s).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, n);
+const block = (s, n) => String(s == null ? "" : s).replace(/\r\n?|[\u0085\u2028\u2029]/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, n);
 const line = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, n);
 
 export class Talk {
@@ -45,6 +46,7 @@ export class Talk {
     hub.sql.exec(`
       CREATE TABLE IF NOT EXISTS bugmsgs (id INTEGER PRIMARY KEY AUTOINCREMENT, bug INTEGER, who TEXT, kind TEXT DEFAULT 'msg', text TEXT, at INTEGER, files INTEGER DEFAULT 0, src TEXT DEFAULT '');
       CREATE INDEX IF NOT EXISTS bugmsgs_bug ON bugmsgs (bug, id);
+      CREATE INDEX IF NOT EXISTS bugmsgs_at ON bugmsgs (at);
       CREATE TABLE IF NOT EXISTS bugfiles (msg INTEGER, n INTEGER, name TEXT, type TEXT, size INTEGER, parts INTEGER, user TEXT, at INTEGER, PRIMARY KEY (msg, n));
       CREATE TABLE IF NOT EXISTS bugfileparts (msg INTEGER, n INTEGER, seq INTEGER, data BLOB, PRIMARY KEY (msg, n, seq));
       CREATE INDEX IF NOT EXISTS bugfiles_user ON bugfiles (user, at);
@@ -59,6 +61,7 @@ export class Talk {
       CREATE INDEX IF NOT EXISTS dms_user ON dms (user, id);
       CREATE INDEX IF NOT EXISTS dms_unread ON dms (owner, read);
       CREATE INDEX IF NOT EXISTS dms_user_unread ON dms (user, owner, read);
+      CREATE INDEX IF NOT EXISTS dms_at ON dms (at);
     `);
     for (const c of ["player_seen INTEGER DEFAULT 0", "owner_seen INTEGER DEFAULT 0", "thanked INTEGER DEFAULT 0"]) {
       try { hub.sql.exec("ALTER TABLE bugs ADD COLUMN " + c); } catch (e) { /* already there */ }
@@ -66,6 +69,8 @@ export class Talk {
     // cid = the sender's own id for an answer, so a resend (app restarted mid-send) never posts it twice
     try { hub.sql.exec("ALTER TABLE bugmsgs ADD COLUMN cid TEXT"); } catch (e) { /* already there */ }
     try { hub.sql.exec("ALTER TABLE notes ADD COLUMN ref TEXT"); } catch (e) { /* already there: who a DM note is about */ }
+    // (after the column exists - a fresh database has no notes.ref until the line above)
+    hub.sql.exec("CREATE INDEX IF NOT EXISTS notes_ref ON notes (user, ref, id)");
     try { hub.sql.exec("ALTER TABLE bugfiles ADD COLUMN gone INTEGER DEFAULT 0"); } catch (e) { /* already there: deleted after the ticket closed */ }
     this.cleaned = 0;
     hub.sql.exec("CREATE UNIQUE INDEX IF NOT EXISTS bugmsgs_cid ON bugmsgs (bug, cid) WHERE cid IS NOT NULL");
@@ -83,6 +88,11 @@ export class Talk {
     const now = Date.now();
     this.hub.sql.exec("INSERT INTO notes (user, kind, ticket, text, at, ref) VALUES (?, ?, ?, ?, ?, ?)", user, kind, ticket || null, line(text, 240), now, ref || null);
     this.touch(user);
+    // at most 10 kept per sender, so one sender (or a spammer) can't push everyone else's out (audit 2026-12-13 #4)
+    if (ref) {
+      const mine = this.hub.one("SELECT id FROM notes WHERE user = ? AND ref = ? ORDER BY id DESC LIMIT 1 OFFSET 10", user, ref);
+      if (mine) this.hub.sql.exec("DELETE FROM notes WHERE user = ? AND ref = ? AND id <= ?", user, ref, mine.id);
+    }
     // keep the newest 150 per player
     const old = this.hub.one("SELECT id FROM notes WHERE user = ? ORDER BY id DESC LIMIT 1 OFFSET 150", user);
     if (old) this.hub.sql.exec("DELETE FROM notes WHERE user = ? AND id <= ?", user, old.id);
@@ -173,6 +183,7 @@ export class Talk {
       WHERE b.user = ? AND m.who = 'player' AND m.kind = 'msg' AND m.at > ?`, u.id, since).n;
     if (sent(now - 60000) >= 6) return json({ error: "slow down a little" }, 429);
     if (sent(now - 86400000) >= 40) return json({ error: "that's a lot of answers today - try again tomorrow" }, 429);
+    if (this.newFlood(u)) return json({ error: "lots of messages from new installs today - try again tomorrow" }, 429);
     // the files must fit today's allowance before the text goes in (review-1 #7)
     const bytes = Math.max(0, Number(b.bytes) || 0);
     if (files && bytes) {
@@ -185,7 +196,7 @@ export class Talk {
     this.hub.sql.exec("UPDATE bugs SET updated = ?, player_seen = ?, status = CASE WHEN status = 'need-info' THEN 'looking' ELSE status END WHERE id = ?", now, now, bug.id);
     // on a closed ticket the status stays; the owner's note says so (user, 2026-12-12)
     const closed = ["fixed", "wontfix", "duplicate"].includes(bug.status) ? ` [ticket is ${STATUS[bug.status]}]` : "";
-    this.note(OWNER, "player", bug.id, `${u.nick} answered on #${bug.id} "${line(bug.title, 60)}"${closed}${text ? ": " + text.slice(0, 100) : ""}${files ? ` (+${files} file${files === 1 ? "" : "s"})` : ""}`);
+    this.note(OWNER, "player", bug.id, `${u.nick} answered on #${bug.id} "${line(bug.title, 60)}"${closed}${text ? ": " + text.slice(0, 100) : ""}${files ? ` (+${files} file${files === 1 ? "" : "s"})` : ""}`, u.id);
     this.touch(u.id);
     return json({ ok: true, msg: id });
   }
@@ -203,6 +214,24 @@ export class Talk {
   async drop(request) { if (request.body && !request.bodyUsed) { try { await request.body.cancel(); } catch (e) { /* gone */ } } }   // refuse without reading it all
   allowance(u) { return Date.now() - (Number(u.created) || 0) < NEW_MS ? NEW_DAY : MAX_DAY; }
   isNew(u) { return Date.now() - (Number(u.created) || 0) < NEW_MS; }
+  // installs in their first week, all together: 150 messages + answers a day (user, 2026-12-13 - free install keys, audit #4)
+  newFlood(u) {
+    if (!this.isNew(u)) return false;
+    const now = Date.now(), since = now - 86400000, young = now - NEW_MS;
+    const d = this.hub.one("SELECT COUNT(*) AS n FROM dms d JOIN users x ON x.id = d.user WHERE d.at > ? AND d.owner = 0 AND x.created > ?", since, young).n;
+    const a = this.hub.one(`SELECT COUNT(*) AS n FROM bugmsgs m JOIN bugs b ON b.id = m.bug JOIN users x ON x.id = b.user
+      WHERE m.at > ? AND m.who = 'player' AND m.kind = 'msg' AND x.created > ?`, since, young).n;
+    return d + a >= NEW_TALK_ALL;
+  }
+  // report screenshots (audit #1): the same total space and day for everyone as answer files
+  shotsToday(since) { return this.hub.one("SELECT COALESCE(SUM(s.size), 0) AS s FROM bugshots s JOIN bugs b ON b.id = s.bug WHERE b.created > ?", since).s; }
+  roomForShots(bytes) {
+    this.clean();
+    const now = Date.now(), coming = this.pending();
+    if (this.totalSize() + coming + bytes > MAX_ALL) return false;
+    const all = this.hub.one("SELECT COALESCE(SUM(size), 0) AS s FROM bugfiles WHERE at > ?", now - 86400000).s + this.shotsToday(now - 86400000);
+    return all + coming + bytes <= MAX_SERVER_DAY;
+  }
   // everything a set of files must fit, checked before an answer's text goes in and again per file (review-4 #3)
   roomFor(u, bytes) {
     const now = Date.now();
@@ -211,13 +240,14 @@ export class Talk {
     this.clean();
     const coming = this.pending();
     if (this.totalSize() + coming + bytes > MAX_ALL) return [507, "the server's file space is full - tell the developer"];
-    const all = this.hub.one("SELECT COALESCE(SUM(size), 0) AS s FROM bugfiles WHERE at > ?", now - 86400000).s;
+    const all = this.hub.one("SELECT COALESCE(SUM(size), 0) AS s FROM bugfiles WHERE at > ?", now - 86400000).s + this.shotsToday(now - 86400000);
     if (all + coming + bytes > MAX_SERVER_DAY) return [429, "lots of files came in today - try again tomorrow"];
     return null;
   }
   pending() { let n = 0; for (const b of this.uploading.values()) n += b.bytes; return n; }      // uploads still coming in count too (review-3 #1)
   totalSize() {
-    if (this.total === undefined) this.total = this.hub.one("SELECT COALESCE(SUM(size), 0) AS s FROM bugfiles WHERE gone = 0").s;
+    if (this.total === undefined) this.total = this.hub.one("SELECT COALESCE(SUM(size), 0) AS s FROM bugfiles WHERE gone = 0").s
+      + this.hub.one("SELECT COALESCE(SUM(size), 0) AS s FROM bugshots").s;                 // + report screenshots (audit #1)
     return this.total;
   }
   // a ticket's files, deleted now (the owner's button) - the conversation keeps them listed as deleted
@@ -227,8 +257,11 @@ export class Talk {
       this.hub.sql.exec("DELETE FROM bugfileparts WHERE msg = ? AND n = ?", f.msg, f.n);
       this.hub.sql.exec("UPDATE bugfiles SET gone = 1, parts = 0 WHERE msg = ? AND n = ?", f.msg, f.n);
     }
-    if (fs.length) this.total = undefined;
-    return fs.length;
+    // the report's own screenshots too (audit #1)
+    const shots = this.hub.one("SELECT COUNT(*) AS n FROM bugshots WHERE bug = ?", bugId).n;
+    if (shots) { this.hub.sql.exec("DELETE FROM bugshots WHERE bug = ?", bugId); this.hub.sql.exec("UPDATE bugs SET shots_gone = 1 WHERE id = ?", bugId); }
+    if (fs.length || shots) this.total = undefined;
+    return fs.length + shots;
   }
   // the server wouldn't take an answer's files (space / daily caps): the text counts as sent, the files are given up and
   // the answer says so (user, 2026-12-12) - nothing is retried
@@ -256,7 +289,11 @@ export class Talk {
       this.hub.sql.exec("DELETE FROM bugfileparts WHERE msg = ? AND n = ?", f.msg, f.n);
       this.hub.sql.exec("UPDATE bugfiles SET gone = 1, parts = 0 WHERE msg = ? AND n = ?", f.msg, f.n);
     }
-    if (old.length) this.total = undefined;
+    // report screenshots of tickets closed more than 30 days ago (audit #1)
+    const oldShots = this.hub.rows(`SELECT DISTINCT s.bug FROM bugshots s JOIN bugs b ON b.id = s.bug
+      WHERE b.status IN ('fixed', 'wontfix', 'duplicate') AND b.updated < ? LIMIT 500`, now - (Number(this.hub.env.TALK_KEEP_MS) || KEEP_MS));
+    for (const r of oldShots) { this.hub.sql.exec("DELETE FROM bugshots WHERE bug = ?", r.bug); this.hub.sql.exec("UPDATE bugs SET shots_gone = 1 WHERE id = ?", r.bug); }
+    if (old.length || oldShots.length) this.total = undefined;
     // pieces of uploads cut off by a restart (a deploy) - not stored, not running (review-4)
     const running = new Set([...this.uploading.values()].map((x) => x.msg + "/" + x.n));
     for (const p of this.hub.rows(`SELECT DISTINCT p.msg, p.n FROM bugfileparts p WHERE NOT EXISTS (SELECT 1 FROM bugfiles f WHERE f.msg = p.msg AND f.n = p.n) LIMIT 200`)) {
@@ -378,7 +415,7 @@ export class Talk {
     const now = Date.now();
     this.hub.sql.exec("UPDATE bugs SET thanked = 1 WHERE id = ?", bug.id);
     this.hub.sql.exec("INSERT INTO bugmsgs (bug, who, kind, text, at) VALUES (?, 'player', 'thanks', '', ?)", bug.id, now);
-    this.note(OWNER, "thanks", bug.id, `${u.nick} says thanks for fixing #${bug.id} "${line(bug.title, 60)}"`);
+    this.note(OWNER, "thanks", bug.id, `${u.nick} says thanks for fixing #${bug.id} "${line(bug.title, 60)}"`, u.id);
     return json({ ok: true });
   }
   async seen(request, u) {
@@ -420,6 +457,7 @@ export class Talk {
     if (recent >= 6) return json({ error: "slow down a little" }, 429);
     const day = this.hub.one("SELECT COUNT(*) AS n FROM dms WHERE user = ? AND owner = 0 AND at > ?", u.id, now - 86400000).n;
     if (day >= 40) return json({ error: "that's a lot of messages today - try again tomorrow" }, 429);
+    if (this.newFlood(u)) return json({ error: "lots of messages from new installs today - try again tomorrow" }, 429);
     this.hub.sql.exec("INSERT INTO dms (user, owner, text, at) VALUES (?, 0, ?, ?)", u.id, text, Date.now());
     this.note(OWNER, "dm", null, `${u.nick}: ${text.slice(0, 140)}`, u.id);
     this.touch(u.id);                         // (their own "has messages" changes too)

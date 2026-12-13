@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.29",
+    "date": "2026-12-13",
+    "lines": [
+      "Bug reports: pictures and videos in a conversation use less memory - only the 20 you looked at last are kept.",
+      "Bug report screenshots now count toward the server's space and are cleared 30 days after a report is closed, like other attachments.",
+      "Safety fixes from a code review of the bug reporter (the game side comes with the next ForeverDB update)."
+    ]
+  },
+  {
     "version": "1.0.28",
     "date": "2026-12-13",
     "lines": [

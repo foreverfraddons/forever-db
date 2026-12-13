@@ -114,8 +114,8 @@ local win = ForeverDBBugWindow
 check("window opens with the addon picked (any letter case)", win.shown and win.addonBtn.text == "Questicus")
 check("window sits on the top layer, above other addons' windows, and comes to the front", win.strata == "TOOLTIP" and win.toplevel == true and (rawget(win, "raised") or 0) >= 1)
 win.addonBtn.scripts.OnClick()
-check("addon picker list on the top layer too, above the window", ForeverDBBugPicker.strata == "TOOLTIP" and ForeverDBBugPicker.level > win.level and ForeverDBBugPicker.shown)
-ForeverDBBugPicker:Hide()
+check("addon picker list on the top layer too, above the window", ForeverDBBugReport.picker.strata == "TOOLTIP" and ForeverDBBugReport.picker.level > win.level and ForeverDBBugReport.picker.shown)
+ForeverDBBugReport.picker:Hide()
 win.titleBox:SetText("Arr")
 B:Submit()
 check("too short a title is refused", #ForeverDBBugs.reports == 0 and win.status.text:find("title"))
@@ -284,6 +284,70 @@ check("not in combat", not win.shown)
 InCombatLockdown = function() return false end
 fire("PLAYER_REGEN_ENABLED")
 check("opens when the fight ends", win.shown)
+
+-- audit 2026-12-13 fixes
+-- #8: a repeated blocked action marks its own entry, not the newest error
+local function findErr(pat) for _, e in ipairs(B.errors) do if e.m:find(pat, 1, true) then return e end end end
+fire("ADDON_ACTION_BLOCKED", "HealAssist", "CastSpellByName()")
+local blocked = findErr("HealAssist tried to call")
+B.NoteError('[string "Ticker"]:1: attempt to call a nil value', "", "error")    -- an error with no addon folder anywhere
+local plain = findErr('[string "Ticker"]')
+local before8 = blocked and blocked.n
+fire("ADDON_ACTION_BLOCKED", "HealAssist", "CastSpellByName()")
+check("#8 a repeated blocked action counts on its own entry, the newest error keeps no addon", plain and plain.a == nil and blocked and blocked.a == "HealAssist" and blocked.n == before8 + 1)
+-- #14: the error catcher is ours
+check("#14 errorsHooked only when our handler is the game's", B.hooked == true)
+-- eviction past 40: the list and its index stay in step
+for i = 1, 45 do handler("Interface/AddOns/Questicus/Spam.lua:" .. i .. ": e" .. i) end
+check("more than 40 errors: the oldest go, 40 kept", #B.errors == 40)
+handler("Interface/AddOns/Questicus/Spam.lua:45: e45")
+local last45 = B.errors[#B.errors]
+check("... a kept one still counts on its entry", last45.n == 2 and #B.errors == 40)
+handler("Interface/AddOns/Questicus/Spam.lua:1: e1")
+check("... an evicted one comes back as new", B.errors[#B.errors].n == 1 and B.errors[#B.errors].m:find("e1$") and #B.errors == 40)
+-- #15: /bug of another addon is found without walking _G
+SlashCmdList.OTHERBUG = function() end
+SLASH_OTHERBUG1 = "/bug"
+check("#15 /bug of another addon seen (its SLASH_ name)", B.SlashTaken("/bug") == true and B.SlashTaken("/nobodyhasthis") == false)
+hash_SlashCmdList = { ["/BUG"] = SlashCmdList.OTHERBUG }
+check("#15 ... and through the game's slash table", B.SlashTaken("/bug") == true)
+hash_SlashCmdList = { ["/BUG"] = SlashCmdList.FDBBUG }
+check("#15 our own /bug isn't 'taken'", B.SlashTaken("/bug") == false)
+hash_SlashCmdList, SlashCmdList.OTHERBUG, SLASH_OTHERBUG1 = nil, nil, nil
+-- #13: asking five times in a fight opens the window once
+win:Hide()
+local framesBefore, saidBefore = #frames, #chat
+InCombatLockdown = function() return true end
+for i = 1, 5 do B:Open() end
+local said = 0
+for i = saidBefore + 1, #chat do if chat[i]:find("when the fight is over") then said = said + 1 end end
+check("#13 five clicks in a fight: one waiting frame, said once", #frames - framesBefore <= 1 and said == 1 and not win.shown)
+InCombatLockdown = function() return false end
+fire("PLAYER_REGEN_ENABLED")
+local openedOnce = win.shown
+win:Hide()
+fire("PLAYER_REGEN_ENABLED")                 -- a second "fight over": nothing more queued
+check("#13 ... and it opens once when the fight ends", openedOnce and not win.shown)
+-- #9: the form lists what goes with a report (the label's text, read from the file)
+do
+  local fh = io.open(path, "r"); local src = fh and fh:read("*a") or ""; if fh then fh:close() end
+  local note = src:match('local info = label%(page, (.-)"GameFontDisableSmall"%)') or ""
+  check("#9 the form names every field sent (realm, language, faction, group, combat, fps, other addons' text)",
+    note:find("realm") and note:find("language") and note:find("faction") and note:find("group") and note:find("combat") and note:find("fps") and note:find("other addons' text") and note:find("errors are caught") and note:find("bug%-fixing chats") and not note:find("Nothing else") and #(note:gsub('"%s*%.%.%s*"', ""):gsub('^%s*"', ""):gsub('",%s*$', "")) <= 240)
+end
+-- MAX_OUT: at most 30 waiting to go back
+local dq = ForeverDBBugs
+local keepOut = dq.out
+dq.out = {}
+for i = 1, 30 do dq.out[i] = { id = string.format("q%011d", i), k = "thanks", t = 1000 + i, at = time() } end
+local okq, errq = B.Queue("reply", 42, "one more", {})
+check("MAX_OUT: a 31st waiting item is refused with a message", okq == nil and tostring(errq):find("waiting to be sent"))
+-- the 30-day drop in applyOutDone
+dq.out = { { id = "q00000000old", k = "thanks", t = 5, at = time() - 31 * 86400 }, { id = "q00000000new", k = "thanks", t = 6, at = time() } }
+DBCollectorBugsOutDone = {}
+B.ApplyOutDone()
+check("waiting items older than 30 days are dropped, newer ones kept", #dq.out == 1 and dq.out[1].id == "q00000000new")
+dq.out = keepOut
 
 -- /bug button goes to the bug button addon (or says how to turn it on)
 local got
