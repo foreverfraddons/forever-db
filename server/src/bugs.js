@@ -52,6 +52,10 @@ export class Bugs {
     // the sizes are summed often: from this index, never from the 1 MB rows themselves (review R-1 F3)
     hub.sql.exec("CREATE INDEX IF NOT EXISTS bugshots_size ON bugshots (bug, size)");
     try { hub.sql.exec("ALTER TABLE users ADD COLUMN owner INTEGER DEFAULT 0"); } catch (e) { /* already there */ }
+    // a report from a tester / the owner (no limits, user 2026-12-13): marked when it comes in, so it never counts toward
+    // players' shared limits - not even after the tester is removed or the owner logs out (review tester-limits L1)
+    try { hub.sql.exec("ALTER TABLE bugs ADD COLUMN free INTEGER DEFAULT 0"); } catch (e) { /* already there */ }
+    hub.sql.exec("CREATE INDEX IF NOT EXISTS bugs_created_free ON bugs (created, free)");
     try { hub.sql.exec("ALTER TABLE users ADD COLUMN bugseen INTEGER DEFAULT 0"); } catch (e) { /* already there */ }
   }
   // the report's context, made to fit 64 KB by shortening it, never by cutting the JSON (audit #7)
@@ -107,15 +111,22 @@ export class Bugs {
     const have = this.hub.one("SELECT id FROM bugs WHERE user = ? AND rid = ?", u.id, rid);
     if (have) return json({ ok: true, ticket: have.id, same: true });          // sent before: same ticket
     const isNew = Date.now() - (Number(u.created) || 0) < 7 * 86400000;
-    if (this.hub.one("SELECT COUNT(*) AS n FROM bugs WHERE user = ? AND created > ?", u.id, day).n >= (isNew ? REPORTS_NEW : REPORTS_PER_DAY)) {
-      return json({ error: "too many bug reports today - the rest go out tomorrow" }, 429);
-    }
-    if (this.hub.one("SELECT COUNT(*) AS n FROM bugs WHERE created > ?", day).n >= REPORTS_ALL) {
-      return json({ error: "lots of bug reports came in today - yours goes out tomorrow" }, 429);
-    }
-    // first-week installs share 150 of them, so established players always have room
-    if (isNew && this.hub.one("SELECT COUNT(*) AS n FROM bugs b JOIN users x ON x.id = b.user WHERE b.created > ? AND x.created > ?", day, Date.now() - 7 * 86400000).n >= REPORTS_NEW_ALL) {
-      return json({ error: "lots of bug reports came in today - yours goes out tomorrow" }, 429);
+    // testers (signed in through the dev portal, still on the list) and the owner's install: no report limits at all
+    // (user, 2026-12-13); their reports don't count toward the shared ones either, so tests never use up players' room.
+    // (Screenshot space below still applies - it protects the server's storage.)
+    const free = !!(u.owner || (this.hub.dev && this.hub.dev.devOf(u)));
+    if (!free) {
+      // (reports sent while exempt never count: a removed tester / logged-out owner starts with a player's allowance)
+      if (this.hub.one("SELECT COUNT(*) AS n FROM bugs WHERE user = ? AND created > ? AND COALESCE(free, 0) = 0", u.id, day).n >= (isNew ? REPORTS_NEW : REPORTS_PER_DAY)) {
+        return json({ error: "too many bug reports today - the rest go out tomorrow" }, 429);
+      }
+      if (this.hub.one("SELECT COUNT(*) AS n FROM bugs WHERE created > ? AND COALESCE(free, 0) = 0", day).n >= REPORTS_ALL) {
+        return json({ error: "lots of bug reports came in today - yours goes out tomorrow" }, 429);
+      }
+      // first-week installs share 150 of them, so established players always have room
+      if (isNew && this.hub.one(`SELECT COUNT(*) AS n FROM bugs b JOIN users x ON x.id = b.user WHERE b.created > ? AND x.created > ? AND COALESCE(b.free, 0) = 0`, day, Date.now() - 7 * 86400000).n >= REPORTS_NEW_ALL) {
+        return json({ error: "lots of bug reports came in today - yours goes out tomorrow" }, 429);
+      }
     }
     const title = line(b.title, 120), body = block(b.text, 4000);
     if (title.length < 2 || body.length < 2) return json({ error: "a report needs a title and a description" }, 400);
@@ -136,10 +147,10 @@ export class Bugs {
     const now = Date.now();
     let id;
     this.hub.ctx.storage.transactionSync(() => {
-      sql.exec(`INSERT INTO bugs (user, rid, nick, at, created, updated, addon, addon_title, title, body, sev, ctx, shots, shot_names, guess)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, u.id, rid, u.nick, Math.floor(Number(b.at) || 0), now, now, addon, line(b.addonTitle, 60),
+      sql.exec(`INSERT INTO bugs (user, rid, nick, at, created, updated, addon, addon_title, title, body, sev, ctx, shots, shot_names, guess, free)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, u.id, rid, u.nick, Math.floor(Number(b.at) || 0), now, now, addon, line(b.addonTitle, 60),
         title, body, Math.max(1, Math.min(3, Math.floor(Number(b.sev) || 2))), ctxStored, shots.length,
-        JSON.stringify(shots.map((s) => line(s.name, 40))), Bugs.guess(addon, ctx));
+        JSON.stringify(shots.map((s) => line(s.name, 40))), Bugs.guess(addon, ctx), free ? 1 : 0);
       id = this.hub.one("SELECT last_insert_rowid() AS id").id;
       shots.forEach((s, i) => sql.exec("INSERT INTO bugshots (bug, n, data, size) VALUES (?, ?, ?, ?)", id, i + 1, s.data, Math.floor(s.data.length * 3 / 4)));
     });
