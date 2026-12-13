@@ -1927,15 +1927,22 @@ end)
 local gapAcc, helloAcc, runAcc, retryAcc = 0, 0, 0, 0
 -- (independent review 2) findings a collector never acknowledged (its guild roster wasn't loaded yet, a whisper
 -- was lost) are sent again: after RETRY_AFTER seconds they're no longer "told"
-local RETRY_AFTER = 90
+local RETRY_AFTER, RETRIES = 90, 2
+local retried = {}                -- [name .. "/" .. tag .. entry] = times sent again this session
 function R.Retry()
   local t, again = GetTime(), {}
   for k, e in pairs(pending) do
     if t - (e[4] or t) >= RETRY_AFTER then
       local name = k:match("^(.*)/[^/]+$")
-      if name and told[name] then told[name][e[1] .. e[2]] = nil end
       pending[k] = nil
-      if name then again[name] = true end
+      -- (independent review 3) at most RETRIES times per collector and finding: one that never acknowledges (its
+      -- store is full) must not eat the session's message budget an uploader logging in later needs
+      local rk = name and (name .. "/" .. e[1] .. e[2])
+      if rk and (retried[rk] or 0) < RETRIES then
+        retried[rk] = (retried[rk] or 0) + 1
+        if told[name] then told[name][e[1] .. e[2]] = nil end
+        again[name] = true
+      end
     end
   end
   for name in pairs(again) do if peers[name] and peers[name].grouped then R.SendTo(name) end end

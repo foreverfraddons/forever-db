@@ -892,6 +892,13 @@ def audit_checks(tmp, check):
     check("audit R2: a real rename needs two players", db["npc"][3571][0] == "Dolanaar Sentinel" and db["npc"][8479][0] == "Kalaran Windblade")
     check("audit R2: never a translation or a random-suffix copy, even from two players",
           db["item"][4306][0] == "Silk Cloth" and db["item"][90][0] == "Raider's Cloak")
+    # R3: a placeholder is filled with the name most players gave, never another language's
+    r1 = oth("dbc-relay-fmh2tcimhii3", {"npc": {"500": ["Pandababy", 1, 1, 0, 0]}})
+    d1 = oth("dbc-u444444444444xdddddd-e1", {"npc": {"500": ["Panda Cub", 1, 1, 0, 0]}})
+    d2 = oth("dbc-u555555555555xeeeeee-e1", {"npc": {"500": ["Panda Cub", 1, 1, 0, 0]}})
+    db = B.build({"npc": {"500": ["Unknown", None, 1, 1, 0]}, "loc": {"deDE": {"npc": {"500": "Pandababy"}}}},
+                 B.merge_recordings([d1, d2, r1], {d1[0], d2[0], r1[0]}))
+    check("audit R3: a placeholder takes the most players' name, not a relayed translation", db["npc"][500][0] == "Panda Cub")
     # R1-7: a quest marked nyi (q7741) is left out with its giver / ender
     db = B.build({"quest": {"7741": ["Praise <NYI>"], "5": ["Real"]}, "qg": {"7741": ["c10920"]}, "qe": {"7741": ["c10920"]}, "nyi": {"q7741": 1},
                   "rew": {"19065": [7741], "6": [5, 7741]}, "start": {"5555": 7741}}, B.merge_recordings([]))

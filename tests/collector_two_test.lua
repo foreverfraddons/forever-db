@@ -120,5 +120,22 @@ local took = 0
 for i = 1, 3500 do if K.DBCollector.Relay.Store("abcdefghijkl", "x|" .. i .. "|v") then took = took + 1 end end
 check("an uploader isn't stopped by the row caps", took == 3500)
 
+-- 7. (independent review 3) a guildmate whose store is full never acknowledges: resends stop after 2 tries, so an
+--    uploader logging in later still gets everything
+reset()
+ROSTER = { "Alice-Realm", "Bob-Realm", "Kay-Realm" }
+A = mk("Alice", false); fire(A, "PLAYER_LOGIN"); advance(100)
+for i = 1, 40 do A.DBCollectorData.npc[7000 + i] = { "Crawler " .. i, 10, 10, 0, 2 }; A.DBCollectorData.pend["n|" .. (7000 + i)] = i end
+local Bf = mk("Bob", false)
+Bf.DBCollectorData.relay = {}
+for i = 1, 200 do Bf.DBCollectorData.relay[("o%011d"):format(i)] = { t = 1800000000 + T, npc = { [1] = { "x" } } } end
+fire(Bf, "PLAYER_LOGIN"); advance(60)
+local sentA, real = 0, A.C_ChatInfo.SendAddonMessage
+A.C_ChatInfo.SendAddonMessage = function(p, t, ch, to) if ch == "WHISPER" and to == "Bob-Realm" then sentA = sentA + 1 end return real(p, t, ch, to) end
+advance(1800)
+K = mk("Kay", true); fire(K, "PLAYER_LOGIN"); advance(300)
+check("a full guildmate gets each finding at most 3 times; a later uploader still gets them all",
+  sentA <= 3 * 40 and count(K.DBCollectorData.relay) == 1 and count(A.DBCollectorData.pend) == 0)
+
 if fails > 0 then print(fails .. " FAILED"); os.exit(1) end
 print("ALL OK")

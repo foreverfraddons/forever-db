@@ -411,20 +411,30 @@ def others_name(db, agg, kind, key, current):
     rec = (agg.get(kind) or {}).get(key)
     if not rec or not rec[0]:
         return None
-    if placeholder(current):
-        return rec[0]
+
+    def foreign(name):                    # the client's own name for it in another language
+        for lc, t in (db.get("loc") or {}).items():
+            if lc != "enUS" and isinstance(t, dict):
+                names = t.get(kind) or {}
+                v = names.get(str(key), names.get(key)) if isinstance(names, dict) else None
+                if v == name or (isinstance(v, list) and name in v):
+                    return True
+        return False
     votes = (agg.get("_ovote") or {}).get((kind, key)) or {}
-    best = max(votes.items(), key=lambda kv: (len(kv[1]), kv[0]), default=(None, ()))
-    if len(best[1]) < 2 or best[0] == current or placeholder(best[0]):
+    ranked = sorted(votes.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    if placeholder(current):
+        # the name most players gave (directly), else the one recorded (a relayed copy), never another language's
+        for name in [n for n, _ in ranked] + [rec[0]]:
+            if not placeholder(name) and not foreign(name):
+                return name
+        return None
+    if not ranked:
+        return None
+    best = ranked[0]
+    if len(best[1]) < 2 or best[0] == current or placeholder(best[0]) or foreign(best[0]):
         return None
     if kind == "item" and best[0].startswith(str(current) + " of "):      # a random-suffix copy ("... of Spirit")
         return None
-    for lc, t in (db.get("loc") or {}).items():
-        if lc != "enUS" and isinstance(t, dict):
-            names = t.get(kind) or {}
-            v = names.get(str(key), names.get(key)) if isinstance(names, dict) else None
-            if v == best[0] or (isinstance(v, list) and best[0] in v):
-                return None
     return best[0]
 
 
