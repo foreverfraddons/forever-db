@@ -79,7 +79,8 @@
   5725,
   5726,
   9207,
-  9228
+  9228,
+  "q7741"
  ],
  "_about_nyi": "Grimoires that were never in the game (Blood Boil, Curse of Mannoroth, Pestilence, Create (Lesser) Bloodstone) - user's report 2026-12-06",
  "dropnpc": [
@@ -184,5 +185,8 @@
  "_about_ind": "Creatures / objects inside a dungeon (no spawn in any source), from the Questicus V2 chat's Secrets research (R-2 #2): Rugged Traveler -> Blackrock Depths 1584, Baron Aquanis -> Blackfathom Deeps 719, Black Tome -> Shadowfang Keep 209, Scarlet Monastery grave o424266 / banner o424373 -> 796, The Abandoned / Viktor the Vile -> Ruins of Lordaeron 16611, Lyn the Ignored -> City of Dalaran 16558.",
  "_about_dropnpc_sod_officers": "2026-12-13 user: 'Confirm everything via research'. The Season of Discovery Supply Officers in the capitals (Elaine Compton 213077, Jornah 214070, Dokimi 214096, Gishah 214098, Tamelyn Aldridge 214099, Marcy Baker 214101; QuestieDB only) were moved in WoW Forever to the Azeroth Commerce Authority camp at Three Corners (Redridge) and the Durotar Supply and Logistics camp by the Crossroads (Barrens) as new NPCs 256384-256391, which ForeverDB keeps (their spots match the guides: Marcy Baker 9.6, 70.9 / Tamelyn Aldridge 10.6, 71.3). Sources: warcrafttavern.com/forever/news/waylaid-supplies-factions-from-sod-spotted-in-wow-forever ('the three Supply Officers from SoD were moved here'), overgear.com/guides/wow-forever/azeroth-commerce-authority-reputation, method.gg/wow-forever/azerorth-commerce-authority-and-durotar-supply-and-logistics-reputation-guide.",
  "_about_qe_98685": "Libram of Binding 98685 starts and ends at Lorekeeper Lydros c14368 (Dire Maul). Source: warcraft.wiki.gg/wiki/Libram_of_Binding_(quest) (Questicus V2 R-2 #5).",
- "_about_note_r2": "Questicus V2 R-2 #5 gossip trades, 2026-12-13. Sources: lfcarry.com/guides/wow-forever-malignant-root-ring, method.gg/wow-forever/how-to-get-malignant-root-powerful-rare-ring-in-wow-forever (Rethiel); guided.news/en/guides/wow-forever-dawn-waker-eluviana-cleanse-water-globe (Onu, Je'neu Sancrea)."
+ "_about_note_r2": "Questicus V2 R-2 #5 gossip trades, 2026-12-13. Sources: lfcarry.com/guides/wow-forever-malignant-root-ring, method.gg/wow-forever/how-to-get-malignant-root-powerful-rare-ring-in-wow-forever (Rethiel); guided.news/en/guides/wow-forever-dawn-waker-eluviana-cleanse-water-globe (Onu, Je'neu Sancrea).",
+ "_about_nyi_7741": "Praise from the Emerald Circle 7741: the game's own title says '<NYI> <TXT>' and it still had a giver (c10920) - audit 2026-12-13 data sweep.",
+ "combtrustFull": [],
+ "_about_combtrustFull": "Full sync-app user ids (u + 20 hex) of the owner's accounts. combtrust's 'u...' entries match the first 12 characters, which can be brute-forced; once this list has the owner's full id, tools/fetch_uploads.py names an upload that only shares the first 12 characters 'v...' so it gets no trust. The full id is printed as a ::notice:: by the data checkup / build until it is filled in (audit 2026-12-13)."
 }

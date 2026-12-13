@@ -20,6 +20,7 @@ import { Collectors } from "./collectors.js";
 import { Talk } from "./talk.js";
 
 const MAX_UPLOAD = 32 * 1024 * 1024;      // bytes per upload (auction house scans make batches big)
+const NEW_BATCHES_PER_DAY = 200;     // new (collector id, batch) pairs one user may start in 24 h
 const CHUNK = 900 * 1024;                  // a SQLite row may hold 2 MB
 const RESEND_MS = 5 * 60000;            // a fresh copy of the same batch at most every 5 minutes (each /reload saves one)
 const CHAT_KEEP = 500;
@@ -158,10 +159,20 @@ export class Hub extends DurableObject {
       const wait = RESEND_MS - (Date.now() - (before.at || 0));
       if (wait > 0) return json({ ok: true, later: true, retryIn: Math.ceil(wait / 1000) });
     }
-    // no daily cap (user, 2026-12-12): a player only ever sends what's new
+    // no daily cap on entries (user, 2026-12-12): a player only ever sends what's new. But a body is checked for size
+    // before it is read, and one user can't start more than NEW_BATCHES_PER_DAY new batches a day (audit 2026-12-13:
+    // a huge body ran the server out of memory; endless new batches would fill its storage)
+    const declared = Number(request.headers.get("content-length") || 0);
+    if (declared > MAX_UPLOAD) return fail(413, "too large");
+    if (!before) {
+      const fresh = this.one("SELECT COUNT(*) AS n FROM uploads WHERE user = ? AND at > ?", u.id, Date.now() - 86400000);
+      if (fresh && fresh.n >= NEW_BATCHES_PER_DAY) return fail(429, "too many new batches today");
+    }
     const body = await request.text();
     if (body.length > MAX_UPLOAD) return fail(413, "too large");
     if (!/^DBCollectorData\s*=\s*\{/.test(body) || !/\}\s*$/.test(body)) return fail(400, "not a DBCollectorData block");
+    // one block only: anything else at the top level (CommandCenterCollect = {...}) is refused
+    if (/^(?!DBCollectorData\b)[A-Za-z_][A-Za-z0-9_]*\s*=/m.test(body)) return fail(400, "only a DBCollectorData block");
     let counts = {};
     try { counts = JSON.parse(request.headers.get("x-counts") || "{}"); } catch (e) { counts = {}; }
     const kept = {};

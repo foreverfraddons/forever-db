@@ -83,7 +83,14 @@ class Store:
         os.makedirs(d, exist_ok=True)
         r = self._gh("release", "download", tag, "-R", self.repo, "-p", name, "-D", d, "--clobber", check=False)
         p = os.path.join(d, name)
-        return open(p, "rb").read() if r.returncode == 0 and os.path.exists(p) else None
+        if r.returncode == 0 and os.path.exists(p):
+            return open(p, "rb").read()
+        # only "not there" means an empty start; any other failure (network, rate limit, auth) stops the run, or
+        # the next put() would overwrite the real history with an empty one (audit 2026-12-13)
+        err = (r.stderr or "") + (r.stdout or "")
+        if r.returncode == 0 or re.search(r"no assets? match|release not found|not found|HTTP 404", err, re.I):
+            return None
+        raise RuntimeError("could not download %s/%s: %s" % (tag, name, err.strip()[:200]))
 
     def put(self, tag, name, data):
         if self.folder:

@@ -32,8 +32,33 @@ def batches_in(folders):
     return have
 
 
+def other_blocks(text):
+    """another top-level assignment after DBCollectorData's block (e.g. CommandCenterCollect = {...}): an upload is
+    one DBCollectorData block, nothing else (audit 2026-12-13)"""
+    return re.search(r"^(?!DBCollectorData\b)[A-Za-z_][A-Za-z0-9_]*\s*=", text, re.M) is not None
+
+
+def trust_tag(user, prefixes, full):
+    """file names keep the first 12 characters of the user id ("u..."), which the checkup's combtrust matches.
+    When fixes.json lists the trusted users' full ids (combtrustFull), an upload whose first 12 characters match a
+    trusted one but whose full id isn't listed is named "v..." instead, so it gets no trust; until then the full id
+    is printed once so it can be added (audit 2026-12-13: 12 characters can be matched by brute force)."""
+    if not any(("u" + user).startswith(p) for p in prefixes):
+        return "u"
+    if not full:
+        print("::notice::trusted sync-app user u%s... full id: u%s (add it to fixes.json combtrustFull)" % (user[:12], user))
+        return "u"
+    return "u" if ("u" + user) in full else "v"
+
+
 def main():
     base, out, own = sys.argv[1].rstrip("/"), sys.argv[2], sys.argv[3:]
+    fx = {}
+    if os.path.exists("fixes.json"):
+        with open("fixes.json", encoding="utf-8") as f:
+            fx = json.load(f)
+    trust_prefixes = [t for t in map(str, fx.get("combtrust") or []) if t.startswith("u") and len(t) >= 9]
+    trust_full = set(map(str, fx.get("combtrustFull") or []))
     key = os.environ.get("EXPORT_KEY", "")
     if not key:
         sys.exit("EXPORT_KEY is not set")
@@ -50,10 +75,16 @@ def main():
         if (cid, epoch) in have and int(u.get("saved") or 0) <= have[(cid, epoch)]:
             skipped += 1
             continue
-        text = get(base + "/v1/export?" + urllib.parse.urlencode({"user": user, "id": cid, "epoch": epoch}), key)
-        if not re.match(r"DBCollectorData\s*=\s*\{", text):
+        try:
+            text = get(base + "/v1/export?" + urllib.parse.urlencode({"user": user, "id": cid, "epoch": epoch}), key)
+        except Exception as e:                 # one timeout doesn't lose the rest
+            print("::warning::upload %s/%s/%d not fetched: %s" % (user[:6], cid[:6], epoch, str(e)[:80]))
             continue
-        with open(os.path.join(out, "dbc-u%sx%s-e%d.lua" % (user[:12], cid[:6], epoch)), "w", encoding="utf-8") as f:
+        if not re.match(r"DBCollectorData\s*=\s*\{", text) or other_blocks(text):
+            print("::warning::upload %s/%s/%d left out: not a single DBCollectorData block" % (user[:6], cid[:6], epoch))
+            continue
+        tag = trust_tag(user, trust_prefixes, trust_full)
+        with open(os.path.join(out, "dbc-%s%sx%s-e%d.lua" % (tag, user[:12], cid[:6], epoch)), "w", encoding="utf-8") as f:
             f.write(text)
         n += 1
     print("sync app uploads: %d fetched, %d already sent by our own sync" % (n, skipped))

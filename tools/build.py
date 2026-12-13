@@ -61,8 +61,16 @@ def load_recordings(folders):
             # recording from the build until 2026-11-21
             with open(path, encoding="utf-8-sig", errors="replace") as f:
                 text = f.read()
-            for var in ("CommandCenterCollect", "QuesticusCollect", "DBCollectorData"):
-                v = load_var(text, var)
+            # a dbc-* file is a DBCollectorData recording (the sync app's uploads, the PC sync's dbc files): only that
+            # block is read, so an upload can't slip a "CommandCenterCollect = {...}" past the checkup (audit 2026-12-13)
+            wanted = ("DBCollectorData",) if os.path.basename(path).startswith("dbc-") else ("CommandCenterCollect", "QuesticusCollect", "DBCollectorData")
+            for var in wanted:
+                try:
+                    v = load_var(text, var)
+                except (ValueError, IndexError, KeyError, TypeError, RecursionError) as e:
+                    # one broken upload must not stop the build or the checkup for everyone
+                    print("::warning::skipped %s (%s can't be read: %s)" % (os.path.basename(path), var, str(e)[:120]))
+                    continue
                 if isinstance(v, dict):
                     if var == "DBCollectorData":
                         # ForeverDB's own collector (ForeverDB_Collector/DBCollector.lua): only what the
@@ -80,7 +88,12 @@ def load_recordings(folders):
                     v.pop("relayAck", None)
                     v.pop("rpend", None)
                     recs.append((path, var, v))
-                    for h, r in sorted(as_dict(relay).items()):
+                    relay = as_dict(relay) if isinstance(relay, (dict, list)) else {}
+                    for h, r in sorted(relay.items(), key=lambda kv: str(kv[0])):
+                        # a relay key is the first collector's id (or Questicus' sender hash); it becomes part of a
+                        # file name and of the sender the checkup trusts or not, so nothing else gets through
+                        if not re.fullmatch(r"[0-9a-z]{6,24}", str(h)):
+                            continue
                         if isinstance(r, dict):
                             allowed = DBC_TABLES if var == "DBCollectorData" else ("resp", "nspawn", "zcross", "osummon")
                             r = {k: val for k, val in r.items() if k in allowed}
@@ -116,16 +129,27 @@ def drop_relayed_uploaders(recs):
 
 
 # ------------------------------------------------------------------ recordings kept for good
-def high_water(old, new):
-    """Merge two snapshots of the same recording: numbers never go down, dict keys and list entries are
-    only added, text takes the newest non-empty value."""
+# tables whose number lists are x, y spots: a new snapshot adds its spots to the old ones. Every other list is a
+# row (a vendor's [price, stack], an npc's [name, levels ...], a wall's points, a route): the newest snapshot
+# replaces it whole (audit 2026-12-13: the old rule mixed old and new rows into nonsense like [82, 1, 73, 1])
+SPOT_TABLES = ("sp", "qsp", "area", "zcross", "zcrossDel", "rare")
+
+
+def high_water(old, new, path=()):
+    """Merge two snapshots of the same recording: numbers never go down, dict keys are only added, spot lists
+    gain the new spots, other lists / rows and text take the newest non-empty value."""
     if isinstance(old, dict) and isinstance(new, dict):
         out = dict(old)
         for k, v in new.items():
-            out[k] = high_water(old[k], v) if k in old else v
+            out[k] = high_water(old[k], v, path + (k,)) if k in old else v
         return out
     if isinstance(old, list) and isinstance(new, list):
-        if all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in old + new):
+        spots = bool(path) and path[0] in SPOT_TABLES
+        nums = all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in old + new)
+        if not spots:
+            if nums or not all(isinstance(v, str) for v in old + new):
+                return new if new else old
+        if nums:
             if len(old) % 2 == 0 and len(new) % 2 == 0:          # flat x, y spot lists: add new pairs
                 out = list(old)
                 have = {(old[i], old[i + 1]) for i in range(0, len(old), 2)}
@@ -967,6 +991,7 @@ def droptables_tables(db, dt):
     if not dt:
         return
     skin, gold = db.setdefault("skin", {}), db.setdefault("gold", {})
+    nyi = db.get("nyi") or {}
     for sid, m in (dt.get("mobs") or {}).items():
         if not str(sid).isdigit():
             continue
@@ -977,8 +1002,15 @@ def droptables_tables(db, dt):
         n = int(s.get("skinned") or 0)
         if n >= DT_SKIN_MIN:
             for it, e in (s.get("items") or {}).items():
+                if not str(it).isdigit() or "i%s" % int(it) in nyi:      # never-in-game items stay out
+                    continue
                 lst = skin.setdefault(int(it), [])
-                lst.append([npc, int(round(min(1.0, int(e.get("drops") or 0) / n) * 10000))])
+                ch = int(round(min(1.0, int(e.get("drops") or 0) / n) * 10000))
+                cur = next((p for p in lst if p[0] == npc), None)
+                if cur is None:
+                    lst.append([npc, ch])
+                elif n >= DT_RATE_MIN:             # one row per npc; enough corpses replace the other rate
+                    cur[1] = ch
                 lst.sort(key=lambda p: -p[1])
         kills = lootable = opened = copper = 0
         lo = hi = None
@@ -1117,7 +1149,7 @@ def build(base, agg):
             lst = db[f].setdefault(it, [])
             cur = next((p for p in lst if p[0] == sid), None)
             if cur is None:
-                if e["n"] >= DT_NEW_MIN or not lst:
+                if e["n"] >= DT_NEW_MIN:          # also when no source lists the item (one kill isn't a 100% drop)
                     lst.append([sid, ch])
             elif e["n"] >= DT_RATE_MIN:
                 cur[1] = ch
@@ -2088,8 +2120,21 @@ def drop_test_npcs(db, recorded, force=()):
     return len(gone)
 
 
-def apply_fixes(db, path, recorded_sp=None):
-    """fixes.json: hand-checked corrections that win over the sources. Spots recorded in game stay."""
+def removed_near(removed, key, m, x, y):
+    """True when players removed a map spot here ("nothing here"), so it must not come back"""
+    for e in (removed or {}).get(key) or []:
+        try:
+            if str(int(float(e.get("m")))) == str(m) and abs(x - int(float(e.get("mx")))) <= REMOVE_MAP \
+                    and abs(y - int(float(e.get("my")))) <= REMOVE_MAP:
+                return True
+        except (TypeError, ValueError):
+            continue
+    return False
+
+
+def apply_fixes(db, path, recorded_sp=None, removed=None):
+    """fixes.json: hand-checked corrections that win over the sources. Spots recorded in game stay (unless a player
+    removed them in game)."""
     if not path or not os.path.exists(path):
         return 0
     fx = json.load(open(path, encoding="utf-8"))
@@ -2100,6 +2145,8 @@ def apply_fixes(db, path, recorded_sp=None):
         for m, pts in ((recorded_sp or {}).get(key[0] + ":" + key[1:]) or {}).items():
             lst = spm[key].setdefault(int(m), [])
             for k in range(0, len(pts) - 1, 2):
+                if removed_near(removed, key, m, pts[k], pts[k + 1]):
+                    continue
                 if not any(abs(lst[j] - pts[k]) <= SPOT_NEAR and abs(lst[j + 1] - pts[k + 1]) <= SPOT_NEAR
                            for j in range(0, len(lst) - 1, 2)):
                     lst += [pts[k], pts[k + 1]]
@@ -2178,7 +2225,7 @@ def main():
     raw = drop_relayed_uploaders(load_recordings(a.collected))
     waiting = keep_recordings([r for r in raw if from_others(r[0], r[1])], a.incoming) if a.incoming else []
     recs = [r for r in keep_recordings([r for r in raw if not from_others(r[0], r[1])], a.keep) if not from_others(r[0], r[1])]
-    combed = load_combed(a.combed)
+    combed = drop_relayed_uploaders(load_combed(a.combed))     # a relayed copy of a collector that uploads itself: once
     recs += combed
     agg = merge_recordings(recs)
     merge_extra(recs, agg)
@@ -2210,7 +2257,7 @@ def main():
               sum(len(v) for v in (db.get("ahprice") or {}).values())))
     more_tables(db, agg, recs)
     dungeon_tables(db, recs)
-    fixed = apply_fixes(db, a.fixes, agg["sp"])
+    fixed = apply_fixes(db, a.fixes, agg["sp"], agg.get("removed"))
     h = digest(db)
     db["meta"] = {
         "build": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),

@@ -90,11 +90,16 @@ def good_text(s, n=80):
 
 
 def sender_of(name):
-    """file stem -> sender: relay hash, else the account hash of dbc-<hash>-e<n> / rec-<hash> / qrec-<hash>"""
-    stem = name.rsplit(".", 1)[0]
+    """file stem -> sender: relay hash, else the account hash of dbc-<hash>-e<n> / rec-<hash> / qrec-<hash>.
+    A sync-app upload dbc-u<user>x<collector>-e<n> is its user: one person is one sender, however many
+    collector ids (accounts, PCs) they upload from (audit 2026-12-13)."""
+    stem = os.path.basename(name).rsplit(".", 1)[0]
     if "-relay-" in stem:
-        return "relay-" + stem.split("-relay-", 1)[1]
-    m = re.match(r"(?:dbc|q?rec)-([0-9a-zA-Z]+)", os.path.basename(stem))
+        return "relay-" + stem.split("-relay-", 1)[1].split(".", 1)[0]
+    m = re.match(r"dbc-([uv][0-9a-f]{12,20})x[0-9a-z]+-e\d+", stem)
+    if m:
+        return m.group(1)
+    m = re.match(r"(?:dbc|q?rec)-([0-9a-zA-Z]+)", stem)
     return m.group(1) if m else stem
 
 
@@ -112,7 +117,10 @@ class Comb:
 
     def trusted(self, s):
         """a combtrust entry is a sender id or the start of one (a sync-app user "u<user hash>" covers every
-        collector id that user's PC uploads)"""
+        collector id that user's PC uploads). Relayed copies are never trusted: a relay key comes from whoever
+        carried it (audit 2026-12-13)."""
+        if s.startswith("relay-"):
+            return False
         return any(s == t or (len(t) >= 8 and s.startswith(t)) for t in self.trust)
 
     # ---- what the database says
@@ -138,14 +146,33 @@ class Comb:
         return key
 
     def ok_vote(self, key, sender):
-        return self.trusted(sender) or len(self.votes[key]) >= CONFIRM
+        """trusted, or CONFIRM different senders. Relayed copies count as one sender between them: one upload can
+        carry any number of made-up relay ids (audit 2026-12-13)."""
+        if self.trusted(sender):
+            return True
+        v = self.votes[key]
+        direct = {x for x in v if not x.startswith("relay-")}
+        return len(direct) + (1 if len(v) > len(direct) else 0) >= CONFIRM
+
+    def ok_rename(self, key, sender):
+        """a name / title that differs from the database's: only the owner's own recordings change it. Others'
+        clients may run in another language (2026-12-13: two German collectors made Silk Cloth "Seidenstoff")"""
+        return self.trusted(sender)
 
     def run(self, files):
         """files: [(name, var, data)] -> {name: combed data}, per-sender stats"""
         for _, _, data in files:
             self.inc_items |= {str(k) for k in as_dict(data.get("item"))}
             self.inc_npcs |= {str(k) for k in as_dict(data.get("npc"))}
+        # a collector's relayed copy (dbc-relay-<id>) is left out when that collector's own upload is here: the
+        # same findings would count twice (audit 2026-12-13)
+        own = {str(d.get("id")) for n, v, d in files if v == "DBCollectorData" and isinstance(d, dict) and d.get("id")}
+        dup = {n for n, v, d in files if re.match(r"dbc-relay-(\w+)", os.path.basename(n))
+               and re.match(r"dbc-relay-(\w+)", os.path.basename(n)).group(1) in own}
+        files = [f for f in files if f[0] not in dup]
         out, stats = {}, defaultdict(lambda: {"ok": 0, "held": 0, "removed": 0})
+        for n in dup:
+            out[n] = None
         for vote_pass in (True, False):
             self.log = []
             stats.clear()
@@ -173,7 +200,7 @@ class Comb:
         keep = {}
         relay_q = var == "QuesticusCollect"
         for t, v in data.items():
-            if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink", "ahseen", "runCur"):   # the collector's own state
+            if t in ("recent", "pend", "rpend", "relay", "relayAck", "sink", "ahseen", "runCur", "cleared", "peers"):   # the collector's own state
                 continue
             if t in ("ah", "ahsold", "ahscan"):         # auction house: checked and archived by tools/economy.py
                 continue
@@ -521,7 +548,7 @@ class Comb:
                 row = self.dbrow("quest", qid)
                 if isinstance(row, list) and row and row[0] and row[0] != e["n"]:
                     vk = self.unusual("qst", qid, e["n"], s)
-                    if not self.ok_vote(vk, s):
+                    if not self.ok_rename(vk, s):
                         self.note("held", s, "qst", k, "title %r, the database says %r" % (e["n"], row[0]), st)
                     else:
                         q["n"] = e["n"]
@@ -558,7 +585,7 @@ class Comb:
         row = self.dbrow(t, k)
         if isinstance(row, list) and row and row[0] and row[0] not in ("Unknown", "UNKNOWN") and row[0] != name:
             vk = self.unusual(t, k, name, s)
-            if not self.ok_vote(vk, s):
+            if not self.ok_rename(vk, s):
                 self.note("held", s, t, k, "name %r, the database says %r" % (name, row[0]), st)
                 return False
         return True

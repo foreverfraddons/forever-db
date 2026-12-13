@@ -99,7 +99,7 @@ def chunks(data):
 
 class Files:
     def __init__(self, cache, build, local=None):
-        self.cache, self.build, self.local, self.fetched = cache, build, local, 0
+        self.cache, self.build, self.local, self.fetched, self.failed = cache, build, local, 0, 0
         os.makedirs(cache, exist_ok=True)
 
     def get(self, fid):
@@ -119,6 +119,7 @@ class Files:
                 except Exception as e:                      # (a busy server: wait and try again)
                     if attempt == 3:
                         print("terrain: file %d not fetched: %s" % (fid, e), file=sys.stderr)
+                        self.failed += 1
                         return None
                     time.sleep(2 + attempt * 3)
             with open(p, "wb") as f:
@@ -451,6 +452,9 @@ def main():
         print("terrain: map %d (%s): %d tiles, %d zones, %d areas" % (mid, mrow.get("MapName_lang") or "", tiles, len(by_zone), len(by_area)), flush=True)
     print("terrain: %d zone borders, %d sub-zone borders, %d continents (%d with steep / water grids), %d files fetched (build %s)" % (
         len(out["zbord"]), len(out["abord"]), len(out["agrid"]), len(out["tgrid"]), files.fetched, build))
+    if files.failed:
+        # (audit 2026-12-13) holes from a busy server must not be cached as this build's terrain
+        sys.exit("terrain: %d files could not be fetched - not written (the next build tries again)" % files.failed)
     with open(a.out, "w", encoding="utf-8") as fo:
         json.dump(out, fo, separators=(",", ":"))
 

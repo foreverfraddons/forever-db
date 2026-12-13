@@ -376,6 +376,9 @@ def main():
           "descriptions filled in %d, spells that place objects %d, items from ItemSparse %d, reputation factions %d"
           % (len(spell), len(want), len(talent), len(ttab), len(iset), sum(1 for v in iset.values() if v.get("bonus")), len(sfocus),
              len(smake), len(lockpick), len(tcost), len(sla_out), len(sla_gone), filled, len(sobj), len(isparse), len(rfac)))
+    if src.failed:
+        # (audit 2026-12-13) a failed fetch used to give an empty import that the build then cached as good
+        sys.exit("spells: %d tables could not be fetched (%s) - not written" % (len(src.failed), ", ".join(src.failed[:8])))
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus,
                    "smake": smake, "lockpick": lockpick, "tcost": tcost, "sla": sla_out,

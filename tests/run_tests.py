@@ -69,7 +69,8 @@ def comb_checks(tmp, check):
           and "c102" not in c.get("resp", {}))
     check("comb: disenchanting checked like loot, amounts kept for what passed",
           c["de"]["5523"]["i"] == {"10940": 2} and c["de"]["5523"]["q"] == {"10940": 3})
-    check("comb: a rename confirmed by 2 players is kept", c["npc"].get("200", [None])[0] == "Fake Vendor Name")
+    # (audit 2026-12-13) renames only from the owner's own recordings: two German clients made Silk Cloth "Seidenstoff"
+    check("comb: a rename by 2 other players is still held (another language's client)", "200" not in c["npc"])
     check("comb: a sender sending mostly junk is blocked whole", "relay-evil" in r["blocked"]
           and not os.path.exists(os.path.join(out, "dbc-aaaa-e1-relay-evil.DBCollectorData.json")))
     os.remove(os.path.join(inc, "dbc-bbbb-e1.DBCollectorData.json"))
@@ -760,7 +761,105 @@ def main():
     check("collector: working lists and unknown relay tables left out",
           all("pend" not in json.load(open(os.path.join(dinc, f))) and "rpend" not in json.load(open(os.path.join(dinc, f))) and "junk" not in json.load(open(os.path.join(dinc, f)))
               for f in os.listdir(dinc)))
+    audit_checks(tmp, check)
     sys.exit(0 if ok else 1)
+
+
+def audit_checks(tmp, check):
+    """fixes from the audit of 2026-12-13 (each test failed before its fix)"""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import build as B, comb as CB, fetch_uploads as FU, economy as EC, import_locales as IL
+    d = os.path.join(tmp, "audit"); os.makedirs(d)
+    # 1. an upload (dbc-*) is read as DBCollectorData only - a second block can't skip the checkup
+    up = os.path.join(d, "up"); os.makedirs(up)
+    open(os.path.join(up, "dbc-uaaaaaaaaaaaaxbbbbbb-e1.lua"), "w").write(
+        'DBCollectorData = {\n\t["id"] = "bbbbbbbbbbbb",\n\t["npc"] = { [5] = {"A", 1, 1, 0, 0} },\n}\n'
+        'CommandCenterCollect = {\n\t["npc"] = { [6] = {"Sneaky", 1, 1, 0, 0} },\n}\n')
+    recs = B.load_recordings([up])
+    check("audit: an upload's second block (CommandCenterCollect) is not read", [r[1] for r in recs] == ["DBCollectorData"])
+    check("audit: fetch_uploads / the server refuse a second top-level block",
+          FU.other_blocks('DBCollectorData = {\n}\nQuesticusCollect = {}\n') and not FU.other_blocks('DBCollectorData = {\n\t["a"] = 1,\n}\n'))
+    # 2. relay keys must be a collector id; a broken relay or a broken file doesn't stop anything
+    open(os.path.join(up, "dbc-uaaaaaaaaaaaaxcccccc-e1.lua"), "w").write(
+        'DBCollectorData = {\n\t["id"] = "cccccccccccc",\n\t["relay"] = {\n\t\t["x/dbc-16d32a1151c7-e9"] = { ["npc"] = { [7] = {"T", 1, 1, 0, 0} } },'
+        '\n\t\t["dddddddddddd"] = { ["npc"] = { [8] = {"R", 1, 1, 0, 0} } },\n\t},\n}\n')
+    open(os.path.join(up, "dbc-uaaaaaaaaaaaaxeeeeee-e1.lua"), "w").write('DBCollectorData = {\n\t["relay"] = "oops",\n\t["id"] = "eeeeeeeeeeee",\n}\n')
+    open(os.path.join(up, "dbc-uaaaaaaaaaaaaxffffff-e1.lua"), "w").write('DBCollectorData = {\n\t["a"] = ,\n}\n')
+    recs = B.load_recordings([up])
+    names = sorted(os.path.basename(r[0]) for r in recs)
+    check("audit: a relay key that isn't a collector id is dropped, a good one kept",
+          "dbc-relay-dddddddddddd.lua" in names and not any("16d32a1151c7" in n for n in names))
+    check("audit: a relay that isn't a table and a file that can't be read are skipped, not fatal",
+          any("eeeeee" in n for n in names) and not any("ffffff" in n for n in names))
+    # 3. high_water: rows are replaced by the newest snapshot, spots still add up, string sets still add up
+    hw = B.high_water({"vend": {"2116": {"1200": [82, 1]}}, "npc": {"5": ["Kaltunk", 20, 20, 0, 5]},
+                       "sp": {"c:5": {"1411": [1, 2]}}, "walls": {"0": {"w": {"n": [1, 2, 3, 4], "t": 1}}}, "q": {"1": ["a"]}},
+                      {"vend": {"2116": {"1200": [73, 1]}}, "npc": {"5": ["Kaltunk the Elder", 20, 22, 0, 5]},
+                       "sp": {"c:5": {"1411": [3, 4]}}, "walls": {"0": {"w": {"n": [5, 6, 7, 8], "t": 2}}}, "q": {"1": ["b"]}})
+    check("audit: high_water replaces a vendor row and an npc row with the newest",
+          hw["vend"]["2116"]["1200"] == [73, 1] and hw["npc"]["5"] == ["Kaltunk the Elder", 20, 22, 0, 5])
+    check("audit: high_water still adds spots, replaces a redrawn wall, keeps a string set",
+          hw["sp"]["c:5"]["1411"] == [1, 2, 3, 4] and hw["walls"]["0"]["w"] == {"n": [5, 6, 7, 8], "t": 2} and hw["q"]["1"] == ["a", "b"])
+    # 4. comb: one sync-app user is one sender; relayed copies count as one between them and are never trusted
+    check("audit: sender of a sync-app upload is its user, whatever the collector id",
+          CB.sender_of("dbc-u93a104862ccex45yfhg-e1.DBCollectorData") == CB.sender_of("dbc-u93a104862ccexzzzzzz-e3.DBCollectorData") == "u93a104862cce"
+          and CB.sender_of("dbc-relay-kzlo9t3xyoef.DBCollectorData") == "relay-kzlo9t3xyoef")
+    c = CB.Comb({"npc": {}}, {"combtrust": ["relay-kzlo9t3xyoef", "u93a104862cce"]})
+    k = c.unusual("ftime", "1>2", 60, "relay-aaaaaaaaaaaa"); c.unusual("ftime", "1>2", 60, "relay-bbbbbbbbbbbb")
+    check("audit: two relay ids from one upload don't confirm an entry; a direct sender + a relay do",
+          not c.ok_vote(k, "relay-aaaaaaaaaaaa") and (c.unusual("ftime", "1>2", 60, "u111111111111") and c.ok_vote(k, "u111111111111")))
+    check("audit: a relayed copy is never trusted, even with a trusted id", not c.trusted("relay-kzlo9t3xyoef") and c.trusted("u93a104862cce"))
+    # 5. a collector's relayed copy is left out when its own upload is there (comb and build)
+    combed = [("x/dbc-relay-kzlo9t3xyoef.DBCollectorData.json", "DBCollectorData", {"loot": {}}),
+              ("x/dbc-u526e7d695fadxkzlo9t-e1.DBCollectorData.json", "DBCollectorData", {"id": "kzlo9t3xyoef", "loot": {}})]
+    check("audit: build drops a combed relayed copy of a collector that uploads itself",
+          [os.path.basename(r[0]) for r in B.drop_relayed_uploaders(combed)] == ["dbc-u526e7d695fadxkzlo9t-e1.DBCollectorData.json"])
+    out, _, _ = CB.Comb({"npc": {}}, {}).run([(os.path.basename(n), v, dd) for n, v, dd in combed])
+    check("audit: the checkup drops it too", out.get("dbc-relay-kzlo9t3xyoef.DBCollectorData.json") is None
+          and "dbc-u526e7d695fadxkzlo9t-e1.DBCollectorData.json" in out)
+    # 6. trust needs the full id once combtrustFull is filled in
+    check("audit: fetch_uploads trust tag - full id listed: u, only the first 12 characters: v, list empty: u (and noted)",
+          FU.trust_tag("93a104862cce" + "0" * 8, ["u93a104862cce"], {"u93a104862cce" + "0" * 8}) == "u"
+          and FU.trust_tag("93a104862cce" + "1" * 8, ["u93a104862cce"], {"u93a104862cce" + "0" * 8}) == "v"
+          and FU.trust_tag("93a104862cce" + "1" * 8, ["u93a104862cce"], set()) == "u"
+          and FU.trust_tag("111111111111" + "1" * 8, ["u93a104862cce"], set()) == "u"
+          and not c.trusted(CB.sender_of("dbc-v93a104862ccexabcdef-e1")))
+    # 7. Drop Tables: nyi items and duplicate rows stay out of skinning; one kill isn't a new 100% drop
+    db = {"npc": {}, "nyi": {"i9999": 1}, "skin": {2318: [[4444, 5000]]}}
+    B.droptables_tables(db, {"mobs": {"4444": {"name": "Crab", "skins": {"skinned": 30, "items": {"2318": {"drops": 24}, "9999": {"drops": 3}}}}}})
+    check("audit: Drop Tables skinning - one row per npc (enough corpses replace the rate), never-in-game items left out",
+          db["skin"][2318] == [[4444, 8000]] and 9999 not in db["skin"])
+    # 8. apply_fixes doesn't put back a recorded spot that a player removed
+    fx = os.path.join(d, "fixes.json"); json.dump({"spm": {"c5": {"1411": [500, 500]}}}, open(fx, "w"))
+    db = {"spm": {}, "spw": {}}
+    B.apply_fixes(db, fx, {"c:5": {"1411": [100, 100, 700, 700]}}, {"c5": [{"m": 1411, "mx": 102, "my": 99}]})
+    check("audit: apply_fixes keeps recorded spots except ones players removed", db["spm"]["c5"][1411] == [500, 500, 700, 700])
+    # 9. economy: a failed download stops the run; only "not there" starts empty
+    st = EC.Store(repo="x/y")
+    class R:
+        def __init__(self, code, err): self.returncode, self.stderr, self.stdout = code, err, ""
+    st._gh = lambda *a, **k: R(1, "release not found")
+    miss = st.get("economy", "seen.json")
+    st._gh = lambda *a, **k: R(1, "HTTP 502: Bad Gateway")
+    try:
+        st.get("economy", "seen.json"); failed = False
+    except RuntimeError:
+        failed = True
+    check("audit: economy - a missing file is empty, a failed download stops the run", miss is None and failed)
+    # 10. import_locales: a failed fetch is remembered (the importers then exit without writing)
+    src = IL.Source("1.0.0.1", os.path.join(d, "cache"))
+    import urllib.request as UR
+    real = UR.urlopen
+    def boom(*a, **k):
+        raise OSError("down")
+    UR.urlopen = boom
+    import time as T
+    sleep = T.sleep; T.sleep = lambda s: None
+    try:
+        got = src.rows("ItemSparse", "enUS")
+    finally:
+        UR.urlopen = real; T.sleep = sleep
+    check("audit: a table that can't be fetched is noted as failed (not 'not in this client')", got is None and src.failed == ["ItemSparse.enUS"])
 
 
 if __name__ == "__main__":

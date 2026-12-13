@@ -54,6 +54,7 @@ TABLES = {
 class Source:
     def __init__(self, build, cache, files=None, english=None):
         self.build, self.cache, self.files, self.english = build, cache, files, english
+        self.failed = []                     # tables that could not be fetched (not the same as "not in this client")
         os.makedirs(cache, exist_ok=True)
 
     def rows(self, table, lang):
@@ -85,6 +86,7 @@ class Source:
                     time.sleep(2 + attempt * 3)
             if data is None:
                 print("locales: %s %s not fetched" % (table, lang), file=sys.stderr)
+                self.failed.append("%s.%s" % (table, lang))
                 return None
             with open(p, "wb") as f:
                 f.write(data)
@@ -92,7 +94,9 @@ class Source:
         with open(p, encoding="utf-8-sig", newline="") as f:
             text = f.read()
         if "ID" not in text.split("\n", 1)[0]:
-            return None                                   # (not a CSV: an error page)
+            os.remove(p)                                  # (not a CSV: an error page - not kept for the next read)
+            self.failed.append("%s.%s" % (table, lang))
+            return None
         return list(csv.DictReader(io.StringIO(text)))
 
 
@@ -176,6 +180,9 @@ def main():
     langs = {l: sum(len(t) for t in v.values()) for l, v in loc.items()}
     print("client translations (build %s):" % a.build, langs)
     print("per table:", {k: v for k, v in stats.items() if v})
+    if src.failed:
+        # (audit 2026-12-13) a half import must not be written over the cached good one: the build keeps the old one
+        sys.exit("locales: %d tables could not be fetched (%s) - not written" % (len(src.failed), ", ".join(src.failed[:8])))
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump({"loc": loc, "toy": toy}, f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)
 

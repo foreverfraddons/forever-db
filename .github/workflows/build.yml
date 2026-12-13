@@ -230,9 +230,13 @@ jobs:
 
       - name: Changed?
         id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           NEW=$(python -c "import json;print(json.load(open('dist/forever.json'))['meta']['hash'])")
-          OLD=$(python -c "import json,os;print(json.load(open('manifest.json'))['hash'] if os.path.exists('manifest.json') else '')")
+          # compared with what is really published (the "latest" release's notes say "Hash <hash>"), not manifest.json:
+          # if a release or CurseForge upload failed after the commit, the next run publishes again (audit 2026-12-13)
+          OLD=$(gh release view latest -R "${{ github.repository }}" --json body --jq .body 2>/dev/null | grep -o 'Hash [0-9a-f]*' | head -1 | cut -d' ' -f2 || true)
           echo "new=$NEW" >> "$GITHUB_OUTPUT"
           if [ "$NEW" = "$OLD" ] && [ "${{ inputs.force }}" != "true" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
@@ -319,10 +323,9 @@ jobs:
           # main may have moved while this built (the 30-minute data checkup, a push): put this commit on top
           git pull -q --rebase -X theirs origin main
           git tag "v$VERSION"
-          git push origin HEAD:main "v$VERSION"
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest dist/forever.json.gz dist/*.zip dist/report.md dist/report.json --title "Forever database (latest)" \
-            --notes "ForeverDB $VERSION, built $(date -u +%F) from the Forever client tables + AllTheThings ${REF_ATT}, QuestieDB ${REF_QUESTIE}, VMaNGOS ${REF_VMANGOS}, cMaNGOS ${REF_CMANGOS}, pfQuest ${REF_PFQUEST}, LegacyForever ${REF_LEGACY}, Shortest Path Forever ${REF_SPF}, Drop Tables ${REF_DROPTABLES}, Kovarel's reputation reference (kovarel.com, with permission) + recordings. Hash ${{ steps.diff.outputs.new }}. See report.md for the cross-check."
+          # main and the tag together or neither (audit 2026-12-13)
+          git push --atomic origin HEAD:main "v$VERSION"
+          echo "NOTES=ForeverDB $VERSION, built $(date -u +%F) from the Forever client tables + AllTheThings ${REF_ATT}, QuestieDB ${REF_QUESTIE}, VMaNGOS ${REF_VMANGOS}, cMaNGOS ${REF_CMANGOS}, pfQuest ${REF_PFQUEST}, LegacyForever ${REF_LEGACY}, Shortest Path Forever ${REF_SPF}, Drop Tables ${REF_DROPTABLES}, Kovarel's reputation reference (kovarel.com, with permission) + recordings. Hash ${{ steps.diff.outputs.new }}. See report.md for the cross-check." >> "$GITHUB_ENV"
 
       - name: Upload ForeverDB to CurseForge
         if: steps.diff.outputs.changed == 'true'
@@ -331,6 +334,21 @@ jobs:
           args: -p ${{ env.CF_PROJECT }} -g 1.60.1   # CurseForge game version: WoW Forever 1.60.1 only (the toc keeps 120007 so the client still loads it)
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
+
+      - name: GitHub release "latest"
+        # last, after CurseForge: the release's "Hash" is what the next run compares with, so a failed upload above
+        # is published again next time. Assets are replaced in place - the data checkup reads them every 30 minutes,
+        # and deleting the release first left it nothing to read when the create failed (audit 2026-12-13)
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest dist/forever.json.gz dist/*.zip dist/report.md dist/report.json --clobber
+            gh release edit latest --title "Forever database (latest)" --notes "$NOTES"
+          else
+            gh release create latest dist/forever.json.gz dist/*.zip dist/report.md dist/report.json --title "Forever database (latest)" --notes "$NOTES"
+          fi
 
       - name: Tell other repos
         if: steps.diff.outputs.changed == 'true' && vars.DB_CONSUMERS != ''
