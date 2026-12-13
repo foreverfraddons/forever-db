@@ -24,7 +24,7 @@
   "dng": 237,
   "drop": 11251,
   "drule": 54,
-  "dstat": 13,
+  "dstat": 14,
   "enc": 7,
   "explore": 43,
   "fcost": 14,
@@ -73,7 +73,7 @@
   "nspell": 3861,
   "nsvc": 3383,
   "nyi": 504,
-  "obj": 12155,
+  "obj": 12156,
   "odrop": 3766,
   "oskill": 53,
   "osummon": 0,
@@ -114,7 +114,7 @@
   "rprice": 1514,
   "sbuild": 1,
   "secret": 0,
-  "seen": 3407,
+  "seen": 3406,
   "seenr": 1,
   "seff": 3931,
   "sfitem": 18,
@@ -129,7 +129,7 @@
   "sobj": 435,
   "spell": 32532,
   "spf": 34,
-  "spm": 6841,
+  "spm": 6844,
   "spw": 15878,
   "spwz": 15112,
   "spz": 16545,
@@ -141,7 +141,7 @@
   "toy": 22,
   "train": 2,
   "trainer": 506,
-  "treasure": 213,
+  "treasure": 214,
   "trn": 3,
   "tset": 9,
   "tspell": 1882,
@@ -162,10 +162,10 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1797167833,
-  "kills": 157731,
+  "built": 1797172495,
+  "kills": 158619,
   "mobs": 3483,
-  "submissions": 155
+  "submissions": 156
  },
  "fixes": 62,
  "gaps": {
@@ -173,7 +173,7 @@
   "objects with a gap": 5,
   "quests with a gap": 103
  },
- "hash": "eca4c730b0005798",
+ "hash": "01ea801edbd153eb",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -247,7 +247,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "3bc01f8",
+   "ref": "5ea57ac",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
