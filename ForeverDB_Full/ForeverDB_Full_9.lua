@@ -42674,7 +42674,7 @@ t[2719]={"b",nil,"The Cenarion Scouts are young nature enthusiasts dedicated to 
 t[2740]={"a",nil,"An elite cadre of the most powerful wizards in the world and the ruling conclave of magi that leads the magical nation of Dalaran."}
 t[2747]={"b",nil,"The Barkskin are among the few furbolg tribes untouched by corruption, and dedicate themselves to safeguarding their spiritual heritage to bring harmony back to Hyjal."}
 t[2758]={"b",nil,"The secretive druids of the Shadowgale Forest. They operate independently, apart from any other faction on Zephras Isle."}
-t[2765]={"a",nil,"Charged with the protection and preservation of Mount Hyjal, this splinter faction of the Cenarion Circle welcomes any who are willing to push back the forces of evil."}
+t[2765]={"b",nil,"Charged with the protection and preservation of Mount Hyjal, this splinter faction of the Cenarion Circle welcomes any who are willing to push back the forces of evil."}
 t[2778]={"b",nil,"The Windshapers are shamanistic spiritual leaders of the Skyborne people on Zephras Isle. They honor the elements and seek to gain a better understanding of the nature of the elemental plane to protect the shen'dorei way of life within Skywall."}
 t[2779]={"b",nil,"The High Order are the Skyborne descendants of the Highborne magisters of Eldre'Thalas. Having spent the past 10,000 years in the realm of Skywall, members of the High Order seek to reclaim the ancient arcane knowledge of their forebears."}
 t[2782]={"b",nil,"Exiled for betraying their false prophets, these former members of the Twilight's Hammer seek to forge their own path."}
@@ -42785,7 +42785,7 @@ t["Normal||6945|Horde"]={days=3,first=1796838400,firstDay="2026-12-09",last=1797
 t["Normal||6947|Alliance"]={days=2,first=1796804304,firstDay="2026-12-09",last=1797006221,lastDay="2026-12-11",realm="",realmId=6947,ruleset="Normal",scans=2,side="Alliance"}
 t["Normal||6949|Horde"]={days=4,first=1796780039,firstDay="2026-12-09",last=1797112494,lastDay="2026-12-12",realm="",realmId=6949,ruleset="Normal",scans=11,side="Horde"}
 t["PvP||6800|Alliance"]={days=4,first=1796777612,firstDay="2026-12-09",last=1797033732,lastDay="2026-12-12",realm="",realmId=6800,ruleset="PvP",scans=12,side="Alliance"}
-t["PvP||6801|Alliance"]={days=1,first=1797129562,firstDay="2026-12-13",last=1797130930,lastDay="2026-12-13",realm="",realmId=6801,ruleset="PvP",scans=2,side="Alliance"}
+t["PvP||6801|Alliance"]={days=1,first=1797129562,firstDay="2026-12-13",last=1797148816,lastDay="2026-12-13",realm="",realmId=6801,ruleset="PvP",scans=3,side="Alliance"}
 t["PvP||6938|Horde"]={days=3,first=1796826601,firstDay="2026-12-09",last=1797085396,lastDay="2026-12-12",realm="",realmId=6938,ruleset="PvP",scans=5,side="Horde"}
 t["RP-PvP||6936|Horde"]={days=5,first=1796789834,firstDay="2026-12-09",last=1797126399,lastDay="2026-12-13",realm="",realmId=6936,ruleset="RP-PvP",scans=25,side="Horde"}
 t["Roleplay||7055|Alliance"]={days=4,first=1796875554,firstDay="2026-12-10",last=1797135825,lastDay="2026-12-13",realm="",realmId=7055,ruleset="Roleplay",scans=8,side="Alliance"}

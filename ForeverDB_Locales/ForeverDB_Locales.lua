@@ -4,7 +4,7 @@ local D = ForeverDBLocale
 local L = GetLocale and GetLocale()
 local W = { [L or ""] = true, [({enGB="enUS",esMX="esES",ptPT="ptBR"})[L or ""] or ""] = true }
 if not L or ForeverDBLocaleAll then W = setmetatable({}, { __index = function() return true end }) end
-D.meta = {build="2026-12-13",chainPrereqs=160,combed=33,counts={abord=833,ach=493,agrid=6,ahhouse=11,ahprice=11,ahsales=10,area=1404,avend=136,bpet=122,bpitem=111,chestLock=830,crit=3409,ctree=6797,ctun=104,ctype=400,deskill=13,dis=1,dloot=37,dng=237,drop=11250,drule=54,dstat=13,enc=7,explore=43,fcost=14,fish=0,floors=0,fpath=1,ftime=924,ftimeEst=257,fvend=347,gevent=99,gofocus=2805,gold=2504,golock=830,hol=23,idis=11708,idrop=2759,ieff=9026,iflight=2,iinfo=19403,ind=268,iprice=17607,iset=545,item=32280,itemx=0,kovrep=40,krep=626,kxp=286,lcrit=6,legacy=6,links=0,lockpick=49,lockpicking=53,lockpickingByLock=49,meta=1,mside=59,mtree=2895,nevent=342,nfac=7436,note=6,npc=15041,nrep=1411,nspell=3861,nsvc=3383,nyi=502,obj=12132,odrop=3766,oskill=53,osummon=0,petstats=26,prank=21,ptl=0,ptrn=237,qe=6065,qg=5701,qgone=55,qgreet=205,qinfo=267,qmiss=13,qnoclient=778,qrep=3655,qreplaced=17,qrw=4207,qsp=145,qsrc=46,qtext=6039,quest=6341,qwk=99,qx=6112,rare=2,rdisc=4,repitem=42,repkill=15,repnpc=42,repquest=71,resp=19,rew=3230,rfac=75,rfaci=75,rprice=1514,sbuild=1,seen=3587,seff=3931,sfitem=18,sfobj=137,sfocus=246,skin=48,skt=2499,sla=6259,slagone=1127,slaold=4,smake=3540,sobj=435,spell=32532,spf=34,spm=6750,spw=15878,spwz=15112,spz=16545,start=832,talent=432,taxi=101,tcost=313,tgrid=6,toy=22,train=2,trainer=506,trn=3,tset=9,tspell=1882,ttab=27,umaa=61,umap=60,vend=3794,vendx=10,vlim=296,vp=309,walls=2,wmo=1081,world=3136,zbord=58,zbordEd=1,zcross=2,zcrossDel=1,zsub=31},dropTables={built=1797126282,kills=153664,mobs=3439,submissions=151},fixes=62,hash="af285dc990ce4bd3",languages={"deDE","enUS","esES","esMX","frFR","koKR","ptBR","ruRU","zhCN","zhTW"},locFallback={enGB="enUS",esMX="esES",ptPT="ptBR"},recorded={newSpawns=2,questRewardsFromGame=237},recordings=37,sourceList={{forever=true,licence="GPL-3.0 (see LICENSE-DATA.txt)",name="questie",ref="1fe38c7",repo="Questie/QuestieDB",title="QuestieDB (WoW Forever)"},{licence="GPL-2.0-or-later",name="vmangos",ref="4cde981",release="db_latest",repo="vmangos/core",title="VMaNGOS world database"},{licence="GPL-3.0",name="cmangos",ref="f6cd2ad",repo="cmangos/classic-db",title="cMaNGOS classic-db"},{licence="MIT",name="pfquest",ref="104f356",repo="shagu/pfQuest",title="pfQuest database"},{forever=true,licence="Blizzard Entertainment's game data",name="client",ref="",repo="ATTWoWAddon/AllTheThings",title="WoW Forever client tables (wago.tools CSV, via AllTheThings)"},{forever=true,licence="MIT",name="att",ref="41caaac",repo="ATTWoWAddon/AllTheThings",title="AllTheThings (WoW Forever database)"},{forever=true,licence="GPL-3.0-or-later",name="legacy",ref="8dcbbeb",repo="cjber/legacy-forever",title="LegacyForever"},{forever=true,licence="GPL-3.0-or-later",name="spf",ref="5cd1630",repo="cjber/shortest-path-forever",title="Shortest Path Forever"},{forever=true,licence="CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",name="droptables",ref="2e3e6fb",repo="valcheffnet/DropTables",title="Drop Tables (WoW Forever loot counts)"},{forever=true,licence="game data; method after OpenMap (MIT)",name="terrain",ref="",repo="wago.tools (client files by file ID)",title="WoW Forever client terrain (zone borders)"},{licence="MIT",name="inflight",ref="38c6a71",repo="LudiusMaximus/InFlight",title="InFlight Taxi Timer - built-in flight times (Classic Era + WoW Forever)"},{forever=true,licence="used with Kovarel's permission; game facts are Blizzard's",name="kovarel",ref="",repo="https://kovarel.com/wow-forever/factions",title="Kovarel - WoW Forever reputation reference (used with permission)"}},sources="WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings",waitingForComb=38}
+D.meta = {build="2026-12-13",chainPrereqs=160,combed=34,counts={abord=833,ach=493,agrid=6,ahhouse=11,ahprice=11,ahsales=10,area=1404,avend=136,bpet=122,bpitem=111,chestLock=830,crit=3409,ctree=6797,ctun=104,ctype=400,deskill=13,dis=1,dloot=37,dng=237,drop=11251,drule=54,dstat=13,enc=7,explore=43,fcost=14,fish=0,floors=0,fpath=1,ftime=924,ftimeEst=257,fvend=347,gevent=99,gofocus=2805,gold=2516,golock=830,hol=23,idis=11708,idrop=2759,ieff=9026,iflight=2,iinfo=19403,ind=268,iprice=17607,iset=545,item=32280,itemx=0,kovrep=40,krep=626,kxp=292,lcrit=6,legacy=6,links=0,lockpick=49,lockpicking=53,lockpickingByLock=49,meta=1,mside=59,mtree=2895,nevent=342,nfac=7437,note=6,npc=15041,nrep=1411,nspell=3861,nsvc=3383,nyi=502,obj=12132,odrop=3766,oskill=53,osummon=0,petstats=26,prank=21,ptl=0,ptrn=237,qe=6065,qg=5701,qgone=55,qgreet=205,qinfo=267,qmiss=13,qnoclient=778,qrep=3655,qreplaced=17,qrw=4207,qsp=145,qsrc=46,qtext=6039,quest=6341,qwk=99,qx=6112,rare=2,rdisc=4,repitem=42,repkill=15,repnpc=42,repquest=71,resp=19,rew=3230,rfac=75,rfaci=75,rprice=1514,sbuild=1,seen=3607,seff=3931,sfitem=18,sfobj=137,sfocus=246,skin=48,skt=2499,sla=6259,slagone=1127,slaold=4,smake=3540,sobj=435,spell=32532,spf=34,spm=6766,spw=15878,spwz=15112,spz=16545,start=832,talent=432,taxi=101,tcost=313,tgrid=6,toy=22,train=2,trainer=506,trn=3,tset=9,tspell=1882,ttab=27,umaa=61,umap=60,vend=3794,vendx=10,vlim=296,vp=310,walls=2,wmo=1081,world=3136,zbord=58,zbordEd=1,zcross=2,zcrossDel=1,zsub=31},dropTables={built=1797151610,kills=155385,mobs=3465,submissions=153},fixes=62,hash="d73bc0eab529c581",languages={"deDE","enUS","esES","esMX","frFR","koKR","ptBR","ruRU","zhCN","zhTW"},locFallback={enGB="enUS",esMX="esES",ptPT="ptBR"},recorded={newSpawns=2,questRewardsFromGame=237},recordings=38,sourceList={{forever=true,licence="GPL-3.0 (see LICENSE-DATA.txt)",name="questie",ref="21655a9",repo="Questie/QuestieDB",title="QuestieDB (WoW Forever)"},{licence="GPL-2.0-or-later",name="vmangos",ref="4cde981",release="db_latest",repo="vmangos/core",title="VMaNGOS world database"},{licence="GPL-3.0",name="cmangos",ref="f6cd2ad",repo="cmangos/classic-db",title="cMaNGOS classic-db"},{licence="MIT",name="pfquest",ref="104f356",repo="shagu/pfQuest",title="pfQuest database"},{forever=true,licence="Blizzard Entertainment's game data",name="client",ref="",repo="ATTWoWAddon/AllTheThings",title="WoW Forever client tables (wago.tools CSV, via AllTheThings)"},{forever=true,licence="MIT",name="att",ref="ebe5e5b",repo="ATTWoWAddon/AllTheThings",title="AllTheThings (WoW Forever database)"},{forever=true,licence="GPL-3.0-or-later",name="legacy",ref="8dcbbeb",repo="cjber/legacy-forever",title="LegacyForever"},{forever=true,licence="GPL-3.0-or-later",name="spf",ref="5cd1630",repo="cjber/shortest-path-forever",title="Shortest Path Forever"},{forever=true,licence="CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",name="droptables",ref="07feabb",repo="valcheffnet/DropTables",title="Drop Tables (WoW Forever loot counts)"},{forever=true,licence="game data; method after OpenMap (MIT)",name="terrain",ref="",repo="wago.tools (client files by file ID)",title="WoW Forever client terrain (zone borders)"},{licence="MIT",name="inflight",ref="38c6a71",repo="LudiusMaximus/InFlight",title="InFlight Taxi Timer - built-in flight times (Classic Era + WoW Forever)"},{forever=true,licence="used with Kovarel's permission; game facts are Blizzard's",name="kovarel",ref="",repo="https://kovarel.com/wow-forever/factions",title="Kovarel - WoW Forever reputation reference (used with permission)"}},sources="WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings",waitingForComb=39}
 D.loc = D.loc or {}
 if W["deDE"] then D.loc["deDE"] = D.loc["deDE"] or {}; D.loc["deDE"]["ach"] = D.loc["deDE"]["ach"] or {} end
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["ach"]
@@ -61327,6 +61327,7 @@ t[177724]="Dredans Tisch"
 t[177725]="Dredans Alchimie-Werkzeuge"
 t[177726]="Werkzeugkiste"
 t[177727]="Dredans Schmiede"
+t[177745]="Glutnebelteich"
 t[177746]="Geistermagnet"
 t[177747]="Registratur von Quel'Thalas"
 t[177748]="Ghost Magnet Spell Focus (DND)"
@@ -62933,9 +62934,9 @@ t[1840]="Lagerfeuer"
 t[184004]="Amboss"
 t[184057]="Burg Durnholde"
 t[184058]="Tarrens Mühle"
-t[184059]="Süderstade"
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["obj"]
+t[184059]="Süderstade"
 t[184060]="Tarrens Mühle"
 t[184061]="Süderstade"
 t[184067]="Burg Durnholde"
@@ -63099,7 +63100,7 @@ t[1944]="Lagerfeuer"
 t[1945]="Lagerfeuer"
 t[1946]="Lagerfeuer"
 t[19463]="Cliffspring Falls Cave Mouth"
-t[19464]="Dreadmist Peak Pool"
+t[19464]="Glutnebelteich"
 t[1947]="Lagerfeuer"
 t[1948]="Lagerfeuer"
 t[1949]="Lagerfeuer"
@@ -65203,6 +65204,8 @@ t[40298]="Lagerfeuer"
 t[40299]="Campfire"
 t[40301]="Lagerfeuer"
 t[40303]="Amboss"
+t[403041]="Sprengvorräte"
+t[403105]="Windzornzapfen"
 t[405879]="Fibel der Apothekervereinigung"
 t[406918]="Kuriertasche"
 t[4072]="Hauptsteuerventil"
@@ -65933,11 +65936,11 @@ t[56820]="Campfire"
 t[56821]="Lagerfeuer"
 t[568357]="Gefahr! Kristalladermine geschlossen!"
 t[568361]="Kristalladermine - Betreten verboten!"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["obj"]
 t[568370]="Grom'gol"
 t[568377]="Grom'gol"
 t[568380]="Dämmerwald"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["obj"]
 t[568393]="Dämmerwald"
 t[56897]="Schmiede"
 t[56898]="Platte und Kette"
@@ -66709,6 +66712,7 @@ t[665153]="Fass mit Rohöl"
 t[665270]="Strauch mit lila Beeren"
 t[665282]="Ausgrabungswerkzeuge"
 t[665289]="Weggeworfene Kiste mit Angelzubehör"
+t[665373]="Räuchergefäß"
 t[666694]="Gnomischer Müll"
 t[667362]="Mirkkraut"
 t[667364]="Haufen getrockneten Mirkkrauts"

@@ -10,7 +10,7 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | spells | 189 (3 only here) | 0 (0 only here) | 19403 (0 only here) | 0 (0 only here) |
 | client | 0 (0 only here) | 0 (0 only here) | 32011 (5029 only here) | 0 (0 only here) |
 | questie | 15587 (5084 only here) | 7564 (757 only here) | 24235 (246 only here) | 6113 (164 only here) |
-| att | 1766 (16 only here) | 256 (2 only here) | 14897 (3 only here) | 5213 (119 only here) |
+| att | 1766 (16 only here) | 256 (2 only here) | 14896 (3 only here) | 5213 (119 only here) |
 | vmangos | 10381 (0 only here) | 9368 (503 only here) | 17707 (0 only here) | 4433 (0 only here) |
 | cmangos | 10384 (0 only here) | 10743 (650 only here) | 17718 (0 only here) | 4245 (0 only here) |
 | pfquest | 10385 (4 only here) | 8985 (19 only here) | 17712 (0 only here) | 4433 (0 only here) |
@@ -19,7 +19,7 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | terrain | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | inflight | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 
-Merged: npc 15866, obj 12132, item 32280, quest 6413, qg 5719, qe 6084, vend 3943, rew 3215, drop 11317, odrop 3766, idrop 2750, qx 6113, nfac 7665, dng 237, ind 260, spwz 15112, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3409, mtree 2895, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 43, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 488, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3861, toy 22, spell 32532, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17607, golock 830, smake 3371, lockpick 49, tcost 313, iflight 2, slagone 1127, sbuild 1, sobj 435, isparse 19403, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19403, qclient 6627, start 832, world 3136, spw 15879, spz 16555, qtext 6065
+Merged: npc 15866, obj 12132, item 32280, quest 6413, qg 5719, qe 6084, vend 3943, rew 3215, drop 11317, odrop 3766, idrop 2750, qx 6113, nfac 7666, dng 237, ind 260, spwz 15112, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3409, mtree 2895, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 43, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 488, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3861, toy 22, spell 32532, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17607, golock 830, smake 3371, lockpick 49, tcost 313, iflight 2, slagone 1127, sbuild 1, sobj 435, isparse 19403, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19403, qclient 6627, start 832, world 3136, spw 15879, spz 16555, qtext 6065
 
 Forever-only entries (only the Forever source has them): npc 5103, obj 759, item 5278, quest 283
 
