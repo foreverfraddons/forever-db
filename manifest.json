@@ -1,7 +1,7 @@
 {
  "build": "2026-12-13",
  "chainPrereqs": 160,
- "combed": 34,
+ "combed": 33,
  "counts": {
   "abord": 833,
   "ach": 493,
@@ -68,7 +68,7 @@
   "nrep": 1411,
   "nspell": 3861,
   "nsvc": 3383,
-  "nyi": 502,
+  "nyi": 503,
   "obj": 12132,
   "odrop": 3766,
   "oskill": 53,
@@ -77,8 +77,8 @@
   "prank": 21,
   "ptl": 0,
   "ptrn": 237,
-  "qe": 6065,
-  "qg": 5701,
+  "qe": 6064,
+  "qg": 5699,
   "qgone": 55,
   "qgreet": 205,
   "qinfo": 267,
@@ -90,9 +90,9 @@
   "qsp": 145,
   "qsrc": 46,
   "qtext": 6039,
-  "quest": 6341,
+  "quest": 6338,
   "qwk": 99,
-  "qx": 6112,
+  "qx": 6110,
   "rare": 2,
   "rdisc": 4,
   "repitem": 42,
@@ -100,7 +100,7 @@
   "repnpc": 42,
   "repquest": 71,
   "resp": 19,
-  "rew": 3230,
+  "rew": 3229,
   "rfac": 75,
   "rfaci": 75,
   "rprice": 1514,
@@ -157,12 +157,12 @@
   "submissions": 153
  },
  "fixes": 62,
- "hash": "d73bc0eab529c581",
+ "hash": "412ed30206aa4068",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
  },
- "recordings": 38,
+ "recordings": 37,
  "sourceList": [
   {
    "forever": true,
@@ -206,7 +206,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "ebe5e5b",
+   "ref": "04c4527",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
