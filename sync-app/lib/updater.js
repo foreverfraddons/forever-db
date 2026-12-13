@@ -59,13 +59,25 @@ async function download(update, dir, onProgress) {
   if (!r.ok || !r.body) throw new Error("Download failed (" + r.status + ")");
   const hash = crypto.createHash("sha256");
   const out = fs.createWriteStream(dest);
+  // (audit 2026-12-13) a file that can't be written (locked by antivirus, disk full) is an error here, not an
+  // uncaught exception that left the update "downloading" until the app restarted
+  let failed = null;
+  out.on("error", (e) => { failed = e; out.emit("drain"); });
   let got = 0;
-  for await (const chunk of r.body) {
-    hash.update(chunk); got += chunk.length;
-    if (!out.write(chunk)) await new Promise((res) => out.once("drain", res));
-    if (onProgress) onProgress(update.size ? got / update.size : 0);
+  try {
+    for await (const chunk of r.body) {
+      if (failed) break;
+      hash.update(chunk); got += chunk.length;
+      if (!out.write(chunk) && !failed) await new Promise((res) => out.once("drain", res));
+      if (onProgress) onProgress(update.size ? got / update.size : 0);
+    }
+    if (!failed) await new Promise((res, rej) => { out.once("error", rej); out.end(res); });
+  } catch (e) { failed = failed || e; }
+  if (failed) {
+    try { out.destroy(); } catch (e) { /* closed */ }
+    try { fs.rmSync(dest, { force: true }); } catch (e) { /* not a file */ }
+    throw new Error("The update couldn't be saved: " + (failed.message || failed));
   }
-  await new Promise((res, rej) => { out.on("error", rej); out.end(res); });
   const sum = hash.digest("hex");
   if (update.size && got !== update.size) { fs.rmSync(dest, { force: true }); throw new Error("The download was cut short."); }
   if (update.sha256 && sum !== update.sha256) { fs.rmSync(dest, { force: true }); throw new Error("The download didn't match the published file - not installing it."); }

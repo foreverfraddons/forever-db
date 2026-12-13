@@ -87,16 +87,23 @@ function writeSent(wowPath, receipts, clear, bugs) {
   // (always - they only wait on the player's PC to be delivered)
   for (const r of receipts) {
     const parts = [];
-    if (clear && r.saved) parts.push(`e = ${r.epoch}`, `s = ${r.saved}`, "clear = true");
-    else if (r.ahUpTo) parts.push(`e = ${r.epoch}`);
-    if (r.ahUpTo) parts.push(`ah = ${r.ahUpTo}`);
+    // (audit 2026-12-13) auction scans may only be dropped in game together with "clear": that starts a new batch, so the
+    // server keeps the copy that holds them. Without clear the same batch's next copy (without the scans) replaced the
+    // server's copy before the checkup had read it, and the scans were gone from both. Without clear they stay a week.
+    if (clear && r.saved) {
+      parts.push(`e = ${r.epoch}`, `s = ${r.saved}`, "clear = true");
+      if (r.ahUpTo) parts.push(`ah = ${r.ahUpTo}`);
+    }
     if (parts.length) lines.push(`  ["${r.id}"] = { ${parts.join(", ")} },`);
   }
   lines.push("}");
   lines.push("DBCollectorBugsSent = {");
   for (const [rid, ticket] of Object.entries(bugs || {})) if (/^[0-9a-z]{12}$/.test(rid) && Number.isInteger(Number(ticket))) lines.push(`  ["${rid}"] = ${Number(ticket)},`);
   lines.push("}");
-  fs.writeFileSync(path.join(dir, "Sent.lua"), lines.join("\r\n") + "\r\n", "ascii");
+  // written whole or not at all (a cut-off Sent.lua is a Lua error in game)
+  const tmp = path.join(dir, "Sent.lua.tmp");
+  fs.writeFileSync(tmp, lines.join("\r\n") + "\r\n", "ascii");
+  fs.renameSync(tmp, path.join(dir, "Sent.lua"));
   return true;
 }
 // a Lua string literal that stays plain ASCII: every byte outside printable ASCII (UTF-8 included) as \ddd

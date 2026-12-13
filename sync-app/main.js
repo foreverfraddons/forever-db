@@ -23,7 +23,14 @@ const db = new Database();
 const dataDir = () => app.getPath("userData");
 const file = (name) => path.join(dataDir(), name);
 const readJson = (name, fallback) => { try { return JSON.parse(fs.readFileSync(file(name), "utf8")); } catch (e) { return fallback; } };
-const writeJson = (name, value) => { fs.mkdirSync(dataDir(), { recursive: true }); fs.writeFileSync(file(name), JSON.stringify(value, null, 1)); };
+// written to a temporary file first, then renamed (audit 2026-12-13: a crash mid-write left broken JSON, and a broken
+// settings.json meant a new install id - the owner's and testers' unlocks gone)
+const writeJson = (name, value) => {
+  fs.mkdirSync(dataDir(), { recursive: true });
+  const tmp = file(name) + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(value, null, 1));
+  fs.renameSync(tmp, file(name));
+};
 
 let settings, history, status = { syncing: false, last: null, message: "", server: "" };
 let lastUpdateCheck = 0;
@@ -87,7 +94,7 @@ async function syncNow(reason) {
   if (status.syncing) return publicState();
   status.syncing = true; status.message = "Looking for new data ..."; push();
   let sent = 0, entries = 0, bugNote = "", waiting = 0, capped = 0, retryIn = 0;
-  const done = [];
+  const done = [], failedBatches = [];
   let bugsSent = 0;
   try { bugsSent = await sendBugs(); } catch (e) { bugNote = " Bug reports: " + String(e.message || e); }
   if (bugsSent) bugNote = ` Sent ${bugsSent} bug report${bugsSent === 1 ? "" : "s"}.`;
@@ -112,9 +119,14 @@ async function syncNow(reason) {
         });
       } catch (e) {
         // an older server still had a daily cap: the data stays in the game's file and goes out later - not a failure
-        if (/too many uploads/i.test(String(e.message))) { capped++; continue; }
+        if (/too many (uploads|new batches)/i.test(String(e.message))) { capped++; continue; }
+        // (audit 2026-12-13) one batch that fails (too large, a bad copy) doesn't stop the other accounts' batches
+        if (e.answered && (e.status === 413 || e.status === 400)) { failedBatches.push(b.epoch + ": " + e.message); continue; }
         throw e;
       }
+      // (audit 2026-12-13) only the server's own "ok" counts as uploaded: an empty or other answer (a wrong address, a page
+      // on the way) must never make the game clear the batch
+      if (!r || r.ok !== true || !(r.same || r.later || Number.isFinite(Number(r.entries)))) throw new Error("The server's answer wasn't an upload receipt - nothing was cleared.");
       // a fresh copy of a batch the server got a few minutes ago (every /reload saves one): it takes the newest later
       if (r.later) { waiting++; retryIn = Math.max(retryIn, Number(r.retryIn) || 300); continue; }
       const fresh = Math.max(0, b.entries - before);
@@ -127,6 +139,7 @@ async function syncNow(reason) {
     status.message = (sent ? `Sent ${entries.toLocaleString()} new entr${entries === 1 ? "y" : "ies"}.` : waiting || capped ? "" : "Everything is already sent.")
       + (waiting ? `${sent ? " " : ""}Your newest data goes out in ${Math.max(1, Math.round(retryIn / 60))} min (the server takes one copy every 5 minutes).` : "")
       + (capped ? `${sent || waiting ? " " : ""}The server's daily limit for new batches is reached - your data waits on this PC and goes out later. Nothing is lost.` : "")
+      + (failedBatches.length ? ` ${failedBatches.length} batch${failedBatches.length === 1 ? "" : "es"} couldn't be sent (${failedBatches.join("; ")}) - kept in the game.` : "")
       + bugNote;
     // send the newest copy by itself once the server takes it again
     if (waiting) { clearTimeout(resendTimer); resendTimer = setTimeout(() => syncNow("resend"), retryIn * 1000 + 5000); }

@@ -29,7 +29,9 @@ check("no receipt without clear-after-sending", !fs.readFileSync(path.join(wow, 
 const ahb = Object.assign({}, b, { ahUpTo: 1800000050 });
 col.writeSent(wow, [ahb], false);
 const sentAh = fs.readFileSync(path.join(wow, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8");
-check("auction scans receipt without clear-after-sending", sentAh.includes('["abc123abc123"] = { e = 3, ah = 1800000050 }') && !sentAh.includes("clear"));
+// (audit 2026-12-13) without clear the scans stay in game: dropping them let the next copy of the same batch replace the
+// server's copy before the checkup read it
+check("no auction scans receipt without clear-after-sending", !sentAh.includes("ah = ") && !sentAh.includes("clear"));
 col.writeSent(wow, [ahb], true);
 check("auction scans receipt with clear-after-sending", fs.readFileSync(path.join(wow, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8")
   .includes('["abc123abc123"] = { e = 3, s = 1800000100, clear = true, ah = 1800000050 }'));
@@ -258,9 +260,39 @@ const repoDb = path.join(__dirname, "..", "..", "ForeverDB");
 const fake = path.join(tmp, "wow2");
 fs.mkdirSync(path.join(fake, "Interface", "AddOns"), { recursive: true });
 fs.symlinkSync(repoDb, path.join(fake, "Interface", "AddOns", "ForeverDB"), "junction");
+// (audit 2026-12-13) a zip entry with Windows separators, a write that fails, the toc's file list
+const auditTests = (async () => {
+  const fake = [{ name: "repo-abc/Questicus/Questicus.toc", data: Buffer.from("## Version: 1\n") },
+    { name: "repo-abc/Questicus/Core.lua", data: Buffer.from("x") },
+    { name: "repo-abc/Questicus/..\\..\\..\\evil.lua", data: Buffer.from("x") },
+    { name: "repo-abc/Questicus/C:evil.lua", data: Buffer.from("x") }];
+  const fo = devrepos.addonFolders(fake);
+  check("audit: zip entries with \\ or a drive are refused", fo.Questicus && fo.Questicus.some((f) => f.rel === "Core.lua")
+    && !fo.Questicus.some((f) => /evil/.test(f.rel)));
+  const updater = require("../lib/updater");
+  const realFetch = global.fetch;
+  global.fetch = async () => ({ ok: true, body: (async function* () { yield Buffer.from("abc"); })() });
+  const ud = path.join(tmp, "upd"); fs.mkdirSync(path.join(ud, "Setup.exe"), { recursive: true });   // a folder where the file goes
+  let msg = "";
+  try { await Promise.race([updater.download({ name: "Setup.exe", url: "x", size: 3 }, ud), new Promise((_, rej) => setTimeout(() => rej(new Error("hung")), 3000))]); }
+  catch (e) { msg = String(e.message); }
+  global.fetch = realFetch;
+  check("audit: an update that can't be saved is an error, not a hang / crash", /couldn't be saved/.test(msg));
+  const dbm = require("../lib/database");
+  const d2 = new dbm.Database();
+  const aw = path.join(tmp, "wow5"), af = path.join(aw, "Interface", "AddOns", "ForeverDB");
+  fs.mkdirSync(af, { recursive: true });
+  fs.writeFileSync(path.join(af, "ForeverDB.toc"), "## Title: x\nForeverDB.lua\nForeverDB_5.lua\n");
+  fs.writeFileSync(path.join(af, "ForeverDB.lua"), "D.npc = { [1] = { \"A\" } }\n");
+  fs.writeFileSync(path.join(af, "ForeverDB_5.lua"), "D.gold = { [1] = { 5 } }\n");
+  await d2.load(aw, path.join(tmp, "cache5"), async () => { throw new Error("offline"); });
+  check("audit: the Database page reads every file the toc names (ForeverDB_5.lua)", d2.tables.has("gold") && d2.tables.has("npc"));
+})();
+
 (async () => {
   await addonTests;
   await devTests;
+  await auditTests;
   const db = new Database();
   const t0 = Date.now();
   const ov = await db.load(fake, path.join(tmp, "cache"), async () => { throw new Error("no network in tests"); });

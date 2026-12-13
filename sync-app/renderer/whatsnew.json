@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.0.27",
+    "date": "2026-12-13",
+    "lines": [
+      "Safer sending: a batch is only marked as sent when the server confirms it, so the game never clears data the server didn't get.",
+      "One batch that can't be sent no longer stops your other accounts' batches.",
+      "Auction scans now stay in the game until \"clear after sending\" clears the whole batch, so none are lost between two copies.",
+      "Updates that can't be saved (file locked, disk full) show an error instead of hanging.",
+      "Settings and history are saved safely, so a crash can't reset them.",
+      "The Database page reads every ForeverDB file again."
+    ]
+  },
+  {
     "version": "1.0.26",
     "date": "2026-12-12",
     "lines": [

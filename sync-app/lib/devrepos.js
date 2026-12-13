@@ -77,7 +77,8 @@ function addonFolders(files) {
     if (out[base]) continue;                                       // first one wins
     out[base] = inRepo.filter((f) => f.path.startsWith(dir + "/") && !isIgnored(f.path))
       .map((f) => ({ rel: f.path.slice(dir.length + 1), data: f.data }))
-      .filter((f) => f.rel && !f.rel.split("/").some((s) => s === ".." || s === ""));
+      // (audit 2026-12-13) "\\" is a folder separator on Windows: "..\\..\\x.lua" got past the ".." check; ":" makes a drive
+      .filter((f) => f.rel && !/[\\:]/.test(f.rel) && !f.rel.startsWith("/") && !f.rel.split("/").some((s) => s === ".." || s === "." || s === ""));
   }
   void tocs;
   return out;
@@ -135,6 +136,7 @@ function install(wow, repo, info, zipBuf) {
       fs.rmSync(tmp, { recursive: true, force: true });
       for (const f of folders[n]) {
         const dest = path.join(tmp, ...f.rel.split("/"));
+        if (!path.resolve(dest).startsWith(path.resolve(tmp) + path.sep)) throw new Error("A file in " + repo + " points outside its folder - not installed.");
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         fs.writeFileSync(dest, f.data);
       }

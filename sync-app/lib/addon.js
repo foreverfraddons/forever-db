@@ -11,7 +11,7 @@ const ALWAYS = ["ForeverDB", "ForeverDB_Collector", "ForeverDB_BugButton", "Fore
 // ForeverDB_Nav (the walking map, ~16 MB) keeps its own version: it only changes when the map is rebuilt, so it is
 // downloaded only when the tag's ForeverDB_Nav.toc names a version the player doesn't have
 const IF_PRESENT = ["ForeverDB_Full", "ForeverDB_Locales"];    // only updated when the player already has them
-const LICENCES = ["LICENSE-DATA.txt", "LICENSE-GPL.txt", "LICENSE-pfQuest.txt", "LICENSE-AllTheThings.txt", "LICENSE-DropTables.txt"];
+const LICENCES = ["LICENSE-DATA.txt", "LICENSE-GPL.txt", "LICENSE-pfQuest.txt", "LICENSE-AllTheThings.txt", "LICENSE-DropTables.txt", "LICENSE-InFlight.txt"];
 const TMP = ".fdbsync-new", OLD = ".fdbsync-old";
 
 const versionOf = (toc) => { const m = /^## Version:\s*(\S+)/m.exec(toc || ""); return m ? m[1] : ""; };

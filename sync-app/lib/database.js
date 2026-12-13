@@ -6,7 +6,12 @@ const path = require("path");
 const lua = require("./lua");
 
 const RAW = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/";
-const FILES = ["ForeverDB.lua", "ForeverDB_2.lua", "ForeverDB_3.lua", "ForeverDB_4.lua"];
+const FILES = ["ForeverDB.lua", "ForeverDB_2.lua", "ForeverDB_3.lua", "ForeverDB_4.lua", "ForeverDB_5.lua"];
+// the data files a toc names (audit 2026-12-13: the list above missed ForeverDB_5.lua when the build added it)
+function tocFiles(text) {
+  const out = String(text || "").split(/\r?\n/).map((l) => l.trim()).filter((l) => /^[A-Za-z0-9_]+\.lua$/.test(l));
+  return out.length ? out : FILES;
+}
 
 // what each table holds, in plain words (the rest are listed with their name only)
 const ABOUT = {
@@ -66,12 +71,15 @@ class Database {
   async load(wowPath, cacheDir, fetchText) {
     this.tables = new Map(); this.meta = null;
     const local = wowPath ? path.join(wowPath, "Interface", "AddOns", "ForeverDB") : "";
-    if (local && FILES.every((f) => fs.existsSync(path.join(local, f)))) {
-      for (const f of FILES) this.parseFile(fs.readFileSync(path.join(local, f), "utf8"));
+    let files = FILES;
+    try { if (local) files = tocFiles(fs.readFileSync(path.join(local, "ForeverDB.toc"), "utf8")); } catch (e) { /* not installed */ }
+    if (local && files.every((f) => fs.existsSync(path.join(local, f)))) {
+      for (const f of files) this.parseFile(fs.readFileSync(path.join(local, f), "utf8"));
       this.source = "the ForeverDB addon installed on this PC";
     } else {
       fs.mkdirSync(cacheDir, { recursive: true });
-      for (const f of FILES) {
+      try { files = tocFiles(await fetchText(RAW + "ForeverDB/ForeverDB.toc")); } catch (e) { files = FILES; }
+      for (const f of files) {
         const cached = path.join(cacheDir, f);
         let text;
         try { text = await fetchText(RAW + "ForeverDB/" + f); fs.writeFileSync(cached, text); }
