@@ -1260,8 +1260,10 @@ local function forget(origin, pk)
   elseif FIELD[kind] and r[FIELD[kind]] then
     r[FIELD[kind]][kind == "l" and key or tonumber(key)] = nil
   end
+  if r.k and r.k > 0 then r.k = r.k - 1; R.rows = math.max(0, (R.rows or 0) - 1) end   -- (keeps the row caps honest)
   for _, name in pairs(FIELD) do if r[name] and next(r[name]) then return end end
   if r.sp and next(r.sp) then return end
+  R.rows = math.max(0, (R.rows or 0) - (r.k or 0))
   D().relay[origin] = nil
 end
 
@@ -1436,6 +1438,7 @@ local function applyReceipt()
   end
   for _, k in ipairs(TABLES) do if k ~= "ah" then d[k] = {} end end   -- (audit) auction scans: dropSentAuctions keeps the newest
   d.pend, d.rpend, d.relay = {}, {}, {}
+  R.rows = 0
   d.epoch = d.epoch + 1
   d.cleared = now()
   return true
