@@ -129,6 +129,9 @@ loot = { { link = link(25, "Worn Shortsword"), guid = cguid(6, "B1") }, { link =
 fire("LOOT_OPENED"); fire("LOOT_CLOSED"); fire("LOOT_OPENED"); fire("LOOT_CLOSED")
 local l = DBCollectorData.loot["c:6"]
 check("loot counted once", l and l.n == 1 and l.i[25] == 1 and l.i[9001] == 1)
+local wk = math.floor(time() / 604800)
+check("v8: the same loot in this week's tally (recent drop rates)", DBCollectorData.lootw[wk] and DBCollectorData.lootw[wk]["c:6"].n == 1
+  and DBCollectorData.lootw[wk]["c:6"].i[9001] == 1)
 check("known item not stored, new one is", DBCollectorData.item[25] == nil and DBCollectorData.item[9001][1] == "Forever Thing")
 check("money per kill", DBCollectorData.gold[6].c == 105 and DBCollectorData.gold[6].n == 1)
 check("known spot skipped", DBCollectorData.sp["c:6"] == nil)
@@ -489,6 +492,40 @@ do
   check("gift: a stack counts its size", (DBCollectorData.gift.c6929 or {})[4306] == 5)
   units.npc = nil; UnitGUID = oldG
   units.softinteract = nil
+end
+
+-- (Ivy #10) install check
+do
+  local addons = { ForeverDB = { v = "2026.12.13.300", on = 1 }, ForeverDB_Collector = { v = "2026.12.13.300", on = 1 },
+    Questicus = { v = "1", on = 1, deps = { "ForeverDB" }, opt = { "ForeverDB_Nav" } } }
+  local order = { "ForeverDB", "ForeverDB_Collector", "Questicus" }
+  local oldBuild = GetBuildInfo
+  GetNumAddOns = function() return #order end
+  GetAddOnInfo = function(x)
+    local name = type(x) == "number" and order[x] or x
+    if not addons[name] then return name, name, "", false, "MISSING" end
+    return name, name, "", true, nil
+  end
+  GetAddOnEnableState = function(_, name) return addons[name] and addons[name].on * 2 or 0 end
+  GetAddOnMetadata = function(name, f) return f == "Version" and addons[name] and addons[name].v or nil end
+  GetAddOnDependencies = function(i) local a = addons[order[i]]; return unpack(a.deps or {}) end
+  GetAddOnOptionalDependencies = function(i) local a = addons[order[i]]; return unpack(a.opt or {}) end
+  local iss = C:CheckInstall(true)
+  check("install check: a missing ForeverDB_Nav another addon uses is named", #iss == 1 and iss[1]:find("Questicus uses ForeverDB_Nav"))
+  addons.ForeverDB_Nav = { v = "x", on = 1 }
+  check("install check: all in place = nothing said", #C:CheckInstall(true) == 0)
+  addons.ForeverDB.v = "2026.12.12.200"
+  iss = C:CheckInstall(true)
+  check("install check: folders from different builds", #iss == 1 and iss[1]:find("different builds"))
+  addons.ForeverDB.v = "2026.12.13.300"; addons.ForeverDB.on = 0
+  iss = C:CheckInstall(true)
+  check("install check: ForeverDB switched off", #iss == 1 and iss[1]:find("switched off"))
+  addons.ForeverDB = nil
+  GetBuildInfo = function() return "1.15.7", "1" end
+  iss = C:CheckInstall(true)
+  check("install check: the wrong game and a missing ForeverDB", #iss == 2 and iss[1]:find("1.15.7") and iss[2]:find("isn't installed"))
+  GetBuildInfo = oldBuild
+  GetNumAddOns, GetAddOnInfo, GetAddOnEnableState, GetAddOnMetadata, GetAddOnDependencies, GetAddOnOptionalDependencies = nil, nil, nil, nil, nil, nil
 end
 
 -- receipt: clear after sending

@@ -188,5 +188,7 @@
  "_about_note_r2": "Questicus V2 R-2 #5 gossip trades, 2026-12-13. Sources: lfcarry.com/guides/wow-forever-malignant-root-ring, method.gg/wow-forever/how-to-get-malignant-root-powerful-rare-ring-in-wow-forever (Rethiel); guided.news/en/guides/wow-forever-dawn-waker-eluviana-cleanse-water-globe (Onu, Je'neu Sancrea).",
  "_about_nyi_7741": "Praise from the Emerald Circle 7741: the game's own title says '<NYI> <TXT>' and it still had a giver (c10920) - audit 2026-12-13 data sweep.",
  "combtrustFull": ["u93a104862cce66ef1ccd"],
+ "secret": {},
+ "_about_secret": "Hidden objects / secret chains for addons (ForeverDB secret table, API.Secret): {\"o<object>\" / \"c<npc>\" / \"q<quest>\" / \"i<item>\": short text}. Single facts from public guides only, entered by hand, each with its own \"_about_secret_<key>\": \"source\" line - an entry without one is left out (Ivy #12, 2026-12-13).",
  "_about_combtrustFull": "Full sync-app user ids (u + 20 hex) of the owner's accounts. combtrust's 'u...' entries match the first 12 characters, which can be brute-forced; once this list has the owner's full id, tools/fetch_uploads.py names an upload that only shares the first 12 characters 'v...' so it gets no trust. The full id is printed as a ::notice:: by the data checkup / build until it is filled in (audit 2026-12-13)."
 }

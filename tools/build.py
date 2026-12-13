@@ -39,7 +39,9 @@ SPOT_NEAR = 15
 SPOT_MAX = 400            # recorded spots per map (deduplicated SPOT_NEAR apart)
 
 
-DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift")   # DBCollectorData
+DBC_TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "gift", "lootw")   # DBCollectorData
+SCHEMA = 1              # meta.schema: tables addons read only gain fields within one schema (API.md)
+RECENT_WEEKS = 4        # seenr: loot from the current week and the 3 before it (about the last 30 days)
 
 
 def keyed(d):
@@ -249,7 +251,7 @@ def merge_recordings(recs, others=()):
     """others = paths of other players' (combed) recordings: their names only fill a name nobody else gave
     (audit 2026-12-13: a German client's "Seidenstoff" must never replace "Silk Cloth")."""
     agg = {"loot": {}, "vend": {}, "qst": {}, "npc": {}, "obj": {}, "sp": {}, "item": {}, "qsp": {}, "qsrc": {},
-           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}, "gift": {}, "_oname": set(), "_ovote": {}}
+           "ptl": {}, "qwk": {}, "removed": {}, "svc": {}, "gift": {}, "_oname": set(), "_ovote": {}, "lootw": {}}
     others = set(others)
     for path, _, r in recs:
         other = path in others
@@ -259,6 +261,16 @@ def merge_recordings(recs, others=()):
             a["n"] += int(e.get("n") or 0)
             for it, c in as_dict(e.get("i")).items():
                 a["i"][int(it)] = a["i"].get(int(it), 0) + int(c)
+        for wk, t in as_dict(r.get("lootw")).items():             # (v8) weekly tallies: recent drop rates
+            if not str(wk).isdigit():
+                continue
+            for key, e in as_dict(t).items():
+                e = as_dict(e)
+                a = agg["lootw"].setdefault(int(wk), {}).setdefault(key, {"n": 0, "i": {}})
+                a["n"] += int(e.get("n") or 0)
+                for it, c in as_dict(e.get("i")).items():
+                    if str(it).isdigit():
+                        a["i"][int(it)] = a["i"].get(int(it), 0) + int(c or 0)
         for npc, lst in as_dict(r.get("vend")).items():
             # per item, the newest recording wins (DBCollector only sends the rows that are new or changed,
             # so a vendor's list is put together from every recording, not taken whole from the newest)
@@ -1293,6 +1305,20 @@ def build(base, agg):
             else:
                 cur[1] = ch                      # and its chance always replaces the base / Drop Tables one
             lst.sort(key=lambda p: -p[1])
+    # (v8) recent drop rates: the same as seen, from the last RECENT_WEEKS weeks of players' weekly tallies
+    cur = int((agg.get("_now") or datetime.datetime.now(datetime.timezone.utc).timestamp()) // 604800)
+    recent = {}
+    for wk, t in (agg.get("lootw") or {}).items():
+        if cur - RECENT_WEEKS < wk <= cur + 1:
+            for key, e in t.items():
+                kind, sid = who(key)
+                if kind not in field or e["n"] <= 0:
+                    continue
+                r = recent.setdefault(kind + str(sid), {"n": 0, "i": {}})
+                r["n"] += e["n"]
+                for it, c in e["i"].items():
+                    r["i"][it] = r["i"].get(it, 0) + c
+    db["seenr"] = {k: {it: [int(c), r["n"]] for it, c in r["i"].items()} for k, r in recent.items() if r["i"]}
     # vendors
     for npc, lst in agg["vend"].items():
         for it, v in lst.items():
@@ -2318,6 +2344,15 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
     for key, text in (fx.get("note") or {}).items():
         note[key] = text
         n += 1
+    # secrets (Ivy #12): hidden objects / chains, entered by hand only, each with its source in "_about_secret_<key>"
+    # (single facts from public guides, never a website's data): {"o676838": "text"}
+    sec = db.setdefault("secret", {})
+    for key, text in (fx.get("secret") or {}).items():
+        if re.match(r"^[coqi]\d+$", str(key)) and isinstance(text, str) and fx.get("_about_secret_" + str(key)):
+            sec[key] = text
+            n += 1
+        else:
+            print("::warning::fixes.json secret %s left out: needs a c/o/q/i key and an _about_secret_%s source line" % (key, key))
     return n
 
 
@@ -2382,6 +2417,14 @@ def main():
     more_tables(db, agg, recs)
     dungeon_tables(db, recs)
     fixed = apply_fixes(db, a.fixes, agg["sp"], agg.get("removed"))
+    # tables for addons built from the finished data (tools/features.py): quest flags, what's still missing,
+    # recipes, gathering nodes, rares, treasures; the missing-data report goes next to the master file
+    import features
+    report = features.build_all(db, ui_place)
+    out_dir = os.path.dirname(a.out) or "."
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "coverage.json"), "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, sort_keys=True, indent=0)
     h = digest(db)
     db["meta"] = {
         "build": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
@@ -2396,7 +2439,11 @@ def main():
         "recorded": extra,
         "sourceList": json.load(open(a.sources_json)) if a.sources_json and os.path.exists(a.sources_json) else [],
         "counts": {k: len(v) for k, v in db.items() if isinstance(v, dict) and k not in ("loc", "src")},
+        "schema": SCHEMA,
+        "gaps": report["totals"],
     }
+    with open(os.path.join(out_dir, "COVERAGE.md"), "w", encoding="utf-8") as f:
+        f.write(features.coverage_md(report, "ForeverDB " + db["meta"]["build"]))
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(db, f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)

@@ -46,8 +46,8 @@ PASS = ["qx", "nfac", "dng", "ind", "spwz",    # single-source detail tables: fi
         "nspell",                                                   # what mobs cast (MaNGOS spell lists + EventAI)
         "toy",
         "spell", "talent", "ttab", "iset", "sfocus",                # the client's spells, talents, item sets (import_spells)
-        "gofocus", "petstats", "iprice", "golock",                  # ... chest locks (MaNGOS)
-        "smake", "lockpick", "tcost",
+        "gofocus", "petstats", "iprice", "golock", "gofish",        # ... chest locks, fishing pools (MaNGOS)
+        "smake", "lockpick", "glock", "tcost",
         "iflight",
         "slagone", "sbuild", "sobj", "isparse",
         "nftmpl", "rfac", "ftrep", "rfaci", "qrepb", "krep",

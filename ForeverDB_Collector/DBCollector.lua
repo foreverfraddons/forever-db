@@ -47,7 +47,7 @@
 --
 -- Saved in DBCollectorData (account-wide). /dbc (or /dbcollector): status, on, off, hub on|off, ask.
 local ADDON = ...
-local VERSION = 7
+local VERSION = 8
 
 local old = rawget(_G, "DBCollector")
 if type(old) == "table" and (old.version or 0) >= VERSION then return end
@@ -57,7 +57,10 @@ local C = { version = VERSION, addon = ADDON, takeover = {} }
 _G.DBCollector = C
 
 local TABLES = { "loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de", "ftime", "ah", "ahsold",
-  "drun", "kxp", "gift" }
+  "drun", "kxp", "gift", "lootw" }
+-- (v8) lootw[week][key] = { n, i }: the same loot tallies per week (time() / 604800), the last LOOTW_WEEKS weeks only,
+-- so the database can give a recent drop rate beside the all-time one
+local WEEK, LOOTW_WEEKS = 604800, 5
 local STATE = { "recent", "pend", "rpend", "relay", "ahseen" }
 local SPOT_NEAR, SPOT_MAX = 15, 40          -- 1.5% of a map = the same spot; spots kept per map
 local WORLD_NEAR = 60                       -- yards: a known spawn this close = the same spot
@@ -663,6 +666,12 @@ local function onLoot()
           for it, c in pairs(items[guid] or {}) do e.i[it] = (e.i[it] or 0) + c end
           d.loot[key] = e
           mark("l", key)
+          local wk = floor(now() / WEEK)
+          d.lootw[wk] = d.lootw[wk] or {}
+          local w = d.lootw[wk][key] or { n = 0, i = {} }
+          w.n = w.n + 1
+          for it, c in pairs(items[guid] or {}) do w.i[it] = (w.i[it] or 0) + c end
+          d.lootw[wk][key] = w
           if kind ~= "i" then noteSpot(kind, sid) end
           if kind == "o" then
             local name = GameTooltipTextLeft1 and GameTooltip and GameTooltip:IsShown() and clean(GameTooltipTextLeft1:GetText())
@@ -1584,12 +1593,95 @@ local function askWhenQuiet()
   ask()
 end
 
+---------------------------------------------------------------------------
+-- Install check (Ivy #10): the wrong game, a missing / switched-off / older ForeverDB folder, or a ForeverDB
+-- folder another addon needs that isn't there. Said once a session (only when something is wrong), /dbc check
+---------------------------------------------------------------------------
+local function addon(name)
+  local get = (C_AddOns and C_AddOns.GetAddOnInfo) or rawget(_G, "GetAddOnInfo")
+  if not get then return { on = true, unknown = true } end            -- (no API: nothing to say)
+  local ok, n, _, _, loadable, reason = pcall(get, name)
+  if not ok or not n then return nil end
+  local state = (C_AddOns and C_AddOns.GetAddOnEnableState) or rawget(_G, "GetAddOnEnableState")
+  local on = true
+  if state then
+    -- C_AddOns takes (addon, character), the older global (character, addon): either answering "on" is enough
+    local me_ = UnitName and UnitName("player")
+    local ok1, v1 = pcall(state, name, me_)
+    local ok2, v2 = pcall(state, me_, name)
+    v1, v2 = ok1 and tonumber(v1), ok2 and tonumber(v2)
+    if v1 or v2 then on = (v1 or 0) > 0 or (v2 or 0) > 0 end
+  end
+  return { on = on, missing = reason == "MISSING" }
+end
+local function meta(name, field)
+  local get = (C_AddOns and C_AddOns.GetAddOnMetadata) or rawget(_G, "GetAddOnMetadata")
+  if not get then return nil end
+  local ok, v = pcall(get, name, field)
+  return ok and clean(v) or nil
+end
+C.FOLDERS = { "ForeverDB_Full", "ForeverDB_Locales", "ForeverDB_Nav", "ForeverDB_Nav_Instances" }
+function C:CheckInstall(quiet)
+  local issues = {}
+  local v = GetBuildInfo and clean((GetBuildInfo()))
+  if type(v) == "string" and not v:match("^1%.60") then
+    issues[#issues + 1] = ("this game client is %s - ForeverDB's data is for WoW Forever (1.60). Install it in the _forever_ folder's AddOns."):format(v)
+  end
+  local db = addon("ForeverDB")
+  if not db or db.missing then
+    issues[#issues + 1] = "the ForeverDB folder isn't installed - addons that use the database can't find anything. Install the whole ForeverDB package (CurseForge or ForeverDB Sync)."
+  elseif not db.on then
+    issues[#issues + 1] = "the ForeverDB folder is switched off in the AddOns list - switch it on (it only loads when an addon asks for it)."
+  else
+    local mine, theirs = meta("ForeverDB_Collector", "Version"), meta("ForeverDB", "Version")
+    if mine and theirs and mine ~= theirs and mine ~= "0" and theirs ~= "0" then
+      issues[#issues + 1] = ("ForeverDB (%s) and ForeverDB_Collector (%s) come from different builds - update the whole package so they match."):format(theirs, mine)
+    end
+  end
+  local n = (C_AddOns and C_AddOns.GetNumAddOns or rawget(_G, "GetNumAddOns") or function() return 0 end)()
+  local deps = (C_AddOns and C_AddOns.GetAddOnDependencies) or rawget(_G, "GetAddOnDependencies")
+  local optional = (C_AddOns and C_AddOns.GetAddOnOptionalDependencies) or rawget(_G, "GetAddOnOptionalDependencies")
+  local want = {}
+  for i = 1, tonumber(n) or 0 do
+    local info = (C_AddOns and C_AddOns.GetAddOnInfo or rawget(_G, "GetAddOnInfo"))
+    local ok, name = pcall(info, i)
+    local a = ok and name and addon(name)
+    if a and a.on and not tostring(name):match("^ForeverDB") then
+      for _, f in ipairs({ deps, optional }) do
+        if f then
+          local list = { pcall(f, i) }
+          for j = 2, #list do
+            for _, folder in ipairs(C.FOLDERS) do if list[j] == folder then want[folder] = want[folder] or name end end
+          end
+        end
+      end
+    end
+  end
+  for _, folder in ipairs(C.FOLDERS) do
+    local a = want[folder] and addon(folder)
+    if want[folder] and (not a or a.missing) then
+      issues[#issues + 1] = ("%s uses %s, which isn't installed - it comes with the ForeverDB package."):format(want[folder], folder)
+    elseif want[folder] and not a.on then
+      issues[#issues + 1] = ("%s uses %s, which is switched off in the AddOns list."):format(want[folder], folder)
+    end
+  end
+  C.installIssues = issues
+  if #issues > 0 then
+    say("install check - " .. #issues .. (#issues == 1 and " thing" or " things") .. " to fix (/dbc check):")
+    for _, s in ipairs(issues) do say("  " .. s) end
+  elseif not quiet then
+    say("install check: everything is in place.")
+  end
+  return issues
+end
+
 local function command(msg)
   msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
   local d = D()
   if msg == "on" then C:SetEnabled(true); d.asked = d.asked or now(); say("recording is on.")
   elseif msg == "off" then C:SetEnabled(false); d.asked = d.asked or now(); say("recording is off.")
   elseif msg == "ask" then ask()
+  elseif msg == "check" then C:CheckInstall(false)
   elseif msg == "help" or msg == "sync" then
     showHelp()
     for _, l in ipairs(C.LINKS) do say(l[1] .. ": " .. l[2]) end
@@ -1614,7 +1706,7 @@ local function command(msg)
     end
     say(("auction house prices: %s, %d scans of %d houses waiting to be sent%s."):format(d.ahscan == false and "off" or "on", days, houses,
       taken("ah") and " (EyeKneed scans and hands them in)" or ""))
-    say("/dbc on | off | ask | help | hub on | hub off | ah on | ah off")
+    say("/dbc on | off | ask | check | help | hub on | hub off | ah on | ah off")
   end
 end
 
@@ -1882,6 +1974,9 @@ H.PLAYER_LOGIN = function()
   local v, b = GetBuildInfo and GetBuildInfo()
   d.build = tostring(v or "") .. "-" .. tostring(b or "")
   pruneRecent()
+  local wk = floor(now() / WEEK)
+  for w in pairs(d.lootw) do if not tonumber(w) or tonumber(w) <= wk - LOOTW_WEEKS then d.lootw[w] = nil end end
+  if C_Timer and C_Timer.After then C_Timer.After(20, function() C:CheckInstall(true) end) end
   -- (audit 2026-12-13) relayed collectors not heard from in RELAY_DAYS are dropped (r.t was written, never read)
   local cut, gone = now() - RELAY_DAYS * 86400, {}
   R.rows = 0

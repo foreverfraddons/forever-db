@@ -18,7 +18,7 @@ A sender with JUNK_MIN or more removed entries making up JUNK_SHARE of everythin
 fixes.json: "combtrust" = senders whose held entries pass (the user's own accounts), "combblock" = senders
 always blocked. A sender is the account hash of a dbc-<hash>-e<n> file, or the relay hash of a relayed player.
 """
-import argparse, gzip, json, os, re, sys, glob, datetime
+import argparse, gzip, json, os, re, sys, glob, datetime, time
 from collections import defaultdict
 
 CONFIRM = 2            # different senders that must report an unusual entry before it's kept
@@ -27,6 +27,7 @@ JUNK_SHARE = 0.3       # ... when they're at least this share of what it sent
 MAX_ID = 9999999
 MAX_LEVEL = 63
 MAX_KILLS = 50000      # corpses in one recording
+LOOTW_WEEKS = 5        # (v8) weekly loot tallies kept (the collector keeps 5)
 MAX_PER_CORPSE = 20    # one item per corpse (stacks included)
 MAX_PRICE = 100000000  # 10,000 gold
 MAX_STACK = 1000
@@ -37,7 +38,8 @@ SPOT_MAX = 400
 TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de",
           "ftime", "zcross", "walls", "fpath", "zbord", "zcrossDel", "floors", "links", "resp",   # EverArrow's ("nav")
           "drun", "kxp",                                                                          # dungeon runs, XP per kill
-          "gift")                                                                                 # gossip hand-overs (v7)
+          "gift",                                                                                 # gossip hand-overs (v7)
+          "lootw")                                                                                # weekly loot tallies (v8)
 NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp")   # what EverArrow's nav
                                                                        # shares (avoid / pathk / trail are personal)
 OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel", "floors", "links")   # bend roads: only from the user's accounts
@@ -318,6 +320,21 @@ class Comb:
         return out
 
     # ---- the tables
+    def t_lootw(self, tbl, s, st):
+        """(v8) {week: loot table}: the same checks as loot, per week; only weeks from the last LOOTW_WEEKS (+1 for
+        clocks a little ahead) are kept"""
+        out = {}
+        cur = int(time.time() // 604800)
+        for wk, t in tbl.items():
+            w = good_id(wk) if not isinstance(wk, int) else wk
+            if not w or not cur - LOOTW_WEEKS <= w <= cur + 1:
+                self.note("removed", s, "lootw", wk, "not a recent week", st)
+                continue
+            res = self.t_loot(as_dict(t), s, st, what="lootw")
+            if res:
+                out[w] = res
+        return out or None
+
     def t_loot(self, tbl, s, st, skin=False, what=None):
         out = {}
         what = what or ("skinl" if skin else "loot")

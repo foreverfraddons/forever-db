@@ -24,6 +24,9 @@ ignore:
   - dist
   - out
   - REPORT.md
+  - COVERAGE.md
+  - API.md
+  - TRUST.md
   - sources.json
   - README.md
   - LICENSE-DATA.txt

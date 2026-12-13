@@ -17,7 +17,7 @@ Flattening done for Lua: drop/odrop/idrop rows [[src, chance], ...] -> {src, cha
 Big tables are written in chunks wrapped in functions (Lua's per-function constant limit),
 and split over several files (MAX_FILE bytes each).
 """
-import json, os, re, sys
+import json, os, re, shutil, sys
 
 CHUNK = 3000
 CHUNK_BYTES = 400_000
@@ -240,6 +240,13 @@ def write_lua(sl, spec, folder):
     for fn in os.listdir(folder):
         if re.match(re.escape(prefix) + r"_\d+\.lua$", fn) and fn not in names:
             os.remove(os.path.join(folder, fn))
+    # hand-written files that load after the data (the API, slices/<file>): copied and listed last in the toc
+    for extra in spec.get("after") or []:
+        src = os.path.join(spec.get("_dir", "slices"), extra)
+        if not os.path.exists(src):          # a spec copied elsewhere: the repo's own slices folder
+            src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "slices", extra)
+        shutil.copyfile(src, os.path.join(folder, extra))
+        names.append(extra)
     if spec.get("toc"):
         p = os.path.join(folder, spec["toc"])
         with open(p, encoding="utf-8") as f:
@@ -255,12 +262,13 @@ def main():
     spec_path, master, folder = sys.argv[1:4]
     with open(spec_path, encoding="utf-8") as f:
         spec = json.load(f)
+    spec["_dir"] = os.path.dirname(os.path.abspath(spec_path))
     with open(master, encoding="utf-8") as f:
         db = json.load(f)
     sl = make_slice(db, spec)
     counts = {k: len(v) for k, v in sl.items() if isinstance(v, dict) and k != "meta"}
     names = write_lua(sl, spec, folder)
-    total = sum(os.path.getsize(os.path.join(folder, n)) for n in names)
+    total = sum(os.path.getsize(os.path.join(folder, n)) for n in names if n not in (spec.get("after") or []))
     print("slice", spec_path, "->", folder, names, "%.1f MB" % (total / 1e6), counts)
 
 

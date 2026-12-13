@@ -50,6 +50,7 @@ jobs:
           python tests/run_tests.py
           lua5.1 tests/collector_test.lua ForeverDB_Collector/DBCollector.lua
           lua5.1 tests/collector_two_test.lua ForeverDB_Collector/DBCollector.lua
+          lua5.1 tests/api_test.lua slices/ForeverDB_API.lua
           lua5.1 tests/bugreport_test.lua ForeverDB_Collector/BugReport.lua
           lua5.1 tests/bugbutton_test.lua ForeverDB_BugButton/BugButton.lua
 
@@ -328,7 +329,8 @@ jobs:
           git config user.name "forever-db bot"
           git config user.email "actions@users.noreply.github.com"
           cp dist/report.md REPORT.md
-          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector ForeverDB_BugButton ForeverDB_Nav ForeverDB_Nav_Instances REPORT.md recorded incoming
+          cp dist/COVERAGE.md COVERAGE.md     # what the database still lacks, per zone (Ivy #5)
+          git add manifest.json ForeverDB ForeverDB_Full ForeverDB_Locales ForeverDB_Collector ForeverDB_BugButton ForeverDB_Nav ForeverDB_Nav_Instances REPORT.md COVERAGE.md recorded incoming
           git commit -m "ForeverDB $VERSION (data ${{ steps.diff.outputs.new }})" || true
           # main may have moved while this built (the 30-minute data checkup, a push): put this commit on top
           git pull -q --rebase -X theirs origin main
@@ -354,10 +356,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest dist/forever.json.gz dist/*.zip dist/report.md dist/report.json --clobber
+            gh release upload latest dist/forever.json.gz dist/*.zip dist/report.md dist/report.json dist/coverage.json dist/COVERAGE.md --clobber
             gh release edit latest --title "Forever database (latest)" --notes "$NOTES"
           else
-            gh release create latest dist/forever.json.gz dist/*.zip dist/report.md dist/report.json --title "Forever database (latest)" --notes "$NOTES"
+            gh release create latest dist/forever.json.gz dist/*.zip dist/report.md dist/report.json dist/coverage.json dist/COVERAGE.md --title "Forever database (latest)" --notes "$NOTES"
           fi
 
       - name: Tell other repos

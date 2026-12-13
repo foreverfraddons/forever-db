@@ -51,7 +51,8 @@ map spots (`"c257001": {"2548": [771, 728]}`, uiMap with 0-1000 coordinates, i.e
 quest givers / enders, `note` adds a short tip, `pre` / `races` / `classes` set a quest's prerequisites / race mask /
 class mask (qx 3 / 1 / 2), `qgDrop` / `qeDrop` remove wrong givers / enders, `qgone` removes quests gone from WoW Forever
 (listed in `qgone` like the confirmed-deleted ones), `ind` puts a creature / object inside a dungeon (`{key: [area id]}`),
-`nyi` / `dropnpc` mark items / quests never in the game and remove creatures that aren't real. Every entry has an
+`nyi` / `dropnpc` mark items / quests never in the game and remove creatures that aren't real, `secret` adds a hidden
+object / secret chain (kept only with its own `_about_secret_<key>` source line). Every entry has an
 `_about_*` line saying where it was checked. Add a line there whenever something is confirmed in game.
 Also at build time: a breadcrumb is never its target's prerequisite (QuestieDB lists some in the target's qx 3; the
 build drops qx 3 entries that are the quest's own breadcrumbs - qx 20 - or whose breadcrumbFor - qx 6 - is the quest).
@@ -106,7 +107,12 @@ ForeverDB/             the shared data addon (generated - do not edit; uploaded 
 **Easiest:** use the shared **ForeverDB** addon.
 1. Add it as a required dependency in your `.pkgmeta` (`required-dependencies`).
 2. Load it when you need it: `C_AddOns.LoadAddOn("ForeverDB")`.
-3. Read the global `ForeverDB` (tables below). `ForeverDB.meta` has the build date, hash and counts.
+3. Read the global `ForeverDB` (tables below). `ForeverDB.meta` has the build date, hash, counts and `schema`.
+4. Or use the **API**, `ForeverDBAPI` (GetNPC, GetQuest, GetDrops with sample sizes, GetSources, GetRecipe,
+   GetGatherNode, GetRare, GetTreasure, QuestFlags ...): **[API.md](API.md)**, with its version and deprecation policy.
+
+How the data is checked, tested and reviewed: **[TRUST.md](TRUST.md)**. What it still lacks, per zone: **COVERAGE.md**
+(and `coverage.json` on the `latest` release).
 
 **Own slice** (other tables or limits, shipped inside your addon):
 1. Add `slices/myaddon.json`, for example:
@@ -217,6 +223,16 @@ Tables:
 | `note` | short hand-written tips for npcs / objects (from `fixes.json`): ["c257001"] = "Stands in a murloc hut..." |
 | `qsrc` | what players looted right before a quest objective counted up (Questicus recordings): [quest] = {"o645516", ...} |
 | `spm` | map spots (uiMap, 0-1000): Forever positions for things without world coordinates + recordings |
+| `seen` | `{"c123" / "o45" / "i67": {item: [drops, looted corpses / opens]}}` the **sample size** behind every recorded drop rate (Drop Tables + the collector): a rate from 3 corpses and one from 3,000 look the same in `drop` - check here |
+| `seenr` | the same, for the **last 4 weeks** only (ForeverDB_Collector v8's weekly tallies): a recent rate beside the all-time one |
+| `qflag` | `{quest: letters}` b breadcrumb, x part of an exclusive group (`qx[5]` lists the others), u unobtainable (never implemented / the newest client doesn't know it), n no known way to start yet (no giver, no item starts it - a data gap), e only during a game event (every giver is an event NPC), c class-only, A / H one faction's races only, p repeatable |
+| `gaps` | `{"q<quest>" / "c<npc>" / "o<object>": letters}` what the database still lacks - quests: g giver, e ender, s a giver's spot, t an ender's spot, x details (`qx`), n title; quest givers / enders, vendors, trainers: n name, s spot. Per zone in COVERAGE.md |
+| `recipe` | `{spell: {s = skill line, l = learnable at, y / g / r = yellow / green / grey at, m = item made, re = {reagent item: count}, t = {trainer npc, ...}, i = {recipe item that teaches it, ...}}}` every profession recipe (the client's SkillLineAbility + spells, the servers' trainers, recipe items' "teaches" effect) |
+| `rmade` | `{item: {recipe spell, ...}}` what makes an item |
+| `gnode` | `{object: {k = "h" herb / "m" ore / "f" fishing pool, sk = skill needed (nil = not known), z = {uiMap: spawns}, i = {items it gives}}}` gathering nodes: the skill from the client's locks, fishing pools from the server databases, spots in `spw` / `spm` (servers + recordings) |
+| `rarenpc` | `{npc: {r = 2 rare elite / 4 rare, lv = {min, max}, z = {uiMap: spawns}, n = sightings recorded, gap = shortest gap between two sightings in seconds (a respawn hint), i = {items it drops}}}` |
+| `treasure` | `{object: {lp = lockpicking skill (0 = none), z = {uiMap: spawns}, i = {items}}}` lootable objects that aren't gathering nodes, quest objects, crafting spots or crates holding only quest items (chests, footlockers, clams ...) |
+| `secret` | `{"o<object>" / "c<npc>" / "q<quest>" / "i<item>": text}` hidden objects and secret chains, entered by hand in `fixes.json` with the source of each |
 
 The master `forever.json` (release asset) also has `spz` (all Forever map positions), `loc`
 (names in 9 languages) and `src` (which sources have each entry, bit k = k-th source).
@@ -288,6 +304,13 @@ the build only stamps its version.
 - **Only new data:** every fact is checked against the loaded ForeverDB and skipped when the database already has
   it. Kills are counted (drop rates need them); the same corpse is never counted twice.
 - **Consent:** recording is on; the first login asks "Yes, help / No thanks". `/dbc on`, `/dbc off`, `/dbc` (status).
+- **Install check (v8):** 20 s after login it says once (only when something is wrong) if this isn't the WoW Forever
+  1.60 client, if the ForeverDB folder is missing, switched off or from another build than the collector, or if an
+  addon that uses ForeverDB_Full / _Locales / _Nav / _Nav_Instances finds that folder missing or switched off.
+  `/dbc check` runs it any time. `DBCollector:CheckInstall()` returns the list.
+- **Recent loot (v8):** `lootw[week][key] = { n, i }` - the same loot tallies per week (`time() / 604800`), the last 5
+  weeks kept; the database turns them into `seenr` (the last 4 weeks). Not shared in game, not counted separately by
+  the sync app (it mirrors `loot`).
 - **Other recorders:** Command Center's Collector hands over to it. While Questicus' Record.lua records the same
   tables it stands down for those (until Questicus calls `DBCollector:TakeOver("questicus")`).
 - **Leaving the PC:** saved in `DBCollectorData` (SavedVariables\ForeverDB_Collector.lua).

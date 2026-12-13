@@ -762,6 +762,7 @@ def main():
           all("pend" not in json.load(open(os.path.join(dinc, f))) and "rpend" not in json.load(open(os.path.join(dinc, f))) and "junk" not in json.load(open(os.path.join(dinc, f)))
               for f in os.listdir(dinc)))
     audit_checks(tmp, check)
+    feature_checks(tmp, check)
     sys.exit(0 if ok else 1)
 
 
@@ -930,6 +931,88 @@ def audit_checks(tmp, check):
             'console.log(a === "DBCollectorData = {}" && b === null ? "OK" : "BAD");\n')
         out = subprocess.run(["node", js, os.path.join(ROOT, "server", "src", "index.js")], capture_output=True, text=True).stdout.strip()
         check("audit R1: the server stops reading an upload past its limit (chunked too)", out == "OK")
+
+
+def feature_checks(tmp, check):
+    """Ivy's suggestions (2026-12-13): quest flags, gaps, recipes, gathering nodes, rares, treasures, recent drop rates,
+    secrets"""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import build as B, features as F, comb as CB
+    place = lambda db, m, x, y, z=None: (1429, 50.0, 50.0) if m == 0 else None
+    db = {
+        "quest": {1: ["Breadcrumb"], 2: ["Exclusive"], 3: ["Gone"], 4: ["No giver"], 5: ["Winter Veil"], 6: ["Mage only"],
+                  7: ["Horde only"], 8: ["Repeatable"], 9: ["Item starts it"]},
+        "qg": {1: ["c10"], 2: ["c10"], 3: ["c10"], 5: ["c20"], 6: ["c10"], 7: ["c10"], 8: ["c10"]},
+        "qe": {1: ["c10"], 2: ["c10"], 5: ["c20"], 6: ["c10"], 7: ["c10"], 8: ["c10"], 9: ["c10"]},
+        "qx": {1: [None, None, None, None, None, 2], 2: [None, None, None, None, [2, 6]], 6: [None, 128], 7: [2 | 16, None],
+               8: [None, None, None, None, None, None, None, None, None, None, None, None, 1], 9: [None]},
+        "nyi": {"q3": 1}, "start": {500: 9}, "nevent": {20: [2]},
+        "npc": {10: ["Giver", None, 5, 5, 0], 20: ["Greatfather Winter", None, 30, 30, 0], 30: ["Thuros", None, 11, 11, 4],
+                40: [None, None, 1, 1, 0]},
+        "spw": {"c10": [[0, 1, 1]], "c30": [[0, 5, 5, 6, 6]], "o100": [[0, 1, 1, 2, 2, 3, 3]], "o200": [[0, 9, 9]]},
+        "obj": {100: ["Copper Vein"], 200: ["Battered Chest"], 300: ["Quest Crate"], 400: ["Peacebloom"]},
+        "item": {2770: ["Copper Ore", 1, 0, 10, 7, 7], 2447: ["Peacebloom", 1, 0, 5, 7, 9], 118: ["Minor Healing Potion", 1, 0, 5, 0, 0],
+                 900: ["Quest Thing", 1, 0, 1, 12, 0], 2302: ["Boots", 1, 0, 8, 4, 2], 5083: ["Pattern: Boots", 2, 0, 11, 9, 1]},
+        "odrop": {2770: [[100, 10000]], 118: [[200, 5000]], 900: [[300, 10000]], 2447: [[400, 10000]]},
+        "drop": {6202: [[30, 9000]]},
+        "golock": {100: 7}, "glock": {7: ["m", 1]}, "gofocus": {}, "gofish": {},
+        "vend": {2302: [40]},
+        "sla": {2149: [[165, 1, 40, 70, 0, 0, 1, 0]], 133: [[8, 1, 0, 0, 0, 128, 0, 0]]},
+        "skt": {2149: [165, 1, 40, 55, 70]}, "smake": {2149: 2302}, "spell": {2149: {"n": "Boots", "reag": {"2318": 2}}},
+        "trainer": {223: {"s": {"2149": [50, 165, 1, 0]}}}, "tspell": {}, "ieff": {5083: [[2149, 6, 0, -1, -1]]},
+        "rare": {30: {"n": 3, "gap": 900}}, "area": {12: ["Elwynn Forest"]},
+    }
+    db["qx"][4] = [None] * 10 + [12]
+    rep = F.build_all(db, place)
+    qf = db["qflag"]
+    check("features: quest flags (breadcrumb, exclusive, never in game, no start, event, class, faction, repeatable)",
+          qf.get(1) == "b" and "x" in qf.get(2, "") and qf.get(3) == "u" and qf.get(4) == "n" and qf.get(5) == "e" and qf.get(6) == "c"
+          and qf.get(7) == "H" and qf.get(8) == "p" and 9 not in qf)
+    g = db["gaps"]
+    check("features: gaps - no giver / ender / details / spot, never-in-game quests skipped, unnamed npcs",
+          "g" in g["q4"] and "e" in g["q4"] and "x" in g["q5"] and "s" in g["q5"] and "q3" not in g and "q9" not in g or False)
+    check("features: coverage report per zone", rep["zones"]["Elwynn Forest"]["quests"] == 1 and rep["totals"]["quests with a gap"] >= 2
+          and "Elwynn Forest" in F.coverage_md(rep, "test"))
+    r = db["recipe"].get(2149)
+    check("features: recipes (skill, colours, item, reagents, trainer, recipe item); class spells left out",
+          r and r["s"] == 165 and r["y"] == 40 and r["g"] == 55 and r["r"] == 70 and r["m"] == 2302 and r["re"] == {2318: 2}
+          and r["t"] == [223] and r["i"] == [5083] and 133 not in db["recipe"] and db["rmade"] == {2302: [2149]})
+    gn = db["gnode"]
+    check("features: gathering nodes from the lock (skill) and from what they give (herb, skill unknown)",
+          gn.get(100, {}).get("k") == "m" and gn[100]["sk"] == 1 and gn[100]["z"] == {1429: 3} and gn.get(400, {}).get("k") == "h"
+          and gn[400]["sk"] is None)
+    check("features: rares (rank 4) with sightings and drops", db["rarenpc"].get(30, {}).get("r") == 4 and db["rarenpc"][30]["n"] == 3
+          and db["rarenpc"][30]["i"] == [6202] and 10 not in db["rarenpc"])
+    t = db["treasure"]
+    check("features: treasures - a chest yes; ore veins, herbs and quest-item crates no", 200 in t and 100 not in t and 400 not in t and 300 not in t)
+    # recent drop rates: weekly tallies -> seenr (the last 4 weeks), older weeks left out
+    now = 1797200000
+    wk = now // 604800
+    recs = [("combed/dbc-u111111111111xaaaaaa-e1.json", "DBCollectorData",
+             {"lootw": {str(wk): {"c:6": {"n": 4, "i": {"2589": 2}}}, str(wk - 10): {"c:6": {"n": 9, "i": {"2589": 9}}}},
+              "loot": {"c:6": {"n": 13, "i": {"2589": 11}}}})]
+    agg = B.merge_recordings(recs)
+    agg["_now"] = now
+    out = B.build({"npc": {6: ["Kobold Vermin", None, 1, 2, 0]}, "item": {2589: ["Linen Cloth", 1]}}, agg)
+    check("recent drop rates: seenr has the last 4 weeks only, seen everything", out["seenr"] == {"c6": {2589: [2, 4]}}
+          and out["seen"]["c6"][2589] == [11, 13])
+    # the checkup keeps recent weeks of lootw and drops old / future ones
+    import time as T
+    cur = int(T.time() // 604800)
+    up = {"id": "aaaaaaaaaaaa", "lootw": {str(cur): {"c:6": {"n": 3, "i": {"2589": 1}}, "c:x": {"n": 1, "i": {}}},
+                                          str(cur - 20): {"c:6": {"n": 3, "i": {"2589": 1}}}, str(cur + 9): {"c:6": {"n": 1, "i": {}}}}}
+    cmb = CB.Comb({"npc": {"6": ["Kobold Vermin", None, 1, 2, 0]}, "item": {"2589": ["Linen Cloth", 1]}}, {})
+    cmb.files = []
+    out, _, _ = cmb.run([("dbc-u111111111111xaaaaaa-e1", "DBCollectorData", up)])
+    lw = (list(out.values())[0] or {}).get("lootw") or {}
+    check("comb: lootw keeps recent weeks (checked like loot), drops old / future weeks and bad keys",
+          list(map(int, lw)) == [cur] and list(lw[cur if cur in lw else str(cur)]) == ["c:6"])
+    # secrets: only with a source line
+    fx = os.path.join(tmp, "fx-secret.json")
+    json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))
+    d2 = {"obj": {200: ["Battered Chest"], 300: ["Crate"]}}
+    B.apply_fixes(d2, fx, {}, {})
+    check("secrets: kept only with their source line", d2["secret"] == {"o200": "Behind the falls"})
 
 
 if __name__ == "__main__":

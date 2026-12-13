@@ -358,13 +358,15 @@ def main():
             npc_rows[num(r["ID"])] = [r["Name_lang"], r.get("Title_lang") or None, None, None, num(r.get("Classification"))]
 
     # locks: the lockpicking skill a lock asks for (Type 2 = lock type, Index 1 = Lockpicking)
-    lockpick = {}
+    # ... and gathering: glock[lock] = ["h" Herbalism (Index 2) / "m" Mining (Index 3), skill] (Ivy #13)
+    lockpick, glock = {}, {}
     for r in T("Lock"):
         i = num(r.get("ID"))
         for ty, ix, sk in zip(cols(r, "Type"), cols(r, "Index") or cols(r, "_Index"), cols(r, "Skill")):   # wago: _Index_n
-            if i and num(ty) == 2 and num(ix) == 1:
+            if i and num(ty) == 2 and num(ix) == 1 and i not in lockpick:
                 lockpick[i] = num(sk) or 0
-                break
+            elif i and num(ty) == 2 and num(ix) in (2, 3) and i not in glock:
+                glock[i] = ["h" if num(ix) == 2 else "m", num(sk) or 0]
     # flight costs: TaxiPath -> tcost["from>to"] = copper
     tcost = {}
     for r in T("TaxiPath"):
@@ -381,7 +383,7 @@ def main():
         sys.exit("spells: %d tables could not be fetched (%s) - not written" % (len(src.failed), ", ".join(src.failed[:8])))
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump({"spell": spell, "talent": talent, "ttab": ttab, "iset": iset, "sfocus": sfocus,
-                   "smake": smake, "lockpick": lockpick, "tcost": tcost, "sla": sla_out,
+                   "smake": smake, "lockpick": lockpick, "glock": glock, "tcost": tcost, "sla": sla_out,
                    "slagone": {str(x): 1 for x in sla_gone}, "sbuild": {"build": a.build},
                    "sobj": sobj, "isparse": isparse, "rfac": rfac, "ftrep": ftrep, "rfaci": rfaci,
                    "drule": {"rules": drule}, "item": item_rows, "iprice": iprice_c, "iinfo": iinfo, "qclient": qclient,
