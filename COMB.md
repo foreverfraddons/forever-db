@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-13 16:14 UTC against the published database (data 01ea801edbd153eb). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-13 17:40 UTC against the published database (data 46871a0ed10c084b). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 11615 |
+| kept | 11787 |
 | held (waiting for 2 players) | 1109 |
-| removed (junk / fake) | 78 |
-| recordings checked | 39 |
+| removed (junk / fake) | 79 |
+| recordings checked | 40 |
 
 ## Senders
 
@@ -18,19 +18,20 @@ Checked 2026-12-13 16:14 UTC against the published database (data 01ea801edbd153
 | relay-omfe48s82oc9 | 149 | 5 | 0 |  |
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12 | 839 | 33 | 0 |  |
-| u4f815cc1a4b6 | 1139 | 46 | 1 |  |
+| u4d75d9779c1b | 4 | 0 | 0 |  |
+| u4f815cc1a4b6 | 1179 | 46 | 1 |  |
 | u526e7d695fad | 1101 | 33 | 18 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
 | u673856c8f840 | 876 | 26 | 23 |  |
 | u6dc422ef42ba | 391 | 7 | 0 |  |
-| u6f984c61879d | 946 | 31 | 0 |  |
+| u6f984c61879d | 1003 | 31 | 1 |  |
 | u93a104862cce | 217 | 0 | 35 |  |
 | u9d49447a6009 | 717 | 744 | 1 |  |
-| ua33bbe570418 | 1496 | 9 | 0 |  |
+| ua33bbe570418 | 1567 | 9 | 0 |  |
 | udee98454002d | 991 | 26 | 0 |  |
 | ue5e94c147cc3 | 1456 | 71 | 0 |  |
 
-## Removed (78)
+## Removed (79)
 
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -74,6 +75,7 @@ Checked 2026-12-13 16:14 UTC against the published database (data 01ea801edbd153
 - `u673856c8f840` resp c9862 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u673856c8f840` resp o166863 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u673856c8f840` resp o20725 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
+- `u6f984c61879d` qst 7741 - bad or never-in-game quest
 - `u93a104862cce` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862cce` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1501 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
@@ -236,7 +238,7 @@ Checked 2026-12-13 16:14 UTC against the published database (data 01ea801edbd153
 - `u4f815cc1a4b6` item 10118 - name 'Ornate Breastplate of Agility', the database says 'Ornate Breastplate'
 - `u4f815cc1a4b6` item 10119 - name 'Ornate Greaves of Power', the database says 'Ornate Greaves'
 - `u4f815cc1a4b6` item 10147 - name 'Mighty Armsplints of Spirit', the database says 'Mighty Armsplints'
-- `u4f815cc1a4b6` item 10154 - name 'Mercurial Girdle of the Owl', the database says 'Mercurial Girdle'
+- `u4f815cc1a4b6` item 10154 - name 'Mercurial Girdle of Healing', the database says 'Mercurial Girdle'
 - `u4f815cc1a4b6` item 10168 - name 'Templar Crown of the Boar', the database says 'Templar Crown'
 - `u4f815cc1a4b6` item 10170 - name 'Templar Pauldrons of the Owl', the database says 'Templar Pauldrons'
 - `u4f815cc1a4b6` item 10187 - name "Swashbuckler's Eyepatch of Intellect", the database says "Swashbuckler's Eyepatch"
