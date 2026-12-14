@@ -165,5 +165,15 @@ function API.GatherNodesIn(uiMap, kind) return inZone("gnode", uiMap, kind and f
 -- a hand-written secret (hidden object, secret chain) with its source in the repo's fixes.json, or nil
 function API.Secret(key) return row("secret", key) end
 
+-- where players stood (and how high) to talk to / loot / use "c<npc>" / "o<object>": { { i = continent, x, y, z, n = players }, ... }
+-- most players first, or nil (EverArrow r62 recordings, merged across players)
+function API.Heights(key)
+  local r = row("ihz", key)
+  if not r then return nil end
+  local o = {}
+  for k, s in ipairs(r) do o[k] = { i = s[1], x = s[2], y = s[3], z = s[4], n = s[5] } end
+  return o
+end
+
 -- what the database still lacks for "q<quest>" / "c<npc>" / "o<object>" (letters, see API.md), or nil
 function API.Gaps(key) return row("gaps", key) end
