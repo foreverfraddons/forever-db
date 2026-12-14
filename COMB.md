@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-14 06:45 UTC against the published database (data 1d09c47f50d1fe9c). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-14 09:43 UTC against the published database (data a1bb369c1965bce9). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 13619 |
-| held (waiting for 2 players) | 1182 |
+| kept | 13777 |
+| held (waiting for 2 players) | 1184 |
 | removed (junk / fake) | 91 |
 | recordings checked | 42 |
 
@@ -17,7 +17,7 @@ Checked 2026-12-14 06:45 UTC against the published database (data 1d09c47f50d1fe
 | relay-m8ua7qb3lt18 | 61 | 1 | 0 |  |
 | relay-omfe48s82oc9 | 149 | 5 | 0 |  |
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
-| u291dfdc68f12 | 839 | 33 | 0 |  |
+| u291dfdc68f12 | 997 | 35 | 0 |  |
 | u4d75d9779c1b | 380 | 11 | 0 |  |
 | u4f815cc1a4b6 | 1197 | 46 | 1 |  |
 | u526e7d695fad | 1428 | 42 | 22 |  |
@@ -126,7 +126,7 @@ Checked 2026-12-14 06:45 UTC against the published database (data 1d09c47f50d1fe
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1182)
+## Held (1184)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -217,6 +217,7 @@ Checked 2026-12-14 06:45 UTC against the published database (data 1d09c47f50d1fe
 - `u291dfdc68f12` item 10136 - name "High Councillor's Bracers of Spirit", the database says "High Councillor's Bracers"
 - `u291dfdc68f12` item 10139 - name "High Councillor's Circlet of Fiery Wrath", the database says "High Councillor's Circlet"
 - `u291dfdc68f12` item 10142 - name "High Councillor's Mantle of Spirit", the database says "High Councillor's Mantle"
+- `u291dfdc68f12` item 10147 - name 'Mighty Armsplints of the Elder', the database says 'Mighty Armsplints'
 - `u291dfdc68f12` item 10148 - name 'Mighty Cloak of Nature Protection', the database says 'Mighty Cloak'
 - `u291dfdc68f12` item 10154 - name 'Mercurial Girdle of the Owl', the database says 'Mercurial Girdle'
 - `u291dfdc68f12` item 10220 - name 'Nightshade Tunic of the Prophet', the database says 'Nightshade Tunic'
@@ -244,6 +245,7 @@ Checked 2026-12-14 06:45 UTC against the published database (data 1d09c47f50d1fe
 - `u291dfdc68f12` item 22225 - name 'Dragonskin Cowl of Nature Resistance', the database says 'Dragonskin Cowl'
 - `u291dfdc68f12` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
 - `u291dfdc68f12` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
+- `u291dfdc68f12` npc 13016 - name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'
 - `u4d75d9779c1b` item 14174 - name "Buccaneer's Boots of Stamina", the database says "Buccaneer's Boots"
 - `u4d75d9779c1b` item 2078 - name 'Northern Shortsword of Magic', the database says 'Northern Shortsword'
 - `u4d75d9779c1b` item 3184 - name 'Hook Dagger of Magic', the database says 'Hook Dagger'
@@ -426,6 +428,4 @@ Checked 2026-12-14 06:45 UTC against the published database (data 1d09c47f50d1fe
 - `u6f984c61879d` npc 12240 - name 'Spirit of Kolk', the database says 'Kolk'
 - `u6f984c61879d` npc 416 - name 'Kupnam', the database says 'Pagmat'
 - `u9d49447a6009` item 10091 - name 'Gotische Plattengamaschen der Bestie', the database says 'Gothic Plate Leggings'
-- `u9d49447a6009` item 10285 - name 'Schattenseide', the database says 'Shadow Silk'
-- `u9d49447a6009` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
-- ... and 882 more (comb.json has them all)
+- ... and 884 more (comb.json has them all)

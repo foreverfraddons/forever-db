@@ -630,6 +630,13 @@
    "held",
    "u291dfdc68f12",
    "item",
+   "10147",
+   "name 'Mighty Armsplints of the Elder', the database says 'Mighty Armsplints'"
+  ],
+  [
+   "held",
+   "u291dfdc68f12",
+   "item",
    "10148",
    "name 'Mighty Cloak of Nature Protection', the database says 'Mighty Cloak'"
   ],
@@ -814,6 +821,13 @@
    "item",
    "6547",
    "name \"Soldier's Gauntlets of the Falcon\", the database says \"Soldier's Gauntlets\""
+  ],
+  [
+   "held",
+   "u291dfdc68f12",
+   "npc",
+   "13016",
+   "name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'"
   ],
   [
    "held",
@@ -8937,8 +8951,8 @@
    "removed": 0
   },
   "u291dfdc68f12": {
-   "held": 33,
-   "ok": 839,
+   "held": 35,
+   "ok": 997,
    "removed": 0
   },
   "u4d75d9779c1b": {
