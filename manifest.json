@@ -115,8 +115,8 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 3465,
-  "seenr": 185,
+  "seen": 3466,
+  "seenr": 186,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -130,7 +130,7 @@
   "sobj": 435,
   "spell": 32532,
   "spf": 34,
-  "spm": 7170,
+  "spm": 7186,
   "spw": 15878,
   "spwz": 15112,
   "spz": 16545,
@@ -174,7 +174,7 @@
   "objects with a gap": 5,
   "quests with a gap": 111
  },
- "hash": "016bfc80d645a807",
+ "hash": "171ad3f92c2498e5",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -201,7 +201,7 @@
   {
    "licence": "GPL-3.0",
    "name": "cmangos",
-   "ref": "baf1e46",
+   "ref": "db5a4aa",
    "repo": "cmangos/classic-db",
    "title": "cMaNGOS classic-db"
   },
