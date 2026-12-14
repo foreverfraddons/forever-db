@@ -1,7 +1,7 @@
 {
  "build": "2026-12-14",
  "chainPrereqs": 160,
- "combed": 36,
+ "combed": 37,
  "counts": {
   "abord": 833,
   "ach": 493,
@@ -26,7 +26,7 @@
   "drule": 54,
   "dstat": 15,
   "enc": 7,
-  "explore": 43,
+  "explore": 44,
   "fcost": 14,
   "fish": 0,
   "floors": 0,
@@ -37,10 +37,10 @@
   "gaps": 189,
   "gevent": 99,
   "glock": 53,
-  "gnode": 144,
+  "gnode": 145,
   "gofish": 33,
   "gofocus": 2805,
-  "gold": 2590,
+  "gold": 2598,
   "golock": 830,
   "hol": 23,
   "idis": 11708,
@@ -56,7 +56,7 @@
   "itemx": 0,
   "kovrep": 41,
   "krep": 626,
-  "kxp": 382,
+  "kxp": 402,
   "lcrit": 6,
   "legacy": 6,
   "links": 0,
@@ -74,7 +74,7 @@
   "nspell": 3861,
   "nsvc": 3387,
   "nyi": 504,
-  "obj": 12267,
+  "obj": 12268,
   "odrop": 3766,
   "oskill": 53,
   "osummon": 0,
@@ -112,11 +112,11 @@
   "rfac": 75,
   "rfaci": 75,
   "rmade": 2236,
-  "rprice": 1514,
+  "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 3459,
-  "seenr": 155,
+  "seen": 3465,
+  "seenr": 185,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -130,7 +130,7 @@
   "sobj": 435,
   "spell": 32532,
   "spf": 34,
-  "spm": 7153,
+  "spm": 7170,
   "spw": 15878,
   "spwz": 15112,
   "spz": 16545,
@@ -149,10 +149,10 @@
   "ttab": 27,
   "umaa": 61,
   "umap": 60,
-  "vend": 3809,
+  "vend": 3812,
   "vendx": 10,
   "vlim": 296,
-  "vp": 359,
+  "vp": 363,
   "walls": 2,
   "wmo": 1081,
   "world": 3136,
@@ -174,12 +174,12 @@
   "objects with a gap": 5,
   "quests with a gap": 111
  },
- "hash": "93b6a6f05f8e0140",
+ "hash": "016bfc80d645a807",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
  },
- "recordings": 40,
+ "recordings": 41,
  "schema": 1,
  "sourceList": [
   {
@@ -201,7 +201,7 @@
   {
    "licence": "GPL-3.0",
    "name": "cmangos",
-   "ref": "5d2fd8f",
+   "ref": "baf1e46",
    "repo": "cmangos/classic-db",
    "title": "cMaNGOS classic-db"
   },
@@ -224,7 +224,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "d04fa93",
+   "ref": "c24af94",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -232,7 +232,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "legacy",
-   "ref": "35c28cd",
+   "ref": "97b32ee",
    "repo": "cjber/legacy-forever",
    "title": "LegacyForever"
   },
@@ -277,5 +277,5 @@
   }
  ],
  "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings",
- "waitingForComb": 42
+ "waitingForComb": 43
 }
