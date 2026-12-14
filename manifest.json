@@ -54,7 +54,7 @@
   "iset": 545,
   "item": 32289,
   "itemx": 0,
-  "kovrep": 40,
+  "kovrep": 41,
   "krep": 626,
   "kxp": 382,
   "lcrit": 6,
@@ -90,7 +90,7 @@
   "qinfo": 267,
   "qmiss": 13,
   "qnoclient": 779,
-  "qrep": 3655,
+  "qrep": 3660,
   "qreplaced": 17,
   "qrw": 4207,
   "qsp": 145,
@@ -103,9 +103,9 @@
   "rarenpc": 412,
   "rdisc": 4,
   "recipe": 2249,
-  "repitem": 42,
+  "repitem": 43,
   "repkill": 15,
-  "repnpc": 42,
+  "repnpc": 43,
   "repquest": 71,
   "resp": 19,
   "rew": 3235,
@@ -149,7 +149,7 @@
   "ttab": 27,
   "umaa": 61,
   "umap": 60,
-  "vend": 3795,
+  "vend": 3809,
   "vendx": 10,
   "vlim": 296,
   "vp": 359,
@@ -163,10 +163,10 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1797224171,
-  "kills": 169991,
+  "built": 1797233082,
+  "kills": 170134,
   "mobs": 3518,
-  "submissions": 165
+  "submissions": 166
  },
  "fixes": 61,
  "gaps": {
@@ -174,7 +174,7 @@
   "objects with a gap": 5,
   "quests with a gap": 111
  },
- "hash": "22b6311f055dbd58",
+ "hash": "a1bb369c1965bce9",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -248,7 +248,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "8075bb3",
+   "ref": "0e53952",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
