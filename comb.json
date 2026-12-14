@@ -3143,6 +3143,13 @@
    "held",
    "u8c967cb1ffe0",
    "obj",
+   "143985",
+   "name '\u041f\u043e\u0447\u0442\u043e\u0432\u044b\u0439 \u044f\u0449\u0438\u043a', the database says 'Mailbox'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "obj",
    "1622",
    "name '\u0421\u0438\u043d\u044f\u0447\u043d\u0438\u043a', the database says 'Bruiseweed'"
   ],
@@ -3913,6 +3920,20 @@
    "held",
    "u9d49447a6009",
    "item",
+   "1514",
+   "name 'Rostiger Kriegshammer', the database says 'Rusty Warhammer'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "1516",
+   "name 'Abgenutztes Kriegsbeil', the database says 'Worn Hatchet'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "15175",
    "name 'Potenter Helm des Champions', the database says 'Potent Helmet'"
   ],
@@ -4202,6 +4223,13 @@
    "item",
    "18046",
    "name 'Rezept: Zartes Wolfsteak', the database says 'Recipe: Tender Wolf Steak'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "1811",
+   "name 'Stumpfes Claymore', the database says 'Blunt Claymore'"
   ],
   [
    "held",
@@ -5425,6 +5453,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "2780",
+   "name 'Leichter Jagdbogen', the database says 'Light Hunting Bow'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "278186",
    "name 'Gl\u00e4nzend polierter Armreif', the database says 'Brilliantly Polished Bangle'"
   ],
@@ -5490,6 +5525,13 @@
    "item",
    "279913",
    "name \"Ti'iks Kopf\", the database says \"Ti'ik's Head\""
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "281265",
+   "name 'Selbstvertrauen des Wegw\u00e4chters', the database says \"Roadwatcher's Confidence\""
   ],
   [
    "held",
@@ -5635,6 +5677,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "2978",
+   "name 'Veteranen-Gamaschen', the database says 'Veteran Leggings'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "3010",
    "name 'Feiner Sand', the database says 'Fine Sand'"
   ],
@@ -5733,6 +5782,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "3354",
+   "name 'Anh\u00e4nger aus Dalaran', the database says 'Dalaran Pendant'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "3358",
    "name 'Khadgars Schnurrbart', the database says \"Khadgar's Whisker\""
   ],
@@ -5763,6 +5819,13 @@
    "item",
    "3376",
    "name 'Segeltuchg\u00fcrtel', the database says 'Canvas Belt'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "3377",
+   "name 'Segeltucharmschienen', the database says 'Canvas Bracers'"
   ],
   [
    "held",
@@ -6092,6 +6155,13 @@
    "item",
    "4093",
    "name 'Gro\u00dfer Basiliskenschwanz', the database says 'Large Basilisk Tail'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "414",
+   "name 'Pikanter Dalarank\u00e4se', the database says 'Dalaran Sharp'"
   ],
   [
    "held",
@@ -6442,6 +6512,13 @@
    "item",
    "5098",
    "name 'Ver\u00e4nderte Schnappkieferschale', the database says 'Altered Snapjaw Shell'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "5110",
+   "name 'Hexerrobe von Dalaran', the database says \"Dalaran Wizard's Robe\""
   ],
   [
    "held",
@@ -6965,6 +7042,13 @@
    "held",
    "u9d49447a6009",
    "item",
+   "818",
+   "name 'Tigerauge', the database says 'Tigerseye'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
    "8255",
    "name 'Schlangenhaut-Gurt', the database says 'Serpentskin Girdle'"
   ],
@@ -7359,6 +7443,13 @@
    "item",
    "9742",
    "name 'Einfache Kordel', the database says 'Simple Cord'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "item",
+   "9764",
+   "name 'Kadettenschild der Magie', the database says 'Cadet Shield'"
   ],
   [
    "held",
@@ -7861,6 +7952,13 @@
    "held",
    "u9d49447a6009",
    "npc",
+   "1797",
+   "name 'Ergrauter Riesenb\u00e4r', the database says 'Giant Grizzled Bear'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
    "1860",
    "name \"Zhar'los\", the database says 'Bizjub'"
   ],
@@ -7891,6 +7989,34 @@
    "npc",
    "1870",
    "name 'Hand von Rabenklaue', the database says 'Hand of Ravenclaw'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "1888",
+   "name 'Beh\u00fcterin von Dalaran', the database says 'Dalaran Watcher'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "1889",
+   "name 'Hexer von Dalaran', the database says 'Dalaran Wizard'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "1912",
+   "name 'Besch\u00fctzerin von Dalaran', the database says 'Dalaran Protector'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "1914",
+   "name 'Magier von Dalaran', the database says 'Dalaran Mage'"
   ],
   [
    "held",
@@ -8045,6 +8171,13 @@
    "npc",
    "2537",
    "name 'Chucky \"Zehn Daumen\"', the database says 'Chucky \"Ten Thumbs\"'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "npc",
+   "2540",
+   "name 'Schlange von Dalaran', the database says 'Dalaran Serpent'"
   ],
   [
    "held",
@@ -10017,6 +10150,13 @@
    "held",
    "u9d49447a6009",
    "obj",
+   "111095",
+   "name 'Truhe der Allianz', the database says 'Alliance Chest'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "obj",
    "144064",
    "name 'Gordunnierdh\u00fcgel', the database says 'Gordunni Dirt Mound'"
   ],
@@ -10733,6 +10873,13 @@
    "qst",
    "479",
    "title 'Ambermill-Nachforschungen', the database says 'Ambermill Investigations'"
+  ],
+  [
+   "held",
+   "u9d49447a6009",
+   "qst",
+   "480",
+   "title 'Der Wirker', the database says 'The Weaver'"
   ],
   [
    "held",
@@ -12400,8 +12547,8 @@
    "removed": 1
   },
   "u8c967cb1ffe0": {
-   "held": 95,
-   "ok": 30,
+   "held": 96,
+   "ok": 31,
    "removed": 0
   },
   "u93a104862cce": {
@@ -12410,8 +12557,8 @@
    "removed": 35
   },
   "u9d49447a6009": {
-   "held": 1113,
-   "ok": 1074,
+   "held": 1133,
+   "ok": 1137,
    "removed": 1
   },
   "ua33bbe570418": {

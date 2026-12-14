@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-14 17:45 UTC against the published database (data e785c7d1f3773eba). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-14 19:31 UTC against the published database (data d20e4c83ef500cb1). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 15293 |
-| held (waiting for 2 players) | 1669 |
+| kept | 15357 |
+| held (waiting for 2 players) | 1690 |
 | removed (junk / fake) | 93 |
 | recordings checked | 43 |
 
@@ -25,9 +25,9 @@ Checked 2026-12-14 17:45 UTC against the published database (data e785c7d1f3773e
 | u673856c8f840 | 1071 | 33 | 33 |  |
 | u6dc422ef42ba | 490 | 10 | 0 |  |
 | u6f984c61879d | 1274 | 40 | 1 |  |
-| u8c967cb1ffe0 | 30 | 95 | 0 |  |
+| u8c967cb1ffe0 | 31 | 96 | 0 |  |
 | u93a104862cce | 219 | 0 | 35 |  |
-| u9d49447a6009 | 1074 | 1113 | 1 |  |
+| u9d49447a6009 | 1137 | 1133 | 1 |  |
 | ua33bbe570418 | 2256 | 44 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | udee98454002d | 1121 | 27 | 0 |  |
@@ -129,7 +129,7 @@ Checked 2026-12-14 17:45 UTC against the published database (data e785c7d1f3773e
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1669)
+## Held (1690)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -431,4 +431,4 @@ Checked 2026-12-14 17:45 UTC against the published database (data e785c7d1f3773e
 - `u6f984c61879d` item 6538 - name 'Willow Robe of Shadow Protection', the database says 'Willow Robe'
 - `u6f984c61879d` item 6542 - name 'Willow Cape of Stamina', the database says 'Willow Cape'
 - `u6f984c61879d` item 6546 - name "Soldier's Leggings of Power", the database says "Soldier's Leggings"
-- ... and 1369 more (comb.json has them all)
+- ... and 1390 more (comb.json has them all)
