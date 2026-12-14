@@ -168,6 +168,9 @@ check("a flight time is kept once, impossible ones aren't", DBCollector:Flight(2
 check("EverArrow's pathing kept as one block, personal learning left out",
   DBCollector:Nav({ v = 1, by = "EverArrow", ver = "0.4.8", walls = { [0] = { w1 = { n = { 1, 2, 3, 4 }, t = 5 } } }, trail = { 1 } }) == true
   and DBCollectorData.nav.walls[0].w1 and DBCollectorData.nav.trail == nil)
+check("R-4: where the player stood (hz) is kept for the upload",
+  DBCollector:Nav({ v = 1, by = "EverArrow", walls = {}, hz = { c6 = { { i = 0, x = 1, y = 2, z = 3, n = 1 } } }, avoid = { 1 } }) == true
+  and DBCollectorData.nav.hz.c6[1].z == 3 and DBCollectorData.nav.avoid == nil)
 -- an item opened without Disenchant stays a container
 advance(10)
 loot = { { link = link(10940, "Strange Dust"), guid = "Item-0-0-0-AC" } }

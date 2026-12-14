@@ -949,7 +949,7 @@ def feature_checks(tmp, check):
         "nyi": {"q3": 1}, "start": {500: 9}, "nevent": {20: [2]},
         "npc": {10: ["Giver", None, 5, 5, 0], 20: ["Greatfather Winter", None, 30, 30, 0], 30: ["Thuros", None, 11, 11, 4],
                 40: [None, None, 1, 1, 0]},
-        "spw": {"c10": [[0, 1, 1]], "c30": [[0, 5, 5, 6, 6]], "o100": [[0, 1, 1, 2, 2, 3, 3]], "o200": [[0, 9, 9]]},
+        "spw": {"c10": [[0, 1, 1]], "c30": [[0, 5, 5, 6, 6]], "o100": [[0, 1, 1, 2, 2, 3, 3]], "o200": [[0, 9, 9]], "o400": [[0, 4, 4]]},
         "obj": {100: ["Copper Vein"], 200: ["Battered Chest"], 300: ["Quest Crate"], 400: ["Peacebloom"]},
         "item": {2770: ["Copper Ore", 1, 0, 10, 7, 7], 2447: ["Peacebloom", 1, 0, 5, 7, 9], 118: ["Minor Healing Potion", 1, 0, 5, 0, 0],
                  900: ["Quest Thing", 1, 0, 1, 12, 0], 2302: ["Boots", 1, 0, 8, 4, 2], 5083: ["Pattern: Boots", 2, 0, 11, 9, 1]},
@@ -1040,6 +1040,35 @@ def feature_checks(tmp, check):
     _, stats2, blocked2 = cmb2.run([("dbc-u222222222222xbbbbbb-e%d" % i, "DBCollectorData", old) for i in range(1, 13)])
     check("review 1: weeks that aged out aren't junk (an honest sender isn't blocked)",
           not blocked2 and all(v.get("removed", 0) == 0 for v in stats2.values()))
+    # R-5 gnode clean-up: test objects, skill-0 quest objects, no spawns; skill from same-name twins
+    d6 = {"obj": {1: ["Black Lotus"], 2: ["Black Lotus"], 3: ["Black Lotus"], 4: ["Tin Vein"], 5: ["Tin Vein"], 6: ["Tin Vein"],
+                  7: ["Herb Node Point Check"], 8: ["Serpentbloom"], 9: ["Arcanite Lode"]},
+          "golock": {1: 10, 2: 10, 4: 20, 5: 20, 6: 21, 7: 22, 8: 23, 9: 20}, "glock": {10: ["h", 300], 20: ["m", 65], 21: ["m", 1],
+                                                                                         22: ["h", 1], 23: ["h", 0]},
+          "odrop": {13468: [[3, 10000]]}, "item": {13468: ["Black Lotus", 1, 0, 60, 7, 9]},
+          "spw": {"o%d" % i: [[0, i, i]] for i in range(1, 9)}}
+    g6 = F.gather_nodes(d6, place)
+    check("R-5: test objects, skill-0 quest objects and nodes with no spawn are out",
+          7 not in g6 and 8 not in g6 and 9 not in g6)
+    check("R-5: a missing skill or a stray 1 comes from the same-name nodes (marked sks)",
+          g6[3]["sk"] == 300 and g6[3].get("sks") == 1 and g6[1]["sk"] == 300 and "sks" not in g6[1] and g6[6]["sk"] == 65 and g6[6].get("sks") == 1)
+    # R-4 heights: merged across players, most players first; checked against the known spawns
+    hz = {"c61": [(0, 100.0, 100.0, 50.0, 2, "u1"), (0, 101.0, 100.5, 50.8, 1, "u2"), (0, 300.0, 300.0, 10.0, 1, "u1")]}
+    ih = F.heights(hz)
+    check("R-4: ihz merges spots within 3 yd / 2 yd of height, n = players, most first",
+          len(ih["c61"]) == 2 and ih["c61"][0][4] == 2 and ih["c61"][0][1] == round((100 * 2 + 101) / 3, 1) and ih["c61"][1][4] == 1)
+    hc = F.height_check({"ihz": ih, "spwz": {"c61": [[0, 99, 99, 60.0]]}, "npc": {61: ["Thuros"]}})
+    check("R-4: the height check finds a far spot and a spot a floor off", hc["checked"] == 2 and hc["far"] == 1 and hc["height"] == 1)
+    up = {"id": "aaaaaaaaaaaa", "nav": {"hz": {"c6": [{"i": 0, "x": 10.0, "y": 10.0, "z": 5.0, "s": "floor", "n": 2, "m": 1429, "sub": "Goldshire"}],
+                                            "o9": [{"i": 0, "x": 99999, "y": 0, "z": 0}], "x7": [{"i": 0, "x": 1, "y": 1, "z": 1}],
+                                            "c7": [{"i": 0, "x": 900.0, "y": 900.0, "z": 5.0}]}}}
+    cmb3 = CB.Comb({"npc": {"6": ["Kobold Vermin", None, 1, 2, 0], "7": ["Far One", None, 1, 2, 0]},
+                    "spw": {"c6": [[0, 12, 12]], "c7": [[0, 0, 0]]}}, {})
+    cmb3.files = []
+    out3, _, _ = cmb3.run([("dbc-u333333333333xcccccc-e1", "DBCollectorData", CB.lift_nav(json.loads(json.dumps(up))))])
+    hz3 = (list(out3.values())[0] or {}).get("hz") or {}
+    check("R-4: comb keeps a good spot (with its floor details), drops impossible ones and bad keys, holds a far one",
+          list(hz3) == ["c6"] and hz3["c6"][0]["sub"] == "Goldshire" and hz3["c6"][0]["n"] == 2)
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))

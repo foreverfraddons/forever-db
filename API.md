@@ -52,6 +52,7 @@ for at least one more schema before it goes. Changes are announced in the releas
 | `GetTreasure(object)` | `{ id, lockpicking (0 = no lock), zones, items }` |
 | `RaresIn(uiMap)`, `TreasuresIn(uiMap)`, `GatherNodesIn(uiMap [, kind])` | sorted id lists for one map |
 | `Spots(key)` | `{ map = {[uiMap] = {x, y, ...}} (0-1000), world = {{continent, x, y, ...}} }` for `"c123"` / `"o45"` - convert world points with `C_Map.GetMapPosFromWorldPos` |
+| `Heights(key)` | `{ { i (continent), x, y, z, n (players) }, ... }` where players stood, and how high, to talk to / loot / use `"c123"` / `"o45"` (most players first), or nil - the exact floor to lead to |
 | `Gaps(key)` | letters for what the database still lacks for `"q123"` / `"c123"` / `"o45"`, or nil (see `gaps`) |
 | `Secret(key)` | a hand-written secret (hidden object, secret chain) for the key, or nil |
 

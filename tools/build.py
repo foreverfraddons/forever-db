@@ -472,8 +472,19 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links")}
-    for _, _, r in recs:
+                         "qtext", "qgreet", "de", "floors", "links", "hz")}
+    from comb import sender_of
+    for path_, _, r in recs:
+        # where players stood to interact (EverArrow r62 via DBCollectorData.nav.hz): every spot, with who saw it
+        who_ = sender_of(path_)
+        for key, lst in as_dict(r.get("hz")).items():
+            if not re.fullmatch(r"[co]\d+", str(key)):
+                continue
+            for e in (lst if isinstance(lst, list) else list(as_dict(lst).values())):
+                e = as_dict(e)
+                if all(isinstance(e.get(a), (int, float)) for a in ("i", "x", "y", "z")):
+                    x["hz"].setdefault(str(key), []).append((int(e["i"]), float(e["x"]), float(e["y"]), float(e["z"]),
+                                                            int(e.get("n") or 1), who_))
         for npc, e in as_dict(r.get("gold")).items():
             e = as_dict(e)
             a = x["gold"].setdefault(int(npc), {"n": 0, "c": 0, "lo": None, "hi": None})
@@ -693,6 +704,8 @@ def apply_extra(db, x):
     """Put Record.lua's tables in the master database (after Drop Tables, so recordings add to theirs)."""
     if not x:
         return {}
+    import features
+    db["ihz"] = features.heights(x.get("hz") or {})
     gold, skin = db.setdefault("gold", {}), db.setdefault("skin", {})
     for npc, g in x["gold"].items():
         if g["n"] < GOLD_MIN:

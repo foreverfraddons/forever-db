@@ -21,7 +21,8 @@ PROFESSIONS = {164, 165, 171, 185, 186, 197, 202, 333, 129, 356, 182, 393, 755}
 # race bits; Forever also marks its own faction quests with bit 32 (Alliance) / bit 33 (Horde) (independent review 1)
 HORDE, ALLIANCE = 2 | 16 | 32 | 128 | (1 << 33), 1 | 4 | 8 | 64 | (1 << 32)
 JUNK_TITLE = re.compile(r"<\s*(unused|nyi|test|txt)\s*>", re.I)     # (not "Test of Faith": only the <...> tags)
-ZONE_SAMPLE = 400            # spawn points looked at per object / npc for its zones
+ZONE_SAMPLE = 400
+TEST_OBJ = re.compile(r"point check|should not be here|\[(unused|ph|dnt)\]|^\s*test\b", re.I)   # developer objects            # spawn points looked at per object / npc for its zones
 TOP_ITEMS = 8
 
 
@@ -178,6 +179,18 @@ def coverage_md(report, build):
              "| | count |", "| --- | --- |"]
     for k, v in report["totals"].items():
         lines.append("| %s | %d |" % (k, v))
+    h = report.get("heights")
+    if h and h.get("checked"):
+        lines += ["", "## Where players stood vs the database (ihz)", "",
+                  "%d spots checked against the known spawns: %d more than 40 yd from every known spawn of what they "
+                  "talked to / looted (a moved or missing spawn), %d more than a floor (6 yd) off the known spawn height."
+                  % (h["checked"], h["far"], h["height"]), ""]
+        if h["far_ex"]:
+            lines += ["| Key | Name | Continent | x | y | yd off | players |", "| --- | --- | --- | --- | --- | --- | --- |"]
+            lines += ["| %s | %s | %s | %s | %s | %s | %s |" % tuple(str(v).replace("|", "/") for v in r) for r in h["far_ex"]]
+        if h["height_ex"]:
+            lines += ["", "| Key | Name | Continent | x | y | height | known height | players |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+            lines += ["| %s | %s | %s | %s | %s | %s | %s | %s |" % tuple(str(v).replace("|", "/") for v in r) for r in h["height_ex"]]
     lines += ["", "| Zone | Quests | g | e | s | t | x | n | Examples |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for zone, r in sorted(report["zones"].items(), key=lambda kv: -sum(kv[1][c] for c in "gestxn")):
         if not any(r[c] for c in "gestxn"):
@@ -311,6 +324,35 @@ def gather_nodes(db, place, loot=None):
         it = _top(loot, "o%s" % obj)
         if it:
             e["i"] = it
+    # clean-up (Questicus V2 R-5): developer test objects, quest objects on a gathering lock (skill 0), nodes nobody
+    # knows a spawn of; a missing skill (or a stray 1 among twins that need more) from the same-name nodes
+    objs = db.get("obj") or {}
+    qobj = set()
+    for row in (db.get("qx") or {}).values():
+        for o in (row[8] if isinstance(row, list) and len(row) > 8 and row[8] else []):
+            oid = o[0] if isinstance(o, list) and o else o
+            if isinstance(oid, int):
+                qobj.add(oid)
+    for obj in list(out):
+        e, name = out[obj], _name(_get(objs, obj)) or ""
+        if (TEST_OBJ.search(name) or e.get("sk") == 0 or "z" not in e
+                or (e.get("sk") is None and e["k"] != "f" and obj in qobj)):
+            del out[obj]
+    by_name = {}
+    for obj, e in out.items():
+        by_name.setdefault((e["k"], _name(_get(objs, obj)) or ""), []).append(e)
+    for (k, name), es in by_name.items():
+        votes = {}
+        for e in es:
+            if isinstance(e.get("sk"), int) and e["sk"] > 0:
+                votes[e["sk"]] = votes.get(e["sk"], 0) + 1
+        if not votes or not name:
+            continue
+        best, nb = max(votes.items(), key=lambda kv: (kv[1], kv[0]))
+        for e in es:
+            if e.get("sk") is None or (e["sk"] <= 1 < best and nb >= 2):
+                e["sk"] = best
+                e["sks"] = 1                 # the skill comes from other nodes of the same name
     return out
 
 
@@ -382,6 +424,60 @@ def treasures(db, place, gnodes, loot=None):
     return out
 
 
+# ------------------------------------------------------------------ R-4 heights where players interact
+HZ_XY, HZ_Z, HZ_KEEP = 3.0, 2.0, 4
+
+
+def heights(hz):
+    """players' spots -> ihz[key] = [[i, x, y, z, n], ...]: spots within HZ_XY yd and HZ_Z yd of height merged
+    (weighted by visits), n = how many players saw it there; the HZ_KEEP spots most players saw, most first"""
+    out = {}
+    for key, rows in hz.items():
+        groups = []                              # [i, sx, sy, sz, w, players]
+        for i, x, y, z, n, who in rows:
+            n = max(1, int(n))
+            for g in groups:
+                gx, gy, gz = g[1] / g[4], g[2] / g[4], g[3] / g[4]
+                if g[0] == i and abs(gz - z) <= HZ_Z and (gx - x) ** 2 + (gy - y) ** 2 <= HZ_XY ** 2:
+                    g[1] += x * n; g[2] += y * n; g[3] += z * n; g[4] += n; g[5].add(who)
+                    break
+            else:
+                groups.append([i, x * n, y * n, z * n, n, {who}])
+        groups.sort(key=lambda g: (-len(g[5]), -g[4]))
+        out[key] = [[g[0], round(g[1] / g[4], 1), round(g[2] / g[4], 1), round(g[3] / g[4], 1), len(g[5])]
+                    for g in groups[:HZ_KEEP]]
+    return out
+
+
+def height_check(db, far=40.0, floor=6.0):
+    """players' spots (ihz) against the database: far from every known spawn of the key on that continent, or a
+    known spawn height (spwz) more than a floor off. -> report dict (counts + examples)"""
+    far_l, z_l, checked = [], [], 0
+    for key, spots in (db.get("ihz") or {}).items():
+        rows = _get(db.get("spw") or {}, key) or []
+        rowz = _get(db.get("spwz") or {}, key) or []       # [[map, x, y, z, x, y, z, ...]] (30 spawns or fewer)
+        for i, x, y, z, n in spots:
+            pts = []
+            for r in rowz:
+                if isinstance(r, list) and len(r) >= 4 and r[0] == i:
+                    pts += [(r[j], r[j + 1], r[j + 2]) for j in range(1, len(r) - 2, 3)]
+            if not pts:
+                for r in rows:
+                    if isinstance(r, list) and len(r) >= 3 and r[0] == i:
+                        pts += [(r[j], r[j + 1], None) for j in range(1, len(r) - 1, 2)]
+            if not pts:
+                continue
+            checked += 1
+            d, pz = min(((((x - a) ** 2 + (y - b) ** 2) ** 0.5, c) for a, b, c in pts), key=lambda t: t[0])
+            name = _name(_get(db.get("npc" if key[0] == "c" else "obj") or {}, int(key[1:])))
+            if d > far:
+                far_l.append([key, name, i, x, y, round(d), n])
+            elif isinstance(pz, (int, float)) and abs(pz - z) > floor:
+                z_l.append([key, name, i, x, y, z, pz, n])
+    far_l.sort(key=lambda r: -r[5])
+    return {"checked": checked, "far": len(far_l), "height": len(z_l), "far_ex": far_l[:25], "height_ex": z_l[:25]}
+
+
 def build_all(db, place):
     """every table above into db; -> the coverage report"""
     db["seen"] = {k: v for k, v in (db.get("seen") or {}).items() if v}       # (a corpse with nothing in it: no rows)
@@ -392,6 +488,7 @@ def build_all(db, place):
     db["gnode"] = gather_nodes(db, place, loot)
     db["rarenpc"] = rares(db, place, loot)
     db["treasure"] = treasures(db, place, db["gnode"], loot)
+    report["heights"] = height_check(db)
     print("features: quest flags %d, gaps %d, recipes %d (%d items made), gathering nodes %d, rares %d, treasures %d"
           % (len(db["qflag"]), len(db["gaps"]), len(db["recipe"]), len(db["rmade"]), len(db["gnode"]),
              len(db["rarenpc"]), len(db["treasure"])))

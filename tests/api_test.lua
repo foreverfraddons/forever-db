@@ -26,6 +26,7 @@ ForeverDB = {
   treasure = { [2846] = { lp = 0, z = { [1429] = 2 }, i = { 118 } } },
   spm = { c61 = { [1429] = { 450, 661 } } },
   secret = { o2846 = "Behind the waterfall" },
+  ihz = { c61 = { { 0, -9460.2, 62.8, 56.1, 3 } } },
 }
 assert(loadfile(path))()
 local A = ForeverDBAPI
@@ -55,6 +56,7 @@ check("in a zone: rares, treasures, nodes (and by kind)", A.RaresIn(1429)[1] == 
 local copy = A.GetGatherNode(1731); copy.zones[1429] = 0
 check("results are copies (changing one leaves the database alone)", ForeverDB.gnode[1731].z[1429] == 40)
 check("Secret: a hand-written secret shows on the object", A.GetObject(2846).secret == "Behind the waterfall" and A.Secret("o1") == nil)
+check("Heights: where players stood", A.Heights("c61")[1].z == 56.1 and A.Heights("c61")[1].n == 3 and A.Heights("c1") == nil)
 check("Spots", A.Spots("c61").map[1429][1] == 450 and A.Spots("c999") == nil)
 check("string ids work too", A.GetNPC("61").id == 61)
 

@@ -35,12 +35,14 @@ MAX_GOLD_AVG = 500000  # 50 gold per kill
 PRICE_GAP = 100       # vendor price this many times above / below the item's own price is unusual
 ILVL_GAP = 15          # item level this far above the creature's level is unusual for a drop
 SPOT_MAX = 400
+HZ_FAR = 60            # yd: a player standing this far from every known spawn of what they talked to is unusual
 TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de",
           "ftime", "zcross", "walls", "fpath", "zbord", "zcrossDel", "floors", "links", "resp",   # EverArrow's ("nav")
           "drun", "kxp",                                                                          # dungeon runs, XP per kill
           "gift",                                                                                 # gossip hand-overs (v7)
-          "lootw")                                                                                # weekly loot tallies (v8)
-NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp")   # what EverArrow's nav
+          "lootw",                                                                                # weekly loot tallies (v8)
+          "hz")                                                                                   # where players stood to interact (EverArrow r62)
+NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp", "hz")   # what EverArrow's nav
                                                                        # shares (avoid / pathk / trail are personal)
 OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel", "floors", "links")   # bend roads: only from the user's accounts
 RELAY_Q = ("resp", "nspawn", "zcross", "osummon")       # Questicus relays
@@ -250,6 +252,49 @@ class Comb:
 
     def t_links(self, tbl, s, st):
         return self.own("links", tbl, s, st)
+
+    def t_hz(self, tbl, s, st):
+        """where the player stood (and how high) to talk to / loot / use an NPC or object (EverArrow r62, R-4):
+        {"c123" / "o45": [{i, x, y, z, s, m, sub, ind, n, t}, ...]} - from anyone, checked: real keys, world yards in
+        range, heights a world can have, at most 16 spots a key. A spot far from every known spawn of an NPC / object
+        the database places on that continent is held until a second player reports it (a moved or new spawn)."""
+        out = {}
+        spw = self.db.get("spw") or {}
+        for k, lst in tbl.items():
+            k = str(k)
+            if not re.fullmatch(r"[co]\d+", k):
+                self.note("removed", s, "hz", k, "not an npc / object key", st)
+                continue
+            keep = []
+            for e in as_list(lst)[:16]:
+                e = as_dict(e)
+                i, x, y, z = e.get("i"), e.get("x"), e.get("y"), e.get("z")
+                n = e.get("n") if num(e.get("n")) else 1
+                if not (num(i) and 0 <= i < 100000 and num(x) and num(y) and num(z) and abs(x) < 40000 and abs(y) < 40000
+                        and -3000 < z < 3000 and 1 <= n <= 100000):
+                    self.note("removed", s, "hz", k, "impossible spot %r" % ({a: e.get(a) for a in "ixyz"},), st)
+                    continue
+                spots = [r for r in as_list(spw.get(k)) if isinstance(r, list) and len(r) >= 3 and r[0] == int(i)]
+                if spots:
+                    far = min(((x - r[j]) ** 2 + (y - r[j + 1]) ** 2) ** 0.5
+                              for r in spots for j in range(1, len(r) - 1, 2)) > HZ_FAR
+                    if far and not self.trusted(s):
+                        vk = self.unusual("hz", "%s@%d,%d,%d" % (k, i, round(x / 10), round(y / 10)), 1, s)
+                        if not self.ok_vote(vk, s):
+                            self.note("held", s, "hz", k, "stood %d yd from every known spawn (needs %d players)" % (HZ_FAR, CONFIRM), st)
+                            continue
+                row = {"i": int(i), "x": round(float(x), 1), "y": round(float(y), 1), "z": round(float(z), 1), "n": int(n)}
+                for a, ok in (("s", lambda v: v in ("floor", "lift")), ("m", lambda v: num(v) and 0 < v < 100000),
+                              ("ind", lambda v: v is True), ("t", num)):
+                    if ok(e.get(a)):
+                        row[a] = e[a]
+                if isinstance(e.get("sub"), str) and 0 < len(e["sub"]) <= 64:
+                    row["sub"] = e["sub"]
+                keep.append(row)
+            if keep:
+                out[k] = keep
+                self.note("ok", s, "hz", k, "", st)
+        return out or None
 
     def t_resp(self, tbl, s, st):
         """respawn times {"c123" / "o456": {s = sum of seconds, n = measurements, t}} - from anyone: 10-3600 s on
