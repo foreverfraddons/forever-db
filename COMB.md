@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-14 20:59 UTC against the published database (data 073ef682b99c5e2f). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-14 22:14 UTC against the published database (data 4f7fe91ed1114aa0). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 15496 |
-| held (waiting for 2 players) | 1765 |
-| removed (junk / fake) | 95 |
+| kept | 15650 |
+| held (waiting for 2 players) | 1904 |
+| removed (junk / fake) | 100 |
 | recordings checked | 43 |
 
 ## Senders
@@ -19,21 +19,21 @@ Checked 2026-12-14 20:59 UTC against the published database (data 073ef682b99c5e
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u4d75d9779c1b | 630 | 18 | 0 |  |
-| u4f815cc1a4b6 | 1204 | 46 | 1 |  |
+| u4f815cc1a4b6 | 1211 | 46 | 1 |  |
 | u526e7d695fad | 1428 | 42 | 22 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
-| u673856c8f840 | 1126 | 32 | 35 |  |
+| u673856c8f840 | 1130 | 32 | 35 |  |
 | u6dc422ef42ba | 491 | 10 | 0 |  |
 | u6f984c61879d | 1274 | 40 | 1 |  |
-| u8c967cb1ffe0 | 63 | 172 | 0 |  |
-| u93a104862cce | 223 | 0 | 35 |  |
+| u8c967cb1ffe0 | 111 | 301 | 0 |  |
+| u93a104862cce | 249 | 0 | 40 |  |
 | u9d49447a6009 | 1137 | 1133 | 1 |  |
-| ua33bbe570418 | 2296 | 44 | 0 |  |
+| ua33bbe570418 | 2365 | 54 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | udee98454002d | 1121 | 27 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
 
-## Removed (95)
+## Removed (100)
 
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -108,19 +108,24 @@ Checked 2026-12-14 20:59 UTC against the published database (data 073ef682b99c5e
 - `u93a104862cce` resp c1523 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1525 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1529 - impossible respawn {'lo': 9, 'n': 0, 's': 0}
+- `u93a104862cce` resp c1530 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1536 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1537 - impossible respawn {'lo': 57, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1538 - impossible respawn {'lo': 24, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1547 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1553 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1656 - impossible respawn {'lo': 31, 'n': 0, 's': 0}
+- `u93a104862cce` resp c1660 - impossible respawn {'lo': 18, 'n': 0, 's': 0}
+- `u93a104862cce` resp c1665 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1826 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1831 - impossible respawn {'lo': 39, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1890 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp c251169 - impossible respawn {'lo': 331, 'n': 0, 's': 0}
+- `u93a104862cce` resp c260428 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u93a104862cce` resp c267006 - impossible respawn {'lo': 197, 'n': 0, 's': 0}
 - `u93a104862cce` resp c271968 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
+- `u93a104862cce` resp c276020 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u93a104862cce` resp c6511 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
 - `u93a104862cce` resp c6512 - impossible respawn {'n': 0, 's': 0}
 - `u93a104862cce` resp c7047 - impossible respawn {'lo': 439, 'n': 0, 's': 0}
@@ -131,7 +136,7 @@ Checked 2026-12-14 20:59 UTC against the published database (data 073ef682b99c5e
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1765)
+## Held (1904)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -433,4 +438,4 @@ Checked 2026-12-14 20:59 UTC against the published database (data 073ef682b99c5e
 - `u6f984c61879d` item 6542 - name 'Willow Cape of Stamina', the database says 'Willow Cape'
 - `u6f984c61879d` item 6546 - name "Soldier's Leggings of Power", the database says "Soldier's Leggings"
 - `u6f984c61879d` item 6553 - name "Bard's Trousers of Strength", the database says "Bard's Trousers"
-- ... and 1465 more (comb.json has them all)
+- ... and 1604 more (comb.json has them all)
