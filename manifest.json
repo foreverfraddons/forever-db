@@ -40,7 +40,7 @@
   "gnode": 144,
   "gofish": 33,
   "gofocus": 2805,
-  "gold": 2588,
+  "gold": 2590,
   "golock": 830,
   "hol": 23,
   "idis": 11708,
@@ -74,7 +74,7 @@
   "nspell": 3861,
   "nsvc": 3387,
   "nyi": 504,
-  "obj": 12251,
+  "obj": 12267,
   "odrop": 3766,
   "oskill": 53,
   "osummon": 0,
@@ -115,8 +115,8 @@
   "rprice": 1514,
   "sbuild": 1,
   "secret": 0,
-  "seen": 3458,
-  "seenr": 135,
+  "seen": 3459,
+  "seenr": 155,
   "seff": 3931,
   "sfitem": 18,
   "sfobj": 137,
@@ -130,7 +130,7 @@
   "sobj": 435,
   "spell": 32532,
   "spf": 34,
-  "spm": 7147,
+  "spm": 7153,
   "spw": 15878,
   "spwz": 15112,
   "spz": 16545,
@@ -174,7 +174,7 @@
   "objects with a gap": 5,
   "quests with a gap": 111
  },
- "hash": "a1bb369c1965bce9",
+ "hash": "93b6a6f05f8e0140",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -224,7 +224,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "950506f",
+   "ref": "d04fa93",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -232,7 +232,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "legacy",
-   "ref": "96f6a63",
+   "ref": "35c28cd",
    "repo": "cjber/legacy-forever",
    "title": "LegacyForever"
   },
@@ -240,7 +240,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "d990cb4",
+   "ref": "bbce8b0",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
