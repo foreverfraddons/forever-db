@@ -22,7 +22,7 @@
   "dis": 1,
   "dloot": 37,
   "dng": 237,
-  "drop": 11255,
+  "drop": 11256,
   "drule": 54,
   "dstat": 17,
   "enc": 7,
@@ -40,7 +40,7 @@
   "gnode": 145,
   "gofish": 33,
   "gofocus": 2805,
-  "gold": 2633,
+  "gold": 2637,
   "golock": 830,
   "hol": 23,
   "idis": 11710,
@@ -115,7 +115,7 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 3472,
+  "seen": 3480,
   "seenr": 208,
   "seff": 3931,
   "sfitem": 18,
@@ -130,10 +130,10 @@
   "sobj": 436,
   "spell": 33172,
   "spf": 34,
-  "spm": 7262,
+  "spm": 7269,
   "spw": 15878,
   "spwz": 15112,
-  "spz": 16545,
+  "spz": 16549,
   "start": 832,
   "talent": 432,
   "taxi": 101,
@@ -163,10 +163,10 @@
   "zsub": 31
  },
  "dropTables": {
-  "built": 1797275901,
-  "kills": 170416,
-  "mobs": 3521,
-  "submissions": 167
+  "built": 1797278279,
+  "kills": 172818,
+  "mobs": 3528,
+  "submissions": 169
  },
  "fixes": 61,
  "gaps": {
@@ -174,7 +174,7 @@
   "objects with a gap": 5,
   "quests with a gap": 111
  },
- "hash": "4be05bbccdc3a78f",
+ "hash": "073ef682b99c5e2f",
  "recorded": {
   "newSpawns": 2,
   "questRewardsFromGame": 237
@@ -224,7 +224,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "c46d911",
+   "ref": "46bbd80",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -248,7 +248,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "35ad5a1",
+   "ref": "be6673d",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
