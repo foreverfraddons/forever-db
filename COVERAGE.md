@@ -10,12 +10,13 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-14 spots checked against the known spawns: 0 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 1 more than a floor (6 yd) off the known spawn height.
+23 spots checked against the known spawns: 0 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 2 more than a floor (6 yd) off the known spawn height.
 
 
 | Key | Name | Continent | x | y | height | known height | players |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | c15659 | Auctioneer Jaxon | 0 | -8813.3 | 661.9 | 61.2 | 97 | 1 |
+| c3310 | Doras | 1 | 1677.9 | -4316.4 | -4.3 | 62 | 1 |
 
 | Zone | Quests | g | e | s | t | x | n | Examples |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
