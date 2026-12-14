@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-14 19:31 UTC against the published database (data d20e4c83ef500cb1). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-14 20:59 UTC against the published database (data 073ef682b99c5e2f). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 15357 |
-| held (waiting for 2 players) | 1690 |
-| removed (junk / fake) | 93 |
+| kept | 15496 |
+| held (waiting for 2 players) | 1765 |
+| removed (junk / fake) | 95 |
 | recordings checked | 43 |
 
 ## Senders
@@ -19,21 +19,21 @@ Checked 2026-12-14 19:31 UTC against the published database (data d20e4c83ef500c
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u4d75d9779c1b | 630 | 18 | 0 |  |
-| u4f815cc1a4b6 | 1197 | 46 | 1 |  |
+| u4f815cc1a4b6 | 1204 | 46 | 1 |  |
 | u526e7d695fad | 1428 | 42 | 22 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
-| u673856c8f840 | 1071 | 33 | 33 |  |
-| u6dc422ef42ba | 490 | 10 | 0 |  |
+| u673856c8f840 | 1126 | 32 | 35 |  |
+| u6dc422ef42ba | 491 | 10 | 0 |  |
 | u6f984c61879d | 1274 | 40 | 1 |  |
-| u8c967cb1ffe0 | 31 | 96 | 0 |  |
-| u93a104862cce | 219 | 0 | 35 |  |
+| u8c967cb1ffe0 | 63 | 172 | 0 |  |
+| u93a104862cce | 223 | 0 | 35 |  |
 | u9d49447a6009 | 1137 | 1133 | 1 |  |
-| ua33bbe570418 | 2256 | 44 | 0 |  |
+| ua33bbe570418 | 2296 | 44 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | udee98454002d | 1121 | 27 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
 
-## Removed (93)
+## Removed (95)
 
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -60,7 +60,9 @@ Checked 2026-12-14 19:31 UTC against the published database (data d20e4c83ef500c
 - `u526e7d695fad` resp o32 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
 - `u673856c8f840` resp c1057 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
 - `u673856c8f840` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
+- `u673856c8f840` resp c11737 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u673856c8f840` resp c11738 - impossible respawn {'lo': 40, 'n': 0, 's': 0}
+- `u673856c8f840` resp c11739 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u673856c8f840` resp c1826 - impossible respawn {'lo': 66, 'n': 0, 's': 0}
 - `u673856c8f840` resp c1831 - impossible respawn {'lo': 32, 'n': 0, 's': 0}
 - `u673856c8f840` resp c2358 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
@@ -129,7 +131,7 @@ Checked 2026-12-14 19:31 UTC against the published database (data d20e4c83ef500c
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1690)
+## Held (1765)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -381,7 +383,6 @@ Checked 2026-12-14 19:31 UTC against the published database (data d20e4c83ef500c
 - `u673856c8f840` obj 75299 - name 'Renegade Cloak of the Gorilla', the database says 'Large Solid Chest'
 - `u673856c8f840` resp c11735 - 29 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c11740 - 53 s from 1 timing(s) (needs 3, or 2 players)
-- `u673856c8f840` resp c11741 - 64 s from 2 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c2555 - 21 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c2565 - 44 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c7100 - 20 s from 1 timing(s) (needs 3, or 2 players)
@@ -431,4 +432,5 @@ Checked 2026-12-14 19:31 UTC against the published database (data d20e4c83ef500c
 - `u6f984c61879d` item 6538 - name 'Willow Robe of Shadow Protection', the database says 'Willow Robe'
 - `u6f984c61879d` item 6542 - name 'Willow Cape of Stamina', the database says 'Willow Cape'
 - `u6f984c61879d` item 6546 - name "Soldier's Leggings of Power", the database says "Soldier's Leggings"
-- ... and 1390 more (comb.json has them all)
+- `u6f984c61879d` item 6553 - name "Bard's Trousers of Strength", the database says "Bard's Trousers"
+- ... and 1465 more (comb.json has them all)
