@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-14 09:43 UTC against the published database (data a1bb369c1965bce9). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-14 12:00 UTC against the published database (data 93b6a6f05f8e0140). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 13777 |
-| held (waiting for 2 players) | 1184 |
+| kept | 14115 |
+| held (waiting for 2 players) | 1286 |
 | removed (junk / fake) | 91 |
-| recordings checked | 42 |
+| recordings checked | 43 |
 
 ## Senders
 
@@ -18,18 +18,19 @@ Checked 2026-12-14 09:43 UTC against the published database (data a1bb369c1965bc
 | relay-omfe48s82oc9 | 149 | 5 | 0 |  |
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
-| u4d75d9779c1b | 380 | 11 | 0 |  |
+| u4d75d9779c1b | 630 | 18 | 0 |  |
 | u4f815cc1a4b6 | 1197 | 46 | 1 |  |
 | u526e7d695fad | 1428 | 42 | 22 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
 | u673856c8f840 | 1032 | 32 | 31 |  |
 | u6dc422ef42ba | 481 | 10 | 0 |  |
 | u6f984c61879d | 1175 | 40 | 1 |  |
+| u8c967cb1ffe0 | 30 | 95 | 0 |  |
 | u93a104862cce | 219 | 0 | 35 |  |
 | u9d49447a6009 | 717 | 744 | 1 |  |
 | ua33bbe570418 | 2256 | 44 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| udee98454002d | 991 | 26 | 0 |  |
+| udee98454002d | 1049 | 26 | 0 |  |
 | ue5e94c147cc3 | 1456 | 71 | 0 |  |
 
 ## Removed (91)
@@ -126,7 +127,7 @@ Checked 2026-12-14 09:43 UTC against the published database (data a1bb369c1965bc
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1184)
+## Held (1286)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -246,16 +247,23 @@ Checked 2026-12-14 09:43 UTC against the published database (data a1bb369c1965bc
 - `u291dfdc68f12` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
 - `u291dfdc68f12` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
 - `u291dfdc68f12` npc 13016 - name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'
+- `u4d75d9779c1b` item 10087 - name 'Gothic Plate Gauntlets of the Beast', the database says 'Gothic Plate Gauntlets'
+- `u4d75d9779c1b` item 12011 - name 'Forest Hoop of the Eagle', the database says 'Forest Hoop of the Tiger'
 - `u4d75d9779c1b` item 14174 - name "Buccaneer's Boots of Stamina", the database says "Buccaneer's Boots"
+- `u4d75d9779c1b` item 1613 - name 'Spiritchaser Staff of the Hierophant', the database says 'Spiritchaser Staff'
 - `u4d75d9779c1b` item 2078 - name 'Northern Shortsword of Magic', the database says 'Northern Shortsword'
 - `u4d75d9779c1b` item 3184 - name 'Hook Dagger of Magic', the database says 'Hook Dagger'
 - `u4d75d9779c1b` item 3195 - name 'Barbaric Battle Axe of Arcane Protection', the database says 'Barbaric Battle Axe'
 - `u4d75d9779c1b` item 4575 - name 'Medicine Staff of the Monkey', the database says 'Medicine Staff'
 - `u4d75d9779c1b` item 6583 - name 'Scouting Bracers of Magic', the database says 'Scouting Bracers'
+- `u4d75d9779c1b` item 7440 - name 'Sentinel Trousers of Healing', the database says 'Sentinel Trousers of Strength'
 - `u4d75d9779c1b` item 7554 - name 'Willow Branch of Intellect', the database says 'Willow Branch'
+- `u4d75d9779c1b` item 863 - name 'Gloom Reaper of Magic', the database says 'Gloom Reaper'
 - `u4d75d9779c1b` item 9777 - name 'Bandit Bracers of the Monkey', the database says 'Bandit Bracers'
 - `u4d75d9779c1b` item 9806 - name 'Superior Gloves of the Gorilla', the database says 'Superior Gloves'
+- `u4d75d9779c1b` item 9845 - name "Conjurer's Shoes of Healing", the database says "Conjurer's Shoes"
 - `u4d75d9779c1b` item 9916 - name "Tracker's Belt of the Gorilla", the database says "Tracker's Belt"
+- `u4d75d9779c1b` item 9925 - name "Tracker's Wristguards of the Beast", the database says "Tracker's Wristguards"
 - `u4d75d9779c1b` obj 2040 - name 'Feathery Wing', the database says 'Mithril Deposit'
 - `u4f815cc1a4b6` item 10065 - name 'Duskwoven Robe of the Channeler', the database says 'Duskwoven Robe'
 - `u4f815cc1a4b6` item 10097 - name "Councillor's Circlet of Shadow Protection", the database says "Councillor's Circlet"
@@ -421,11 +429,4 @@ Checked 2026-12-14 09:43 UTC against the published database (data a1bb369c1965bc
 - `u6f984c61879d` item 9756 - name 'Nomad Trousers of the Bear', the database says 'Nomad Trousers'
 - `u6f984c61879d` item 9785 - name "Raider's Bracers of the Wolf", the database says "Raider's Bracers"
 - `u6f984c61879d` item 9786 - name "Raider's Cloak of Spirit", the database says "Raider's Cloak"
-- `u6f984c61879d` item 9952 - name "Chieftain's Gloves of the Bandit", the database says "Chieftain's Gloves"
-- `u6f984c61879d` item 9974 - name "Overlord's Shield of the Falcon", the database says "Overlord's Shield"
-- `u6f984c61879d` npc 11016 - name "Arko'narin", the database says "Captured Arko'narin"
-- `u6f984c61879d` npc 12239 - name 'Spirit of Gelk', the database says 'Gelk'
-- `u6f984c61879d` npc 12240 - name 'Spirit of Kolk', the database says 'Kolk'
-- `u6f984c61879d` npc 416 - name 'Kupnam', the database says 'Pagmat'
-- `u9d49447a6009` item 10091 - name 'Gotische Plattengamaschen der Bestie', the database says 'Gothic Plate Leggings'
-- ... and 884 more (comb.json has them all)
+- ... and 986 more (comb.json has them all)
