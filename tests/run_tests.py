@@ -1050,6 +1050,9 @@ def feature_checks(tmp, check):
     g6 = F.gather_nodes(d6, place)
     check("R-5: test objects, skill-0 quest objects and nodes with no spawn are out",
           7 not in g6 and 8 not in g6 and 9 not in g6)
+    d7 = {"obj": {180166: ["Mountain Silversage"]}, "golock": {180166: 30}, "glock": {30: ["h", 280]}, "spw": {"o180166": [[309, 5, 5]]}}
+    check("R-5 review: a node whose spawns are all in an instance (Zul'Gurub, no zone map) stays",
+          F.gather_nodes(d7, place).get(180166, {}).get("sk") == 280)
     check("R-5: a missing skill or a stray 1 comes from the same-name nodes (marked sks)",
           g6[3]["sk"] == 300 and g6[3].get("sks") == 1 and g6[1]["sk"] == 300 and "sks" not in g6[1] and g6[6]["sk"] == 65 and g6[6].get("sks") == 1)
     # R-4 heights: merged across players, most players first; checked against the known spawns

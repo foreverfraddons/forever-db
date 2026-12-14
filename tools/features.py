@@ -22,7 +22,7 @@ PROFESSIONS = {164, 165, 171, 185, 186, 197, 202, 333, 129, 356, 182, 393, 755}
 HORDE, ALLIANCE = 2 | 16 | 32 | 128 | (1 << 33), 1 | 4 | 8 | 64 | (1 << 32)
 JUNK_TITLE = re.compile(r"<\s*(unused|nyi|test|txt)\s*>", re.I)     # (not "Test of Faith": only the <...> tags)
 ZONE_SAMPLE = 400
-TEST_OBJ = re.compile(r"point check|should not be here|\[(unused|ph|dnt)\]|^\s*test\b", re.I)   # developer objects            # spawn points looked at per object / npc for its zones
+TEST_OBJ = re.compile(r"point check|should not be here|\[(unused|ph|dnt)\]|^\s*test\b", re.I)   # developer objects
 TOP_ITEMS = 8
 
 
@@ -335,7 +335,8 @@ def gather_nodes(db, place, loot=None):
                 qobj.add(oid)
     for obj in list(out):
         e, name = out[obj], _name(_get(objs, obj)) or ""
-        if (TEST_OBJ.search(name) or e.get("sk") == 0 or "z" not in e
+        # (no spawn at all: not in spw nor spm - a node inside an instance has spawns but no zone map, so not "z")
+        if (TEST_OBJ.search(name) or e.get("sk") == 0 or not _has_spot(db, "o%s" % obj)
                 or (e.get("sk") is None and e["k"] != "f" and obj in qobj)):
             del out[obj]
     by_name = {}
@@ -457,18 +458,21 @@ def height_check(db, far=40.0, floor=6.0):
         rows = _get(db.get("spw") or {}, key) or []
         rowz = _get(db.get("spwz") or {}, key) or []       # [[map, x, y, z, x, y, z, ...]] (30 spawns or fewer)
         for i, x, y, z, n in spots:
+            # every spawn (spw) for the distance; the heights where spwz has them (it can hold fewer spawns)
             pts = []
             for r in rowz:
                 if isinstance(r, list) and len(r) >= 4 and r[0] == i:
                     pts += [(r[j], r[j + 1], r[j + 2]) for j in range(1, len(r) - 2, 3)]
-            if not pts:
-                for r in rows:
-                    if isinstance(r, list) and len(r) >= 3 and r[0] == i:
-                        pts += [(r[j], r[j + 1], None) for j in range(1, len(r) - 1, 2)]
+            for r in rows:
+                if isinstance(r, list) and len(r) >= 3 and r[0] == i:
+                    pts += [(r[j], r[j + 1], None) for j in range(1, len(r) - 1, 2)]
             if not pts:
                 continue
             checked += 1
-            d, pz = min(((((x - a) ** 2 + (y - b) ** 2) ** 0.5, c) for a, b, c in pts), key=lambda t: t[0])
+            d = min(((x - a) ** 2 + (y - b) ** 2) ** 0.5 for a, b, c in pts)
+            near = [(((x - a) ** 2 + (y - b) ** 2) ** 0.5, c) for a, b, c in pts if c is not None]
+            near = [t for t in near if t[0] <= 15]
+            pz = min(near, key=lambda t: t[0])[1] if near else None
             name = _name(_get(db.get("npc" if key[0] == "c" else "obj") or {}, int(key[1:])))
             if d > far:
                 far_l.append([key, name, i, x, y, round(d), n])
