@@ -12364,7 +12364,7 @@ t[131]={ad="Waterbreathing.",cast=0,cost=50,d="Allows the target to breathe unde
 t[132]={ad="Detect lesser invisibility.",cast=0,cost=50,d="Allows the friendly target to detect lesser invisibility for 10 min.",dur=600000,gcd=1500,lvl=26,n="Detect Invisibility",r="Rank 1",rng={0,30},school=32}
 t[133]={ad="1 Fire damage every $t2 seconds.",base=1,cast=1500,cost=30,d="Hurls a fiery ball that causes 18 Fire damage and an additional $o2 Fire damage over 4 sec.",dur=4000,gcd=1500,lvl=1,max=5,n="Fireball",r="Rank 1",rng={0,35},school=4}
 t[134]={ad="Inflicting 5 Fire damage to nearby enemies every $t1 sec.",cast=1000,ccd=15000,d="Surrounds an ally with a shield of flame that inflicts 5 Fire damage to nearby enemies every $t1 sec.  Lasts 1 min.",dur=60000,lvl=9,max=22,n="Fire Shield",rng={0,30},school=4}
-t[136]={ad="Heals 20 every second.",base=12,cast=0,cost=50,d="Heals your pet 20 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=12,n="Mend Pet",r="Rank 1",rng={0,20},school=8}
+t[136]={ad="Heals 25 every second.",base=12,cast=0,cost=50,d="Heals your pet 25 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=12,n="Mend Pet",r="Rank 1",rng={0,20},school=8}
 t[139]={ad="Healing 9 damage every $t1 seconds.",base=8,cast=0,cost=30,d="Heals the target of $o1 damage over 15 sec.",dur=15000,gcd=1500,lvl=8,max=13,n="Renew",r="Rank 1",rng={0,40},school=2}
 t[142]={cast=2000,cost=10,n="New Magic Missile (Test)",rng={0,40},school=2}
 t[143]={ad="1 Fire damage every $t2 seconds.",base=6,cast=2000,cost=45,d="Hurls a fiery ball that causes 32 Fire damage and an additional $o2 Fire damage over 6 sec.",dur=6000,gcd=1500,lvl=6,max=10,n="Fireball",r="Rank 2",rng={0,35},school=4}
@@ -12602,7 +12602,7 @@ t[750]={cast=0,n="Plate Mail",rng={0,0},school=1}
 t[751]={cast=0,ccd=10000,lvl=1,n="Staff Strike (Disabled)",rng={0,5},school=1}
 t[752]={cast=0,ccd=10000,lvl=25,n="Staff Strike IV (Disabled)",rng={0,5},school=1}
 t[753]={cast=0,ccd=30000,lvl=13,n="Firestaff II",rng={0,5},school=4}
-t[755]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=12,cast=0,cost=11,d="Gives 12 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=12,n="Health Funnel",ptype=-2,r="Rank 1",rng={0,20},school=32}
+t[755]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=12,cast=0,cost=11,d="Gives 15 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=12,n="Health Funnel",ptype=-2,r="Rank 1",rng={0,20},school=32}
 t[758]={cast=3000,d="Imbues your weapon with Fire, increasing your spell critical strike chance by 1% and the damage done by your Fire spells by up to 10.",lvl=28,n="Firestone",r="Rank 1",rng={0,0},school=4}
 t[759]={base=28,cast=3000,cost=530,d="Conjures a mana agate that can be used to instantly restore 400 mana.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=28,n="Conjure Mana Agate",rng={0,0},school=64}
 t[766]={cast=3000,d="Teaches Water Elemental (Rank 1).",n="Water Elemental",r="Rank 1",rng={0,0},school=1}
@@ -12873,9 +12873,9 @@ t[1450]={cast=1000,cost=33,dur=1800000,lvl=21,n="Arcane Spirit II",rng={0,30},sc
 t[1451]={cast=1000,cost=37,dur=1800000,lvl=29,n="Arcane Spirit III",rng={0,30},school=4}
 t[1452]={cast=1000,cost=41,dur=1800000,lvl=35,n="Arcane Spirit IV",rng={0,30},school=4}
 t[1453]={cast=1000,cost=49,dur=1800000,lvl=40,n="Arcane Spirit V",rng={0,30},school=4}
-t[1454]={base=6,cast=0,d="Converts ${(20+$SPI*1)*(1+0/100)} Health into ${(20+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=6,max=16,n="Life Tap",ptype=-2,r="Rank 1",rng={0,0},school=32}
-t[1455]={base=16,cast=0,d="Converts ${(65+$SPI*1)*(1+0/100)} Health into ${(65+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=16,max=26,n="Life Tap",ptype=-2,r="Rank 2",rng={0,0},school=32}
-t[1456]={base=26,cast=0,d="Converts ${(130+$SPI*1)*(1+0/100)} Health into ${(130+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=26,max=36,n="Life Tap",ptype=-2,r="Rank 3",rng={0,0},school=32}
+t[1454]={base=6,cast=0,d="Converts ${20+$SPI*1} Health into ${(20+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=6,max=16,n="Life Tap",ptype=-2,r="Rank 1",rng={0,0},school=32}
+t[1455]={base=16,cast=0,d="Converts ${65+$SPI*1} Health into ${(65+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=16,max=26,n="Life Tap",ptype=-2,r="Rank 2",rng={0,0},school=32}
+t[1456]={base=26,cast=0,d="Converts ${130+$SPI*1} Health into ${(130+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=26,max=36,n="Life Tap",ptype=-2,r="Rank 3",rng={0,0},school=32}
 t[1459]={ad="Increases Intellect by 2.",base=1,cast=0,cost=60,d="Increases the target's Intellect by 2 for 1 hour.",dur=3600000,gcd=1500,lvl=1,max=10,n="Arcane Intellect",r="Rank 1",rng={0,30},school=64}
 t[1460]={ad="Increases Intellect by 7.",base=14,cast=0,cost=185,d="Increases the target's Intellect by 7 for 1 hour.",dur=3600000,gcd=1500,lvl=14,max=24,n="Arcane Intellect",r="Rank 2",rng={0,30},school=64}
 t[1461]={ad="Increases Intellect by 15.",base=28,cast=0,cost=520,d="Increases the target's Intellect by 15 for 1 hour.",dur=3600000,gcd=1500,lvl=28,max=38,n="Arcane Intellect",r="Rank 3",rng={0,30},school=64}
@@ -13487,7 +13487,7 @@ t[3107]={cast=0,d="Summons 3 of Eliza's Guards to aid her in battle for 2 min.",
 t[3108]={cast=3000,cost=250,d="Drains 70 health from an enemy, healing the caster for up to half that amount.",lvl=35,n="Touch of Death",rng={0,30},school=32}
 t[3109]={ad="Frozen in fear.",cast=1000,ccd=10000,cost=75,d="Utterly terrifies all enemies in a selected area, rendering them unable to move or attack for 10 sec.",dur=10000,lvl=35,n="Presence of Death",rng={0,30},school=32}
 t[3110]={base=1,cast=2000,cost=10,d="Deals $?s18769[${6*(10/100+1)} to ${$M1*(10/100+1)}][6] Fire damage to a target.",gcd=1000,lvl=1,max=5,n="Firebolt",r="Rank 1",rng={0,30},school=4}
-t[3111]={ad="Heals 38 every second.",base=20,cast=0,cost=90,d="Heals your pet 38 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=20,n="Mend Pet",r="Rank 2",rng={0,20},school=8}
+t[3111]={ad="Heals 47.5 every second.",base=20,cast=0,cost=90,d="Heals your pet 47.5 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=20,n="Mend Pet",r="Rank 2",rng={0,20},school=8}
 t[3112]={cast=3000,d="Increase the damage of a blunt weapon by 2 for 30 minutes.",lvl=5,n="Enhance Blunt Weapon",rng={0,0},school=1}
 t[3113]={cast=3000,d="Increase the damage of a blunt weapon by 3 for 30 minutes.",lvl=5,n="Enhance Blunt Weapon II",rng={0,0},school=1}
 t[3114]={cast=3000,d="Increase the damage of a blunt weapon by 4 for 30 minutes.",lvl=5,n="Enhance Blunt Weapon III",rng={0,0},school=1}
@@ -13788,8 +13788,8 @@ t[3657]={cast=5000,cost=50,dur=-1,lvl=32,n="Summon Spell Guard",rng={0,0},school
 t[3658]={cast=5000,cost=50,dur=120000,lvl=32,n="Summon Theurgist",rng={0,0},school=1}
 t[3659]={cast=3000,d="Ansirem's spell of scrying",lvl=1,n="Mage Sight",rng={0,0},school=1}
 t[3660]={cast=0,d="Creates a Soul Gem",lvl=45,n="Create Soul Gem",rng={0,0},school=1}
-t[3661]={ad="Heals 68 every second.",base=28,cast=0,cost=155,d="Heals your pet 68 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=28,n="Mend Pet",r="Rank 3",rng={0,20},school=8}
-t[3662]={ad="Heals 103 every second.",base=36,cast=0,cost=225,d="Heals your pet 103 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=36,n="Mend Pet",r="Rank 4",rng={0,20},school=8}
+t[3661]={ad="Heals 85 every second.",base=28,cast=0,cost=155,d="Heals your pet 85 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=28,n="Mend Pet",r="Rank 3",rng={0,20},school=8}
+t[3662]={ad="Heals 128.8 every second.",base=36,cast=0,cost=225,d="Heals your pet 128.8 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=36,n="Mend Pet",r="Rank 4",rng={0,20},school=8}
 t[3666]={cast=0,lvl=56,n="Claw",r="Rank 8",rng={0,100},school=1}
 t[3667]={cast=0,lvl=24,n="Claw",r="Rank 4",rng={0,100},school=1}
 t[3669]={cast=0,ccd=30000,n="Trueshot",r="Rank 5",rng={0,100},school=1}
@@ -13803,9 +13803,9 @@ t[3680]={ad="Lesser Invisibility",cast=0,ccd=600000,d="Gives the imbiber lesser 
 t[3693]={cast=3000,d="Teaches Burning Spirit (Rank 4).",n="Burning Spirit",r="Rank 4",rng={0,0},school=1}
 t[3694]={cast=3000,d="Teaches Seal of Reckoning (Rank 1).",n="Seal of Reckoning",r="Rank 1",rng={0,0},school=1}
 t[3695]={cast=3000,d="Teaches Seal of Reckoning (Rank 2).",n="Seal of Reckoning",r="Rank 2",rng={0,0},school=1}
-t[3698]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=20,cast=0,cost=15,d="Gives 24 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=20,n="Health Funnel",ptype=-2,r="Rank 2",rng={0,20},school=32}
-t[3699]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=28,cast=0,cost=24,d="Gives 43 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=28,n="Health Funnel",ptype=-2,r="Rank 3",rng={0,20},school=32}
-t[3700]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=36,cast=0,cost=39,d="Gives 64 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=36,n="Health Funnel",ptype=-2,r="Rank 4",rng={0,20},school=32}
+t[3698]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=20,cast=0,cost=15,d="Gives 30 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=20,n="Health Funnel",ptype=-2,r="Rank 2",rng={0,20},school=32}
+t[3699]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=28,cast=0,cost=24,d="Gives 54 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=28,n="Health Funnel",ptype=-2,r="Rank 3",rng={0,20},school=32}
+t[3700]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=36,cast=0,cost=39,d="Gives 80 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=36,n="Health Funnel",ptype=-2,r="Rank 4",rng={0,20},school=32}
 t[3710]={cast=0,n="Mana Funnel",r="Rank 1",rng={0,100},school=1}
 t[3713]={cast=3000,d="Teaches Seal of Wisdom (Rank 2).",n="Seal of Wisdom",r="Rank 2",rng={0,0},school=1}
 t[3714]={cast=0,n="Dark Ritual",rng={0,100},school=1}
@@ -14928,7 +14928,7 @@ t[5686]={cast=0,d="Increases your defense by 7.",dur=-1,lvl=1,n="Lightning Refle
 t[5687]={cast=0,d="Increases your defense by 8.",dur=-1,lvl=1,n="Lightning Reflexes",r="Rank 8",rng={0,0},school=1}
 t[5696]={cast=0,d="Charge an enemy, generate $/10;s2 rage and stun them for 1 sec.",lvl=1,n="Charge (TEST)",ptype=1,r="Rank 1",rng={8,25},school=1}
 t[5697]={ad="Underwater Breathing.",cast=0,cost=50,d="Allows the target to breathe underwater for 10 min.",dur=600000,gcd=1500,lvl=16,n="Unending Breath",rng={0,30},school=32}
-t[5699]={base=34,cast=3000,cost=475,d="Creates a Healthstone that can be used to instantly restore 600 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=34,n="Create Healthstone",r="Rank 3",reag={[6265]=1},rng={0,0},school=32}
+t[5699]={base=34,cast=3000,cost=475,d="Creates a Healthstone that can be used to instantly restore 750 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=34,n="Create Healthstone",r="Rank 3",reag={[6265]=1},rng={0,0},school=32}
 t[5703]={ad="Stunned.",cast=0,ccd=30000,d="Stuns an enemy for 4 sec.",dur=4000,lvl=5,n="Stunning Strike",r="Rank 1",rng={0,5},school=1}
 t[5705]={cast=0,n="Shadow Word: Befuddle",r="Rank 1",rng={0,100},school=1}
 t[5707]={cast=0,d="Restores 10 health every $t1 sec.",lvl=60,n="Lifestone Regeneration",rng={0,0},school=1}
@@ -14936,8 +14936,8 @@ t[5708]={ad="Stunned.",cast=0,d="Inflicts normal damage plus 18 to enemies in a 
 t[5715]={cast=0,d="Increases your chance to get a critical with Staves by 2%.",dur=-1,n="Staff Power",r="Rank 1",rng={0,0},school=1}
 t[5716]={cast=0,d="Increases your chance to get a critical with Staves by 4%.",dur=-1,n="Staff Power",r="Rank 2",rng={0,0},school=1}
 t[5717]={cast=0,d="Increases your chance to get a critical with Staves by 5%.",dur=-1,n="Staff Power",r="Rank 3",rng={0,0},school=1}
-t[5720]={base=34,cast=0,d="Instantly restores 600 life.",lvl=34,n="Healthstone",rng={0,0},school=1}
-t[5723]={base=46,cast=0,d="Instantly restores 960 life.",lvl=46,n="Greater Healthstone",rng={0,0},school=1}
+t[5720]={base=34,cast=0,d="Instantly restores 750 life.",lvl=34,n="Healthstone",rng={0,0},school=1}
+t[5723]={base=46,cast=0,d="Instantly restores 1200 life.",lvl=46,n="Greater Healthstone",rng={0,0},school=1}
 t[5726]={cast=0,d="Stuns the target for 5 sec.",dur=5000,n="Stunning Blow",r="Rank 1",rng={0,0},school=1}
 t[5727]={cast=0,d="Stuns the target for 8 sec seconds.",dur=8000,n="Stunning Blow",r="Rank 2",rng={0,0},school=1}
 t[5728]={cast=0,lvl=8,n="Stoneclaw Totem Passive",r="Rank 1",rng={0,0},school=8}
@@ -15142,8 +15142,8 @@ t[6195]={cast=0,dur=120000,n="Serpentbloom Snake",rng={0,0},school=1}
 t[6196]={ad="Cannot move while using Farsight.",cast=2000,cost=80,d="Changes the caster's viewpoint to the targeted location.  Lasts 1 min.  Only useable outdoors.",dur=60000,gcd=1500,lvl=26,n="Far Sight",rng={0,50000},school=8}
 t[6197]={cast=0,cost=25,d="Zooms in the hunter's vision.  Only usable outdoors.  Lasts 1 min.",dur=60000,gcd=1500,lvl=14,n="Eagle Eye",rng={0,50000},school=64}
 t[6199]={cast=4000,d="Will invoke bittersweet memories of Anaia's past beau hunk.",lvl=45,n="Nostalgia",rng={0,5},school=32}
-t[6201]={base=10,cast=3000,cost=95,d="Creates a Minor Healthstone that can be used to instantly restore 120 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=10,n="Create Healthstone",r="Rank 1",reag={[6265]=1},rng={0,0},school=32}
-t[6202]={base=22,cast=3000,cost=240,d="Creates a Lesser Healthstone that can be used to instantly restore 300 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=22,n="Create Healthstone",r="Rank 2",reag={[6265]=1},rng={0,0},school=32}
+t[6201]={base=10,cast=3000,cost=95,d="Creates a Minor Healthstone that can be used to instantly restore 150 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=10,n="Create Healthstone",r="Rank 1",reag={[6265]=1},rng={0,0},school=32}
+t[6202]={base=22,cast=3000,cost=240,d="Creates a Lesser Healthstone that can be used to instantly restore 375 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=22,n="Create Healthstone",r="Rank 2",reag={[6265]=1},rng={0,0},school=32}
 t[6205]={ad="Physical damage done reduced by $w1.",base=22,cast=0,cost=70,d="Physical damage caused by the target is reduced by 12 for 2 min. Only one Curse per Warlock can be active on any one target.",dur=120000,gcd=1500,lvl=22,n="Curse of Weakness",r="Rank 3",rng={0,30},school=32}
 t[6210]={cast=0,n="Blood Boil",r="Rank 1",rng={0,100},school=1}
 t[6211]={cast=0,n="Blood Boil",r="Rank 2",rng={0,100},school=1}
@@ -15177,8 +15177,8 @@ t[6253]={ad="Stunned.",cast=0,d="Backhands an enemy, stunning it for 2 sec.",dur
 t[6254]={cast=1800,d="Strikes an enemy with a lightning bolt that arcs to another nearby enemy. The spell affects up to $x1 targets, causing 30 Nature damage to each.",lvl=21,n="Chained Bolt",rng={0,30},school=8}
 t[6255]={cast=2000,d="Inflicts 15 Nature damage to an enemy.",lvl=5,n="Lizard Bolt",rng={0,30},school=8}
 t[6257]={ad="15 Fire damage inflicted every $t2 sec.",cast=3000,dur=30000,lvl=22,n="Torch Toss",rng={0,30},school=4}
-t[6262]={base=10,cast=0,d="Instantly restores 120 life.",lvl=10,n="Minor Healthstone",rng={0,0},school=1}
-t[6263]={base=22,cast=0,d="Instantly restores 300 life.",lvl=22,n="Lesser Healthstone",rng={0,0},school=1}
+t[6262]={base=10,cast=0,d="Instantly restores 150 life.",lvl=10,n="Minor Healthstone",rng={0,0},school=1}
+t[6263]={base=22,cast=0,d="Instantly restores 375 life.",lvl=22,n="Lesser Healthstone",rng={0,0},school=1}
 t[6264]={ad="Chance to parry increased by 75%.",cast=0,ccd=45000,d="Increases the caster's chance to parry by 75% for 8 sec.",dur=8000,lvl=26,n="Nimble Reflexes",rng={0,0},school=1}
 t[6266]={ad="Stunned.",cast=0,ccd=30000,d="Inflicts normal damage plus 10 to nearby enemies, stunning them for 3 sec.",dur=3000,lvl=14,max=20,n="Kodo Stomp",rng={0,0},school=1}
 t[6268]={ad="Movement speed increased by 60%.\nInflicts an additional 10 damage on first attack.",cast=0,cd=5000,d="Increases the caster's movement speed by 60% for 3 sec. and causes it to inflict an additional 10 damage on its first attack.",dur=3000,lvl=1,max=60,n="Rushing Charge",ptype=1,r="Rank 1",rng={0,0},school=1}
@@ -16250,7 +16250,7 @@ t[8065]={cast=0,d="Heal your target for 450.",lvl=22,max=27,n="Invigorate",r="Ra
 t[8066]={ad="Reduced Strength, Stamina and size.",cast=0,dur=120000,lvl=20,n="Shrink",rng={0,30},school=1}
 t[8067]={ad="Induced with party fever.",cast=0,dur=120000,lvl=1,n="Party Time!",rng={0,30},school=1}
 t[8068]={ad="Increased Spirit.",cast=0,d="Increases Spirit by 5 for 30 min.",dur=1800000,lvl=21,n="Healthy Spirit",rng={0,30},school=8}
-t[8070]={ad="Healing 45 damage every $t1 sec.",cast=0,d="Heals the target for $o1 damage over 12 sec.",dur=12000,lvl=20,n="Rejuvenation",r="Rank 1",rng={0,5},school=8}
+t[8070]={ad="Healing 56 damage every $t1 sec.",cast=0,d="Heals the target for $o1 damage over 12 sec.",dur=12000,lvl=20,n="Rejuvenation",r="Rank 1",rng={0,5},school=8}
 t[8071]={base=4,cast=0,cost=30,d="Summons a Stoneskin Totem with 5 health at the feet of the caster.  The totem protects party members within $8072a1 yards, reducing Physical damage taken by 4.  Lasts 5 min.",dur=300000,gcd=1000,lvl=4,n="Stoneskin Totem",r="Rank 1",rng={0,0},school=8}
 t[8072]={ad="Reduces Physical damage taken by $w1.",base=4,cast=0,lvl=4,n="Stoneskin",r="Rank 1",rng={0,0},school=8}
 t[8073]={cast=0,n="Stoneskin Totem",r="Rank 1",rng={0,100},school=1}

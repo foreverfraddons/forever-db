@@ -7,10 +7,10 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | Source | npc | obj | item | quest |
 |---|---|---|---|---|
 | clientloc | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
-| spells | 189 (3 only here) | 0 (0 only here) | 19403 (0 only here) | 0 (0 only here) |
+| spells | 189 (3 only here) | 0 (0 only here) | 19466 (55 only here) | 0 (0 only here) |
 | client | 0 (0 only here) | 0 (0 only here) | 32011 (5028 only here) | 0 (0 only here) |
-| questie | 15587 (5083 only here) | 7564 (757 only here) | 24235 (246 only here) | 6117 (167 only here) |
-| att | 1769 (16 only here) | 256 (2 only here) | 15028 (11 only here) | 5213 (118 only here) |
+| questie | 15587 (5082 only here) | 7564 (757 only here) | 24235 (246 only here) | 6117 (167 only here) |
+| att | 1770 (16 only here) | 256 (2 only here) | 15028 (3 only here) | 5213 (118 only here) |
 | vmangos | 10381 (0 only here) | 9368 (503 only here) | 17707 (0 only here) | 4433 (0 only here) |
 | cmangos | 10384 (0 only here) | 10743 (650 only here) | 17718 (0 only here) | 4245 (0 only here) |
 | pfquest | 10385 (4 only here) | 8985 (19 only here) | 17712 (0 only here) | 4433 (0 only here) |
@@ -19,9 +19,9 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | terrain | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | inflight | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 
-Merged: npc 15866, obj 12132, item 32288, quest 6416, qg 5724, qe 6092, vend 3943, rew 3220, drop 11322, odrop 3766, idrop 2750, qx 6117, nfac 7666, dng 237, ind 260, spwz 15112, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3409, mtree 2895, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 44, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 488, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3861, toy 22, spell 32532, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17607, golock 830, gofish 33, smake 3371, lockpick 49, glock 53, tcost 313, iflight 2, slagone 1127, sbuild 1, sobj 435, isparse 19403, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19403, qclient 6627, start 832, world 3136, spw 15879, spz 16555, qtext 6072
+Merged: npc 15866, obj 12132, item 32343, quest 6416, qg 5724, qe 6092, vend 3943, rew 3220, drop 11322, odrop 3766, idrop 2750, qx 6117, nfac 7666, dng 237, ind 260, spwz 15112, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3409, mtree 2895, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 44, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 488, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3861, toy 22, spell 33172, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17610, golock 830, gofish 33, smake 3384, lockpick 49, glock 53, tcost 313, iflight 2, slagone 1121, sbuild 1, sobj 436, isparse 19466, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19466, qclient 6711, start 832, world 3136, spw 15879, spz 16555, qtext 6072
 
-Forever-only entries (only the Forever source has them): npc 5102, obj 759, item 5285, quest 285
+Forever-only entries (only the Forever source has them): npc 5101, obj 759, item 5332, quest 285
 
 ## Disagreements
 
@@ -30,7 +30,7 @@ Forever-only entries (only the Forever source has them): npc 5102, obj 759, item
 | item.name | 1768 |
 | item.subclass | 1742 |
 | item.classes | 1247 |
-| item.reqLevel | 869 |
+| item.reqLevel | 974 |
 | npc.minLv | 642 |
 | npc.maxLv | 629 |
 | item.class | 593 |
@@ -256,3 +256,4 @@ Drop rates compared across 2+ sources: 231978, differing more than 3x: 6776
 **start**
 - 11463: {"questie": 4281, "att": 4135, "vmangos": 4281, "cmangos": 4281, "pfquest": 4281} -> chose None
 
+- **Navmesh out of date:** built from 1.60.1.71346, newest client 1.60.1.71427

@@ -119,7 +119,7 @@ t[11647]={ad="Shielded against Physical and magical damage.",cast=0,ccd=4000,cos
 t[11649]={ad="Detect invisibility.",cast=0,cost=90,d="Allows player to detect invisibility.",dur=-1,gcd=1500,lvl=40,n="Detect Invisibility",rng={0,0},school=1}
 t[11650]={ad="Stunned.",cast=0,d="Stuns target for 3 sec.",dur=3000,lvl=40,n="Head Butt",rng={0,5},school=1}
 t[11654]={cast=10000,d="Combines Jang'thraze and Sang'thraze to form the mighty sword, Sul'thraze.",n="Call of Sul'thraze",reag={[9379]=1},rng={0,0},school=1}
-t[11657]={ad="Absorbs physical damage.",cast=0,d="Shields the wielder from physical damage, absorbing 84 damage. Lasts 20 sec.",dur=20000,lvl=48,n="Jang'thraze",rng={0,0},school=1}
+t[11657]={ad="Absorbs physical damage.",cast=0,d="Shields the wielder from physical damage, absorbing 105 damage. Lasts 20 sec.",dur=20000,lvl=48,n="Jang'thraze",rng={0,0},school=1}
 t[11658]={ad="Decreased Strength and 25 Shadow damage inflicted every $t3 sec.",cast=0,d="Strikes an enemy with the rage of Sul'thraze. Lowers target's strength by 15 and deals 150 Shadow damage with an additional $o3 damage over 15 sec.",dur=15000,lvl=50,n="Sul'thraze",rng={0,5},school=32}
 t[11659]={base=44,cast=3000,cost=265,d="Sends a shadowy bolt at the enemy, causing 141 Shadow damage.",gcd=1500,lvl=44,max=49,n="Shadow Bolt",r="Rank 7",rng={0,30},school=32}
 t[11660]={base=52,cast=3000,cost=315,d="Sends a shadowy bolt at the enemy, causing 191 Shadow damage.",gcd=1500,lvl=52,max=57,n="Shadow Bolt",r="Rank 8",rng={0,30},school=32}
@@ -137,12 +137,12 @@ t[11681]={base=42,cast=0,d="Deals 137 Fire damage.",lvl=42,max=52,n="Hellfire Ef
 t[11682]={base=54,cast=0,d="Deals 206 Fire damage.",lvl=54,max=64,n="Hellfire Effect",r="Rank 3",rng={0,0},school=4}
 t[11683]={ad="Damages self and all nearby enemies.",base=42,cast=0,cost=975,d="Ignites the area surrounding the caster, causing 137 Fire damage to $ghimself:herself; and 137 Fire damage to all nearby enemies every $t2 sec.  Lasts 15 sec.",dur=15000,gcd=1500,lvl=42,max=52,n="Hellfire",r="Rank 2",rng={0,0},school=4}
 t[11684]={ad="Damages self and all nearby enemies.",base=54,cast=0,cost=1300,d="Ignites the area surrounding the caster, causing 206 Fire damage to $ghimself:herself; and 206 Fire damage to all nearby enemies every $t2 sec.  Lasts 15 sec.",dur=15000,gcd=1500,lvl=54,max=64,n="Hellfire",r="Rank 3",rng={0,0},school=4}
-t[11687]={base=36,cast=0,d="Converts ${(210+$SPI*1)*(1+0/100)} Health into ${(210+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=36,max=46,n="Life Tap",ptype=-2,r="Rank 4",rng={0,0},school=32}
-t[11688]={base=46,cast=0,d="Converts ${(300+$SPI*1)*(1+0/100)} Health into ${(300+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=46,max=56,n="Life Tap",ptype=-2,r="Rank 5",rng={0,0},school=32}
-t[11689]={base=56,cast=0,d="Converts ${(420+$SPI*1)*(1+0/100)} Health into ${(420+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=56,max=66,n="Life Tap",ptype=-2,r="Rank 6",rng={0,0},school=32}
-t[11693]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=44,cast=0,cost=45,d="Gives 89 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=44,n="Health Funnel",ptype=-2,r="Rank 5",rng={0,20},school=32}
-t[11694]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=52,cast=0,cost=62,d="Gives 119 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=52,n="Health Funnel",ptype=-2,r="Rank 6",rng={0,20},school=32}
-t[11695]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=60,cast=0,cost=79,d="Gives 153 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=60,n="Health Funnel",ptype=-2,r="Rank 7",rng={0,20},school=32}
+t[11687]={base=36,cast=0,d="Converts ${210+$SPI*1} Health into ${(210+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=36,max=46,n="Life Tap",ptype=-2,r="Rank 4",rng={0,0},school=32}
+t[11688]={base=46,cast=0,d="Converts ${300+$SPI*1} Health into ${(300+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=46,max=56,n="Life Tap",ptype=-2,r="Rank 5",rng={0,0},school=32}
+t[11689]={base=56,cast=0,d="Converts ${420+$SPI*1} Health into ${(420+$SPI*1)*(1+0/100)} Mana for you. Spirit increases the amount converted.",gcd=1500,lvl=56,max=66,n="Life Tap",ptype=-2,r="Rank 6",rng={0,0},school=32}
+t[11693]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=44,cast=0,cost=45,d="Gives 111 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=44,n="Health Funnel",ptype=-2,r="Rank 5",rng={0,20},school=32}
+t[11694]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=52,cast=0,cost=62,d="Gives 149 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=52,n="Health Funnel",ptype=-2,r="Rank 6",rng={0,20},school=32}
+t[11695]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=60,cast=0,cost=79,d="Gives 191.2 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=60,n="Health Funnel",ptype=-2,r="Rank 7",rng={0,20},school=32}
 t[11698]={cast=0,n="Health Funnel",r="Rank 7",rng={0,100},school=1}
 t[11699]={ad="Drains 39 health every $t1 second to the caster.",base=46,cast=0,cost=240,d="Transfers 39 health every $t1 second from the target to the caster. Lasts 5 sec.\n",dur=5000,gcd=1500,lvl=46,max=51,n="Drain Life",r="Rank 5",rng={0,20},school=32}
 t[11700]={ad="Drains 51 health every $t1 second to the caster.",base=54,cast=0,cost=300,d="Transfers 51 health every $t1 second from the target to the caster. Lasts 5 sec.",dur=5000,gcd=1500,lvl=54,max=59,n="Drain Life",r="Rank 6",rng={0,20},school=32}
@@ -161,10 +161,10 @@ t[11725]={ad="Enslaved.",base=44,cast=3000,cost=500,d="Subjugates the target dem
 t[11726]={ad="Enslaved.",base=58,cast=3000,cost=700,d="Subjugates the target demon, up to level 62, forcing it to do your bidding.  While subjugated, the time between the demon's attacks is increased by 40% and its casting speed is slowed by 30%.  Lasts up to 5 min.  If you repeatedly subjugate the same demon, it will become more difficult to control with each attempt.",dur=300000,gcd=1500,lvl=58,max=70,n="Subjugate Demon",r="Rank 3",reag={[6265]=1},rng={0,30},school=32}
 t[11727]={cast=0,n="Subjugate Demon",r="Rank 2",rng={0,100},school=1}
 t[11728]={cast=0,n="Subjugate Demon",r="Rank 3",rng={0,100},school=1}
-t[11729]={base=46,cast=3000,cost=750,d="Creates a Greater Healthstone that can be used to instantly restore 960 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=46,n="Create Healthstone",r="Rank 4",reag={[6265]=1},rng={0,0},school=32}
-t[11730]={base=58,cast=3000,cost=1120,d="Creates a Major Healthstone that can be used to instantly restore 1440 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=58,n="Create Healthstone",r="Rank 5",reag={[6265]=1},rng={0,0},school=32}
+t[11729]={base=46,cast=3000,cost=750,d="Creates a Greater Healthstone that can be used to instantly restore 1200 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=46,n="Create Healthstone",r="Rank 4",reag={[6265]=1},rng={0,0},school=32}
+t[11730]={base=58,cast=3000,cost=1120,d="Creates a Major Healthstone that can be used to instantly restore 1800 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=58,n="Create Healthstone",r="Rank 5",reag={[6265]=1},rng={0,0},school=32}
 t[11731]={cast=0,n="Create Healthstone (Major)",rng={0,100},school=1}
-t[11732]={base=58,cast=0,d="Instantly restores 1440 life.",lvl=58,n="Major Healthstone",rng={0,0},school=1}
+t[11732]={base=58,cast=0,d="Instantly restores 1800 life.",lvl=58,n="Major Healthstone",rng={0,0},school=1}
 t[11733]={ad="Increases armor by 390, Shadow resistance by 9 and increases health regeneration by 11 health per 5 sec.",base=40,cast=0,cost=800,d="Protects the caster, increasing armor by 390, Shadow resistance by 9 and increases health regeneration by 11 health per 5 sec. for 30 min.",dur=1800000,gcd=1500,lvl=40,n="Demon Armor",r="Rank 3",rng={0,0},school=32}
 t[11734]={ad="Increases armor by 480, Shadow resistance by 12 and increases health regeneration by 13 health per 5 sec.",base=50,cast=0,cost=1150,d="Protects the caster, increasing armor by 480, Shadow resistance by 12 and increases health regeneration by 13 health per 5 sec. for 30 min.",dur=1800000,gcd=1500,lvl=50,n="Demon Armor",r="Rank 4",rng={0,0},school=32}
 t[11735]={ad="Increases armor by 570, Shadow resistance by 15 and increases health regeneration by 15 health per 5 sec.",base=60,cast=0,cost=1580,d="Protects the caster, increasing armor by 570, Shadow resistance by 15 and increases health regeneration by 15 health per 5 sec. for 30 min.",dur=1800000,gcd=1500,lvl=60,n="Demon Armor",r="Rank 5",rng={0,0},school=32}
@@ -795,7 +795,7 @@ t[13227]={base=56,cast=3000,d="Coats a weapon with poison that lasts for ${1800/
 t[13228]={cast=3000,d="Coats a weapon with poison that lasts for ${1800/60} minutes.\nEach strike has a $13225h% chance of poisoning the enemy, reducing all healing effects used on them by 92 for 15 sec.  Stacks up to $13222u times on a single target.  115 charges.",lvl=40,n="Wound Poison II",r="Rank 2",reag={[2930]=1,[3372]=1,[5173]=2},rng={0,0},school=1}
 t[13229]={cast=3000,d="Coats a weapon with poison that lasts for ${1800/60} minutes.\nEach strike has a $13226h% chance of poisoning the enemy, reducing all healing effects used on them by 128 for 15 sec.  Stacks up to $13223u times on a single target.  135 charges.",lvl=48,n="Wound Poison III",r="Rank 3",reag={[5173]=2,[8923]=1,[8925]=1},rng={0,0},school=1}
 t[13230]={cast=3000,d="Coats a weapon with poison that lasts for ${1800/60} minutes.\nEach strike has a $13227h% chance of poisoning the enemy, reducing all healing effects used on them by 165 for 15 sec.  Stacks up to $13224u times on a single target.  240 charges.",lvl=56,n="Wound Poison IV",r="Rank 4",reag={[5173]=2,[8923]=2,[8925]=1},rng={0,0},school=1}
-t[13234]={ad="Absorbs damage.  Effectiveness not guaranteed.",cast=0,d="A shield of force protects you from the next 500 damage done over the next 10 min. WARNING:  Force Field may overload when struck temporarily removing the wearer from this dimension.",dur=600000,n="Harm Prevention Belt",rng={0,0},school=1}
+t[13234]={ad="Absorbs damage.  Effectiveness not guaranteed.",cast=0,d="A shield of force protects you from the next 625 damage done over the next 10 min. WARNING:  Force Field may overload when struck temporarily removing the wearer from this dimension.",dur=600000,n="Harm Prevention Belt",rng={0,0},school=1}
 t[13235]={ad="Invulnerable, but unable to act.",cast=0,dur=20000,lvl=1,n="Forcefield Collapse",rng={0,0},school=32}
 t[13236]={cast=0,dur=-1,n="Nature Channeling",rng={0,0},school=8}
 t[13237]={ad="Stunned.",cast=1000,d="Inflicts 462 Fire damage and stuns the targets in a $a1 yard radius for 3 sec.",dur=3000,n="Goblin Mortar",rng={10,40},school=4}
@@ -922,9 +922,9 @@ t[13538]={cast=5000,d="Enchant a piece of chest armor so it has a 5% chance per 
 t[13539]={cast=0,n="Enchant Chest - Lesser Absorption",rng={0,100},school=1}
 t[13540]={cast=0,dur=-1,n="Green Channeling",rng={0,0},school=1}
 t[13541]={cast=0,dur=-1,n="Knockback 500 Triggers",rng={0,5},school=1}
-t[13542]={ad="Heals 142 every second.",base=44,cast=0,cost=300,d="Heals your pet 142 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=44,n="Mend Pet",r="Rank 5",rng={0,20},school=8}
-t[13543]={ad="Heals 189 every second.",base=52,cast=0,cost=385,d="Heals your pet 189 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=52,n="Mend Pet",r="Rank 6",rng={0,20},school=8}
-t[13544]={ad="Heals 245 every second.",base=60,cast=0,cost=480,d="Heals your pet 245 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=60,n="Mend Pet",r="Rank 7",rng={0,20},school=8}
+t[13542]={ad="Heals 177.5 every second.",base=44,cast=0,cost=300,d="Heals your pet 177.5 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=44,n="Mend Pet",r="Rank 5",rng={0,20},school=8}
+t[13543]={ad="Heals 236.2 every second.",base=52,cast=0,cost=385,d="Heals your pet 236.2 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=52,n="Mend Pet",r="Rank 6",rng={0,20},school=8}
+t[13544]={ad="Heals 306.2 every second.",base=60,cast=0,cost=480,d="Heals your pet 306.2 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=60,n="Mend Pet",r="Rank 7",rng={0,20},school=8}
 t[13548]={cast=0,d="Right Click to summon and dismiss your chicken.",dur=-1,n="Summon Farm Chicken",rng={0,0},school=1}
 t[13549]={ad="Causes 7 Nature damage every $t1 sec.",base=10,cast=-1000000,cost=30,d="Stings the target, causing $o1 Nature damage over 15 sec.  Only one Sting per Hunter can be active on any one target.",dur=15000,gcd=1500,lvl=10,n="Serpent Sting",r="Rank 2",rng={8,35},school=8}
 t[13550]={ad="Causes 14 Nature damage every $t1 sec.",base=18,cast=-1000000,cost=50,d="Stings the target, causing $o1 Nature damage over 15 sec.  Only one Sting per Hunter can be active on any one target.",dur=15000,gcd=1500,lvl=18,n="Serpent Sting",r="Rank 3",rng={8,35},school=8}
@@ -1049,7 +1049,7 @@ t[13740]={cast=0,d="Turn a greater nether essence into three lesser ones.",n="Le
 t[13741]={cast=0,d="Increases the duration of your Gouge ability by $/1000;S1 sec.",n="Improved Gouge",rng={0,0},school=1}
 t[13742]={cast=0,d="Reduces the cooldown of your Sprint and Evasion abilities by 60%.",n="Endurance",rng={0,0},school=1}
 t[13743]={cast=0,d="Gives a 100% chance to remove all movement impairing effects when you activate your Sprint ability.",n="Improved Sprint",rng={0,0},school=1}
-t[13744]={ad="Increased Fire resistance by 33.\nAbsorbs $w1 Fire damage.",cast=0,d="Increases Fire resistance by 33 and absorbs 465 Fire damage.  Lasts 15 sec.",dur=15000,lvl=40,n="Blazing Emblem",rng={0,0},school=4}
+t[13744]={ad="Increased Fire resistance by 33.\nAbsorbs $w1 Fire damage.",cast=0,d="Increases Fire resistance by 33 and absorbs 581 Fire damage.  Lasts 15 sec.",dur=15000,lvl=40,n="Blazing Emblem",rng={0,0},school=4}
 t[13745]={cast=1500,cost=120,d="Sends out a blast wave of magic, inflicting Arcane damage to nearby enemies.",gcd=1500,lvl=20,n="Arcane Explosion",rng={0,0},school=64}
 t[13746]={cast=5000,d="Permanently enchant a cloak to give $ec1 additional armor.",n="Enchant Cloak - Greater Defense",reag={[11137]=1},rng={0,0},school=1}
 t[13747]={ad="Time between attacks increased by 54%.\nMovement speed reduced by 60%.",cast=0,ccd=10000,cost=140,d="Increases the time between nearby enemies' attacks by 54% and slows their movement by 60% for 10 sec.",dur=10000,gcd=1500,lvl=28,n="Slow",rng={0,30},school=64}
@@ -1066,8 +1066,8 @@ t[13797]={ad="21 Fire damage every $t1 seconds.",base=16,cast=0,d="Inflict 21 Fi
 t[13808]={ad="Stunned.  Any damage will break the effect.",cast=0,d="Inflicts 175 Fire damage and stuns targets in a 10 yard radius for 3 sec.  Any damage will break the effect.",dur=3000,n="M73 Frag Grenade",rng={0,30},school=4}
 t[13809]={base=28,cast=0,ccd=30000,cost=60,d="Place a Frost trap that creates an ice slick around itself for 30 sec when the first enemy approaches it. All enemies within $13810a1 yards will be slowed by 60% while in the area of effect. Trap will exist for 1 min. Only one Frost trap can be active at a time.",dur=60000,gcd=1500,lvl=28,n="Frost Trap",rng={0,0},school=16}
 t[13810]={ad="Movement speed slowed by 60%.",base=28,cast=0,dur=30000,lvl=28,n="Frost Trap",rng={0,0},school=16}
-t[13812]={ad="15 Fire damage every $t2 seconds.",base=34,cast=0,dur=20000,lvl=34,max=40,n="Explosive Trap",r="Rank 1",rng={0,0},school=4}
-t[13813]={base=34,cast=0,ccd=30000,cost=275,d="Place a Fire trap that explodes when an enemy approaches, causing 115 Fire damage and $13812o2 additional Fire damage over 20 sec to all within $13812a1 yards. Trap will exist for 1 min. Only one Fire trap can be active at a time.",dur=60000,gcd=1500,lvl=34,max=40,n="Explosive Trap",r="Rank 1",rng={0,0},school=4}
+t[13812]={ad="0 Fire damage every $t2 seconds.",base=34,cast=0,lvl=34,max=40,n="Explosive Trap",r="Rank 1",rng={0,0},school=4}
+t[13813]={base=34,cast=0,ccd=30000,cost=275,d="Place a Fire trap that explodes when an enemy approaches, causing 115 Fire damage and $1334727o1 additional Fire damage over 20 sec to all within $13812a1 yards. Trap will exist for 1 min. Only one Fire trap can be active at a time.",dur=60000,gcd=1500,lvl=34,max=40,n="Explosive Trap",r="Rank 1",rng={0,0},school=4}
 t[13815]={cast=5000,d="Permanently enchant gloves to grant +7 Agility.",n="Enchant Gloves - Agility",reag={[11137]=1},rng={0,0},school=1}
 t[13817]={cast=5000,d="Permanently enchant a shield to give +7 Stamina.",n="Enchant Shield - Stamina",reag={[11137]=2},rng={0,0},school=1}
 t[13819]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,cost=100,d="Summons a warhorse, which serves as a mount.",dur=-1,gcd=1500,lvl=40,n="Summon Warhorse",r="Summon",rng={0,0},school=2}
@@ -1134,7 +1134,7 @@ t[13922]={cast=0,n="Deflection",rng={0,0},school=1}
 t[13923]={cast=0,dur=-1,n="Frost Resistance",rng={0,0},school=1}
 t[13927]={cast=0,dur=-1,n="Minor Mount Speed",rng={0,0},school=1}
 t[13928]={cast=0,n="Minor Haste",rng={0,0},school=1}
-t[13930]={cast=0,dur=-1,n="Lesser Deflection",rng={0,0},school=1}
+t[13930]={cast=0,n="Lesser Deflection",rng={0,0},school=1}
 t[13931]={cast=5000,d="Permanently enchant bracers to give +7 Defense.",n="Enchant Bracer - Deflection",reag={[11174]=2,[11176]=1},rng={0,0},school=1}
 t[13933]={cast=5000,d="Permanently enchant a shield to give +8 Frost Resistance.",n="Enchant Shield - Frost Resistance",reag={[3829]=1,[11178]=1},rng={0,0},school=1}
 t[13935]={cast=5000,d="Permanently enchant boots to give +5 Agility.",n="Enchant Boots - Agility",reag={[11175]=1},rng={0,0},school=1}
@@ -1307,10 +1307,10 @@ t[14309]={ad="Frozen.",base=60,cast=0,d="Freeze your target for 20 sec.",dur=200
 t[14310]={base=40,cast=0,ccd=30000,cost=75,d="Place a Frost trap that freezes the first enemy that approaches, preventing all action for up to 15 sec. Any damage caused will break the ice. Trap will exist for 1 min. Only one Frost trap can be active at a time.",dur=60000,gcd=1500,lvl=40,n="Freezing Trap",r="Rank 2",rng={0,0},school=16}
 t[14311]={base=60,cast=0,ccd=30000,cost=100,d="Place a Frost trap that freezes the first enemy that approaches, preventing all action for up to 20 sec. Any damage caused will break the ice. Trap will exist for 1 min. Only one Frost trap can be active at a time.",dur=60000,gcd=1500,lvl=60,n="Freezing Trap",r="Rank 3",rng={0,0},school=16}
 t[14313]={cast=0,dur=300000,lvl=1,n="Summon Enraged Gryphon",rng={0,0},school=1}
-t[14314]={ad="24 Fire damage every $t2 seconds.",base=44,cast=0,dur=20000,lvl=44,max=50,n="Explosive Trap",r="Rank 2",rng={0,0},school=4}
-t[14315]={ad="33 Fire damage every $t2 seconds.",base=54,cast=0,dur=20000,lvl=54,max=60,n="Explosive Trap",r="Rank 3",rng={0,0},school=4}
-t[14316]={base=44,cast=0,ccd=30000,cost=395,d="Place a Fire trap that explodes when an enemy approaches, causing 163 Fire damage and $14314o2 additional Fire damage over 20 sec to all within $14314a1 yards. Trap will exist for 1 min. Only one Fire trap can be active at a time.",dur=60000,gcd=1500,lvl=44,max=50,n="Explosive Trap",r="Rank 2",rng={0,0},school=4}
-t[14317]={base=54,cast=0,ccd=30000,cost=520,d="Place a Fire trap that explodes when an enemy approaches, causing 229 Fire damage and $14315o2 additional Fire damage over 20 sec to all within $14315a1 yards. Trap will exist for 1 min. Only one Fire trap can be active at a time.",dur=60000,gcd=1500,lvl=54,max=60,n="Explosive Trap",r="Rank 3",rng={0,0},school=4}
+t[14314]={ad="0 Fire damage every $t2 seconds.",base=44,cast=0,lvl=44,max=50,n="Explosive Trap",r="Rank 2",rng={0,0},school=4}
+t[14315]={ad="0 Fire damage every $t2 seconds.",base=54,cast=0,lvl=54,max=60,n="Explosive Trap",r="Rank 3",rng={0,0},school=4}
+t[14316]={base=44,cast=0,ccd=30000,cost=395,d="Place a Fire trap that explodes when an enemy approaches, causing 163 Fire damage and $1334724o1 additional Fire damage over 20 sec to all within $14314a1 yards. Trap will exist for 1 min. Only one Fire trap can be active at a time.",dur=60000,gcd=1500,lvl=44,max=50,n="Explosive Trap",r="Rank 2",rng={0,0},school=4}
+t[14317]={base=54,cast=0,ccd=30000,cost=520,d="Place a Fire trap that explodes when an enemy approaches, causing 229 Fire damage and $1334709o1 additional Fire damage over 20 sec to all within $14315a1 yards. Trap will exist for 1 min. Only one Fire trap can be active at a time.",dur=60000,gcd=1500,lvl=54,max=60,n="Explosive Trap",r="Rank 3",rng={0,0},school=4}
 t[14318]={ad="Increases Ranged Attack Power by 35.",base=18,cast=0,cost=35,d="The hunter takes on the aspects of a hawk, increasing Ranged Attack Power by 35.  Only one Aspect can be active at a time.",dur=-1,gcd=1500,lvl=18,n="Aspect of the Hawk",r="Rank 2",rng={0,0},school=8}
 t[14319]={ad="Increases Ranged Attack Power by 50.",base=28,cast=0,cost=50,d="The hunter takes on the aspects of a hawk, increasing Ranged Attack Power by 50.  Only one Aspect can be active at a time.",dur=-1,gcd=1500,lvl=28,n="Aspect of the Hawk",r="Rank 3",rng={0,0},school=8}
 t[14320]={ad="Increases Ranged Attack Power by 70.",base=38,cast=0,cost=70,d="The hunter takes on the aspects of a hawk, increasing Ranged Attack Power by 70.  Only one Aspect can be active at a time.",dur=-1,gcd=1500,lvl=38,n="Aspect of the Hawk",r="Rank 4",rng={0,0},school=8}
@@ -1899,7 +1899,7 @@ t[15208]={base=56,cast=2500,cost=220,d="Casts a bolt of lightning at the target 
 t[15209]={cast=0,n="Lightning Bolt",r="Rank 9",rng={0,100},school=1}
 t[15211]={cast=0,n="Create Pylon User's Manual",rng={0,50000},school=1}
 t[15228]={cast=3000,cost=90,d="Inflicts Fire damage to an enemy.",gcd=1500,lvl=20,n="Fireball",rng={0,40},school=4}
-t[15229]={ad="Healing 134 damage every $t1 seconds.",cast=0,d="Heals the target of $o1 damage over 15 sec.",dur=15000,lvl=50,max=55,n="Crystal Restore",rng={0,40},school=2}
+t[15229]={ad="Healing 168 damage every $t1 seconds.",cast=0,d="Heals the target of $o1 damage over 15 sec.",dur=15000,lvl=50,max=55,n="Crystal Restore",rng={0,40},school=2}
 t[15230]={cast=1000,cost=90,d="Hurls a magical bolt at an enemy, inflicting Arcane damage.",lvl=20,n="Arcane Bolt",rng={0,40},school=64}
 t[15231]={ad="Spirit increased by 30.",cast=0,d="Increases the target's Spirit by 30 for 30 min.",dur=1800000,lvl=55,max=55,n="Crystal Force",rng={0,30},school=8}
 t[15232]={cast=3000,cost=90,d="Hurls a bolt of dark magic at an enemy, inflicting Shadow damage.",gcd=1500,lvl=20,n="Shadow Bolt",rng={0,40},school=32}
@@ -1979,7 +1979,7 @@ t[15346]={ad="Gaining health every time an enemy is struck.",cast=0,cost=95,d="S
 t[15347]={cast=0,lvl=20,n="Seal of Reckoning Effect",rng={0,0},school=2}
 t[15366]={ad="Increases chance for a melee, ranged, or spell critical by 5% and all attributes by 15. No effect while in a raid instance.",cast=0,d="Increases chance for a melee, ranged, or spell critical by 5% and all attributes by 15 for 1 hour.",dur=3600000,gcd=1500,lvl=50,n="Songflower Serenade",rng={0,30},school=8}
 t[15367]={cast=0,d="+130 Armor.",n="Increased Armor 130",rng={0,0},school=1}
-t[15388]={cast=0,dur=-1,n="Item +HP Leg R1",rng={0,0},school=1}
+t[15388]={cast=0,n="Item +HP Leg R1",rng={0,0},school=1}
 t[15389]={cast=4000,d="Permanently adds 100 hit points to a leg or head slot item. Does not stack with other enchantments for the selected equipment slot.",n="Lesser Arcane Amalgamation",rng={0,0},school=1}
 t[15390]={cast=0,n="Item +AC Leg R1",rng={0,0},school=1}
 t[15391]={cast=4000,d="Permanently adds 125 armor to a leg or head slot item. Does not stack with other enchantments for the selected equipment slot.",n="Lesser Arcane Amalgamation",rng={0,0},school=1}
@@ -2169,8 +2169,8 @@ t[15695]={cast=0,d="Wounds the target for 120 damage and converts that damage in
 t[15696]={cast=0,d="Increases healing done by spells and effects by up to 53.",dur=-1,n="Increase Healing 53",rng={0,0},school=1}
 t[15698]={cast=7000,d="Fills an Empty Cursed Ooze Jar with a sample of Cursed Ooze. WARNING! Will likely destroy the creature's body.",n="Filling Empty Jar",rng={0,5},school=1}
 t[15699]={cast=7000,d="Fills an Empty Tainted Ooze Jar with a sample of Tainted Ooze. WARNING! Will likely destroy the creature's body.",n="Filling Empty Jar",rng={0,5},school=1}
-t[15700]={cast=0,ccd=10000,d="Restores 800 health.",lvl=45,n="Whipper Root Tuber",rng={0,0},school=1}
-t[15701]={cast=0,ccd=60000,d="Restores 425 mana and 425 health.",lvl=35,n="Night Dragon's Breath",rng={0,0},school=1}
+t[15700]={cast=0,ccd=10000,d="Restores 1000 health.",lvl=45,n="Whipper Root Tuber",rng={0,0},school=1}
+t[15701]={cast=0,ccd=60000,d="Restores 425 mana and 531 health.",lvl=35,n="Night Dragon's Breath",rng={0,0},school=1}
 t[15702]={cast=7000,d="Fills an Empty Pure Sample Jar with a sample of pure ooze. WARNING! Will likely destroy the creature's body.",n="Filling Empty Jar",rng={0,5},school=1}
 t[15708]={ad="Healing effects reduced by 50%.",cast=0,d="Inflicts 300% weapon damage and leaves the target wounded, reducing the effectiveness of any healing by 50% for 5 sec.",dur=5000,lvl=1,n="Mortal Strike",ptype=1,rng={0,5},school=1}
 t[15709]={cast=0,dur=-1,n="Cowardice",rng={0,0},school=1}
@@ -3199,7 +3199,7 @@ t[17284]={cast=0,cost=75,d="Consecrates the caster's weapon, inflicting 3 additi
 t[17285]={cast=3500,n="Enchant Annals of Darrowshire",rng={0,0},school=1}
 t[17286]={ad="Stunned.",cast=0,cost=50,d="Stuns nearby enemies, rendering them unable to move or attack for 4 sec.",dur=4000,lvl=26,n="Crusader's Hammer",rng={0,0},school=2}
 t[17287]={cast=1500,cost=110,d="Inflicts Shadow damage to an enemy, but causes a high amount of threat.",lvl=20,n="Mind Blast",rng={0,30},school=32}
-t[17288]={cast=0,dur=-1,lvl=30,n="Balnazzar Transform",rng={0,50000},school=32}
+t[17288]={cast=0,dur=-1,n="Balnazzar Transform",rng={0,50000},school=32}
 t[17289]={cast=0,cost=135,d="Instantly lashes an enemy with dark magic, inflicting Shadow damage.",lvl=20,n="Shadow Shock",rng={0,20},school=32}
 t[17290]={cast=3000,cost=90,d="Inflicts Fire damage to an enemy.",lvl=20,n="Fireball",rng={0,40},school=4}
 t[17291]={cast=0,d="Inflicts between 438 and 562 damage to Undead in a 10 yard radius.",n="Stratholme Holy Water",rng={0,10},school=2}
@@ -3920,7 +3920,7 @@ t[18401]={cast=12500,n="Bolt of Runecloth",reag={[14047]=5},rng={0,0},school=1}
 t[18402]={cast=60000,n="Runecloth Belt",reag={[14048]=3,[14341]=1},rng={0,0},school=1}
 t[18403]={cast=60000,n="Frostweave Tunic",reag={[7079]=2,[14048]=5,[14341]=1},rng={0,0},school=1}
 t[18404]={cast=60000,n="Frostweave Robe",reag={[7079]=2,[14048]=5,[14341]=1},rng={0,0},school=1}
-t[18405]={cast=60000,n="Runecloth Bag",reag={[8170]=2,[14048]=5,[14341]=1,[249409]=2,[249430]=4},rng={0,0},school=1}
+t[18405]={cast=60000,n="Runecloth Bag",reag={[8170]=2,[14048]=5,[14341]=1},rng={0,0},school=1}
 t[18406]={cast=60000,n="Runecloth Robe",reag={[14048]=5,[14227]=1,[14341]=1},rng={0,0},school=1}
 t[18407]={cast=60000,n="Runecloth Tunic",reag={[14048]=5,[14227]=1,[14341]=1},rng={0,0},school=1}
 t[18408]={cast=60000,n="Cindercloth Vest",reag={[7077]=3,[14048]=5,[14341]=1},rng={0,0},school=1}
@@ -4164,7 +4164,7 @@ t[18801]={cast=0,n="TESTT",rng={0,100},school=1}
 t[18802]={ad="Movement speed reduced by 60%.",cast=0,d="Shoots at an enemy, inflicting 0 additional Frost damage and slowing its movement by 60% for 10 sec.",dur=10000,lvl=1,n="Frost Shot",reag={[5024]=1},rng={5,30},school=16}
 t[18803]={ad="Next spell casts instantly.",cast=0,d="Next spell cast within 4 sec will cast instantly.",dur=4000,lvl=60,n="Focus",rng={0,0},school=1}
 t[18804]={cast=0,lvl=60,n="Eruption",rng={0,0},school=4}
-t[18805]={cast=0,d="Dispels Polymorph effects on a friendly target.  Also restores 270 Health and 128 Mana.",max=30,n="Recombobulate",rng={0,30},school=64}
+t[18805]={cast=0,d="Dispels Polymorph effects on a friendly target.  Also restores 338 Health and 128 Mana.",max=30,n="Recombobulate",rng={0,30},school=64}
 t[18807]={ad="$w1 Shadow damage every $t1 sec. Movement speed slowed by $w2%.",base=60,cast=0,cost=205,d="Assault the target's mind with Shadow energy, causing $o1 Shadow damage over 3 sec  and slowing their movement speed by 50%.",dur=3000,gcd=1500,lvl=60,max=68,n="Mind Flay",r="Rank 6",rng={0,20},school=32}
 t[18809]={ad="53 Fire damage every $t2 seconds.",base=60,cast=6000,cost=440,d="Hurls an immense fiery boulder that causes 583 Fire damage and an additional $o2 Fire damage over 12 sec.",dur=12000,gcd=1500,lvl=60,max=66,n="Pyroblast",r="Rank 8",rng={0,35},school=4}
 t[18810]={ad="Taelan's Suffering",cast=0,d="Taelan's Suffering",dur=3600000,n="Taelan's Suffering",rng={0,0},school=1}
@@ -4224,7 +4224,7 @@ t[18953]={cast=0,dur=-1,n="Ranshalla Waiting",rng={0,0},school=1}
 t[18954]={cast=0,n="Ranshalla Despawn",rng={0,0},school=1}
 t[18955]={cast=0,n="Ranshalla's Torch Trap",rng={0,20},school=1}
 t[18956]={ad="Healing.",cast=0,ccd=60000,d="Restores 48 health every $t1 sec for 30 sec.",dur=30000,lvl=25,n="Restore Life",rng={0,0},school=32}
-t[18957]={ad="Healing.",cast=0,ccd=60000,d="Restores 40 health every $t1 sec for 30 sec.",dur=30000,lvl=40,n="Restore Life",rng={0,0},school=32}
+t[18957]={ad="Healing.",cast=0,ccd=60000,d="Restores 50 health every $t1 sec for 30 sec.",dur=30000,lvl=40,n="Restore Life",rng={0,0},school=32}
 t[18958]={ad="Fire resistance reduced by 20.",cast=0,d="Burns an enemy for 60 damage and reduces its Fire resistance by 20 for 45 sec.",dur=45000,lvl=20,n="Flame Lash",rng={0,20},school=4}
 t[18959]={cast=0,dur=-1,lvl=20,n="Rat Aggro Clear",rng={0,0},school=1}
 t[18960]={base=10,cast=10000,cost=120,d="Teleports the caster to the Moonglade.",gcd=1500,lvl=10,n="Teleport: Moonglade",rng={0,0},school=64}
@@ -4352,7 +4352,7 @@ t[19185]={ad="Immobile.",cast=0,dur=5000,n="Entrapment",rng={0,50000},school=1}
 t[19194]={cast=0,d="Gives the caster 0 extra $lattack:attacks;.",dur=-1,lvl=62,n="Double Attack",rng={0,0},school=1}
 t[19195]={cast=0,dur=-1,n="Hate to 90%",rng={0,0},school=1}
 t[19196]={cast=0,d="Charges an enemy, inflicting 1000 damage to the target and any of its nearby allies, as well as knocking them all back.",lvl=62,n="Surge",ptype=1,rng={0,40},school=1}
-t[19199]={cast=0,ccd=10000,d="Restores 1400 health and mana.",lvl=55,n="Tea with Sugar",rng={0,0},school=1}
+t[19199]={cast=0,ccd=10000,d="Restores 1750 health and mana.",lvl=55,n="Tea with Sugar",rng={0,0},school=1}
 t[19204]={cast=3000,d="Teaches you how to craft Devilsaur Gauntlets.",n="Pattern: Devilsaur Gauntlets",rng={0,100},school=1}
 t[19213]={cast=0,d="Teaches you how to craft an Onyxia Scale Cloak.",n=" Pattern: Onyxia Scale Cloak",rng={0,100},school=1}
 t[19223]={cast=0,lvl=20,n="Surge 2",ptype=1,rng={0,40},school=1}
@@ -4834,7 +4834,7 @@ t[20014]={cast=5000,d="Permanently enchant a cloak to give 5 to all resistances.
 t[20015]={cast=5000,d="Permanently enchant a cloak to give $ec1 additional armor.",n="Enchant Cloak - Superior Defense",reag={[16204]=8},rng={0,0},school=1}
 t[20016]={cast=5000,d="Permanently enchant a shield to give +9 Spirit.",n="Enchant Shield - Superior Spirit",reag={[16203]=2,[16204]=4},rng={0,0},school=1}
 t[20017]={cast=5000,d="Permanently enchant a shield to give +9 Stamina.",n="Enchant Shield - Greater Stamina",reag={[11176]=6},rng={0,0},school=1}
-t[20018]={cast=0,d="Creates a Major Healthstone that can be used to instantly restore 1440 health.\n\nConjured items disappear if logged out for more than 15 minutes.",lvl=1,n="Create Healthstone (Major)",rng={0,0},school=32}
+t[20018]={cast=0,d="Creates a Major Healthstone that can be used to instantly restore 1800 health.\n\nConjured items disappear if logged out for more than 15 minutes.",lvl=1,n="Create Healthstone (Major)",rng={0,0},school=32}
 t[20019]={ad="You're burning!",cast=0,d="Sets an enemy aflame, inflicting $o1 Fire damage over 6 sec. and sending it into a state of panic. While the target is affected, the flames periodically scorch its nearby allies for 250 damage as well.",dur=6000,lvl=1,n="Engulfing Flames",rng={0,50000},school=4}
 t[20020]={cast=5000,d="Permanently enchant boots to give +7 Stamina.",n="Enchant Boots - Greater Stamina",reag={[11176]=6},rng={0,0},school=1}
 t[20021]={cast=0,lvl=1,n="Engulfing Flames",rng={0,0},school=4}
@@ -6020,7 +6020,7 @@ t[21951]={cast=0,d="Restores 32 mana. Restore $s2 times as much if attacking an 
 t[21952]={ad="13 Nature damage inflicted every $t1 sec.",cast=0,d="Poisons target for 13 Nature damage every $t1 sec for 7 sec.",dur=7000,lvl=50,n="Poison",rng={0,100},school=8}
 t[21953]={cast=1000,n="The Feast of Winter Veil",rng={0,50000},school=1}
 t[21954]={cast=0,d="Removes 1 poison $leffect:effects;.",lvl=51,n="Dispel Poison",rng={0,0},school=8}
-t[21955]={ad="Restores 60 health and mana every $t1 seconds.",cast=0,d="Restores $o1 health and mana over 10 sec.",dur=10000,n="Razorlash Root",rng={0,0},school=8}
+t[21955]={ad="Restores 75 health and mana every $t1 seconds.",cast=0,d="Restores $o1 health and mana over 10 sec.",dur=10000,n="Razorlash Root",rng={0,0},school=8}
 t[21956]={ad="Absorbs 780 Physical damage.",cast=0,d="Absorbs 780 Physical damage.  Lasts 10 sec.",dur=10000,n="Physical Protection",rng={0,0},school=2}
 t[21957]={cast=7000,d="Places all five of the Khans' gems in the Amulet of Spirits.",n="Create Amulet of Union",reag={[17757]=1,[17761]=1,[17762]=1,[17763]=1,[17764]=1,[17765]=1},rng={0,0},school=1}
 t[21958]={cast=0,d="Reduces the hit chance of Stun and Fear effects against you by 1%.",lvl=1,n="Stout Heart",rng={0,0},school=1}
@@ -6595,7 +6595,7 @@ t[23060]={ad="Attack speed increased by 5%.",cast=0,d="Attack Speed increased by
 t[23061]={cast=3000,d="Restart a failing power node during the Ritual of Greater Summoning.  Requires 1 Soul Shard.",n="Fix Ritual Node",reag={[6265]=1},rng={0,5},school=1}
 t[23062]={cast=3000,d="Re-lights the Doomsday Candle during the Ritual of Greater Summoning.  Requires 1 Soul Shard.",n="Fix Ritual Candle (DND)",reag={[6265]=1},rng={0,5},school=1}
 t[23063]={cast=1000,d="Inflicts 400 Fire damage in a 5 yard radius.",n="Dense Dynamite",rng={0,30},school=4}
-t[23064]={cast=0,d="Dispels Polymorph effects on a friendly target.  Also restores 666 Health and 304 Mana.",max=60,n="Recombobulate",rng={0,30},school=64}
+t[23064]={cast=0,d="Dispels Polymorph effects on a friendly target.  Also restores 833 Health and 304 Mana.",max=60,n="Recombobulate",rng={0,30},school=64}
 t[23065]={cast=0,d="Throw rock to a friendly target.   If they have free room in their pack they will catch it!",n="Throw Rock",rng={0,40},school=1}
 t[23066]={cast=5125,n="Red Firework",reag={[4234]=1,[4377]=1},rng={0,0},school=1}
 t[23067]={cast=5125,n="Blue Firework",reag={[4234]=1,[4377]=1},rng={0,0},school=1}
@@ -6934,16 +6934,16 @@ t[23462]={cast=0,d="Inflicts Fire damage to nearby enemies.",lvl=60,n="Fire Nova
 t[23464]={cast=0,n="Create Soul Shard",rng={0,50000},school=32}
 t[23466]={cast=0,lvl=1,n="Tower Capture",rng={0,0},school=1}
 t[23467]={ad="Range damage increased.",cast=0,dur=-1,lvl=1,n="Tower Buff",rng={0,0},school=1}
-t[23468]={base=10,cast=0,d="Instantly restores 110 life.",lvl=10,n="Minor Healthstone",rng={0,0},school=1}
-t[23469]={base=10,cast=0,d="Instantly restores 120 life.",lvl=10,n="Minor Healthstone",rng={0,0},school=1}
-t[23470]={base=22,cast=0,d="Instantly restores 275 life.",lvl=22,n="Lesser Healthstone",rng={0,0},school=1}
-t[23471]={base=22,cast=0,d="Instantly restores 300 life.",lvl=22,n="Lesser Healthstone",rng={0,0},school=1}
-t[23472]={base=34,cast=0,d="Instantly restores 550 life.",lvl=34,n="Healthstone",rng={0,0},school=1}
-t[23473]={base=34,cast=0,d="Instantly restores 600 life.",lvl=34,n="Healthstone",rng={0,0},school=1}
-t[23474]={base=46,cast=0,d="Instantly restores 880 life.",lvl=46,n="Greater Healthstone",rng={0,0},school=1}
-t[23475]={base=46,cast=0,d="Instantly restores 960 life.",lvl=46,n="Greater Healthstone",rng={0,0},school=1}
-t[23476]={base=58,cast=0,d="Instantly restores 1320 life.",lvl=58,n="Major Healthstone",rng={0,0},school=1}
-t[23477]={base=58,cast=0,d="Instantly restores 1440 life.",lvl=58,n="Major Healthstone",rng={0,0},school=1}
+t[23468]={base=10,cast=0,d="Instantly restores 138 life.",lvl=10,n="Minor Healthstone",rng={0,0},school=1}
+t[23469]={base=10,cast=0,d="Instantly restores 150 life.",lvl=10,n="Minor Healthstone",rng={0,0},school=1}
+t[23470]={base=22,cast=0,d="Instantly restores 344 life.",lvl=22,n="Lesser Healthstone",rng={0,0},school=1}
+t[23471]={base=22,cast=0,d="Instantly restores 375 life.",lvl=22,n="Lesser Healthstone",rng={0,0},school=1}
+t[23472]={base=34,cast=0,d="Instantly restores 688 life.",lvl=34,n="Healthstone",rng={0,0},school=1}
+t[23473]={base=34,cast=0,d="Instantly restores 750 life.",lvl=34,n="Healthstone",rng={0,0},school=1}
+t[23474]={base=46,cast=0,d="Instantly restores 1100 life.",lvl=46,n="Greater Healthstone",rng={0,0},school=1}
+t[23475]={base=46,cast=0,d="Instantly restores 1200 life.",lvl=46,n="Greater Healthstone",rng={0,0},school=1}
+t[23476]={base=58,cast=0,d="Instantly restores 1650 life.",lvl=58,n="Major Healthstone",rng={0,0},school=1}
+t[23477]={base=58,cast=0,d="Instantly restores 1800 life.",lvl=58,n="Major Healthstone",rng={0,0},school=1}
 t[23478]={cast=0,n="Burning Adrenaline",rng={0,50000},school=4}
 t[23479]={cast=0,n="Remove Bones",rng={0,50000},school=1}
 t[23480]={cast=0,d="Increases your critical strike chance with spells by 1% and increases damage done by your Fire spells by up to 10.",n="Increase Fire Dam",r="Rank 1",rng={0,0},school=1}
@@ -6968,7 +6968,7 @@ t[23502]={base=30,cast=0,dur=-1,lvl=30,n="Summon Succubus",rng={0,0},school=32}
 t[23503]={base=30,cast=0,dur=-1,lvl=30,n="Summon Imp",rng={0,0},school=32}
 t[23504]={cast=0,n="Fool's Plight",rng={0,20},school=1}
 t[23505]={ad="Increases all damage caused by 30% and all damage taken by 10%.",cast=0,dur=60000,n="Berserking",rng={0,100},school=1}
-t[23506]={ad="Absorbs $w1 damage.",cast=0,ccd=1000,d="Absorbs 1080 damage.  Lasts 20 sec.",dur=20000,n="Aura of Protection",rng={0,0},school=2}
+t[23506]={ad="Absorbs $w1 damage.",cast=0,ccd=1000,d="Absorbs 1350 damage.  Lasts 20 sec.",dur=20000,n="Aura of Protection",rng={0,0},school=2}
 t[23507]={cast=12500,n="Snake Burst Firework",reag={[8150]=1,[14047]=2,[15992]=2},rng={0,0},school=1}
 t[23509]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable Frostwolf Howler.  This is a very fast mount.",dur=-1,lvl=1,n="Frostwolf Howler",rng={0,0},school=1}
 t[23510]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable Stormpike Battle Charger.  This is a very fast mount.",dur=-1,lvl=1,n="Stormpike Battle Charger",rng={0,0},school=1}
@@ -7285,7 +7285,7 @@ t[23978]={ad="Movement speed increased by 100%.",cast=0,dur=10000,n="Speed",rng=
 t[23979]={cast=0,cost=100,lvl=1,n="Holy Wrath",rng={0,100},school=2}
 t[23989]={cast=0,cd=300000,d="When activated, this ability immediately finishes the cooldown on all your other Hunter abilities.",gcd=1000,n="Readiness",rng={0,0},school=1}
 t[23990]={cast=0,d="Run speed increased slightly.",n="Item - Minor Run Speed",rng={0,0},school=1}
-t[23991]={ad="Absorbs 616 physical damage.",cast=0,ccd=1000,d="Absorbs 616 physical damage.  Lasts 15 sec.",dur=15000,n="Damage Absorb",rng={0,0},school=2}
+t[23991]={ad="Absorbs 770 physical damage.",cast=0,ccd=1000,d="Absorbs 770 physical damage.  Lasts 15 sec.",dur=15000,n="Damage Absorb",rng={0,0},school=2}
 t[23992]={ad="Increases Fire resistance by 30.",cast=0,d="Increases Fire resistance by 30.",dur=-1,lvl=20,n="Fire Resistance",r="Rank 1",rng={0,0},school=1}
 t[23998]={cast=500,n="Create Zul'Gurub Talisman WAR R1 DND",rng={0,5},school=1}
 t[23999]={cast=500,n="Create Zul'Gurub Talisman WAR R2 DND",rng={0,5},school=1}
@@ -8020,7 +8020,7 @@ t[24901]={cast=60000,focus=2265,n="Runed Stygian Leggings",reag={[14048]=6,[1422
 t[24902]={cast=60000,focus=2265,n="Runed Stygian Belt",reag={[12810]=2,[14048]=2,[14227]=2,[14256]=2,[20520]=6},rng={0,0},school=1}
 t[24903]={cast=60000,focus=2265,n="Runed Stygian Boots",reag={[12810]=2,[14048]=4,[14227]=2,[14256]=4,[20520]=6},rng={0,0},school=1}
 t[24904]={cast=0,dur=120000,n="Summon Putrid Mushroom",rng={0,0},school=1}
-t[24905]={base=40,cast=0,lvl=40,max=70,n="Moonkin Form (Passive)",r="Passive",rng={0,0},school=8}
+t[24905]={cast=0,max=70,n="Moonkin Form (Passive)",r="Passive",rng={0,0},school=8}
 t[24906]={cast=0,dur=10000,n="Emeriss Aura",rng={0,0},school=1}
 t[24907]={ad="Increases Critical Strike chance by 3%.",base=40,cast=0,d="Increases Critical Strike chance by 3%.",dur=-1,lvl=40,max=70,n="Moonkin Aura",rng={0,0},school=8}
 t[24910]={ad="Deals 20% health damage every $t1 sec.",cast=0,dur=10000,n="Corruption of the Earth",rng={0,0},school=32}
@@ -8396,11 +8396,11 @@ t[25741]={base=1,cast=0,lvl=1,n="Seal of Righteousness",r="Rank 1.5",rng={0,5000
 t[25742]={base=1,cast=0,lvl=1,n="Seal of Righteousness",r="Rank 1",rng={0,50000},school=2}
 t[25743]={cast=0,n="Dark Water",rng={0,0},school=1}
 t[25744]={cast=0,d="Charges an enemy, inflicting 1000 damage to the target and any of its nearby allies, as well as knocking them all back.",lvl=62,n="Rampage",ptype=1,rng={0,40},school=1}
-t[25746]={ad="Absorbs 504 physical damage.",cast=0,ccd=1000,d="Absorbs 504 physical damage.  Lasts 15 sec.",dur=15000,n="Damage Absorb",rng={0,0},school=2}
-t[25747]={ad="Absorbs 392 physical damage.",cast=0,ccd=1000,d="Absorbs 392 physical damage.  Lasts 15 sec.",dur=15000,n="Damage Absorb",rng={0,0},school=2}
+t[25746]={ad="Absorbs 630 physical damage.",cast=0,ccd=1000,d="Absorbs 630 physical damage.  Lasts 15 sec.",dur=15000,n="Damage Absorb",rng={0,0},school=2}
+t[25747]={ad="Absorbs 490 physical damage.",cast=0,ccd=1000,d="Absorbs 490 physical damage.  Lasts 15 sec.",dur=15000,n="Damage Absorb",rng={0,0},school=2}
 t[25748]={ad="25 damage every $t2 sec.",cast=2000,dur=10000,n="Poison Stinger",rng={0,50000},school=8}
 t[25749]={cast=0,n="Stinger Spray",rng={0,50000},school=8}
-t[25750]={ad="Absorbs 308 physical damage.",cast=0,ccd=1000,d="Absorbs 308 physical damage.  Lasts 15 sec.",dur=15000,n="Damage Absorb",rng={0,0},school=2}
+t[25750]={ad="Absorbs 385 physical damage.",cast=0,ccd=1000,d="Absorbs 385 physical damage.  Lasts 15 sec.",dur=15000,n="Damage Absorb",rng={0,0},school=2}
 t[25751]={ad="Melee attacks made against you have a chance of causing the attacker to be healed for 61.",base=60,cast=0,dur=30000,lvl=60,n="Copy of Judgement of Light",r="Rank 4",rng={0,100},school=2}
 t[25752]={base=1,cast=0,dur=40000,lvl=1,n="Judgement of Light",rng={0,100},school=2}
 t[25753]={base=1,cast=0,lvl=1,n="Judgement of Light",rng={0,100},school=2}
@@ -9720,7 +9720,7 @@ t[28011]={cast=0,dur=120000,n="Summon Mounted Knight",rng={0,0},school=1}
 t[28012]={cast=0,n="Suicide",rng={0,0},school=1}
 t[28018]={cast=0,dur=7200000,n="[PH] Crystal Corpse Timer",rng={0,10},school=1}
 t[28020]={cast=0,n="[PH] Crystal Corpse Despawn",rng={0,0},school=1}
-t[28023]={base=10,cast=3000,cost=95,d="Creates a Minor Healthstone that can be used to instantly restore 120 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=10,n="Create Healthstone",reag={[6265]=1},rng={0,0},school=32}
+t[28023]={base=10,cast=3000,cost=95,d="Creates a Minor Healthstone that can be used to instantly restore 150 health.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=10,n="Create Healthstone",reag={[6265]=1},rng={0,0},school=32}
 t[28024]={cast=0,dur=3600000,n="[PH] Summon Buttress",rng={0,0},school=1}
 t[28025]={cast=0,n="Teleport Left",rng={0,0},school=1}
 t[28026]={cast=0,n="Teleport Right",rng={0,0},school=1}
@@ -10564,7 +10564,7 @@ t[29422]={cast=0,n="Kel'Thuzad Channel Effect",rng={0,0},school=32}
 t[29423]={cast=0,dur=-1,n="Kel'Thuzad Channel",rng={0,0},school=32}
 t[29429]={cast=0,ccd=10000,n="Creature Cooldown (10 sec)",rng={0,0},school=1}
 t[29430]={cast=0,ccd=5000,n="Creature Cooldown (5 sec)",rng={0,0},school=1}
-t[29432]={ad="Absorbs 2000 fire damage.",cast=0,ccd=1000,d="Absorbs 2000 fire damage.  Lasts 1 hour.",dur=3600000,n="Fire Protection",rng={0,0},school=4}
+t[29432]={ad="Absorbs 2500 fire damage.",cast=0,ccd=1000,d="Absorbs 2500 fire damage.  Lasts 1 hour.",dur=3600000,n="Fire Protection",rng={0,0},school=4}
 t[29434]={cast=0,dur=-1,n="Summon Maexxna Spiderling",rng={0,0},school=1}
 t[29437]={cast=0,d="Toss into a Fire Festival Bonfire!",focus=1365,n="Toss Fuel on Bonfire (Activate object effect)",rng={0,40},school=1}
 t[29438]={base=1,cast=0,d="Improves your chance to hit with all spells by 6%.",lvl=1,n="Precision",rng={0,0},school=64}
@@ -17637,10 +17637,10 @@ t[1213610]={cast=5000,d="Creates Enchanted Repellent.",n="Enchanted Repellent",r
 t[1213613]={cast=0,n="Living Stats",rng={0,0},school=1}
 t[1213616]={cast=5000,d="Permanently enchant a piece of chest armor to increase all stats by 4, and Nature Resistance by 15.",n="Enchant Chest - Living Stats",reag={[13458]=10,[16203]=5,[16204]=8,[20725]=2,[234010]=2,[234011]=2},rng={0,0},school=1}
 t[1213619]={cast=0,d="Increases damage done by holy spells and effects by up to 20.",n="Increase Holy Dam 20",rng={0,0},school=8}
-t[1213622]={cast=5000,d="Permanently enchant gloves to increase holy damage by up to 20.",n="Enchant Gloves - Holy Power",reag={[12735]=2,[13180]=5,[14344]=5,[20725]=2},rng={0,0},school=1}
+t[1213622]={cast=5000,d="Permanently enchant gloves to increase holy damage by up to 20.",n="Enchant Gloves - Holy Power",reag={[12735]=1,[13180]=2,[14344]=5,[20725]=2},rng={0,0},school=1}
 t[1213624]={cast=0,d="Your Prayer of Mending gains 2 additional charges.",lvl=1,n="S03 - Item - TAQ - Priest - Healer 2P Bonus",rng={0,0},school=1}
 t[1213625]={cast=0,d="Increases damage done by arcane spells and effects by up to 20.",n="Increase Arcane Dam 20",rng={0,0},school=8}
-t[1213626]={cast=5000,d="Permanently enchant gloves to increase arcane damage by up to 20.",n="Enchant Gloves - Arcane Power",reag={[12753]=2,[14344]=5,[20725]=2},rng={0,0},school=1}
+t[1213626]={cast=5000,d="Permanently enchant gloves to increase arcane damage by up to 20.",n="Enchant Gloves - Arcane Power",reag={[12753]=1,[14344]=5,[20725]=2},rng={0,0},school=1}
 t[1213628]={cast=5000,n="Enchanted Prayer Tome",reag={[12810]=4,[20725]=3,[234003]=2,[234008]=10},rng={0,0},school=1}
 t[1213631]={cast=0,d="Your Circle of Healing now heals the most injured member of the target party for 100% more.",lvl=1,n="S03 - Item - TAQ - Priest - Healer 4P Bonus",rng={0,0},school=1}
 t[1213633]={cast=5000,n="Enchanted Totem",reag={[12810]=3,[20725]=3,[234003]=2,[234012]=10},rng={0,0},school=1}
@@ -21533,11 +21533,11 @@ t[1248528]={cast=5000,d="Permanently enchant gloves to grant +10 skinning skill.
 t[1248530]={cast=0,n="Skinning",rng={0,0},school=1}
 t[1248599]={cast=5000,d="Permanently enchant bracers to give +9 Agility.",n="Enchant Bracer - Superior Agility",reag={[14344]=1,[16203]=3,[16204]=3},rng={0,0},school=1}
 t[1248606]={cast=0,d="Increases damage and healing done by magical spells and effects by up to 55.",n="Increase Spell Dam 55",rng={0,0},school=8}
-t[1248607]={cast=5000,d="Permanently enchant a two-handed melee weapon to increase damage and healing by up to 55.",n="Enchant 2H Weapon - Mighty Spell Power",reag={[7076]=4,[12808]=4,[16203]=6,[20725]=4,[248819]=4,[248820]=2},rng={0,0},school=1}
+t[1248607]={cast=5000,d="Permanently enchant a two-handed melee weapon to increase damage and healing by up to 55.",n="Enchant 2H Weapon - Mighty Spell Power",reag={[7076]=4,[12808]=4,[16203]=6,[20725]=2,[248819]=2,[248820]=2},rng={0,0},school=1}
 t[1248633]={cast=100,dur=10000,n="FX Test Aura",rng={0,50000},school=32}
 t[1248636]={cast=5000,d="Permanently enchant a two-handed melee weapon to increase healing by up to 100 and damage by up to 34.",n="Enchant 2H Weapon - Mighty Healing Power",reag={[16203]=6,[20725]=4,[248819]=4,[248820]=4,[249274]=4,[249726]=4},rng={0,0},school=1}
 t[1248637]={cast=0,d="Increases healing done by spells and effects by up to 100 and damage done by up to 34.",n="Increase Healing 100",rng={0,0},school=1}
-t[1248640]={cast=5000,d="Permanently enchant gloves to increase Strength by 15.",n="Enchant Gloves - Superior Strength",reag={[7076]=4,[16203]=8,[20725]=4},rng={0,0},school=1}
+t[1248640]={cast=5000,d="Permanently enchant gloves to increase Strength by 15.",n="Enchant Gloves - Superior Strength",reag={[7076]=2,[16203]=8,[20725]=4},rng={0,0},school=1}
 t[1248645]={cast=5000,d="Permanently enchant gloves to increase Nature damage by up to 20.",n="Enchant Gloves - Natural Power",reag={[14344]=5,[20725]=2,[248822]=4},rng={0,0},school=1}
 t[1248647]={cast=0,d="Increases damage done by Nature spells and effects by up to 20.",n="Increase Nature Dam 20",rng={0,0},school=1}
 t[1248650]={cast=10000,d="Creates a brilliant wand.",focus=2266,n="Brilliant Wand",reag={[11291]=1,[14344]=2,[16203]=1,[16204]=3},rng={0,0},school=1}
@@ -21564,7 +21564,7 @@ t[1248759]={cast=0,d="Healed for 5% of maximum health.",n="Recovery",rng={0,0},s
 t[1248760]={cast=5000,d="Permanently enchant a Melee Weapon to trigger Recovery when you are Parried or Dodged, healing you for 5% of your maximum health. Cannot occur more often than once every 10 sec.",n="Enchant Weapon - Recovery",reag={[2775]=4,[11082]=6,[11083]=6,[11084]=4,[249391]=4},rng={0,0},school=1}
 t[1248761]={cast=0,n="Recovery",rng={0,0},school=2}
 t[1248802]={cast=2000,d="Summons a spike of corrupted wind, inflicting Nature damage.",gcd=1500,lvl=20,n="Wind Spike",rng={0,13},school=8}
-t[1248805]={cast=5000,d="Permanently enchant a Melee Weapon to have a chance to trigger Revelation when a non-periodic spell fails to critically strike. Revelation grants 100% increased critical strike chance to the next non-periodic spell cast. Revelation's chance to trigger is diminished as your critical strike chance increases.",n="Enchant Weapon - Revelation",reag={[11082]=2,[11083]=8,[11084]=6,[249409]=4,[249410]=4},rng={0,0},school=1}
+t[1248805]={cast=5000,d="Permanently enchant a Melee Weapon to have a chance to trigger Revelation when a non-periodic spell fails to critically strike. Revelation grants 100% increased critical strike chance to the next non-periodic spell cast. Revelation's chance to trigger is diminished as your critical strike chance increases.",n="Enchant Weapon - Revelation",reag={[11082]=2,[11083]=8,[11084]=6,[249409]=2,[249410]=4},rng={0,0},school=1}
 t[1248806]={cast=0,n="Revelation",rng={0,0},school=2}
 t[1248808]={ad="Critical Strike chance of your next non-periodic spell increased by 100%.",cast=0,dur=15000,n="Revelation",rng={0,0},school=1}
 t[1248947]={cast=2500,d="Slows the target and inflicts Nature damage over time.",dur=10000,lvl=20,max=70,n="Fel-Tainted Spittle",rng={0,30},school=8}
@@ -21572,19 +21572,19 @@ t[1248956]={cast=0,n="Uber Invis",rng={0,50000},school=1}
 t[1248974]={cast=10000,d="Creates talons of wrath.",n="Talons of Wrath",reag={[11175]=4,[11176]=6,[11178]=2,[11291]=1,[249409]=1,[249430]=2},rng={0,0},school=1}
 t[1248996]={cast=0,d="Causes Wrath to have a $h% chance to restore 35 Mana.",n="Improved Wrath",rng={0,0},school=1}
 t[1249005]={cast=0,d="Reduces the mana cost of your Seal spells by 5%.",n="Seal Cost Reduction",rng={0,0},school=1}
-t[1249006]={cast=10000,d="Creates a libram of invocation.",n="Libram of Invocation",reag={[2289]=4,[11175]=3,[11176]=4,[11178]=3,[249409]=1,[249430]=2},rng={0,0},school=1}
+t[1249006]={cast=10000,d="Creates a libram of invocation.",n="Libram of Invocation",reag={[2289]=4,[11175]=3,[11176]=4,[11178]=2,[249409]=1,[249430]=2},rng={0,0},school=1}
 t[1249011]={cast=0,d="Reduces the cooldown of Grounding Totem by ${1000/-1000} sec.",n="Totem of Ancestral Protection",rng={0,0},school=1}
 t[1249012]={ad="All damage and healing increased by 2%.",cast=0,d="Increases all damage and healing by 2%.",dur=12000,n="Fury of the Ancestors",rng={0,100},school=8}
-t[1249015]={cast=10000,n="Totem of Ancestral Protection",reag={[11175]=2,[11176]=2,[11178]=4,[11291]=2,[249410]=2,[249432]=4},rng={0,0},school=1}
-t[1249019]={cast=5000,d="Permanently enchant a necklace to increase Strength by 5.",n="Enchant Necklace - Strength",reag={[11175]=4,[11176]=10,[11178]=4,[249410]=4,[249425]=4},rng={0,0},school=1}
+t[1249015]={cast=10000,n="Totem of Ancestral Protection",reag={[11175]=2,[11176]=2,[11178]=2,[11291]=2,[249410]=2,[249432]=4},rng={0,0},school=1}
+t[1249019]={cast=5000,d="Permanently enchant a necklace to increase Strength by 5.",n="Enchant Necklace - Strength",reag={[11175]=4,[11176]=10,[11178]=2,[249410]=4,[249425]=4},rng={0,0},school=1}
 t[1249033]={ad="Diseased and weakened.",cast=0,d="Lowers Strength and Stamina for the duration of the disease.",dur=900000,lvl=60,n="Lingering Fel Disease",rng={0,5},school=8}
-t[1249057]={cast=5000,d="Permanently enchant a necklace to increase spell damage and healing by up to 6.",n="Enchant Necklace - Spell Power",reag={[11175]=5,[11176]=8,[11178]=3,[249409]=4,[249430]=4},rng={0,0},school=1}
-t[1249058]={cast=5000,d="Permanently enchant a necklace to increase healing by up to 11 and spell damage by up to 4.",n="Enchant Necklace - Healing Power",reag={[11175]=3,[11176]=4,[11178]=5,[249391]=4,[249424]=4},rng={0,0},school=1}
-t[1249059]={cast=5000,d="Permanently enchant a necklace to increase Agility by 5.",n="Enchant Necklace - Agility",reag={[11175]=2,[11176]=6,[11178]=8,[249410]=4,[249430]=4},rng={0,0},school=1}
-t[1249060]={cast=5000,d="Permanently enchant a necklace to increase defense skill by 5.",n="Enchant Necklace - Deflection",reag={[11175]=8,[11176]=2,[11178]=2,[249409]=4,[249430]=4},rng={0,0},school=1}
-t[1249061]={cast=10000,d="Creates a radiant staff.",n="Radiant Staff",reag={[11175]=4,[11176]=6,[11177]=2,[11178]=6,[11291]=4,[249409]=2,[249430]=4},rng={0,0},school=1}
-t[1249064]={cast=10000,d="Creates a dreamstaff.",n="Dreamstaff",reag={[11175]=6,[11176]=8,[11177]=4,[11178]=4,[11291]=4,[249409]=2,[249430]=4},rng={0,0},school=1}
-t[1249069]={cast=10000,d="Creates a truesilver conduit.",n="Truesilver Conduit",reag={[11175]=2,[11176]=3,[11177]=1,[11178]=3,[11291]=2,[249409]=1,[249430]=2},rng={0,0},school=1}
+t[1249057]={cast=5000,d="Permanently enchant a necklace to increase spell damage and healing by up to 6.",n="Enchant Necklace - Spell Power",reag={[11175]=5,[11176]=8,[11178]=2,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1249058]={cast=5000,d="Permanently enchant a necklace to increase healing by up to 11 and spell damage by up to 4.",n="Enchant Necklace - Healing Power",reag={[11175]=3,[11176]=4,[11178]=2,[249391]=4,[249424]=4},rng={0,0},school=1}
+t[1249059]={cast=5000,d="Permanently enchant a necklace to increase Agility by 5.",n="Enchant Necklace - Agility",reag={[11175]=2,[11176]=6,[11178]=2,[249410]=4,[249430]=2},rng={0,0},school=1}
+t[1249060]={cast=5000,d="Permanently enchant a necklace to increase defense skill by 5.",n="Enchant Necklace - Deflection",reag={[11175]=8,[11176]=2,[11178]=2,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1249061]={cast=10000,d="Creates a radiant staff.",n="Radiant Staff",reag={[11175]=4,[11176]=6,[11177]=2,[11178]=4,[11291]=4,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1249064]={cast=10000,d="Creates a dreamstaff.",n="Dreamstaff",reag={[11175]=6,[11176]=8,[11177]=2,[11178]=4,[11291]=4,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1249069]={cast=10000,d="Creates a truesilver conduit.",n="Truesilver Conduit",reag={[11175]=2,[11176]=3,[11177]=2,[11178]=3,[11291]=2,[249409]=1,[249430]=2},rng={0,0},school=1}
 t[1249070]={cast=10000,d="Creates a twisting essence jar.",n="Twisting Essence Jar",reag={[6037]=4,[11135]=12,[11175]=12,[249409]=1,[249430]=2},rng={0,0},school=1}
 t[1249071]={cast=5000,d="Enchant a piece of chest armor so it has a 25% chance per hit of giving you 50 points of damage absorption. Cannot occur more often than once every 5 sec.",n="Enchant Chest - Absorption",reag={[11175]=4,[11176]=10,[11178]=2},rng={0,0},school=1}
 t[1249072]={cast=0,n="Absorption",rng={0,0},school=1}
@@ -21596,9 +21596,9 @@ t[1249113]={ad="Attack Power Increased by $w1.",cast=0,d="Increases Attack Power
 t[1249114]={cast=3000,focus=543,n="Dormant Heart of the Mountain",reag={[7080]=1,[11382]=1,[14343]=3},rng={0,0},school=1}
 t[1249118]={ad="Your casts of $?s2060[Greater Heal]?s5185[Healing Touch]?s331[Healing Wave]?s635[Holy Light][Greater Heal, Healing Touch, Healing Wave, or Holy Light] in combat grant up to 40 increased healing and up to 13 increased damage for 15 sec.",cast=0,d="Your casts of $?s2060[Greater Heal]?s5185[Healing Touch]?s331[Healing Wave]?s635[Holy Light][Greater Heal, Healing Touch, Healing Wave, or Holy Light] in combat grant up to 40 increased healing and up to 13 increased damage for 15 sec.",n="Eternal Power",rng={0,0},school=2}
 t[1249119]={ad="Healing done increased by up to 40 and spell damage done increased by up to 13.",cast=0,d="Increases healing done by up to 40 and spell damage done by up to 13 for 15 sec.",dur=15000,n="Eternal Power",rng={0,40},school=64}
-t[1249128]={cast=10000,d="Creates an idol of the dream.",focus=2266,n="Idol of the Dream",reag={[11291]=4,[14344]=2,[16203]=4,[16204]=6,[249409]=2,[249430]=4,[249431]=8},rng={0,0},school=1}
-t[1249152]={cast=10000,d="Creates a libram of holy alacrity.",focus=2266,n="Libram of Holy Alacrity",reag={[10308]=4,[14344]=4,[16203]=3,[16204]=4,[249409]=2,[249430]=4,[249431]=8},rng={0,0},school=1}
-t[1249154]={cast=10000,d="Creates a totem of thunder.",focus=2266,n="Totem of Thunder",reag={[11291]=4,[14344]=1,[16203]=8,[16204]=10,[249409]=2,[249430]=4,[249431]=8},rng={0,0},school=1}
+t[1249128]={cast=10000,d="Creates an idol of the dream.",focus=2266,n="Idol of the Dream",reag={[11291]=4,[14344]=2,[16203]=4,[16204]=6,[249409]=2,[249430]=2,[249431]=4},rng={0,0},school=1}
+t[1249152]={cast=10000,d="Creates a libram of holy alacrity.",focus=2266,n="Libram of Holy Alacrity",reag={[10308]=4,[14344]=4,[16203]=3,[16204]=4,[249409]=2,[249430]=2,[249431]=4},rng={0,0},school=1}
+t[1249154]={cast=10000,d="Creates a totem of thunder.",focus=2266,n="Totem of Thunder",reag={[11291]=4,[14344]=1,[16203]=8,[16204]=10,[249409]=2,[249430]=2,[249431]=4},rng={0,0},school=1}
 t[1249183]={cast=0,dur=-1,lvl=60,max=60,n="Fraxinus the Younger",rng={0,50000},school=1}
 t[1249500]={cast=0,ccd=1000,d="$@spelldesc433 If you spend at least 10 sec eating, you will become well fed and gain 2 Attack Power for 15 min. $@spelldesc1243969",dur=10000,n="Nutritious Food",rng={0,0},school=1}
 t[1249501]={cast=0,ccd=1000,d="$@spelldesc433 If you spend at least 10 sec eating, you will become well fed and gain 1 Spell Damage for 15 min. $@spelldesc1243969",dur=10000,n="Nutritious Food",rng={0,0},school=1}
@@ -21694,13 +21694,25 @@ t[1250207]={cast=0,lvl=1,n="Tracking [DNT]",rng={0,50000},school=1}
 t[1250226]={ad="Are you ready to begin your quest?",cast=0,d="Are you ready to begin your quest?",dur=300000,lvl=20,n="Quest",ptype=1,rng={0,0},school=1}
 t[1250228]={cast=0,dur=180000,n="[DNT] Stage Spawn",rng={0,50},school=1}
 t[1250266]={cast=0,d="Shoots at an enemy, inflicting Physical damage.",lvl=20,n="Shoot",rng={0,100},school=1}
+t[1250289]={cast=0,dur=-1,n="(DNT) Bandalar Spawn Visuals Aura",rng={0,0},school=1}
 t[1250313]={cast=0,dur=-1,n="(DNT) Frozen Treant Visuals",rng={0,0},school=1}
+t[1250316]={ad="Periodically summoning inactive Treants.",cast=0,dur=10000,n="Force of Nature",rng={0,0},school=1}
+t[1250320]={cast=0,n="Force of Nature",rng={0,50000},school=1}
+t[1250350]={cast=0,dur=-1,n="Force of Nature",rng={0,50000},school=1}
+t[1250357]={cast=5000,n="Force of Nature",rng={0,0},school=1}
+t[1250381]={ad="Entangled in powerful roots and unable to move.",cast=3000,dur=9000,n="Entangling Roots",rng={0,0},school=1}
+t[1250387]={ad="Primed to explode, dealing $1250396S1 Nature damage to yourself and nearby allies.",cast=2000,d="Primal magic primes the target to explode, dealing $1250396S1 damage to the target and their nearby allies after $t1 sec.",dur=6000,n="Heaven's Wrath",rng={0,0},school=1}
+t[1250396]={cast=0,d="Deals $S1 Nature damage to the target and all allies within $r1 yds.",n="Heaven's Wrath",rng={0,10},school=8}
 t[1250418]={cast=0,dur=5000,n="Quest Invisibility",rng={0,0},school=1}
 t[1250419]={cast=0,dur=6000,n="Nether Grip",rng={0,60},school=32}
 t[1250421]={ad="Disintegrating.",cast=0,dur=-1,lvl=13,n="Withering Link",rng={0,0},school=1}
 t[1250423]={ad="Movement speed increased by 15%\nAttack speed increased by 75%\nDamage done increased by 25%",cast=0,dur=10000,n="Demonic Frenzy",rng={0,0},school=1}
 t[1250425]={cast=0,dur=5000,n="Quest Invisibility",rng={0,0},school=1}
 t[1250426]={ad="Movement speed reduced by 99%.\nTime between attacks increased by 500%.\nStrength reduced by $s3%.",cast=0,d="Increases the time between an enemy's attacks by 500% and reduces its movement by 99%, in addition to reducing its Strength by $s3%. Lasts 5 sec.",dur=5000,lvl=1,max=1,n="Cripple",pct=8,rng={0,30},school=32}
+t[1250462]={ad="Surrounded by magical thorns, dealing $S1 Nature damage when attacked in melee.",cast=0,d="Magical thorns deal $S1 Nature damage to anyone who attacks in melee.",n="Thorns Aura",rng={0,0},school=8}
+t[1250467]={ad="Absorbs 10 damage before breaking.",cast=0,dur=-1,n="Barkskin",rng={0,0},school=1}
+t[1250468]={ad="Heals self and nearby creatures for 5 every $t1 sec.",cast=0,d="Regenerates all nearby group members for 5 every $t1 sec for $d. Druid must channel to maintain the spell.",dur=-1,lvl=20,n="Tranquility",rng={0,0},school=8}
+t[1250494]={cast=1000,d="Swings at the target, dealing $S1 Nature damage to all targets in a cone.",n="Wild Slash",rng={0,15},school=8}
 t[1250535]={n="Eclipse Landing"}
 t[1250617]={cast=0,dur=25000,n="The Allfur",rng={0,100},school=1}
 t[1250618]={cast=0,dur=1800000,n="The Allfur",rng={0,100},school=1}
@@ -21920,43 +21932,43 @@ t[1252294]={cast=25000,focus=1,n="Shining Mithril Gauntlet",reag={[3486]=2,[3860
 t[1252295]={cast=25000,focus=1,n="Officer's Boots",reag={[1529]=4,[3486]=4,[3859]=4},rng={0,0},school=1}
 t[1252296]={cast=25000,focus=1,n="Sentinel's Boots",reag={[3486]=4,[3859]=4,[8831]=4},rng={0,0},school=1}
 t[1252297]={cast=25000,focus=1,n="Warder's Boots",reag={[3486]=4,[3859]=4,[7971]=4},rng={0,0},school=1}
-t[1252298]={cast=25000,focus=1,n="Prefect's Boots",reag={[3486]=4,[3859]=4,[13926]=4},rng={0,0},school=1}
+t[1252298]={cast=25000,focus=1,n="Prefect's Boots",reag={[3486]=4,[3859]=4,[13926]=1},rng={0,0},school=1}
 t[1252299]={cast=25000,focus=1,n="Justicar's Boots",reag={[3486]=4,[3859]=4,[7079]=4},rng={0,0},school=1}
 t[1252300]={cast=25000,focus=1,n="Officer's Gloves",reag={[1529]=4,[7966]=4,[12359]=8},rng={0,0},school=1}
 t[1252301]={cast=25000,focus=1,n="Sentinel's Gloves",reag={[7966]=4,[8831]=4,[12359]=8},rng={0,0},school=1}
 t[1252302]={cast=25000,focus=1,n="Warder's Gloves",reag={[7966]=4,[7971]=4,[12359]=8},rng={0,0},school=1}
-t[1252303]={cast=25000,focus=1,n="Prefect's Gloves",reag={[7966]=4,[12359]=8,[13926]=4},rng={0,0},school=1}
+t[1252303]={cast=25000,focus=1,n="Prefect's Gloves",reag={[7966]=4,[12359]=8,[13926]=1},rng={0,0},school=1}
 t[1252304]={cast=25000,focus=1,n="Justicar's Gloves",reag={[7079]=4,[7966]=4,[12359]=8},rng={0,0},school=1}
 t[1252305]={cast=25000,focus=1,n="Officer's Belt",reag={[1529]=2,[3486]=2,[3575]=6},rng={0,0},school=1}
 t[1252306]={cast=25000,focus=1,n="Sentinel's Belt",reag={[3486]=2,[3575]=6,[8831]=2},rng={0,0},school=1}
 t[1252307]={cast=25000,focus=1,n="Warder's Belt",reag={[3486]=2,[3575]=6,[7971]=2},rng={0,0},school=1}
-t[1252308]={cast=25000,focus=1,n="Prefect's Belt",reag={[3486]=2,[3575]=6,[13926]=2},rng={0,0},school=1}
+t[1252308]={cast=25000,focus=1,n="Prefect's Belt",reag={[3486]=2,[3575]=6,[13926]=1},rng={0,0},school=1}
 t[1252309]={cast=25000,focus=1,n="Justicar's Belt",reag={[3486]=2,[3575]=6,[7079]=2},rng={0,0},school=1}
-t[1252310]={cast=25000,focus=1,n="Officer's Sabatons",reag={[1529]=6,[7966]=3,[12359]=20,[249410]=4,[249427]=4,[249432]=4},rng={0,0},school=1}
-t[1252311]={cast=25000,focus=1,n="Sentinel's Sabatons",reag={[7966]=3,[8831]=6,[12359]=20,[249410]=4,[249427]=4,[249432]=4},rng={0,0},school=1}
-t[1252312]={cast=25000,focus=1,n="Warder's Sabatons",reag={[7966]=3,[7971]=6,[12359]=20,[249410]=4,[249427]=4,[249432]=4},rng={0,0},school=1}
-t[1252313]={cast=25000,focus=1,n="Prefect's Sabatons",reag={[7966]=3,[12359]=20,[13926]=6,[249410]=4,[249427]=4,[249432]=4},rng={0,0},school=1}
-t[1252314]={cast=25000,focus=1,n="Justicar's Sabatons",reag={[7079]=6,[7966]=3,[12359]=20,[249410]=4,[249427]=4,[249432]=4},rng={0,0},school=1}
+t[1252310]={cast=25000,focus=1,n="Officer's Sabatons",reag={[1529]=6,[7966]=3,[12359]=12,[249410]=4,[249427]=4,[249432]=4},rng={0,0},school=1}
+t[1252311]={cast=25000,focus=1,n="Sentinel's Sabatons",reag={[7966]=3,[8831]=6,[12359]=12,[249410]=4,[249427]=4,[249432]=4},rng={0,0},school=1}
+t[1252312]={cast=25000,focus=1,n="Warder's Sabatons",reag={[7966]=3,[7971]=3,[12359]=12,[249410]=4,[249427]=4,[249432]=4},rng={0,0},school=1}
+t[1252313]={cast=25000,focus=1,n="Prefect's Sabatons",reag={[7966]=3,[12359]=12,[13926]=1,[249410]=4,[249427]=4,[249432]=4},rng={0,0},school=1}
+t[1252314]={cast=25000,focus=1,n="Justicar's Sabatons",reag={[7079]=3,[7966]=3,[12359]=12,[249410]=4,[249427]=4,[249432]=4},rng={0,0},school=1}
 t[1252315]={cast=25000,focus=1,n="Officer's Gauntlet",reag={[1529]=4,[3486]=4,[3859]=10,[249410]=2,[249432]=4},rng={0,0},school=1}
 t[1252316]={cast=25000,focus=1,n="Sentinel's Gauntlet",reag={[3486]=4,[3859]=10,[8831]=4,[249410]=2,[249432]=4},rng={0,0},school=1}
-t[1252317]={cast=25000,focus=1,n="Warder's Gauntlet",reag={[3486]=4,[3859]=10,[7971]=4,[249410]=2,[249432]=4},rng={0,0},school=1}
-t[1252318]={cast=25000,focus=1,n="Prefect's Gauntlet",reag={[3486]=4,[3859]=10,[13926]=4,[249410]=2,[249432]=4},rng={0,0},school=1}
-t[1252319]={cast=25000,focus=1,n="Justicar's Gauntlet",reag={[3486]=4,[3859]=10,[7079]=4,[249410]=2,[249432]=4},rng={0,0},school=1}
-t[1252320]={cast=25000,focus=1,n="Officer's Waistguard",reag={[1529]=10,[7966]=4,[12359]=24,[249410]=6,[249432]=6},rng={0,0},school=1}
-t[1252321]={cast=25000,focus=1,n="Sentinel's Waistguard",reag={[7966]=4,[8831]=10,[12359]=24,[249410]=6,[249432]=6},rng={0,0},school=1}
-t[1252322]={cast=25000,focus=1,n="Warder's Waistguard",reag={[7966]=4,[7971]=10,[12359]=24,[249410]=6,[249432]=6},rng={0,0},school=1}
-t[1252323]={cast=25000,focus=1,n="Prefect's Waistguard",reag={[7966]=4,[12359]=24,[13926]=10,[249410]=6,[249432]=6},rng={0,0},school=1}
-t[1252324]={cast=25000,focus=1,n="Justicar's Waistguard",reag={[7079]=10,[7966]=4,[12359]=24,[249410]=6,[249432]=6},rng={0,0},school=1}
-t[1252325]={cast=25000,focus=1,n="Officer's Pauldrons",reag={[1529]=8,[3860]=20,[7966]=2,[11139]=1,[249410]=4,[249432]=6},rng={0,0},school=1}
-t[1252326]={cast=25000,focus=1,n="Sentinel's Pauldrons",reag={[3860]=20,[7966]=2,[8831]=8,[11139]=1,[249410]=4,[249432]=6},rng={0,0},school=1}
-t[1252327]={cast=25000,focus=1,n="Warder's Pauldrons",reag={[3860]=20,[7966]=2,[7971]=8,[11139]=1,[249410]=4,[249432]=6},rng={0,0},school=1}
-t[1252328]={cast=25000,focus=1,n="Prefect's Pauldrons",reag={[3860]=20,[7966]=2,[11139]=1,[13926]=8,[249410]=4,[249432]=6},rng={0,0},school=1}
-t[1252329]={cast=25000,focus=1,n="Justicar's Pauldrons",reag={[3860]=20,[7079]=8,[7966]=2,[11139]=1,[249410]=4,[249432]=6},rng={0,0},school=1}
-t[1252330]={cast=25000,focus=1,n="Officer's Wristguards",reag={[1529]=6,[7966]=2,[11139]=1,[12359]=16,[249410]=4,[249432]=6},rng={0,0},school=1}
-t[1252331]={cast=25000,focus=1,n="Sentinel's Wristguards",reag={[7966]=2,[8831]=6,[11139]=1,[12359]=16,[249410]=4,[249432]=6},rng={0,0},school=1}
-t[1252332]={cast=25000,focus=1,n="Warder's Wristguards",reag={[7966]=2,[7971]=6,[11139]=1,[12359]=16,[249410]=4,[249432]=6},rng={0,0},school=1}
-t[1252333]={cast=25000,focus=1,n="Prefect's Wristguards",reag={[7966]=2,[11139]=1,[12359]=16,[13926]=6,[249410]=4,[249432]=6},rng={0,0},school=1}
-t[1252334]={cast=25000,focus=1,n="Justicar's Wristguards",reag={[7079]=6,[7966]=2,[11139]=1,[12359]=16,[249410]=4,[249432]=6},rng={0,0},school=1}
+t[1252317]={cast=25000,focus=1,n="Warder's Gauntlet",reag={[3486]=4,[3859]=10,[7971]=2,[249410]=2,[249432]=4},rng={0,0},school=1}
+t[1252318]={cast=25000,focus=1,n="Prefect's Gauntlet",reag={[3486]=4,[3859]=10,[13926]=1,[249410]=2,[249432]=4},rng={0,0},school=1}
+t[1252319]={cast=25000,focus=1,n="Justicar's Gauntlet",reag={[3486]=4,[3859]=10,[7079]=2,[249410]=2,[249432]=4},rng={0,0},school=1}
+t[1252320]={cast=25000,focus=1,n="Officer's Waistguard",reag={[1529]=10,[7966]=4,[12359]=16,[249410]=6,[249432]=6},rng={0,0},school=1}
+t[1252321]={cast=25000,focus=1,n="Sentinel's Waistguard",reag={[7966]=4,[8831]=10,[12359]=16,[249410]=6,[249432]=6},rng={0,0},school=1}
+t[1252322]={cast=25000,focus=1,n="Warder's Waistguard",reag={[7966]=4,[7971]=5,[12359]=16,[249410]=6,[249432]=6},rng={0,0},school=1}
+t[1252323]={cast=25000,focus=1,n="Prefect's Waistguard",reag={[7966]=4,[12359]=16,[13926]=1,[249410]=6,[249432]=6},rng={0,0},school=1}
+t[1252324]={cast=25000,focus=1,n="Justicar's Waistguard",reag={[7079]=5,[7966]=4,[12359]=16,[249410]=6,[249432]=6},rng={0,0},school=1}
+t[1252325]={cast=25000,focus=1,n="Officer's Pauldrons",reag={[1529]=8,[3860]=12,[7966]=2,[11139]=1,[249410]=4,[249432]=6},rng={0,0},school=1}
+t[1252326]={cast=25000,focus=1,n="Sentinel's Pauldrons",reag={[3860]=12,[7966]=2,[8831]=8,[11139]=1,[249410]=4,[249432]=6},rng={0,0},school=1}
+t[1252327]={cast=25000,focus=1,n="Warder's Pauldrons",reag={[3860]=12,[7966]=2,[7971]=4,[11139]=1,[249410]=4,[249432]=6},rng={0,0},school=1}
+t[1252328]={cast=25000,focus=1,n="Prefect's Pauldrons",reag={[3860]=12,[7966]=2,[11139]=1,[13926]=1,[249410]=4,[249432]=6},rng={0,0},school=1}
+t[1252329]={cast=25000,focus=1,n="Justicar's Pauldrons",reag={[3860]=12,[7079]=4,[7966]=2,[11139]=1,[249410]=4,[249432]=6},rng={0,0},school=1}
+t[1252330]={cast=25000,focus=1,n="Officer's Wristguards",reag={[1529]=6,[7966]=2,[11139]=1,[12359]=10,[249410]=4,[249432]=6},rng={0,0},school=1}
+t[1252331]={cast=25000,focus=1,n="Sentinel's Wristguards",reag={[7966]=2,[8831]=6,[11139]=1,[12359]=10,[249410]=4,[249432]=6},rng={0,0},school=1}
+t[1252332]={cast=25000,focus=1,n="Warder's Wristguards",reag={[7966]=2,[7971]=3,[11139]=1,[12359]=10,[249410]=4,[249432]=6},rng={0,0},school=1}
+t[1252333]={cast=25000,focus=1,n="Prefect's Wristguards",reag={[7966]=2,[11139]=1,[12359]=10,[13926]=1,[249410]=4,[249432]=6},rng={0,0},school=1}
+t[1252334]={cast=25000,focus=1,n="Justicar's Wristguards",reag={[7079]=3,[7966]=2,[11139]=1,[12359]=10,[249410]=4,[249432]=6},rng={0,0},school=1}
 t[1252335]={cast=25000,focus=1,n="Blessed Plate Pauldrons",reag={[8170]=6,[12359]=20,[12361]=1},rng={0,0},school=1}
 t[1252336]={cast=25000,focus=1,n="Blessed Plate Boots",reag={[8170]=6,[12359]=24,[12361]=1},rng={0,0},school=1}
 t[1252337]={cast=25000,focus=1,n="Blessed Plate Gauntlet",reag={[12359]=20,[12361]=2},rng={0,0},school=1}
@@ -21966,9 +21978,9 @@ t[1252340]={cast=25000,focus=1,n="Blessed Plate Leggings",reag={[12359]=40,[1236
 t[1252341]={cast=25000,focus=1,n="Blessed Plate Belt",reag={[7071]=1,[8170]=6,[12359]=18,[12361]=1},rng={0,0},school=1}
 t[1252342]={cast=25000,focus=1,n="Blessed Plate Helm",reag={[12359]=30,[12361]=2},rng={0,0},school=1}
 t[1252343]={cast=25000,focus=1,n="Blessed Plate Chest",reag={[12359]=36,[12361]=2},rng={0,0},school=1}
-t[1252344]={cast=25000,focus=2261,n="Enriched Thorium Breastplate",reag={[7078]=4,[7082]=4,[249726]=4,[251290]=8,[251291]=24},rng={0,0},school=1}
-t[1252345]={cast=25000,focus=2261,n="Enriched Thorium Leggings",reag={[7082]=6,[249726]=3,[251290]=10,[251291]=20},rng={0,0},school=1}
-t[1252346]={cast=25000,focus=2261,n="Enriched Thorium Helm",reag={[7078]=6,[249726]=3,[251290]=6,[251291]=16},rng={0,0},school=1}
+t[1252344]={cast=25000,focus=2261,n="Enriched Thorium Breastplate",reag={[7078]=4,[7082]=4,[249726]=4,[251290]=8,[251291]=16},rng={0,0},school=1}
+t[1252345]={cast=25000,focus=2261,n="Enriched Thorium Leggings",reag={[7082]=6,[249726]=3,[251290]=10,[251291]=12},rng={0,0},school=1}
+t[1252346]={cast=25000,focus=2261,n="Enriched Thorium Helm",reag={[7078]=6,[249726]=3,[251290]=6,[251291]=10},rng={0,0},school=1}
 t[1252347]={cast=25000,focus=2261,n="Champion's Legplates",reag={[7082]=10,[13512]=2,[251290]=12,[251291]=20},rng={0,0},school=1}
 t[1252348]={cast=25000,focus=2261,n="Stalwart Helm",reag={[7910]=10,[7971]=20,[12359]=80,[12800]=4,[251290]=12},rng={0,0},school=1}
 t[1252349]={cast=25000,focus=2261,n="Martyr's Legplates",reag={[7078]=10,[13511]=2,[251290]=12,[251291]=20},rng={0,0},school=1}
@@ -21984,13 +21996,13 @@ t[1252358]={cast=25000,focus=1,n="Mithril Claws",reag={[1529]=1,[3860]=8,[4234]=
 t[1252359]={cast=25000,focus=1,n="Mithril Claymore",reag={[3577]=6,[3860]=16,[4234]=4,[7966]=2},rng={0,0},school=1}
 t[1252360]={cast=25000,focus=1,n="Mithril Stiletto",reag={[1210]=6,[3577]=2,[3860]=16,[7966]=1},rng={0,0},school=1}
 t[1252361]={cast=25000,focus=1,n="Charged Mithril Battleaxe",reag={[3860]=20,[4234]=4,[7082]=6,[7966]=4},rng={0,0},school=1}
-t[1252362]={cast=25000,focus=1,n="Thorium Greatmace",reag={[7076]=4,[12359]=30,[12644]=2,[249726]=10,[251291]=4},rng={0,0},school=1}
-t[1252363]={cast=25000,focus=1,n="Thorium Cestus",reag={[7082]=4,[12359]=20,[12644]=1,[249726]=10,[251291]=8},rng={0,0},school=1}
+t[1252362]={cast=25000,focus=1,n="Thorium Greatmace",reag={[7076]=4,[12359]=18,[12644]=2,[249726]=10,[251291]=4},rng={0,0},school=1}
+t[1252363]={cast=25000,focus=1,n="Thorium Cestus",reag={[7082]=4,[12359]=12,[12644]=1,[249726]=10,[251291]=6},rng={0,0},school=1}
 t[1252364]={cast=25000,focus=1,n="Thorium Poleaxe",reag={[8170]=4,[12359]=20,[12803]=4,[249726]=10,[251291]=6},rng={0,0},school=1}
 t[1252365]={cast=25000,focus=1,n="Bold Dirk",reag={[7082]=4,[8170]=4,[12359]=30,[249726]=10},rng={0,0},school=1}
 t[1252366]={cast=25000,focus=2261,n="Stormcarver",reag={[12644]=2,[249726]=10,[251290]=20},rng={0,0},school=1}
 t[1252367]={cast=25000,focus=2261,n="Bagh Nakh",reag={[7910]=4,[12361]=4,[249726]=10,[251290]=10,[251291]=10},rng={0,0},school=1}
-t[1252368]={cast=25000,focus=2261,n="Legionite Glaive",reag={[248820]=4,[248822]=1,[249726]=10,[251290]=15,[251291]=8},rng={0,0},school=1}
+t[1252368]={cast=25000,focus=2261,n="Legionite Glaive",reag={[248820]=4,[248822]=1,[249726]=10,[251290]=15,[251291]=6},rng={0,0},school=1}
 t[1252460]={cast=0,n="Wind Rush",rng={0,20},school=1}
 t[1252482]={cast=0,dur=10000,n="Lower Lift",rng={0,60},school=1}
 t[1252512]={cast=0,n="Lower Lift",rng={0,60},school=1}
@@ -22127,30 +22139,30 @@ t[1254980]={cast=12500,n="Charged Scorpid Bracers",reag={[7069]=2,[8170]=2,[1434
 t[1254981]={cast=12500,n="Supple Scorpid Shoulders",reag={[8170]=9,[14341]=1,[15408]=6},rng={0,0},school=1}
 t[1254982]={cast=12500,n="Mender's Mail Belt",reag={[5500]=8,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
 t[1254983]={cast=12500,n="Skirmisher's Mail Belt",reag={[3864]=8,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
-t[1254984]={cast=12500,n="Skycaller's Mail Belt",reag={[7070]=8,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
-t[1254985]={cast=12500,n="Stalker's Mail Belt",reag={[7069]=8,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
+t[1254984]={cast=12500,n="Skycaller's Mail Belt",reag={[7070]=3,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
+t[1254985]={cast=12500,n="Stalker's Mail Belt",reag={[7069]=3,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
 t[1254986]={cast=12500,n="Mender's Mail Gauntlets",reag={[4304]=16,[5500]=4,[8172]=2},rng={0,0},school=1}
 t[1254987]={cast=12500,n="Skirmisher's Mail Gauntlets",reag={[3864]=4,[4304]=16,[8172]=2},rng={0,0},school=1}
-t[1254988]={cast=12500,n="Skycaller's Mail Gauntlets",reag={[4304]=16,[7070]=4,[8172]=2},rng={0,0},school=1}
-t[1254989]={cast=12500,n="Stalker's Mail Gauntlets",reag={[4304]=16,[7069]=4,[8172]=2},rng={0,0},school=1}
+t[1254988]={cast=12500,n="Skycaller's Mail Gauntlets",reag={[4304]=16,[7070]=2,[8172]=2},rng={0,0},school=1}
+t[1254989]={cast=12500,n="Stalker's Mail Gauntlets",reag={[4304]=16,[7069]=2,[8172]=2},rng={0,0},school=1}
 t[1254990]={cast=12500,n="Charged Scorpid Shoulders",reag={[7069]=2,[8170]=4,[14341]=1,[15408]=8},rng={0,0},school=1}
 t[1254991]={cast=12500,n="Supple Scorpid Bracers",reag={[8170]=7,[14341]=1,[15408]=2},rng={0,0},school=1}
 t[1254992]={cast=12500,n="Charged Scorpid Helm",reag={[7069]=2,[8170]=4,[14341]=1,[15408]=6},rng={0,0},school=1}
 t[1254993]={cast=12500,n="Supple Scorpid Leggings",reag={[8170]=9,[14341]=1,[15408]=4},rng={0,0},school=1}
 t[1254994]={cast=12500,n="Mender's Mail Sabatons",reag={[4304]=16,[5500]=6,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
 t[1254995]={cast=12500,n="Skirmisher's Mail Sabatons",reag={[3864]=6,[4304]=16,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
-t[1254996]={cast=12500,n="Skycaller's Mail Sabatons",reag={[4304]=16,[7070]=6,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
-t[1254997]={cast=12500,n="Stalker's Mail Sabatons",reag={[4304]=16,[7069]=6,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
+t[1254996]={cast=12500,n="Skycaller's Mail Sabatons",reag={[4304]=16,[7070]=2,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
+t[1254997]={cast=12500,n="Stalker's Mail Sabatons",reag={[4304]=16,[7069]=2,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
 t[1254998]={cast=12500,n="Charged Scorpid Belt",reag={[8170]=6,[14341]=1,[15408]=6},rng={0,0},school=1}
 t[1254999]={cast=12500,n="Supple Scorpid Boots",reag={[8170]=12,[14341]=1,[15408]=4},rng={0,0},school=1}
 t[1255000]={cast=12500,focus=2249,n="Mender's Mail Bracers",reag={[4236]=4,[4304]=12,[5500]=4,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
 t[1255001]={cast=12500,focus=2249,n="Skirmisher's Mail Bracers",reag={[3864]=4,[4236]=4,[4304]=12,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
-t[1255002]={cast=12500,focus=2249,n="Skycaller's Mail Bracers",reag={[4236]=4,[4304]=12,[7070]=4,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
-t[1255003]={cast=12500,focus=2249,n="Stalker's Mail Bracers",reag={[4236]=4,[4304]=12,[7069]=4,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
+t[1255002]={cast=12500,focus=2249,n="Skycaller's Mail Bracers",reag={[4236]=4,[4304]=12,[7070]=1,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
+t[1255003]={cast=12500,focus=2249,n="Stalker's Mail Bracers",reag={[4236]=4,[4304]=12,[7069]=1,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
 t[1255004]={cast=12500,focus=2249,n="Mender's Mail Shoulders",reag={[4236]=3,[4291]=2,[4304]=10,[5500]=3,[249427]=2,[249428]=4},rng={0,0},school=1}
 t[1255005]={cast=12500,focus=2249,n="Skirmisher's Mail Shoulders",reag={[3864]=3,[4236]=3,[4291]=2,[4304]=10,[249427]=2,[249428]=4},rng={0,0},school=1}
-t[1255006]={cast=12500,focus=2249,n="Skycaller's Mail Shoulders",reag={[4236]=3,[4291]=2,[4304]=10,[7070]=3,[249427]=2,[249428]=4},rng={0,0},school=1}
-t[1255007]={cast=12500,focus=2249,n="Stalker's Mail Shoulders",reag={[4236]=3,[4291]=2,[4304]=10,[7069]=3,[249427]=2,[249428]=4},rng={0,0},school=1}
+t[1255006]={cast=12500,focus=2249,n="Skycaller's Mail Shoulders",reag={[4236]=3,[4291]=2,[4304]=10,[7070]=1,[249427]=2,[249428]=4},rng={0,0},school=1}
+t[1255007]={cast=12500,focus=2249,n="Stalker's Mail Shoulders",reag={[4236]=3,[4291]=2,[4304]=10,[7069]=1,[249427]=2,[249428]=4},rng={0,0},school=1}
 t[1255008]={cast=12500,focus=2249,n="Mender's Mail Boots",reag={[4233]=2,[4234]=8,[5500]=2},rng={0,0},school=1}
 t[1255009]={cast=12500,focus=2249,n="Skirmisher's Mail Boots",reag={[3864]=2,[4233]=2,[4234]=8},rng={0,0},school=1}
 t[1255010]={cast=12500,focus=2249,n="Skycaller's Mail Boots",reag={[4233]=2,[4234]=8,[7070]=2},rng={0,0},school=1}
@@ -22175,32 +22187,32 @@ t[1255028]={cast=12500,n="Wicked Leather Boots",reag={[2325]=1,[8170]=10,[14341]
 t[1255029]={cast=12500,n="Blue Suede Pants",reag={[6260]=3,[8170]=14,[14341]=1,[15407]=1},rng={0,0},school=1}
 t[1255030]={cast=12500,n="Tooled Leather Armor",reag={[6261]=3,[8170]=16,[13423]=6,[14341]=1,[15407]=2},rng={0,0},school=1}
 t[1255031]={cast=12500,n="Mender's Leather Waistguard",reag={[5500]=8,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
-t[1255032]={cast=12500,n="Skycaller's Leather Waistguard",reag={[7070]=8,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
-t[1255033]={cast=12500,n="Warden's Leather Waistguard",reag={[7067]=8,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
+t[1255032]={cast=12500,n="Skycaller's Leather Waistguard",reag={[7070]=3,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
+t[1255033]={cast=12500,n="Warden's Leather Waistguard",reag={[7067]=3,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
 t[1255034]={cast=12500,n="Skulker's Leather Waistguard",reag={[3182]=8,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
 t[1255035]={cast=12500,n="Prowler's Leather Waistguard",reag={[1529]=8,[8170]=12,[8172]=4,[8343]=2,[249427]=5,[249428]=10},rng={0,0},school=1}
 t[1255036]={cast=12500,n="Mender's Leather Gauntlets",reag={[4304]=16,[5500]=4,[8172]=2},rng={0,0},school=1}
-t[1255037]={cast=12500,n="Skycaller's Leather Gauntlets",reag={[4304]=16,[7070]=4,[8172]=2},rng={0,0},school=1}
-t[1255038]={cast=12500,n="Warden's Leather Gauntlets",reag={[4304]=16,[7067]=4,[8172]=2},rng={0,0},school=1}
+t[1255037]={cast=12500,n="Skycaller's Leather Gauntlets",reag={[4304]=16,[7070]=2,[8172]=2},rng={0,0},school=1}
+t[1255038]={cast=12500,n="Warden's Leather Gauntlets",reag={[4304]=16,[7067]=2,[8172]=2},rng={0,0},school=1}
 t[1255039]={cast=12500,n="Skulker's Leather Gauntlets",reag={[3182]=4,[4304]=16,[8172]=2},rng={0,0},school=1}
 t[1255040]={cast=12500,n="Prowler's Leather Gauntlets",reag={[1529]=4,[4304]=16,[8172]=2},rng={0,0},school=1}
 t[1255041]={cast=12500,n="Blue Suede Gloves",reag={[6260]=1,[8170]=8,[14341]=1},rng={0,0},school=1}
 t[1255042]={cast=12500,n="Tooled Leather Boots",reag={[6261]=1,[8170]=8,[14341]=1},rng={0,0},school=1}
 t[1255043]={cast=12500,n="Mender's Leather Boots",reag={[4304]=16,[5500]=6,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
-t[1255044]={cast=12500,n="Skycaller's Leather Boots",reag={[4304]=16,[7070]=6,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
-t[1255045]={cast=12500,n="Warden's Leather Boots",reag={[4304]=16,[7067]=6,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
+t[1255044]={cast=12500,n="Skycaller's Leather Boots",reag={[4304]=16,[7070]=2,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
+t[1255045]={cast=12500,n="Warden's Leather Boots",reag={[4304]=16,[7067]=2,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
 t[1255046]={cast=12500,n="Skulker's Leather Boots",reag={[3182]=6,[4304]=16,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
 t[1255047]={cast=12500,n="Prowler's Leather Boots",reag={[1529]=6,[4304]=16,[8172]=2,[8343]=2,[249427]=4,[249428]=8},rng={0,0},school=1}
 t[1255048]={cast=12500,n="Blue Suede Shoes",reag={[6260]=1,[8170]=8,[14341]=1},rng={0,0},school=1}
 t[1255049]={cast=12500,n="Tooled Leather Belt",reag={[6261]=1,[8170]=8,[14341]=1},rng={0,0},school=1}
 t[1255050]={cast=12500,n="Mender's Leather Bracers",reag={[4236]=4,[4304]=12,[5500]=4,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
-t[1255051]={cast=12500,n="Skycaller's Leather Bracers",reag={[4236]=4,[4304]=12,[7070]=4,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
-t[1255052]={cast=12500,n="Warden's Leather Bracers",reag={[4236]=4,[4304]=12,[7067]=4,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
+t[1255051]={cast=12500,n="Skycaller's Leather Bracers",reag={[4236]=4,[4304]=12,[7070]=2,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
+t[1255052]={cast=12500,n="Warden's Leather Bracers",reag={[4236]=4,[4304]=12,[7067]=2,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
 t[1255053]={cast=12500,n="Skulker's Leather Bracers",reag={[3182]=4,[4236]=4,[4304]=12,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
 t[1255054]={cast=12500,n="Prowler's Leather Bracers",reag={[1529]=4,[4236]=4,[4304]=12,[8343]=2,[249427]=3,[249428]=6},rng={0,0},school=1}
 t[1255055]={cast=12500,n="Mender's Leather Shoulders",reag={[4236]=3,[4291]=2,[4304]=10,[5500]=3,[249427]=2,[249428]=4},rng={0,0},school=1}
-t[1255056]={cast=12500,n="Skycaller's Leather Shoulders",reag={[4236]=3,[4291]=2,[4304]=10,[7070]=3,[249427]=2,[249428]=4},rng={0,0},school=1}
-t[1255057]={cast=12500,n="Warden's Leather Shoulders",reag={[4236]=3,[4291]=2,[4304]=10,[7067]=3,[249427]=2,[249428]=4},rng={0,0},school=1}
+t[1255056]={cast=12500,n="Skycaller's Leather Shoulders",reag={[4236]=3,[4291]=2,[4304]=10,[7070]=1,[249427]=2,[249428]=4},rng={0,0},school=1}
+t[1255057]={cast=12500,n="Warden's Leather Shoulders",reag={[4236]=3,[4291]=2,[4304]=10,[7067]=1,[249427]=2,[249428]=4},rng={0,0},school=1}
 t[1255058]={cast=12500,n="Skulker's Leather Shoulders",reag={[3182]=3,[4236]=3,[4291]=2,[4304]=10,[249427]=2,[249428]=4},rng={0,0},school=1}
 t[1255059]={cast=12500,n="Prowler's Leather Shoulders",reag={[1529]=3,[4236]=3,[4291]=2,[4304]=10,[249427]=2,[249428]=4},rng={0,0},school=1}
 t[1255060]={cast=12500,focus=2249,n="Mender's Leather Shoes",reag={[4233]=2,[4234]=8,[5500]=2},rng={0,0},school=1}
@@ -22209,10 +22221,10 @@ t[1255062]={cast=12500,focus=2249,n="Warden's Leather Shoes",reag={[4233]=2,[423
 t[1255063]={cast=12500,focus=2249,n="Skulker's Leather Shoes",reag={[3182]=2,[4233]=2,[4234]=8},rng={0,0},school=1}
 t[1255064]={cast=12500,focus=2249,n="Prowler's Leather Shoes",reag={[1529]=2,[4233]=2,[4234]=8},rng={0,0},school=1}
 t[1255065]={cast=12500,focus=2249,n="Mender's Leather Gloves",reag={[4234]=16,[4236]=2,[4291]=2,[5500]=2,[249427]=1,[249428]=2},rng={0,0},school=1}
-t[1255066]={cast=12500,focus=2249,n="Skycaller's Leather Gloves",reag={[4234]=16,[4236]=2,[4291]=2,[7070]=2,[249427]=1,[249428]=2},rng={0,0},school=1}
+t[1255066]={cast=12500,focus=2249,n="Skycaller's Leather Gloves",reag={[4234]=16,[4236]=2,[4291]=2,[7070]=1,[249427]=1,[249428]=2},rng={0,0},school=1}
 t[1255067]={cast=12500,focus=2249,n="Skirmisher's Leather Gloves",reag={[3864]=2,[4234]=16,[4236]=2,[4291]=2,[249427]=1,[249428]=2},rng={0,0},school=1}
-t[1255068]={cast=12500,focus=2249,n="Warden's Leather Gloves",reag={[4234]=16,[4236]=2,[4291]=2,[7067]=2,[249427]=1,[249428]=2},rng={0,0},school=1}
-t[1255069]={cast=12500,focus=2249,n="Stalker's Leather Gloves",reag={[4234]=16,[4236]=2,[4291]=2,[7069]=2,[249427]=1,[249428]=2},rng={0,0},school=1}
+t[1255068]={cast=12500,focus=2249,n="Warden's Leather Gloves",reag={[4234]=16,[4236]=2,[4291]=2,[7067]=1,[249427]=1,[249428]=2},rng={0,0},school=1}
+t[1255069]={cast=12500,focus=2249,n="Stalker's Leather Gloves",reag={[4234]=16,[4236]=2,[4291]=2,[7069]=1,[249427]=1,[249428]=2},rng={0,0},school=1}
 t[1255070]={cast=12500,focus=2249,n="Skulker's Leather Gloves",reag={[3182]=2,[4234]=16,[4236]=2,[4291]=2,[249427]=1,[249428]=2},rng={0,0},school=1}
 t[1255071]={cast=12500,focus=2249,n="Prowler's Leather Gloves",reag={[1529]=2,[4234]=16,[4236]=2,[4291]=2,[249427]=1,[249428]=2},rng={0,0},school=1}
 t[1255073]={cast=12500,n="Forceful Thick Armor Kit",reag={[3391]=2,[8173]=1,[11137]=2},rng={0,0},school=1}
@@ -22225,13 +22237,13 @@ t[1255079]={cast=12500,focus=2249,n="Stalker's Leather Belt",reag={[4233]=2,[423
 t[1255080]={cast=12500,focus=2249,n="Skulker's Leather Belt",reag={[3182]=1,[4233]=2,[4234]=8},rng={0,0},school=1}
 t[1255081]={cast=12500,focus=2249,n="Prowler's Leather Belt",reag={[1529]=1,[4233]=2,[4234]=8},rng={0,0},school=1}
 t[1255082]={cast=12500,focus=2249,n="Wisdom's Leather Leggings",reag={[2319]=12,[2321]=3,[4233]=4,[5498]=8,[249427]=8},rng={0,0},school=1}
-t[1255083]={cast=12500,focus=2249,n="Stormrider's Leather Kilt",reag={[2319]=12,[2321]=3,[4233]=4,[249409]=8,[249427]=8},rng={0,0},school=1}
-t[1255084]={cast=12500,focus=2249,n="Totemic Leather Leggings",reag={[2319]=12,[2321]=3,[4233]=4,[249410]=8,[249427]=8},rng={0,0},school=1}
+t[1255083]={cast=12500,focus=2249,n="Stormrider's Leather Kilt",reag={[2319]=12,[2321]=3,[4233]=4,[249409]=1,[249427]=8},rng={0,0},school=1}
+t[1255084]={cast=12500,focus=2249,n="Totemic Leather Leggings",reag={[2319]=12,[2321]=3,[4233]=4,[249410]=4,[249427]=8},rng={0,0},school=1}
 t[1255085]={cast=12500,focus=2249,n="Defender's Leather Kilt",reag={[2319]=12,[2321]=3,[2458]=8,[4233]=4,[249427]=8},rng={0,0},school=1}
 t[1255086]={cast=12500,focus=2249,n="Trapper's Leather Legguards",reag={[2319]=12,[2321]=3,[4233]=4,[6470]=8,[249427]=8},rng={0,0},school=1}
 t[1255087]={cast=12500,focus=2249,n="Brawler's Leather Legguards",reag={[1210]=8,[2319]=12,[2321]=3,[4233]=4,[249427]=8},rng={0,0},school=1}
 t[1255088]={cast=12500,n="Wisdom's Leather Helm",reag={[2319]=12,[4233]=2,[5498]=3},rng={0,0},school=1}
-t[1255089]={cast=12500,n="Stormrider's Leather Helm",reag={[2319]=12,[4233]=2,[249409]=3},rng={0,0},school=1}
+t[1255089]={cast=12500,n="Stormrider's Leather Helm",reag={[2319]=12,[4233]=2,[249409]=1},rng={0,0},school=1}
 t[1255090]={cast=12500,n="Totemic Leather Helm",reag={[2319]=12,[4233]=2,[249410]=3},rng={0,0},school=1}
 t[1255091]={cast=12500,n="Defender's Leather Helm",reag={[2319]=12,[2458]=3,[4233]=2},rng={0,0},school=1}
 t[1255092]={cast=12500,n="Trapper's Leather Helm",reag={[2319]=12,[4233]=2,[6470]=3},rng={0,0},school=1}
@@ -22239,35 +22251,35 @@ t[1255093]={cast=12500,n="Brawler's Leather Helm",reag={[1210]=3,[2319]=12,[4233
 t[1255095]={cast=12500,n="Forceful Heavy Armor Kit",reag={[4265]=1,[6662]=2,[11083]=2},rng={0,0},school=1}
 t[1255096]={cast=12500,n="Mystic Heavy Armor Kit",reag={[3385]=2,[4265]=1,[11083]=2},rng={0,0},school=1}
 t[1255097]={cast=12500,n="Wisdom's Leather Tunic",reag={[2319]=10,[2321]=3,[4233]=3,[5498]=6,[249427]=6},rng={0,0},school=1}
-t[1255098]={cast=12500,n="Stormrider's Leather Tunic",reag={[2319]=10,[2321]=3,[4233]=3,[249409]=6,[249427]=6},rng={0,0},school=1}
-t[1255099]={cast=12500,n="Totemic Leather Tunic",reag={[2319]=10,[2321]=3,[4233]=3,[249410]=6,[249427]=6},rng={0,0},school=1}
+t[1255098]={cast=12500,n="Stormrider's Leather Tunic",reag={[2319]=10,[2321]=3,[4233]=3,[249409]=1,[249427]=6},rng={0,0},school=1}
+t[1255099]={cast=12500,n="Totemic Leather Tunic",reag={[2319]=10,[2321]=3,[4233]=3,[249410]=3,[249427]=6},rng={0,0},school=1}
 t[1255100]={cast=12500,n="Defender's Leather Tunic",reag={[2319]=10,[2321]=3,[2458]=6,[4233]=3,[249427]=6},rng={0,0},school=1}
 t[1255101]={cast=12500,n="Trapper's Leather Tunic",reag={[2319]=10,[2321]=3,[4233]=3,[6470]=6,[249427]=6},rng={0,0},school=1}
 t[1255102]={cast=12500,n="Brawler's Leather Tunic",reag={[1210]=6,[2319]=10,[2321]=3,[4233]=3,[249427]=6},rng={0,0},school=1}
 t[1255103]={cast=12500,n="Hillman's Leather Boots",reag={[2319]=6,[2321]=1,[4233]=1},rng={0,0},school=1}
 t[1255104]={cast=12500,n="Wisdom's Leather Hood",reag={[2319]=8,[2321]=2,[4233]=2,[5498]=4,[249427]=4},rng={0,0},school=1}
-t[1255105]={cast=12500,n="Stormrider's Leather Hood",reag={[2319]=8,[2321]=2,[4233]=2,[249409]=4,[249427]=4},rng={0,0},school=1}
-t[1255106]={cast=12500,n="Totemic Leather Hood",reag={[2319]=8,[2321]=2,[4233]=2,[249410]=4,[249427]=4},rng={0,0},school=1}
+t[1255105]={cast=12500,n="Stormrider's Leather Hood",reag={[2319]=8,[2321]=2,[4233]=2,[249409]=1,[249427]=4},rng={0,0},school=1}
+t[1255106]={cast=12500,n="Totemic Leather Hood",reag={[2319]=8,[2321]=2,[4233]=2,[249410]=2,[249427]=4},rng={0,0},school=1}
 t[1255107]={cast=12500,n="Defender's Leather Hood",reag={[2319]=8,[2321]=2,[2458]=4,[4233]=2,[249427]=4},rng={0,0},school=1}
 t[1255108]={cast=12500,n="Trapper's Leather Hood",reag={[2319]=8,[2321]=2,[4233]=2,[6470]=4,[249427]=4},rng={0,0},school=1}
 t[1255109]={cast=12500,n="Brawler's Leather Hood",reag={[1210]=4,[2319]=8,[2321]=2,[4233]=2,[249427]=4},rng={0,0},school=1}
 t[1255110]={cast=12500,n="Wisdom's Leather Pants",reag={[2319]=8,[4231]=4,[5498]=2},rng={0,0},school=1}
-t[1255111]={cast=12500,n="Stormrider's Leather Pants",reag={[2319]=8,[4231]=4,[249409]=2},rng={0,0},school=1}
+t[1255111]={cast=12500,n="Stormrider's Leather Pants",reag={[2319]=8,[4231]=4,[249409]=1},rng={0,0},school=1}
 t[1255112]={cast=12500,n="Totemic Leather Pants",reag={[2319]=8,[4231]=4,[249410]=2},rng={0,0},school=1}
 t[1255113]={cast=12500,n="Defender's Leather Pants",reag={[2319]=8,[2458]=2,[4231]=4},rng={0,0},school=1}
 t[1255114]={cast=12500,n="Trapper's Leather Pants",reag={[2319]=8,[4231]=4,[6470]=2},rng={0,0},school=1}
 t[1255115]={cast=12500,n="Brawler's Leather Pants",reag={[1210]=2,[2319]=8,[4231]=4},rng={0,0},school=1}
 t[1255116]={cast=12500,n="Wisdom's Leather Boots",reag={[2318]=14,[2321]=1,[4231]=4,[5498]=3,[249427]=3},rng={0,0},school=1}
-t[1255117]={cast=12500,n="Stormrider's Leather Boots",reag={[2318]=14,[2321]=1,[4231]=4,[249409]=3,[249427]=3},rng={0,0},school=1}
-t[1255118]={cast=12500,n="Totemic Leather Boots",reag={[2318]=14,[2321]=1,[4231]=4,[249410]=3,[249427]=3},rng={0,0},school=1}
+t[1255117]={cast=12500,n="Stormrider's Leather Boots",reag={[2318]=14,[2321]=1,[4231]=4,[249409]=1,[249427]=3},rng={0,0},school=1}
+t[1255118]={cast=12500,n="Totemic Leather Boots",reag={[2318]=14,[2321]=1,[4231]=4,[249410]=2,[249427]=3},rng={0,0},school=1}
 t[1255119]={cast=12500,n="Defender's Leather Boots",reag={[2318]=14,[2321]=1,[2458]=3,[4231]=4,[249427]=3},rng={0,0},school=1}
 t[1255120]={cast=12500,n="Trapper's Leather Boots",reag={[2318]=14,[2321]=1,[4231]=4,[6470]=3,[249427]=3},rng={0,0},school=1}
 t[1255121]={cast=12500,n="Brawler's Leather Boots",reag={[1210]=3,[2318]=14,[2321]=1,[4231]=4,[249427]=3},rng={0,0},school=1}
 t[1255123]={cast=12500,n="Forceful Medium Armor Kit",reag={[2313]=1,[2454]=2,[10940]=2},rng={0,0},school=1}
 t[1255124]={cast=12500,n="Mystic Medium Armor Kit",reag={[2313]=1,[2455]=2,[10940]=2},rng={0,0},school=1}
 t[1255125]={cast=12500,n="Wisdom's Leather Gloves",reag={[2318]=12,[2321]=1,[4231]=3,[5498]=2,[249427]=2},rng={0,0},school=1}
-t[1255126]={cast=12500,n="Stormrider's Leather Gloves",reag={[2318]=12,[2321]=1,[4231]=3,[249409]=2,[249427]=2},rng={0,0},school=1}
-t[1255127]={cast=12500,n="Totemic Leather Gloves",reag={[2318]=12,[2321]=1,[4231]=3,[249410]=2,[249427]=2},rng={0,0},school=1}
+t[1255126]={cast=12500,n="Stormrider's Leather Gloves",reag={[2318]=12,[2321]=1,[4231]=3,[249409]=1,[249427]=2},rng={0,0},school=1}
+t[1255127]={cast=12500,n="Totemic Leather Gloves",reag={[2318]=12,[2321]=1,[4231]=3,[249410]=1,[249427]=2},rng={0,0},school=1}
 t[1255128]={cast=12500,n="Defender's Leather Gloves",reag={[2318]=12,[2321]=1,[2458]=2,[4231]=3,[249427]=2},rng={0,0},school=1}
 t[1255129]={cast=12500,n="Trapper's Leather Gloves",reag={[2318]=12,[2321]=1,[4231]=3,[6470]=2,[249427]=2},rng={0,0},school=1}
 t[1255130]={cast=12500,n="Brawler's Leather Gloves",reag={[1210]=2,[2318]=12,[2321]=1,[4231]=3,[249427]=2},rng={0,0},school=1}
@@ -22357,122 +22369,122 @@ t[1257106]={cast=500,ccd=6000,cost=150,d="Strikes an enemy with a lightning bolt
 t[1257129]={cast=0,lvl=10,n="Credit Granter",rng={0,100},school=1}
 t[1257130]={cast=0,d="Smites an enemy, inflicting Holy damage.",lvl=50,n="Make Your Stand",rng={0,40},school=2}
 t[1257368]={cast=8000,n="Novice Arcanist's Sash",reag={[2321]=2,[2455]=2,[2996]=8},rng={0,0},school=1}
-t[1257369]={cast=8000,n="Novice Ardent's Sash",reag={[118]=2,[2321]=2,[2996]=12},rng={0,0},school=1}
+t[1257369]={cast=8000,n="Novice Ardent's Sash",reag={[118]=2,[2321]=2,[2996]=8},rng={0,0},school=1}
 t[1257370]={cast=8000,n="Pristine Boots",reag={[2321]=2,[2997]=8,[249409]=2,[249427]=1},rng={0,0},school=1}
 t[1257371]={cast=8000,n="Silky Boots",reag={[2321]=2,[2997]=8,[3182]=1,[249409]=2},rng={0,0},school=1}
 t[1257372]={cast=8000,n="Flame Boots",reag={[2321]=2,[2997]=8,[6371]=1,[249409]=2},rng={0,0},school=1}
 t[1257373]={cast=8000,n="Shadow Boots",reag={[1210]=1,[2321]=2,[2997]=8,[249409]=2},rng={0,0},school=1}
 t[1257374]={cast=8000,n="Pearly Boots",reag={[2321]=2,[2997]=8,[5498]=1,[249409]=2},rng={0,0},school=1}
 t[1257375]={cast=8000,n="Shining Boots",reag={[2321]=2,[2997]=8,[249391]=1,[249409]=2},rng={0,0},school=1}
-t[1257376]={cast=8000,n="Filigreed Pristine Gown",reag={[2321]=4,[2997]=8,[249409]=2,[249427]=2},rng={0,0},school=1}
-t[1257377]={cast=8000,n="Filigreed Silky Gown",reag={[2321]=4,[2997]=8,[3182]=2,[249409]=2},rng={0,0},school=1}
-t[1257378]={cast=8000,n="Filigreed Flame Gown",reag={[2321]=4,[2997]=8,[6371]=2,[249409]=2},rng={0,0},school=1}
-t[1257379]={cast=8000,n="Filigreed Shadow Gown",reag={[1210]=2,[2321]=4,[2997]=8,[249409]=2},rng={0,0},school=1}
-t[1257380]={cast=8000,n="Filigreed Pearly Gown",reag={[2321]=4,[2997]=8,[5498]=2,[249409]=2},rng={0,0},school=1}
-t[1257381]={cast=8000,n="Filigreed Shining Gown",reag={[2321]=4,[2997]=8,[249391]=2,[249409]=2},rng={0,0},school=1}
-t[1257382]={cast=8000,n="Pristine Gloves",reag={[2321]=4,[2997]=6,[249409]=3,[249427]=2},rng={0,0},school=1}
-t[1257383]={cast=8000,n="Silky Gloves",reag={[2321]=4,[2997]=6,[3182]=2,[249409]=3},rng={0,0},school=1}
-t[1257384]={cast=8000,n="Flame Gloves",reag={[2321]=4,[2997]=6,[6371]=2,[249409]=3},rng={0,0},school=1}
-t[1257385]={cast=8000,n="Shadow Gloves",reag={[1210]=2,[2321]=4,[2997]=6,[249409]=3},rng={0,0},school=1}
-t[1257386]={cast=8000,n="Pearly Gloves",reag={[2321]=4,[2997]=6,[5498]=2,[249409]=3},rng={0,0},school=1}
-t[1257387]={cast=8000,n="Shining Gloves",reag={[2321]=4,[2997]=6,[249391]=2,[249409]=3},rng={0,0},school=1}
-t[1257388]={cast=8000,n="Pristine Sash",reag={[2321]=4,[4305]=8,[249409]=3,[249427]=3},rng={0,0},school=1}
-t[1257389]={cast=8000,n="Silky Sash",reag={[2321]=4,[3182]=3,[4305]=8,[249409]=3},rng={0,0},school=1}
-t[1257390]={cast=8000,n="Flame Sash",reag={[2321]=4,[4305]=8,[6371]=3,[249409]=3},rng={0,0},school=1}
-t[1257391]={cast=8000,n="Shadow Sash",reag={[1210]=3,[2321]=4,[4305]=8,[249409]=3},rng={0,0},school=1}
-t[1257392]={cast=8000,n="Pearly Sash",reag={[2321]=4,[4305]=8,[5498]=3,[249409]=3},rng={0,0},school=1}
-t[1257393]={cast=8000,n="Shining Sash",reag={[2321]=4,[4305]=8,[249391]=3,[249409]=3},rng={0,0},school=1}
-t[1257394]={cast=8000,n="Filigreed Pristine Leggings",reag={[2321]=4,[4305]=8,[249409]=2,[249427]=4},rng={0,0},school=1}
-t[1257395]={cast=8000,n="Filigreed Silky Leggings",reag={[2321]=4,[3182]=4,[4305]=8,[249409]=2},rng={0,0},school=1}
-t[1257396]={cast=8000,n="Filigreed Flame Leggings",reag={[2321]=4,[4305]=8,[6371]=4,[249409]=2},rng={0,0},school=1}
-t[1257397]={cast=8000,n="Filigreed Shadow Leggings",reag={[1210]=4,[2321]=4,[4305]=8,[249409]=2},rng={0,0},school=1}
-t[1257398]={cast=8000,n="Filigreed Pearly Leggings",reag={[2321]=4,[4305]=8,[5498]=4,[249409]=2},rng={0,0},school=1}
-t[1257399]={cast=8000,n="Filigreed Shining Leggings",reag={[2321]=4,[4305]=8,[249391]=4,[249409]=2},rng={0,0},school=1}
-t[1257400]={cast=8000,n="Pristine Circlet",reag={[2842]=1,[4291]=2,[4305]=10,[11082]=2,[249409]=4,[249427]=4},rng={0,0},school=1}
-t[1257401]={cast=8000,n="Silky Circlet",reag={[2842]=1,[3182]=4,[4291]=2,[4305]=10,[11082]=2,[249409]=4},rng={0,0},school=1}
-t[1257402]={cast=8000,n="Flame Circlet",reag={[2842]=1,[4291]=2,[4305]=10,[6371]=4,[11082]=2,[249409]=4},rng={0,0},school=1}
-t[1257403]={cast=8000,n="Shadow Circlet",reag={[1210]=4,[2842]=1,[4291]=2,[4305]=10,[11082]=2,[249409]=4},rng={0,0},school=1}
-t[1257404]={cast=8000,n="Pearly Circlet",reag={[2842]=1,[4291]=2,[4305]=10,[5498]=4,[11082]=2,[249409]=4},rng={0,0},school=1}
-t[1257405]={cast=8000,n="Shining Circlet",reag={[2842]=1,[4291]=2,[4305]=10,[11082]=2,[249391]=4,[249409]=4},rng={0,0},school=1}
-t[1257406]={cast=12500,n="Pristine Gown",reag={[2842]=2,[4291]=2,[4305]=12,[11082]=2,[249409]=6,[249427]=6},rng={0,0},school=1}
-t[1257407]={cast=12500,n="Silky Gown",reag={[2842]=2,[3182]=6,[4291]=2,[4305]=12,[11082]=2,[249409]=6},rng={0,0},school=1}
-t[1257408]={cast=12500,n="Flame Gown",reag={[2842]=2,[4291]=2,[4305]=12,[6371]=6,[11082]=2,[249409]=6},rng={0,0},school=1}
-t[1257409]={cast=12500,n="Shadow Gown",reag={[1210]=6,[2842]=2,[4291]=2,[4305]=12,[11082]=2,[249409]=6},rng={0,0},school=1}
-t[1257410]={cast=12500,n="Pearly Gown",reag={[2842]=2,[4291]=2,[4305]=12,[5498]=6,[11082]=2,[249409]=6},rng={0,0},school=1}
-t[1257411]={cast=12500,n="Shining Gown",reag={[2842]=2,[4291]=2,[4305]=12,[11082]=2,[249391]=6,[249409]=6},rng={0,0},school=1}
+t[1257376]={cast=8000,n="Filigreed Pristine Gown",reag={[2321]=4,[2997]=8,[249409]=1,[249427]=2},rng={0,0},school=1}
+t[1257377]={cast=8000,n="Filigreed Silky Gown",reag={[2321]=4,[2997]=8,[3182]=2,[249409]=1},rng={0,0},school=1}
+t[1257378]={cast=8000,n="Filigreed Flame Gown",reag={[2321]=4,[2997]=8,[6371]=2,[249409]=1},rng={0,0},school=1}
+t[1257379]={cast=8000,n="Filigreed Shadow Gown",reag={[1210]=2,[2321]=4,[2997]=8,[249409]=1},rng={0,0},school=1}
+t[1257380]={cast=8000,n="Filigreed Pearly Gown",reag={[2321]=4,[2997]=8,[5498]=2,[249409]=1},rng={0,0},school=1}
+t[1257381]={cast=8000,n="Filigreed Shining Gown",reag={[2321]=4,[2997]=8,[249391]=2,[249409]=1},rng={0,0},school=1}
+t[1257382]={cast=8000,n="Pristine Gloves",reag={[2321]=4,[2997]=6,[249409]=2,[249427]=2},rng={0,0},school=1}
+t[1257383]={cast=8000,n="Silky Gloves",reag={[2321]=4,[2997]=6,[3182]=2,[249409]=2},rng={0,0},school=1}
+t[1257384]={cast=8000,n="Flame Gloves",reag={[2321]=4,[2997]=6,[6371]=2,[249409]=2},rng={0,0},school=1}
+t[1257385]={cast=8000,n="Shadow Gloves",reag={[1210]=2,[2321]=4,[2997]=6,[249409]=2},rng={0,0},school=1}
+t[1257386]={cast=8000,n="Pearly Gloves",reag={[2321]=4,[2997]=6,[5498]=2,[249409]=2},rng={0,0},school=1}
+t[1257387]={cast=8000,n="Shining Gloves",reag={[2321]=4,[2997]=6,[249391]=2,[249409]=2},rng={0,0},school=1}
+t[1257388]={cast=8000,n="Pristine Sash",reag={[2321]=4,[4305]=4,[249409]=2,[249427]=3},rng={0,0},school=1}
+t[1257389]={cast=8000,n="Silky Sash",reag={[2321]=4,[3182]=3,[4305]=4,[249409]=2},rng={0,0},school=1}
+t[1257390]={cast=8000,n="Flame Sash",reag={[2321]=4,[4305]=4,[6371]=3,[249409]=2},rng={0,0},school=1}
+t[1257391]={cast=8000,n="Shadow Sash",reag={[1210]=3,[2321]=4,[4305]=4,[249409]=2},rng={0,0},school=1}
+t[1257392]={cast=8000,n="Pearly Sash",reag={[2321]=4,[4305]=4,[5498]=3,[249409]=2},rng={0,0},school=1}
+t[1257393]={cast=8000,n="Shining Sash",reag={[2321]=4,[4305]=4,[249391]=3,[249409]=2},rng={0,0},school=1}
+t[1257394]={cast=8000,n="Filigreed Pristine Leggings",reag={[2321]=4,[4305]=8,[249409]=1,[249427]=4},rng={0,0},school=1}
+t[1257395]={cast=8000,n="Filigreed Silky Leggings",reag={[2321]=4,[3182]=4,[4305]=8,[249409]=1},rng={0,0},school=1}
+t[1257396]={cast=8000,n="Filigreed Flame Leggings",reag={[2321]=4,[4305]=8,[6371]=4,[249409]=1},rng={0,0},school=1}
+t[1257397]={cast=8000,n="Filigreed Shadow Leggings",reag={[1210]=4,[2321]=4,[4305]=8,[249409]=1},rng={0,0},school=1}
+t[1257398]={cast=8000,n="Filigreed Pearly Leggings",reag={[2321]=4,[4305]=8,[5498]=4,[249409]=1},rng={0,0},school=1}
+t[1257399]={cast=8000,n="Filigreed Shining Leggings",reag={[2321]=4,[4305]=8,[249391]=4,[249409]=1},rng={0,0},school=1}
+t[1257400]={cast=8000,n="Pristine Circlet",reag={[2842]=1,[4291]=2,[4305]=6,[11082]=0,[249409]=2,[249427]=4},rng={0,0},school=1}
+t[1257401]={cast=8000,n="Silky Circlet",reag={[2842]=1,[3182]=4,[4291]=2,[4305]=6,[11082]=0,[249409]=2},rng={0,0},school=1}
+t[1257402]={cast=8000,n="Flame Circlet",reag={[2842]=1,[4291]=2,[4305]=6,[6371]=4,[11082]=0,[249409]=2},rng={0,0},school=1}
+t[1257403]={cast=8000,n="Shadow Circlet",reag={[1210]=4,[2842]=1,[4291]=2,[4305]=6,[11082]=0,[249409]=2},rng={0,0},school=1}
+t[1257404]={cast=8000,n="Pearly Circlet",reag={[2842]=1,[4291]=2,[4305]=6,[5498]=4,[11082]=0,[249409]=2},rng={0,0},school=1}
+t[1257405]={cast=8000,n="Shining Circlet",reag={[2842]=1,[4291]=2,[4305]=6,[11082]=0,[249391]=4,[249409]=2},rng={0,0},school=1}
+t[1257406]={cast=12500,n="Pristine Gown",reag={[2842]=2,[4291]=2,[4305]=6,[11082]=0,[249409]=4,[249427]=6},rng={0,0},school=1}
+t[1257407]={cast=12500,n="Silky Gown",reag={[2842]=2,[3182]=6,[4291]=2,[4305]=6,[11082]=0,[249409]=4},rng={0,0},school=1}
+t[1257408]={cast=12500,n="Flame Gown",reag={[2842]=2,[4291]=2,[4305]=6,[6371]=6,[11082]=0,[249409]=4},rng={0,0},school=1}
+t[1257409]={cast=12500,n="Shadow Gown",reag={[1210]=6,[2842]=2,[4291]=2,[4305]=6,[11082]=0,[249409]=4},rng={0,0},school=1}
+t[1257410]={cast=12500,n="Pearly Gown",reag={[2842]=2,[4291]=2,[4305]=6,[5498]=6,[11082]=0,[249409]=4},rng={0,0},school=1}
+t[1257411]={cast=12500,n="Shining Gown",reag={[2842]=2,[4291]=2,[4305]=6,[11082]=0,[249391]=6,[249409]=4},rng={0,0},school=1}
 t[1257412]={cast=12500,n="Silk Reagent Bag",reag={[2321]=3,[4234]=2,[4305]=3,[249409]=3},rng={0,0},school=1}
-t[1257413]={cast=12500,n="Filigreed Pristine Circlet",reag={[2321]=4,[4305]=8,[249409]=2,[249427]=6},rng={0,0},school=1}
-t[1257414]={cast=12500,n="Filigreed Silky Circlet",reag={[2321]=4,[3182]=6,[4305]=8,[249409]=2},rng={0,0},school=1}
-t[1257415]={cast=12500,n="Filigreed Flame Circlet",reag={[2321]=4,[4305]=8,[6371]=6,[249409]=2},rng={0,0},school=1}
-t[1257416]={cast=12500,n="Filigreed Shadow Circlet",reag={[1210]=6,[2321]=4,[4305]=8,[249409]=2},rng={0,0},school=1}
-t[1257417]={cast=12500,n="Filigreed Pearly Circlet",reag={[2321]=4,[4305]=8,[5498]=6,[249409]=2},rng={0,0},school=1}
-t[1257418]={cast=12500,n="Filigreed Shining Circlet",reag={[2321]=4,[4305]=8,[249391]=6,[249409]=2},rng={0,0},school=1}
-t[1257419]={cast=12500,focus=2250,n="Pristine Leggings",reag={[2321]=3,[2842]=2,[4305]=14,[11082]=3,[249409]=8,[249427]=8},rng={0,0},school=1}
-t[1257420]={cast=12500,focus=2250,n="Silky Leggings",reag={[2321]=3,[2842]=2,[3182]=8,[4305]=14,[11082]=3,[249409]=8},rng={0,0},school=1}
-t[1257421]={cast=12500,focus=2250,n="Flame Leggings",reag={[2321]=3,[2842]=2,[4305]=14,[6371]=8,[11082]=3,[249409]=8},rng={0,0},school=1}
-t[1257422]={cast=12500,focus=2250,n="Shadow Leggings",reag={[1210]=8,[2321]=3,[2842]=2,[4305]=14,[11082]=3,[249409]=8},rng={0,0},school=1}
-t[1257423]={cast=12500,focus=2250,n="Pearly Leggings",reag={[2321]=3,[2842]=2,[4305]=14,[5498]=8,[11082]=3,[249409]=8},rng={0,0},school=1}
-t[1257424]={cast=12500,focus=2250,n="Shining Leggings",reag={[2321]=3,[2842]=2,[4305]=14,[11082]=3,[249391]=8,[249409]=8},rng={0,0},school=1}
+t[1257413]={cast=12500,n="Filigreed Pristine Circlet",reag={[2321]=4,[4305]=8,[249409]=1,[249427]=6},rng={0,0},school=1}
+t[1257414]={cast=12500,n="Filigreed Silky Circlet",reag={[2321]=4,[3182]=6,[4305]=8,[249409]=1},rng={0,0},school=1}
+t[1257415]={cast=12500,n="Filigreed Flame Circlet",reag={[2321]=4,[4305]=8,[6371]=6,[249409]=1},rng={0,0},school=1}
+t[1257416]={cast=12500,n="Filigreed Shadow Circlet",reag={[1210]=6,[2321]=4,[4305]=8,[249409]=1},rng={0,0},school=1}
+t[1257417]={cast=12500,n="Filigreed Pearly Circlet",reag={[2321]=4,[4305]=8,[5498]=6,[249409]=1},rng={0,0},school=1}
+t[1257418]={cast=12500,n="Filigreed Shining Circlet",reag={[2321]=4,[4305]=8,[249391]=6,[249409]=1},rng={0,0},school=1}
+t[1257419]={cast=12500,focus=2250,n="Pristine Leggings",reag={[2321]=3,[2842]=2,[4305]=8,[11082]=0,[249409]=4,[249427]=8},rng={0,0},school=1}
+t[1257420]={cast=12500,focus=2250,n="Silky Leggings",reag={[2321]=3,[2842]=2,[3182]=8,[4305]=8,[11082]=0,[249409]=4},rng={0,0},school=1}
+t[1257421]={cast=12500,focus=2250,n="Flame Leggings",reag={[2321]=3,[2842]=2,[4305]=8,[6371]=8,[11082]=0,[249409]=4},rng={0,0},school=1}
+t[1257422]={cast=12500,focus=2250,n="Shadow Leggings",reag={[1210]=8,[2321]=3,[2842]=2,[4305]=8,[11082]=0,[249409]=4},rng={0,0},school=1}
+t[1257423]={cast=12500,focus=2250,n="Pearly Leggings",reag={[2321]=3,[2842]=2,[4305]=8,[5498]=8,[11082]=0,[249409]=4},rng={0,0},school=1}
+t[1257424]={cast=12500,focus=2250,n="Shining Leggings",reag={[2321]=3,[2842]=2,[4305]=8,[11082]=0,[249391]=8,[249409]=4},rng={0,0},school=1}
 t[1257425]={cast=12500,n="Earthen Leggings",reag={[2321]=2,[4305]=4,[7067]=1},rng={0,0},school=1}
-t[1257426]={cast=12500,focus=2250,n="Gilded Slippers",reag={[3577]=2,[4339]=8,[8343]=4,[249409]=2,[249430]=2},rng={0,0},school=1}
-t[1257427]={cast=12500,focus=2250,n="Frothing Slippers",reag={[4339]=8,[7079]=2,[8343]=4,[249409]=2,[249430]=2},rng={0,0},school=1}
-t[1257428]={cast=12500,focus=2250,n="Fiery Slippers",reag={[4339]=8,[7077]=2,[8343]=4,[249409]=2,[249430]=2},rng={0,0},school=1}
-t[1257429]={cast=12500,focus=2250,n="Black Slippers",reag={[4339]=8,[7971]=2,[8343]=4,[249409]=2,[249430]=2},rng={0,0},school=1}
-t[1257430]={cast=12500,focus=2250,n="Golden Slippers",reag={[4339]=8,[8343]=4,[13926]=2,[249409]=2,[249430]=2},rng={0,0},school=1}
-t[1257431]={cast=12500,focus=2250,n="Radiant Slippers",reag={[4339]=8,[8343]=4,[11178]=2,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257426]={cast=12500,focus=2250,n="Gilded Slippers",reag={[3577]=1,[4339]=8,[8343]=4,[249409]=1,[249430]=1},rng={0,0},school=1}
+t[1257427]={cast=12500,focus=2250,n="Frothing Slippers",reag={[4339]=8,[7079]=1,[8343]=4,[249409]=1,[249430]=1},rng={0,0},school=1}
+t[1257428]={cast=12500,focus=2250,n="Fiery Slippers",reag={[4339]=8,[7077]=2,[8343]=4,[249409]=1,[249430]=2},rng={0,0},school=1}
+t[1257429]={cast=12500,focus=2250,n="Black Slippers",reag={[4339]=8,[7971]=2,[8343]=4,[249409]=1,[249430]=1},rng={0,0},school=1}
+t[1257430]={cast=12500,focus=2250,n="Golden Slippers",reag={[4339]=8,[8343]=4,[13926]=1,[249409]=1,[249430]=1},rng={0,0},school=1}
+t[1257431]={cast=12500,focus=2250,n="Radiant Slippers",reag={[4339]=8,[8343]=4,[11178]=1,[249409]=1,[249430]=1},rng={0,0},school=1}
 t[1257432]={cast=25000,n="Earthen Silk Slippers",reag={[2321]=2,[4234]=2,[4305]=4,[7067]=1},rng={0,0},school=1}
 t[1257433]={cast=25000,n="Earthen Silk Hood",reag={[2321]=2,[4305]=4,[7067]=2},rng={0,0},school=1}
 t[1257434]={cast=25000,n="Earthen Silk Gloves",reag={[4291]=2,[4305]=5,[7067]=2},rng={0,0},school=1}
 t[1257435]={cast=25000,n="Earthen Silk Cuffs",reag={[4291]=1,[4305]=4,[7067]=1},rng={0,0},school=1}
-t[1257436]={cast=25000,focus=2250,n="Gilded Handwraps",reag={[3577]=4,[4339]=12,[8343]=4,[249409]=1,[249430]=2},rng={0,0},school=1}
-t[1257437]={cast=25000,focus=2250,n="Frothing Handwraps",reag={[4339]=12,[7079]=4,[8343]=4,[249409]=1,[249430]=2},rng={0,0},school=1}
-t[1257438]={cast=25000,focus=2250,n="Fiery Handwraps",reag={[4339]=12,[7077]=4,[8343]=4,[249409]=1,[249430]=2},rng={0,0},school=1}
-t[1257439]={cast=25000,focus=2250,n="Black Handwraps",reag={[4339]=12,[7971]=4,[8343]=4,[249409]=1,[249430]=2},rng={0,0},school=1}
-t[1257440]={cast=25000,focus=2250,n="Golden Handwraps",reag={[4339]=12,[8343]=4,[13926]=4,[249409]=1,[249430]=2},rng={0,0},school=1}
-t[1257441]={cast=25000,focus=2250,n="Radiant Handwraps",reag={[4339]=12,[8343]=4,[11178]=4,[249409]=1,[249430]=2},rng={0,0},school=1}
+t[1257436]={cast=25000,focus=2250,n="Gilded Handwraps",reag={[3577]=4,[4339]=6,[8343]=4,[249409]=1,[249430]=2},rng={0,0},school=1}
+t[1257437]={cast=25000,focus=2250,n="Frothing Handwraps",reag={[4339]=6,[7079]=2,[8343]=4,[249409]=1,[249430]=2},rng={0,0},school=1}
+t[1257438]={cast=25000,focus=2250,n="Fiery Handwraps",reag={[4339]=6,[7077]=2,[8343]=4,[249409]=1,[249430]=2},rng={0,0},school=1}
+t[1257439]={cast=25000,focus=2250,n="Black Handwraps",reag={[4339]=6,[7971]=2,[8343]=4,[249409]=1,[249430]=2},rng={0,0},school=1}
+t[1257440]={cast=25000,focus=2250,n="Golden Handwraps",reag={[4339]=6,[8343]=4,[13926]=1,[249409]=1,[249430]=2},rng={0,0},school=1}
+t[1257441]={cast=25000,focus=2250,n="Radiant Handwraps",reag={[4339]=6,[8343]=4,[11178]=2,[249409]=1,[249430]=2},rng={0,0},school=1}
 t[1257442]={cast=25000,n="Earthen Silk Shoulders",reag={[4291]=3,[4305]=6,[7067]=2},rng={0,0},school=1}
-t[1257443]={cast=45000,n="Mageweave Reagent Bag",reag={[4339]=4,[8343]=2,[249409]=1,[249430]=1},rng={0,0},school=1}
-t[1257444]={cast=45000,focus=2250,n="Gilded Cord",reag={[3577]=12,[4339]=28,[8343]=4,[249409]=4,[249430]=6},rng={0,0},school=1}
-t[1257445]={cast=45000,focus=2250,n="Frothing Cord",reag={[4339]=28,[7079]=12,[8343]=4,[249409]=4,[249430]=6},rng={0,0},school=1}
-t[1257446]={cast=45000,focus=2250,n="Fiery Cord",reag={[4339]=28,[7077]=12,[8343]=4,[249409]=4,[249430]=6},rng={0,0},school=1}
-t[1257447]={cast=45000,focus=2250,n="Black Cord",reag={[4339]=28,[7971]=12,[8343]=4,[249409]=4,[249430]=6},rng={0,0},school=1}
-t[1257448]={cast=45000,focus=2250,n="Golden Cord",reag={[4339]=28,[8343]=4,[13926]=12,[249409]=4,[249430]=6},rng={0,0},school=1}
-t[1257449]={cast=45000,focus=2250,n="Radiant Cord",reag={[4339]=28,[8343]=4,[11178]=12,[249409]=4,[249430]=6},rng={0,0},school=1}
-t[1257450]={cast=45000,focus=2250,n="Nethergeld Shoulders",reag={[3577]=8,[4339]=16,[8343]=3,[11175]=2,[249409]=3,[249430]=4},rng={0,0},school=1}
-t[1257451]={cast=45000,focus=2250,n="Netherfroth Shoulders",reag={[4339]=16,[7079]=8,[8343]=3,[11175]=2,[249409]=3,[249430]=4},rng={0,0},school=1}
-t[1257452]={cast=45000,focus=2250,n="Netherflame Shoulders",reag={[4339]=16,[7077]=8,[8343]=3,[11175]=2,[249409]=3,[249430]=4},rng={0,0},school=1}
-t[1257453]={cast=45000,focus=2250,n="Netherpearl Shoulders",reag={[4339]=16,[7971]=8,[8343]=3,[11175]=2,[249409]=3,[249430]=4},rng={0,0},school=1}
-t[1257454]={cast=45000,focus=2250,n="Nethershine Shoulders",reag={[4339]=16,[8343]=3,[11175]=2,[13926]=8,[249409]=3,[249430]=4},rng={0,0},school=1}
-t[1257455]={cast=45000,focus=2250,n="Netherlight Shoulders",reag={[4339]=16,[8343]=3,[11175]=2,[11178]=8,[249409]=3,[249430]=4},rng={0,0},school=1}
-t[1257456]={cast=60000,focus=2250,n="Nethergeld Cuffs",reag={[3577]=10,[4339]=18,[8343]=3,[11175]=4,[249409]=4,[249430]=6},rng={0,0},school=1}
-t[1257457]={cast=60000,focus=2250,n="Netherfroth Cuffs",reag={[4339]=18,[7079]=10,[8343]=3,[11175]=4,[249409]=4,[249430]=6},rng={0,0},school=1}
-t[1257458]={cast=60000,focus=2250,n="Netherflame Cuffs",reag={[4339]=18,[7077]=10,[8343]=3,[11175]=4,[249409]=4,[249430]=6},rng={0,0},school=1}
-t[1257459]={cast=60000,focus=2250,n="Netherpearl Cuffs",reag={[4339]=18,[7971]=10,[8343]=3,[11175]=4,[249409]=4,[249430]=6},rng={0,0},school=1}
-t[1257460]={cast=60000,focus=2250,n="Nethershine Cuffs",reag={[4339]=18,[8343]=3,[11175]=4,[13926]=10,[249409]=4,[249430]=6},rng={0,0},school=1}
-t[1257461]={cast=60000,focus=2250,n="Netherlight Cuffs",reag={[4339]=18,[8343]=3,[11175]=4,[11178]=10,[249409]=4,[249430]=6},rng={0,0},school=1}
+t[1257443]={cast=45000,n="Mageweave Reagent Bag",reag={[4339]=2,[8343]=2,[249409]=1,[249430]=1},rng={0,0},school=1}
+t[1257444]={cast=45000,focus=2250,n="Gilded Cord",reag={[3577]=6,[4339]=8,[8343]=4,[249409]=2,[249430]=3},rng={0,0},school=1}
+t[1257445]={cast=45000,focus=2250,n="Frothing Cord",reag={[4339]=8,[7079]=6,[8343]=4,[249409]=2,[249430]=3},rng={0,0},school=1}
+t[1257446]={cast=45000,focus=2250,n="Fiery Cord",reag={[4339]=8,[7077]=6,[8343]=4,[249409]=2,[249430]=3},rng={0,0},school=1}
+t[1257447]={cast=45000,focus=2250,n="Black Cord",reag={[4339]=8,[7971]=6,[8343]=4,[249409]=2,[249430]=3},rng={0,0},school=1}
+t[1257448]={cast=45000,focus=2250,n="Golden Cord",reag={[4339]=8,[8343]=4,[13926]=1,[249409]=2,[249430]=3},rng={0,0},school=1}
+t[1257449]={cast=45000,focus=2250,n="Radiant Cord",reag={[4339]=8,[8343]=4,[11178]=2,[249409]=2,[249430]=3},rng={0,0},school=1}
+t[1257450]={cast=45000,focus=2250,n="Nethergeld Shoulders",reag={[3577]=4,[4339]=8,[8343]=3,[11175]=0,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257451]={cast=45000,focus=2250,n="Netherfroth Shoulders",reag={[4339]=8,[7079]=4,[8343]=3,[11175]=0,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257452]={cast=45000,focus=2250,n="Netherflame Shoulders",reag={[4339]=8,[7077]=4,[8343]=3,[11175]=0,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257453]={cast=45000,focus=2250,n="Netherpearl Shoulders",reag={[4339]=8,[7971]=4,[8343]=3,[11175]=0,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257454]={cast=45000,focus=2250,n="Nethershine Shoulders",reag={[4339]=8,[8343]=3,[11175]=0,[13926]=1,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257455]={cast=45000,focus=2250,n="Netherlight Shoulders",reag={[4339]=8,[8343]=3,[11175]=0,[11178]=2,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257456]={cast=60000,focus=2250,n="Nethergeld Cuffs",reag={[3577]=6,[4339]=10,[8343]=3,[11175]=0,[249409]=2,[249430]=4},rng={0,0},school=1}
+t[1257457]={cast=60000,focus=2250,n="Netherfroth Cuffs",reag={[4339]=10,[7079]=6,[8343]=3,[11175]=0,[249409]=2,[249430]=4},rng={0,0},school=1}
+t[1257458]={cast=60000,focus=2250,n="Netherflame Cuffs",reag={[4339]=10,[7077]=6,[8343]=3,[11175]=0,[249409]=2,[249430]=4},rng={0,0},school=1}
+t[1257459]={cast=60000,focus=2250,n="Netherpearl Cuffs",reag={[4339]=10,[7971]=6,[8343]=3,[11175]=0,[249409]=2,[249430]=4},rng={0,0},school=1}
+t[1257460]={cast=60000,focus=2250,n="Nethershine Cuffs",reag={[4339]=10,[8343]=3,[11175]=0,[13926]=1,[249409]=2,[249430]=4},rng={0,0},school=1}
+t[1257461]={cast=60000,focus=2250,n="Netherlight Cuffs",reag={[4339]=10,[8343]=3,[11175]=0,[11178]=2,[249409]=2,[249430]=4},rng={0,0},school=1}
 t[1257462]={cast=60000,n="Ghostweave Cord",reag={[9210]=1,[14048]=4,[14227]=1,[14341]=1},rng={0,0},school=1}
 t[1257463]={cast=60000,n="Earthenweave Gloves",reag={[7076]=1,[14048]=6,[14341]=1},rng={0,0},school=1}
 t[1257464]={cast=60000,n="Earthenweave Cord",reag={[7076]=2,[14048]=4,[14341]=1},rng={0,0},school=1}
-t[1257465]={cast=60000,n="Runecloth Reagent Bag",reag={[8170]=2,[14048]=5,[14341]=1,[249431]=1},rng={0,0},school=1}
-t[1257466]={cast=60000,focus=2250,n="Gilded Waistcord",reag={[3577]=12,[8343]=4,[14048]=8,[249409]=5,[249430]=8},rng={0,0},school=1}
-t[1257467]={cast=60000,focus=2250,n="Frothing Waistcord",reag={[7079]=12,[8343]=4,[14048]=8,[249409]=5,[249430]=8},rng={0,0},school=1}
-t[1257468]={cast=60000,focus=2250,n="Fiery Waistcord",reag={[7077]=12,[8343]=4,[14048]=8,[249409]=5,[249430]=8},rng={0,0},school=1}
-t[1257469]={cast=60000,focus=2250,n="Black Waistcord",reag={[7971]=12,[8343]=4,[14048]=8,[249409]=5,[249430]=8},rng={0,0},school=1}
-t[1257470]={cast=60000,focus=2250,n="Golden Waistcord",reag={[8343]=4,[13926]=12,[14048]=8,[249409]=5,[249430]=8},rng={0,0},school=1}
-t[1257471]={cast=60000,focus=2250,n="Radiant Waistcord",reag={[8343]=4,[11178]=12,[14048]=8,[249409]=5,[249430]=8},rng={0,0},school=1}
+t[1257465]={cast=60000,n="Runecloth Reagent Bag",reag={[8170]=2,[14048]=4,[14341]=1,[249431]=1},rng={0,0},school=1}
+t[1257466]={cast=60000,focus=2250,n="Gilded Waistcord",reag={[3577]=6,[8343]=4,[14048]=4,[249409]=4,[249430]=4},rng={0,0},school=1}
+t[1257467]={cast=60000,focus=2250,n="Frothing Waistcord",reag={[7079]=6,[8343]=4,[14048]=4,[249409]=4,[249430]=4},rng={0,0},school=1}
+t[1257468]={cast=60000,focus=2250,n="Fiery Waistcord",reag={[7077]=6,[8343]=4,[14048]=4,[249409]=4,[249430]=4},rng={0,0},school=1}
+t[1257469]={cast=60000,focus=2250,n="Black Waistcord",reag={[7971]=6,[8343]=4,[14048]=4,[249409]=4,[249430]=4},rng={0,0},school=1}
+t[1257470]={cast=60000,focus=2250,n="Golden Waistcord",reag={[8343]=4,[13926]=2,[14048]=4,[249409]=4,[249430]=4},rng={0,0},school=1}
+t[1257471]={cast=60000,focus=2250,n="Radiant Waistcord",reag={[8343]=4,[11178]=2,[14048]=4,[249409]=4,[249430]=4},rng={0,0},school=1}
 t[1257472]={cast=60000,n="Earthenweave Boots",reag={[7076]=2,[8170]=2,[14048]=4,[14341]=1},rng={0,0},school=1}
-t[1257473]={cast=60000,focus=2250,n="Gilded Gloves",reag={[3577]=4,[8343]=4,[14048]=8,[249409]=4,[249430]=4},rng={0,0},school=1}
-t[1257474]={cast=60000,focus=2250,n="Frothing Gloves",reag={[7079]=4,[8343]=4,[14048]=8,[249409]=4,[249430]=4},rng={0,0},school=1}
-t[1257475]={cast=60000,focus=2250,n="Fiery Gloves",reag={[7077]=4,[8343]=4,[14048]=8,[249409]=4,[249430]=4},rng={0,0},school=1}
-t[1257476]={cast=60000,focus=2250,n="Black Gloves",reag={[7971]=4,[8343]=4,[14048]=8,[249409]=4,[249430]=4},rng={0,0},school=1}
-t[1257477]={cast=60000,focus=2250,n="Golden Gloves",reag={[8343]=4,[13926]=4,[14048]=8,[249409]=4,[249430]=4},rng={0,0},school=1}
-t[1257478]={cast=60000,focus=2250,n="Radiant Gloves",reag={[8343]=4,[11178]=4,[14048]=8,[249409]=4,[249430]=4},rng={0,0},school=1}
-t[1257479]={cast=60000,focus=2250,n="Gilded Sandals",reag={[3577]=14,[8343]=4,[14048]=10,[249409]=6,[249427]=4,[249430]=10},rng={0,0},school=1}
-t[1257480]={cast=60000,focus=2250,n="Frothing Sandals",reag={[7079]=14,[8343]=4,[14048]=10,[249409]=6,[249427]=4,[249430]=10},rng={0,0},school=1}
-t[1257481]={cast=60000,focus=2250,n="Fiery Sandals",reag={[7077]=14,[8343]=4,[14048]=10,[249409]=6,[249427]=4,[249430]=10},rng={0,0},school=1}
-t[1257482]={cast=60000,focus=2250,n="Black Sandals",reag={[7971]=14,[8343]=4,[14048]=10,[249409]=6,[249427]=4,[249430]=10},rng={0,0},school=1}
-t[1257483]={cast=60000,focus=2250,n="Golden Sandals",reag={[8343]=4,[13926]=14,[14048]=10,[249409]=6,[249427]=4,[249430]=10},rng={0,0},school=1}
-t[1257484]={cast=60000,focus=2250,n="Radiant Sandals",reag={[8343]=4,[11178]=14,[14048]=10,[249409]=6,[249427]=4,[249430]=10},rng={0,0},school=1}
+t[1257473]={cast=60000,focus=2250,n="Gilded Gloves",reag={[3577]=2,[8343]=4,[14048]=8,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257474]={cast=60000,focus=2250,n="Frothing Gloves",reag={[7079]=2,[8343]=4,[14048]=8,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257475]={cast=60000,focus=2250,n="Fiery Gloves",reag={[7077]=4,[8343]=4,[14048]=8,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257476]={cast=60000,focus=2250,n="Black Gloves",reag={[7971]=4,[8343]=4,[14048]=8,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257477]={cast=60000,focus=2250,n="Golden Gloves",reag={[8343]=4,[13926]=1,[14048]=8,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257478]={cast=60000,focus=2250,n="Radiant Gloves",reag={[8343]=4,[11178]=1,[14048]=8,[249409]=2,[249430]=2},rng={0,0},school=1}
+t[1257479]={cast=60000,focus=2250,n="Gilded Sandals",reag={[3577]=6,[8343]=4,[14048]=6,[249409]=4,[249427]=4,[249430]=6},rng={0,0},school=1}
+t[1257480]={cast=60000,focus=2250,n="Frothing Sandals",reag={[7079]=6,[8343]=4,[14048]=6,[249409]=4,[249427]=4,[249430]=6},rng={0,0},school=1}
+t[1257481]={cast=60000,focus=2250,n="Fiery Sandals",reag={[7077]=6,[8343]=4,[14048]=6,[249409]=4,[249427]=4,[249430]=6},rng={0,0},school=1}
+t[1257482]={cast=60000,focus=2250,n="Black Sandals",reag={[7971]=6,[8343]=4,[14048]=6,[249409]=4,[249427]=4,[249430]=6},rng={0,0},school=1}
+t[1257483]={cast=60000,focus=2250,n="Golden Sandals",reag={[8343]=4,[13926]=2,[14048]=6,[249409]=4,[249427]=4,[249430]=6},rng={0,0},school=1}
+t[1257484]={cast=60000,focus=2250,n="Radiant Sandals",reag={[8343]=4,[11178]=2,[14048]=6,[249409]=4,[249427]=4,[249430]=6},rng={0,0},school=1}
 t[1257485]={cast=60000,n="Earthenweave Mantle",reag={[7076]=1,[14048]=6,[14341]=1},rng={0,0},school=1}
 t[1257486]={cast=60000,n="Earthenweave Vest",reag={[7076]=1,[14048]=8,[14341]=1},rng={0,0},school=1}
 t[1257487]={cast=60000,n="Runecloth Cuffs",reag={[14048]=5,[14227]=1,[14341]=1},rng={0,0},school=1}
@@ -22483,7 +22495,13 @@ t[1257491]={cast=60000,n="Earthenweave Cuffs",reag={[7076]=1,[14048]=5,[14341]=1
 t[1257492]={cast=60000,n="Mooncloth Reagent Bag",reag={[14048]=4,[14341]=1,[14342]=1,[249409]=1,[249430]=1,[249431]=10},rng={0,0},school=1}
 t[1257493]={cast=60000,n="Ghostweave Hood",reag={[9210]=3,[14048]=6,[14227]=2,[14341]=1},rng={0,0},school=1}
 t[1257494]={cast=60000,n="Earthenweave Crown",reag={[7076]=3,[14048]=6,[14341]=1},rng={0,0},school=1}
-t[1257495]={cast=60000,focus=2265,n="Bottomless Reagent Bag",reag={[14048]=8,[14341]=2,[14342]=12,[14344]=2,[249427]=5,[249428]=5,[249429]=5},rng={0,0},school=1}
+t[1257495]={cast=60000,focus=2265,n="Bottomless Reagent Bag",reag={[14048]=8,[14341]=2,[14342]=4,[14344]=2,[249427]=5,[249428]=5,[249429]=5},rng={0,0},school=1}
+t[1258041]={ad="The Ancient of Decay is intensely focused on you.",cast=0,dur=5000,n="Marked for Detonation",rng={0,0},school=8}
+t[1258065]={cast=0,dur=20000,n="Marked for Detonation",rng={0,0},school=8}
+t[1258118]={ad="Nythus is intensely focused on you.",cast=0,dur=5000,n="Marked for Detonation",rng={0,0},school=8}
+t[1258131]={cast=6000,n="Withering Detonation",rng={0,100},school=8}
+t[1258166]={cast=0,n="Withering Detonation",rng={0,200},school=8}
+t[1258277]={cast=0,n="Putrid Strike",rng={0,20},school=1}
 t[1258367]={cast=2000,d="Throws a bone at an enemy, inflicting Physical damage.",lvl=20,n="Throw Bone",rng={0,20},school=1}
 t[1258381]={cast=0,dur=-1,n="(DNT) Mushrooms Visual Aura",rng={0,0},school=8}
 t[1258428]={cast=0,dur=-1,n="Saving Fillion Flamebreeze",rng={0,200},school=64}
@@ -22494,20 +22512,31 @@ t[1258478]={cast=0,d="Smites an enemy, inflicting Holy damage.",lvl=1,n="Data Ga
 t[1258483]={cast=0,d="Activate the Index Esoteria to gather magical data at the Overlook Standing Stones in the Shen'dar Highlands.",focus=2239,n="Summon Index Esoteria",rng={0,10},school=1}
 t[1258494]={cast=0,d="Increases healing done by spells and effects by up to 22 and damage done by spells and effects by up to 8.",n="Increase Healing 22/ Dam 8",rng={0,0},school=1}
 t[1258496]={cast=0,d="+10 Spirit.",n="Increased Spirit 10",rng={0,0},school=1}
+t[1258506]={cast=0,dur=-1,n="(DNT) Spawn Visuals",rng={0,20},school=1}
 t[1258510]={ad="You have been touched by energizing winds. Increases run speed by 40%.\n\nTaking hostile action will end this effect.",cast=0,d="Increases run speed by 40% for 5 min.",dur=300000,n="Blessing of Zephras",rng={0,0},school=1}
 t[1258518]={cast=0,d="Pass through the druidic wards to enter Mount Hyjal.",n="Flee to Safety",rng={0,50000},school=1}
 t[1258519]={cast=0,dur=2500,n="Taken Down",rng={0,50000},school=1}
 t[1258520]={ad="Stunned.",cast=0,d="Pounce, stunning the target for 3 sec and causing $9826o1 damage over 18 sec.  Must be prowling and behind the target. Awards $s3 combo $lpoint:points;.",dur=3000,gcd=1000,n="Pounce",r="Rank 3",rng={0,25},school=1}
+t[1258572]={ad="Incoming healing reduced by $S2%.",cast=0,dur=30000,n="Rotting Breath",rng={0,15},school=8}
+t[1258747]={cast=0,n="Mycosis",rng={0,50000},school=1}
+t[1258753]={ad="Increases Nature damage taken by $S1%.",cast=0,dur=300000,n="Spore-Scarred",rng={0,50000},school=8}
 t[1258764]={cast=0,n="Create Water Sample",rng={0,20},school=1}
+t[1258772]={cast=0,dur=300000,n="Mycosis",rng={0,50000},school=8}
 t[1258773]={cast=2000,d="Take a water sample from a well at a Westfall farm.",n="Take Water Sample",rng={0,5},school=1}
+t[1258775]={cast=0,n="Mycosis",rng={0,50000},school=1}
 t[1258777]={cast=0,n="Create Water Sample",rng={0,20},school=1}
+t[1258783]={cast=0,n="Mycosis",rng={0,50000},school=1}
 t[1258784]={cast=3500,d="Combine Imbued Tears with Petrified Bark to create a Rudimentary Necromancy Staff.",n="Create Staff",reag={[254840]=1,[254841]=1},rng={0,0},school=1}
 t[1258812]={cast=5000,d="Attempt to infuse necromantic energy into Orgrul's Skeletons.",focus=2241,n="Necromancy",rng={0,0},school=1}
 t[1258819]={cast=0,n="Skeleton Spawn Visual",rng={0,0},school=1}
 t[1258822]={cast=6000,d="Place the explosives by the foundry in Deadmines.",focus=2240,n="Place Explosives",rng={0,5},school=1}
 t[1258824]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
 t[1258832]={cast=0,lvl=60,n="Faladiel's Note",rng={0,0},school=1}
+t[1258941]={cast=0,n="Mycosis",rng={0,50000},school=8}
 t[1258969]={cast=0,dur=-1,n="Bone Burrow",rng={0,0},school=1}
+t[1258971]={ad="Infected by parasitic spores. Suffering $S1 Nature damage every sec.",cast=0,dur=300000,n="Mycosis",rng={0,50000},school=8}
+t[1258973]={cast=3000,dur=8000,n="Putrefaction",rng={0,0},school=1}
+t[1258974]={cast=0,dur=8000,n="Putrefaction",rng={0,0},school=1}
 t[1259002]={cast=3000,n="Rescue Gelkis Captive",rng={0,10},school=1}
 t[1259093]={cast=3000,cd=1500,d="Attempt to raise undead by hurling shadowy magic toward suspicious bones.",gcd=1500,n="Raise Dead",rng={0,15},school=1}
 t[1259104]={cast=0,dur=120000,n="Raise Dead",rng={0,50000},school=1}
@@ -22516,6 +22545,7 @@ t[1259231]={cast=0,ccd=60000,d="Restores 40 mana and 60 health. This item cannot
 t[1259243]={cast=0,d="Suffer 15% maximum health as Arcane damage and lose 250% of your maximum mana from walking through unstable mana.",n="Mana Eruption",rng={0,0},school=64}
 t[1259246]={cast=0,d="Recovers 1 maximum mana and allows you to claim the stray mana as an item.",n="Mana Coalescence",rng={0,0},school=64}
 t[1259284]={cast=0,dur=-1,n="Shen'dralas Ghost",rng={0,0},school=1}
+t[1259290]={cast=0,n="Putrefaction",rng={0,50000},school=8}
 t[1259326]={cast=0,ccd=1000,d="Target is cured of poisons up to level 45.",max=45,n="Potent Anti-Venom",rng={0,30},school=8}
 t[1259327]={cast=0,n="[DNT] Complete Quest",rng={0,0},school=1}
 t[1259330]={cast=0,ccd=1000,d="Target is cured of diseases up to level 25. Not usable in combat.",max=25,n="Simple Poultice",r="Rank 1",rng={0,15},school=8}
@@ -22543,6 +22573,8 @@ t[1259489]={cast=0,dur=-1,n="(DNT) Cosmetic Cry",rng={0,0},school=1}
 t[1259496]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
 t[1259630]={ad="This shriekling is newly born and has poor eyesight. Enemy detection range is greatly reduced.",cast=0,d="This shriekling is newly born and has poor eyesight. Enemy detection range is greatly reduced.\n",dur=-1,n="Newborn Shriekling",rng={0,0},school=1}
 t[1259652]={cast=0,ccd=6000,d="Instantly throws a bolt of lightning at an enemy, inflicting Nature damage.",gcd=1500,lvl=20,max=25,n="Shock",rng={0,20},school=8}
+t[1259678]={cast=0,n="Putrefaction",rng={0,50000},school=8}
+t[1259679]={cast=0,n="Putrefaction",rng={0,50000},school=8}
 t[1259686]={cast=500,cd=120000,d="Attempt to draw power from a convergence of elements and receive its blessing, increasing your movement and mounted movement speeds by 15% for 30 sec. If an elemental convergence is nearby, you will become Charged for the next 1 hour and the effect of this ability will be increased by 100%.",gcd=1500,lvl=1,n="Skysight",r="Racial",rng={0,0},school=8}
 t[1259688]={ad="Movement speed and mounted movement speed increased by $w1%.",cast=0,dur=30000,n="Elemental Blessing",rng={0,0},school=8}
 t[1259691]={ad="Attuned to nearby leylines, increasing the benefit of your Read Leyline ability by 100%.",cast=0,dur=3600000,focus=2246,n="Attuned",rng={0,0},school=64}
@@ -22560,6 +22592,8 @@ t[1259813]={ad="Non-periodic damaging abilities cost 10% less Rage and deal 10% 
 t[1259817]={ad="Damaging abilities cost $w1% less Mana and deal $w2% more damage.",cast=0,cd=120000,d="Your damaging abilities have their Mana cost reduced by 10% and deal 10% more damage for 8 sec.",dur=8000,lvl=1,n="Eureka!",r="Racial",rng={0,0},school=8}
 t[1259821]={ad="Non-periodic damaging abilities cost 10% less Mana and deal 10% more damage.",cast=0,cd=120000,d="Your non-periodic damaging abilities have their Mana cost reduced by 10% and deal 10% more damage for 8 sec.",dur=8000,lvl=1,n="Eureka!",r="Racial",rng={0,0},school=8}
 t[1259823]={ad="Non-periodic damaging or healing abilities cost $w1% less Mana and deal $w2% more damage or healing.",cast=0,cd=120000,d="Your non-periodic damaging or healing abilities have their Mana cost reduced by 10% and deal 10% more damage or healing for 8 sec.",dur=8000,lvl=1,n="Eureka!",r="Racial",rng={0,0},school=8}
+t[1259826]={cast=4000,n="Festering Outburst",rng={0,100},school=1}
+t[1259862]={cast=0,dur=-1,n="Ironbark",rng={0,0},school=1}
 t[1259892]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
 t[1259904]={cast=3000,d="Augment Uthek's Staff with a Draenethyst Crystal.",n="Create Draenethyst Staff",reag={[256057]=1,[256058]=1},rng={0,0},school=1}
 t[1259907]={ad="20% increased movement speed and mounted movement speed.",cast=0,cd=120000,d="Your drumbeat inspires allies, increasing the movement speed and mounted movement speed of all party members within $a1 yds by 20% for 15 sec.",dur=15000,gcd=1500,lvl=1,n="Drums of War",r="Racial Passive",rng={0,0},school=1}
@@ -22569,9 +22603,9 @@ t[1260031]={cast=3000,cd=5000,d="Attempt to dispel the necromantic curse on the 
 t[1260041]={n="Aggro Area"}
 t[1260167]={cast=1000,dur=300000,n="RP Summon",rng={0,5},school=1}
 t[1260168]={cast=0,dur=-1,n="Gelkis Banner",rng={0,0},school=1}
-t[1260189]={cast=0,d="Your spells and attacks have a $h% chance to drain Health from the target, up to 5% of your maximum Health.",n="Touch of the Grave",r="Racial Passive",rng={0,0},school=1}
-t[1260198]={cast=0,d="Steals life from target enemy equal to 5% of your maximum Health.",lvl=1,n="Touch of the Grave",rng={0,100},school=32}
-t[1260201]={cast=0,d="Your spells and attacks have a $h% chance to drain Health from the target, up to 5% of your maximum Health.",n="Touch of the Grave",r="Racial Passive",rng={0,0},school=1}
+t[1260189]={cast=0,d="Your spells and attacks have a $h% chance to drain Health from the target, up to 4% of your maximum Health.",n="Touch of the Grave",r="Racial Passive",rng={0,0},school=1}
+t[1260198]={cast=0,d="Steals life from target enemy equal to 4% of your maximum Health.",lvl=1,n="Touch of the Grave",rng={0,100},school=32}
+t[1260201]={cast=0,d="Your spells and attacks have a $h% chance to drain Health from the target, up to 4% of your maximum Health.",n="Touch of the Grave",r="Racial Passive",rng={0,0},school=1}
 t[1260248]={cast=500,dur=120000,n="Mod Pet Spell Power Test",rng={0,50000},school=32}
 t[1260270]={ad="Regenerating $o1% of maximum Health over 6 sec.",cast=0,cd=180000,d="Regenerate $o1% of your maximum Health over 6 sec. Any movement, action, or damage taken will cancel the effect.",dur=6000,n="Rapid Regeneration",rng={0,0},school=1}
 t[1260282]={cast=0,dur=-1,n="Stick Brain [DNT]",rng={0,0},school=1}
@@ -22686,7 +22720,7 @@ t[1263079]={cast=10000,d="Craft a Sewing Machine.",n="Sewing Machine",r="Tier 3"
 t[1263080]={cast=10000,d="Craft a Loom.",n="Loom",r="Tier 4",reag={[4470]=4,[14048]=4,[273131]=1},rng={0,0},school=1}
 t[1263082]={cast=10000,d="Craft an Arcane Forge.",n="Arcane Forge",r="Tier 3",reag={[14344]=2,[16203]=4,[273128]=1},rng={0,0},school=1}
 t[1263083]={cast=10000,d="Craft an Anarchist's Workbench.",n="Anarchist's Workbench",r="Tier 3",reag={[15994]=2,[273129]=1},rng={0,0},school=1}
-t[1263086]={ad="Inflicts 40 Physical damage every $t1 sec.",cast=2000,d="Inflicts 40 Physical damage to all players within $2r yds and deals a further 10 Physical damage every $t1 sec.",dur=30000,n="Boiling Scream",rng={0,60},school=1}
+t[1263086]={ad="Inflicts 36 Physical damage every $t1 sec.",cast=2000,d="Inflicts 36 Physical damage to all players within $2r yds and deals a further 8 Physical damage every $t1 sec.",dur=30000,n="Boiling Scream",rng={0,60},school=1}
 t[1263095]={cast=0,n="T1 Set Piece Test",rng={0,10},school=1}
 t[1263099]={ad="Attack speed increased by 17%.",cast=2000,d="Increases attack speed by 17%.",lvl=1,n="Faster Attack I",rng={0,100},school=1}
 t[1263100]={ad="Attack speed increased by 25%.",cast=2000,d="Increases attack speed by 25%.",lvl=1,n="Faster Attack II",rng={0,100},school=1}
@@ -22727,7 +22761,7 @@ t[1263629]={ad="Melee attack power increased by 4.",cast=0,d="Increases the mele
 t[1263640]={ad="Immobilized.\nNature damage inflicted every $t2 sec.",cast=1500,d="Entangles an enemy in roots, inflicting Nature damage every $t2 sec and immobilizing it for up to 6 sec.",dur=6000,gcd=1500,lvl=20,n="Entangling Roots",rng={0,30},school=8}
 t[1263704]={cast=0,dur=60000,n="Create Object",rng={0,50},school=1}
 t[1263726]={cast=3000,d="$@spelldesc1263733",n="Rotting Spit",rng={0,50},school=1}
-t[1263733]={cast=0,d="Spits a bolt of acid that inflicts $S1 Nature damage to all players within $r of where the acid lands. ",dur=40000,n="Rotting Spit",rng={0,50},school=8}
+t[1263733]={cast=0,d="Spits a bolt of acid that inflicts $S1 Shadow damage to all players within $r of where the acid lands. ",dur=40000,n="Rotting Spit",rng={0,50},school=32}
 t[1263738]={ad="Inflicts 30 Nature damage every $T1 sec.",cast=0,d="Gharalis' acid burns, inflicting 30 Nature damage every $t1 sec.",dur=-1,n="Rotting Spit",rng={0,50},school=32}
 t[1263770]={cast=3000,cd=5000,d="Attempt to dispel the necromantic curse on buried undead.",gcd=1500,n="Dispel Failed Ritual",rng={0,15},school=1}
 t[1263806]={cast=0,dur=60000,n="Quest Invisibility",rng={0,0},school=1}
@@ -22937,12 +22971,12 @@ t[1266931]={base=1,cast=60000,focus=2267,lvl=1,n="EZ-Thro Mana Bomb",reag={[1235
 t[1266932]={base=1,cast=60000,focus=2267,lvl=1,n="EZ-Thro Field Transporter: Gadgetzan",reag={[18986]=1,[260815]=1},rng={0,0},school=1}
 t[1266933]={base=1,cast=60000,focus=2267,lvl=1,n="SAF-T Emergency Ripper: Everlook",reag={[18984]=1,[260813]=2},rng={0,0},school=1}
 t[1266934]={base=1,cast=60000,focus=1,lvl=1,n="EZ and SAF Field Transporter: Mt. Hyjal",reag={[260813]=1,[260815]=1,[260823]=1},rng={0,0},school=1}
-t[1266935]={base=1,cast=60000,focus=1,lvl=1,n="Ultrasafe Rechargeable Battery",reag={[3860]=1,[12359]=3,[248822]=1,[249410]=2,[249426]=1,[249431]=1},rng={0,0},school=1}
+t[1266935]={base=1,cast=60000,focus=1,lvl=1,n="Ultrasafe Rechargeable Battery",reag={[3860]=1,[12359]=2,[248822]=1,[249410]=2,[249426]=1,[249431]=1},rng={0,0},school=1}
 t[1266936]={base=1,cast=60000,focus=1,lvl=1,n="Dimensional Transporter - Mt. Hyjal",reag={[3860]=10,[7075]=4,[7082]=4,[18631]=1,[251290]=2},rng={0,0},school=1}
 t[1266937]={base=1,cast=60000,focus=1,lvl=1,n="Gnomish Poultryizer",reag={[14344]=2,[16204]=10,[249726]=2,[251290]=2},rng={0,0},school=1}
-t[1266938]={base=1,cast=60000,focus=1,lvl=1,n="Ultralight Goblin Glider",reag={[12359]=8,[249429]=8,[249431]=2,[249726]=2},rng={0,0},school=1}
+t[1266938]={base=1,cast=60000,focus=1,lvl=1,n="Ultralight Goblin Glider",reag={[12359]=6,[249429]=8,[249431]=2,[249726]=2},rng={0,0},school=1}
 t[1266939]={base=1,cast=60000,focus=1,lvl=1,n="Gnomish Weather Machine",reag={[7076]=2,[7078]=2,[7080]=2,[7082]=2,[248822]=2},rng={0,0},school=1}
-t[1266940]={base=1,cast=60000,focus=1,lvl=1,n="Stealthman 52",reag={[7082]=6,[16204]=6,[248820]=2,[248823]=4,[251290]=2},rng={0,0},school=1}
+t[1266940]={base=1,cast=60000,focus=1,lvl=1,n="Stealthman 52",reag={[15992]=2,[15994]=2,[16204]=2},rng={0,0},school=1}
 t[1266941]={base=1,cast=60000,focus=2267,lvl=1,n="SAF-T Nitro Boosts",reag={[238787]=1,[260813]=2},rng={0,0},school=1}
 t[1266942]={base=1,cast=60000,focus=2267,lvl=1,n="EZ-Thro Magnetic Displacer",reag={[238788]=1,[260815]=1},rng={0,0},school=1}
 t[1266943]={base=1,cast=60000,focus=2267,lvl=1,n="SAF-T Teleport",reag={[238786]=1,[260813]=2},rng={0,0},school=1}
@@ -22968,9 +23002,10 @@ t[1268813]={cast=0,dur=-1,gcd=1500,n="Arcane Animation",rng={0,0},school=32}
 t[1268815]={ad="Assumed the form of a vicious spider.",cast=3000,d="Assumes the form of a vicious spider Wild God, gaining its abilities for 30 sec.",dur=30000,n="Spider Form",rng={0,0},school=1}
 t[1268826]={ad="Assumed the form of a mighty thunder lizard.",cast=3000,d="Assumes the form of a mighty thunder lizard for 30 sec.",dur=30000,n="Thunder Lizard Form",rng={0,0},school=1}
 t[1268954]={cast=0,dur=-1,n="Zephras Shadowgale Forest",rng={0,50000},school=1}
-t[1269045]={ad="Inflicts 12 Nature damage to all players every $t1 sec.",cast=3000,d="Throws the Emerald Dream into turmoil, inflicting 12 Nature damage to all players every $t1 sec.",dur=-1,n="Dreamfall",rng={0,0},school=1}
-t[1269047]={ad="Summoning a Wild Spirit every $T1 sec.",cast=3000,d="Summons a Wild Spirit every $T1 sec. These spirits will close in on the Wild King's enemies and detonate.",dur=-1,n="Convoke the Spirits",rng={0,0},school=1}
+t[1269045]={ad="Inflicts 10.8 Nature damage to all players every $t1 sec.",cast=0,d="Throws the Emerald Dream into turmoil, inflicting 10.8 Nature damage to all players every $t1 sec.",dur=-1,n="Dreamfall",rng={0,0},school=1}
+t[1269047]={ad="Summoning a Wild Spirit every $T1 sec.",cast=0,d="Summons a Wild Spirit every $T1 sec. These spirits will close in on the Wild King's enemies and detonate.",dur=-1,n="Convoke the Spirits",rng={0,0},school=1}
 t[1269048]={ad="Conjuring a pool of Assimilation magic at a random location every $T1 sec.",cast=0,d="$@spelldesc<1269532>\n",dur=-1,n="Assimilation",rng={0,0},school=1}
+t[1269062]={cast=0,n="(DNT) Cast Major Spell",rng={0,0},school=1}
 t[1269135]={cast=0,dur=-1,gcd=1500,n="Apparition",rng={0,0},school=32}
 t[1269140]={ad="Blending in with the taller races.",cast=10000,d="Tinker with your prototype gadget, hoping for a positive result.",dur=7200000,n="Prototype Recalibrator",rng={0,0},school=1}
 t[1269150]={ad="Assumed a horrific form, granting access to the abilities of several Wild Gods.",cast=15000,d="Overwhelmed by his own powers, the Wild King has assumed a horrific new form, granting access to the abilities of several Wild Gods.",dur=-1,n="Wild Form",rng={0,0},school=1}
@@ -22994,7 +23029,7 @@ t[1269339]={cast=10000,d="Rips the dimensional walls asunder and transports you 
 t[1269351]={cast=0,n="Mount Hyjal Transporter",rng={0,0},school=1}
 t[1269353]={cast=0,n="Mount Hyjal Transporter Failure",rng={0,0},school=1}
 t[1269354]={ad="Restores $/5;s1 health and $/5;s2 mana per sec.",cast=0,ccd=1000,d="Restores $o1 health and $o2 mana over 30 sec. Must remain seated while eating.",dur=30000,n="Ketharas' Hyjal Stew",rng={0,0},school=1}
-t[1269404]={ad="You take 100% increased damage from Shrouding Bolt.",cast=1500,d="Directs a bolt of negative energy at the enemy, inflicting 85 Shadow damage and increasing the amount of damage taken by $@spellname1269404 by 100% per stack for 25 sec.",dur=25000,n="Shrouding Bolt",rng={0,50000},school=32}
+t[1269404]={ad="You take 100% increased damage from Shrouding Bolt.",cast=1500,d="Directs a bolt of negative energy at the enemy, inflicting 175 Shadow damage and increasing the amount of damage taken by $@spellname1269404 by 100% per stack for 25 sec.",dur=25000,n="Shrouding Bolt",rng={0,50000},school=32}
 t[1269428]={ad="All grown up.",cast=0,dur=300000,n="Swelled with Power",rng={0,40},school=64}
 t[1269433]={ad="Immobilized.",cast=2100,dur=-1,lvl=29,n="Earthgrab",rng={0,70},school=1}
 t[1269434]={cast=250,d="Do damage divided up evenly among all affected targets",n="Flame Crash",rng={0,70},school=4}
@@ -23014,7 +23049,7 @@ t[1269516]={cast=0,n="(DNT) Spawn Spell",rng={0,0},school=1}
 t[1269525]={cast=0,d="$@spelldesc<1269532>\n",dur=20000,n="Assimilation",rng={0,50},school=1}
 t[1269526]={d="$@spelldesc<1269532>",n="Assimilation"}
 t[1269532]={ad="Inflicts $S1 Nature damage every $T1 sec, transferring that much health to the Wild King.",cast=0,d="Creates a pool of powerful absorbing magics. Players within this magic suffer $S1 Nature damage, transferring that much health to the Wild King every $T1 sec.",dur=-1,n="Assimilation",rng={0,50},school=8}
-t[1269546]={cast=2000,ccd=3000,d="Deals 25 Shadow damage to enemies within $a1 yds, interrupting any spells being cast for 6 sec.",dur=6000,n="Shriek",rng={0,0},school=32}
+t[1269546]={cast=2000,ccd=3000,d="Deals 75 Shadow damage to enemies within $a1 yds, interrupting any spells being cast for 6 sec.",dur=6000,n="Shriek",rng={0,0},school=32}
 t[1269554]={cast=0,d="Haunts nearby enemies, inflicting Shadow damage.",n="Haunt",rng={0,0},school=32}
 t[1269555]={ad="Your soul is beginning to fracture. After 5 sec you are stunned for 2 sec and create a Fragmented Soul",cast=0,d="Attempts to sunder the soul of a nearby enemy. When the Phantasm is dispelled it will cause damage to the dispeller and summon a Phantasm at the target's location that travels toward the caster.",dur=5000,n="Soul Rip",rng={0,0},school=32}
 t[1269557]={ad="Stunned.",cast=0,d="Inflicts 15% of nearby target's health as Shadow damage.",dur=2000,n="Fractured Soul",rng={0,50000},school=32}
@@ -23069,11 +23104,11 @@ t[1270104]={cast=0,n="[DNT] Illusion",rng={0,0},school=1}
 t[1270105]={cast=0,dur=-1,n="[DNT] Illusion",rng={0,50000},school=1}
 t[1270173]={ad="Carrying the Alliance battle standard.",cast=0,d="Carrying the Alliance battle standard.",dur=-1,n="Alliance Standard",rng={0,50000},school=1}
 t[1270178]={cast=2000,cost=10,d="Hurls a bolt of lightning at an enemy, inflicting Nature damage.",lvl=20,n="Cosmic Wrath",rng={0,40},school=8}
-t[1270187]={ad="Invigorated by stolen souls. Shadow damage is increased by 5%.",cast=0,d="Invigorated by fragmented souls. For each stack of $@spellname1270187 you gain a 5% increase to Shadow damage.",dur=-1,n="Soul Vigor",rng={0,0},school=1}
+t[1270187]={ad="Invigorated by stolen souls. Shadow damage is increased by 2%.",cast=0,d="Invigorated by fragmented souls. For each stack of $@spellname1270187 you gain a 2% increase to Shadow damage.",dur=-1,n="Soul Vigor",rng={0,0},school=1}
 t[1270195]={cast=0,n="Trigger",rng={0,40},school=1}
 t[1270197]={cast=2000,d="Breathes lightning at an enemy, inflicting Nature damage.",lvl=20,n="Lightning Breath",rng={0,30},school=8}
 t[1270201]={cast=1000,d="Strikes an enemy with a lightning bolt that arcs to another nearby enemy. The spell affects up to $x1 targets, inflicting greater Nature damage to each successive target.",gcd=1500,lvl=20,n="Chain Lightning",rng={0,15},school=8}
-t[1270257]={ad="6 Nature damage dealt to all players every $T1 sec.",cast=0,d="Inflicts 6 Nature damage to all players every $T1 sec.",dur=-1,n="Rootbound Agony",rng={0,0},school=1}
+t[1270257]={ad="8 Nature damage dealt to all players every $T1 sec.",cast=0,d="Inflicts 8 Nature damage to all players every $T1 sec.",dur=-1,n="Rootbound Agony",rng={0,0},school=1}
 t[1270260]={cast=0,d="$@spelldesc1270257",n="Rootbound Agony",rng={0,200},school=8}
 t[1270262]={cast=0,d="Strikes an enemy with a lightning bolt that arcs to another nearby enemy. The spell affects up to $x1 targets, causing Nature damage to each.",lvl=20,n="Emerald Lightning",rng={0,200},school=8}
 t[1270400]={cast=0,ccd=6000,d="Instantly throws a bolt of lightning at an enemy, inflicting Nature damage.",gcd=1500,lvl=20,max=25,n="Wind Strike",rng={0,20},school=8}
@@ -23098,8 +23133,8 @@ t[1270633]={cast=3000,focus=4,n="Skywall Souffle",reag={[2678]=1,[6889]=1},rng={
 t[1270635]={cast=3000,focus=4,n="Pincer Bites",reag={[2675]=1,[2678]=1},rng={0,0},school=1}
 t[1270643]={ad="Mana regeneration reduced by 100% for 30 sec.",cast=5000,d="The power of the Emerald Dream seeps out of Nythus, reducing his mana regeneration by 100% for 30 sec.",dur=30000,n="Unstable Dream",rng={0,400},school=1}
 t[1270648]={ad="Stunned. Incoming damage increased by $S2%.",cast=0,d="Nythus has awakened from the dream, and is unable to maintain his connection to the waking world. He is stunned, and all incoming damage is increased by $S2%.",dur=10000,n="Dreamless Waking",rng={0,0},school=1}
-t[1270650]={ad="35 Arcane damage inflicted every $t1 sec.\nUpon expiration, inflicts 100 Arcane damage to players within $1270830A1 yds.",cast=1500,d="Inflicts 85 Arcane damage to an enemy, then an additional 35 damage every $1271100t1 sec.\nUpon expiration, inflicts 100 Arcane damage to players within $1270830A1 yds.",dur=20000,n="Lunar Fire",rng={0,100},school=64}
-t[1270651]={ad="25 Shadow damage inflicted every $t1 sec.\nUpon expiration, inflicts 100 Shadow damage to players within $1271008A1 yds.",cast=1500,d="Inflicts 85 Shadow damage to an enemy, then an additional 35 Shadow damage every $1271100t1 sec.\nUpon expiration, inflicts 100 Shadow damage to players within $1270830A1 yds.\n",dur=20000,n="Umbral Fire",rng={0,100},school=32}
+t[1270650]={ad="72 Arcane damage inflicted every $t1 sec.\nUpon expiration, inflicts 100 Arcane damage to players within $1270830A1 yds.",cast=1500,d="Inflicts 75 Arcane damage to an enemy, then an additional 72 damage every $1271100t1 sec.\nUpon expiration, inflicts 100 Arcane damage to players within $1270830A1 yds.",dur=20000,n="Lunar Fire",rng={0,100},school=64}
+t[1270651]={ad="75 Shadow damage inflicted every $t1 sec.\nUpon expiration, inflicts 100 Shadow damage to players within $1271008A1 yds.",cast=1500,d="Inflicts 85 Shadow damage to an enemy, then an additional 72 Shadow damage every $1271100t1 sec.\nUpon expiration, inflicts 100 Shadow damage to players within $1270830A1 yds.\n",dur=20000,n="Umbral Fire",rng={0,100},school=32}
 t[1270781]={cast=0,d="Increases the Spirit of nearby party members by $M1.",dur=-1,max=10,n="Enchanted",r="Rank 1",rng={0,0},school=4}
 t[1270782]={cast=0,gcd=1500,lvl=1,n="Dispel Magic",r="Rank 2",rng={0,30},school=2}
 t[1270784]={cast=0,lvl=50,n="Dispel Magic",rng={0,40},school=2}
@@ -23127,10 +23162,10 @@ t[1271010]={cast=0,dur=-1,n="(DNT) Crushing Bramble Cosmetic Dummy",rng={0,0},sc
 t[1271019]={cast=0,n="Gliding on Air",rng={0,0},school=1}
 t[1271020]={ad="Gliding on air.",cast=0,cd=180000,d="Glide downward through the air for 10 sec while controlling your direction of travel.",dur=10000,gcd=1500,lvl=1,n="Gliding on Air",r="Racial",rng={0,0},school=1}
 t[1271044]={ad="TRANSPORTER FAILURE!!! SPATIAL LOCK NOT ACHIEVED!! LOCATION UNDETERMINED!",cast=0,d="TRANSPORTER FAILURE!!! SPATIAL LOCK NOT ACHIEVED!! LOCATION UNDETERMINED!",dur=5000,n="Jammed Mechanism",rng={0,0},school=1}
-t[1271047]={cast=0,d="25 Shadow damage inflicted to players within $a1 yds.",n="Umbral Venting",rng={0,50000},school=32}
+t[1271047]={cast=0,d="75 Shadow damage inflicted to players within $a1 yds.",n="Umbral Venting",rng={0,50000},school=32}
 t[1271049]={ad="Gliding on air.",cast=0,cd=180000,d="Glide downward through the air for 10 sec while controlling your direction of travel.",gcd=1500,lvl=1,n="Gliding on Air",r="Racial",rng={0,0},school=1}
 t[1271091]={cast=0,d="Inflicts $S1 Nature damage to all players.",n="Anguished Outburst",rng={0,50000},school=8}
-t[1271100]={cast=0,d="35 Arcane damage inflicted to players within $a1 yds.",n="Lunar Venting",rng={0,50000},school=64}
+t[1271100]={cast=0,d="72 Arcane damage inflicted to players within $a1 yds.",n="Lunar Venting",rng={0,50000},school=64}
 t[1271102]={ad="Tamed.",cast=0,dur=900000,n="Tame Vuldren",rng={0,30},school=8}
 t[1271103]={ad="Taming Vuldren.",cast=0,d="Begins taming a Vuldren Alpha to be your companion for 10 min. If you lose the beast's attention for any reason, the taming process will fail.",dur=20000,gcd=1500,lvl=10,n="Tame Vuldren",rng={0,30},school=8}
 t[1271266]={ad="Stealthed.",base=55,cast=1000,ccd=600000,d="Cloaks the user in a stealth field for up to 1 min. Cannot be used in combat. The field lasts for up to ${6000/1000} sec after moving.",dur=60000,lvl=55,max=60,n="Stealth Field",rng={0,0},school=1}
@@ -23142,14 +23177,14 @@ t[1271347]={cast=0,d="$@spelldesc1270940",n="Ultrasafe Rechargeable Battery",rng
 t[1271348]={cast=0,d="$@spelldesc1270940",n="Ultrasafe Rechargeable Battery",rng={0,0},school=1}
 t[1271349]={cast=0,d="$@spelldesc1270940",n="Ultrasafe Rechargeable Battery",rng={0,0},school=1}
 t[1271350]={cast=0,d="$@spelldesc1270940",n="Ultrasafe Rechargeable Battery",rng={0,0},school=1}
-t[1271351]={ad="25 Arcane damage inflicted every $t1 sec.\n\nUpon removal, a collapsing star forms. Enemies within the star suffer 15 Arcane damage every $1271414t2 sec and have their movement speed reduced by 10%.",cast=1500,d="Anara Chillwind channels the grace of Elune, infusing random enemies with the might of a star and inflicting 25 Arcane damage every $t1 sec for $d. Upon removal, a collapsing star is formed. Enemies within the star suffer 15 Arcane damage every $1271414t2 sec and have their movement speed reduced by 10%.",dur=-1,n="Lunar Mark",rng={0,0},school=64}
-t[1271352]={ad="15 Shadow damage inflicted every $t1 sec. Upon removal, an Umbral Void forms. Enemies within 20 yds suffer 15 Shadow damage every $1294914t2 sec, have their movement speed reduced by 15% and are slowly pulled toward the void. Any player that touches the Void is instantly killed.",cast=1500,d="Anara Chillwind channels the rage of Elune infusing random enemies with the weight of a singularity inflicting 15 Shadow damage every $t1 sec for $d. Upon removal, a black hole is formed. Enemies within the void suffer 15 Shadow damage every $1271414t2 sec and are slowly pulled toward the center. ",dur=-1,n="Umbral Mark",rng={0,0},school=32}
+t[1271351]={ad="23.8 Arcane damage inflicted every $t1 sec.\n\nUpon removal, a collapsing star forms. Enemies within the star suffer 15 Arcane damage every $1271414t2 sec and have their movement speed reduced by 10%.",cast=1500,d="Anara Chillwind channels the grace of Elune, infusing random enemies with the might of a star and inflicting 23.8 Arcane damage every $t1 sec for $d. Upon removal, a collapsing star is formed. Enemies within the star suffer 15 Arcane damage every $1271414t2 sec and have their movement speed reduced by 10%.",dur=-1,n="Lunar Mark",rng={0,0},school=64}
+t[1271352]={ad="50 Shadow damage inflicted every $t1 sec. Upon removal, an Umbral Void forms. Enemies within 20 yds suffer 15 Shadow damage every $1294914t2 sec, have their movement speed reduced by 15% and are slowly pulled toward the void. Any player that touches the Void is instantly killed.",cast=1500,d="Anara Chillwind channels the rage of Elune infusing random enemies with the weight of a singularity inflicting 50 Shadow damage every $t1 sec for $d. Upon removal, a black hole is formed. Enemies within the void suffer 15 Shadow damage every $1271414t2 sec and are slowly pulled toward the center. ",dur=-1,n="Umbral Mark",rng={0,0},school=32}
 t[1271357]={cast=0,d="$@spelldesc1271351",dur=180000,n="Collapsing Star",rng={0,50000},school=64}
 t[1271375]={cast=3000,d="$@spelldesc1271394",dur=10000,n="Blizzard",rng={0,25},school=16}
 t[1271393]={cast=0,n="Test Dissolve",rng={0,50000},school=1}
 t[1271394]={ad="12 Frost damage inflicted every $t1 sec.\n50% reduced movement speed.",cast=0,d="The caster calls down a blizzard that lasts for 10 sec that inflicts 12 Frost damage every $t1 sec to all enemies in the area and reduces their movement speed by 50%.",dur=-1,n="Blizzard",rng={0,50000},school=16}
 t[1271396]={cast=0,lvl=1,n="Portal to Rohaashi Spires",rng={0,5},school=1}
-t[1271412]={ad="Bounce Protection",cast=0,d="Bounce Protection",dur=20000,n="Lunar Mark Protection",rng={0,50000},school=1}
+t[1271412]={ad="Bounce Protection",cast=0,d="Bounce Protection",dur=25000,n="Lunar Mark Protection",rng={0,50000},school=1}
 t[1271414]={ad="Movement speed reduced by 10%.\n15 Arcane damage inflicted every $t2 sec.",cast=0,d="$@spelldesc1271351",dur=-1,n="Collapsing Star",rng={0,50000},school=64}
 t[1271419]={cast=0,n="Intruders!",rng={0,0},school=1}
 t[1271421]={cast=2000,d="Rewrite an undesired Craftsman's Writ, resulting in a random writ from the same tier.",gcd=1500,n="Forge Craftsman's Writ",rng={0,0},school=1}
@@ -23181,7 +23216,7 @@ t[1271761]={ad="10 Physical damage inflicted every $t2 sec.\nYou will bleed unti
 t[1271816]={ad="The heavy mist conceals units unless they're nearby.",cast=0,dur=-1,n="Unnerving Mist",rng={0,50000},school=32}
 t[1271819]={cast=0,n="(DNT) Fog of War Visual",rng={0,0},school=1}
 t[1271844]={ad="Physical damage taken increased by $S2%.",cast=0,d="Inflicts $S1 Physical damage to the current target and increases their physical damage taken by $S2% for 45 sec.",dur=45000,n="Revolting Strike",rng={0,15},school=1}
-t[1271848]={cast=0,d="Inflicts $S1 Physical damage to all players within $r1 yds.",n="Gruesome Wail",rng={0,30},school=8}
+t[1271848]={cast=0,d="Inflicts $S1 Physical damage to all players within $r1 yds.",n="Gruesome Wail",rng={0,30},school=1}
 t[1271853]={cast=0,d="Summons a Mist-Forgotten Horror at a random location.",dur=-1,n="Beseech the Mists",rng={0,50000},school=1}
 t[1271864]={cast=0,n="Renewing Fog",rng={0,0},school=1}
 t[1271865]={cast=0,d="$@spelldesc<1289927>",n="Renewing Fog",rng={0,0},school=1}
@@ -23223,7 +23258,7 @@ t[1272418]={ad="Collecting herbs.",cast=0,d="Collecting herbs.",dur=180000,n="Fa
 t[1272419]={ad="Collecting herbs.",cast=0,d="Collecting herbs.",dur=180000,n="Goldthorn",rng={0,100},school=1}
 t[1272420]={ad="Collecting herbs.",cast=0,d="Collecting herbs.",dur=180000,n="Khadgar's Whisker",rng={0,100},school=1}
 t[1272436]={ad="Collecting herbs.",cast=0,d="Collecting herbs.",dur=180000,n="Wintersbite",rng={0,100},school=1}
-t[1272441]={cast=1000,n="Symbol of Life",rng={0,30},school=1}
+t[1272441]={cast=0,n="Symbol of Life",rng={0,30},school=1}
 t[1272446]={ad="Sharing health with Sylvestris Dusksong.",cast=0,dur=-1,n="Everlasting Bond",rng={0,50000},school=1}
 t[1272447]={cast=0,dur=-1,n="Everlasting Bond",rng={0,0},school=1}
 t[1272490]={ad="Collecting herbs.",cast=0,d="Collecting herbs.",dur=180000,n="Firebloom",rng={0,100},school=1}
@@ -23253,9 +23288,9 @@ t[1272804]={ad="Damage taken reduced by $S1%.",cast=0,d="Elune blesses Stormwrai
 t[1272829]={cast=0,dur=-1,n="Ride Hippogryph",rng={0,0},school=1}
 t[1272941]={cast=0,d="Shoots at an enemy, inflicting Physical damage.",n="Shoot",rng={0,50},school=1}
 t[1272959]={cast=0,d="$@spelldesc1272962",n="Storm Leap",rng={0,200},school=1}
-t[1272962]={ad="Slowed by $S2% for 10 sec.",cast=0,d="Leaps to a target, dealing 50 nature damage and slowing the target and all units within $a1 yards by $S2% for 10 sec.",dur=10000,n="Storm Leap",rng={0,0},school=8}
-t[1272973]={ad="Deals 130 Shadow damage after 10 sec.",cast=0,d="Applies a powerful curse to the target, dealing 130 Shadow damage after 10 sec.",dur=10000,n="Ruination",rng={0,0},school=32}
-t[1272982]={ad="Suffering $S2 damage every $T2 sec.",cast=0,d="Ruptures the target, causing them to bleed for 40% damage every $T2 sec for 10 sec.",dur=10000,n="Rupture",rng={0,10},school=1}
+t[1272962]={ad="Slowed by $S2% for 10 sec.",cast=0,d="Leaps to a target, dealing 75 nature damage and slowing the target and all units within $a1 yards by $S2% for 10 sec.",dur=10000,n="Storm Leap",rng={0,0},school=8}
+t[1272973]={ad="Deals 300 Shadow damage after 10 sec.",cast=0,d="Applies a powerful curse to the target, dealing 300 Shadow damage after 10 sec.",dur=10000,n="Ruination",rng={0,0},school=32}
+t[1272982]={ad="Suffering $S2 damage every $T2 sec.",cast=0,d="Ruptures the target, causing them to bleed for 18 damage every $T2 sec for 10 sec.",dur=10000,n="Rupture",rng={0,10},school=1}
 t[1273006]={cast=0,lvl=1,n="Portal to Valanaar",rng={0,5},school=1}
 t[1273007]={cast=0,lvl=1,n="Portal to Valanaar",rng={0,5},school=1}
 t[1273009]={cast=0,lvl=1,n="Portal to Valanaar",rng={0,5},school=1}
@@ -23274,39 +23309,4 @@ t[1275865]={ad="You are where you should not be...",cast=0,dur=-1,n="No Man's La
 t[1275867]={cast=0,n="Teleport to Darkwhisper Gorge",rng={0,0},school=1}
 t[1276042]={ad="Bleeding out from a vicious wound.",cast=0,dur=-1,n="Blood Puddle",rng={0,0},school=1}
 t[1276047]={cast=2500,n="Apply Poultice",rng={0,5},school=8}
-t[1276061]={ad="Bleeding out from a vicious wound.",cast=0,dur=-1,n="Blood Puddle",rng={0,0},school=1}
-t[1276379]={cast=0,dur=-1,n="Deprave",rng={0,15},school=1}
-t[1276429]={cast=3000,n="Spear Fish",rng={0,0},school=1}
-t[1276442]={ad="Resting.",cast=0,d="Resting.",dur=-1,n="Resting",rng={0,0},school=1}
-t[1276443]={cast=0,n="Resting",rng={0,0},school=1}
-t[1276954]={cast=3000,d="This container needs to be filled with water from the brackish lake near the southern Wetlands waterfall.",focus=2274,n="Water Sample",rng={0,5},school=1}
-t[1276963]={cast=0,dur=-1,n="(DNT) Burned Cosmetic",rng={0,0},school=1}
-t[1277018]={ad="Will finish growing in 8 min.",cast=1000,dur=480000,n="Grow",rng={0,0},school=8}
-t[1277022]={cast=0,dur=420000,n="Growing Herb",rng={0,0},school=1}
-t[1277050]={cast=3000,d="This container needs to be filled with water from Stonewatch Falls in Redridge Mountains.",focus=2275,n="Water Sample",rng={0,5},school=1}
-t[1277093]={cast=0,dur=-1,n="Creature - No Health Regeneration",rng={0,0},school=1}
-t[1277095]={cast=0,dur=60000,n="Defeated",rng={0,0},school=1}
-t[1277112]={cast=3000,d="This container should be filled from the body of water around Astranaar.",focus=2276,n="Water Sample",rng={0,5},school=1}
-t[1277222]={cast=0,n="(DNT) Spawn Visuals",rng={0,0},school=1}
-t[1277246]={cast=0,n="Fishing Lure",rng={0,0},school=1}
-t[1277257]={ad="Bleeding out from a vicious wound.",cast=0,dur=-1,n="Wounded",rng={0,0},school=1}
-t[1277271]={cast=5000,n="Unlocking",rng={0,5},school=1}
-t[1277324]={ad="Converting 80 Health into $w2 Mana every $t1 sec.",base=20,cast=0,ccd=600000,d="Cannibalize $o1 of your own Health over 15 sec to gain ${$o2+$SPI} Mana.",dur=15000,gcd=1500,lvl=20,max=28,n="Dark Sacrifice",r="Rank 1",rng={0,0},school=32}
-t[1277325]={ad="Converting 136 Health into $w2 Mana every $t1 sec.",base=30,cast=0,ccd=600000,d="Cannibalize $o1 of your own Health over 15 sec to gain ${$o2+$SPI} Mana.",dur=15000,gcd=1500,lvl=30,max=38,n="Dark Sacrifice",r="Rank 2",rng={0,0},school=32}
-t[1277326]={ad="Converting 196 Health into $w2 Mana every $t1 sec.",base=40,cast=0,ccd=600000,d="Cannibalize $o1 of your own Health over 15 sec to gain ${$o2+$SPI} Mana.",dur=15000,gcd=1500,lvl=40,max=48,n="Dark Sacrifice",r="Rank 3",rng={0,0},school=32}
-t[1277327]={ad="Converting 258 Health into $w2 Mana every $t1 sec.",base=50,cast=0,ccd=600000,d="Cannibalize $o1 of your own Health over 15 sec to gain ${$o2+$SPI} Mana.",dur=15000,gcd=1500,lvl=50,max=58,n="Dark Sacrifice",r="Rank 4",rng={0,0},school=32}
-t[1277328]={ad="Converting 320 Health into $w2 Mana every $t1 sec.",base=60,cast=0,ccd=600000,d="Cannibalize $o1 of your own Health over 15 sec to gain ${$o2+$SPI} Mana.",dur=15000,gcd=1500,lvl=60,max=68,n="Dark Sacrifice",r="Rank 5",rng={0,0},school=32}
-t[1277329]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable green skeletal horse. This is a very fast mount.",dur=-1,lvl=1,n="Green Skeletal Horse",rng={0,0},school=1}
-t[1277330]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable dark skeletal horse. This is a very fast mount.",dur=-1,lvl=1,n="Dark Skeletal Horse",rng={0,0},school=1}
-t[1277331]={ad="Immobilized.",base=20,cast=0,ccd=120000,cost=50,d="Chastise the target, causing 46 Holy damage and immobilizing them for up to 2 sec. Only works against Humanoids. This spell causes very low threat.",dur=2000,gcd=1500,lvl=20,max=29,n="Chastise",r="Rank 1",rng={0,20},school=2}
-t[1277332]={ad="Immobilized.",base=30,cast=0,ccd=120000,cost=100,d="Chastise the target, causing 93 Holy damage and immobilizing them for up to 2 sec. Only works against Humanoids. This spell causes very low threat.",dur=2000,gcd=1500,lvl=30,max=39,n="Chastise",r="Rank 2",rng={0,20},school=2}
-t[1277333]={ad="Immobilized.",base=40,cast=0,ccd=120000,cost=135,d="Chastise the target, causing 140 Holy damage and Immobilizing them for up to 2 sec. Only works against Humanoids. This spell causes very low threat.",dur=2000,gcd=1500,lvl=40,max=49,n="Chastise",r="Rank 3",rng={0,20},school=2}
-t[1277334]={ad="Immobilized.",base=50,cast=0,ccd=120000,cost=180,d="Chastise the target, causing 214 Holy damage and Immobilizing them for up to 2 sec. Only works against Humanoids. This spell causes very low threat.",dur=2000,gcd=1500,lvl=50,max=59,n="Chastise",r="Rank 4",rng={0,20},school=2}
-t[1277335]={ad="Immobilized.",base=60,cast=0,ccd=120000,cost=225,d="Chastise the target, causing 289 Holy damage and Immobilizing them for up to 2 sec. Only works against Humanoids. This spell causes very low threat.",dur=2000,gcd=1500,lvl=60,max=69,n="Chastise",r="Rank 5",rng={0,20},school=2}
-t[1277336]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable Purple Skeletal Horse. This is a very fast mount.",dur=-1,lvl=1,n="Purple Skeletal Horse",rng={0,0},school=1}
-t[1277346]={cast=0,dur=-1,n="Call of Water",rng={0,0},school=1}
-t[1277347]={cast=0,dur=300000,n="Call of Water",rng={0,0},school=1}
-t[1277364]={ad="Grants Bonesnout the Unbroken 1 stack of Profane Bulwark.",cast=0,d="Channeling dark and unknowable magic, granting Bonesnout the Unbroken 1 stack of Profane Bulwark.",dur=-1,n="Desecration",rng={0,0},school=1}
-t[1277367]={cast=0,n="Desecration",rng={0,0},school=1}
-t[1277370]={base=10,cast=0,ccd=600000,d="Instantly heals a friendly target below 50% Health for 149 and removes Weakened Soul from that target. Cannot be cast on self.",gcd=1500,lvl=10,max=16,n="Divine Grace",r="Rank 1",rng={0,40},school=2}
 end)()

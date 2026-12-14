@@ -3,6 +3,41 @@ ForeverDBFull = ForeverDBFull or {}
 local D = ForeverDBFull
 D.spell = D.spell or {}
 ;(function() local t = D.spell
+t[1276061]={ad="Bleeding out from a vicious wound.",cast=0,dur=-1,n="Blood Puddle",rng={0,0},school=1}
+t[1276379]={cast=0,dur=-1,n="Deprave",rng={0,15},school=1}
+t[1276429]={cast=3000,n="Spear Fish",rng={0,0},school=1}
+t[1276442]={ad="Resting.",cast=0,d="Resting.",dur=-1,n="Resting",rng={0,0},school=1}
+t[1276443]={cast=0,n="Resting",rng={0,0},school=1}
+t[1276954]={cast=3000,d="This container needs to be filled with water from the brackish lake near the southern Wetlands waterfall.",focus=2274,n="Water Sample",rng={0,5},school=1}
+t[1276963]={cast=0,dur=-1,n="(DNT) Burned Cosmetic",rng={0,0},school=1}
+t[1277018]={ad="Will finish growing in 8 min.",cast=1000,dur=480000,n="Grow",rng={0,0},school=8}
+t[1277022]={cast=0,dur=420000,n="Growing Herb",rng={0,0},school=1}
+t[1277050]={cast=3000,d="This container needs to be filled with water from Stonewatch Falls in Redridge Mountains.",focus=2275,n="Water Sample",rng={0,5},school=1}
+t[1277093]={cast=0,dur=-1,n="Creature - No Health Regeneration",rng={0,0},school=1}
+t[1277095]={cast=0,dur=60000,n="Defeated",rng={0,0},school=1}
+t[1277112]={cast=3000,d="This container should be filled from the body of water around Astranaar.",focus=2276,n="Water Sample",rng={0,5},school=1}
+t[1277222]={cast=0,n="(DNT) Spawn Visuals",rng={0,0},school=1}
+t[1277246]={cast=0,n="Fishing Lure",rng={0,0},school=1}
+t[1277257]={ad="Bleeding out from a vicious wound.",cast=0,dur=-1,n="Wounded",rng={0,0},school=1}
+t[1277271]={cast=5000,n="Unlocking",rng={0,5},school=1}
+t[1277324]={ad="Converting 80 Health into $w2 Mana every $t1 sec.",base=20,cast=0,ccd=600000,d="Cannibalize $o1 of your own Health over 15 sec to gain ${$o2+$SPI} Mana.",dur=15000,gcd=1500,lvl=20,max=28,n="Dark Sacrifice",r="Rank 1",rng={0,0},school=32}
+t[1277325]={ad="Converting 136 Health into $w2 Mana every $t1 sec.",base=30,cast=0,ccd=600000,d="Cannibalize $o1 of your own Health over 15 sec to gain ${$o2+$SPI} Mana.",dur=15000,gcd=1500,lvl=30,max=38,n="Dark Sacrifice",r="Rank 2",rng={0,0},school=32}
+t[1277326]={ad="Converting 196 Health into $w2 Mana every $t1 sec.",base=40,cast=0,ccd=600000,d="Cannibalize $o1 of your own Health over 15 sec to gain ${$o2+$SPI} Mana.",dur=15000,gcd=1500,lvl=40,max=48,n="Dark Sacrifice",r="Rank 3",rng={0,0},school=32}
+t[1277327]={ad="Converting 258 Health into $w2 Mana every $t1 sec.",base=50,cast=0,ccd=600000,d="Cannibalize $o1 of your own Health over 15 sec to gain ${$o2+$SPI} Mana.",dur=15000,gcd=1500,lvl=50,max=58,n="Dark Sacrifice",r="Rank 4",rng={0,0},school=32}
+t[1277328]={ad="Converting 320 Health into $w2 Mana every $t1 sec.",base=60,cast=0,ccd=600000,d="Cannibalize $o1 of your own Health over 15 sec to gain ${$o2+$SPI} Mana.",dur=15000,gcd=1500,lvl=60,max=68,n="Dark Sacrifice",r="Rank 5",rng={0,0},school=32}
+t[1277329]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable green skeletal horse. This is a very fast mount.",dur=-1,lvl=1,n="Green Skeletal Horse",rng={0,0},school=1}
+t[1277330]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable dark skeletal horse. This is a very fast mount.",dur=-1,lvl=1,n="Dark Skeletal Horse",rng={0,0},school=1}
+t[1277331]={ad="Immobilized.",base=20,cast=0,ccd=120000,cost=50,d="Chastise the target, causing 46 Holy damage and immobilizing them for up to 2 sec. Only works against Humanoids. This spell causes very low threat.",dur=2000,gcd=1500,lvl=20,max=29,n="Chastise",r="Rank 1",rng={0,20},school=2}
+t[1277332]={ad="Immobilized.",base=30,cast=0,ccd=120000,cost=100,d="Chastise the target, causing 93 Holy damage and immobilizing them for up to 2 sec. Only works against Humanoids. This spell causes very low threat.",dur=2000,gcd=1500,lvl=30,max=39,n="Chastise",r="Rank 2",rng={0,20},school=2}
+t[1277333]={ad="Immobilized.",base=40,cast=0,ccd=120000,cost=135,d="Chastise the target, causing 140 Holy damage and Immobilizing them for up to 2 sec. Only works against Humanoids. This spell causes very low threat.",dur=2000,gcd=1500,lvl=40,max=49,n="Chastise",r="Rank 3",rng={0,20},school=2}
+t[1277334]={ad="Immobilized.",base=50,cast=0,ccd=120000,cost=180,d="Chastise the target, causing 214 Holy damage and Immobilizing them for up to 2 sec. Only works against Humanoids. This spell causes very low threat.",dur=2000,gcd=1500,lvl=50,max=59,n="Chastise",r="Rank 4",rng={0,20},school=2}
+t[1277335]={ad="Immobilized.",base=60,cast=0,ccd=120000,cost=225,d="Chastise the target, causing 289 Holy damage and Immobilizing them for up to 2 sec. Only works against Humanoids. This spell causes very low threat.",dur=2000,gcd=1500,lvl=60,max=69,n="Chastise",r="Rank 5",rng={0,20},school=2}
+t[1277336]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable Purple Skeletal Horse. This is a very fast mount.",dur=-1,lvl=1,n="Purple Skeletal Horse",rng={0,0},school=1}
+t[1277346]={cast=0,dur=-1,n="Call of Water",rng={0,0},school=1}
+t[1277347]={cast=0,dur=300000,n="Call of Water",rng={0,0},school=1}
+t[1277364]={ad="Grants Bonesnout the Unbroken 1 stack of Profane Bulwark.",cast=0,d="Channeling dark and unknowable magic, granting Bonesnout the Unbroken 1 stack of Profane Bulwark.",dur=-1,n="Desecration",rng={0,0},school=1}
+t[1277367]={cast=0,n="Desecration",rng={0,0},school=1}
+t[1277370]={base=10,cast=0,ccd=600000,d="Instantly heals a friendly target below 50% Health for 149 and removes Weakened Soul from that target. Cannot be cast on self.",gcd=1500,lvl=10,max=16,n="Divine Grace",r="Rank 1",rng={0,40},school=2}
 t[1277371]={base=18,cast=0,ccd=600000,d="Instantly heals a friendly target below 50% Health for 276 and removes Weakened Soul from that target. Cannot be cast on self.",gcd=1500,lvl=18,max=24,n="Divine Grace",r="Rank 2",rng={0,40},school=2}
 t[1277372]={base=26,cast=0,ccd=600000,d="Instantly heals a friendly target below 50% Health for 458 and removes Weakened Soul from that target. Cannot be cast on self.",gcd=1500,lvl=26,max=32,n="Divine Grace",r="Rank 3",rng={0,40},school=2}
 t[1277374]={base=34,cast=0,ccd=600000,d="Instantly heals a friendly target below 50% Health for 595 and removes Weakened Soul from that target. Cannot be cast on self.",gcd=1500,lvl=34,max=40,n="Divine Grace",r="Rank 4",rng={0,40},school=2}
@@ -38,9 +73,16 @@ t[1277640]={ad="Warded against damage that would take Health below 35%.",base=60
 t[1277662]={cast=0,n="Confounding Flash",r="Rank 1",rng={0,100},school=1}
 t[1277663]={cast=0,n="Contingency Plan",rng={0,100},school=1}
 t[1277741]={ad="3.5 Physical damage inflicted every $t2 sec.",cast=0,d="The caster commands their beast to bite their current target, inflicting Physical damage and additional Physical damage every $t2 sec for 15 sec.",dur=15000,n="Command: Bite!",rng={0,5},school=1}
+t[1277779]={cast=3000,focus=843,n="Blessed Moonwell Water",reag={[13463]=32,[13468]=12,[266138]=1},rng={0,0},school=1}
+t[1277780]={cast=3000,focus=1,n="Dark Iron Brazier",reag={[11371]=8,[12360]=12,[266139]=1},rng={0,0},school=1}
+t[1277781]={cast=3000,focus=2284,n="Wisplight Lantern",reag={[16203]=8,[20725]=12,[266140]=1},rng={0,0},school=1}
+t[1277782]={cast=3000,n="Moongazer's Lens",reag={[7191]=5,[16000]=4,[16006]=12,[266141]=1},rng={0,0},school=1}
+t[1277783]={cast=3000,n="Drums of Glory",reag={[8170]=48,[15407]=12,[266142]=1},rng={0,0},school=1}
+t[1277784]={cast=3000,n="Shroud of Stars",reag={[14048]=32,[14342]=12,[266143]=1},rng={0,0},school=1}
 t[1277794]={ad="Taming Boar",cast=0,d="Begins taming a Rockhide Boar to be your companion for 10 min. If you lose the beast's attention for any reason, the taming process will fail.",dur=20000,gcd=1500,lvl=10,n="Tame Beast",rng={0,30},school=8}
 t[1277808]={cast=5000,cd=10000,d="Plant a seedling.",dur=60000,n="Plant Seed",rng={0,5},school=1}
 t[1277851]={ad="Tamed.",cast=0,dur=900000,n="Tame Boar",rng={0,30},school=8}
+t[1277872]={cast=0,d="Your healing spells have a chance to bestow a wisp onto your target which heals them for $1278877o1 health over 18 sec.\n\nIf brought below 20% health, it flourishes to instantly heal for its remaining potential.",n="Taldramir, the Whispering Wood",rng={0,0},school=1}
 t[1277874]={cast=5000,n="Burying",rng={0,5},school=1}
 t[1278028]={ad="Taming Wolf",cast=0,d="Begins taming a Gray Forest Wolf to be your companion for 10 min. If you lose the beast's attention for any reason, the taming process will fail.",dur=20000,gcd=1500,lvl=10,n="Tame Beast",rng={0,30},school=8}
 t[1278029]={ad="Taming Bear",cast=0,d="Begins taming a Young Forest Bear to be your companion for 10 min. If you lose the beast's attention for any reason, the taming process will fail.",dur=20000,gcd=1500,lvl=10,n="Tame Beast",rng={0,30},school=8}
@@ -53,16 +95,23 @@ t[1278115]={cast=0,d="Mining.\n",n="Mining Lode",rng={0,50000},school=1}
 t[1278162]={ad="Move to the location of your corpse or speak with a spirit healer to be revived.",cast=0,dur=-1,n="Ghost",rng={0,0},school=1}
 t[1278201]={cast=0,dur=1500,n="Sing",rng={0,0},school=1}
 t[1278759]={ad="132 damage every $17402t3 sec, and increasing the time between attacks by 20%.",base=60,cast=0,dur=10000,gcd=1500,lvl=60,max=66,n="Hurricane",r="Rank 3",rng={0,50000},school=8}
+t[1278799]={ad="Targets of your healing spells are healed for 120~1 every $1278877t1 sec for 18 sec. If they fall below 120~2% health, they will heal for the remaining amount instantly.",cast=0,d="$@spelldesc1277872",dur=-1,n="Awakened Wisp",rng={0,0},school=1}
+t[1278877]={ad="Healing for $w1 every $t1 sec. If brought below $w2% health, heal for the remainder of this effect.",cast=0,d="$@spelldesc1277872",dur=18000,n="Awakened Wisp",rng={0,50000},school=8}
 t[1278902]={cast=0,lvl=1,n="Skyborne Portal to Dalaran",rng={0,5},school=1}
 t[1278903]={cast=0,lvl=1,n="Skyborne Portal to Dalaran",rng={0,5},school=1}
+t[1278906]={ad="This wisp from Taldramir has exhausted all of its remaining power to save you from an emergency.",cast=0,d="$@spelldesc1277872",dur=18000,n="Depleted Wisp",rng={0,50000},school=8}
 t[1278910]={ad="Deals $w1% of your maximum health every $t1 sec.\n\nFor testing purposes only, of course.",cast=0,d="Deal 200% of your maximum health every $t1 sec.\n\nFor testing purposes only, of course.",dur=-1,n="Always Injured",rng={0,50000},school=1}
 t[1278934]={cast=5000,n="Summoning",rng={0,5},school=1}
 t[1278940]={n="Summoning"}
+t[1278949]={cast=0,n="Cleanse Bough",rng={0,5},school=1}
 t[1278951]={cast=0,dur=-1,n="Flight Path",rng={0,0},school=1}
+t[1278957]={ad="The Cenarion Circle is searching for you.",cast=0,dur=-1,n="Being Hunted",rng={0,0},school=1}
 t[1278965]={ad="68 damage every $16914t3 sec, and increasing the time between attacks by 20%.",base=40,cast=0,dur=10000,gcd=1500,lvl=40,max=46,n="Hurricane",r="Rank 1",rng={0,50000},school=8}
 t[1278968]={ad="98 damage every $17401t3 sec, and increasing the time between attacks by 20%.",base=50,cast=0,dur=10000,gcd=1500,lvl=50,max=56,n="Hurricane",r="Rank 2",rng={0,50000},school=8}
 t[1278974]={cast=3000,d="Right-click to fill Tharian's Vial at a source of Untainted Water on Mount Hyjal.",focus=2278,n="Filling",rng={0,5},school=1}
 t[1278991]={cast=0,d="Allows the player to ride basic ground mounts that require a riding skill of 75.",n="1.60.0 ALPHA RIDING TEMP (DO NOT TRANSLATE)",rng={0,100},school=1}
+t[1279246]={ad="Rooted and strangled.",cast=2000,d="Strangle the target near the brink of unconsciousness to allow for their swift removal from the Stormrage Barrow Dens.",dur=3000,n="Greater Entangling Roots",rng={0,20},school=1}
+t[1279248]={cast=0,d="$@spelldesc1279246",dur=1000,n="Greater Entangling Roots",rng={0,50000},school=1}
 t[1279399]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,cost=100,d="Summons a warhorse, which serves as a mount.",dur=-1,gcd=1500,lvl=40,n="Summon Warhorse",r="Summon",rng={0,0},school=2}
 t[1279400]={cast=0,n="Summon Warhorse",r="Summon",rng={0,100},school=1}
 t[1279441]={cast=0,dur=420000,n="Growing Herb",rng={0,0},school=1}
@@ -78,6 +127,7 @@ t[1279456]={cast=0,dur=420000,n="Rock Garden",rng={0,0},school=1}
 t[1279459]={cast=0,dur=420000,n="Rock Garden",rng={0,0},school=1}
 t[1279461]={cast=0,dur=900000,n="Growing Herb",rng={0,0},school=1}
 t[1279462]={cast=0,dur=900000,n="Growing Herb",rng={0,0},school=1}
+t[1279507]={cast=3000,cd=5000,d="$?pc151510[Use: Commune with slumbering druids within the Stormrage Barrow Dens.][]",gcd=1500,n="Commune",rng={0,5},school=8}
 t[1279522]={cast=0,dur=-1,n="Color Test",rng={0,0},school=1}
 t[1279523]={cast=500,d="Dispel the warding magic from a member of the Blackthorn Pact.",n="Remove Protection",rng={0,30},school=1}
 t[1279529]={cast=0,dur=900000,n="Growing Herb",rng={0,0},school=1}
@@ -117,9 +167,14 @@ t[1280046]={ad="Taming Ornery Galestrider",cast=0,d="Begins taming an Ornery Gal
 t[1280081]={cast=0,d="Calls nearby Redridge Prisoners to assist the caster.",n="Force Compliance",rng={0,50000},school=1}
 t[1280082]={cast=0,dur=-1,n="Force Compliance",rng={0,0},school=1}
 t[1280085]={cast=0,d="$@spelldesc1280081",n="Force Compliance",rng={0,0},school=1}
+t[1280130]={cast=0,cd=3000,n="Punt",rng={0,5},school=1}
+t[1280146]={ad="Wielding knowledge beyond his comprehension!",cast=0,dur=-1,n="Stolen Book",rng={0,0},school=1}
 t[1280259]={ad="Charmed.\nRemoved if reduced to 50% of the target's maximum life.",cast=0,ccd=5000,d="Nargurk binds the target's will to their own, controlling their actions for up to 20 sec or until the target's health is reduced to 50% of their maximum life.\n\n",dur=20000,n="Convert",rng={0,50},school=32}
 t[1280262]={ad="Melee attacks inflict additional Shadow damage.",cast=0,ccd=6000,d="Nargurk infuses their staff with Shadow magic, causing melee attacks to inflict additional Shadow damage.",dur=12000,n="Shadow Infusion",rng={0,0},school=32}
 t[1280265]={cast=0,d="$@spelldesc1280262",n="Shadow Infusion",rng={0,5},school=32}
+t[1280274]={cast=3000,d="Fill Shurome's flask with corrupted water from the moonwell in Jaedenar.",focus=843,n="Taking Moonwell Sample",rng={0,10},school=1}
+t[1280290]={cast=1000,d="Sacrifice yourself to deal damage to Archimonde equal to your current health.",n="Detonate",rng={0,10},school=8}
+t[1280294]={cast=0,dur=-1,n="Wisp",rng={0,0},school=1}
 t[1280322]={cast=0,dur=-1,n="Carry Tool",rng={0,0},school=1}
 t[1280341]={ad="Fishing boosted from time spent near Fishing Rack. Additional rewards while fishing for 1 hour.",cast=0,dur=3600000,n="Uncommon Fishing",rng={0,0},school=1}
 t[1280342]={ad="Fishing boosted from time spent near Fishing Hut. Greater additional rewards while fishing for 1 hour.",cast=0,dur=3600000,n="Rare Fishing",rng={0,0},school=1}
@@ -131,10 +186,13 @@ t[1280349]={base=60,cast=0,lvl=60,n="Consecration",r="Rank 5",rng={0,50000},scho
 t[1280353]={ad="Taking increased damage from Consecration.",base=1,cast=0,d="Taking increased damage from Consecration.",dur=600,lvl=1,n="Consecration",rng={0,50000},school=2}
 t[1280354]={cast=0,cost=75,d="Consecrates the caster's weapon, inflicting 15 additional damage on its next attack. All damage inflicted is based on Holy magic.",lvl=1,n="Holy Strike",rng={0,5},school=2}
 t[1280356]={cast=3000,ccd=3000,cost=160,d="Hurls missiles of dark magic, inflicting Shadow damage to nearby enemies.",gcd=1500,lvl=20,n="Shadow Bolt Volley",rng={0,30},school=32}
+t[1280359]={ad="Blessed by a passing wisp. Your movement speed is increased by $w1% and you land softly when falling.",cast=0,d="The wisp offers a blessing upon contact, increasing movement speed by 140% and granting fall damage immunity.",dur=25000,n="Wispflight",rng={0,50000},school=1}
+t[1280442]={cast=0,dur=-1,n="Tree of Life",rng={0,0},school=1}
+t[1280443]={ad="Will become reinvigorated and begin summoning wisps at 60% health. Higher health increases the number summoned per cast.",cast=0,dur=-1,n="Scorched Bark",rng={0,0},school=1}
 t[1280445]={cast=0,d="Smites an enemy, inflicting Holy damage.",n="DNT",rng={0,40},school=2}
 t[1280455]={cast=0,d="Smites an enemy, inflicting Holy damage.",n="DNT",rng={0,40},school=2}
-t[1280468]={ad="Arcane damage inflicted every $t1 sec. Upon expiry a well of Arcane energy is left behind.",cast=0,d="Burns the enemy for Arcane damage and inflicts additional damage over 20 sec.",dur=20000,n="Moonfire",rng={0,100},school=64}
-t[1280471]={cast=1500,d="Causes 20 Arcane damage to the target.",n="Arcane Wrath",rng={0,40},school=64}
+t[1280468]={ad="Arcane damage inflicted every $t1 sec. Upon expiry a well of Arcane energy is left behind.",cast=0,d="Burns the enemy for Arcane damage and inflicts additional damage over 21 sec.",dur=21000,n="Moonfire",rng={0,100},school=64}
+t[1280471]={cast=1500,d="Causes 25 Arcane damage to the target.",n="Arcane Wrath",rng={0,40},school=64}
 t[1280472]={cast=3000,d="Deals 125 Arcane damage to the current target.",n="Starsurge",rng={0,100},school=64}
 t[1280481]={ad="Immobilized.",cast=500,d="Immobilizes a tool-stealing fox for 10 sec.",dur=10000,lvl=60,n="Fox-Catching Net",rng={0,20},school=1}
 t[1280530]={cast=2500,d="Calls upon the fury of Elune, marking two targets. After 5 sec each target detonates, dealing damage that is split among nearby allies.",n="Lunar Call",rng={0,50000},school=64}
@@ -142,20 +200,31 @@ t[1280532]={cast=0,n="Ping Crowd",rng={0,0},school=1}
 t[1280533]={ad="Marked.",cast=0,dur=5000,n="Lunar Trace",rng={0,50000},school=64}
 t[1280540]={cast=0,d="Do damage divided evenly among all affected targets",dur=1000,n="Lunar Strike",rng={0,50000},school=64}
 t[1280553]={cast=1000,n="Trevan's Weapon Notes",rng={0,30},school=1}
-t[1280564]={ad="Restoring 5 Health every $t1 sec.",cast=0,d="Heals an ally every $t1 sec for 15 sec.",dur=15000,n="Rejuvenation",rng={0,40},school=8}
+t[1280555]={ad="Damage taken by Hand of Doom increased by $w2%.",cast=0,d="Deal 12 Fire damage to all enemies and increase their damage taken from this effect by 10%. Lasts forever.",dur=-1,n="Hand of Doom",rng={0,0},school=4}
+t[1280564]={ad="Restoring 6 Health every $t1 sec.",cast=0,d="Heals an ally every $t1 sec for 15 sec.",dur=15000,n="Rejuvenation",rng={0,40},school=8}
 t[1280586]={cast=1000,n="Take Tool from Fox",rng={0,50000},school=1}
-t[1280634]={ad="Heals nearby party members for $w1 every $t1 sec.",cast=1500,d="Heals all nearby allies for 6 every $t2 sec over 10 sec.",dur=10000,n="Tranquility",rng={0,0},school=8}
+t[1280601]={cast=3000,d="Inflicts 28.8 Nature damage and knocks enemies high into the air.",n="Air Burst",rng={0,0},school=8}
+t[1280634]={ad="Heals nearby party members for 700 every $t1 sec.",cast=1500,d="Heals all nearby allies for 700 every $t1 sec over 10 sec.",dur=10000,n="Tranquility",rng={0,0},school=8}
+t[1280639]={ad="$w1% Shadow damage inflicted every $t1 sec.",cast=1000,d="Grip the enemy tightly in the fist of the legion, inflicting 1.3 Shadow damage every $t1 sec for 1 min.",dur=60000,n="Grip of the Legion",rng={0,50000},school=32}
 t[1280662]={ad="Damage increased by 25%.",cast=0,d="Great sustenance fills the caster, increasing Physical damage dealt by 25% and size by 25%.",dur=-1,n="Boar's Delight",rng={0,0},school=1}
 t[1280669]={cast=1500,d="Causes 25 Fire damage to the target.",n="Sunfire",rng={0,40},school=4}
 t[1280856]={cast=0,n="For Bolder'ok!",rng={0,20},school=1}
 t[1280857]={ad="Highly respected by the Bolder'ok.",cast=0,d="Earned the respect of the Bolder'ok.",dur=900000,n="Champion of the Bloodmaster's Ring",rng={0,0},school=1}
+t[1281372]={cast=0,n="[DNT] Clear Quest",rng={0,0},school=1}
 t[1281378]={cast=0,n="Dispel Shadow",rng={0,0},school=1}
+t[1281382]={cast=0,n="[DNT] Flag Quest",rng={0,0},school=1}
 t[1281431]={cast=0,dur=-1,n="Dream Visual (DNT)",rng={0,0},school=1}
 t[1281434]={cast=0,dur=-1,n="Nightmare Visual (DNT)",rng={0,0},school=1}
 t[1281437]={cast=0,dur=-1,n="Nightmare Visual (DNT)",rng={0,0},school=1}
 t[1281438]={cast=0,dur=-1,n="Nightmare Visual (DNT)",rng={0,0},school=1}
 t[1281439]={cast=0,dur=-1,n="Nightmare Visual (DNT)",rng={0,0},school=1}
 t[1281440]={cast=0,dur=-1,n="Nightmare Visual (DNT)",rng={0,0},school=1}
+t[1281467]={cast=0,dur=-1,n="[DNT] Unsprouted Pod",rng={0,0},school=1}
+t[1281469]={ad="This plant is afflicted with a terrible curse that prevents it from sprouting.",cast=0,dur=-1,n="Cursed",rng={0,0},school=8}
+t[1281470]={ad="This plant is plagued with a dreadful disease that prevents it from sprouting.",cast=0,dur=-1,n="Diseased",rng={0,0},school=8}
+t[1281471]={ad="This plant is addled with a withering poison that prevents it from sprouting.",cast=0,dur=-1,n="Poisoned",rng={0,0},school=8}
+t[1281472]={cast=0,dur=12000,n="Cleansed",rng={0,0},school=8}
+t[1281503]={ad="Stunned.",cast=0,dur=8000,n="Strangulated",rng={0,50000},school=8}
 t[1281530]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=0,d="Allows you to rent a mount for 2 min.",dur=120000,lvl=1,n="[TEST] Mount Rental - Alliance",rng={0,0},school=1}
 t[1281639]={cast=0,dur=-1,n="Sing",rng={0,0},school=1}
 t[1281640]={cast=0,dur=3000,n="Sing",rng={0,0},school=1}
@@ -164,17 +233,25 @@ t[1281645]={cast=0,cd=50000,n="Give loot",rng={0,30},school=1}
 t[1281744]={cast=0,d="Improves your chance to hit by 1%.",n="Natural Guidance",rng={0,0},school=1}
 t[1281765]={cast=0,d="Places a magical seed that blooms after 5 sec. Treants are created every $1281782t1 sec.",dur=15000,n="Force of Nature",rng={0,50000},school=1}
 t[1281778]={cast=0,dur=30000,n="Force of Nature",rng={0,0},school=8}
-t[1281781]={ad="Immobilized.\nNature damage inflicted every $t2 sec.",cast=0,d="Entangles an enemy in roots, inflicting Nature damage every $t2 sec and immobilizing it for up to 5 sec.",dur=5000,n="Entangling Roots",rng={0,15},school=1}
+t[1281781]={ad="Immobilized.\nNature damage inflicted every $t2 sec.",cast=0,d="Entangles an enemy in roots, inflicting Nature damage every $t2 sec and immobilizing it for up to 5 sec.",dur=5000,n="Entangling Roots",rng={0,15},school=8}
 t[1281782]={cast=0,d="Periodically summons Treants who attack nearby enemies.",dur=3000,gcd=1500,n="Force of Nature",rng={0,15},school=1}
+t[1281815]={cast=2000,d="Interact with the fungus to reveal the mycelium network.",n="Begin Game",rng={0,50000},school=1}
+t[1281832]={cast=500,cd=500,d="Toggle the state of the target mushroom and its neighbors.",n="Poke",rng={0,50000},school=1}
+t[1281840]={ad="This mushroom is communicating via the mycelium network.",cast=0,dur=-1,n="Energized",rng={0,0},school=1}
 t[1281887]={cast=0,d="Recently Entangled.",dur=8000,n="Recently Entangled",rng={0,15},school=1}
 t[1281959]={cast=0,n="Teleport",rng={0,0},school=1}
 t[1281960]={cast=0,n="Teleport",rng={0,0},school=1}
 t[1281961]={cast=0,n="Teleport",rng={0,0},school=1}
+t[1281971]={cast=3000,d="Fill Shurome's flask with corrupted water from the moonwell in Jaedenar. This sample is for your own personal use.",focus=843,n="Taking Moonwell Sample",rng={0,10},school=1}
+t[1282032]={cast=150000,d="Use 20 Dark Iron Bars to create an anvil for Igthar Forgefury.\n\nAnvils take time to construct, but old dwarves often have tales to tell.",focus=2279,gcd=1500,n="Create Anvil",reag={[11371]=20},rng={0,0},school=1}
 t[1282071]={ad="Fleeing in fear!",cast=2000,d="The caster releases a fearsome howl, sending all enemies within $A1 yds fleeing in fear for 4 sec.",dur=4000,n="Frightening Howl",rng={0,0},school=32}
 t[1282076]={cast=0,d="$@spelldesc1282082",n="Command: Kill!",rng={0,0},school=1}
 t[1282082]={ad="A wolf is directing its attacks at you!",cast=0,d="Commands Snarlfang and Terrorhowl to attack a random enemy for 10 sec.",dur=10000,n="Command: Kill!",rng={0,100},school=1}
+t[1282149]={ad="Reading Igthar's Farewell to Forgewright.",cast=0,cd=1000,d="Read the text aloud while standing near Forgewright's Tomb.",dur=120000,focus=2280,n="Reading Aloud",rng={0,0},school=1}
 t[1282185]={cast=0,n="DNT Kill Credit",rng={0,30}}
 t[1282189]={cast=0,d="Take a tuft of fur from Renalard's tail.",n="Renalard's Tuft",rng={0,20},school=1}
+t[1282204]={ad="Movement speed reduced by 75%$?pc4102[ (while alive).][.]",cast=0,d="Reduces your movement speed by 75%. ",dur=-1,n="Igthar's Mighty Anvil",rng={0,0},school=1}
+t[1282217]={cast=0,d="Place Igthar's Mighty Anvil beside the legend himself.",focus=2279,n="Place Anvil",rng={0,0},school=1}
 t[1282264]={cast=0,d="Smites an enemy, inflicting Holy damage.",n="DNT",rng={0,40},school=2}
 t[1282380]={base=20,cast=0,lvl=20,max=25,n="Rain of Fire",r="Rank 1",rng={0,50000},school=4}
 t[1282381]={base=60,cast=0,lvl=60,max=65,n="Rain of Fire",r="Rank 1",rng={0,50000},school=4}
@@ -204,6 +281,8 @@ t[1282519]={ad="Time between attacks increased by 40%.\nMovement speed reduced b
 t[1282571]={cast=0,dur=-1,n="Swim",rng={0,0},school=1}
 t[1282576]={cast=5000,d="Plant an explosive charge.",dur=60000,n="Plant Charge",rng={0,5},school=1}
 t[1282590]={cast=0,dur=15000,n="Immolate",rng={0,50000},school=4}
+t[1282595]={cast=0,n="Enter Archimonde's Fall",rng={0,0},school=1}
+t[1282598]={cast=0,n="Exit Archimonde's Fall",rng={0,0},school=1}
 t[1282611]={cast=3000,cost=145,d="Calls upon Nature magic to heal an ally.",lvl=20,n="Healing Wave",rng={0,40},school=8}
 t[1282612]={cast=0,n="Legacy System - Create Trait Config",rng={0,50000},school=1}
 t[1282615]={cast=2000,d="Var'taka throws his harpoon at a random player, inflicting $S2 Physical damage and pulling them to his location.",n="Harpoon",rng={0,60},school=1}
@@ -212,11 +291,15 @@ t[1282618]={cast=3000,n="Hybridize Seeds",reag={[268416]=2},rng={0,0},school=1}
 t[1282619]={cast=3000,n="Hybridize Seeds",reag={[268417]=2},rng={0,0},school=1}
 t[1282620]={cast=3000,n="Hybridize Seeds",reag={[268418]=2},rng={0,0},school=1}
 t[1282621]={cast=3000,n="Hybridize Seeds",reag={[268419]=2},rng={0,0},school=1}
+t[1282623]={ad="Revealing secrets within the Hidden Grove.",cast=0,d="Light the lantern, revealing secrets within the Hidden Grove.",dur=-1,gcd=1500,n="Moonlit Lantern",rng={0,0},school=1}
+t[1282626]={ad="Revealing secrets within the Hidden Grove.",cast=0,d="Light the lantern with 4 Illusion Dust, revealing secrets within the Hidden Grove.",dur=-1,gcd=1500,n="Mooncandle Lantern",reag={[16204]=4},rng={0,0},school=1}
 t[1282628]={cast=0,n="Hybridize Seeds",rng={0,0},school=1}
+t[1282631]={cast=0,dur=-1,n="Illusion",rng={0,50000},school=1}
 t[1282634]={cast=0,n="Hybridize Seeds",rng={0,0},school=1}
 t[1282635]={cast=0,n="Hybridize Seeds",rng={0,0},school=1}
 t[1282636]={cast=0,n="Hybridize Seeds",rng={0,0},school=1}
 t[1282638]={cast=0,n="Hybridize Seeds",rng={0,0},school=1}
+t[1282639]={ad="Frightened by the presence of imposing creatures, such as you.",cast=0,dur=6000,n="Frightened",rng={0,50000},school=1}
 t[1282659]={cast=0,d="$@spelldesc<1282615>",n="Harpoon",rng={0,60},school=1}
 t[1282662]={cast=5000,n="Unlock Chest",rng={0,5},school=1}
 t[1282666]={cast=0,n="[DNT] Recruit Ogre Miner",rng={0,5},school=1}
@@ -258,6 +341,7 @@ t[1282713]={cast=0,dur=420000,n="Growing Herb",rng={0,0},school=1}
 t[1282715]={cast=0,dur=420000,n="Growing Herb",rng={0,0},school=1}
 t[1282717]={cast=0,dur=420000,n="Growing Herb",rng={0,0},school=1}
 t[1282718]={cast=0,dur=420000,n="Growing Herb",rng={0,0},school=1}
+t[1282725]={cast=1500,d="Attempt to triangulate the device. Triangulation points are near the entrance to Hyjal, Nordrassil, and in the Tainted Foothills.",n="Triangulate",rng={0,20},school=1}
 t[1282731]={cast=3000,dur=480000,focus=2281,n="Plant Seeds",reag={[268416]=1},rng={0,10},school=1}
 t[1282732]={cast=3000,dur=480000,focus=2281,n="Plant Seeds",reag={[268417]=1},rng={0,10},school=1}
 t[1282733]={base=1,cast=0,dur=5000,lvl=1,n="Overpower",rng={0,50000},school=1}
@@ -268,7 +352,10 @@ t[1282737]={cast=0,d="Plant the seed in a Greenhouse to grow it over time.",focu
 t[1282738]={cast=0,d="Plant the seed in a Greenhouse to grow it over time.",focus=2281,gcd=1500,n="Plant Seeds",rng={0,5},school=1}
 t[1282746]={cast=0,d="$@spelldesc<1282615>",n="Harpoon",rng={0,60},school=1}
 t[1282753]={cast=0,d="$@spelldesc<1282615>",n="Harpoon",rng={0,100},school=1}
+t[1282771]={cast=10000,d="Teleports the user to J.D. Collie's location. Should only be used with Kaylaena's supervision.",focus=2282,n="Kaylaena's Teleportation Device",rng={0,0},school=1}
+t[1282773]={cast=10000,d="Hopefully teleports the user to Kaylaena's location. Should only be used with J.D. Collie's supervision.",focus=2283,n="Kaylaena's Teleportation Device",rng={0,0},school=1}
 t[1282775]={cast=0,n="Serving Meat",rng={5,20},school=1}
+t[1282777]={cast=0,n="Un'Goro Pylon Puzzle Solved",rng={0,0},school=1}
 t[1282793]={cast=0,cd=2000,n="Retrieve Heirloom",rng={0,15},school=1}
 t[1282842]={cast=3000,d="Conjures a bubble of water around a random nearby target, stunning them and causing them to drown over time.",n="Embrine",rng={0,50000},school=8}
 t[1282843]={ad="Caught in a magical bubble of seawater. Unable to move or act.",cast=0,dur=-1,n="Embrine",rng={0,50000},school=8}
@@ -314,6 +401,8 @@ t[1283365]={cast=-1000000,ccd=6000,d="Shoots an enemy, inflicting Shadow damage.
 t[1283366]={ad="Increased armor.",cast=0,d="Increases armor for 10 sec.",dur=10000,n="Shadow Shell",rng={0,30},school=32}
 t[1283375]={cast=0,n="Clear Transmog Outfit",rng={0,0},school=1}
 t[1283376]={cast=0,cd=100,n="Equip Transmog Outfit",rng={0,0},school=1}
+t[1283387]={cast=8000,d="Summons a wisp to aid you. Every 20% health above 50% will summon an additional wisp, up to 4 wisps.",n="Summon Wisp",rng={0,0},school=8}
+t[1283389]={cast=0,dur=-1,n="Summon Wisp",rng={0,50000},school=8}
 t[1283390]={ad="Reduced armor.",cast=0,d="Hacks at an enemy's armor, reducing it by 0 per Sunder Armor. Can be applied up to 5 times. Lasts 30 sec.",dur=30000,lvl=1,n="Sunder Armor",rng={0,5},school=1}
 t[1283391]={ad="The pleasant smoke of a campfire drifts in the air from somewhere nearby.",cast=0,n="Campfire Nearby",rng={0,0},school=1}
 t[1283400]={cast=10000,d="Craft a Journeyman Campfire.",n="Journeyman Campfire",r="Tier 2",reag={[11291]=1},rng={0,0},school=1}
@@ -324,6 +413,7 @@ t[1283410]={ad="Reduced movement speed.",cast=3000,cost=90,d="Inflicts Frost dam
 t[1283413]={cast=0,ccd=6000,d="Inflicts weapon damage plus 10 to an enemy and its nearest ally.",lvl=10,n="Cleave",ptype=1,rng={0,5},school=1}
 t[1283414]={ad="Healing effects reduced by 50%.",cast=0,d="Inflicts 200% weapon damage and leaves the target wounded, reducing the effectiveness of any healing by 50% for 5 sec.",dur=5000,lvl=1,n="Mortal Strike",ptype=1,rng={0,5},school=1}
 t[1283416]={ad="5 Nature damage inflicted every $t3 sec.\nTime between attacks increased by 25%.\nMovement speed reduced by 10%.",cast=0,ccd=30000,d="Inflicts 5 Nature damage to an enemy every $t3 sec., increasing the time between its attacks by 25% and its movement speed by 10% for 15 sec.",dur=15000,lvl=7,max=60,n="Poisonous Stab",ptype=3,rng={0,5},school=8}
+t[1283418]={ad="Imbued with excess mana. Run through the wisp to immediately restore 40% maximum mana.",cast=0,d="Imbues a wisp with excess mana, allowing heroes to restore 20% maximum mana once upon contact.",dur=-1,n="Mana-Infused Wisp",rng={0,50000},school=8}
 t[1283419]={ad="Armor increased by 12.\nSlowing melee attackers' movement and attacks.",cast=0,cd=10000,cost=10,d="Encases the caster in a layer of frost that lasts 30 min. The thick ice increases armor by 12, slows melee attackers' movement to 25%, and increases the time between their attacks by 30%.",dur=1800000,lvl=1,n="Frost Armor",rng={0,0},school=16}
 t[1283420]={ad="Reduced movement speed.",cast=3000,cost=90,d="Inflicts Frost damage to an enemy and reduces its movement speed for 4 sec.",dur=4000,lvl=20,n="Frostbolt",rng={0,40},school=16}
 t[1283421]={cast=3000,cost=90,d="Blasts an enemy with lightning, inflicting Nature damage.",gcd=1500,lvl=20,n="Lightning Bolt",rng={0,40},school=8}
@@ -331,14 +421,23 @@ t[1283422]={cast=3000,cost=145,d="Calls upon Nature magic to heal an ally.",lvl=
 t[1283423]={ad="Physical damage inflicted every $t1 sec.",cast=0,d="Inflicts Physical damage to an enemy every $t1 sec for 15 sec.",dur=15000,lvl=20,n="Rend",ptype=1,rng={0,5},school=1}
 t[1283424]={cast=0,d="Inflicts normal damage plus 30 to an enemy and knocks it back.",lvl=20,n="Knock Away",rng={0,10},school=1}
 t[1283425]={cast=0,d="Knocks nearby enemies back.",lvl=45,n="War Stomp",rng={0,0},school=1}
+t[1283439]={cast=0,dur=-1,n="Player Area Trigger",rng={0,0},school=1}
+t[1283441]={cast=0,dur=-1,n="Archimonde",rng={0,0},school=1}
+t[1283460]={cast=0,d="$@spelldesc1283418",n="Mana-Infused Wisp",rng={0,50000},school=64}
 t[1283523]={cast=2000,dur=180000,n="Destroy",rng={0,15},school=1}
 t[1283527]={ad="Harvesting the remains of what was once a powerful, living ship.",cast=0,dur=-1,n="Navis Mortis",rng={0,20},school=1}
 t[1283531]={cast=0,n="Navis Mortis",rng={0,20},school=1}
+t[1283557]={cast=0,d="Crush a pathetic mortal, instantly killing them.",n="Crushing Stomp",rng={0,20},school=1}
+t[1283567]={cast=2000,d="Strikes an enemy wisp with the finger of death, mercilessly killing them.",n="Finger of Death",rng={0,50000},school=4}
+t[1283582]={cast=0,d="Hurl flaming meteors across Hyjal, permanently setting the targeted area ablaze.",dur=-1,n="Doomfire",rng={0,50000},school=1}
 t[1283583]={cast=2000,dur=180000,n="Destroy",rng={0,15},school=1}
+t[1283585]={ad="Suffering $w1 Fire damage every $t1 sec.",cast=0,d="$@spelldesc1283582",dur=-1,n="Doomfire",rng={0,50000},school=4}
 t[1283586]={cast=0,dur=-1,n="Profane Ritual",rng={0,15},school=1}
 t[1283593]={cast=2000,n="Destroy",rng={0,15},school=1}
+t[1283599]={cast=0,dur=-1,n="Encounter Begin Trigger",rng={0,0},school=1}
 t[1283601]={cast=2000,n="Destroy",rng={0,15},school=1}
 t[1283620]={cast=0,d="Create an Area Trigger with a Projected Texture at the targeted location. Lasts forever or until you leave the world, whichever is sooner.",dur=-1,n="DEBUG - Projected Texture",rng={0,50000},school=1}
+t[1283627]={cast=0,d="Hurl flaming meteors across Hyjal, permanently setting the targeted area ablaze.",n="Doomfire",rng={0,50000},school=1}
 t[1283679]={cast=0,d="Shoots at an enemy, inflicting Physical damage.",lvl=20,n="Shoot",rng={5,30},school=1}
 t[1283680]={cast=3000,cost=145,d="Calls upon Nature magic to heal an ally.",lvl=20,n="Healing Wave",rng={0,40},school=8}
 t[1283681]={cast=3000,ccd=6000,cost=150,d="Strikes an enemy with a lightning bolt that arcs to another nearby enemy. The spell affects up to $x1 targets, inflicting greater Nature damage to each successive target.",gcd=1500,lvl=20,n="Chain Lightning",rng={0,30},school=8}
@@ -346,9 +445,14 @@ t[1283684]={cast=0,dur=-1,n="Permanent Feign Death",rng={0,0},school=1}
 t[1283701]={ad="Disenchanting boosted from time spent near Arcane Salvager. While near Arcane Salvager, chance of bonus disenchanting output is increased.",cast=0,dur=-1,n="Boosted Disenchanting",rng={0,0},school=1}
 t[1283792]={cast=0,dur=10000,n="Dark Binding",rng={0,0},school=1}
 t[1283793]={cast=0,dur=-1,n="Fel Smoke",rng={0,0},school=1}
+t[1283806]={ad="$w1% Nature damage inflicted every $t1 sec.",cast=1000,d="Grip the enemy tightly in the fist of the legion, inflicting 1.3 Nature damage every $t1 sec for 1 min.",dur=60000,n="Grip of the Legion",rng={0,50000},school=8}
+t[1283810]={cast=0,dur=-1,n="Moonkin Form",rng={0,0},school=1}
 t[1283822]={cast=0,dur=-1,n="Chef's Hat",rng={0,0},school=1}
 t[1283825]={cast=0,dur=-1,n="Chef's Hat",rng={0,0},school=1}
+t[1283843]={cast=0,d="$@spelldesc1283850",n="Lunar Cascade",rng={0,0},school=64}
+t[1283844]={cast=0,n="Lunar Cascade",rng={0,50},school=64}
 t[1283849]={cast=4000,n="Roll Dice!",rng={0,0},school=1}
+t[1283850]={ad="10 Arcane damage inflicted every $t1 sec.",cast=0,d="The caster unleashes a barrage of lunar magic, causing all players within $R yds to suffer 10 Arcane damage every $t1 sec for 12 sec.",dur=12000,n="Lunar Cascade",rng={0,50},school=64}
 t[1283854]={ad="Drunk.",cast=0,dur=300000,lvl=15,n="Seasalt Lager",rng={0,0},school=1}
 t[1283855]={cast=3000,n="Brilliant Conflagration",rng={0,0},school=1}
 t[1283866]={cast=1000,dur=30000,n="Fishing",r="Apprentice",rng={10,20},school=1}
@@ -359,12 +463,17 @@ t[1283894]={cast=0,dur=10000,n="[DNT] Aura Always Secret Test Spell",rng={0,0},s
 t[1283895]={cast=10000,n="[DNT] Spell Cast Always Secret Test Spell",rng={0,0},school=1}
 t[1283896]={cast=10000,n="[DNT] Spell Cast Never Secret Test Spell",rng={0,0},school=1}
 t[1283919]={ad="Disguised as a member of the Ashen Reign. Suspicious activity will break the disguise.",cast=250,d="A 'convincing' disguise Jereman put together so you will be able to infiltrate the warlock camp in the Tainted Foothills. Suspicious activity will break the disguise.",dur=-1,n="Totally A Warlock",rng={0,0},school=1}
+t[1283930]={cast=0,dur=-1,n="Egg Sack",rng={0,0},school=1}
 t[1283932]={cast=0,ccd=1500,d="Right Click to summon and dismiss Diablo.",dur=-1,n="Summon Uber Diablo",rng={0,0},school=1}
 t[1283934]={ad="Fleeing in fear.",cast=1500,d="Strikes fear in an enemy, causing it to flee in terror for 4 sec. Only 1 target can be feared at a time.",dur=4000,n="Fear",rng={0,20},school=32}
 t[1284017]={ad="Tracking Beasts.",base=1,cast=0,d="Shows the location of all nearby beasts on the minimap. Only one form of tracking can be active at a time.",dur=3600000,gcd=1500,lvl=1,n="Track Beasts",rng={0,100},school=1}
 t[1284035]={cast=1300,d="Cure a sickly animal afflicted by fel taint.",n="Sprinkle Concoction",rng={0,5},school=1}
 t[1284040]={cast=0,lvl=1,n="Portal to Stormwind",rng={0,5},school=1}
 t[1284041]={cast=0,lvl=1,n="Portal to Stormwind",rng={0,5},school=1}
+t[1284070]={cast=0,n="[DNT] Tap Archimonde",rng={0,50000},school=1}
+t[1284093]={cast=3000,d="Create a Crystal Detonation Device with 3 Fused Wiring, 2 Thorium Tubes, and 6 Dense Blasting Powder.",n="Create Bomb",reag={[7191]=3,[15992]=6,[16000]=1},rng={0,0},school=1}
+t[1284094]={cast=1000,n="Detonate Crystal",reag={[268928]=1},rng={0,0},school=1}
+t[1284168]={cast=0,dur=3000,n="Begin Game",rng={0,0},school=1}
 t[1284169]={cast=0,cd=5000,dur=-1,n="Summon Hippogryph",rng={0,0},school=1}
 t[1284191]={cast=0,dur=-1,n="Ride Hippogryph",rng={0,40},school=1}
 t[1284192]={cast=0,n="Force Summoner to Ride Vehicle",rng={0,15},school=1}
@@ -379,30 +488,59 @@ t[1284384]={cast=0,d="The subject dies",dur=-1,lvl=60,n="Self Stun",rng={0,0},sc
 t[1284385]={cast=0,n="[DNT] Death of Jereman",rng={0,0},school=1}
 t[1284435]={ad="Physical damage dealt is increased by 15.\nAttack speed increased by 30%.",cast=0,dur=30000,n="Enrage",rng={0,0},school=1}
 t[1284450]={cast=0,dur=-1,n="Stasis",rng={0,0},school=1}
+t[1284493]={cast=10000,d="Combine 5 Linen Moonthread, Woolen Moonthread, Silk Moonthread, Mageweave Moonthread, and Runecloth Moonthread into a Spool of Moonthread.",n="Weave Spool of Moonthread",reag={[268985]=5,[268986]=5,[268987]=5,[268988]=5,[268989]=5},rng={0,0},school=1}
+t[1284495]={cast=0,dur=-1,n="Geenia's Enchanted Sewing Needle Proc [DNT]",rng={0,0},school=1}
+t[1284504]={cast=0,focus=883,n="Geenia's Enchanted Sewing Needle Proc [DNT]",rng={0,0},school=1}
 t[1284536]={ad="Your next Holy Nova costs no Mana.",cast=0,d="Your next Holy Nova costs no Mana.",dur=10000,n="Holy Purpose",rng={0,0},school=2}
 t[1284543]={ad="Disguised.",cast=1500,d="Disguise yourself to look like a Theramore Marine.",dur=-1,lvl=1,n="Theramore Marine Disguise",rng={0,0},school=1}
 t[1284560]={ad="You are holding the Darkspear Flag.\nTake this flag to any controlled point to gain Victory Points.",cast=0,d="You are holding the Darkspear Flag.\nTake this flag to any controlled point to gain Victory Points.\n",dur=-1,n="Darkspear Islands Flag",rng={0,50000},school=1}
 t[1284659]={cast=1000,n="Collect Grovewalker Sap",rng={0,50000},school=1}
 t[1284701]={cast=1300,d="Use the Concoction of Cleansing on animals that have been experimented on with fel ash.",n="Sprinkle Concoction",rng={0,5},school=1}
+t[1284722]={cast=1000,n="Insert Blue Crystal",reag={[11184]=1},rng={0,10},school=1}
+t[1284731]={cast=1000,n="Insert Green Crystal",reag={[11185]=1},rng={0,10},school=1}
+t[1284732]={cast=1000,n="Insert Red Crystal",reag={[11186]=1},rng={0,10},school=1}
+t[1284733]={cast=1000,n="Insert Yellow Crystal",reag={[11188]=1},rng={0,10},school=1}
 t[1284734]={ad="Running and swimming speed increased by 5%.",cast=0,d="Increases running and swimming speed by 5%.",n="Mod Speed 05",rng={0,0},school=1}
+t[1284777]={base=58,cast=10000,d="$@spelldesc20770",gcd=1500,lvl=58,n="Resurrection",pct=75,r="Rank 5",rng={0,30},school=2}
+t[1284780]={cast=0,cd=5000,d="Throw the makeshift bomb to destroy the partially harvested crystal. It is recommended to keep your distance.",gcd=1500,n="Throw Device",rng={0,20},school=1}
 t[1284783]={cast=1000,d="Increase your reputation permanently with the furbolg of Barkskin Burrow.",n="Increase Reputation",rng={0,0},school=1}
+t[1284784]={cast=0,d="$@spelldesc1284780",n="Throw Device",reag={[268928]=1},rng={0,50000},school=4}
+t[1284811]={cast=0,n="Resurrection",rng={0,50000},school=8}
+t[1284937]={cast=0,n="Enveloping Shadows",rng={0,0},school=1}
+t[1284962]={cast=0,dur=-1,n="Kneel",rng={0,0},school=1}
+t[1284964]={cast=0,d="The subject dies",dur=-1,n="Death",rng={0,0},school=1}
+t[1285053]={ad="Movement speed reduced by $w2% and your feet feel gross.",base=10,cast=2000,d="Inflict Nature damage and reduce the target's movement speed by 7%, stacking up to $U times.",dur=8000,lvl=10,n="Glorp",rng={0,15},school=8}
+t[1285187]={cast=0,n="Doom",rng={0,0},school=32}
 t[1285368]={ad="You hope that Jaina doesn't detect you.",cast=0,dur=60000,n="Gathering Intelligence",rng={0,0},school=1}
 t[1285369]={ad="You are very, very sneaky.",cast=4500,dur=60000,n="Standing \"Guard\"",rng={0,50000},school=1}
 t[1285370]={cast=0,d="Smites an enemy, inflicting Holy damage.",n="DNT",rng={0,60},school=2}
 t[1285371]={cast=0,d="Smites an enemy, inflicting Holy damage.",n="Remove Disguise",rng={0,40},school=2}
 t[1285372]={ad="Improved stealth.",base=42,cast=0,ccd=300000,d="Allows the rogue to vanish from sight, entering an improved stealth mode for 10 sec. Also breaks movement impairing effects. More effective than Vanish (Rank 2).",dur=6000,lvl=42,max=61,n="Vanish",ptype=3,r="Rank 3",reag={[5140]=1},rng={0,0},school=1}
+t[1285416]={n="Umbral Slash"}
+t[1285503]={cast=0,n="Shadow Strike",rng={0,0},school=1}
+t[1285606]={ad="Stunned",cast=0,d="Stunned.",dur=5000,n="Avatar of Vengeance",rng={0,0},school=1}
+t[1285610]={ad="Physical damage dealt is increased by 10%.",cast=0,d="Increases the Physical damage dealt by you by 10 for $d.",dur=-1,n="Avatar of Vengeance",rng={0,0},school=1}
 t[1285699]={cast=0,dur=240000,n="Activate",rng={0,60},school=1}
 t[1285700]={cast=0,dur=240000,n="Activate",rng={0,60},school=1}
 t[1285701]={cast=0,dur=240000,n="Activate",rng={0,60},school=1}
 t[1285702]={cast=0,dur=240000,n="Activate",rng={0,60},school=1}
 t[1285704]={cast=0,n="Elbow Grease Applied",rng={0,60},school=1}
+t[1285739]={cast=3000,d="Teleports the target mortal to a secluded area.",n="Come With Me",rng={0,100},school=1}
+t[1285795]={cast=0,dur=-1,n="Fel Corruption",rng={0,0},school=1}
+t[1285811]={cast=0,dur=2500,n="Rise!",rng={0,0},school=1}
 t[1285824]={cast=5000,dur=840000,n="Pushing the Button",rng={0,0},school=1}
 t[1285835]={cast=0,d="Channeling a crystal.",dur=5000,n="Channeling Crystal",rng={0,0},school=4}
+t[1285839]={cast=0,dur=-1,n="Moonlight Lantern",rng={0,0},school=1}
+t[1285845]={cast=0,n="Create Lantern [DNT]",rng={0,0},school=1}
 t[1285849]={cast=0,lvl=1,n="Galestrider Riding",r="Passive",rng={0,0},school=1}
 t[1285853]={cast=0,d="Allows the player to ride a galestrider.",n="Galestrider Riding",rng={0,100},school=1}
 t[1285903]={ad="You are being hunted. You probably shouldn't be here.",cast=0,d="You are being hunted... good luck.",dur=-1,n="Being Hunted...",rng={0,0},school=1}
+t[1285905]={cast=3000,n="Call the Moon",rng={0,100},school=1}
+t[1285915]={cast=0,n="Arcterris Appearance",rng={0,0},school=1}
 t[1285919]={cast=0,d="Loads a glaive to be fired.",dur=-1,n="Load Glaive",rng={0,150},school=1}
 t[1285922]={cast=0,d="Loads a glaive to be fired.",dur=-1,n="Load Glaive",rng={0,150},school=1}
+t[1285956]={cast=0,n="Un'Goro Pylon Puzzle Incorrect",rng={0,0},school=1}
+t[1285964]={cast=0,dur=-1,n="Resurrection Tracker",rng={0,0},school=1}
 t[1285982]={cast=0,dur=5000,n="Channeling Crystal",rng={0,0},school=16}
 t[1285983]={cast=0,dur=5000,n="Channeling Crystal",rng={0,0},school=8}
 t[1285990]={cast=3000,n="Howling Wind",rng={0,0},school=1}
@@ -425,7 +563,7 @@ t[1286044]={cast=0,n="Revitalization",rng={0,0},school=1}
 t[1286050]={ad="Stunned. Increases Fire damage taken by $s2%.",cast=5000,d="Attempts to freeze the Blackthorne Pact in place, locking them in a block of ice and making them weak to Fire effects.",dur=5000,n="Crystallize",rng={0,200},school=16}
 t[1286052]={cast=0,n="Empowered Roar",rng={0,0},school=1}
 t[1286090]={ad="Resting...",cast=0,dur=-1,n="Resting",rng={0,0},school=1}
-t[1286114]={cast=2500,d="Anara calls down stars at random players' locations every $t1 sec for 1 sec. Each star inflicts 155 Arcane damage to all players within $1294728A1 yds of the impact.",dur=1000,n="Starfall",rng={0,0},school=64}
+t[1286114]={cast=2500,d="Anara calls down stars at random players' locations every $t1 sec for $d. Each star inflicts 155 Arcane damage to all players within $1294728A1 yds of the impact.",n="Starfall",rng={0,0},school=64}
 t[1286115]={cast=0,n="Eclipse",rng={0,0},school=1}
 t[1286118]={cast=0,dur=-1,n="Ghost Visual",rng={0,0},school=1}
 t[1286121]={cast=0,dur=-1,n="Blue Light",rng={0,0},school=1}
@@ -454,11 +592,17 @@ t[1286462]={ad="Stealthed.",cast=0,d="Puts you in stealth mode for $d.",dur=-1,n
 t[1286504]={n="[DNT] Dummy Gossip Spell"}
 t[1286513]={cast=0,d="Teleports the target mortal to a secluded area.",n="Teleport",rng={0,100},school=1}
 t[1286514]={cast=0,d="Teleports the target mortal to a secluded area.",n="Teleport",rng={0,100},school=1}
+t[1286515]={cast=2000,n="Place Vessel",rng={0,0},school=1}
 t[1286580]={cast=0,dur=2000,n="Lots of Love",rng={0,0},school=1}
 t[1286582]={cast=0,dur=-1,n="Emote State - Dance",rng={0,100},school=1}
 t[1286599]={cast=0,dur=1000,n="Greeting Bark",rng={0,0},school=1}
 t[1286629]={cast=0,ccd=1500,d="Right Click to summon and dismiss your snowy wolf pup.",dur=-1,n="Summon Snowy Wolf Pup",rng={0,0},school=1}
+t[1286670]={ad="Incoming damage reduced by $S1%.\n\nFire damage inflicted reduces this effect.",cast=0,dur=-1,n="Steelbark Skin",rng={0,0},school=1}
+t[1286680]={cast=0,dur=-1,n="(DNT) Steelbark Cosmetic Burn Aura",rng={0,0},school=1}
+t[1286683]={cast=0,dur=-1,n="(DNT) Steelbark Cosmetic Burn Aura",rng={0,0},school=1}
+t[1286689]={cast=0,dur=-1,n="(DNT) Steelbark Cosmetic Burn Aura",rng={0,0},school=1}
 t[1286699]={ad="Melee attacks have a chance to inflict additional Shadow damage.",cast=0,ccd=30000,d="$@spelldesc1322318",dur=-1,lvl=25,max=70,n="Twilight Empowerment",rng={0,0},school=32}
+t[1286702]={cast=0,d="Smashes the ground, inflicting 70 damage to nearby enemies.",lvl=62,n="Smash",rng={0,0},school=1}
 t[1286792]={base=1,cast=25000,focus=1,lvl=1,n="Centaur Banner Deployment Device",reag={[4234]=30,[4387]=6,[4389]=2,[10558]=4},rng={0,0},school=1}
 t[1286796]={base=1,cast=25000,lvl=1,n="Hoof-Shaped Foot Pedal",reag={[4234]=4,[4382]=2,[4387]=3,[4389]=1,[10558]=1},rng={0,0},school=1}
 t[1286800]={cast=2000,cd=300000,d="Deploy a banner representing your chosen faction in the Desolace centaur war for 5 min.",dur=300000,n="Deploy Centaur Banner",rng={0,10},school=1}
@@ -509,7 +653,7 @@ t[1287886]={ad="Damage taken from Puncture increased by 10%.",cast=1500,d="Infli
 t[1287900]={cast=0,lvl=10,n="Create Sapta",rng={0,0},school=1}
 t[1287963]={cast=0,d="Summon a ring of light on a specific location that lasts for 15 sec. Reveals ghosts of the past.",dur=15000,focus=2289,n="Beacon of Moonlight",rng={0,30},school=1}
 t[1287973]={cast=0,dur=15000,n="[DNT] Summon Forlorn Ghost",rng={0,100},school=1}
-t[1287976]={ad="35 Nature damage inflicted every $t2 sec.",cast=500,d="Fires a poisoned arrow at a target inflicting 60 Nature damage and 35 Nature damage every $t2 sec for 15 sec.",dur=15000,n="Serpent Sting",rng={0,100},school=8}
+t[1287976]={ad="35 Physical damage inflicted every $t2 sec.",cast=500,d="Fires a serrated arrow at a target inflicting 75 Physical damage and 35 Physical damage every $t2 sec for 15 sec.",dur=15000,n="Serrated Barb",rng={0,100},school=1}
 t[1288007]={cast=0,dur=60000,n="Phase Transition Primer",rng={0,0},school=1}
 t[1288008]={cast=0,dur=60000,n="Phase Transition Primer",rng={0,0},school=1}
 t[1288015]={ad="Increases Attack Power by 160.",cast=0,d="Increases your melee and ranged Attack Power by 160 for 20 sec.",dur=20000,n="Royal Mandate",rng={0,0},school=64}
@@ -542,7 +686,7 @@ t[1288261]={cast=1000,cd=1800000,d="Display a sign you have collected for a prof
 t[1288298]={cast=2000,d="Add this profession's sign to your $?pc923[Orcish Tradeskill Sign][Dwarven Tradeskill Sign] toy for all characters on your account.\n\nCharacters that wish to display this sign must have that profession.",n="Add Sign",rng={0,0},school=1}
 t[1288322]={cast=10000,d="Sign, initial, and date a long list of pages that are definitely not worth your time to read.\n\nThey're from a trustworthy source, so it's probably fine.",n="Sign Form",rng={0,0},school=1}
 t[1288387]={cast=2000,dur=5000,gcd=1500,n="Umbral Bulwark",rng={0,0},school=64}
-t[1288388]={cast=1000,d="Calls forth three powerful stars to impact Anara's location, inflicting 35 Arcane damage to all players within $1294848a1 yds and knocking them back.",dur=12000,n="Lunar Cascade",rng={0,0},school=64}
+t[1288388]={cast=1000,d="Calls forth three powerful stars to impact Anara's location, inflicting 40 Arcane damage to all players within $1294848a1 yds and knocking them back.",dur=9000,n="Lunar Cascade",rng={0,0},school=64}
 t[1288389]={cast=0,d="$@spelldesc1288388",n="Lunar Bombardment",rng={0,100},school=64}
 t[1288390]={cast=0,dur=4000,n="Starfall",rng={0,100},school=64}
 t[1288391]={cast=0,n="Lunar Bombardment",rng={0,0},school=64}
@@ -558,7 +702,7 @@ t[1288536]={cast=0,n="Orbiting Chakram",rng={0,50000},school=1}
 t[1288537]={cast=0,dur=15000,n="Chakram",rng={0,50000},school=2}
 t[1288546]={cast=0,dur=-1,n="Permanent Feign Death",rng={0,0},school=1}
 t[1288548]={ad="Surrounded by magical thorns reducing damage taken by 99% and reflecting $S1 of all incoming damage.",cast=0,dur=-1,n="Thorns Aura",rng={0,0},school=8}
-t[1288558]={ad="Inflicts 75 Shadow damage after 10 sec and reduces damage dealt by 25%.",cast=0,d="Afflicts the target with a deadly curse that takes 10 sec to take effect. Upon expiration, it deals 75 Shadow damage and reduces their damage dealt by 25%.",dur=10000,n="Enfeeble",rng={0,0},school=32}
+t[1288558]={ad="Inflicts 115 Shadow damage after 10 sec and reduces damage dealt by 25%.",cast=0,d="Afflicts the target with a deadly curse that takes 10 sec to take effect. Upon expiration, it deals 115 Shadow damage and reduces their damage dealt by 25%.",dur=10000,n="Enfeeble",rng={0,0},school=32}
 t[1288559]={ad="20 Nature damage inflicted every $t1 sec.",cast=0,d="Afflicts the target with a poison that inflicts 20 Nature damage every $t1 sec for 30 sec.",dur=30000,n="Bloom",rng={0,0},school=8}
 t[1288560]={ad="Movement speed, Attack speed, and Casting speed reduced by 30%.",cast=0,d="Slows the target, reducing their movement speed by 30% Attack speed by 30% and Casting speed by 30%.",dur=10000,n="Wither",rng={0,0},school=8}
 t[1288561]={ad="Armor reduced by 75.\nCannot use stealth or invisibility.",cast=0,ccd=30000,d="Reduces an enemy's armor and resistances by 75 for 25 sec. While affected, the target cannot use stealth or invisibility.",dur=25000,n="Faerie Fire",rng={0,30},school=8}
@@ -574,8 +718,8 @@ t[1288851]={cast=0,d="$@spelldesc1288850",dur=-1,n="Freezing Trap",rng={0,0},sch
 t[1288852]={cast=0,d="$@spelldesc1288850",dur=60000,n="Freezing Trap",rng={0,100},school=16}
 t[1288899]={cast=0,dur=-1,n="RAF No AI Re-evaluate",rng={0,0},school=1}
 t[1288908]={ad="Armor reduced by 75%.",cast=0,d="Hacks at the current target inflicting 35 Physical damage and reducing their armor by 75%.",dur=15000,gcd=1500,n="Pierce Armor",rng={0,100},school=1}
-t[1288961]={ad="Unleashing a barrage of bolts inflicting 45 Physical damage to players in a cone every sec.",cast=0,d="Unleashes a barrage of bolts at a target's location, inflicting Physical damage to players in a cone in front of the caster every sec for 4 sec.",dur=4000,n="Multi-Shot",rng={0,100},school=1}
-t[1288972]={ad="Physical damage dealt is increased by 10.\nAttack speed increased by 30%.",cast=0,dur=120000,lvl=1,n="Enrage",rng={0,0},school=1}
+t[1288961]={ad="Unleashing a barrage of bolts inflicting 50 Physical damage to players in a cone every sec.",cast=0,d="Unleashes a barrage of bolts at a target's location, inflicting Physical damage to players in a cone in front of the caster every sec for 4 sec.",dur=4000,n="Multi-Shot",rng={0,100},school=1}
+t[1288972]={ad="Physical damage dealt is increased by 10.\nAttack speed increased by 15%.",cast=0,dur=-1,n="Enrage",rng={0,0},school=1}
 t[1289053]={cast=0,d="$@spelldesc1288961",n="Multi-Shot",rng={0,0},school=1}
 t[1289055]={cast=0,n="Multi-Shot",rng={0,50000},school=1}
 t[1289121]={cast=0,dur=-1,n="Emerald Communion",rng={0,0},school=1}
@@ -587,21 +731,21 @@ t[1289126]={ad="Healing received reduced by 15%.",cast=0,d="Reduces healing rece
 t[1289127]={ad="Applies $@spellname1289126 to enemies within $a2 yds",cast=0,dur=-1,n="Emerald Influence",rng={0,0},school=8}
 t[1289128]={ad="Damage taken is reduced by 75%.",cast=0,d="Reduces the damage it takes by 75% for 30 sec.",dur=30000,n="Barkskin",rng={0,0},school=8}
 t[1289129]={cast=3000,d="$@spelldesc1289130",dur=30000,n="Hurricane",rng={0,40},school=8}
-t[1289130]={ad="20 Nature damage inflicted every $t1 sec.\n50% reduced movement speed.",cast=0,d="The caster calls down a hurricane that lasts for 30 sec that inflicts 20 Nature damage every $t1 sec to all enemies in the area and reduces their movement speed by 50%.",dur=-1,n="Hurricane",rng={0,50000},school=8}
+t[1289130]={ad="45 Nature damage inflicted every $t1 sec.\n50% reduced movement speed.",cast=0,d="The caster calls down a hurricane that lasts for 30 sec that inflicts 45 Nature damage every $t1 sec to all enemies in the area and reduces their movement speed by 50%.",dur=-1,n="Hurricane",rng={0,50000},school=8}
 t[1289131]={ad="Reduces Arcane and Nature resistances by 75%. Increases Arcane and Nature damage taken by 25%.",cast=0,dur=-1,n="Astral Weakness",rng={0,30},school=72}
 t[1289132]={ad="Applies $@spellname1289131 to enemies within $a2 yds.",cast=0,dur=-1,n="Astral Influence",rng={0,0},school=8}
-t[1289133]={ad="Chance to hit with attacks decreased by 25% and 25.5 Nature damage every $t1 sec.",cast=0,d="The enemy target is swarmed by insects, decreasing their chance to hit with attacks by 25% and causing $o1 Nature damage over 21 sec.",dur=21000,n="Mass Insect Swarm",rng={0,100},school=8}
+t[1289133]={ad="Chance to hit with attacks decreased by 25% and 40.5 Nature damage every $t1 sec.",cast=0,d="The enemy target is swarmed by insects, decreasing their chance to hit with attacks by 25% and causing $o1 Nature damage over 21 sec.",dur=21000,n="Mass Insect Swarm",rng={0,100},school=8}
 t[1289134]={ad="Grants $@spellname1289135 to allies within $a3 yds.",cast=0,dur=-1,n="Lunar Guidance",rng={0,0},school=8}
 t[1289135]={ad="Damage done increased by 15%.",cast=0,dur=-1,n="Lunar Guidance",rng={0,30},school=8}
 t[1289136]={ad="Assumed the form of a dire cat.",cast=0,dur=30000,n="Dire Cat Form",rng={0,0},school=1}
 t[1289137]={ad="Assumed the form of a dire bear.",cast=0,dur=30000,n="Dire Bear Form",rng={0,0},school=1}
 t[1289138]={ad="Grants $@spellname1289139 to allies within $a3 yds.",cast=0,dur=-1,n="Savage Guidance",rng={0,0},school=8}
 t[1289139]={ad="Damage taken reduced by 5%.",cast=0,dur=-1,n="Savage Guidance",rng={0,30},school=8}
-t[1289140]={ad="Bleeding for 10 damage every $t2 sec.",cast=0,d="Rake the target for 12 damage and an additional $o2 damage over 6 sec.",dur=6000,n="Rake",rng={0,15},school=1}
-t[1289141]={ad="Bleeding for 10 damage every $t2 sec.\nMovement speed reduced by 15%.",cast=0,d="Reduces an enemy's movement speed by 15% for 21 sec and deals 10 Physical damage every $t2 sec.",dur=21000,n="Rip",rng={0,15},school=1}
+t[1289140]={ad="Bleeding for 15 damage every $t2 sec.",cast=0,d="Rake the target for 20 damage and an additional $o2 damage over 6 sec.",dur=6000,n="Rake",rng={0,15},school=1}
+t[1289141]={ad="Bleeding for 20.5 damage every $t2 sec.\nMovement speed reduced by 15%.",cast=0,d="Reduces an enemy's movement speed by 15% for 21 sec and deals 20.5 Physical damage every $t2 sec.",dur=21000,n="Rip",rng={0,15},school=1}
 t[1289142]={cast=0,n="Ferocious Bite",rng={0,15},school=1}
 t[1289143]={ad="Stunned.\nTaking increased Physical and Magical damage.",cast=0,dur=10000,n="Stun",rng={0,0},school=1}
-t[1289144]={cast=0,d="Increases the next attack by 115 damage.",n="Maul",rng={0,15},school=1}
+t[1289144]={cast=0,d="Increases the next attack by 325 damage.",n="Maul",rng={0,15},school=1}
 t[1289145]={ad="Damage increased by 10%.",cast=0,d="Increases nearby allies' damage by 10% for $d.",dur=-1,n="Empowering Roar",rng={0,0},school=1}
 t[1289195]={cast=2000,d="Permanently unlock \"the Alchemist\" title for all characters on your account.\n\nCharacters that wish to display this title must have 300 skill in Alchemy.",gcd=1500,n="Redeem Certification",rng={0,0},school=1}
 t[1289196]={cast=2000,d="Permanently unlock \"the Blacksmith\" title for all characters on your account.\n\nCharacters that wish to display this title must have 300 skill in Blacksmithing.",gcd=1500,n="Redeem Certification",rng={0,0},school=1}
@@ -612,7 +756,7 @@ t[1289200]={cast=2000,d="Permanently unlock \"the Tailor\" title for all charact
 t[1289210]={cast=1000,d="Fletch to create Makeshift Stickin' Spears.",n="Fletching Wood Bundle",rng={0,0},school=1}
 t[1289213]={cast=4000,d="Summons a Drowned Spirit from the corpse of a nearby Troll.",n="Conjure Spirit",rng={0,0},school=1}
 t[1289220]={cast=0,n="Kill Credit (DNT)",rng={0,50000},school=1}
-t[1289238]={ad="Increases Physical damage done by 20%.",cast=0,d="Increases Physical damage done by 20% for 30 sec.",dur=30000,n="Tiger's Fury",rng={0,0},school=1}
+t[1289238]={ad="Increases Physical damage done by 30%.",cast=0,d="Increases Physical damage done by 30% for 30 sec.",dur=30000,n="Tiger's Fury",rng={0,0},school=1}
 t[1289248]={cast=0,d="Impales a Freshwater Crocolisk.",n="Makeshift Stickin' Spear",rng={0,40},school=1}
 t[1289249]={cast=0,dur=-1,n="Rooted",rng={0,0},school=1}
 t[1289250]={ad="30 Physical damage inflicted every $t1 sec.",cast=0,d="Inflicts Physical damage to an enemy every $t1 sec for 1 min.",dur=60000,lvl=35,n="Impaled",rng={0,100},school=1}
@@ -626,7 +770,7 @@ t[1289292]={cast=0,n="Rock Throw",rng={0,400},school=1}
 t[1289302]={cast=0,n="Conjure Spirit",rng={0,0},school=1}
 t[1289305]={cast=2000,d="Transmutes a Red Power Crystal into a Blue Power Crystal.",max=45,n="Transmute: Red Power Crystal to Blue Power Crystal",reag={[11186]=1},rng={0,0},school=1}
 t[1289322]={cast=3000,cost=90,d="Hurls a bolt of dark magic at an enemy, inflicting Shadow damage.",gcd=1500,lvl=20,n="Shadow Bolt",rng={0,40},school=32}
-t[1289375]={ad="12.6 Frost damage inflicted every $t1 sec.\nMovement speed reduced by 10%.",cast=0,d="The freezing winds of the Southern Peaks reduce your movement speed and inflict Frost damage periodically.",dur=-1,n="Biting Chill",rng={0,100},school=16}
+t[1289375]={ad="4.2 Frost damage inflicted every $t1 sec.\nMovement speed reduced by 10%.",cast=0,d="The freezing winds of the Southern Peaks reduce your movement speed and inflict Frost damage periodically.",dur=-1,n="Biting Chill",rng={0,100},school=16}
 t[1289378]={ad="The embers of Fiery Burst protect you from the effects of Biting Cold.",cast=0,dur=20000,n="Warmth",rng={0,10},school=4}
 t[1289402]={cast=0,d="Collect the appearances of this armor set.",n="Ensemble: Shen'dorei Magister's Garb",rng={0,0},school=32}
 t[1289404]={cast=0,dur=-1,n="(DNT) Linken' Boots of Iron",rng={0,0},school=1}
@@ -644,7 +788,7 @@ t[1289433]={ad="15 Shadow damage every $t1 sec.",cast=0,dur=-1,n="Shadow Vent",r
 t[1289434]={ad="Charmed.\nAttack speed increased by 50%.\nMovement speed increased by 80%.",cast=0,d="Drives an enemy target temporarily insane, speeding its attacks by 50% and its movement by 80%, as well as causing it to attack its own allies for $d.",dur=-1,n="Cause Insanity",rng={0,50000},school=32}
 t[1289435]={ad="Ghostly whispers tear at your mind...",cast=0,d="Ghostly whispers tear at your mind...\n",dur=12000,n="Tortured Mind",rng={0,0},school=32}
 t[1289447]={ad="Immobilized.",cast=0,d="Inflicts Frost damage to nearby enemies, immobilizing them for up to 8 sec.",dur=8000,n="Frost Nova",rng={0,0},school=16}
-t[1289448]={ad="Movement speed reduced by 50%.",cast=0,d="Inflicts 35.3 Frost damage to nearby enemies, reducing their movement speed by 50% for 4 sec.",dur=4000,n="Frostbolt Volley",rng={0,30},school=16}
+t[1289448]={ad="Movement speed reduced by 50%.",cast=0,d="Inflicts 42.3 Frost damage to nearby enemies, reducing their movement speed by 50% for 4 sec.",dur=4000,n="Frostbolt Volley",rng={0,30},school=16}
 t[1289449]={cast=0,d="Throws a glaive at an enemy, inflicting Physical damage and then bouncing to nearby targets.\n",n="Glaive",rng={0,40},school=1}
 t[1289450]={ad="Healing 35 damage every $t1 sec.",cast=0,cost=365,d="Heals the target for 35 every $t1 sec.",dur=15000,gcd=1500,n="Renew",r="Rank 9",rng={0,40},school=2}
 t[1289451]={cast=1000,d="Inflicts 15 Nature damage to an enemy.",n="Wrath",rng={0,40},school=8}
@@ -669,6 +813,7 @@ t[1289718]={cast=0,d="Swat a Young Paletusk, sending them back to Bolder'ok.",n=
 t[1289723]={ad="Grants various camp benefits after 1 min spent sitting near the campfire. You may also craft using tradeskills, as long as you do not move.",cast=0,dur=60000,n="Welcoming Campfire",rng={0,0},school=1}
 t[1289727]={cast=3000,d="Repair a damaged pylon in Shen'dralas with 4 Coalesced Mana Crystals.",n="Repair and Recharge Pylon",reag={[255667]=4},rng={0,10},school=64}
 t[1289849]={base=1,cast=0,d="Grants a chance for your Main Hand melee auto attacks to trigger an instant extra attack with your Off Hand weapon for 50% of normal damage.\n",lvl=1,n="Main Gauche",rng={0,0},school=1}
+t[1289865]={cast=0,dur=-1,n="(DNT) Boss Spell Immunity",rng={0,0},school=1}
 t[1289866]={cast=0,cd=3000,d="Execute severely wounded wildlife within Shen'dralas.",gcd=1500,n="Phantasmal Blade",rng={0,5},school=32}
 t[1289894]={cast=0,dur=6000,n="Ghostly Beast",rng={0,0},school=1}
 t[1289914]={cast=0,d="$@spelldesc1289941\n",dur=15000,n="Cyclone",rng={0,100},school=1}
@@ -724,8 +869,12 @@ t[1290536]={ad="Physical damage inflicted every $t1 sec.",cast=0,d="Inflicts Phy
 t[1290708]={ad="Stealthed. Movement slowed by $s3%.",cast=0,d="Allows the rogue to sneak around, but reduces your speed by $s3%. Lasts until cancelled.",dur=300000,n="Stealth",r="Rank 1",rng={0,0},school=1}
 t[1290709]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
 t[1290710]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
+t[1290729]={ad="Fel kindling inflicts 15 Fire damage to the target and its nearby allies for $1313151t1 sec.",cast=1500,d="Vaelorian engulfs enemies in flame, inflicting 10 Fire damage to nearby enemies and applying Fel Kindling to random targets.",dur=20000,n="Fel Kindling",rng={0,0},school=4}
 t[1290732]={cast=0,dur=4000,n="Root Self",rng={0,0},school=1}
 t[1290782]={cast=0,n="Translocation",rng={0,5},school=1}
+t[1290791]={cast=0,d="$@spelldesc1290729",n="Immolation Aura",rng={0,0},school=124}
+t[1290792]={cast=0,dur=40000,n="Chaos Brand",rng={0,50000},school=4}
+t[1290793]={ad="Suffering 20 Fire damage every $t1 sec, leaving patches of fel fire in their wake.",cast=0,d="Suffering 20 Fire damage every $t1 sec, leaving patches of fel fire in their wake.",dur=8000,n="Chaos Brand",rng={0,200},school=4}
 t[1290800]={ad="Crafting speed increased by $w1%.",cast=0,d="Improves hand agility and flexibility, increasing crafting speed by $w1%.",dur=-1,n="Deft Digits",rng={0,0},school=1}
 t[1290818]={cast=0,dur=-1,n="Powering Up",rng={0,100},school=1}
 t[1290819]={cast=0,dur=-1,n="Powering Up",rng={0,100},school=1}
@@ -750,6 +899,9 @@ t[1290978]={cast=3000,d="Launches a bolt of frost at the enemy, causing ${30/100
 t[1290980]={ad="Inflicting 10 Frost damage and slowing nearby players every $t1 sec.",cast=0,d="$@spelldesc<1290983>\n",dur=10000,n="Freeze Water",rng={0,0},school=16}
 t[1290983]={ad="Attacks and movement speed slowed by $S1%.",cast=0,d="Inflicts 10 Frost damage to all enemies within $r yds, slowing their movement, attack, and spell casting speeds by 5%.",dur=10000,n="Freeze Water",rng={0,0},school=16}
 t[1290989]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
+t[1291019]={ad="Transformed into a demon, empowering Vaelorian's attacks with chaotic fel energy.",cast=3000,d="Vaelorian abandons his mortal form, transforming into a powerful demon. While transformed his attacks become infused with chaotic fel energy.",dur=20000,n="Metamorphosis",rng={0,0},school=1}
+t[1291026]={cast=0,n="Chaotic Attack",rng={0,50000},school=126}
+t[1291028]={cast=0,n="Chaotic Attack",rng={0,200},school=127}
 t[1291059]={cast=0,d="Reduces the cooldown of your Shifting Power ability by ${500/-1000}.1 sec.",n="Shifting Power Cooldown Reduction",rng={0,0},school=1}
 t[1291060]={cast=0,d="Your Enrage ability generates an additional 10 Rage over its duration.",n="Increased Enrage Rage",rng={0,0},school=1}
 t[1291061]={cast=0,d="Increases the duration of your Insect Swarm ability by ${2000/1000} sec.",n="Increased Insect Swarm Duration",rng={0,0},school=1}
@@ -757,14 +909,36 @@ t[1291075]={cast=0,d="Each of your heal over time effects on the target reduces 
 t[1291076]={cast=0,d="Reduces the Mana cost of your Healing Wave ability by 5%.",n="Reduced Healing Wave Cost",rng={0,0},school=1}
 t[1291077]={cast=0,d="Increases the duration of your Flame Shock ability by ${3000/1000} sec.",n="Increased Flame Shock Duration",rng={0,0},school=1}
 t[1291078]={cast=0,d="Your Lightning Bolt ability can now also trigger the Maelstrom Weapon talent, but with a 50% reduced chance.",n="Lightning Bolt Can Activate Maelstrom Weapon",rng={0,0},school=1}
+t[1291080]={cast=2000,dur=30000,n="Boulder Toss",rng={0,0},school=1}
+t[1291082]={cast=0,n="Boulder Toss",rng={0,45},school=1}
 t[1291083]={cast=0,d="Reduces the cooldown of your Swift Judgement talent by ${10000/-1000} sec.",n="Swift Judgement Cooldown Reduction",rng={0,0},school=1}
+t[1291084]={cast=0,dur=15000,n="Boulder Toss",rng={0,200},school=1}
+t[1291085]={cast=0,dur=4000,n="Boulder Toss",rng={0,50000},school=1}
 t[1291086]={cast=0,d="Increases the damage of your Judgement ability by 4%.",n="Judgement Increased Damage",rng={0,0},school=1}
+t[1291087]={cast=0,dur=30000,n="Boulder Toss",rng={0,0},school=1}
+t[1291088]={cast=0,d="Boulder Toss hits you for 100 Physical damage and launches you backwards.",dur=1000,n="Boulder Toss",rng={0,50000},school=1}
 t[1291089]={cast=0,d="Reduces the Mana cost of your Holy Light ability by 5%.",n="Holy Light Mana Cost Reduction",rng={0,0},school=1}
 t[1291097]={ad="Absorbs $w1 damage.",cast=0,ccd=1000,d="Absorbs 450 damage for 15 sec. If this shield expires before 15 sec, 100 Nature damage will be dealt to all enemies in melee range.",dur=15000,n="Damage Sigmoid",rng={0,0},school=8}
 t[1291099]={cast=0,n="Sigmoid Revenge",rng={0,10},school=8}
 t[1291101]={ad="Critical chance with all spells and attacks increased by 5% until you deal a non-periodic critical effect.",cast=0,d="Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect.",dur=20000,n="Analyzing Weaknesses",rng={0,0},school=1}
+t[1291102]={ad="Armor reduced by ${$abs(25)}%.",cast=0,dur=20000,n="Crush Armor",rng={0,50},school=1}
 t[1291103]={ad="Spirit increased by 72.",cast=0,d="Increases Spirit by 72 for 15 sec.",dur=15000,lvl=60,n="Serenity",rng={0,0},school=8}
 t[1291105]={ad="Block Chance increased by $w1%.",cast=0,d="Increases your Block chance by 8% for 15 sec. This effect is doubled in Strongholds and Cities.",dur=15000,n="Stabilized",rng={0,0},school=1}
+t[1291107]={cast=4000,d="Basaltus stomps the ground, dealing 20 Physical damage to all players, launching them high into the air.\n",gcd=3000,n="Avalanche Wave",rng={0,50000},school=1}
+t[1291138]={cast=4000,d="Basaltus stomps the ground, dealing 30 Physical damage to all players, launching them high into the air.\n",gcd=3000,n="Avalanche Wave",rng={0,50000},school=1}
+t[1291139]={cast=4000,d="Basaltus stomps the ground, dealing 40 Physical damage to all players, launching them high into the air.",gcd=3000,n="Avalanche Wave",rng={0,50000},school=1}
+t[1291141]={cast=0,n="Arcane Bloom",rng={0,50000},school=1}
+t[1291142]={ad="Unstable arcane particles coalesce around your body.",cast=0,dur=8000,lvl=25,n="Arcane Bloom",rng={0,50},school=64}
+t[1291143]={cast=0,n="Arcane Bloom",rng={0,50000},school=64}
+t[1291144]={cast=0,dur=60000,n="Arcane Bloom",rng={0,200},school=1}
+t[1291145]={cast=0,dur=-1,n="Arcane Bloom",rng={0,200},school=1}
+t[1291146]={cast=0,d="Slashes through the target's phase, dealing Arcane damage and building unstable energy.",n="Phasic Rend",rng={0,10},school=64}
+t[1291147]={ad="You are accumulating unstable phase energy.",cast=0,dur=10000,lvl=40,n="Phasic Rend",rng={0,50000},school=8}
+t[1291148]={cast=0,dur=3600000,n="Prismatic Aegis",rng={0,0},school=64}
+t[1291149]={ad="Absorbs $w1 damage. Immune to interrupts.",cast=0,dur=-1,n="Prismatic Aegis",rng={0,50000},school=127}
+t[1291150]={cast=0,n="Prismatic Aegis",rng={0,50000},school=64}
+t[1291151]={cast=0,n="Prismatic Aegis",rng={0,50000},school=64}
+t[1291152]={cast=0,d="A barrage of prismatic missiles deals 75 Arcane damage to all nearby enemies.",n="Prismatic Aegis",rng={0,50000},school=64}
 t[1291167]={cast=1500,d="$@spelldesc1291168",dur=-1,n="Blizzard",rng={0,25},school=16}
 t[1291168]={ad="12 Frost damage inflicted every $t1 sec.\n50% reduced movement speed.",cast=0,d="The caster calls down a blizzard that lasts for $1291167d that inflicts 12 Frost damage every $t1 sec to all enemies in the area and reduces their movement speed by 50%.",dur=-1,n="Blizzard",rng={0,50000},school=16}
 t[1291176]={ad="Reduced movement speed.",cast=0,d="Unleashes a wave of flame, inflicting Fire damage to nearby enemies and reducing their movement speed for 2 sec.",dur=2000,n="Blast Wave",rng={0,0},school=4}
@@ -781,6 +955,8 @@ t[1291345]={cast=2000,d="Smash the target item into scrap to recover a small qua
 t[1291346]={cast=0,d="The blasting powder explodes, inflicting 50 Fire damage to everyone within $A1 yds.",n="Seaforium Blasting Powder",rng={0,0},school=4}
 t[1291347]={cast=0,n="Flight Path",rng={0,13},school=1}
 t[1291380]={cast=1500,d="Hurls a lightning bolt at the enemy, dealing 20 Nature damage and then jumping to additional nearby enemies. Each jump reduces the damage by 10%. Affects $x1 total targets.\n",n="Chain Lightning",rng={0,40},school=8}
+t[1291383]={ad="Deals 30 Arcane damage every $t1 sec.",cast=0,d="Deals 30 Arcane damage every $t1 sec.\n",dur=-1,n="Arcane Bloom",rng={0,50000},school=64}
+t[1291398]={ad="Cannot be retargeted by Prismatic Aegis.",cast=0,dur=4000,n="Prismatic Aegis",rng={0,50000},school=4}
 t[1291434]={cast=0,dur=-1,n="Burning Tent",rng={0,50000},school=1}
 t[1291435]={cast=0,dur=-1,n="Burning Tent",rng={0,50000},school=1}
 t[1291436]={cast=0,dur=-1,n="Burning Tent",rng={0,50000},school=1}
@@ -800,6 +976,13 @@ t[1291554]={ad="Blinded. Hit chance with attacks is reduced by 25%.",cast=0,dur=
 t[1291562]={cast=0,n="Create Toxin",rng={0,5},school=1}
 t[1291568]={cast=0,d="Harmful spell casts sear the target for 7 Fire damage.",lvl=1,n="Sear",rng={0,0},school=1}
 t[1291570]={cast=0,d="Damaging spell casts sear the target for 7 Fire damage.",n="Sear",rng={0,100},school=4}
+t[1291629]={cast=0,dur=-1,n="Summon Troops - Huntress",rng={0,50000},school=1}
+t[1291630]={cast=0,dur=-1,n="Summon Troops - Dryad",rng={0,50000},school=1}
+t[1291631]={cast=0,dur=-1,n="Summon Troops - Druid of the Claw",rng={0,50000},school=1}
+t[1291632]={cast=0,dur=-1,n="Summon Troops - Treant",rng={0,50000},school=1}
+t[1291633]={cast=0,dur=-1,n="Summon Troops - Druid of the Talon",rng={0,50000},school=1}
+t[1291634]={cast=0,dur=-1,n="Summon Troops - Archer",rng={0,50000},school=1}
+t[1291635]={ad="Time-lost soldiers, unaware the war is long over.",cast=0,dur=-1,n="Time-Lost",rng={0,0},school=1}
 t[1291644]={ad="This rift will collapse soon.",cast=0,dur=300000,n="Unstable Mana Rift",rng={0,0},school=1}
 t[1291646]={cast=0,n="Unstable Mana Rift",rng={0,100},school=1}
 t[1291647]={cast=0,dur=4000,n="Unstable Mana Rift",rng={0,100},school=1}
@@ -816,6 +999,7 @@ t[1291748]={cast=0,d="Movement speed reduced by ${-1*25}%.",n="-25% Movement Spe
 t[1291749]={cast=0,d="Swim speed increased by 33%.",n="Swimming Speed 33%",rng={0,0},school=1}
 t[1291758]={ad="Escape all immobilizing effects.",cast=0,ccd=1800000,d="Escape all immobilizing effects.",gcd=1500,n="Escape Root",rng={0,0},school=1}
 t[1291782]={ad="Restores $/5;s1 mana per sec.",cast=0,ccd=1000,d="Restores ${(218/5)*24 sec} mana over 24 sec. Must remain seated while drinking.",dur=24000,lvl=25,n="Skum's Bucket",rng={0,0},school=1}
+t[1291792]={cast=0,dur=3000,n="Despawn",rng={0,0},school=1}
 t[1291796]={cast=0,d="Taking damage while at or below 25% health causes you to restore $1291797o1 health and mana over 5 sec. This effect can only trigger once every ${$proccooldown/60} min.",n="Embrace of the Viper",rng={0,0},school=1}
 t[1291797]={ad="Restores 20 health and mana every $t1 sec.",cast=0,dur=5000,n="Embrace of the Viper",rng={0,0},school=1}
 t[1291806]={ad="Stunned.",cast=0,d="Stuns target for 1 sec.",dur=1000,n="Dream Venom",rng={0,100},school=8}
@@ -841,6 +1025,11 @@ t[1292029]={ad="Bleeding for 15 damage every $t1 sec.",cast=0,dur=5000,n="Deviou
 t[1292039]={cast=0,cd=5000,d="Deals 6 Physical damage every time you block.",n="Spikes",rng={0,0},school=1}
 t[1292052]={cast=1300,d="Throw the bloodied bones of the Ashen Reign leaders into the slime altar.",dur=60000,n="Bag of Ashen Warlock Bones",rng={0,20},school=1}
 t[1292069]={cast=0,d="Increases damage done to Elementals by magical spells and effects by up to 9.",n="Increase Spell Dam Elemental 09",rng={0,0},school=1}
+t[1292098]={ad="Immobilized.",cast=0,d="Traps the target in a web, pacifying and immobilizing them for $d sec.",dur=-1,n="Coiled Gallows",rng={0,0},school=1}
+t[1292099]={cast=0,dur=-1,n="Coiled Gallows",rng={0,0},school=1}
+t[1292100]={cast=0,dur=-1,n="Coiled Gallows",rng={0,10},school=1}
+t[1292119]={cast=0,dur=-1,n="Coiled Gallows",rng={0,0},school=1}
+t[1292120]={cast=0,dur=-1,n="Coiled Gallows",rng={0,10},school=1}
 t[1292121]={ad="In Tirisfal Glades, Silverpine Forest, or Shadowfang Keep, movement speed increased by 2%.",cast=0,d="Increases movement speed by 2% in Tirisfal Glades, Silverpine Forest, and Shadowfang Keep.",dur=-1,n="Lord of Shadowfang Keep",rng={0,0},school=1}
 t[1292139]={cast=1300,d="Throw the pinecones at the workstation altars to let nature retake what has been lost.",dur=30000,n="Slimy Pinecone",rng={0,20},school=1}
 t[1292142]={ad="Regenerate 4 health every 5 sec.",cast=0,d="Cause party members within $a1 yds to regenerate 4 health every 5 sec.",n="Benevolence",rng={0,0},school=2}
@@ -853,12 +1042,46 @@ t[1292160]={cast=0,d="When struck in combat inflicts 2 Shadow damage to the atta
 t[1292213]={cast=0,d="+12 Attack Power against Humanoids.",n="Humanoid Slaying 12",rng={0,0},school=1}
 t[1292222]={cast=0,d="Reduces the hit chance of Silence effects against you by 4%.",n="Resist Silence 04",rng={0,0},school=1}
 t[1292252]={ad="Stunned.",cast=0,d="Stuns target Worgen for 4 sec.",dur=4000,n="Worgenbane",rng={0,15},school=2}
+t[1292260]={ad="Fires a web missile at your location after $T1 sec.",cast=0,dur=5000,n="Coiled Gallows",rng={0,0},school=1}
+t[1292262]={ad="Shadowmelded.",cast=0,d="Enter stealth mode for 2 sec.",dur=2000,n="Shadowmeld",rng={0,0},school=1}
+t[1292264]={cast=0,dur=10000,n="Coiled Gallows",rng={0,0},school=1}
+t[1292265]={cast=0,d="Exits stealth mode.",dur=2000,n="Out of the Shadows",rng={0,0},school=1}
+t[1292267]={cast=3000,d="Fires a bolt of web at the target, creating a web trap. Anything that touches this trap is webbed until the webbing is destroyed.",n="Coiled Gallows",rng={0,200},school=1}
 t[1292268]={cast=0,d="Reduces the hit chance of Disorient effects against you by 7%.",n="Resist Disorient 07",rng={0,0},school=1}
+t[1292296]={cast=0,d="$@spelldesc<1292267>",dur=-1,n="Coiled Gallows",rng={0,200},school=1}
+t[1292319]={cast=0,dur=7000,n="Coiled Gallows",rng={0,0},school=1}
+t[1292326]={cast=0,n="Coiled Gallows",rng={0,10},school=1}
+t[1292327]={cast=2000,d="Deals $S1 Physical damage to the primary target.",n="Dreadful Pierce",rng={0,10},school=1}
+t[1292328]={ad="Inflicting 12 Nature damage every $t2 sec.",cast=0,d="Inflicts $S1 Nature damage to all players within $r yds, applying an aura that inflicts $S2 Nature damage every $t2 sec.",dur=15000,n="Ruinous Blight",rng={0,200},school=8}
 t[1292332]={cast=3000,d="Use on unique fish to prepare them in a special way.",gcd=1500,n="Prepare Fish",rng={0,0},school=1}
+t[1292333]={cast=0,d="Bursts upon death, summoning a Deathvenom Skitterer.",dur=-1,n="Burst",rng={0,0},school=1}
+t[1292334]={cast=0,dur=-1,n="(DNT) Summon Swollen Horrors",rng={0,0},school=1}
+t[1292352]={cast=0,dur=-1,n="Eternal Bondage",rng={0,0},school=1}
+t[1292353]={ad="Sharing health with Ravus.",cast=0,dur=-1,n="Eternal Bondage",rng={0,50000},school=1}
+t[1292357]={ad="Sharing health with Darlissa.",cast=0,dur=-1,n="Eternal Bondage",rng={0,50000},school=1}
+t[1292358]={cast=0,dur=-1,n="Eternal Bondage",rng={0,0},school=1}
+t[1292369]={ad="Fallen for Ravus' charms.",cast=0,d="Hopelessly revering Ravus. When he has enough reverers, he enrages.",dur=-1,n="Ravus Reverer",rng={0,200},school=1}
+t[1292374]={ad="Fallen for Darlissa's charms.",cast=0,d="Hopelessly devoted to Darlissa. When she has enough devotees, she enrages.",dur=-1,n="Darlissa Devotee",rng={0,200},school=1}
+t[1292375]={ad="Drawn towards Ravus.",cast=0,d="Players are overwhelmed with love, and forced to walk towards their soulmate for $d. \n\nIf they reach them, they become $@spellname1292383.",dur=-1,n="Primal Attraction",rng={0,40},school=1}
+t[1292376]={ad="Drawn towards Darlissa.",cast=0,d="$@1292375",dur=-1,n="Primal Attraction",rng={0,200},school=1}
+t[1292377]={ad="Drawn to your soulmate.",cast=0,d="$@<1292375>",dur=5000,n="Primal Attraction",rng={0,200},school=1}
+t[1292381]={ad="Drawn to your soulmate.",cast=0,d="$@<1292375>",dur=1000,n="Primal Attraction",rng={0,200},school=1}
+t[1292383]={cast=0,dur=-1,n="Love Crazed",rng={0,30},school=1}
+t[1292387]={ad="35.2 Shadow damage inflicted every $t2 sec.\nMovement speed reduced by 25%.\nArmor reduced by 95%.",cast=500,d="Hurls a shadow-infused dagger which inflicts 55 Shadow damage and then inflicts 35.2 Shadow damage every $t2 sec. Reduces the target's movement speed by 25% and Armor by 95%.",dur=14000,n="Shadow Strike",rng={0,100},school=32}
+t[1292395]={cast=1000,d="The Warden periodically flings a flurry of knives at all enemies around her over 4 sec, dealing 85 Physical damage and dealing 45.5 Physical damage every $1292396t2 sec.",dur=4000,n="Fan of Knives",rng={0,0},school=1}
+t[1292396]={ad="45.5 Physical damage inflicted every $t2 sec.",cast=500,d="The Warden flings a flurry of knives at all enemies around her over 15 sec, inflicting 85 Physical damage and inflicting 45.5 Physical damage every $t2 sec.",dur=15000,n="Fan of Knives",rng={0,0},school=1}
+t[1292397]={ad="Detonates after $t1 sec, leaving a damaging pool.",cast=0,d="$@spelldesc1292406",dur=6000,n="Out With a Bang",rng={0,40},school=1}
 t[1292399]={ad="Falling speed will be slowed temporarily. Combat will remove the blessing.",base=12,cast=0,d="Slows falling speed for 1 min.",dur=60000,gcd=1500,lvl=12,n="Aviana's Blessing of the Feather",rng={0,0},school=64}
+t[1292406]={cast=0,d="Deals 90 Shadow damage to all players within $r1 yards, creating a pool of shadow magic that deals 25 Shadow damage every $1292412t1 sec.",dur=-1,n="Out With a Bang",rng={0,15},school=32}
+t[1292407]={ad="Detonates after $t1 sec, leaving a damaging pool.",cast=0,d="$@spelldesc1292406\n",dur=6000,n="Out With a Bang",rng={0,40},school=1}
+t[1292412]={ad="Inflicting 25 Shadow damage every $t1 sec.",cast=0,d="A shifting and shuddering pool of Shadow magic inflicts 25 Shadow damage every $1292412t1 sec.",dur=-1,n="Wicked Discharge",rng={0,15},school=32}
 t[1292419]={cast=0,n="Shapeshift",rng={0,0},school=1}
+t[1292465]={cast=2000,d="Inflicts 310 Physical damage to the current target.",n="Ravish",rng={0,15},school=1}
+t[1292467]={cast=0,d="Teleports the caster to an enemy target.",gcd=1500,n="Blink",rng={0,0},school=8}
+t[1292474]={ad="Blinking...",cast=0,gcd=1500,n="Blink",rng={0,50000},school=8}
 t[1292497]={ad="Vision granted.",cast=2000,d="Release an enchanted sky sentinel to surveil the area.",focus=2295,n="Summit Sentry",rng={0,60},school=1}
 t[1292532]={ad="Vision granted.",cast=3000,d="Burn the crushed herbs, creating a cleansing smoke to ward against terror and haunting memories.",focus=2293,n="Ancestry Warding",rng={0,60},school=1}
+t[1292541]={cast=0,dur=-1,n="(DNT) Heart Firework Cosmetic",rng={0,50000},school=1}
 t[1292546]={cast=0,d="Reduces the duration of all movement impairing effects on you by 10%.",n="Reduce Mechanic Duration - Snare/Root 10",rng={0,0},school=1}
 t[1292556]={cast=0,d="+24 Attack Power against Undead.",n="Undead Slayer 24",rng={0,0},school=1}
 t[1292560]={cast=5000,d="Dig up a grave. Usable at Raven Hill Cemetery and Scarlet Monastery Graveyard.",n="Dig",rng={0,0},school=1}
@@ -867,9 +1090,12 @@ t[1292573]={cast=0,d="Wounds the target for 70 Physical damage.",lvl=50,n="Wound
 t[1292574]={cast=0,d="Reduces the hit chance of Fear effects against you by 4%.",n="Resist Fear 04",rng={0,0},school=1}
 t[1292575]={ad="In Duskwood, movement speed increased by 2%.",cast=0,d="Increases movement speed by 2% in Duskwood.",dur=-1,n="Nightskulker",rng={0,0},school=1}
 t[1292581]={cast=0,d="Lockpicking +4.",lvl=1,n="Lockpicking 04",rng={0,0},school=1}
+t[1292587]={cast=0,d="Frequently summons a Spirit of Vengeance. They are invulnerable creatures that attack enemies at random.",dur=-1,n="Spirits of Vengeance",rng={0,0},school=1}
 t[1292594]={cast=0,d="Grants 6 health and 2 mana every 5 sec for 15 sec when one of your spells is resisted.",lvl=1,n="Debt Collection",rng={0,0},school=1}
+t[1292596]={cast=0,d="$@spelldesc1292587",dur=-1,n="Spirits of Vengeance",rng={0,100},school=1}
 t[1292598]={ad="Regenerate 6 health and 2 mana every 5 sec.",cast=0,d="Grants 6 health and 2 mana every 5 sec for 15 sec when one of your spells is resisted.",dur=15000,lvl=1,n="Debt Collection",rng={0,0},school=1}
 t[1292602]={ad="Attack speed and casting speed reduced by 20%.\nImmune to Poisons and Bleed effects.",cast=0,ccd=2000,d="Anvilmar causes the target's skin to become like stone, reducing attack speed and casting speed by 20% but also making them immune to Poison and Bleed effects for 10 min.",dur=600000,n="Anvilmar's Curse",rng={0,40},school=32}
+t[1292604]={cast=0,d="Sends a shadowy bolt at the closest enemy, inflicting 24 Shadow damage.",n="Shadow Sphere",rng={0,100},school=32}
 t[1292621]={cast=0,n="Teleport Self",rng={0,50000},school=1}
 t[1292647]={cast=0,d="Wounds the target for 42 damage. Naga are Stunned for 2 sec.",n="Pierce Heart",rng={0,100},school=1}
 t[1292648]={ad="Stunned.",cast=0,d="Wounds the target for 0 damage. Naga are Stunned for 0 sec.",dur=2000,n="Pierce Heart",rng={0,100},school=1}
@@ -891,14 +1117,20 @@ t[1292738]={ad="Blasts a target for 42 Fire damage.",cast=0,n="Hydra Strike",rng
 t[1292739]={ad="Movement slowed by 50%.",cast=0,dur=5000,n="Hydra Strike",rng={0,100},school=16}
 t[1292746]={cast=0,d="Dying inflicts 420 Holy damage to all enemies within $r1 yds.",lvl=60,n="Martyrdom",rng={0,15},school=2}
 t[1292749]={ad="Dying inflicts 420 Holy damage to all enemies within $1292746r yds.",cast=0,d="Dying inflicts 420 Holy damage to all enemies within $1292746r yds.",dur=-1,n="Martyrdom",rng={0,0},school=2}
+t[1292750]={cast=500,ccd=5000,d="Delivers a roundhouse kick, knocking the victim down.\n",dur=1000,n="Knockdown Kick",rng={0,15},school=1}
+t[1292753]={cast=500,d="Delivers a forceful kick, knocking the victim backwards.\n",n="Forceful Kick",rng={0,30},school=1}
 t[1292765]={ad="When damaged, has a chance to reduce threat level on all enemies by a small amount for 10 sec.",cast=0,d="When damaged, has a chance to reduce threat level on all enemies by a small amount for 10 sec.",lvl=40,n="Fade",rng={0,0},school=1}
 t[1292773]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
 t[1292775]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
 t[1292781]={cast=0,n="Short Out",rng={0,0},school=1}
 t[1292804]={ad="Returning.",cast=0,d="Allow a wisp to rejoin its ancestral roots.",dur=3000,focus=2296,n="Memory of the Mist",rng={0,30},school=1}
+t[1292828]={cast=0,n="Assimilate",rng={0,100},school=32}
+t[1292832]={ad="Stunned. Damage Taken increased by 15%.",cast=0,dur=10000,n="Assimilate",rng={0,0},school=1}
+t[1292836]={ad="Reduces damage taken by 99%.",cast=0,d="Reduces damage by 99%.\n",dur=-1,n="Avatar of Vengeance",rng={0,0},school=1}
 t[1292851]={cast=0,d="Blasts a target for 28 Nature damage. Mechanical targets take 282x damage.",lvl=30,n="Lightning Bolt",rng={0,100},school=8}
 t[1292879]={cast=0,d="Blasts a target for 93 Nature damage.",lvl=30,n="Lightning Bolt",rng={0,100},school=8}
 t[1292880]={cast=0,d="When struck in combat has a $h% chance of inflicting 93 Nature damage to the attacker.",n="Electrostatic Charge",rng={0,0},school=8}
+t[1292902]={cast=0,dur=-1,n="(DNT) Aura Area Trigger",rng={0,200},school=1}
 t[1292920]={cast=3000,focus=2264,n="Grovekeeper Trousers",reag={[14341]=8,[15407]=4,[248825]=24,[274030]=5},rng={0,0},school=1}
 t[1292921]={cast=3000,focus=2264,n="Grovekeeper Grips",reag={[14341]=8,[15407]=2,[248825]=18,[274030]=3},rng={0,0},school=1}
 t[1292923]={cast=3000,focus=2264,n="Grovekeeper Shoulderpads",reag={[14341]=8,[15407]=2,[248825]=18,[274030]=3},rng={0,0},school=1}
@@ -967,18 +1199,32 @@ t[1292985]={cast=3000,focus=2261,n="Legguards of Glory",reag={[12360]=4,[18567]=
 t[1292986]={cast=3000,focus=2261,n="Handguards of Glory",reag={[12360]=2,[18567]=1,[251291]=12,[274030]=3},rng={0,0},school=1}
 t[1292987]={cast=3000,focus=2261,n="Pauldrons of Glory",reag={[12360]=2,[18567]=1,[251291]=12,[274030]=3},rng={0,0},school=1}
 t[1292988]={cast=3000,focus=2261,n="Sabatons of Glory",reag={[12360]=2,[18567]=1,[251291]=12,[274030]=3},rng={0,0},school=1}
+t[1292989]={cast=3000,d="The Warden envelops herself and all enemies in shadow, cloaking her movements. Affected targets take 9.1 Shadow damage every $1293002t2s. The Warden frequently ambushes a target throwing a barrage of knives toward their location.\n",dur=3000,n="Enveloping Shadows",rng={0,0},school=32}
 t[1292997]={ad="Increase experience gained from slaying Undead by $w1%.",cast=2000,cd=21600000,d="Increase experience gained from slaying Undead by 10% for 5 min.",dur=300000,lvl=40,n="Archmagister's Wisdom",rng={0,0},school=64}
+t[1293002]={ad="Cloaked in shadow. 9.1 Shadow damage inflicted every $t2 sec.",cast=0,d="$@spelldesc1292989",dur=22000,n="Deepening Shadows",rng={0,0},school=32}
 t[1293003]={ad="Increases Fire damage taken by 10%.",cast=0,d="Fire damage taken increased by 10%.",dur=-1,n="Petrolspill",rng={0,100},school=1}
 t[1293005]={ad="Armor decreased by 100.",cast=0,d="Punctures target's armor, lowering it by 100.",dur=30000,lvl=45,n="Puncture Armor",rng={0,100},school=1}
 t[1293020]={base=60,cast=0,ccd=6000,cost=250,d="Fires an instant Shot that divides multiple times to strike up to $x1 targets. Your initial target takes weapon damage plus 260 and each subsequent target takes 35% less damage. Hydra Shot shares its cooldown with Arcane Shot.",gcd=1500,lvl=60,n="Hydra Shot",r="Rank 4",rng={8,35},school=1}
+t[1293030]={ad="When Ravus has 7 subjects, he enrages.",cast=0,d="Ravus is empowered by the number of his reverers. When he reaches 7 subjects, he enrages.",dur=-1,n="Subjects",rng={0,200},school=1}
+t[1293031]={ad="When Darlissa has 7 subjects, she enrages.",cast=0,d="Darlissa is empowered by the number of her devotees. When she reaches 7 subjects, she enrages.",dur=-1,n="Subjects",rng={0,200},school=1}
 t[1293068]={cast=0,d="Increases your effective stealth level by ${5/5}.",lvl=1,n="Stealth 05",rng={0,0},school=1}
 t[1293069]={cast=0,d="Increases your effective stealth level by ${10/5}.",lvl=1,n="Stealth 10",rng={0,0},school=1}
 t[1293070]={cast=0,d="Increases your effective stealth level by ${15/5}.",lvl=1,n="Stealth 15",rng={0,0},school=1}
 t[1293071]={cast=0,d="Increases damage done by Nature spells and effects by up to 14.",n="Increase Nature Dam 14",rng={0,0},school=1}
+t[1293084]={ad="Physical damage increased by 50.\nAttack speed increased by 60%.",cast=0,d="Empowered by love eternal. Increases Physical damage by 50 and attack speed by 60%.",dur=60000,n="Love Overwhelming",rng={0,0},school=1}
 t[1293085]={cast=3000,d="Restore 3 charges to a Manual Crowd Pummeler device in your possession.",n="9-60 Battery Pack",rng={0,0},school=1}
 t[1293088]={base=1,cast=25000,focus=1,lvl=1,n="9-60 Battery Pack",reag={[3575]=1,[249391]=1,[249409]=1},rng={0,0},school=1}
+t[1293092]={cast=0,dur=-1,n="Shadow Sphere",rng={0,0},school=1}
 t[1293107]={d="Increases your Legacy reputation by 1.\n",gcd=1500,n="Legacy Reputation Reward"}
+t[1293128]={cast=0,n="(DNT) Subjects Check",rng={0,0},school=1}
+t[1293130]={cast=1500,n="Shadow Trap",rng={0,100},school=1}
+t[1293140]={cast=0,n="(DNT) Remove Subjects Stack",rng={0,200},school=1}
+t[1293145]={cast=0,n="(DNT) Remove Subjects Stack",rng={0,200},school=1}
+t[1293150]={cast=0,dur=25000,n="Enveloping Shadows",rng={0,100},school=1}
 t[1293168]={cast=0,d="Gain the ability to purchase and craft Class Tier 1 Legging recipes from Aisarra Nightmeadow.",n="Leggings",rng={0,0},school=1}
+t[1293180]={cast=2000,d="Deals 80 Shadow damage to all players within $r yds.",n="Passion Nova",rng={0,30},school=32}
+t[1293181]={cast=0,d="The Warden envelops herself and all enemies in shadow, cloaking her movements. Affected targets take 9.1 Shadow damage every $1293002t2s. The Warden appears next to a player and sends a wave of shadow toward their location, inflicting 75 Shadow damage.",n="Shadowstep",rng={0,100},school=1}
+t[1293182]={cast=0,d="$@spelldesc1293181\n",n="Shadowstep",rng={0,100},school=32}
 t[1293183]={cast=0,d="Hurl spikes at the target, dealing 45 Physical damage and jumping to ${$x1-1} additional nearby enemy. Each jump reduces the damage by ${$f*100}%.",lvl=30,n="Thornspike",rng={0,100},school=1}
 t[1293184]={cast=0,d="Gain the ability to purchase and craft your choice of Class Tier 1 Glove, Shoulder, or Boot recipes from Aisarra Nightmeadow.",n="Gloves, Shoulders, or Boots",rng={0,0},school=1}
 t[1293185]={cast=0,d="Increases damage done by Shadow spells and effects by up to 28.",n="Increase Shadow Dam 28",rng={0,0},school=1}
@@ -989,10 +1235,13 @@ t[1293228]={ad="5 Fire damage inflicted every $t2 sec.",cast=3000,d="Magmatus ig
 t[1293241]={base=25,cast=-1000000,ccd=6000,d="Command a hawk to dive-bomb your targeted enemy, dealing ${24+($rap*(4/100))} Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot.",gcd=1500,lvl=25,n="Summon Hawk",pct=11,r="Rank 1",rng={0,35},school=1}
 t[1293242]={cast=0,d="Smash the target item into scrap to recover a small quantity of usable crafting materials. All camping features share a cooldown of 1 hour.",n="Scrap Item",rng={0,0},school=1}
 t[1293248]={cast=0,d="Summons a hawk.",dur=18000,n="Summon Hawk",rng={0,100},school=1}
+t[1293251]={cast=2000,d="The Warden channels shadow\n",n="Shadow Wave",rng={0,100},school=32}
+t[1293254]={cast=2000,d="$@spelldesc1293181",n="Stalking Shadows",rng={0,100},school=32}
 t[1293306]={ad="Horrified.\nDamage may break this effect.",cast=0,d="Raise the severed head of Roogug, Horrifying and Silencing all Swine within $r yds for 5 sec.",dur=5000,n="Grim Fetish",rng={0,15},school=32}
 t[1293308]={ad="Silenced.",cast=0,dur=5000,n="Grim Fetish",rng={0,15},school=32}
 t[1293327]={ad="Slowed.",cast=0,d="Inflicts Nature damage to nearby enemies, slowing them for up to 8 sec.",dur=8000,lvl=20,n="Plague Nova",rng={0,0},school=8}
 t[1293329]={cast=2000,d="Place on the hills along the north-western ridge of the summit.",dur=120000,focus=2294,lvl=1,n="Ghansurok Bait",rng={0,5},school=1}
+t[1293330]={cast=0,d="Vanished.",dur=2000,n="Stalk",rng={0,0},school=32}
 t[1293331]={cast=0,d="Your melee weapon attacks deal 2 Nature damage to both you and your target.\n",n="Thorncurse - Add Nature Dam - Weap 02",rng={0,0},school=1}
 t[1293333]={cast=0,d="Melee weapon attacks deal 2 Nature damage to both you and your target.",lvl=1,n="Thorncurse",rng={0,30},school=8}
 t[1293342]={ad="When damaged, has a chance to grant you 1080 armor for 12 sec.",cast=0,d="When damaged, has a chance to grant you 1080 armor for 12 sec.",lvl=40,n="Guardian's Durability",rng={0,0},school=1}
@@ -1001,15 +1250,29 @@ t[1293354]={cast=0,d="Tailoring +10.",n="Tailoring Skill +8",rng={0,0},school=1}
 t[1293358]={cast=3000,ccd=60000,gcd=60000,n="Runecloth Soak",reag={[14047]=1},rng={0,0},school=1}
 t[1293359]={cast=0,ccd=60000,d="Dunk the venomous heart in the Well of Eternity. Wait a second...",gcd=60000,n="Cleanse Heart",reag={[274162]=1},rng={0,0},school=1}
 t[1293361]={cast=0,d="Victory!",n="Set Sentinel",rng={0,5},school=1}
+t[1293381]={cast=0,d="Afflicts any nearby player with Power Overwhelming, unless they're afflicted with Fel-Drenched.",n="Power Overwhelming",rng={0,10},school=1}
+t[1293383]={ad="Cannot be affected by Power Overwhelming.",cast=0,d="Drenched in fel energies. Unable to be affected by Power Overwhelming for 30 sec.",dur=30000,n="Fel Drenched",rng={0,0},school=1}
 t[1293393]={cast=0,ccd=2000,n="Specialize in Bracers",rng={0,0},school=1}
 t[1293394]={cast=0,ccd=2000,n="Specialize in Gloves",rng={0,0},school=1}
 t[1293395]={cast=0,ccd=2000,n="Specialize in Belts",rng={0,0},school=1}
 t[1293396]={cast=0,ccd=2000,n="Specialize in Boots",rng={0,0},school=1}
+t[1293400]={cast=0,d="$@spelldesc<1293401>",n="Summon Tears",rng={0,15},school=1}
+t[1293401]={cast=0,d="Summons a Corrupted Tear.",dur=-1,n="Summon Corrupted Tear",rng={0,50000},school=1}
+t[1293402]={cast=0,d="Summons a Corrupted Tear.",dur=-1,n="Summon Corrupted Tear",rng={0,50000},school=1}
+t[1293403]={cast=0,d="$@spelldesc<1293402>",n="Summon Tears",rng={0,15},school=1}
 t[1293407]={cast=0,d="Sends a shadowy bolt at the enemy causing 77 Shadow damage.",lvl=30,n="Shadow Bolt",rng={0,100},school=32}
 t[1293421]={cast=0,d="Sends a shadowy bolt at the enemy causing 93 Shadow damage.",gcd=1500,lvl=30,n="Shadow Bolt",rng={0,100},school=32}
 t[1293424]={cast=0,d="+24 Attack Power against Humanoids.",n="Humanoid Slaying 24",rng={0,0},school=1}
+t[1293425]={cast=0,n="(DNT) Corrupted Tear Cosmetic Spawn Spell",rng={0,0},school=1}
+t[1293426]={cast=0,n="(DNT) Pure Tear Cosmetic Spawn Spell",rng={0,0},school=1}
 t[1293429]={cast=0,d="Deal 1 Fire damage and increase the target's damage taken from this effect by 1. Stacks up to $1293451s2 times.",n="Torture",rng={0,100},school=4}
+t[1293432]={ad="Hostile spells are reflected.",cast=0,d="The Avatar of Vengeance shields itself from magical harm, reflecting harmful spells.",dur=3000,n="Spell Mantle",rng={0,0},school=1}
 t[1293433]={cast=0,d="Melee attacks with this weapon torture the target, dealing 1 Fire damage and increasing your damage dealt to that target with this effect by 1, stacking up to $1293451u times.",n="Torture",rng={0,100},school=4}
+t[1293440]={cast=0,n="Guardian Effigy",rng={0,100},school=32}
+t[1293445]={cast=0,d="$@spelldesc1293440",n="Shadow Trap",rng={0,100},school=32}
+t[1293446]={cast=0,d="$@spelldesc1293440\n",dur=-1,n="Shadow Trap",rng={0,50000},school=32}
+t[1293447]={ad="Rooted. 20 Shadow damage every $t1 sec.",cast=0,d="$@spelldesc1293440",dur=5000,n="Shadow Trap",rng={0,50000},school=32}
+t[1293449]={ad="15 Shadow damage every $t1 sec.",cast=0,dur=-1,n="Shadow Trap",rng={0,0},school=32}
 t[1293451]={ad="Damage taken from Torture increased by 1.",cast=0,dur=10000,n="Tortured",rng={0,100},school=4}
 t[1293455]={cast=0,d="+27 Attack Power against Undead.",n="Undead Slayer 27",rng={0,0},school=1}
 t[1293482]={cast=0,d="Discipline the target, dealing 91 Physical damage. Canines and Hyenas are Stunned and sit for 3 sec.",n="Tough Love",rng={0,100},school=1}
@@ -1020,6 +1283,7 @@ t[1293518]={cast=0,d="Assault the target with a dangerous toxin, dealing 63 Natu
 t[1293525]={base=36,cast=-1000000,ccd=6000,d="Command a hawk to dive-bomb your targeted enemy, dealing ${35+($rap*(4/100))} Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot.",gcd=1500,lvl=36,n="Summon Hawk",pct=11,r="Rank 2",rng={0,35},school=1}
 t[1293526]={base=48,cast=-1000000,ccd=6000,d="Command a hawk to dive-bomb your targeted enemy, dealing ${64+($rap*(4/100))} Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot.",gcd=1500,lvl=48,n="Summon Hawk",pct=11,r="Rank 3",rng={0,35},school=1}
 t[1293527]={base=60,cast=-1000000,ccd=6000,d="Command a hawk to dive-bomb your targeted enemy, dealing ${81+($rap*(4/100))} Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot.",gcd=1500,lvl=60,n="Summon Hawk",pct=11,r="Rank 4",rng={0,35},school=1}
+t[1293537]={ad="Spells and abilities cost zero mana, rage and energy. Haste increased by $S3%. \n\n$S5 Frost damage inflicted to self and all players within $r6 yds, and a new stack is applied every $t1 sec.",cast=0,d="The energies of the moonwell empower you, causing spells and abilities to cost zero mana, rage and energy and increasing haste by $S3%.\n\n$S4 Frost damage inflicted and a new stack is applied every $t1 sec.",dur=-1,n="Power Overwhelming",rng={0,8},school=16}
 t[1293539]={cast=0,cd=5000,d="Deals 14 Holy damage every time you block.",n="Scarlet Retribution",rng={0,0},school=2}
 t[1293540]={cast=0,d="Reduces the cast time of spells and effects that revive targets by 20%.",n="Improved Revival",rng={0,0},school=1}
 t[1293542]={cast=0,d="Gives you a 50% chance to avoid interruption caused by damage while casting Flash Heal.",n="Flash Heal Cast Pushback Reduction",rng={0,0},school=1}
@@ -1029,11 +1293,14 @@ t[1293560]={cast=3000,focus=663,n="Flask of Natural Aggression",reag={[13465]=6,
 t[1293561]={cast=3000,focus=663,n="Flask of Natural Precision",reag={[13463]=9,[18256]=1,[248822]=1,[248823]=12},rng={0,0},school=1}
 t[1293562]={cast=3000,focus=663,n="Flask of Natural Swiftness",reag={[13467]=6,[18256]=1,[248822]=1,[248823]=18},rng={0,0},school=1}
 t[1293568]={cast=0,d="Assault the target with a dangerous toxin, dealing 126 Nature damage. Deals 3 times as much damage to Plants.",lvl=58,n="Grass Killer",rng={0,30},school=8}
+t[1293569]={cast=2000,d="Deals 50 Frost damage to all players within $r yds. ",n="Merciless Flood",rng={0,200},school=16}
 t[1293571]={n="Flag Tracking Quest"}
 t[1293576]={n="Flag Tracking Quest"}
 t[1293577]={n="Flag Tracking Quest"}
 t[1293578]={n="Flag Tracking Quest"}
 t[1293586]={cast=0,dur=-1,n="Hunter Guardian Hawk Pet Scaling 01",rng={0,0},school=1}
+t[1293599]={cast=0,d="Deals 90 Frost damage to the current target.",n="Hydraulic Press",rng={0,15},school=16}
+t[1293604]={cast=0,d="Inflicts 30 Frost damage to all enemies.",n="Violent Swell",rng={0,50000},school=16}
 t[1293630]={cast=0,dur=-1,n="Improved Redemption",rng={0,0},school=1}
 t[1293631]={cast=0,dur=-1,n="Improved Resurrection",rng={0,0},school=1}
 t[1293635]={cast=0,dur=-1,n="Improved Ancestral Spirit",rng={0,0},school=1}
@@ -1124,9 +1391,9 @@ t[1293980]={cast=0,d="Chance on harmful spell cast to blast a target for 77 Fire
 t[1293986]={cast=1300,d="Use the crystal to temporarily stun the Master of Vessels.",dur=2000,n="Consuming Fel Energies",rng={0,25},school=1}
 t[1293987]={cast=0,dur=-1,n="Eternal Night",rng={0,0},school=1}
 t[1293988]={cast=0,dur=40000,n="Timer",rng={0,0},school=1}
-t[1293989]={cast=2000,d="Anara Chillwind hails the umbral night creating a singularity at her location that pulls in nearby enemies for 15 sec. The intense gravity well inflicts 5 Shadow damage and any targets that fall into the singularity are instantly killed.",dur=15000,n="Singularity",rng={0,100},school=32}
+t[1293989]={cast=2000,d="Anara Chillwind hails the umbral night creating a singularity at her location that pulls in nearby enemies for 15 sec. The intense gravity well inflicts 7.1 Shadow damage and any targets that fall into the singularity are instantly killed.",dur=15000,n="Singularity",rng={0,100},school=32}
 t[1293990]={n="Black Hole"}
-t[1293991]={ad="5 Shadow damage every $t1 sec. The intense gravity well is pulling you toward its center.",cast=0,d="$@spelldesc1293989",dur=-1,n="Singularity",rng={0,100},school=32}
+t[1293991]={ad="7.1 Shadow damage every $t1 sec. The intense gravity well is pulling you toward its center.",cast=0,d="$@spelldesc1293989",dur=-1,n="Singularity",rng={0,100},school=32}
 t[1294006]={cast=0,ccd=1000,d="$@spelldesc1131 If you spend at least 10 sec eating, you will become well fed and gain 15% movement speed while in Hyjal for 15 min. $@spelldesc1243969",dur=10000,n="Nutritious Food",rng={0,0},school=1}
 t[1294007]={ad="Your movement speed is increased by $w2% while in Hyjal.",cast=0,d="A nutritious meal has made you Well Fed, increasing your movement speed.",dur=900000,n="Well Fed",rng={0,0},school=1}
 t[1294014]={cast=3000,focus=2257,n="Sweetpaw Jam",reag={[3713]=1,[249796]=3},rng={0,0},school=1}
@@ -1135,6 +1402,7 @@ t[1294025]={cast=0,ccd=60000,d="Restores 320 Mana.",lvl=28,n="Energize",rng={0,0
 t[1294032]={cast=0,d="Mining +4.",lvl=1,n="Mining 04",rng={0,0},school=1}
 t[1294034]={cast=0,d="Mining +3.",lvl=1,n="Mining 03",rng={0,0},school=1}
 t[1294048]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
+t[1294051]={cast=0,dur=-1,n="Chaotic Attack",rng={0,200},school=127}
 t[1294053]={cast=0,n="Lotus Claw",rng={0,0},school=1}
 t[1294054]={cast=5000,d="Permanently enchant a pair of gloves to give a small chance to acquire Death Lotus when gathering any herb in Hyjal.",n="Enchant Gloves - Lotus Claw",reag={[14343]=2,[16202]=4,[16204]=12,[248822]=1},rng={0,0},school=1}
 t[1294055]={cast=0,d="Chance on hit to reduce the mana cost of your next spell cast within 10 sec by 24.",lvl=1,n="White Obsidian",rng={0,0},school=1}
@@ -1162,6 +1430,7 @@ t[1294122]={cast=1500,n="Time-Lost Arrow",rng={0,50},school=1}
 t[1294124]={cast=3000,ccd=6000,d="An aimed shot that increases ranged damage by 1500.",gcd=1500,n="Aimed Shot",rng={0,100},school=1}
 t[1294135]={cast=0,d="Increased Daggers +1.",n="Increased Dagger 01",rng={0,0},school=1}
 t[1294136]={cast=0,d="Increased Daggers +2.",n="Increased Dagger 02",rng={0,0},school=1}
+t[1294140]={ad="Time-lost soldiers, unaware the war is long over.",cast=0,dur=-1,n="Time-Lost",rng={0,0},school=1}
 t[1294146]={cast=0,d="Increased Daggers +3.",n="Increased Dagger 03",rng={0,0},school=1}
 t[1294147]={cast=0,d="Increased Daggers +4.",n="Increased Dagger 04",rng={0,0},school=1}
 t[1294148]={cast=0,d="Increased Swords +1.",n="Increased 1H Sword 01",rng={0,0},school=1}
@@ -1169,7 +1438,7 @@ t[1294149]={cast=0,d="Increased Swords +2.",n="Increased 1H Sword 02",rng={0,0},
 t[1294150]={cast=0,d="Increased Swords +3.",n="Increased 1H Sword 03",rng={0,0},school=1}
 t[1294157]={cast=0,d="Increased Swords +4.",n="Increased 1H Sword 04",rng={0,0},school=1}
 t[1294171]={cast=0,d="Throws a weapon at an enemy, inflicting Physical damage.",lvl=20,n="Throw Rock",rng={0,100},school=1}
-t[1294189]={cast=2000,d="Tosses a spear of flame, inflicting 2000 Fire damage to an enemy, as well as scorching any other enemies in the vicinity of the target.",lvl=62,n="Poison Spear",rng={0,45},school=8}
+t[1294189]={cast=2000,d="Tosses a poisoned spear, inflicting 30 Nature damage to an enemy, as well as other enemies in the vicinity of the target.\n\nApplies a slowing poison to all affected targets. ",lvl=62,n="Poison Spear",rng={0,45},school=8}
 t[1294194]={cast=0,n="Trigger",rng={0,60},school=1}
 t[1294199]={ad="Your next shapeshift into a bear has no cost and, upon shifting, you gain 80 rage.",cast=0,dur=30000,n="Dire Bear Mastery",rng={0,0},school=1}
 t[1294200]={cast=0,n="[DNT] Set Data",rng={0,0},school=1}
@@ -1191,10 +1460,10 @@ t[1294255]={cast=0,d="Chance on harmful spell cast to summon a Zombie Troll of Z
 t[1294256]={cast=0,dur=20000,n="Ward of Zum'rah",rng={0,0},school=32}
 t[1294258]={cast=0,dur=20000,max=60,n="Ward of Zum'rah",rng={0,0},school=32}
 t[1294260]={cast=2000,d="Inflicts 10 Fire damage to all enemies in a selected area.",lvl=20,n="Throw Dynamite",rng={0,30},school=4}
-t[1294269]={ad="15.2 Fire damage inflicted every $t1 sec. Upon expiration players within $1294482A1 yds are wreathed in fire, inflicting 750.2 Fire damage and clearing Biting Cold.",cast=0,d="Inflicts Fire damage to an enemy every $t1 sec for 10 sec.",dur=10000,n="Burning Blade",rng={0,20},school=4}
-t[1294270]={ad="Attacks have a chance to apply $@spellname1294269 inflicting 15.2 Fire damage every $1294269t1 sec.",cast=0,d="Imbues your weapon with Fire granting a chance to inflict Fire damage on attacks, dealing 15.2 Fire damage every $1294269t2 sec.",dur=-1,n="Fiery Armaments",rng={0,0},school=4}
-t[1294273]={ad="3.2 Frost damage inflicted every $t1 sec.\nMovement speed reduced by 5%.",cast=0,d="Inflicts Frost damage to an enemy dealing 3.2 Frost damage every $t2 sec and slowing movement speed.",dur=6000,n="Chilling Blade",rng={0,20},school=16}
-t[1294274]={ad="Attacks have a chance to apply $@spellname1294273 inflicting 3.2 Frost damage every $1294273t1 sec and slowing movement speed by 5%.",cast=0,d="Imbues your weapon with Frost granting a chance to inflict Frost damage on attacks, slowing the enemy's movement speed and dealing Frost damage every $1294273t2 sec.",dur=-1,n="Frosted Armaments",rng={0,0},school=16}
+t[1294269]={cast=0,d="Inflicts 105.2 Fire damage to the enemy.",n="Burning Blade",rng={0,20},school=4}
+t[1294270]={ad="Attacks have a chance to inflict 105.2 Fire damage.",cast=0,d="Imbues your weapon with Fire granting a chance to inflict 105.2 Fire damage on attacks.",dur=-1,n="Fiery Armaments",rng={0,0},school=4}
+t[1294273]={ad="12.2 Frost damage inflicted every $t1 sec.\nMovement speed reduced by 5%.",cast=0,d="Inflicts Frost damage to an enemy dealing 12.2 Frost damage every $t2 sec and slowing movement speed.",dur=15000,n="Chilling Blade",rng={0,20},school=16}
+t[1294274]={ad="Attacks have a chance to apply $@spellname1294273 inflicting 12.2 Frost damage every $1294273t1 sec and slowing movement speed by 5%.",cast=0,d="Imbues your weapon with Frost granting a chance to inflict Frost damage on attacks, slowing the enemy's movement speed and dealing Frost damage every $1294273t2 sec.",dur=-1,n="Frosted Armaments",rng={0,0},school=16}
 t[1294277]={cast=0,n="Flag Tracking Quest",rng={0,100},school=1}
 t[1294281]={cast=0,n="Resurrection",rng={0,0},school=64}
 t[1294289]={cast=60000,n="Centaur Hoofwarmers",reag={[4304]=12,[8343]=2},rng={0,0},school=1}
@@ -1225,6 +1494,7 @@ t[1294530]={cast=0,d="Chance on hit to light the target ablaze, dealing 12 Fire 
 t[1294531]={cast=0,n="[DNT] Set Data",rng={0,0},school=1}
 t[1294533]={cast=0,n="[DNT] Set Data",rng={0,0},school=1}
 t[1294537]={ad="Deals Fire damage every $t1 sec.",cast=0,dur=3000,lvl=45,n="Incinerator",rng={0,100},school=4}
+t[1294592]={cast=0,d="Vaelorian unleashes a barrage of chaotic missiles at random enemies, inflicting 45 Chaos damage in a $a1 radius.",dur=5000,n="Chaotic Attack",rng={0,50000},school=124}
 t[1294601]={cast=2000,d="Deals $S1 Nature damage to all enemies within $r1 yds of the target.",n="Corrosive Breath",rng={0,30},school=8}
 t[1294613]={cast=0,dur=-1,n="Spotter",rng={0,0},school=1}
 t[1294617]={ad="Movement slowed by 45%.",cast=0,d="Transform all enemies within $r yds into scarabs, slowing movement speed by 45% for 10 sec. Qiraji and Silithid targets are stunned for 5 sec.",dur=10000,n="Theka's Last Breath",rng={0,10},school=32}
@@ -1250,6 +1520,7 @@ t[1294777]={cast=0,d="Reduces the duration of all poison effects applied to you 
 t[1294786]={cast=0,d="Reduces the hit chance of Charm effects against you by 5%.",n="Resist Charm 05",rng={0,0},school=1}
 t[1294788]={cast=0,d="Increases your chance to hit with spells by 17%.\nIncreases your chance to hit with attacks and abilities by 8%.\nReduces the chance for your attacks to be dodged by 6.5%.\nReduces the chance for your attacks to be parried by 14%.",n="QA Tabard of Weighted Dice",rng={0,0},school=1}
 t[1294794]={cast=0,d="Chance on hit to restore 32 mana. Restores 3 times as much if attacking an Earth Elemental, Golem, or Titan-forged enemy.\n",lvl=53,n="Fist of Stone",rng={0,5},school=1}
+t[1294803]={cast=0,n="Avalanche Wave",rng={0,0},school=1}
 t[1294848]={cast=0,d="$@spelldesc1288388",n="Lunar Cascade",rng={0,100},school=64}
 t[1294874]={cast=0,d="$@spelldesc1271351",dur=60000,n="Umbral Mark",rng={0,50000},school=32}
 t[1294877]={cast=0,d="Increases your level to 23 and grants you gear and supplies appropriate to that level for your class and tradeskills.",lvl=1,n="Boosted",rng={0,0},school=1}
@@ -1262,14 +1533,24 @@ t[1294914]={ad="Movement speed reduced by 15%.\n15 Arcane damage inflicted every
 t[1294915]={cast=0,dur=-1,n="Umbral Collapse",rng={0,50000},school=32}
 t[1294928]={cast=0,d="The singularity inflicts 105 Shadow damage.",n="Gravity Well",rng={0,50000},school=32}
 t[1294929]={ad="Movement speed reduced by 0%.\n$s2 Shadow damage inflicted every $t2 sec.",cast=0,d="$@spelldesc1271351",dur=1000,n="Umbral Collapse",rng={0,50000},school=32}
+t[1294938]={cast=0,d="Deals Arcane damage to all allies.",n="Phasic Rend",rng={0,50000},school=64}
 t[1294939]={cast=0,d="Adds 1 Frost damage to your melee attacks.",n="Dreadfrost Saber",rng={0,0},school=1}
 t[1294940]={ad="Deals 1 Frost Damage.",cast=0,d="Deals 1 Frost Damage.",n="Dreadfrost Saber",rng={0,15},school=16}
+t[1294942]={cast=0,dur=-1,n="Prismatic Aegis",rng={0,50000},school=127}
+t[1294943]={ad="Cannot attack or cast spells.",cast=0,d="Transforms an enemy into a sheep.",dur=20000,n="Polymorph",rng={0,50000},school=1}
+t[1294944]={cast=0,dur=-1,n="Summon Troops",rng={0,0},school=1}
+t[1294945]={cast=0,n="Summon Troops",rng={0,0},school=1}
 t[1294946]={ad="It's too hot... AND it's too cold.",cast=3000,d="Makes the air around the target uncomfortable, regardless of ambient temperature or weather.",lvl=8,n="Critter-A-Way",rng={0,20},school=1}
+t[1294969]={cast=0,dur=20000,n="Summon Troops",rng={0,0},school=1}
 t[1295039]={ad="$w2 Fire damage every $t2 sec.",cast=1500,d="Inflict 100 Fire damage to your current target and an additional $o2 damage over 10 sec. Inflicts 2 times as much damage to Beast and Serpentine targets.",dur=10000,n="Serpentbane",rng={0,30},school=4}
 t[1295064]={cast=0,d="When struck in melee combat, has a $h% chance of stealing 40 life from the target enemy.",n="Maw of Min'loth",rng={0,0},school=1}
 t[1295065]={cast=0,d="Steals 40 life from the target enemy.",n="Fatal Bite",rng={0,15},school=1}
+t[1295195]={cast=0,dur=500,n="Shadow Wave",rng={0,0},school=32}
 t[1295197]={base=52,cast=3000,d="Coats a weapon with poison that lasts for 30 min.\nEach strike has a $h% chance of poisoning the enemy, increasing their casting time by 60% for 14 sec. 100 charges.",lvl=52,n="Tyler Test Imbue",r="Rank 3",rng={0,0},school=1}
+t[1295200]={cast=0,n="Shadow Wave",rng={0,0},school=32}
+t[1295227]={ad="Stealthed.",cast=0,d="Slips into the shadows, reducing the chance for enemies to detect your presence.",dur=2500,n="Shadowmeld",rng={0,0},school=1}
 t[1295233]={ad="Spell Power increased by up to $w1.",cast=0,ccd=30000,cd=360000,d="Increases damage and healing done by magical spells and effects by up to 19 for 30 sec.",dur=30000,n="Heart of the Primeval",rng={0,0},school=1}
+t[1295260]={cast=0,n="Traps of Night",rng={0,0},school=32}
 t[1295267]={cast=0,dur=-1,n="Soggy Boots",rng={0,0},school=1}
 t[1295270]={cast=0,d="Deal 607 Physical damage split between up to 4 nearby enemies. Deals 2 times as much damage to Plants.",n="Prototype Pathcarver",rng={0,8},school=1}
 t[1295271]={ad="Marked for delivery.",cast=0,d="Marks a target for delivery. After landing 6 to 8 spells or attacks, deal 467 Fire damage. Number of spells or attacks is halved in Snowy areas.",dur=20000,n="Everlook Delivery Bot",rng={0,30},school=1}
@@ -1277,63 +1558,124 @@ t[1295272]={cast=0,d="Page Everlook Emergency Services for a Parachute-Priest th
 t[1295279]={ad="Attack speed increased by 50%.",cast=0,d="Increases attack speed by 50%.",dur=-1,lvl=1,n="Feathered Fury",rng={0,0},school=1}
 t[1295286]={n="Test Spell"}
 t[1295298]={cast=0,d="Hold the scabbard and beckon the Veteran of the Third War to your side at a place from his memory.",focus=2298,n="Battle Memories",rng={0,0},school=1}
+t[1295304]={cast=0,dur=-1,n="Explosion",rng={0,0},school=1}
+t[1295305]={cast=0,n="Explosion",rng={0,0},school=8}
+t[1295307]={cast=0,dur=-1,n="(DNT) Bounce",rng={0,0},school=1}
 t[1295308]={cast=0,dur=8000,n="Summon Feast",rng={0,20},school=1}
 t[1295313]={cast=3000,cd=600000,d="Take steady aim and fire a round to knock your target away.",gcd=1500,n="Booty Bay Bruiser Buckshot",rng={10,40},school=1}
 t[1295318]={cast=0,n="Reset Check",rng={0,0},school=1}
+t[1295322]={cast=0,dur=-1,n="(DNT) Bounce",rng={0,0},school=1}
+t[1295324]={cast=0,dur=-1,n="(DNT) Bounce",rng={0,0},school=1}
+t[1295327]={cast=0,dur=1000,n="(DNT) Bounce",rng={0,0},school=1}
+t[1295366]={ad="Restorative spores heal nearby fungal creatures.",cast=0,d="$@spelldesc1295371",dur=-1,n="Curative Spores",rng={0,0},school=1}
+t[1295371]={ad="Healed for $S1% of maximum health every $t1 sec.",cast=0,d="Curative spores flood the air, healing creatures native to the area by $S1% of their maximum health every $t1 sec.",dur=-1,n="Curative Spores",rng={0,0},school=1}
 t[1295387]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable skeletal warhorse. This is a very fast mount.",dur=-1,lvl=1,n="Ochre Skeletal Warhorse",rng={0,0},school=1}
 t[1295392]={cast=0,n="Trigger",rng={0,40},school=1}
+t[1295482]={cast=0,n="Traps of Night",rng={0,100},school=32}
+t[1295483]={cast=0,dur=25000,n="Shadow Trap",rng={0,100},school=32}
+t[1295487]={ad="Reduces the healing of nearby enemies by 100%.",cast=0,d="$@spelldesc1295490",dur=-1,n="Putrescent Aura",rng={0,0},school=1}
+t[1295490]={ad="Healing received reduced by $S1%.",cast=0,d="A putrescent aura permeates the air, reducing all healing received by $S1%.",dur=-1,n="Putrescent Aura",rng={0,0},school=1}
+t[1295529]={cast=0,dur=30000,n="Poison Trap",rng={0,100},school=8}
+t[1295530]={cast=0,n="Safe",rng={0,100},school=32}
 t[1295543]={cast=0,dur=-1,n="Find Players",rng={0,0},school=1}
+t[1295565]={cast=0,dur=-1,n="Avatar of Vengeance",rng={0,100},school=1}
+t[1295569]={ad="Rooted in place for 3 sec.",cast=0,d="Inflicts 45 Shadow damage to all enemies within $a1 yds.",dur=3000,n="Shadow Trap",rng={0,100},school=32}
 t[1295570]={cast=0,n="Learn All Taxi Nodes",rng={0,0},school=1}
 t[1295571]={cast=0,n="Learn All Taxi Nodes",rng={0,0},school=1}
 t[1295572]={cast=0,n="Learn Taxi Nodes",rng={0,0},school=1}
+t[1295576]={cast=0,dur=-1,n="Poison Trap",rng={0,100},school=8}
 t[1295577]={cast=0,n="Learn Taxi Nodes",rng={0,0},school=1}
 t[1295579]={ad="15 Nature damage every $t1 sec.",cast=0,dur=-1,n="Poison Trap",rng={0,100},school=8}
 t[1295580]={cast=0,n="Learn Taxi Nodes",rng={0,0},school=1}
 t[1295581]={cast=0,n="Learn Taxi Nodes",rng={0,0},school=1}
+t[1295588]={ad="Seduced by a powerful demon.",cast=0,d="Seduced by a powerful demon.\n",dur=-1,n="Seduced",rng={0,0},school=1}
+t[1295595]={cast=0,gcd=5000,n="Translocate",rng={0,0},school=64}
+t[1295598]={cast=0,n="Translocate",rng={0,100},school=64}
 t[1295608]={cast=0,d="Attempts to remove 1 Curse or Bane, and 1 Disease from the igniter.",max=47,n="Warding Candle",rng={0,0},school=1}
 t[1295609]={cast=0,n="Learn Taxi Nodes",rng={0,0},school=1}
 t[1295611]={cast=0,n="Learn Taxi Nodes",rng={0,0},school=1}
 t[1295612]={cast=0,n="Learn Taxi Nodes",rng={0,0},school=1}
 t[1295613]={cast=0,n="Learn Taxi Nodes",rng={0,0},school=1}
+t[1295621]={cast=0,n="Translocate",rng={0,0},school=1}
 t[1295622]={ad="|cFF00AA99Bonus Event: Honor|r\n\nHonor gains increased by 0%.",cast=0,d="Honor gains increased by 0%.\n",dur=-1,n="BG Honor Gain Increase",rng={0,0},school=1}
 t[1295626]={cast=0,n="Anchor Here",rng={0,0},school=1}
 t[1295629]={cast=0,n="Darkspear Islands Reputation - Darkspear Raiders",rng={0,50000},school=1}
 t[1295630]={cast=0,n="Darkspear Islands Reputation - Theramore Expeditionary Force",rng={0,50000},school=1}
 t[1295633]={cast=0,d="$@spelldesc1295271",n="Everlook Delivery Bot",rng={0,100},school=4}
+t[1295636]={cast=0,d="$@spelldesc1295641",dur=24000,n="Arcane Cascade",rng={0,0},school=1}
 t[1295639]={ad="Movement slowed by 50%.\nFire damage taken is increased by 15.",cast=0,cd=15000,d="Reduces movement speed by 50% and increases Fire damage taken by all targets in a $a1 yard radius by 15 for 15 sec.",dur=15000,lvl=20,n="Riverglades Marsh Gas",rng={0,30},school=4}
+t[1295641]={cast=0,d="The Arcane Image releases a blast of magical energy every $1295636t1 sec for 24 sec that inflicts 40 Arcane damage to all players within $A1 yds of the Image.",n="Arcane Cascade",rng={0,0},school=64}
+t[1295651]={ad="20 Arcane damage inflicted to all players within $1295659A1 yds",cast=0,d="Del'lynar inscribes an arcane rune upon the target, causing them to thrum with arcane power that inflicts 20 Arcane damage to all players within $1295659A1 yds for 12 sec.",dur=12000,n="Runic Tempest",rng={0,100},school=64}
+t[1295656]={cast=0,n="Runic Tempest",rng={0,100},school=1}
+t[1295659]={cast=0,d="$@spelldesc1295651",n="Runic Tempest",rng={0,50000},school=64}
 t[1295661]={ad="You are being assisted by Everlook Emergency Services.",cast=0,d="$@spelldesc1295272",dur=15000,n="Parachute-Priest Pager",rng={0,100},school=1}
 t[1295678]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable galestrider crane.",dur=-1,lvl=1,n="Umber Galestrider",rng={0,0},school=1}
 t[1295682]={cast=0,dur=6000,n="Summon",rng={0,0},school=1}
 t[1295683]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable crane. This is a very fast mount.",dur=-1,lvl=1,n="Swift Umber Galestrider",rng={0,0},school=1}
+t[1295687]={ad="Infernal Slash damage taken increased by 50%.",cast=0,d="Deals 270 Fire damage split between enemy targets within $a2 yds in front of the caster. Increases Infernal Slash damage taken to all targets affected by 50%.\n",dur=20000,gcd=1500,n="Infernal Slash",rng={0,0},school=4}
 t[1295688]={cast=0,ccd=60000,d="Restores 800 mana and health.",lvl=35,n="Tessa's Tonic",rng={0,0},school=1}
+t[1295704]={ad="Marks the target for Doom, slaying them and allies within $1295713a1 yds after 10 sec.  Removing Mark of Doom causes the curse to release its energy inflicting 600 Shadow damage to all players within $1295713A1 yds of the afflicted player.",cast=0,d="Marks the target with Doom. Dispelling Mark of Doom causes it to detonate inflicting 600 Shadow damage to allies within $1295713A1 yds. If not dispelled the target is instantly killed.",dur=10000,n="Mark of Doom",rng={0,100},school=32}
+t[1295713]={cast=0,d="600 Shadow damage inflicted to allies within $a1 yds.",n="Mark of Doom",rng={0,100},school=32}
+t[1295719]={ad="13.5 Fire damage every $1295722t1 sec.",cast=500,d="Calls down a rain of hellfire for $D, dealing 13.5 Fire damage every $1295722t1 sec to enemies in the area.\n",dur=6000,n="Rain of Chaos",rng={0,100},school=4}
 t[1295720]={cast=3000,d="Imbue a staff with magic for 1 hour, increasing damage done by Fire spells and effects by up to 4.",lvl=1,n="Imbue Lesser Flame",rng={0,0},school=64}
+t[1295722]={ad="$@spellaura1295719",cast=0,d="$@spelldesc1295719",dur=-1,n="Rain of Chaos",rng={0,100},school=4}
 t[1295736]={cast=0,d="Launch a boulder, dealing 98 Physical damage.",lvl=43,n="Bolder'ok Boulder",rng={0,100},school=1}
 t[1295738]={cast=0,d="Right Click to summon and dismiss your chicken.",dur=-1,n="Summon Wild Chicken",rng={0,0},school=1}
 t[1295739]={cast=0,dur=120000,n="Summon Wild Chicken Egg",rng={0,30},school=1}
 t[1295744]={ad="24 Nature damage inflicted every $t1 sec.",cast=0,d="Diseases target for 24 Nature damage every $t1 sec for 7 sec. Deals 2 times as much damage to Aquatic enemies.",dur=7000,lvl=50,n="Rot",rng={0,100},school=8}
+t[1295752]={cast=3500,d="$@spelldesc1295764",dur=30000,n="Arcane Orb",rng={0,100},school=64}
+t[1295760]={cast=0,ccd=5000,dur=35000,n="Arcane Orb",rng={0,100},school=64}
+t[1295764]={cast=0,d="Del'lynar forms an orb of magical energy with 4 charges that travels unerringly towards his current target. Players struck suffer 25 Arcane damage and gain $@spellname1298674 for 30 sec. Each collision reduces the orb's charges, to a minimum of 1.\n\nThe orb erupts upon reaching its initial target, inflicting 25 Arcane damage to all players for each remaining charge and applying $@spellname1298674 for 30 sec to the initial target.",n="Arcane Orb",rng={0,50000},school=64}
+t[1295767]={ad="Flame begins to spread from your body, inflicting 0 Fire damage every $1295767t2 sec. You create Legion Flames every $t2 sec that last 10 sec. Upon expiry an Infernal is summoned at your location.",cast=0,d="Burns the target, causing a Legion Flame to appear at the target's location every $66199t1 sec for $66199d. Upon expiry an infernal is summoned at the location.",dur=10000,n="Mark of Chaos",rng={0,0},school=4}
+t[1295772]={ad="$@spellaura1295719",cast=0,d="$@spelldesc1295719",dur=-1,n="Infernal Fault",rng={0,100},school=4}
 t[1295778]={ad="Healing for $w1 every $t1 sec.",cast=0,d="Consolidate an ally's financial obligations to heal them for 88.1 over 15 sec.",dur=15000,gcd=1500,lvl=20,max=25,n="Refinance",rng={0,40},school=2}
 t[1295779]={cast=1500,d="Maximize an ally's savings, healing them for 534.",gcd=1500,lvl=20,n="Flash Sale",rng={0,40},school=2}
 t[1295780]={ad="Absorbs $w1 damage.",cast=0,d="Strike a bargain with an ally to shield them against 67.5 damage for up to 12 sec.",dur=12000,gcd=1500,lvl=20,n="Power Word: Deal",rng={0,40},school=2}
 t[1295805]={cast=3000,focus=4,n="Briny Seafood Stew",reag={[730]=2,[2692]=1,[12206]=1},rng={0,0},school=1}
+t[1295808]={cast=0,d="$@spelldesc1295767\n",dur=15000,n="Mark of Chaos",rng={0,100},school=4}
+t[1295809]={ad="10 Fire damage inflicted every $t2 sec.",cast=0,d="$@spelldesc1295767",dur=-1,n="Mark of Chaos",rng={0,100},school=4}
+t[1295816]={cast=0,d="$@spelldesc1295767",dur=-1,n="Infernal Call",rng={0,50000},school=4}
 t[1295834]={cast=3000,focus=4,n="Plain Ol' Paletusk",reag={[769]=2,[2678]=1},rng={0,0},school=1}
 t[1295852]={cast=0,n="Trigger",rng={0,40},school=1}
+t[1295856]={cast=0,d="$@spelldesc1295767",n="Infernal Call",rng={0,50000},school=4}
+t[1295873]={cast=0,dur=1000,n="Creation",rng={0,0},school=1}
+t[1295874]={cast=0,d="The Infernal radiates intense hellfire, dealing 55 Fire damage every $t2 sec to enemies within $1295875a1 yds.",dur=-1,n="Hellfire",rng={0,0},school=4}
+t[1295875]={cast=0,d="$@spelldesc1295874",n="Hellfire",rng={0,0},school=4}
 t[1295887]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
 t[1295888]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
+t[1295903]={cast=1500,d="$@spelldesc1295687\n",gcd=1500,n="Infernal Slash",rng={0,100},school=4}
 t[1295904]={d="Equip: Increases attack power by X.",n="[DNT] Test Item Internal Only"}
+t[1295981]={ad="Attack speed increased by $s2%.",cast=0,d="Increases you attack speed by $s2%.",dur=-1,n="Might of the Legion",rng={0,0},school=1}
+t[1295983]={ad="Stunned.",cast=4000,d="Cause a shower of rocks and debris to crash down into the area, stunning enemies for 2 sec.",dur=2000,n="Cave In",rng={0,40},school=1}
+t[1295984]={cast=3000,d="Umbrinoth summons a Nether Portal at a nearby location that periodically summons Fel Imps to assault enemies.",dur=15000,n="Nether Tear",rng={0,100},school=32}
+t[1296016]={cast=0,d="Umbrinoth marks two targets for Doom and Chaos. Affected targets are infused with fel magic for 10 sec or until dispelled. ",n="Marks of the Legion",rng={0,100},school=32}
 t[1296017]={cast=0,d="Decipher an untranslated scroll.",lvl=6,n="Comprehend Scroll",r="Comprehension",rng={0,5},school=1}
+t[1296053]={cast=0,d="65 Shadow damage to enemies within $a1 yds.",n="Mark of Doom",rng={0,100},school=32}
 t[1296059]={ad="Kombobulator is attracting a Kodo.",cast=0,d="The Kodo casts a spell on the Player to give quest credit.",dur=-1,n="Rope",rng={0,30},school=1}
 t[1296072]={ad="The Escaped Sheep is following you.",cast=0,d="The sheep casts a spell on the player to grant quest credit.",dur=60000,lvl=1,n="Caught Sheep",rng={0,100},school=1}
 t[1296076]={cast=0,d="Cast upon interacting with the sheep, this causes the sheep to set off an action trigger to make itself uninteractable.",dur=300000,lvl=1,n="Caught Sheep",rng={0,100},school=1}
+t[1296109]={cast=0,n="Place Vessel",rng={0,0},school=1}
+t[1296115]={cast=0,n="Place Vessel",rng={0,0},school=1}
+t[1296116]={cast=0,n="Place Vessel",rng={0,0},school=1}
+t[1296117]={cast=0,n="Place Vessel",rng={0,0},school=1}
+t[1296118]={cast=0,n="Place Vessel",rng={0,0},school=1}
+t[1296119]={cast=0,n="Place Vessel",rng={0,0},school=1}
 t[1296130]={cast=0,d="$@spelldesc1280011",n="Rending Whirl",rng={0,50},school=1}
 t[1296140]={cast=0,dur=-1,n="Sheep Caught!",rng={0,25},school=1}
 t[1296141]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
+t[1296149]={ad="Awakening the wisps from the ritual vessels.",cast=0,d="Awaken the wisps from the ritual vessels.",dur=20000,n="Awaken the Wisps",rng={0,0},school=1}
 t[1296174]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
 t[1296175]={cast=0,n="Kill Credit (DNT)_Bunny",rng={0,0},school=1}
+t[1296185]={cast=0,dur=300000,n="Awaken Wisp",rng={0,50000},school=1}
+t[1296189]={ad="Giving Elaren a moment to share her thoughts.",cast=0,dur=60000,n="Good Manners",rng={0,0},school=1}
 t[1296202]={ad="Your familiar increases your Intellect by 2.",cast=3000,ccd=1500,d="Summon a faithful rat familiar for 1 hour. Its presence increases your Intellect by 2.",dur=3600000,n="Rat Familiar",rng={0,0},school=1}
 t[1296223]={ad="Movement slowed by 25% and time between attacks increased by 15%.",cast=0,d="Target's movement slowed by 25% and time between attacks increased by 15% for 3 sec.",dur=3000,n="Chilled",rng={0,5},school=16}
 t[1296225]={cast=3000,d="Imbue a dagger with magic for 1 hour, causing it to occasionally chill foes when hit.",lvl=1,n="Imbue Chillknife",rng={0,0},school=64}
+t[1296311]={ad="Nordrassil's Hope is blooming!",cast=0,dur=-1,n="Blooming",rng={0,50000},school=1}
+t[1296312]={cast=0,dur=-1,n="Growing Plant",rng={0,0},school=1}
 t[1296317]={cast=3000,gcd=1500,n="Emboldened Training",rng={0,0},school=1}
 t[1296330]={ad="You are now inside the emerald nightmare",cast=0,dur=13000,lvl=1,n="Transplanar Dislocation",rng={0,0},school=32}
+t[1296337]={cast=0,dur=-1,n="[DNT] Awaken the Wisps TEST",rng={0,0},school=1}
 t[1296339]={cast=0,lvl=1,n="Portal to Valanaar",rng={0,5},school=1}
 t[1296340]={cast=0,lvl=1,n="Test Dissolve Teleport",rng={0,5},school=1}
 t[1296344]={ad="Gathering data...",cast=0,dur=13000,lvl=20,n="Zephras Cosmetic Vortex",rng={0,50000},school=32}
@@ -1344,11 +1686,22 @@ t[1296350]={cast=3000,gcd=1500,n="Emboldened Training",rng={0,0},school=1}
 t[1296351]={cast=3000,gcd=1500,n="Emboldened Training",rng={0,0},school=1}
 t[1296353]={cast=3000,gcd=1500,n="Emboldened Training",rng={0,0},school=1}
 t[1296354]={cast=3000,gcd=1500,n="Emboldened Training",rng={0,0},school=1}
+t[1296356]={cast=0,dur=120000,n="Bloom",rng={0,50000},school=1}
 t[1296416]={cast=2000,ccd=6000,d="Strikes an enemy with a lightning bolt that arcs to another nearby enemy. The spell affects up to $x1 targets, causing Nature damage to each.",gcd=1500,lvl=20,n="Emerald Lightning",rng={0,200},school=8}
+t[1296422]={cast=2000,d="Deals 7.5 Fire damage to the current target.",n="Fel Blast",rng={0,15},school=4}
+t[1296424]={cast=0,dur=3000,n="Phase Out",rng={0,5},school=4}
+t[1296425]={cast=1500,d="The Fel Imp's Phase Blink causes a Phase Explosion, inflicting 85 Fire damage to enemies within $A1 yds.\n",n="Phase Explosion",rng={0,0},school=4}
 t[1296451]={cast=0,dur=-1,n="[DNT] Shen'dorei Windwell",rng={0,0},school=1}
+t[1296468]={cast=3000,d="Umbrinoth summons a Nether Portal at a nearby location that periodically summons Fel Imps to assault enemies.",dur=15000,n="Nether Tear",rng={0,100},school=32}
+t[1296469]={cast=3000,d="Umbrinoth summons a Nether Portal at a nearby location that periodically summons Fel Imps to assault enemies.",dur=15000,n="Nether Tear",rng={0,100},school=32}
 t[1296534]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,cost=150,d="Summons a Forsaken Charger, which serves as a mount.",dur=-1,gcd=1500,lvl=60,n="Summon Forsaken Charger",r="Summon",rng={0,0},school=2}
 t[1296537]={cast=0,n="Summon Forsaken Charger",r="Summon",rng={0,100},school=1}
+t[1296539]={cast=3000,dur=12000,n="Imp Summon",rng={0,0},school=1}
+t[1296553]={cast=0,n="Imp Summon",rng={0,15},school=1}
+t[1296556]={cast=0,dur=1000,n="Imp Summon",rng={0,15},school=1}
+t[1296562]={cast=0,dur=-1,n="Imp Summon",rng={0,50000},school=4}
 t[1296564]={ad="Stunned.",cast=0,d="Stuns target Undead for 6 sec.",dur=6000,n="Lichbane",rng={0,15},school=2}
+t[1296566]={cast=3000,dur=-1,n="Felguard Summon",rng={0,0},school=1}
 t[1296596]={cast=0,d="You have $RA resistance to Arcane, reducing average Arcane damage taken and chance to be hit by Arcane spells by ${$RA*75/($PL*5)}.2%.",n="Arcane Resistance",rng={0,0},school=1}
 t[1296597]={cast=0,d="You have $RF resistance to Fire, reducing average Fire damage taken and chance to be hit by Fire spells by ${$RF*75/($PL*5)}.2%.",n="Fire Resistance",rng={0,0},school=1}
 t[1296598]={cast=0,d="You have $RFR resistance to Frost, reducing average Frost damage taken and chance to be hit by Frost spells by ${$RFR*75/($PL*5)}.2%.",n="Frost Resistance",rng={0,0},school=1}
@@ -1356,7 +1709,16 @@ t[1296599]={cast=0,d="You have $RN resistance to Nature, reducing average Nature
 t[1296601]={cast=0,d="You have $RS resistance to Shadow, reducing average Shadow damage taken and chance to be hit by Shadow spells by ${$RS*75/($PL*5)}.2%.",n="Shadow Resistance",rng={0,0},school=1}
 t[1296663]={cast=0,d="You have $sk43/$<sc> skill in $@spellname1296663.\n\nLevel $PL target:\nHit, Dodge, and Parry: ${$<hdp>}.1%\nCritical Hit: ${$<cr>}.1%\nGlancing Blow Penalty: ${$<gp>}%\nGlancing Blow Chance: ${$<gc>}%\n$@expandkey[\nLevel ${$PL+1} target:\nHit, Dodge, and Parry: ${$<hdp1>}.1%\nCritical Hit: ${$<cr1>}.1%\nGlancing Blow Penalty: ${$<gp1>}%\nGlancing Blow Chance: ${$<gc1>}%\n\nLevel ${$PL+2} target:\nHit, Dodge, and Parry: ${$<hdp2>}.1%\nCritical Hit: ${$<cr2>}.1%\nGlancing Blow Penalty: ${$<gp2>}%\nGlancing Blow Chance: ${$<gc2>}%\n\nLevel ${$PL+3} target:\nHit, Dodge, and Parry: ${$<hdp3>}.1%\nCritical Hit: ${$<cr3>}.1%\nGlancing Blow Penalty: ${$<gp3>}%\nGlancing Blow Chance: ${$<gc3>}%\n\n$@spelldesc1302929\n]",n="One-Handed Swords",rng={0,0},school=1}
 t[1296664]={ad="Charmed.",cast=0,d="Charm target Furbolg for 20 sec. Only works on targets not in combat.",dur=20000,max=62,n="Irresistible Scent",rng={0,30},school=1}
+t[1296665]={cast=0,d="Melee attacks heal the Enraged Felguard for 300.",n="Leeching Strike",rng={0,0},school=1}
+t[1296666]={cast=0,n="Leeching Strike",rng={0,0},school=2}
+t[1296688]={cast=0,dur=-1,n="Felhunter Summon",rng={0,0},school=1}
+t[1296689]={cast=0,d="Fixated on Umbrinoth.",dur=-1,n="Fixate",rng={0,100},school=1}
+t[1296695]={ad="Damage taken reduced by 15%. Periodically heals for 1% of the target's max health.",cast=0,dur=-1,n="Fel Infusion",rng={0,45},school=32}
+t[1296699]={cast=0,n="Fel Infusion",rng={0,40},school=32}
+t[1296713]={cast=3000,dur=1000,n="Felhunter Summon",rng={0,15},school=1}
 t[1296730]={cast=0,d="Blunderflame the target for 56 Fire damage.",lvl=1,n="Blunderflame",rng={0,50000},school=4}
+t[1296873]={cast=0,ccd=5000,d="$@spelldesc1295651",n="Runic Tempest",rng={0,0},school=64}
+t[1296945]={cast=0,d="$@spelldesc1297898",n="Inexorable Advance",rng={0,0},school=64}
 t[1296959]={cast=0,dur=500,n="Lava Eruption",rng={0,50000},school=1}
 t[1297001]={cast=0,n="Lava Eruption",rng={0,50000},school=1}
 t[1297028]={cast=0,lvl=1,n="Skyship Arrival",rng={0,40},school=1}
@@ -1397,15 +1759,18 @@ t[1297357]={ad="Heals 26 damage every $t1 sec.",cast=0,d="Heals the wielder for 
 t[1297369]={ad="Removes 1 poison effect.",base=8,cast=0,d="Removes 1 poison effect.",lvl=8,n="Ritual Cleansing",rng={0,100},school=2}
 t[1297370]={cast=0,d="Your healing spells have a $h% chance to remove 1 Poison effect from the target.",lvl=20,n="Ritual Cleansing",rng={0,100},school=8}
 t[1297378]={cast=0,d="When struck in combat, inflicts 3 Nature damage to the attacker.",lvl=24,n="Brambles",rng={0,0},school=8}
-t[1297431]={cast=0,n="Lava Eruption",rng={0,10},school=4}
+t[1297431]={cast=0,d="Lava violently erupts from the ground, dealing $S1 Fire damage. ",n="Lava Eruption",rng={0,10},school=4}
+t[1297439]={cast=1000,dur=-1,n="Prayer of Frost",rng={0,0},school=16}
 t[1297442]={cast=0,d="Increased Fist Weapons +1.",n="Increased Fist Weapons 01",rng={0,0},school=1}
 t[1297448]={ad="Increased stealth detection.",cast=0,d="Increases your effective stealth detection level by ${15/5} for 10 sec, then reduces your effective stealth detection level by ${30/-5} for 20 sec.",dur=10000,lvl=1,n="Field Agent Beverage",rng={0,0},school=1}
 t[1297449]={ad="Reduced stealth detection.",cast=0,dur=20000,lvl=1,n="Dizzy",rng={0,0},school=1}
 t[1297455]={cast=0,d="Reduces the hit chance of Charm effects against you by 6%.",n="Resist Charm 06",rng={0,0},school=1}
 t[1297517]={cast=5000,dur=10000,n="Breath",rng={0,0},school=1}
+t[1297524]={cast=0,dur=-1,n="Spiderling",rng={0,0},school=1}
 t[1297588]={cast=0,n="Breath",rng={0,100},school=4}
 t[1297589]={ad="Dazed.",cast=0,dur=6000,n="Engulfing Flames",rng={0,0},school=1}
 t[1297594]={cast=0,dur=-1,n="[DNT] Emote State - Dance",rng={0,100},school=1}
+t[1297597]={ad="Stealthed.",cast=0,d="Enter stealth mode for $d.",dur=-1,n="Stealth",rng={0,0},school=1}
 t[1297608]={cast=0,d="Right Click to summon and dismiss your slimeling.",dur=-1,n="Summon Excitable Slime",rng={0,0},school=1}
 t[1297626]={cast=0,d="Target player loses all mana.",n="Decharge Other",rng={0,50000},school=1}
 t[1297653]={ad="Engulfed in noxious, superheated fumes.",cast=0,d="Noxious venom and fire erupt around you, inflicting 600 damage.",dur=6000,n="Foul Breath",rng={0,60},school=12}
@@ -1426,13 +1791,22 @@ t[1297803]={cast=0,dur=-1,n="Stolen Scroll",rng={0,0},school=1}
 t[1297813]={ad="Being summoned by a presumably very angry warlock.",cast=0,dur=10000,n="Summon Imp",rng={0,0},school=1}
 t[1297817]={cast=0,dur=2000,n="Summon Imp",rng={0,0},school=1}
 t[1297823]={cast=0,d="Right click to summon and dismiss this companion.",dur=-1,gcd=1500,n="Pinky",rng={0,0},school=1}
+t[1297871]={ad="Immune to damage.",cast=0,d="Del'lynar's images exist in the liminal space between realities, making them immune to all damage.",dur=-1,n="Astral Presence",rng={0,0},school=64}
 t[1297872]={cast=0,dur=300000,n="Cooldown",rng={0,60},school=1}
+t[1297881]={cast=0,d="$@spelldesc1295764",n="Arcane Orb",rng={0,50000},school=64}
+t[1297893]={cast=0,n="Inexorable Advance",rng={0,50000},school=64}
+t[1297898]={cast=0,d="Del'lynar commands each of his images to flank him before teleporting across his prison while unleashing several blasts of magical energy. Each of these blasts inflicts 90 Arcane damage to all players within $A1 yds of an Arcane Image or Del'lynar.\n\nIn addition, the arcane reverberations leave a pool of $@spellname1297904 behind for 6 sec.",dur=6000,n="Inexorable Advance",rng={0,0},school=64}
+t[1297904]={ad="20 Arcane damage inflicted every $t1 sec.",cast=0,d="Del'lynar and each of his images leave an area of arcane essence behind that lasts 6 sec. Players within the area suffer 20 Arcane damage every $t1 sec while within the effect.",dur=-1,n="Overflowing Mana",rng={0,0},school=64}
+t[1297905]={cast=0,d="$@spelldesc1297904",n="Overflowing Mana",rng={0,50000},school=64}
 t[1297909]={cast=0,n="Test Spell",rng={0,0},school=1}
 t[1297910]={cast=0,d="When struck in combat, inflicts 3 Nature damage to the attacker.",lvl=24,n="Bristlecone",rng={0,0},school=8}
 t[1297921]={cast=0,d="Cremate the target for 56 Fire damage.",lvl=1,n="Cremate",rng={0,50000},school=4}
 t[1297938]={cast=0,n="Portal to the Violet Chamber",rng={0,5},school=1}
 t[1297958]={cast=0,dur=-1,n="Transform: Dock Worker w/ Bag",rng={0,0},school=1}
+t[1297966]={ad="Stunned.",cast=0,d="Del'lynar manipulates the timestreams, stopping time for all players, causing them to become stunned for 12 sec.",dur=12000,n="Time Stop",rng={0,0},school=64}
 t[1297967]={cast=0,d="Deals 100% weapon damage to nearby enemies.",lvl=36,n="Propellerstorm",rng={0,0},school=1}
+t[1297971]={cast=5000,d="Del'lynar opens a portal to parts unknown.",dur=10000,n="Open Portal",rng={0,100},school=64}
+t[1297974]={cast=0,n="Teleport",rng={0,0},school=1}
 t[1297994]={cast=0,dur=-1,n="Spirit of Wind",rng={0,0},school=1}
 t[1298225]={cast=0,d="+18 Attack Power against Undead.",n="Undead Slayer 18",rng={0,0},school=1}
 t[1298230]={cast=0,d="After entering combat, reduce the next instance of Physical damage taken within 20 sec by 60.",lvl=22,n="Stoneform Shoulders",rng={0,0},school=1}
@@ -1475,12 +1849,18 @@ t[1298627]={ad="Movement speed reduced by 30%.\n\n10 Nature damage inflicted to 
 t[1298630]={cast=0,d="Inflicts $S1 Nature damage to the player and all players within $r yds.",n="Reeking Miasma",rng={0,100},school=8}
 t[1298671]={cast=0,n="Reeking Miasma",rng={0,0},school=1}
 t[1298672]={cast=0,n="Reeking Miasma",rng={0,0},school=1}
+t[1298674]={ad="500% increased damage taken from $@spellname1295764",cast=0,d="Increases the damage taken from $@spellname1295764 by 500% for 30 sec.",dur=30000,n="Arcane Vulnerability",rng={0,50000},school=64}
 t[1298707]={cast=3000,d="Sling the Explosive Runeshard at a target location to signal Maerion to attack.",focus=2302,n="Explosive Runeshard",rng={45,175},school=4}
 t[1298722]={cast=0,d="Increases damage done to Undead by magical spells and effects by up to 11.",n="Increase Spell Dam Undead 11",rng={0,0},school=1}
 t[1298750]={cast=0,d="Crazed.",dur=-1,n="Glowy (Undead Warhorse)",rng={0,0},school=64}
 t[1298757]={cast=0,dur=-1,n="(DNT) Inactive Cosmetic Aura",rng={0,0},school=1}
 t[1298774]={cast=0,n="Begin Ritual",rng={0,50000},school=1}
 t[1298776]={ad="You may use reagents stored in your bank while crafting.",cast=0,d="Allows you to magically use reagents stored in your bank while crafting.",dur=-1,n="Craft From Bank",rng={0,0},school=1}
+t[1298785]={cast=0,d="Elder Tangleclaw summons forth an earth totem that periodically casts $@spelldesc1299020.",dur=600000,n="Summon Earth Totem",rng={0,0},school=8}
+t[1298794]={cast=0,d="Elder Tangleclaw summons forth a fire totem that periodically casts $@spellname1298920.",dur=600000,n="Summon Fire Totem",rng={0,0},school=8}
+t[1298797]={cast=0,d="Elder Tangleclaw summons forth a water totem that periodically encases a player in $@spellname1301177.",dur=600000,n="Summon Water Totem",rng={0,0},school=8}
+t[1298799]={cast=0,d="Elder Tangleclaw summons forth a wind totem that grants him $@spellname1298962.",dur=600000,n="Summon Wind Totem",rng={0,0},school=8}
+t[1298801]={cast=0,d="Elder Tangleclaw summons forth 2 totems to assist him.",n="Summon Totem",rng={0,0},school=1}
 t[1298802]={cast=0,n="Begin Ritual",rng={0,50000},school=1}
 t[1298827]={cast=0,dur=-1,n="Ghost Visual",rng={0,0},school=1}
 t[1298841]={ad="Suffering 1% of maximum health as damage every $t1 sec.",cast=0,d="The spirit struggles to maintain its form, suffering 1% of maximum health as damage every $t1 sec.\n",dur=-1,n="Decaying Spirit",rng={0,0},school=1}
@@ -1489,12 +1869,19 @@ t[1298847]={ad="Suffering 0.5% of maximum health as damage every $t1 sec.",cast=
 t[1298856]={cast=0,d="Sling the Explosive Runeshard at a target location, signalling Maerion to attack.",n="Explosive Runeshard",rng={0,150},school=4}
 t[1298874]={ad="Damage dealt increased by $S1%.\n\nHaste increased by $S2%.",cast=0,d="The Wild King draws on the power of Nordrassil, increasing damage dealt by $S1% and haste by $S2%. ",dur=-1,n="Royal Defiance",rng={0,0},school=1}
 t[1298896]={ad="Burning!",cast=0,d="Burning!",dur=30000,lvl=1,n="Burning",rng={0,0},school=4}
+t[1298919]={cast=0,dur=60000,n="Flame Nova",rng={0,0},school=4}
+t[1298920]={cast=0,d="The totem bursts into flame, inflicting 16.5 Fire damage to all players. In addition, the totem gains $@spellname1298921.",n="Flame Nova",rng={0,0},school=4}
+t[1298921]={ad="Increases the damage done by $@spellname1298920 by 20%.",cast=0,d="The flame within the totem burns brighter, increasing the damage done by $@spellname1298920 by 20% for 1 min. This effect stacks.",dur=60000,n="Kindling Flame",rng={0,0},school=4}
 t[1298956]={cast=0,dur=3000,n="Quest Invisibility",rng={0,0},school=1}
+t[1298962]={cast=0,d="$@spelldesc1299004",dur=10800000,n="Furious Assault",rng={0,50000},school=8}
 t[1299003]={ad="Essence infused with the winds.",cast=0,dur=-1,n="Energizing Winds",rng={0,15},school=1}
+t[1299004]={ad="Melee haste increased by 10%.",cast=0,d="The totem wreathes Elder Tangleclaw's  paws in wind causing each melee attack to increase their attack speed by 10%. This effect stacks.\n\nDestroying the totem resets this effect.",dur=-1,n="Furious Assault",rng={0,50000},school=8}
 t[1299005]={cast=0,dur=-1,n="Rustling Winds",rng={0,0},school=1}
 t[1299013]={cast=0,d="Sling the Explosive Runeshard at a target location, signalling Maerion to attack.",n="Explosive Runeshard",rng={0,200},school=4}
+t[1299020]={cast=0,d="The Earth Totem summons forth 4 Earthen Rumblers to assist Elder Tangleclaw and then summons forth an additional Earthen Rumbler every $t1 sec until the totem is destroyed.",dur=-1,n="Call of the Earth",rng={0,0},school=1}
 t[1299026]={ad="Reduces Magical damage taken by 5%.",base=1,cast=0,cd=180000,d="Instantly removes all Curses and Banes, and reduces all Magical damage taken by 5% for 8 sec.",dur=8000,gcd=1500,lvl=1,max=60,n="Shatter Curse",r="Racial",rng={0,0},school=1}
 t[1299038]={ad="Movement speed increased by $w1%.",base=1,cast=0,dur=-1,lvl=1,n="Plainsrunning",rng={0,0},school=1}
+t[1299039]={cast=0,n="Call of the Earth",rng={0,50000},school=1}
 t[1299048]={ad="Debilitated by explosive shards.\nMovement speed reduced by 50%.\nAttack speed slowed by 1%.\nDamage taken increased by 30%.",cast=0,d="Sling the Explosive Runeshard at a target location, signalling Maerion to attack.",dur=30000,n="Explosive Runeshard",rng={0,200},school=4}
 t[1299094]={ad="Ouch! They got you!",cast=0,d="Attempt to Stun other players who also have a Replica Ironforge Air Rifle equipped.",dur=2500,n="BB Shot",rng={0,100},school=1}
 t[1299095]={ad="Fair game to shoot with a Replica Ironforge Air Rifle.",cast=0,dur=-1,n="Fair Game!",rng={0,0},school=1}
@@ -1545,15 +1932,40 @@ t[1299740]={cast=0,d="Grants your melee attacks a chance to wound the target, ca
 t[1299743]={cast=0,d="Grants a chance when struck in combat to increase damage and healing done by magical spells and effects by up to 70 for 10 sec.",n="Deathbone Surge",rng={0,0},school=1}
 t[1299746]={ad="Magical damage and healing dealt is increased by 70.",cast=0,d="Increases damage and healing done by magical spells and effects by up to 70 for 10 sec.",dur=10000,n="Deathbone Surge",rng={0,40},school=32}
 t[1299754]={cast=0,d="Increases damage done to Dragonkin by magical spells and effects by up to 11.",n="Increase Spell Dam Dragonkin 11",rng={0,0},school=1}
+t[1299778]={ad="25% increased damage taken from $@spellname1299778",cast=0,d="The Ursa savagely swipes at its target inflicting 25 Physical damage and increases the damage taken from $@spellname1299778 by 25% for 15 sec. This effect stacks.",dur=15000,n="Furious Swipes",rng={0,10},school=1}
+t[1299779]={ad="$@auradesc1299778",cast=0,d="$@spelldesc1299778",dur=15000,n="Furious Swipes",rng={0,100},school=1}
 t[1299796]={ad="Spirit increased by $w1%.",cast=0,d="Increases your Spirit by 100%.",dur=10000,n="Insight",rng={0,0},school=1}
 t[1299850]={ad="6 Fire damage every $t2 sec.",cast=0,d="Hurls a fiery ball that causes 80 Fire damage and an additional $o2 damage over 6 sec.",dur=6000,lvl=55,n="Fireball",rng={0,100},school=4}
+t[1299862]={ad="Performing a ritual with Elaren Stargrove.",cast=0,d="Perform a ritual with Elaren Stargrove.",dur=600000,n="Performing a Ritual",rng={0,0},school=1}
+t[1299865]={cast=0,n="[DNT] Cancel Aura",rng={0,0},school=1}
 t[1299869]={cast=0,d="Steals 21 life from the target enemy. Deals 3 times as much damage to Undead.",lvl=60,n="Corpse Eater",rng={0,100},school=32}
+t[1299870]={ad="Healing 200.5 damage every $t1 sec.",cast=0,cost=90,d="Heals an ally every $t1 sec for 18 sec.",dur=18000,gcd=1500,n="Rejuvenation",rng={0,40},school=8}
+t[1299872]={ad="Causes Nature damage to any creature that strikes a nearby ally.",cast=0,dur=-1,n="Thorns Aura",rng={0,0},school=8}
+t[1299875]={ad="100 Nature damage inflicted to melee attackers.",cast=-1000000,d="Causes 100 Nature damage to any creature that strikes a nearby party member.",dur=-1,n="Thorns Aura",rng={0,30},school=8}
+t[1299876]={ad="Healing reduced by 10%.",cast=0,dur=15000,n="Mortal Wound",rng={0,5},school=1}
+t[1299877]={ad="Physical damage dealt is increased by 30.\nAttack speed increased by 15%.",cast=0,d="Increases your attack speed by 15% and the Physical damage it deals by 30 for 2 min.",dur=120000,n="Rage of the Blackmaw",rng={0,0},school=1}
+t[1299880]={ad="Stunned.",cast=0,d="Charges an enemy, knocking it back and inflicting normal damage plus 65.",n="Charge",rng={8,25},school=1}
+t[1299884]={ad="Stealthed.",cast=0,d="Enter stealth mode for $d.",dur=-1,n="Stealth",rng={0,0},school=1}
+t[1299885]={ad="45 damage inflicted every $t1 sec.",cast=0,d="Inflicts 45 damage to an enemy every $t1 sec. for 18 sec.",dur=18000,gcd=1000,n="Garrote",rng={0,5},school=1}
+t[1299887]={ad="Physical damage inflicted every $t1 sec.",cast=0,d="Inflicts Physical damage to an enemy every $t1 sec. for 10 sec.",dur=10000,gcd=1000,n="Rupture",rng={0,10},school=1}
+t[1299893]={ad="Physical damage done reduced by 4.",cast=0,cost=20,d="Reduces Physical damage caused by the target by 4 for 2 min.",dur=120000,gcd=1500,n="Curse of Weakness",rng={0,30},school=32}
+t[1299896]={cast=2000,cost=160,d="Hurls missiles of dark magic, inflicting Shadow damage to nearby enemies.",gcd=1500,lvl=20,n="Shadow Bolt Volley",rng={0,30},school=32}
+t[1299898]={cast=2000,cost=30,d="Summons a ward that lasts 30 sec and periodically heals allies in an area around it.",dur=30000,n="Healing Ward",rng={0,10},school=1}
+t[1299900]={cast=0,cost=640,d="Summons a Fire Nova Totem that lasts 30 sec. The totem inflicts 95 fire damage to enemies within $1299910a1 yds every $1299929t1 sec.",dur=30000,gcd=1500,n="Fire Nova Totem",rng={0,10},school=4}
+t[1299908]={cast=0,n="Healing Ward",rng={0,0},school=1}
+t[1299909]={cast=0,n="Healing Aura",rng={0,0},school=1}
+t[1299910]={cast=0,n="Fire Nova",rng={0,0},school=4}
 t[1299914]={cast=3000,focus=2264,n="Spiritcaller Kilt",reag={[14341]=8,[15407]=4,[248825]=24,[274030]=5},rng={0,0},school=1}
 t[1299915]={cast=3000,focus=2264,n="Spiritcaller Gloves",reag={[14341]=8,[15407]=2,[248825]=18,[274030]=3},rng={0,0},school=1}
 t[1299916]={cast=3000,focus=2264,n="Spiritcaller Mantle",reag={[14341]=8,[15407]=2,[248825]=18,[274030]=3},rng={0,0},school=1}
 t[1299917]={cast=3000,focus=2264,n="Spiritcaller Boots",reag={[14341]=8,[15407]=2,[248825]=18,[274030]=3},rng={0,0},school=1}
+t[1299929]={cast=0,n="Fire Nova",rng={0,0},school=4}
 t[1299943]={ad="Inflicts 28 damage per sec.\nFeeding back 28 health per sec.",cast=0,d="Inflicts 28 damage per sec feeding back 28 health per sec.",dur=8000,n="Blood Siphon",rng={0,100},school=1}
 t[1299948]={cast=0,d="Harmful spell casts have a chance to steal $1299943o1 life from the target enemy over 8 sec.",lvl=1,n="Blood Siphon",rng={0,0},school=1}
+t[1299952]={cast=0,d="Shoots at an enemy, inflicting Physical damage.",n="Shoot",rng={0,40},school=1}
+t[1299956]={ad="Attack speed and casting speed increased by 30%.",cast=0,d="Increases an ally's attack speed by 30% for 30 sec.",dur=30000,n="Bloodlust",rng={0,30},school=8}
+t[1299958]={cast=2000,cost=45,d="Heals a friendly target for 700.",gcd=1500,n="Healing Wave",rng={0,40},school=8}
+t[1299972]={cast=0,n="Nature's Wrath",rng={0,100},school=8}
 t[1300001]={cast=0,d="Reduces the hit chance of Sleep effects against you by 3%.",n="Resist Sleep 03",rng={0,0},school=1}
 t[1300087]={ad="Will finish growing in 15 sec.",cast=1000,dur=15000,n="Grow",rng={0,0},school=8}
 t[1300108]={cast=0,dur=-1,n="[DNT] Node Check",rng={0,0},school=1}
@@ -1566,23 +1978,57 @@ t[1300176]={ad="Non-Arcane Blast spell damage increased by 10% and mana cost of 
 t[1300177]={ad="Non-Arcane Blast spell damage increased by 10% and mana cost of Arcane Blast increased by $s2%.",base=1,cast=0,cd=180000,d="Blasts the target with energy, dealing Arcane damage. Each time you cast Arcane Blast, the damage of all other spells is increased by 12% and mana cost of Arcane Blast is increased by 100%.  Effect stacks up to $400573u times and lasts 18 sec.",dur=8000,lvl=1,n="Arcane Blast",rng={0,0},school=64}
 t[1300180]={ad="Stealthed. Movement slowed by 50%.",cast=0,d="Stealth to sneak around, but reduce your movement speed by 50%. Can only be used when out of combat. Lasts 20 sec.",dur=20000,n="Stealth",rng={0,0},school=1}
 t[1300185]={cast=0,d="Delivers a fatal wound for 159 Physical damage. Deals 75% increased damage to targets below 25% health.",lvl=40,n="Fatal Wound",rng={0,100},school=1}
+t[1300193]={ad="Immobilized.",cast=0,d="Inflicts Frost damage to nearby enemies, immobilizing them for up to 8 sec.",dur=8000,n="Frost Nova",rng={0,0},school=16}
+t[1300196]={ad="Inflicts 14.5 Frost damage every $t1 sec to enemies within $1300230a1 yds.",cast=0,d="Inflicts 14.5 Frost damage every $t1 sec.\n",dur=-1,n="Frost Aura",rng={0,0},school=16}
 t[1300209]={cast=0,d="Bludgeon the target, dealing 126 Physical damage. Canines and Hyaenidae are stunned and sit for 3 sec.",n="Bludgeon",rng={0,100},school=1}
 t[1300211]={ad="Stunned and being a good dog.",cast=0,dur=3000,n="Bludgeon",rng={0,100},school=1}
+t[1300230]={cast=0,d="$@spelldesc1300196",n="Frost Aura",rng={0,0},school=16}
+t[1300231]={ad="12.5 Frost damage inflicted every $1300329t1 sec. Movement speed reduced by 60%.",cast=0,d="Summons a blizzard that pelts the area with ice shards for 30 sec that inflicts 12.5 Frost damage every $1300329t1 sec to nearby enemies and reduces their movement speed by 60%.",dur=30000,n="Summon Blizzard",rng={0,60},school=16}
 t[1300240]={ad="Taking $w1 Nature damage per $t1 sec.",cast=0,d="Inflicts140 Nature damage per $t1 sec. Deaks 2 times as much damage to Trolls.",dur=-1,n="Cloud of Chained Essence",rng={0,100},school=8}
 t[1300241]={ad="Sleeping.",cast=0,d="Put to sleep for up to 8 sec. Any damage caused will awaken you.",dur=8000,n="Essence Chained",rng={0,30},school=32}
+t[1300329]={ad="$@spellaura1300231",cast=0,d="$@spelldesc1300231",dur=-1,n="Blizzard",rng={0,100},school=16}
+t[1300332]={ad="Movement slowed by $w1% and time between attacks increased by $w2%.",cast=0,dur=5000,n="Chilled",rng={0,30},school=16}
+t[1300334]={ad="Protected by a barrier of glacial ice. Physical damage taken reduced by 25%. Fire damage taken increased by 25%. Attackers are afflicted by $@spellname1300332.",cast=0,d="Encases the Ice Revenant in frigid ice reducing Physical damage taken by 25% and increasing Fire damage taken by 25%. Attackers suffer from $@spellname1300332 reducing their movement speed by 30% and increasing the time between attacks by 15%.",n="Glacial Armor",rng={0,0},school=16}
+t[1300339]={ad="Movement speed reduced by 80%.",cast=0,d="Blast the target with a frigid wind dealing 55 Frost damage to all enemies within 8 yds and reducing their movements speed by 80% for 6 sec.\n",dur=6000,n="Howling Blast",rng={0,40},school=16}
+t[1300342]={cast=0,d="Throws a glaive at an enemy, inflicting Physical damage and then bouncing to nearby targets.\n",n="Glaive",rng={0,40},school=1}
 t[1300344]={cast=0,d="Allows one-hand and Off Hand weapons to be equipped in the Off Hand.",n="Dual Wield",r="Passive",rng={0,0},school=1}
+t[1300347]={ad="12.5 Nature damage inflicted every $t2 sec.",cast=0,d="Throws a poisoned knife at the target inflicting 35.5 Nature damage and inflicting 12.5 Nature damage every $t2 sec for 14 sec.",dur=14000,gcd=1500,n="Poisoned Knife",rng={0,40},school=8}
+t[1300352]={ad="Healing 80 damage every $t1 sec.",cast=0,cost=365,d="Heals the target for $o1 damage every $t1 sec.",dur=15000,gcd=1500,n="Renew",rng={0,40},school=2}
+t[1300354]={ad="Summoning stars from the sky.",cast=1000,d="Summons a flurry of stars which strike nearby enemies for 35 Arcane damage every $1300361t1 sec.",dur=15000,n="Starfall",rng={0,0},school=64}
 t[1300356]={ad="Heals 42 damage.",cast=5000,d="Heals wielder of 42 damage.",lvl=50,n="Lifeforce",rng={0,0},school=2}
 t[1300361]={ad="$@spellaura1300354",cast=0,d="$@spelldesc1300354",n="Starfall",rng={0,0},school=64}
 t[1300364]={ad="Detection range of enemies reduced by 10 yds.",cast=0,d="Reduces the range enemies detect you by 10 yds for 15 sec.",dur=15000,n="Guarded",rng={0,100},school=1}
+t[1300380]={ad="Attack speed increased by 50%. Physical damage increased by 15%.",cast=0,dur=60000,n="Berserk",rng={0,0},school=1}
+t[1300383]={ad="Physical damage inflicted every $t1 sec.",cast=0,d="Inflicts Physical damage to an enemy every $t1 sec. for 15 sec.",dur=15000,n="Rend",rng={0,5},school=1}
+t[1300385]={ad="Movement speed reduced by 25%.",cast=0,d="Inflicts 65 Physical damage and reduces an enemy's movement speed by 25% for 3 sec.",dur=3000,n="Tendon Rip",rng={0,5},school=1}
+t[1300398]={cast=0,d="Shoots at an enemy, inflicting 35 Physical damage.\n",n="Shoot",rng={0,45},school=1}
+t[1300403]={ad="Stunned.",cast=1500,d="Sends a wave of force in front of the revenant, causing damage and stunning all enemy targets within $a1 yds in a frontal cone for 3 sec.\n",dur=3000,gcd=1500,n="Shockwave",rng={0,40},school=1}
+t[1300405]={cast=0,d="Shocks an enemy with concussive force, inflicting Nature damage and interrupting the spell being cast for 4 sec.\n",dur=4000,n="Crystal Shock",rng={0,25},school=8}
+t[1300418]={cast=0,n="Flash Freeze",rng={0,0},school=16}
+t[1300422]={cast=0,dur=-1,n="Flash Freeze",rng={0,0},school=16}
 t[1300424]={cast=0,dur=-1,n="Dark Channeling",rng={0,0},school=1}
+t[1300425]={ad="Healing reduced by 90%.",cast=0,dur=30000,n="Necrotic Poison",rng={0,5},school=8}
+t[1300428]={ad="Healing effects reduced by 75%. 10 Shadow damage inflicted every $t2 sec.",cast=0,d="Reduces healing effects for nearby enemies by 75% and inflicts 10 Shadow damage every $t2 sec for 14 sec.",dur=14000,n="Veil of Shadow",rng={0,20},school=32}
+t[1300429]={ad="25 Nature damage inflicted every $t2 sec.",cast=0,d="Charges an enemy and causes poison damage to all within 10 yds of the target.",dur=9000,n="Poison Charge",rng={0,40},school=8}
+t[1300432]={ad="You are being pulled by a nearby Webspinner. Your movement speed is reduced by 25%.",cast=0,dur=1000,n="Spider Web",rng={0,40},school=1}
+t[1300433]={cast=0,d="Shoots poison at an enemy, inflicting 55 Nature damage.",n="Poison Spray",rng={0,0},school=8}
 t[1300435]={cast=0,d="Harmful spell casts have a chance to deal 91 Arcane or Shadow damage.",lvl=1,n="Moonshadow",rng={0,0},school=1}
+t[1300436]={ad="Healing effects reduced by 25%.",cast=0,d="Inflicts 300% weapon damage and leaves the target wounded, reducing the effectiveness of any healing by 25% for 5 sec.",dur=5000,gcd=1500,n="Mortal Strike",rng={0,5},school=1}
 t[1300437]={ad="Deals 91 Shadow damage.",cast=0,d="Deals 91 Shadow damage.",n="Moonshadow",rng={0,100},school=32}
 t[1300438]={ad="Deals 91 Arcane damage.",cast=0,d="Deals 91 Arcane damage.",n="Moonshadow",rng={0,100},school=64}
 t[1300441]={cast=0,dur=30000,n="DNT Grow Pine Tree Visual",rng={0,20},school=1}
 t[1300493]={ad="Immobilized.",cast=0,d="Immobilized.",dur=2500,n="Devilsaur Glare",rng={0,50000},school=1}
 t[1300496]={ad="Immobilized.",cast=0,d="Immobilized.",dur=5000,n="Devilsaur Glare",rng={0,50000},school=1}
+t[1300569]={cast=0,n="Cleave",rng={0,20},school=1}
+t[1300570]={ad="Melee attacks cleave all targets in a $1232676A1 yard frontal cone.",cast=0,n="Cleave",rng={0,0},school=1}
+t[1300581]={ad="Healed for 205.8 every $t2 sec.",cast=2000,cost=280,d="Heals an ally for a fixed amount, then heals additional damage every $t2 sec. for 21 sec.",dur=21000,gcd=1500,n="Regrowth",rng={0,40},school=8}
+t[1300593]={ad="Attack speed increased by 20%.",cast=0,d="Increases the attack speed of all nearby party members by 20%",gcd=1500,n="Fury of the Deep Scar",rng={0,0},school=1}
+t[1300595]={ad="$@spellaura1300593",cast=0,d="$@spelldesc1300593",dur=-1,n="Fury of the Deep Scar",rng={0,20},school=1}
+t[1300599]={cast=0,d="Attempts to finish off a wounded enemy, inflicting normal damage plus 10. Execute can only be used on enemies that have 20% or less health.",n="Execute",rng={0,20},school=1}
 t[1300620]={ad="|cFF00AA99Bonus Event: Honor|r\n\nHonor gains increased by 0%.",cast=0,d="Honor gains increased by 0%.\n",dur=-1,n="Rank Points",rng={0,0},school=1}
 t[1300621]={ad="|cFF00AA99Bonus Event: Honor|r\n\nHonor gains increased by 0%.",cast=0,d="Honor gains increased by 0%.\n",dur=-1,n="Rank Points",rng={0,0},school=1}
+t[1300625]={ad="Stunned.",cast=0,d="Inflicts normal damage plus $s3 to nearby enemies and stuns them for 5 sec.",dur=5000,lvl=45,n="War Stomp",rng={0,0},school=1}
+t[1300626]={cast=1500,ccd=6000,d="Inflicts normal damage plus 10 to an enemy and its nearest allies, affecting up to $x1 targets.",n="Cleave",rng={0,5},school=1}
 t[1300663]={cast=0,d="Reduces damage from falling.",lvl=52,n="Safe Fall 08",rng={0,0},school=1}
 t[1300664]={cast=0,max=47,n="Heal Health 1.0 Coeffecient",rng={0,50000},school=2}
 t[1300667]={cast=0,n="Mana Spring Totem",rng={0,0},school=1}
@@ -1691,15 +2137,19 @@ t[1301126]={cast=0,d="Reduces the hit chance of Fear effects against you by 8%."
 t[1301127]={cast=0,d="Improves your chance to hit with ranged weapons by ${3}.1%.",n="Increased Hit Chance - Ranged - 03",rng={0,0},school=1}
 t[1301167]={ad="Stunned",cast=0,cd=300000,d="Absorb up to 280 damage and Stun yourself for 5 sec. When the Stun expires, gain 60% increased movement speed for 8 sec.",dur=5000,gcd=1500,n="Transformative Cocoon",rng={0,0},school=1}
 t[1301168]={ad="Movement speed increased by 60%.",cast=0,d="$@spelldesc1301167",dur=8000,n="Transformative Cocoon",rng={0,0},school=1}
+t[1301174]={cast=0,n="Crushing Waters",rng={0,0},school=16}
+t[1301177]={ad="Incapacitated.\n20 Nature damage inflicted every $t1 sec.",cast=0,d="The totem encases the target in water, incapacitating them until the bubble is destroyed. While encased, the bubble inflicts 20 Nature damage every $t1 sec.",dur=90000,n="Crushing Waters",rng={0,50000},school=16}
+t[1301181]={cast=0,dur=90000,n="Crushing Waters",rng={0,100},school=1}
+t[1301183]={cast=0,n="Teleport Self",rng={0,50000},school=1}
 t[1301195]={ad="Enjoying a glass of Silvermoon Shimmerwine.",cast=0,d="Pour a glass of Silvermoon Shimmerwine.",dur=-1,n="Everlasting Silvermoon Shimmerwine",rng={0,0},school=1}
 t[1301218]={cast=0,dur=-1,n="(DNT) Summon Crystal",rng={0,0},school=1}
 t[1301223]={cast=0,dur=-1,n="(DNT) Mount Vehicle",rng={0,0},school=1}
 t[1301234]={cast=3000,n="Corrupted Cat Figurine",reag={[276909]=1},rng={0,0},school=1}
-t[1301242]={cast=0,d="Increases the duration of your Insect Swarm spell by ${3000/1000} sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Druid - Balance 5P Bonus - Insect Swarm",rng={0,0},school=1}
+t[1301242]={cast=0,d="Increases the duration of your Insect Swarm spell by ${4000/1000} sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Druid - Balance 5P Bonus - Insect Swarm",rng={0,0},school=1}
 t[1301247]={cast=0,d="Reduces the cooldown of your Shifting Power ability by ${1000/-1000}.1 sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Druid - Feral 5P Bonus - Shifting Power",rng={0,0},school=1}
 t[1301249]={cast=0,d="Reduces the cooldown of your Barkskin ability by ${20000/-1000} sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Druid - Guardian 5P Bonus - Barkskin",rng={0,0},school=1}
 t[1301250]={cast=0,d="Reduces the cooldown of your Swiftmend spell by ${3000/-1000}.1 sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Druid - Restoration 5P Bonus - Swiftmend",rng={0,0},school=1}
-t[1301252]={cast=0,d="Reduces the cooldown of your Aimed Shot and Multi-Shot abilities by ${1000/-1000} sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Hunter 5P Bonus - Aimed and Multi-Shot",rng={0,0},school=1}
+t[1301252]={cast=0,d="Reduces the cooldown of your Aimed Shot, Multi-Shot, and Strider Kick abilities by ${1000/-1000} sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Hunter 5P Bonus - Aimed/Multi-Shot/Strider Kick",rng={0,0},school=1}
 t[1301264]={cast=0,dur=-1,n="(DNT) Cosmetic Aura",rng={0,0},school=1}
 t[1301265]={ad="Restoring 10% of mana every $t1 sec.",cast=0,d="Restores 10% of mana every $t1 sec for nearby players.",dur=10000,n="Restorative Essence",rng={0,0},school=1}
 t[1301299]={cast=0,dur=-1,n="Blood Ritual",rng={0,15},school=1}
@@ -1782,7 +2232,7 @@ t[1301694]={cast=0,d="Reduces the cooldown of your Holy Shock spell by ${1000/-1
 t[1301697]={cast=0,d="Reduces the duration of Forbearance any time you gain it by ${10000/-1000}.1 sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Paladin - Protection 5P Bonus - Forbearance",rng={0,0},school=1}
 t[1301702]={cast=0,d="Reduces the cooldown of your Judgement spell by ${500/-1000}.1 sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Paladin - Retribution 5P Bonus - Judgement",rng={0,0},school=1}
 t[1301703]={cast=0,d="Reduces the cooldown of your Penance and Prayer of Mending spells by ${1000/-1000} sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Priest - Discipline/Holy 5P Bonus - Penance and Prayer of Mending",rng={0,0},school=1}
-t[1301706]={cast=0,d="Reduces the cooldown of your Devouring Plague spell by ${60000/-1000} sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Priest - Shadow 5P Bonus - Devouring Plague",rng={0,0},school=1}
+t[1301706]={cast=0,d="Reduces the cooldown of your Shadow Word: Death spell by ${3000/-1000} sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Priest - Shadow 5P Bonus - Shadow Word: Death",rng={0,0},school=1}
 t[1301707]={ad="Untrackable.",cast=0,d="Unable to be tracked.",n="Briarwood Reed",rng={0,0},school=1}
 t[1301708]={cast=0,d="Reduces the cost of your Eviscerate and Death Mark abilities by 5 Energy.",lvl=1,n="1.60.0 - Item - Tier 1 - Rogue 5P Bonus - Eviscerate and Death Mark",rng={0,0},school=1}
 t[1301709]={cast=0,d="Reduces the cooldown of your Stormstrike ability by ${500/-1000}.1 sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Shaman - Enhancement 5P Bonus - Stormstrike",rng={0,0},school=1}
@@ -1791,6 +2241,8 @@ t[1301713]={cast=0,d="Reduces the cooldown of your Riptide spell by ${1000/-1000
 t[1301715]={cast=0,d="Your Life Tap generates 20% more Mana at no additional Health cost.",lvl=1,n="1.60.0 - Item - Tier 1 - Warlock 5P Bonus - Life Tap",rng={0,0},school=1}
 t[1301721]={cast=0,d="Reduces the cooldown of your Bloodrage ability by ${30000/-1000} sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Warrior - Arms/Fury 5P Bonus - Bloodrage",rng={0,0},school=1}
 t[1301722]={cast=0,d="Reduces the cooldown of your Last Stand ability by ${60000/-1000} sec.",lvl=1,n="1.60.0 - Item - Tier 1 - Warrior - Protection 5P Bonus - Last Stand",rng={0,0},school=1}
+t[1301741]={cast=0,d="Umbrinoth summons a Nether Portal at a nearby location that periodically summons Fel Imps to assault enemies.",dur=15000,n="Nether Tear",rng={0,100},school=32}
+t[1301752]={cast=10000,d="Combine all shards found within the Barrow Deeps into something new.",n="Combining Shards",reag={[277172]=1,[277174]=1,[277175]=1,[277178]=1,[277179]=1},rng={0,0},school=1}
 t[1301784]={cast=2000,d="Place outside the door on the second floor of Trias' Cheese.",dur=120000,focus=2307,lvl=1,n="Gatehouse Shipment Placed",rng={0,5},school=1}
 t[1301805]={cast=3000,n="Crafting Rings",rng={0,0},school=1}
 t[1301806]={cast=3000,n="Enchanting Rings",rng={0,0},school=1}
@@ -1803,6 +2255,7 @@ t[1301947]={cast=0,dur=1000,n="Mischievous Zephyr",rng={0,0},school=1}
 t[1301967]={cast=0,lvl=62,n="Punt!",rng={0,0},school=1}
 t[1301968]={cast=1500,d="Summons a spike of corrupted wind, inflicting Nature damage.",gcd=1500,lvl=20,n="Wind Spike",rng={0,13},school=8}
 t[1302039]={ad="Casting speed reduced by 50%.",cast=0,d="Forces an enemy to speak in Demonic, reducing its casting speed by 50% for 15 sec. Only one curse per warlock can be active on any one target.",dur=15000,lvl=50,n="Curse of Tongues",rng={0,30},school=32}
+t[1302054]={cast=4500,n="Forging Brooch",rng={0,0},school=1}
 t[1302064]={ad="Your Strength is increased by $w1.",cast=0,d="A nutritious meal has made you Well Fed, increasing your Strength.",dur=900000,n="Well Fed",rng={0,0},school=1}
 t[1302066]={cast=0,ccd=1000,d="$@spelldesc1127 If you spend at least 10 sec eating, you will become well fed and gain 10 Strength for 15 min. $@spelldesc1243969",dur=10000,n="Nutritious Food",rng={0,0},school=1}
 t[1302108]={cast=0,d="Killing a non-trivial enemy has a chance to raise a Skeleton from their corpse for 2 min.",lvl=1,n="Necromancy",rng={0,0},school=1}
@@ -1810,6 +2263,7 @@ t[1302109]={cast=0,dur=120000,max=60,n="Necromancy",rng={0,100},school=32}
 t[1302112]={ad="Holding the Torch of Eternal Flame. You are unable to defend yourself while wielding the flame. \n\nAvoiding combat would be wise.",cast=3000,d="Hold forth the Torch of Eternal Flame.",dur=300000,focus=2308,n="Bearing the Flame",rng={0,0},school=1}
 t[1302113]={ad="Movement speed increased by 60%.",cast=0,ccd=1800000,d="Eat a handful and make up for lost time on the trail!",dur=750,lvl=1,max=255,n="Trail Snack",rng={0,0},school=1}
 t[1302127]={cast=0,dur=-1,n="Charged Winds",rng={0,0},school=1}
+t[1302131]={cast=3000,ccd=5000,d="Elder Tangleclaw hurls a bolt of lightning at the target that inflicts 65 Nature damage before leaping to nearby targets. Affects up to $x1 targets.",n="Chain Lightning",rng={0,60},school=8}
 t[1302161]={cast=12500,n="Harvester Override Signalcaster",reag={[4363]=2,[4405]=1,[255007]=4},rng={0,0},school=1}
 t[1302166]={cast=0,d="Slice the target, dealing 70 Nature damage. Deals 3 times as much damage to Aquatic enemies.",lvl=45,n="Waveslicer",rng={0,100},school=8}
 t[1302189]={cast=0,lvl=1,n="Boss Kill Tracking [DNT]",rng={0,50000},school=1}
@@ -1822,6 +2276,7 @@ t[1302206]={ad="Intellect reduced by 60.",cast=0,d="Reduces Intellect by 60.",du
 t[1302207]={cast=0,dur=-1,n="DNT",rng={0,0},school=64}
 t[1302217]={cast=3000,d="Imbue a staff with magic for 1 hour, causing it to occasionally unleash an Arcane Missile at targets you damage with a spell.",lvl=1,n="Imbue Striking",rng={0,0},school=64}
 t[1302219]={cast=3000,d="Imbue a staff with magic for 1 hour, reducing your spell targets' Fire resistance by 2.",lvl=1,n="Imbue Baleflame",rng={0,0},school=64}
+t[1302223]={cast=5000,d="Consume the gem to empower a Watcher's Signet to its next rank. $?pc159364[\n\nYour current standing with The Watchers allows you to upgrade your ring to ][]$?pc159368[Rank 2.][]$?pc159369[Rank 3.][]$?pc159366[its highest potential.][]",n="Empower Watcher's Signet",rng={0,0},school=1}
 t[1302227]={cast=3000,d="Imbue a sword with magic for 1 hour, causing your Fire Blast cooldown to sometimes reset when you are struck by a melee attack.",lvl=1,n="Imbue Spark",rng={0,0},school=64}
 t[1302229]={cast=0,d="Restores 50 health.\n",n="Eat",rng={0,0},school=1}
 t[1302247]={cast=0,d="Does 2 additional Arcane damage to the target.",lvl=1,n="Force Imbued",rng={0,100},school=64}
@@ -1874,6 +2329,7 @@ t[1302378]={ad="Next hostile spell returned to sender.",cast=0,d="Return next ho
 t[1302379]={ad="Cannot benefit from Return to Sender.",cast=0,dur=180000,n="Recently Returned",rng={0,0},school=1}
 t[1302380]={cast=0,d="Falling below 25% health grants Return to Sender, reflecting the next spell cast on you within 6 sec. Can only occur once every ${$proccooldown/60} min.",n="Return to Sender",rng={0,0},school=1}
 t[1302490]={cast=0,n="hh10",rng={0,50000},school=1}
+t[1302496]={cast=0,d="Upon reaching 0% health, Elder Tangleclaw summons forth a totem of each element that he currently does not have active. In addition, all active totems are fully healed.",gcd=5000,n="Totemic Resurgence",rng={0,0},school=1}
 t[1302497]={ad="Inflicts $S3 Nature damage every $T3 sec.",cast=0,d="Knock back nearby enemies within $a2 yds inflicting 40 Nature damage and an additional 10 Nature damage every $t3 sec for 30 sec.",dur=30000,n="Corpse Explosion",rng={0,0},school=8}
 t[1302500]={ad="Stunned.",cast=0,d="Inflicts normal damage plus 50 to an enemy, stunning it for 2 sec.",dur=2000,lvl=6,n="Ravage",rng={0,5},school=1}
 t[1302502]={cast=10000,ccd=3600000,d="Summon a shelf of books to a campsite, allowing it to function as a library. Requires a Campfire nearby.",dur=900000,focus=2341,n="Library Shelf",rng={0,1},school=1}
@@ -1890,6 +2346,8 @@ t[1302598]={cast=5125,focus=1,n="Rough Copper Chain Boots",reag={[2840]=9},rng={
 t[1302604]={cast=5125,n="Light Leather Reagent Bag",reag={[2318]=8,[2320]=3,[4231]=1},rng={0,0},school=1}
 t[1302605]={ad="Tending to injuries.",cast=0,dur=8000,lvl=45,n="Mend",rng={0,0},school=1}
 t[1302606]={ad="Tending to injuries.",cast=0,lvl=45,n="Mend",rng={0,0},school=1}
+t[1302609]={ad="Increases damage taken from $@spellname1302623 by 2%.",cast=0,d="Damage taken from$@spellname1302623 increased by 2%.",dur=-1,n="Bitter Cold",rng={0,100},school=16}
+t[1302623]={cast=1000,d="Inflicts 70 Frost damage to an enemy.",n="Rime Slam",rng={0,100},school=16}
 t[1302650]={cast=0,ccd=1500,d="Right Click to summon and dismiss your spectral bear cub.",dur=-1,n="Summon Spectral Bear Cub",rng={0,0},school=1}
 t[1302661]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable spectral bear.",dur=-1,lvl=1,n="Spectral Bear",rng={0,0},school=1}
 t[1302696]={cast=0,n="Study",rng={0,100},school=1}
@@ -1909,8 +2367,10 @@ t[1302759]={cast=0,d="$@spelldesc1302764",n="Conjure Swarm",rng={0,100},school=1
 t[1302760]={cast=4000,d="$@spelldesc1302764",n="Conjure Swarm",rng={0,0},school=32}
 t[1302762]={cast=0,n="(DNT) Cosmetic Spawn Spell",rng={0,0},school=1}
 t[1302764]={cast=0,d="Summons several Festering Swarmers nearby.",dur=30000,n="Conjure Swarm",rng={0,100},school=1}
+t[1302766]={cast=0,d="Launches a snowlder at an enemy's location, inflicting 95 Frost damage to all enemies within $1302846a1 yds.",n="Snowlder Toss",rng={0,50000},school=16}
 t[1302767]={ad="16 Nature damage inflicted every $t2 sec.",cast=0,d="Inflicts 5 Nature damage to an enemy, then an additional 16 damage every $t2 sec. for 90 sec.",dur=90000,lvl=25,n="Dark Plague",rng={0,30},school=8}
 t[1302768]={cast=3000,cost=90,d="Hurls a bolt of dark magic at an enemy, inflicting $S1 Shadow damage.",gcd=1500,lvl=20,n="Shadow Bolt",rng={0,40},school=32}
+t[1302770]={cast=1500,d="$@spelldesc1302766",n="Snowlder Toss",rng={0,50000},school=16}
 t[1302780]={ad="Summons a Flesh Maggot every $t1 sec.",cast=0,d="A mass of creatures writhes within Withermaw's flesh, summoning a Flesh Maggot every $t1 sec.",dur=-1,n="Writhing Mass",rng={0,0},school=1}
 t[1302783]={cast=0,d="$@spelldesc<1302780>",n="Writhing Mass",rng={0,100},school=1}
 t[1302785]={cast=0,d="$@spelldesc<1302780>",dur=-1,n="Writhing Mass",rng={0,100},school=1}
@@ -1918,13 +2378,17 @@ t[1302787]={ad="Suffering $S1% of maximum health as damage every $t1 sec.",cast=
 t[1302833]={ad="Increases movement speed by $w1%.",cast=0,cd=600000,d="Increases movement speed by 25% for 10 sec. While out of combat in Desert areas, gain an additional 25% movement speed and become invisible.",dur=10000,n="Mirage Mirror",rng={0,0},school=1}
 t[1302834]={ad="Invisible.",cast=0,d="$@spelldesc1302833",dur=10000,n="Mirror's Mirage",rng={0,0},school=1}
 t[1302838]={ad="Melee attack power reduced by 5.\nRanged attack power reduced by 5.",cast=0,d="Reduces an enemy's melee attack power by 5 and its ranged attack power by 5 for 10 min.",dur=600000,n="Maggot Slime",rng={0,5},school=1}
+t[1302846]={cast=0,d="$@spelldesc1302766",n="Snowlder Toss",rng={0,50000},school=16}
 t[1302852]={cast=0,dur=-1,n="Blight",rng={0,15},school=1}
 t[1302874]={ad="Healing for 370 Health every $t1 sec.",cast=0,cd=600000,d="Stuns and heals you for $o1 over 8 sec. In Forest and Grassland areas, gain 10 Stamina for 10 min.",dur=8000,n="Mysticbloom Seed",rng={0,0},school=8}
 t[1302875]={ad="Stamina increased by $w1.",cast=0,d="$@spelldesc1302874",dur=600000,n="Photosynthesized",rng={0,0},school=8}
+t[1302882]={cast=0,ccd=18000,d="Pulls nearby enemies toward the caster for 10 sec.",dur=10000,n="Frigid Squall",rng={0,0},school=1}
 t[1302929]={d="|cff9d9d9dYour chance to glance isn't affected by weapon skill above your max.|r",n="Glance Tooltip Hint"}
 t[1302937]={cast=0,d="Use the crystal to temporarily stun the Master of Vessels.",dur=10000,n="Consuming Fel Energies",rng={0,25},school=1}
 t[1302939]={cast=0,d="You have $sk55/$<sc> skill in $@spellname1302939.\n\nLevel $PL target:\nHit, Dodge, and Parry: ${$<hdp>}.1%\nCritical Hit: ${$<cr>}.1%\nGlancing Blow Penalty: ${$<gp>}%\nGlancing Blow Chance: ${$<gc>}%\n$@expandkey[\nLevel ${$PL+1} target:\nHit, Dodge, and Parry: ${$<hdp1>}.1%\nCritical Hit: ${$<cr1>}.1%\nGlancing Blow Penalty: ${$<gp1>}%\nGlancing Blow Chance: ${$<gc1>}%\n\nLevel ${$PL+2} target:\nHit, Dodge, and Parry: ${$<hdp2>}.1%\nCritical Hit: ${$<cr2>}.1%\nGlancing Blow Penalty: ${$<gp2>}%\nGlancing Blow Chance: ${$<gc2>}%\n\nLevel ${$PL+3} target:\nHit, Dodge, and Parry: ${$<hdp3>}.1%\nCritical Hit: ${$<cr3>}.1%\nGlancing Blow Penalty: ${$<gp3>}%\nGlancing Blow Chance: ${$<gc3>}%\n\n$@spelldesc1302929\n]",n="Two-Handed Swords",rng={0,0},school=1}
 t[1302968]={cast=0,d="Your Well Fed buffs metabolize 50% slower. This effect is increased by an additional 50% in Wasteland areas.",dur=-1,n="Wastewanderer Rations",rng={0,0},school=1}
+t[1302987]={cast=0,d="Summons a stalagmite at an enemy's location, inflicting 50 to $1302989m2 Frost damage to that enemy and all enemies within 5 yds.",n="Stalagmite Upheaval",rng={0,50000},school=16}
+t[1302989]={cast=0,d="$@spelldesc1302987",n="Stalagmite Upheaval",rng={0,50000},school=16}
 t[1302994]={cast=0,d="You have $sk44/$<sc> skill in $@spellname1302994.\n\nLevel $PL target:\nHit, Dodge, and Parry: ${$<hdp>}.1%\nCritical Hit: ${$<cr>}.1%\nGlancing Blow Penalty: ${$<gp>}%\nGlancing Blow Chance: ${$<gc>}%\n$@expandkey[\nLevel ${$PL+1} target:\nHit, Dodge, and Parry: ${$<hdp1>}.1%\nCritical Hit: ${$<cr1>}.1%\nGlancing Blow Penalty: ${$<gp1>}%\nGlancing Blow Chance: ${$<gc1>}%\n\nLevel ${$PL+2} target:\nHit, Dodge, and Parry: ${$<hdp2>}.1%\nCritical Hit: ${$<cr2>}.1%\nGlancing Blow Penalty: ${$<gp2>}%\nGlancing Blow Chance: ${$<gc2>}%\n\nLevel ${$PL+3} target:\nHit, Dodge, and Parry: ${$<hdp3>}.1%\nCritical Hit: ${$<cr3>}.1%\nGlancing Blow Penalty: ${$<gp3>}%\nGlancing Blow Chance: ${$<gc3>}%\n\n$@spelldesc1302929\n]",n="One-Handed Axes",rng={0,0},school=1}
 t[1302995]={cast=0,d="You have $sk45/$<sc> skill in $@spellname1302995.\n\nLevel $PL target:\nHit: ${$<hdp>}.1%\nCritical Hit: ${$<cr>}.1%\n$@expandkey[\nLevel ${$PL+1} target:\nHit: ${$<hdp1>}.1%\nCritical Hit: ${$<cr1>}.1%\n\nLevel ${$PL+2} target:\nHit: ${$<hdp2>}.1%\nCritical Hit: ${$<cr2>}.1%\n\nLevel ${$PL+3} target:\nHit: ${$<hdp3>}.1%\nCritical Hit: ${$<cr3>}.1%\n]",n="Bows",rng={0,0},school=1}
 t[1302996]={cast=0,d="You have $sk46/$<sc> skill in $@spellname1302996.\n\nLevel $PL target:\nHit: ${$<hdp>}.1%\nCritical Hit: ${$<cr>}.1%\n$@expandkey[\nLevel ${$PL+1} target:\nHit: ${$<hdp1>}.1%\nCritical Hit: ${$<cr1>}.1%\n\nLevel ${$PL+2} target:\nHit: ${$<hdp2>}.1%\nCritical Hit: ${$<cr2>}.1%\n\nLevel ${$PL+3} target:\nHit: ${$<hdp3>}.1%\nCritical Hit: ${$<cr3>}.1%\n]",n="Guns",rng={0,0},school=1}
@@ -1942,9 +2406,12 @@ t[1303015]={cast=0,d="You have $sk473/$<sc> skill in $@spellname1303015.\n\nLeve
 t[1303075]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable lavender kodo.",dur=-1,lvl=1,n="Lavender Kodo",rng={0,0},school=1}
 t[1303136]={ad="Immobilized.",cast=0,d="Immobilizes an enemy for 3 sec.",dur=3000,lvl=14,n="Net",rng={0,20},school=1}
 t[1303140]={ad="Broadcast threat of all nearby NPCs within $1303135A1 yds every $t1 sec.",cast=0,d="Broadcast threat of all nearby NPCs within $1303135A1 yds every $t1 sec.\n",dur=-1,n="Print Threat Per Target Periodic",rng={0,0},school=1}
+t[1303199]={cast=0,d="Drains mana from the target.",dur=-1,n="Drain Mana",rng={0,50},school=32}
+t[1303201]={cast=0,dur=-1,n="Drain Mana",rng={0,0},school=1}
 t[1303209]={ad="10 mana leeched every $t1 sec.",cast=4000,d="Diseases an enemy for 10 min, draining 10 mana every $t1 sec. and transferring it to you.",dur=600000,lvl=28,n="Plague Mind",rng={0,30},school=32}
 t[1303215]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable caravan kodo.",dur=-1,lvl=1,n="Caravan Kodo",rng={0,0},school=1}
 t[1303218]={n="Portal"}
+t[1303224]={cast=0,n="[DNT] Reset Pylon Puzzle Tracking",rng={0,0},school=1}
 t[1303226]={ad="Reduced movement speed.",cast=3000,cost=90,d="Inflicts Frost damage to an enemy and reduces its movement speed for 4 sec.",dur=4000,lvl=20,n="Frostbolt",rng={0,40},school=16}
 t[1303227]={cast=2500,cost=215,d="Calls upon Holy magic to heal an ally.",gcd=1500,lvl=20,n="Heal",rng={0,40},school=2}
 t[1303228]={cast=3000,cost=90,d="Hurls a bolt of dark magic at an enemy, inflicting Shadow damage.",gcd=1500,n="Shadow Bolt",rng={0,40},school=32}
@@ -1980,6 +2447,12 @@ t[1303598]={ad="Cannot attack or cast spells.",cast=1500,d="Transforms nearby en
 t[1303599]={ad="Mana regeneration increased.",cast=0,d="While channeling this spell, your mana regenerates at an accelerated rate.",dur=6000,gcd=1500,n="Evocation",rng={0,0},school=64}
 t[1303603]={cast=0,n="Mana Surge",rng={0,0},school=1}
 t[1303634]={ad="Curing ailments.",cast=0,d="Cures the target of ailments.",lvl=45,n="Barkskin Blessing",rng={0,5},school=1}
+t[1303669]={cast=1000,d="691.5 Physical damage divided evenly among all affected targets.",n="Amethyst Cleave",rng={0,100},school=1}
+t[1303670]={cast=0,n="Amethyst Cleave",rng={0,10},school=1}
+t[1303672]={cast=0,n="Amethyst Cleave",rng={0,10},school=1}
+t[1303673]={ad="Increases damage taken from $@spellname1322304 by 50%.",cast=0,d="Increases damage taken from $@spellname1322304 by 50%.",dur=20000,n="Jagged Wounds",rng={0,50000},school=1}
+t[1303674]={cast=0,n="Amethyst Cleave",rng={0,50},school=1}
+t[1303677]={n="Resonant Pulse"}
 t[1303755]={ad="Attempting a daring escape!",cast=1000,cd=3000,d="Toss a Hearthstone to a wounded Slave Worker.",dur=-1,gcd=1500,n="Toss Hearthstone",rng={0,20},school=1}
 t[1303762]={cast=10000,n="Hearthstone",rng={0,0},school=1}
 t[1303853]={cast=2000,d="Discard hazardous materials a safe distance away from Gadgetzan and other garbage.",dur=259200000,lvl=1,n="Gnomish Garbage",rng={0,5},school=1}
@@ -1996,6 +2469,12 @@ t[1304452]={ad="Increases critical chance of all spells and attacks by 10%, incr
 t[1304455]={cast=0,dur=30000,n="Summon Manaling",rng={0,0},school=64}
 t[1304472]={cast=0,n="Curse of Thorns",rng={0,0},school=32}
 t[1304473]={ad="$h% chance to take 30 damage on attack.",cast=1500,d="Curses an enemy for 3 min, giving it $h% chance to take 30 damage on attack.",dur=180000,n="Curse of Thorns",rng={0,5},school=32}
+t[1304513]={cast=0,dur=-1,n="Amethyst Empowerment",rng={0,0},school=1}
+t[1304518]={cast=3000,d="Amethrax attunes to nearby amethyst crystals.",n="Amethyst Attunement",rng={0,0},school=1}
+t[1304519]={cast=0,n="Amethrax Phase Transition",rng={0,50000},school=1}
+t[1304520]={cast=0,n="Amethrax Phase Transition",rng={0,50000},school=1}
+t[1304521]={cast=0,dur=2000,n="Amethrax Phase Transition",rng={0,0},school=1}
+t[1304522]={cast=0,dur=-1,n="Amethyst Empowerment",rng={0,0},school=32}
 t[1304536]={cast=0,n="Lightning Strike",rng={0,0},school=1}
 t[1304594]={ad="Increases hitpoints by 300.\n15% melee haste.\n10 mana regen every 5 sec.",cast=0,d="Increases hitpoints by 300. 15% haste to melee attacks. 10 mana regen every 5 sec.",dur=3600000,n="Warchief's Blessing",rng={0,50000},school=1}
 t[1304678]={ad="Increases hitpoints by 300. \n15% melee and spell haste.\n10 mana regen every 5 sec.",cast=0,d="Increases hitpoints by 300. 15% haste to all spells and attacks. 10 mana regen every 5 sec.",dur=3600000,n="Might of Stormwind",rng={0,50000},school=1}
@@ -2014,19 +2493,46 @@ t[1304778]={ad="Stamina increased by 10%.",cast=0,dur=7200000,n="Sayge's Dark Fo
 t[1304780]={ad="Agility increased by 10%.",cast=0,dur=7200000,n="Sayge's Dark Fortune of Agility",rng={0,50000},school=32}
 t[1304782]={ad="Strength increased by 10%.",cast=0,dur=7200000,n="Sayge's Dark Fortune of Strength",rng={0,50000},school=32}
 t[1304806]={cast=0,n="Excavation Tools stowed",rng={0,0},school=1}
+t[1304853]={cast=0,n="Convo - Earth/Fire",rng={0,0},school=1}
 t[1304886]={cast=0,dur=-1,n="(DNT) Death Transform",rng={0,50},school=1}
+t[1304890]={cast=0,d="Umbrinoth summons a Nether Portal at a nearby location that periodically summons Fel Imps to assault enemies.",dur=15000,n="Nether Tear",rng={0,100},school=32}
+t[1304892]={cast=0,d="Umbrinoth summons a Nether Portal at a nearby location that periodically summons Fel Imps to assault enemies.",dur=15000,n="Nether Tear",rng={0,100},school=32}
 t[1304898]={cast=0,n="(DNT) Death Transform",rng={0,50},school=1}
+t[1304907]={cast=0,n="Convo - Earth/Water",rng={0,0},school=1}
+t[1304911]={cast=0,n="Convo - Earth/Wind",rng={0,0},school=1}
+t[1304912]={cast=0,n="Convo - Fire/Water",rng={0,0},school=1}
+t[1304913]={cast=0,n="Convo - Fire/Wind",rng={0,0},school=1}
+t[1304914]={cast=0,n="Convo - Water/Wind",rng={0,0},school=1}
+t[1304936]={cast=1000,d="Inflicts 80 to $m2 Frost damage to nearby enemies within $a1 yds.",n="Furious Smash",rng={0,0},school=16}
+t[1304937]={cast=0,dur=-1,n="Giant Crystal AoE",rng={0,0},school=1}
+t[1304938]={cast=0,n="Spawn Dest Stalker For Crystal",rng={0,0},school=1}
+t[1304939]={cast=0,dur=-1,n="Faulty Wiring",rng={0,0},school=1}
+t[1304940]={cast=0,n="Faulty Wiring",rng={0,10},school=1}
 t[1304941]={cast=0,dur=-1,lvl=1,n="Jorell's Lab",rng={0,40},school=1}
+t[1304942]={cast=0,n="Faulty Wiring",rng={0,10},school=1}
+t[1304943]={cast=0,dur=30000,n="Tiny Crystal AoE",rng={0,0},school=1}
+t[1304944]={cast=0,n="Spawn Dest Stalker For Tiny Crystal",rng={0,0},school=1}
+t[1304967]={cast=0,dur=60000,n="Totemic Resurgence",rng={0,0},school=1}
 t[1304982]={ad="Unkillable without a Stone of Binding.",cast=0,dur=-1,n="Allistarj's Resolve",rng={0,0},school=1}
 t[1304986]={ad="Unkillable without a Stone of Binding.",cast=0,dur=-1,n="Grol's Rage",rng={0,0},school=1}
 t[1304989]={ad="Unkillable without a Stone of Binding.",cast=0,dur=-1,n="Defiled Soul",rng={0,0},school=1}
 t[1304998]={ad="Unkillable without a Stone of Binding.",cast=0,dur=-1,n="Sevine's Tether",rng={0,0},school=1}
 t[1305047]={ad="Cannot be bandaged again.",cast=0,dur=-1,n="Recently Bandaged",rng={0,100},school=1}
+t[1305053]={cast=3000,d="The Warden flings a flurry of shadow-infused knives at all enemies around her over $d, dealing 95 Shadow damage and leaving behind a pool of shadow that lasts for $d.",n="Shadow Barrage",rng={0,0},school=32}
+t[1305105]={cast=0,d="$@spelldesc1302987",n="Stalagmite Upheaval",rng={0,50000},school=16}
 t[1305116]={cast=3000,d="Throw the loosely tied pouch of tomb dust into The Great Sea.",dur=120000,focus=2314,n="Release Tomb Dust",rng={0,200},school=4}
 t[1305122]={cast=0,dur=10000,n="DNT",rng={0,0},school=64}
+t[1305127]={cast=3000,d="Amethrax releases stored amethyst energy.",n="Amethyst Expulsion",rng={0,0},school=1}
+t[1305128]={cast=0,n="Amethyst Expulsion",rng={0,50000},school=1}
+t[1305130]={cast=0,dur=-1,n="Crystal Target",rng={0,0},school=1}
 t[1305136]={cast=0,d="Another mug, aye.",dur=-1,lvl=1,n="Area",rng={0,40},school=1}
 t[1305137]={cast=0,dur=2000,n="DNT",rng={0,0},school=64}
 t[1305189]={ad="Damage increased by 30%.",cast=0,d="Increases the damage of nearby allies by 30% for 30 sec.",dur=30000,lvl=20,n="Soul of Stromgarde",rng={0,0},school=1}
+t[1305319]={cast=0,dur=-1,n="(DNT) Combat Pulse",rng={0,0},school=1}
+t[1305327]={cast=0,d="The Warden creates an area of deep shadow that inflicts 15 Shadow damage every $1305343t1 sec.",dur=-1,n="Shadow Pool",rng={0,0},school=1}
+t[1305338]={ad="Inflicts 40 Frost damage every $t1 sec.",cast=0,d="A patch of upheaved snow that inflicts 40 Frost damage to any enemy standing on it every $t1 sec.",dur=-1,n="Snowdrift",rng={0,50000},school=16}
+t[1305343]={ad="15 Shadow damage every $t1 sec.",cast=0,d="$@spelldesc1305327",dur=-1,n="Shadow Pool",rng={0,100},school=32}
+t[1305350]={ad="Rooted.",cast=0,d="Roots the target and nearby allies in place for 6 sec.",dur=6000,n="Trap of Night",rng={0,0},school=1}
 t[1305356]={cast=0,dur=-1,n="Mirage",rng={0,0},school=1}
 t[1305394]={cast=0,d="Delivers a fatal wound for 236 Physical damage. Deals 75% increased damage to targets below 25% health.",lvl=40,n="Fatal Wound",rng={0,100},school=1}
 t[1305398]={cast=0,d="Sends a shadowy bolt at the enemy, causing 140 Shadow damage.",lvl=30,n="Shadow Bolt",rng={0,100},school=32}
@@ -2045,10 +2551,14 @@ t[1305732]={cast=0,d="Healing spells have a chance to call forth an Onyxia Whelp
 t[1305748]={cast=3000,cost=90,d="Inflicts Fire damage to an enemy.",gcd=1500,lvl=20,n="Fireball",rng={0,40},school=4}
 t[1305819]={ad="All attributes reduced by 30.",cast=1000,d="Reduces all of an enemy's attributes by 30 for 30 min.",dur=1800000,lvl=15,n="Curse of Twilight",rng={0,30},school=32}
 t[1305855]={ad="Chance to hit with attacks reduced by $S1%.",cast=0,d="Kargra's eyes see beyond the mortal realms, reducing her chance to hit with attacks by $S1%.",dur=-1,n="Blind",rng={0,0},school=1}
+t[1305867]={ad="4.5 Arcane damage inflicted every $t2 sec.",cast=1900,d="An initial blast of 36 Arcane damage followed by 4.5 Arcane damage inflicted every $t2 sec.\n",dur=5000,n="Geode Pulse",rng={0,50000},school=64}
+t[1305868]={cast=0,n="Geode Pulse",rng={0,50000},school=1}
+t[1305869]={cast=0,n="Geode Pulse",rng={0,50000},school=1}
 t[1305943]={ad="Carrying an unstable potion. It will destabilize and become inert in 5 minutes.",cast=0,dur=300000,n="Carrying Unstable Potion",rng={0,0},school=1}
 t[1305964]={cast=0,n="Give Potion",reag={[279023]=1},rng={0,0},school=1}
 t[1305967]={cast=0,n="[DNT] Initialize Currency - Class Talent Reset Charges",rng={0,0},school=1}
 t[1305992]={cast=0,n="[DNT] Initialize Currency - Legacy Talent Reset Charges",rng={0,0},school=1}
+t[1305995]={cast=0,dur=-1,n="Summon Giant Crystal",rng={0,0},school=1}
 t[1306076]={ad="In a Forest or Grassland area, movement speed increased by 5%.",cast=0,d="Movement speed increased by 5% in Forest and Grassland areas.",dur=-1,n="Grovewalker",rng={0,0},school=1}
 t[1306126]={cast=3000,d="Allows the miner to smelt a chunk of heavy thorium ore into a heavy thorium bar. Smelting heavy thorium requires a molten foundry.",focus=2259,n="Smelt Heavy Thorium",reag={[248815]=1},rng={0,0},school=1}
 t[1306128]={cast=0,d="Collect the appearances of this armor set.",n="Ensemble: Veteran Adventurer's Outdoor Wear",rng={0,0},school=32}
@@ -2056,6 +2566,7 @@ t[1306158]={cast=0,d="Increases healing done by up to 22 and damage done by up t
 t[1306160]={ad="Healing done increased by up to 22 and damage done increased by up to 7.",cast=0,d="Increases healing done by up to 22 and damage done by up to 7 for all magical spells and effects.",dur=-1,lvl=60,n="Moonweave",rng={0,0},school=1}
 t[1306224]={ad="Immobilized.",cast=0,d="Inflicts Frost damage to nearby enemies, immobilizing them for up to 12 sec.",dur=12000,lvl=20,n="Drowning Grasp",rng={0,0},school=16}
 t[1306225]={ad="Immobilized.",cast=0,d="Inflicts Frost damage to nearby enemies, immobilizing them for up to $d.",lvl=20,n="Drowning Grasp",rng={0,0},school=16}
+t[1306262]={ad="20 Arcane damage inflicted every $t1 sec.",cast=0,d="20 Arcane damage inflicted every $t1 sec.\n",dur=-1,n="Unstable Amethyst",rng={0,100},school=64}
 t[1306267]={ad="Carving traveler's marks.",cast=3000,cd=1800000,d="Place a Traveler's Sign that lasts for 1 min. A message can be written on the sign, causing it to last for 1 hour and making it visible to other players.",dur=60000,n="Traveler's Mark",rng={0,2},school=1}
 t[1306284]={cast=0,d="Shoots at an enemy, inflicting Physical damage.",lvl=20,n="Shoot",rng={0,50},school=1}
 t[1306362]={cast=0,d="Reduces the hit chance of Root and Snare effects against you by 15%.",n="Resist Snare/Root 15",rng={0,0},school=1}
@@ -2130,7 +2641,7 @@ t[1306675]={ad="Inflict 57 Fire damage.",cast=0,d="Inflict 57 Fire damage.",lvl=
 t[1306676]={cast=0,d="Deals 57 damage whenever you block. Damage range and school change with the Season.",lvl=60,n="Bulwark of Lost Seasons",rng={0,0},school=1}
 t[1306677]={ad="Inflict 57 Nature damage.",cast=0,d="Inflict 57 Nature damage.",lvl=60,n="Bulwark of Lost Seasons",rng={0,100},school=8}
 t[1306678]={ad="Inflict 57 Shadow damage.",cast=0,d="Inflict 57 Shadow damage.",lvl=60,n="Bulwark of Lost Seasons",rng={0,100},school=32}
-t[1306679]={ad="Inflict 57 Frost damage.",cast=0,d="Inflict 57 Frost damage.",lvl=60,n="Bulwark of Lost Seasons",rng={0,100},school=32}
+t[1306679]={ad="Inflict 57 Frost damage.",cast=0,d="Inflict 57 Frost damage.",lvl=60,n="Bulwark of Lost Seasons",rng={0,100},school=16}
 t[1306680]={cast=0,d="Reduces the hit chance of Fear effects against you by 5%.",n="Resist Fear 05",rng={0,0},school=1}
 t[1306681]={cast=0,d="Improves your chance to hit with Off Hand attacks by ${2}.1%.",n="Increased Off Hand Hit 02",rng={0,0},school=1}
 t[1306682]={cast=0,d="Misses with Rumination have a $h% chance to strike again.",n="Rumination",rng={0,100},school=1}
@@ -2154,7 +2665,7 @@ t[1306762]={cast=0,dur=-1,n="Zephras Isle",rng={0,0},school=1}
 t[1306765]={cast=0,d="Strike your ranged target with a Storm Shot for 105 Nature damage.",lvl=1,n="Storm Shot",rng={0,50000},school=8}
 t[1306781]={cast=0,dur=12000,n="Dummy",rng={0,0},school=1}
 t[1306786]={cast=0,d="Judgement casts against Beasts reduce the remaining cooldown on Holy Strike by ${1000/-1000}.1 sec.",n="Libram of the Wild Sky",rng={0,100},school=1}
-t[1306794]={cast=5000,d="Elune empowers the Huntress with rage, inflicting 85 Arcane damage to enemies within $a yds and inflicting 35 Arcane damage every $t2 sec.",dur=15000,n="Lunar Rage",rng={0,60},school=64}
+t[1306794]={cast=5000,d="Elune empowers the Huntress with rage, inflicting 85 Arcane damage to enemies within $a yds and inflicting 65 Arcane damage every $t2 sec.",dur=15000,n="Lunar Rage",rng={0,60},school=64}
 t[1306798]={cast=0,d="You have $sk134/$<sc> skill in $@spellname1306798.\n\nLevel $PL target:\nHit, Dodge, and Parry: ${$<hdp>}.1%\nCritical Hit: ${$<cr>}.1%\nGlancing Blow Penalty: ${$<gp>}%\nGlancing Blow Chance: ${$<gc>}%\n$@expandkey[\nLevel ${$PL+1} target:\nHit, Dodge, and Parry: ${$<hdp1>}.1%\nCritical Hit: ${$<cr1>}.1%\nGlancing Blow Penalty: ${$<gp1>}%\nGlancing Blow Chance: ${$<gc1>}%\n\nLevel ${$PL+2} target:\nHit, Dodge, and Parry: ${$<hdp2>}.1%\nCritical Hit: ${$<cr2>}.1%\nGlancing Blow Penalty: ${$<gp2>}%\nGlancing Blow Chance: ${$<gc2>}%\n\nLevel ${$PL+3} target:\nHit, Dodge, and Parry: ${$<hdp3>}.1%\nCritical Hit: ${$<cr3>}.1%\nGlancing Blow Penalty: ${$<gp3>}%\nGlancing Blow Chance: ${$<gc3>}%\n\n$@spelldesc1302929\n]",n="Feral Combat",rng={0,0},school=1}
 t[1306800]={ad="Disguised as a Defias operative.",cast=0,cd=1800000,d="Disguise yourself as a Defias operative from Alcaz Island for 10 min.",dur=600000,n="Alcaz Operative",rng={0,0},school=1}
 t[1306811]={ad="Arcane damage inflicted every $t1 sec.",cast=0,d="Burns the enemy for Arcane damage and inflicts additional damage over $d.",n="Lunar Rage",rng={0,100},school=64}
@@ -2303,10 +2814,14 @@ t[1308178]={cast=3000,focus=2267,n="Whimsical Waistwrap",reag={[4305]=2,[4375]=1
 t[1308179]={cast=3000,focus=2267,n="Gizmo Girdle",reag={[2319]=4,[4375]=2,[4382]=1},rng={0,0},school=1}
 t[1308180]={cast=3000,focus=2267,n="Clanking Cord",reag={[2319]=4,[4363]=1,[4371]=2},rng={0,0},school=1}
 t[1308182]={cast=3000,focus=2267,n="Serrated Strap",reag={[3575]=1,[4363]=2,[4371]=1},rng={0,0},school=1}
-t[1308183]={cast=3000,focus=2267,n="Floppy Goggles",reag={[4339]=4,[4389]=1,[5507]=1},rng={0,0},school=1}
+t[1308183]={cast=3000,focus=2267,n="Floppy Goggles",reag={[4339]=2,[4389]=1,[5507]=1},rng={0,0},school=1}
 t[1308184]={cast=3000,focus=2267,n="Bent Goggles",reag={[4234]=8,[4389]=1,[5507]=1},rng={0,0},school=1}
 t[1308185]={cast=3000,focus=2267,n="Stuckbutton Goggles",reag={[4234]=8,[4389]=1,[5507]=1},rng={0,0},school=1}
 t[1308186]={cast=3000,focus=2267,n="Dented Goggles",reag={[3860]=2,[4389]=1,[5507]=1},rng={0,0},school=1}
+t[1308190]={ad="Stunned.",cast=0,d="Stuns the target for 10 sec sec.",dur=10000,n="Paralyzing Venom",rng={0,8},school=1}
+t[1308194]={cast=4000,d="Traps the target in a web.",n="Coiled Gallows",rng={0,200},school=1}
+t[1308206]={cast=0,n="Fixate",rng={0,0},school=1}
+t[1308207]={ad="Fixated.",cast=1000,dur=20000,n="Fixate",rng={0,200},school=1}
 t[1308215]={cast=0,n="Blue Transmutation",reag={[11184]=5},rng={0,40},school=1}
 t[1308216]={cast=0,n="Blue Infusion",reag={[11184]=5},rng={0,40},school=1}
 t[1308220]={cast=0,n="Red Transmutation",reag={[11186]=5},rng={0,40},school=1}
@@ -2321,6 +2836,10 @@ t[1308247]={cast=0,d="Offer the flesh to Carnage, the Razormaw alpha.",n="Malign
 t[1308250]={ad="Blessed by Cenarius.",cast=0,d="Receive Cenarius' Gift for 5 min.",dur=300000,n="Gift of Cenarius",rng={0,0},school=1}
 t[1308263]={cast=0,n="Create Arcane Censer",rng={0,30},school=1}
 t[1308283]={cast=0,ccd=1500,d="Right Click to summon and dismiss your Shadowgale Squirrel.",dur=-1,n="Summon Shadowgale Squirrel",rng={0,0},school=1}
+t[1308288]={cast=0,dur=-1,n="Life Mate",rng={0,0},school=1}
+t[1308289]={ad="Sharing health with Broodweaver Arrax.",cast=0,dur=-1,n="Life Mate",rng={0,50000},school=1}
+t[1308290]={ad="Sharing health with Khalith the Dreadspinner.",cast=0,dur=-1,n="Life Mate",rng={0,50000},school=1}
+t[1308291]={cast=0,dur=-1,n="Life Mate",rng={0,0},school=1}
 t[1308302]={cast=0,n="Camping",rng={0,0},school=1}
 t[1308318]={ad="Subjugating control.",cast=0,dur=-1,n="Dominate Will",rng={0,20},school=1}
 t[1308351]={cast=0,d="Increases damage and healing done by up to 21 for all magical spells and effects. This effect is doubled in Snowy areas.",n="Snowrunners",rng={0,0},school=1}
@@ -2328,6 +2847,11 @@ t[1308352]={ad="In a Snowy area, spell damage and healing increased by an additi
 t[1308377]={cast=3000,d="Use at the Ambermill Leyline Focus to create the Tome of Dalaran.",focus=2327,n="Create Tome of Dalaran",rng={0,0},school=1}
 t[1308379]={cast=3000,n="Opening",rng={0,5},school=1}
 t[1308380]={cast=0,cd=5000,n="Push Loot",rng={0,0},school=1}
+t[1308410]={cast=0,d="$@spelldesc<1293401>",n="(DNT) Summon Cosmetic Tears",rng={0,10},school=1}
+t[1308413]={cast=0,d="Summons a Corrupted Tear.",dur=-1,n="(DNT) Summon Cosmetic Tear",rng={0,50000},school=1}
+t[1308426]={cast=0,d="Summons a Corrupted Tear.",dur=-1,n="(DNT) Summon Cosmetic Tear",rng={0,50000},school=1}
+t[1308427]={cast=0,d="$@spelldesc<1293401>",n="(DNT) Summon Cosmetic Tears",rng={0,10},school=1}
+t[1308435]={cast=0,n="(DNT) Corrupted Tear Spawn Cosmetic",rng={0,0},school=1}
 t[1308461]={cast=0,dur=5000,gcd=1500,lvl=22,n="Rift Portal",rng={0,50000},school=32}
 t[1308462]={cast=0,dur=10000,n="Quest Invisibility",rng={0,0},school=1}
 t[1308463]={ad="Inflicting $w1 Shadow damage every $t1 sec.",cast=0,d="Split the target in two, inflicting $o1 Shadow damage over 5 sec. Deals 3 times as much damage if applied while in front of the target.",dur=5000,lvl=50,n="Split",rng={0,100},school=32}
@@ -2341,7 +2865,10 @@ t[1308526]={cast=0,n="Goaz Stone",rng={0,100},school=1}
 t[1308527]={ad="Activating.",cast=0,cd=10000,d="$@spelldesc1307423",dur=5000,n="Goaz Stone",rng={0,10},school=1}
 t[1308528]={cast=0,cd=10000,d="Activate a Goaz Warder.",n="Goaz Stone",rng={0,0},school=1}
 t[1308531]={ad="In a Forest or Grassland area, restoring 4 Mana every 5 sec.",cast=0,d="Restores 4 Mana per 5 sec in Forest and Grassland areas.",dur=-1,n="Wisdom of Ursol",rng={0,0},school=1}
+t[1308537]={cast=0,d="The death of a Pit Lord causes a violent tear in the twisting nether that rends outward, dealing $1312982 Fire damage to enemies within $1312982a1 yds.",dur=4000,n="Fiery Remains",rng={0,0},school=4}
+t[1308567]={cast=0,n="Teleport",rng={0,0},school=1}
 t[1308568]={ad="Damage healed every $t1 sec.",cast=0,cost=90,d="Heals an ally every $t1 sec. for 12 sec.",dur=12000,gcd=1500,lvl=4,n="Rejuvenation",rng={0,40},school=8}
+t[1308571]={ad="Inflicting30 Shadow damage every $t sec.",cast=1000,dur=-1,n="Eyes of Elune",rng={0,30},school=32}
 t[1308643]={cast=0,dur=110000,n="Timer",rng={0,0},school=1}
 t[1308646]={cast=0,dur=21600000,n="Summon",rng={0,15},school=1}
 t[1308651]={ad="Rapidly cooling the target.",base=20,cast=0,dur=20000,gcd=1500,lvl=20,max=25,n="Chill",r="Rank 1",rng={0,30},school=16}
@@ -2350,6 +2877,9 @@ t[1308660]={cast=0,dur=45000,n="Timer",rng={0,0},school=1}
 t[1308663]={ad="Walking on air.",cast=0,d="Glide downward through the air for 1 min while controlling your direction of travel.",dur=60000,lvl=1,n="Walk on Air",r="Racial",rng={0,0},school=8}
 t[1308664]={cast=0,dur=17000,n="Timer",rng={0,0},school=1}
 t[1308665]={cast=0,dur=21600000,n="Summon",rng={0,15},school=1}
+t[1308666]={cast=0,d="Summons an Owl to accompany you until dismissed.",dur=-1,gcd=1500,n="Summon Owl",rng={0,0},school=32}
+t[1308667]={cast=2000,cost=90,d="Hurls a bolt of dark magic at an enemy, inflicting Shadow damage.",gcd=1500,lvl=20,n="Shadow Bolt",rng={0,40},school=32}
+t[1308668]={ad="Physical damage taken is increased by 25.",cast=0,d="Increases the Physical damage taken by an enemy by 25 for 10 min.",dur=600000,n="Curse of Blood",rng={0,20},school=32}
 t[1308704]={ad="Cursed by the Eye of Paleth!\nPhysical damage dealt is reduced by 8.\nCasting speed reduced by 20%.",cast=0,d="Curses a target by lowering damage done by 8 for 2 min",dur=120000,lvl=26,n="Curse of the Eye",rng={0,5},school=1}
 t[1308705]={ad="Cursed by the Eye of Paleth!\nPhysical damage dealt is reduced by 8.\nCasting speed reduced by 20%.",cast=0,d="Curses a target by lowering damage done by 8 for 2 min",dur=120000,lvl=26,n="Curse of the Eye",rng={0,5},school=1}
 t[1308707]={cast=0,d="Curses an enemy with the Eye of Paleth, reducing the Physical damage it deals by 8 and slowing its spellcasting by 20% for 2 min.",lvl=26,n="Curse of the Eye",rng={0,5},school=1}
@@ -2365,6 +2895,12 @@ t[1308817]={ad="Critical strike chance increased by ${14/14}.1%.",cast=0,dur=-1,
 t[1308836]={cast=0,d="Gain the ability to display the \"Bloodsail Admiral\" title on this character as long as you remain in good standing with the Bloodsail Buccaneers.",n="Bloodsail Admiral Title",rng={0,0},school=1}
 t[1308843]={ad="Damage and healing done by magical spells and effects increased by up to 50.",cast=0,d="Increases damage and healing done by magical spells and effects by up to 50 for 10 sec.",dur=10000,lvl=60,n="Hexcalibur",rng={0,100},school=32}
 t[1308854]={cast=0,dur=10000,n="Timer",rng={0,0},school=1}
+t[1308855]={ad="Immune to all attacks and spells, but unable to act.",cast=1000,cost=100,d="Banishes an enemy, preventing all action but making it invulnerable for up to 5 sec. Only one target can be banished at a time.",dur=5000,gcd=1500,lvl=28,n="Banish",reag={[6265]=1},rng={0,30},school=32}
+t[1308856]={ad="Inflict 85 Shadow damage after 15 sec.",cast=0,cost=300,d="Curses the target with impending doom, inflicting 85 Shadow damage after 15 sec. ",dur=15000,gcd=1500,lvl=60,n="Curse of Doom",rng={0,30},school=32}
+t[1308857]={ad="Healing effects reduced by 50%.",cast=0,d="Inflicts 200% weapon damage and leaves the target wounded, reducing the effectiveness of any healing by 50% for 5 sec.",dur=5000,lvl=1,n="Mortal Strike",ptype=1,rng={0,10},school=1}
+t[1308858]={cast=0,d="Adds a chance for additional attacks.",lvl=14,n="Thrash",rng={0,0},school=1}
+t[1308859]={cast=0,d="Gives you 1 extra attacks.",n="Thrash",rng={0,0},school=1}
+t[1308860]={cast=0,d="Hits an enemy with an anti-mana bolt. For each point of mana consumed by the bolt, the target takes $e1 damage.",n="Mana Burn",rng={0,40},school=32}
 t[1308861]={cast=0,dur=300000,n="Summon",rng={0,15},school=1}
 t[1308870]={cast=0,d="Right Click to summon and dismiss your weevil.",dur=-1,n="Summon Weevil K. Neevil",rng={0,0},school=1}
 t[1308883]={cast=0,dur=60000,n="Create",rng={0,2},school=1}
@@ -2381,19 +2917,28 @@ t[1308893]={cast=0,cd=500,dur=3600000,n="Traveler's Sign",rng={0,0},school=1}
 t[1308894]={cast=0,cd=500,dur=3600000,n="Traveler's Sign",rng={0,0},school=1}
 t[1308895]={cast=0,cd=500,dur=3600000,n="Traveler's Sign",rng={0,0},school=1}
 t[1308896]={cast=0,cd=500,dur=3600000,n="Traveler's Sign",rng={0,0},school=1}
+t[1308908]={ad="The Guardian Effigy is fixating its gaze on you!",cast=0,dur=15000,n="Mark of the Raven",rng={0,50000},school=1}
 t[1308910]={ad="Removes 1 poison effect.",base=8,cast=0,d="Remove 1 poison effect.",lvl=8,n="Venomclasp Cleansing",rng={0,100},school=2}
 t[1308911]={cast=0,d="Your healing spells have a $h% chance to remove 1 Poison effect from the target.",lvl=20,n="Venomclasp Cleansing",rng={0,100},school=8}
 t[1308913]={cast=0,d="Your melee attacks have a chance to grant Mana.",dur=-1,n="Manablade",rng={0,5},school=1}
 t[1308914]={cast=0,dur=-1,n="Iceknife",rng={0,5},school=1}
+t[1308915]={cast=3000,dur=10000,n="Mark of the Raven",rng={0,50000},school=1}
 t[1308917]={ad="Remove a Disarm effect.",cast=0,cd=300000,d="Remove 1 Disarm effect from target ally.",n="Mother's Watch",rng={0,40},school=1}
+t[1308918]={cast=0,n="Mark of the Raven",rng={0,50000},school=64}
+t[1308922]={cast=0,d="Fires a beam of lunar power that follows a player and deals $123456s1 Arcane damage every $123456t1 sec.",n="Mark of the Raven",rng={0,0},school=1}
 t[1308935]={cast=0,dur=-1,n="Striking",rng={0,5},school=1}
 t[1308937]={base=8,cast=0,d="Launches an Arcane Missile at the enemy, causing 24 Arcane damage.",lvl=8,max=12,n="Arcane Missile",rng={0,30},school=64}
 t[1308939]={cast=0,d="Fire Nova damage extends the duration of your Flame Shock on the target by ${1000/1000} sec. Against Beasts, this duration is extended by an additional ${2000/1000} sec.",n="Totem of Elders",rng={0,100},school=1}
+t[1308989]={cast=0,dur=-1,n="Heartbreak",rng={0,0},school=1}
+t[1308991]={cast=0,d="Instantly kills a charmed target.",n="Heartbreak",rng={0,15},school=1}
+t[1309003]={cast=0,dur=-1,n="Heartbreak",rng={0,0},school=1}
 t[1309005]={ad="Movement slowed by $w1%.",cast=0,d="Deal 54 Frost damage and slow movement speed by 40% for 5 sec. Strikes up to ${$x2-1} additional nearby enemies, may strike the original target multiple times.",dur=5000,lvl=30,n="Buriza-Do Spike",rng={0,100},school=16}
 t[1309013]={cast=0,n="DNT",rng={0,0},school=66}
+t[1309016]={ad="Physical damage dealt is increased by 300.\nAttack speed increased by 50%.",cast=0,d="Increases your attack speed by 50% and the Physical damage it deals by 300 for $d.",dur=-1,n="Love Crazed",rng={0,0},school=1}
 t[1309050]={cast=0,n="Cat Form",r="Shapeshift",rng={0,100},school=1}
 t[1309054]={ad="Stealthed. You will be revealed if you are too close to enemies or enter combat.",cast=0,d="Stealth to sneak around. Can only be used when out of combat.",dur=300000,n="Feline Blessing of the Silent Shadow",rng={0,0},school=1}
 t[1309062]={cast=0,d="Shred damage extends the duration of your Rake on the target by ${1000/1000} sec. Against Demons, this duration is extended by an additional ${2000/1000} sec.",n="Idol of Primal Attraction",rng={0,100},school=1}
+t[1309064]={cast=0,d="$@spelldesc1302766",dur=-1,n="Furious Smash",rng={0,50000},school=16}
 t[1309069]={ad="12.5 damage inflicted every $t1 sec.",cast=0,d="Inflicts 12.5 damage to an enemy every $t1 sec. for 12 sec.",dur=12000,n="Rend Flesh",rng={0,5},school=1}
 t[1309071]={cast=0,n="Intense Heat",r="Intense Heat",rng={0,0},school=4}
 t[1309072]={ad="Inflicts 12 Fire damage every $t1 sec to all nearby units.",cast=0,d="Inflicts 12 Fire damage every $t1 sec to units within $1309071a1 yds.",dur=10000,n="Intense Heat",rng={0,0},school=4}
@@ -2403,6 +2948,8 @@ t[1309143]={cast=0,dur=3600000,n="Timer",rng={0,0},school=1}
 t[1309170]={ad="Healing reduced by 100%.",cast=0,dur=15000,n="[DNT] Can't Be Healed",rng={0,5},school=1}
 t[1309189]={cast=0,n="Deathblow",rng={0,50},school=1}
 t[1309191]={cast=0,d="Deal 70 Arcane damage to the target. Deals 3 times as much damage if the target is casting.",lvl=60,n="Riftbite",rng={0,100},school=64}
+end)()
+;(function() local t = D.spell
 t[1309208]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable prideclaw.",dur=-1,lvl=1,n="Cerulean Prideclaw",rng={0,0},school=1}
 t[1309214]={cast=0,dur=-1,n="(DNT) Death Warning",rng={0,0},school=1}
 t[1309230]={cast=0,d="Reduces the hit chance of Root and Snare effects against you by 10%.",n="Resist Snare/Root 10",rng={0,0},school=1}
@@ -2413,7 +2960,7 @@ t[1309268]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons
 t[1309270]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable warden saber.",dur=-1,lvl=1,n="Brown Warden Saber Mount",rng={0,0},school=1}
 t[1309271]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable warden saber.",dur=-1,lvl=1,n="Gray Warden Saber Mount",rng={0,0},school=1}
 t[1309272]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable warden saber.",dur=-1,lvl=1,n="White Warden Saber Mount",rng={0,0},school=1}
-t[1309283]={ad="Increases backwards run speed by 140%.",cast=0,d="Increases movement speed while walking backwards by 140% for 10 sec.",dur=10000,n="!deepS",rng={0,0},school=1}
+t[1309283]={ad="Increases backwards run speed by 200%.",cast=0,d="Increases movement speed while walking backwards by 200% for 10 sec.",dur=10000,n="!deepS",rng={0,0},school=1}
 t[1309310]={cast=1000,n="Opening",rng={0,5},school=1}
 t[1309315]={ad="2 Nature damage inflicted every $t1 sec.",cast=0,d="Poisons target for 2 Nature damage every $t1 sec for 10 sec.",dur=10000,n="Poison",rng={0,50000},school=8}
 t[1309318]={ad="Attack Power increased by 60. This effect is doubled against Demons.",cast=0,d="Increases Attack Power by 60 for 10 sec. This effect is doubled against Demons.",dur=10000,n="Avatar of Vengeance",rng={0,100},school=32}
@@ -2467,6 +3014,7 @@ t[1309635]={base=48,cast=0,ccd=18000,cost=250,d="A word of dark binding that inf
 t[1309636]={base=56,cast=0,ccd=18000,cost=340,d="A word of dark binding that inflicts 448 Shadow damage to the target. If your target is not killed by Shadow Word: Death, you take backlash damage equal to 30% of your maximum health.",gcd=1500,lvl=56,max=61,n="Shadow Word: Death",r="Rank 4",rng={0,30},school=32}
 t[1309678]={d="[NYI] Grants you a shield which absorbs up to 0 damage over $d. Fire damage is reduced by $s2% while the shield is active.",n="Flamebreak Talisman"}
 t[1309685]={cast=0,cd=600000,d="Reach into the bag and hope for the best.",n="Satchel of Potions",rng={0,0},school=4}
+t[1309693]={cast=0,dur=3000,n="(DNT) Dummy Heartbreak Aura",rng={0,15},school=1}
 t[1309702]={cast=0,dur=10000,n="Spawn Forsaken Adventurer",rng={0,0},school=1}
 t[1309718]={ad="Stunned.",cast=0,d="If an enemy strikes the imbiber, the attacker is struck by a swift axe, pinning them to the ground temporarily.",gcd=1500,lvl=1,n="Axe Pin",r="Rank 1",rng={0,40},school=1}
 t[1309719]={ad="Stunned.",cast=0,d="Stuns an enemy, rendering it unable to move or attack for 4 sec.",dur=4000,lvl=26,n="Axe Pin",rng={0,40},school=1}
@@ -2508,6 +3056,7 @@ t[1310148]={cast=0,n="Regenesis",reag={[11188]=15},rng={0,40},school=1}
 t[1310151]={cast=0,n="Regenesis",reag={[11186]=15},rng={0,40},school=1}
 t[1310155]={ad="Carrying an unstable potion. It will destabilize and become inert in 5 minutes.",cast=0,n="Carrying Unstable Potion",rng={0,0},school=1}
 t[1310156]={cast=500,n="Opening",rng={0,5},school=1}
+t[1310158]={cast=0,n="Frigid Squall",rng={0,100},school=1}
 t[1310161]={cast=0,dur=1800000,n="Eating...",rng={0,0},school=1}
 t[1310162]={cast=0,dur=7000,n="Eating...",rng={0,0},school=1}
 t[1310163]={cast=0,n="Eating...",rng={0,0},school=1}
@@ -2532,6 +3081,7 @@ t[1310243]={ad="Physical damage inflicted every $t1 sec.",cast=0,d="Inflicts Phy
 t[1310251]={cast=2000,n="Roar",rng={0,0},school=1}
 t[1310266]={cast=0,n="Radiating Heat",rng={0,0},school=4}
 t[1310267]={ad="Inflicts 12 Fire damage every $t1 sec to all nearby units.",cast=0,d="Inflicts 12 Fire damage every $t1 sec to units within $1310266a1 yds.",dur=-1,n="Radiating Heat",rng={0,0},school=4}
+t[1310274]={cast=0,dur=2000,n="Stalagmite Upheaval",rng={0,50000}}
 t[1310285]={ad="Transformed into a satyr. Speaking demonic, and casting speed is reduced by $S4%.",cast=3000,d="Transforms a random enemy within $R1 yds into a satyr for $D sec. They're forced to speak demonic, and their casting speed is reduced by $S4%.",dur=300000,n="Curse of the Satyr",rng={0,0},school=1}
 t[1310296]={ad="Allows walking over water and water-like surfaces.",cast=0,d="Walk on water for $d.",dur=-1,lvl=15,n="Water Walking",rng={0,0},school=1}
 t[1310308]={cast=0,d="Improves your chance to get a critical strike with ranged weapons by ${2}.1%.",n="Ranged Crit Bonus +02",rng={0,0},school=1}
@@ -2571,6 +3121,7 @@ t[1310513]={cast=0,ccd=6000,cost=150,d="Strikes an enemy with a lightning bolt t
 t[1310514]={ad="Movement speed reduced by 80%.",cast=0,d="Blast the target with a frigid wind inflicting 35 Frost damage to all enemies within $a1 yds and reducing their movement speed by 80% for 6 sec.\n",dur=6000,n="Howling Blast",rng={0,40},school=16}
 t[1310515]={ad="Melee attack power reduced by 25.",cast=0,d="Reduces the melee attack power of nearby enemies by 25 for 8 sec.",dur=8000,n="Demoralizing Roar",rng={0,0},school=1}
 t[1310516]={cast=0,dur=3000,n="Lightning Strike",rng={0,0},school=1}
+t[1310530]={ad="Movement speed slowed by $S1%.",cast=0,d="Sticky webs bind the target's feet, slowing their movement speed by $S1% as long as they remain within the webbing.",dur=-1,n="Binding Webs",rng={0,150},school=1}
 t[1310532]={cast=0,d="Grants your melee and ranged attacks against enemies afflicted by Hunter's Mark a 10% chance to allow an activation of Mongoose Bite. Lasts 10 sec.",n="Expose Prey",rng={0,0},school=1}
 t[1310533]={cast=0,d="Your Mongoose Bite also causes the target to Bleed for damage equal to 40% of the damage done by Mongoose Bite over 21 sec",n="Lacerating Strikes",rng={0,0},school=1}
 t[1310536]={ad="Bleeding for $w1 damage every $t1 sec.",base=1,cast=0,d="Wounds the target causing them to bleed for $o1 damage over 21 sec.",dur=21000,lvl=1,n="Lacerating Strikes",rng={0,100},school=1}
@@ -2595,6 +3146,7 @@ t[1310725]={ad="Regenerating 1% of total health every $t1 sec.",cast=0,dur=-1,n=
 t[1310726]={ad="Mongoose Bite activated.",cast=0,d="Follows a successful block, dodge or parry.",dur=10000,n="Expose Prey",rng={0,0},school=1}
 t[1310728]={cast=0,d="Increases the maximum number of targets you may have Sapped by 1, and increases your movement speed by 35% for 3 sec after Sapping a target.",n="Quick Getaway",rng={0,0},school=1}
 t[1310735]={cast=0,d="Your melee attacks store a copy of your active Seal for 15 sec, stacking up to $1311701u times. Landing an attack with a different Seal consumes all stacks, giving the stored Seal its normal chance to activate once per stack.",n="Unsealed Wrath",rng={0,0},school=1}
+t[1310753]={ad="50 Arcane damage every $t1 sec.",cast=0,dur=-1,n="Mark of the Raven",rng={0,100},school=64}
 t[1310785]={ad="Shot range increased by 10.",base=48,cast=4000,cd=15000,cost=365,d="A long-range shot that deals ranged damage plus 450 and increases the range of your next $n Shots by 10 yards for 10 sec.",dur=10000,gcd=1500,lvl=48,n="Sniper Shot",r="Rank 2",rng={8,45},school=1}
 t[1310786]={ad="Shot range increased by 10.",base=58,cast=4000,cd=15000,cost=365,d="A long-range shot that deals ranged damage plus 590 and increases the range of your next $n Shots by 10 yards for 10 sec.",dur=10000,gcd=1500,lvl=58,n="Sniper Shot",r="Rank 3",rng={8,45},school=1}
 t[1310831]={ad="Enraged. Damage done increased by 10%.",base=40,cast=0,dur=18000,lvl=40,n="Bestial Wrath",rng={0,0},school=1}
@@ -2621,11 +3173,16 @@ t[1311015]={ad="Absorbs $w1 damage.",cast=0,cd=300000,cost=110,d="When activated
 t[1311022]={cast=0,d="Increases your chance to hit with your Off Hand weapon by 1000%.",n="[DNT] Test Offhand Hit",rng={0,0},school=1}
 t[1311033]={ad="Damage taken reduced by $w1%.",cast=0,d="Reduces the damage taken from all attacks by 0% for 6 sec.",dur=6000,lvl=35,n="Iron Creed",ptype=1,rng={0,0},school=1}
 t[1311034]={cast=0,d="Increases the threat generated by your Holy Strike ability by 30%. While Righteous Fury is active, Holy Strike also reduces your damage taken by 15% for 6 sec.",lvl=35,n="Iron Creed",rng={0,0},school=1}
+t[1311065]={cast=0,dur=-1,n="(DNT) Death Transform",rng={0,50},school=1}
 t[1311074]={cast=0,d="Gives your Judgement ability a 100% chance to return 60% of the Mana cost of the judged seal.",n="Sanctified Judgement",rng={0,0},school=1}
 t[1311077]={cast=0,d="Judging restores a portion of the Judged Seal's Mana cost.",n="Sanctified Judgement",rng={0,0},school=2}
 t[1311083]={cast=0,d="Increases all damage dealt by 2%. Increased by an additional 2% against Demon and Undead targets.",n="Crusade",rng={0,0},school=1}
 t[1311084]={cast=0,d="Increases your spell damage by up to 100% of your Intellect, and reduces the cast time of your Hammer of Wrath by ${1000/-1000}.1 sec.",n="Champion of the Light",rng={0,0},school=1}
 t[1311087]={cast=0,d="Increases the damage of your Holy Strike ability by 20% and causes it to refresh all Judgement effects on the target.",n="Sacred Arbiter",rng={0,0},school=1}
+t[1311115]={ad="Physical damage is increased by 50.\nAttack speed increased by 500%.\nMovement speed increased by 200%.",cast=0,d="Increases your attack speed by 500% and the Physical damage it deals by 50 for $d.",dur=-1,lvl=26,n="Enrage",rng={0,0},school=1}
+t[1311134]={ad="Spells and abilities cost zero mana, rage and energy. Haste increased by $S4%. \n\n$S3 Nature damage inflicted and a new stack is applied every $T3 sec.",cast=3000,d="The energies of the moonwell empower you, causing spells and abilities to cost zero mana, rage and energy and increasing haste by $S4%.\n\n$S3 Nature damage inflicted and a new stack is applied every $T3 sec.",n="Power Overwhelming",rng={0,0},school=8}
+t[1311137]={ad="Spells and abilities cost zero mana, rage and energy. Haste increased by $S4%. \n\n$S3 Nature damage inflicted and a new stack is applied every $T3 sec.",cast=0,d="The energies of the moonwell empower you, causing spells and abilities to cost zero mana, rage and energy and increasing haste by $S4%.\n\n$S3 Nature damage inflicted and a new stack is applied every $T3 sec.",dur=-1,n="Power Overwhelming",rng={0,0},school=8}
+t[1311158]={ad="Cannot be affected by Power Overwhelming.",cast=5000,d="Drenched in fel energies. Unable to be affected by Power Overwhelming for 30 sec.",dur=30000,n="Fel Drenched",rng={0,0},school=1}
 t[1311505]={cast=0,d="Dealing damage has a chance to deal 60 Nature damage to you or your current target. Deals 3 times as much damage to Dinosaurs.",n="Grounded Electroshocks",rng={0,0},school=1}
 t[1311523]={cast=0,n="Apply Poultice",rng={0,10},school=8}
 t[1311590]={base=50,cast=1500,ccd=6000,cost=1000,d="Applies Light's Vigil to a friendly target for 30 sec. The caster's next Holy Shock on the target incurs no cooldown and heals the target and their party for 487. Only one Vigil per Paladin may be active in each party.",gcd=1500,lvl=50,max=59,n="Light's Vigil",r="Rank 2",rng={0,40},school=2}
@@ -2642,15 +3199,20 @@ t[1311601]={cast=0,n="Light's Vigil",rng={0,0},school=1}
 t[1311604]={base=30,cast=0,d="Deals 134 Holy damage.",lvl=30,n="Holy Shock",r="Rank 1",rng={0,20},school=2}
 t[1311605]={base=30,cast=0,d="Heals 137 damage.",lvl=30,max=37,n="Holy Shock",r="Rank 1",rng={0,40},school=2}
 t[1311606]={base=30,cast=0,ccd=10000,cost=160,d="Blasts the target with Holy energy, causing 134 Holy damage to an enemy, or 137 healing to an ally.",gcd=1500,lvl=30,n="Holy Shock",r="Rank 1",rng={0,20},school=2}
+t[1311628]={ad="Inflicts 22 Frost damage every $t1 sec.",cast=0,d="Calls down a blizzard that lasts 10 sec, inflicting 22 Frost damage every $t1 sec. to all enemies in the area.",dur=-1,n="Blizzard",rng={0,50000},school=16}
 t[1311647]={base=1,cast=0,d="Deals additional Holy damage on melee attack.",lvl=1,n="Seal of Fury",r="Rank 1",rng={0,100},school=2}
 t[1311649]={ad="Melee attacks inflict an additional 5 Holy damage.",base=10,cast=0,cost=40,d="Fills you with divine fury for 30 sec, causing melee attacks to deal an additional 5 Holy damage. While a shield is equipped, each attack also grants an absorb shield equal to 100% of the Holy damage dealt. Only one Seal can be active on the Paladin at any one time.\n\nUnleashing this Seal's energy inflicts 19 Holy damage to an enemy and taunts the target to attack you for 3 sec.",dur=30000,gcd=1500,lvl=10,max=16,n="Seal of Fury",r="Rank 1",rng={0,0},school=2}
 t[1311650]={base=10,cast=0,d="Judge the target, dealing Holy damage.",lvl=10,max=16,n="Judgement of Fury",r="Rank 1",rng={0,100},school=2}
 t[1311654]={base=1,cast=0,d="Deals additional Holy damage on melee attack.",lvl=1,n="Seal of Fury",r="Rank 2",rng={0,100},school=2}
 t[1311655]={base=18,cast=0,d="Judge the target, dealing Holy damage.",lvl=18,max=24,n="Judgement of Fury",r="Rank 2",rng={0,100},school=2}
 t[1311656]={ad="Melee attacks inflict an additional 7 Holy damage.",base=18,cast=0,cost=60,d="Fills you with divine fury for 30 sec, causing melee attacks to inflict an additional 7 Holy damage. While a shield is equipped, each attack also grants an absorb shield equal to 100% of the Holy damage dealt. Only one Seal can be active on the Paladin at any one time.\n\nUnleashing this Seal's energy inflicts 30 Holy damage to an enemy and taunts the target to attack you for 3 sec.",dur=30000,gcd=1500,lvl=18,max=24,n="Seal of Fury",r="Rank 2",rng={0,0},school=2}
+t[1311670]={ad="Cannot be affected by Power Overwhelming.",cast=0,d="Drenched in fel energies. Unable to be affected by Power Overwhelming for $d.",dur=-1,n="Fel Drenched",rng={0,0},school=1}
+t[1311672]={ad="Cannot be affected by Power Overwhelming.",cast=0,d="Drenched in fel energies. Unable to be affected by Power Overwhelming for $d.",n="Fel Drenched",rng={0,0},school=1}
 t[1311676]={ad="Reduces Magic resistances by 45. Increases Magic damage taken by 6%.",base=30,cast=0,cost=100,d="Curses the target for 5 min, reducing Magic resistances by 45 and increasing Magic damage taken by 6%. Only one Curse per Warlock can be active on any one target.\n",dur=300000,gcd=1500,lvl=30,n="Curse of the Elements",r="Rank 2",rng={0,30},school=32}
 t[1311677]={ad="Reduces Magic resistances by 60. Increases Magic damage taken by 8%.",base=40,cast=0,cost=150,d="Curses the target for 5 min, reducing Magic resistances by 60 and increasing Magic damage taken by 8%. Only one Curse per Warlock can be active on any one target.\n",dur=300000,gcd=1500,lvl=40,n="Curse of the Elements",r="Rank 3",rng={0,30},school=32}
+t[1311678]={ad="Drawn towards Ravus.",cast=0,d="Players are overwhelmed with love, and forced to walk towards their soulmate for $d. \n\nIf they reach them, they become $@spellname1292383.",n="Primal Attraction",rng={0,50000},school=1}
 t[1311680]={ad="Reduces Magic resistances by 75. Increases Magic damage taken by 10%.",base=50,cast=0,cost=200,d="Curses the target for 5 min, reducing Magic resistances by 75 and increasing Magic damage taken by 10%. Only one Curse per Warlock can be active on any one target.",dur=300000,gcd=1500,lvl=50,n="Curse of the Elements",r="Rank 4",rng={0,30},school=32}
+t[1311685]={ad="Drawn towards Ravus.",cast=0,d="Players are overwhelmed with love, and forced to walk towards their soulmate for $d. \n\nIf they reach them, they become $@spellname1292383.",n="Primal Attraction",rng={0,50000},school=1}
 t[1311701]={ad="Empowers your next melee attack without Seal of Fury active with 1 instances of Seal of Fury.",base=40,cast=0,dur=15000,lvl=40,n="Echo of Fury",rng={0,0},school=1}
 t[1311703]={ad="Empowers your next melee attack without Seal of Command active with 1 instances of Seal of Command.",base=40,cast=0,dur=15000,lvl=40,n="Echo of Command",rng={0,0},school=1}
 t[1311704]={ad="Empowers your next melee attack without Seal of Righteousness active with 1 instances of Seal of Righteousness.",base=40,cast=0,dur=15000,lvl=40,n="Echo of Righteousness",rng={0,0},school=1}
@@ -2685,13 +3247,27 @@ t[1312698]={cast=0,ccd=10000,d="Restores 30% health.",n="Restored Healing Potion
 t[1312702]={cast=0,ccd=10000,d="Restores 20% mana.",n="Restored Mana Potion",rng={0,0},school=1}
 t[1312719]={ad="Restoring $w3% health and $w1% Mana per sec.",base=1,cast=0,d="Restores $o3% health and $o1% Mana over 20 sec. Must remain seated while drinking.",dur=20000,lvl=1,n="Restorative Bread",rng={0,0},school=1}
 t[1312745]={cast=2000,d="Attempt to Stun other players who also have a Replica Ironforge Air Rifle equipped.",dur=1000,n="BB Shot",rng={0,25},school=1}
+t[1312757]={cast=0,n="Drain Mana",rng={0,15},school=1}
 t[1312869]={ad="2 health leeched every $t1 sec.",cast=0,d="Drains 2 health from an enemy every $t1 sec over 16 sec, transferring it to you.",dur=16000,n="Leech Poison",rng={0,20},school=8}
 t[1312870]={cast=0,d="Inflicts 55 Nature damage to enemies within $a1 yds of the current target.",n="Poison Shock",rng={0,40},school=8}
 t[1312880]={cast=0,ccd=1500,d="Right Click to summon and dismiss your baby crocolisk.",dur=-1,n="Summon Baby Crocolisk",rng={0,0},school=1}
 t[1312934]={ad="Fire Blast critical strike chance increased by $w1%.",cast=0,d="Fire Blast critical strike chance increased by 50%.",dur=30000,n="Wake of Fire",rng={0,0},school=1}
 t[1312955]={cast=0,d="When struck in combat, inflicts 2 Fire damage to the attacker.",lvl=55,n="Thorns",rng={0,0},school=4}
+t[1312982]={cast=0,d="The death of a Pit Lord causes a violent tear in the twisting nether that rends outward, dealing $123456 Fire damage to enemies within $123456a1 yds.",n="Fiery Remains",rng={0,0},school=4}
+t[1313136]={cast=0,dur=-1,n="Crystal Target",rng={0,0},school=1}
+t[1313138]={cast=0,n="Spawn Dest For Wall Stalker",rng={0,0},school=1}
+t[1313139]={cast=0,dur=-1,n="Crystal Wall",rng={0,0},school=1}
+t[1313148]={ad="Fel fire inflicts 30 Fire damage every $t1 sec.",cast=0,d="Fel fire inflicts 30 Fire damage every $t1 sec.\n",dur=-1,n="Fel Fire",rng={0,50000},school=4}
+t[1313151]={ad="Inflicting 15 Fire damage to nearby players.",cast=0,d="Inflicting 15 Fire damage to nearby players.\n",n="Fel Kindling",rng={0,0},school=4}
+t[1313152]={ad="The earth shifts beneath you.",cast=0,dur=5000,n="Curse of the Mountain",rng={0,200},school=32}
+t[1313153]={ad="Rooted. Inflicts 7.7 Shadow damage every $t2 sec.",cast=0,d="Inflicts 7.7 Shadow damage every $t2 sec and roots the target in place.\n",dur=10000,n="Curse of the Mountain",rng={0,200},school=32}
 t[1313252]={cast=0,lvl=1,n="Lava",rng={0,0},school=4}
 t[1313291]={cast=0,n="Rule of Rage (DND)",ptype=-2,rng={0,0},school=1}
+t[1313321]={cast=0,n="Arcane Bloom",rng={0,50000},school=1}
+t[1313330]={ad="Unstable arcane particles coalesce around your body.",cast=0,dur=5000,n="Arcane Bloom",rng={0,50000},school=64}
+t[1313333]={cast=0,n="Arcane Bloom",rng={0,50000},school=64}
+t[1313337]={cast=0,n="Arcane Bloom",rng={0,50000},school=64}
+t[1313339]={cast=0,n="Arcane Bloom",rng={0,0},school=64}
 t[1313342]={base=26,cast=0,d="Heals a friendly target for 1.",lvl=26,max=31,n="Flash of Light",rng={0,50000},school=2}
 t[1313343]={base=34,cast=0,d="Heals a friendly target for 1.",lvl=34,max=39,n="Flash of Light",rng={0,50000},school=2}
 t[1313344]={base=42,cast=0,d="Heals a friendly target for 1.",lvl=42,max=47,n="Flash of Light",rng={0,50000},school=2}
@@ -2753,7 +3329,7 @@ t[1314330]={cast=0,d="Allows the binding of ancient spirits to an unfinished mas
 t[1314331]={cast=4000,d="Permanently enchants an item to allow the binding of ancient spirits to an unfinished masterwork.\n",n="Arcanum of Binding",rng={0,0},school=1}
 t[1314364]={cast=0,d="Summons a swarm of spiders that will protect you for 10 min.",dur=600000,n="Summon Spider",r="Summon",rng={0,0},school=1}
 t[1314368]={cast=0,dur=-1,n="[DNT] Tim's Test Visual 3",rng={0,0},school=1}
-t[1314412]={ad="Absorbs $w1 Fire damage, healing for all damage absorbed.",cast=0,d="Absorbs 570 Fire damage, healing for all damage absorbed.",dur=10000,n="Renewing Flame",rng={0,0},school=4}
+t[1314412]={ad="Absorbs $w1 Fire damage, healing for all damage absorbed.",cast=0,d="Absorbs 713 Fire damage, healing for all damage absorbed.",dur=10000,n="Renewing Flame",rng={0,0},school=4}
 t[1314415]={ad="Fire damage absorbed heals the user.",cast=0,d="Fire damage absorbed heals the user.",n="Renewing Blaze",rng={0,0},school=4}
 t[1314699]={cast=0,n="Dummy",rng={0,0},school=1}
 t[1314742]={cast=0,n="Create Item",rng={0,0},school=1}
@@ -2881,8 +3457,6 @@ t[1317040]={ad="Strength increased by 50.",cast=0,d="Increases strength by 50.",
 t[1317170]={cast=0,d="Summons a Fire Elemental to aid you in battle for $d.",dur=-1,n="Summon Fire Elemental",rng={0,0},school=1}
 t[1317232]={cast=0,dur=3000,n="Timer",rng={0,0},school=1}
 t[1317233]={cast=0,dur=3000,n="Timer",rng={0,0},school=1}
-end)()
-;(function() local t = D.spell
 t[1317234]={cast=0,dur=3000,n="Timer",rng={0,0},school=1}
 t[1317235]={cast=0,dur=3000,n="Timer",rng={0,0},school=1}
 t[1317253]={cast=0,dur=-1,n="Spirit of Wind",rng={0,0},school=1}
@@ -2890,7 +3464,7 @@ t[1317256]={cast=0,d="To be added in a future update.",n="Unknown",rng={0,0},sch
 t[1317257]={ad="Movement speed increased by $w3%.",base=30,cast=0,ccd=8000,cd=8000,d="A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec. Strider Kick shares its cooldown with Aimed Shot and Multi-Shot.\n",dur=3000,gcd=1500,lvl=30,n="Strider Kick",pct=5.81,rng={0,5},school=1}
 t[1317268]={cast=1000,d="Inflicts 400 Holy damage to targets in a $a1 yds radius. May occasionally backfire and imbue targets with the power of the Light.",n="Holy Hand Grenade",rng={0,45},school=2}
 t[1317269]={cast=2500,d="Bless the grenade with the Light.",n="Bless Grenade",rng={0,0},school=1}
-t[1317270]={cast=8000,focus=1,n="Unsanctified Grenade",reag={[12655]=2,[14047]=2,[15992]=3,[18631]=1},rng={0,0},school=1}
+t[1317270]={cast=8000,focus=1,n="Unsanctified Grenade",reag={[12359]=1,[14047]=2,[15992]=3,[18631]=1},rng={0,0},school=1}
 t[1317271]={base=1,cast=0,lvl=1,n="Righteous Indignation",rng={0,50000},school=2}
 t[1317272]={ad="Melee attacks cause additional Holy damage.",base=1,cast=0,d="Fills the target with holy spirit for 30 sec, granting each melee attack additional Holy damage. ",dur=30000,gcd=1500,lvl=1,n="Righteous Indignation",rng={0,0},school=2}
 t[1317279]={cast=25000,ccd=169200000,d="Transmutes a bar of Heavy Thorium and a Fel Crystal into a Legionite Bar.",max=45,n="Transmute: Legionite",reag={[248819]=1,[251291]=1},rng={0,0},school=1}
@@ -2898,7 +3472,7 @@ t[1317283]={cast=0,n="Mysticbloom Seed",rng={0,50000},school=1}
 t[1317285]={ad="In the Battle Ring or The Maul, damage taken reduced by 5%.",cast=0,d="Reduces your damage taken by 5% in the Battle Ring and The Maul.",dur=-1,n="Arena Master",rng={0,0},school=1}
 t[1317286]={cast=0,n="Gnomish Shrink Ray",rng={0,50000},school=1}
 t[1317288]={ad="Stunned.",cast=0,ccd=180000,d="Stuns target for 5 sec. Naga are stunned for 5 sec and refund 80% of the cooldown.",dur=5000,lvl=40,n="Tidal Charm",rng={0,30},school=8}
-t[1317424]={cast=0,d="Heal your target for 720.",lvl=30,n="Heal",rng={0,40},school=2}
+t[1317424]={cast=0,d="Heal your target for 900.",lvl=30,n="Heal",rng={0,40},school=2}
 t[1317432]={cast=0,d="Deal 112 Fire damage. Deals 3 times as much damage to Earth Elementals, Fire Elementals, and Mountain Giants.",n="Forging Strike",rng={0,100},school=1}
 t[1317441]={cast=0,d="Increases all Resistances by 3. Gain an additional 7 to all Resistances in Forest and Grassland areas.",n="Rune of Duty",rng={0,0},school=1}
 t[1317442]={ad="In a Forest or Grassland area, all Resistances increased by an additional $w1.",cast=0,dur=-1,n="Rune of Duty",rng={0,0},school=1}
@@ -2923,6 +3497,11 @@ t[1317692]={cast=0,d="Teaches Beast Training, Feed Pet, and Revive Pet.",dur=270
 t[1317695]={cast=0,d="Teaches Beast Training, Feed Pet, and Revive Pet.",n="Training Lesson",rng={0,0},school=1}
 t[1317740]={cast=0,d="Finds the nearest treasure chest, if one is nearby. Only outdoors.",lvl=1,n="Smotts' Compass",rng={0,0},school=1}
 t[1317755]={cast=0,dur=-1,n="Reading",rng={0,0},school=1}
+t[1317810]={ad="The source of Quel'Shalla's corruption is near...",cast=0,d="The source of Quel'Shalla's corruption is near...",dur=-1,n="Quel'Shalla Hungers",rng={0,50000},school=1}
+t[1317819]={ad="Siphoned the Fel Energy from a Felguard.",cast=0,dur=600000,n="Felguard Siphoned",rng={0,50000},school=1}
+t[1317820]={ad="Siphoned the Fel Energy from a Fel Imp.",cast=0,dur=600000,n="Fel Imp Siphoned",rng={0,50000},school=1}
+t[1317821]={ad="Siphoned the Fel Energy from a Felhunter.",cast=0,dur=600000,n="Felhunter Siphoned",rng={0,50000},school=1}
+t[1317826]={ad="Siphoned the Fel Energy from Umbrinoth.",cast=0,dur=600000,n="Pit Lord Siphoned",rng={0,50000},school=1}
 t[1317830]={cast=0,dur=-1,n="[DNT] Shadow Infusion",rng={0,0},school=1}
 t[1317849]={cast=0,lvl=1,n="Smotts' Compass",rng={0,200},school=1}
 t[1317958]={cast=3000,focus=1,n="Satchel of Copper Bombs",reag={[2318]=6,[4359]=4,[4360]=20},rng={0,0},school=1}
@@ -2955,6 +3534,7 @@ t[1318103]={ad="In a Forest or Grassland area, all Resistances increased by an a
 t[1318104]={cast=0,n="Zarla's Snack Pouch",rng={0,50000},school=1}
 t[1318108]={cast=0,n="Dragon's Call",rng={0,50000},school=1}
 t[1318110]={ad="Holding Sonya's Darkened Glaive aloft for Lydros to inspect.",cast=0,cd=10000,dur=10000,n="Lydros' Inspection",rng={0,10},school=1}
+t[1318117]={cast=0,d="Smites an enemy, inflicting Holy damage.",n="DNT",rng={0,40},school=2}
 t[1318121]={cast=0,d="Thrown attacks blow up on impact, causing 6.2 Fire damage to nearby enemies.",n="Huge Bomb",rng={0,50},school=4}
 t[1318123]={cast=0,d="Thrown attacks explode on impact, causing 20.6 Fire damage to nearby enemies.",n="Huge Bombs",rng={0,0},school=1}
 t[1318124]={cast=0,d="Restores 5 Mana per 5 sec. Restores an additional 10 Mana per 5 sec in Forest and Grassland areas.",n="Darkspear Voodoo Seal",rng={0,0},school=1}
@@ -3100,6 +3680,8 @@ t[1320930]={cast=0,ccd=6000,cost=135,d="Instantly throws a bolt of lightning at 
 t[1320965]={ad="Reduced movement speed.",cast=2000,dur=1000,lvl=20,n="Mend Windstone",rng={0,10},school=8}
 t[1320971]={cast=6000,n="Gather Data",rng={0,10},school=1}
 t[1320972]={ad="Reduced movement speed.",cast=0,dur=3000,lvl=20,n="Gather Data",rng={0,10},school=8}
+t[1320984]={cast=0,n="Stalagmite Upheaval",rng={0,50000},school=16}
+t[1321022]={cast=0,dur=-1,n="Bitter Cold",rng={0,100},school=16}
 t[1321040]={cast=0,n="Create Item",rng={0,0},school=1}
 t[1321097]={cast=0,n="Create Item",rng={0,0},school=1}
 t[1321139]={ad="Illuminated by the Night Watchman's Torch.\n\nThis effect will end if you enter combat.",cast=0,d="Light the Night Watchman's Torch.",dur=300000,n="Night Watchman's Torch",rng={0,10},school=1}
@@ -3122,7 +3704,24 @@ t[1321572]={cast=0,d="Reduces all threat generated by 5%.",n="Evasive",rng={0,0}
 t[1321586]={ad="Restoring 40 every 3 sec for 15 sec.",cast=0,d="Restoring 40 every $t1 sec for 15 sec.",dur=15000,n="Rotmending",rng={0,100},school=32}
 t[1321587]={cast=0,d="Grants your healing spells a chance to heal for an additional 40 Health every $1321586t1 sec for 15 sec.",lvl=20,n="Rotmending",rng={0,0},school=1}
 t[1321861]={ad="Resting.",cast=0,d="Resting.",dur=300000,n="Resting",rng={0,0},school=1}
+t[1321907]={ad="Attack speed increased by 150%.",cast=0,ccd=8000,d="Decreases the time between your attacks by 150% for 8 sec.\n",dur=8000,n="Frenzy",rng={0,0},school=1}
+t[1321914]={ad="Chance to hit reduced by 66%.",cast=0,d="Reduces an enemy's chance to hit by 66% for 5 min.\n",dur=300000,n="Banshee Curse",rng={0,30},school=32}
+t[1321919]={ad="Shielded against magical damage.",cast=1500,d="Creates an anti-magic shell around the caster that will absorb up to 200000 magic damage.  Lasts 30 sec.\n",dur=30000,n="Anti-Magic Shell",rng={0,30},school=32}
+t[1321922]={cast=1500,d="Wails with anguish, inflicting Shadow damage to an enemy.\n",n="Banshee Wail",rng={0,20},school=32}
+t[1321931]={cast=0,d="Summons 3 $lCrypt Scarab:Crypt Scarabs; to aid the caster in battle for 10 sec.\n",dur=10000,n="Crypt Scarabs",rng={0,0},school=1}
+t[1321936]={ad="Damaging nearby enemies every $t1 sec.",cast=0,d="A putrid cloud of disease surrounds the caster, dealing Nature damage to nearby enemies.\n",dur=-1,n="Disease Cloud",rng={0,0},school=8}
+t[1321937]={base=60,cast=0,d="A putrid cloud of disease surrounds the caster, dealing Nature damage to nearby enemies.\n",lvl=60,n="Disease Cloud",rng={0,0},school=8}
+t[1321938]={ad="Stunned.",base=1,cast=0,cd=5000,d="Inflicts $s2 damage to an enemy, stunning it for 2 sec.\n",dur=2000,lvl=1,n="Knockdown",rng={0,5},school=1}
+t[1321952]={base=60,cast=1500,d="Inflicts Nature damage to an enemy.",lvl=60,n="Gargoyle Strike",rng={0,35},school=8}
+t[1321960]={base=20,cast=0,lvl=20,n="Move to Highest Threat Target Primer",rng={0,40},school=1}
+t[1321998]={ad="Burns nearby enemies for 30 fire damage every $t1 seconds.",base=60,cast=0,d="Burns nearby enemies for 30 fire damage every $t1 seconds.\n",lvl=60,n="Immolation",rng={0,0},school=4}
+t[1321999]={base=60,cast=0,d="Burns nearby enemies for 30 Fire damage periodically.\n",lvl=60,n="Immolation",rng={0,0},school=4}
+t[1322000]={base=60,cast=0,d="Grants the caster a chance on hit to increase Fire damage taken by an enemy by 0 for $d.\n",lvl=60,n="Flame Buffet",rng={0,0},school=4}
+t[1322001]={ad="Fire damage taken is increased by 50.",base=20,cast=0,d="Increases Fire damage taken by an enemy by 50 for 1 min.\n",dur=60000,lvl=20,n="Flame Buffet",rng={0,5},school=4}
+t[1322004]={ad="Stunned.",cast=0,n="Infernal",rng={0,50000},school=1}
+t[1322005]={ad="Stunned.",cast=0,dur=5000,n="Infernal",rng={0,50000},school=1}
 t[1322007]={base=10,cast=0,d="Summons a Voidwalker under the command of the Warlock.",dur=-1,gcd=1500,lvl=10,n="Summon Voidwalker",r="Summon",reag={[6265]=1},rng={0,0},school=4}
+t[1322008]={cast=0,n="Moon Glaive",rng={0,50000},school=1}
 t[1322054]={cast=0,d="Summons 1 $lSkeletal Servant:Skeletal Servants; to accompany the caster until dismissed.",dur=30000,n="Summon Skeletal Servant",rng={0,0},school=1}
 t[1322065]={cast=0,dur=-1,n="[DNT]Avatar of Hakkar Player Checker",rng={0,0},school=1}
 t[1322067]={cast=0,n="[DNT]Avatar of Hakkar Player Checker Ping",rng={0,100},school=1}
@@ -3133,6 +3732,7 @@ t[1322296]={cast=0,dur=-1,n="Ritual Circle",rng={0,0},school=1}
 t[1322297]={ad="Increased armor.",cast=0,ccd=60000,d="Increases armor by 1000 for 90 sec.",dur=90000,n="(DNT) Mod Armor No Mods",rng={0,0},school=1}
 t[1322299]={ad="Increased armor.",cast=0,ccd=60000,d="Increases armor by 1 for 90 sec.",dur=90000,n="(DNT) Mod Resistance by Bonus Defense",rng={0,0},school=1}
 t[1322303]={cast=0,ccd=420000,d="Chop nearby Humanoid or Undead corpse in two, restoring 150 Health, 150 Mana, and ${150/10} Rage.",gcd=1500,n="Corpse Chopper",rng={0,0},school=1}
+t[1322304]={cast=1000,d="A massive crystalline punch dealing 250 Physical damage in a cone and knocking back all targets struck.",n="Crystal Breaker",rng={0,100},school=1}
 t[1322305]={cast=5000,ccd=420000,d="Restore 150 Health, 150 Mana, and ${150/10} Rage.",n="Corpse Chopper",rng={0,0},school=32}
 t[1322311]={ad="Cannot benefit from Siphon the Grave.",cast=0,d="Cannot benefit from Siphon the Grave.",dur=300000,n="Recently Siphoned the Grave",rng={0,0},school=1}
 t[1322312]={cast=0,d="Increases your Cooking speed by 25%.",n="Cookie's Stirring Rod",rng={0,50000},school=1}
@@ -3413,13 +4013,26 @@ t[1326175]={ad="Stealthed.",cast=0,dur=-1,n="Stealth",rng={0,0},school=1}
 t[1326189]={ad="Blinking...",cast=0,gcd=1500,n="Blink",rng={0,50000},school=8}
 t[1326203]={cast=0,dur=-1,n="Untrackable",rng={0,0},school=1}
 t[1326235]={cast=0,n="AI Cast",rng={0,0},school=1}
+t[1326265]={base=58,cast=10000,d="Brings a dead player back to life with 0 health and $q1 mana.  Cannot be cast when in combat.\n",dur=9000,gcd=1500,lvl=58,n="Redemption",pct=80,rng={0,30},school=2}
+t[1326266]={base=58,cast=10000,d="Brings a dead player back to life with 0 health and $q1 mana.  Cannot be cast when in combat.\n",dur=9000,gcd=1500,lvl=58,n="Revive",pct=75,rng={0,30},school=2}
+t[1326267]={base=58,cast=10000,d="Brings a dead player back to life with 0 health and $q1 mana.  Cannot be cast when in combat.\n",dur=9000,gcd=1500,lvl=58,n="Ancestral Spirit",pct=90,rng={0,30},school=2}
 t[1326363]={cast=0,dur=-1,n="Dummy",rng={0,0},school=1}
 t[1326368]={cast=0,dur=-1,n="Shadow Channel",rng={0,0},school=1}
+t[1326422]={cast=0,dur=-1,n="Resurrection Override",rng={0,30},school=2}
 t[1326475]={ad="Suffering $w2 Fire damage every $t2.",cast=3000,d="Call down a pillar of fire, burning all enemies within the area for 63 Fire damage and an additional 12 Fire damage every $t2 for 8 sec.",dur=8000,gcd=1500,n="Flash Bundle",rng={0,30},school=4}
+t[1326514]={base=58,cast=10000,d="Brings a dead player back to life with 750 health and $q1 mana.  Cannot be cast when in combat.",gcd=1500,lvl=58,n="Resurrection",pct=75,r="Rank 5",rng={0,30},school=2}
 t[1326522]={cast=0,dur=-1,n="Shadow Channel",rng={0,0},school=1}
 t[1326548]={ad="Charmed.\nDamage increased by 200%.\nHealing increased by 500%.",cast=0,dur=20000,n="Chains of Hogger",rng={0,50000},school=32}
 t[1326550]={cast=0,n="Chains of Hogger",rng={0,100},school=32}
+t[1326589]={cast=0,dur=-1,n="Redemption Override",rng={0,30},school=2}
+t[1326590]={cast=0,dur=-1,n="Revive Override",rng={0,30},school=1}
+t[1326591]={cast=0,dur=-1,n="Ancestral Spirit Override",rng={0,30},school=8}
+t[1326597]={base=60,cast=10000,d="$@spelldesc1237951",gcd=1500,lvl=60,n="Revive",pct=75,r="Rank 5",rng={0,30},school=1}
+t[1326604]={base=60,cast=10000,d="Brings a dead player back to life with 750 health and $q1 mana. Cannot be cast when in combat.",lvl=60,n="Revive",pct=75,r="Rank 5",rng={0,30},school=1}
 t[1326608]={cast=0,lvl=1,n="Wind Bridge",rng={0,50000},school=1}
+t[1326612]={base=58,cast=10000,d="$@spelldesc20770",gcd=1500,lvl=58,n="Redemption",pct=80,r="Rank 5",rng={0,30},school=2}
+t[1326615]={cast=10000,d="Brings a dead player back to life with 600 health and $q1 mana.  Cannot be cast when in combat.",gcd=1500,lvl=60,n="Redemption",pct=80,r="Rank 5",rng={0,30},school=2}
+t[1326618]={base=60,cast=10000,d="$@spelldesc20777",gcd=1500,lvl=60,n="Ancestral Spirit",pct=90,r="Rank 5",rng={0,30},school=8}
 t[1326619]={base=60,cast=10000,d="Returns the spirit to the body, restoring a dead target to life with 600 health and $q1 mana.  Cannot be cast when in combat.",gcd=1500,lvl=60,n="Ancestral Spirit",pct=90,r="Rank 5",rng={0,30},school=8}
 t[1326850]={cast=0,n="(DNT) Add Threat",rng={0,50000},school=1}
 t[1326891]={ad="Increases the damage done by your Frost spells by $w1%.",base=40,cast=0,d="Increases the damage done by your Frost spells by 15%.",dur=60000,lvl=40,n="Frigid Power",rng={0,0},school=16}
@@ -3570,7 +4183,7 @@ t[1330970]={cast=0,dur=-1,n="Fixate",rng={0,100},school=1}
 t[1331002]={cast=0,dur=-1,n="Eternal Night",rng={0,0},school=1}
 t[1331006]={n="Umbral Pull"}
 t[1331071]={cast=1500,cost=75,d="Hurls a bolt of lightning at an enemy, inflicting Nature damage.",lvl=20,n="Wrath",rng={0,40},school=8}
-t[1331079]={ad="35.5 Arcane damage inflicted every $t1 sec.",cast=0,d="Burns the enemy, inflicting 60.8 Arcane damage and inflicts 35.5 Arcane damage every $t1 sec for 12 sec.",dur=12000,n="Moonfire",rng={0,30},school=64}
+t[1331079]={ad="37.5 Arcane damage inflicted every $t1 sec.",cast=0,d="Burns the enemy, inflicting 62.8 Arcane damage and inflicts 37.5 Arcane damage every $t1 sec for 12 sec.",dur=12000,n="Moonfire",rng={0,30},school=64}
 t[1331088]={cast=0,gcd=1500,n="Swipe",rng={0,5},school=1}
 t[1331089]={ad="Attack speed increased by 200%. Damage increased by 500%.",cast=0,dur=10000,n="Berserk",rng={0,0},school=1}
 t[1331092]={ad="Melee attack power reduced by 4.",cast=0,d="Reduces the melee attack power of nearby enemies by 4 for 15 sec.",dur=15000,n="Demoralizing Roar",rng={0,0},school=1}
@@ -3583,6 +4196,12 @@ t[1331671]={ad="Resting.",cast=0,d="Resting.",dur=-1,n="Resting",rng={0,0},schoo
 t[1331725]={cast=5000,d="When applied to your fishing pole, increases Fishing by $ec1 for 5 minutes.",n="Camper's Lure",rng={0,0},school=1}
 t[1331727]={cast=0,d="Increased Fishing +60.",n="Fishing Skill +60",rng={0,0},school=1}
 t[1332188]={cast=0,dur=-1,n="Disable ALL Mounts",rng={0,0},school=1}
+t[1333926]={cast=0,dur=5000,n="[DNT] Waking Up",rng={0,0},school=1}
+t[1333929]={cast=0,dur=5000,n="[DNT] Waking Up",rng={0,0},school=1}
+t[1333930]={cast=0,dur=120000,n="[DNT] Waking Up",rng={0,0},school=1}
+t[1333931]={cast=0,n="[DNT] Waking Up",rng={0,0},school=1}
+t[1333939]={cast=0,n="[DNT] Ping",rng={0,0},school=1}
+t[1333940]={cast=0,n="[DNT] Ping",rng={0,50000},school=1}
 t[1333971]={cast=0,n="Alliance Alterac Valley",rng={0,0},school=1}
 t[1333976]={cast=0,n="Horde Alterac Valley",rng={0,0},school=1}
 t[1333985]={cast=0,dur=-1,n="Permanent Feign Death",rng={0,0},school=1}
@@ -3592,30 +4211,51 @@ t[1334175]={ad="Health increased by 15%\nAttack speed increased by 15%\nDamage d
 t[1334176]={cast=0,n="Remove Stack",rng={0,0},school=1}
 t[1334177]={cast=0,n="Remove Stack",rng={0,0},school=1}
 t[1334241]={cast=0,d="$@spelldesc1270257",dur=-1,n="Rootbound Agony",rng={0,200},school=8}
-t[1334244]={ad="Inflicts 6 Nature damage every  $1270257t1 sec.",cast=0,d="$@spelldesc1270257",dur=-1,n="Rootbound Agony",rng={0,200},school=8}
+t[1334244]={ad="Inflicts 8 Nature damage every  $1270257t1 sec.",cast=0,d="$@spelldesc1270257",dur=-1,n="Rootbound Agony",rng={0,200},school=8}
 t[1334278]={ad="Stunned.",cast=0,d="Brambles constrict their target, stunning them. ",dur=3000,n="Crushing Embrace",rng={0,50000},school=1}
 t[1334284]={cast=0,d="Inflicts normal damage plus 30 to an enemy and its nearest allies, affecting up to $x1 targets.",n="Cleave",rng={0,5},school=1}
 t[1334285]={cast=0,n="Whirlwind",rng={0,0},school=1}
 t[1334295]={ad="Physical damage dealt is increased by 15.\nAttack speed increased by 15%.",cast=0,d="Increases the caster's attack speed by 15% and the Physical damage it deals by 15 for 15 sec.",dur=15000,n="Enrage",rng={0,0},school=1}
 t[1334297]={ad="Physical damage dealt is increased by 20%.\nArmor increased by 50%.",cast=0,d="Increases the Physical damage dealt by the caster by 20% and enhances its armor by 50% for 15 sec.",dur=15000,n="Avatar",rng={0,0},school=1}
 t[1334308]={cast=0,n="Portal Effect: Emerald Dream",rng={0,5},school=1}
+t[1334315]={cast=0,dur=-1,n="[DNT] Visual",rng={0,0},school=1}
 t[1334458]={cast=0,n="Alliance Alterac Valley",rng={0,0},school=1}
 t[1334459]={cast=0,n="Horde Alterac Valley",rng={0,0},school=1}
+t[1334566]={cast=1500,d="Uses a Holy elixir to heal the caster.",n="Drink Healing Potion",rng={0,0},school=2}
+t[1334570]={ad="Movement speed reduced by 5%.\nPhysical and magical damage dealt is reduced by 3.",cast=0,d="Reduces the movement speed of an enemy by 5%, and reduces all physical and magical damage it deals by 3. Lasts 30 min.",dur=1800000,n="Ghoul Plague",rng={0,5},school=1}
 t[1334648]={cast=0,d="Smashes the ground, inflicting 65 damage to nearby enemies.",n="Smash",rng={0,0},school=1}
 t[1334649]={cast=0,d="Inflicts normal damage plus 30 to an enemy and knocks it back.",n="Knock Away",rng={0,10},school=1}
-t[1334651]={cast=250,d="Inflicts 35 Frost damage to nearby enemies.",n="Frost Breath",rng={0,5},school=16}
+t[1334651]={cast=250,d="Inflicts 30 Frost damage to nearby enemies.",n="Frost Breath",rng={0,5},school=16}
 t[1334652]={cast=2500,d="Invokes Holy magic to heal nearby party members.",n="Prayer of Healing",rng={0,0},school=2}
 t[1334653]={cast=0,n="Send Event",rng={0,0},school=1}
 t[1334663]={cast=0,n="(DNT) Watchers Reputation + 700",rng={0,50000},school=1}
+t[1334675]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
 t[1334681]={ad="Fixated.",cast=0,dur=5000,n="Fixate",rng={0,200},school=1}
-t[1334683]={ad="Inflicts $1300230s1 Frost damage every $t1 sec to enemies within $1300230a1 yds.",cast=0,d="Inflicts $1300230s1 Frost damage every $t1 sec.\n",dur=-1,n="Frost Aura",rng={0,0},school=16}
+t[1334683]={ad="$@spellaura1300196",cast=0,d="$@spelldesc1300196\n",dur=-1,n="Frost Aura",rng={0,0},school=16}
 t[1334687]={cast=0,n="Coiled Gallows",rng={0,10},school=1}
-t[1334689]={ad="12.5 damage inflicted every $t1 sec.",cast=0,d="Inflicts 12.5 damage to an enemy every $t1 sec. for 12 sec.",dur=12000,n="Rend Flesh",rng={0,5},school=1}
+t[1334689]={ad="10.5 damage inflicted every $t1 sec.",cast=0,d="Inflicts 10.5 damage to an enemy every $t1 sec. for 12 sec.",dur=12000,n="Rend Flesh",rng={0,5},school=1}
+t[1334692]={cast=0,n="Kill Credit (DNT)",rng={0,0},school=1}
+t[1334709]={ad="$s2 Fire damage every $t2 seconds.",base=54,cast=0,dur=20000,lvl=54,max=60,n="Explosive Trap",r="Rank 3",rng={0,0},school=4}
+t[1334724]={ad="$s2 Fire damage every $t2 seconds.",base=44,cast=0,dur=20000,lvl=44,max=50,n="Explosive Trap",r="Rank 2",rng={0,0},school=4}
+t[1334727]={ad="$s2 Fire damage every $t2 seconds.",base=34,cast=0,dur=20000,lvl=34,max=40,n="Explosive Trap",r="Rank 1",rng={0,0},school=4}
 t[1334954]={ad="Exhausted.",cast=0,d="Exhausted.",dur=-1,n="Out of breath!",rng={0,0},school=1}
-t[1335243]={cast=0,dur=600000,n="(DNT) Onyxia Enrage Timer",rng={0,0},school=1}
+t[1335243]={cast=0,dur=720000,n="(DNT) Onyxia Enrage Timer",rng={0,0},school=1}
 t[1335330]={cast=0,d="Inflicts 1 Fire damage to all enemies in a selected area.",dur=10000,n="Fireball",rng={0,50000},school=1}
 t[1335338]={cast=0,n="Breath",rng={0,100},school=4}
+t[1335345]={ad="Arcane resistance reduced by 25%\nArcane damage taken increased by 25%",cast=0,dur=-1,n="Arcane Weakness",rng={0,100},school=64}
+t[1335346]={cast=0,dur=30000,n="[DNT] Arcane Well",rng={0,100},school=64}
+t[1335347]={cast=0,dur=-1,n="[DNT] Attack Speed",rng={0,30},school=8}
+t[1335354]={cast=0,dur=-1,n="[DNT] Gusting Wind",rng={0,0},school=1}
 t[1335423]={cast=0,dur=-1,n="(DNT) Wild King Portal Cosmetic Aura",rng={0,0},school=1}
+t[1335469]={ad="Physical damage dealt is increased by 500.\nAttack speed increased by 150%.",cast=0,d="Increases the caster's attack speed by 150% and the Physical damage it deals by 500 for 5 min.",dur=300000,n="Berserk",rng={0,0},school=1}
+t[1335496]={cast=0,n="Portal Effect: Emerald Dream",rng={0,5},school=1}
+t[1335551]={cast=0,dur=12000,n="[DNT] Line of Sight tracker",rng={0,100},school=1}
+t[1335552]={cast=0,dur=1000,n="[DNT] Los Checker",rng={0,100},school=1}
+t[1335595]={cast=0,n="(DNT) Ancient of Decay Missile",rng={0,0},school=1}
+t[1335626]={ad="Stunned",cast=0,dur=2000,n="Stun",rng={0,0},school=1}
+t[1335799]={cast=0,n="Faulty Wiring",rng={0,100},school=1}
+t[1335843]={cast=0,d="+24 Attack Power.",n="Attack Power 24",rng={0,0},school=1}
+t[1335846]={cast=0,d="Increases damage and healing done by magical spells and effects by up to 14.",n="Increase Spell Dam 14",rng={0,0},school=8}
 end)()
 D.talent = D.talent or {}
 ;(function() local t = D.talent
@@ -4321,16 +4961,16 @@ t[1663]={bonus={{3,447289},{5,447291},{8,447292}},items={},n="Nightslayer Battle
 t[1664]={bonus={{3,447295},{5,447296},{8,447294}},items={221785},n="Cenarion Eclipse"}
 t[1665]={bonus={{3,14462},{6,9336}},items={223078,223077,223076,223075,223074,223073},n="Knight-Lieutenant's Mail"}
 t[1666]={bonus={{2,29097},{4,450512},{6,450608},{8,18679}},items={226712,226713,226714,226708,226711,226709,226710,226715},n="Wildheart Raiment"}
-t[1667]={bonus={{2,18679},{3,18378},{4,450608},{5,1302708},{6,14047},{6,14049}},items={226821,226822,226820,226819,226818,226817,226816,226815},n="Feralheart Raiment"}
+t[1667]={bonus={{2,18679},{3,18378},{4,450608},{5,1302708},{6,14047},{6,30772}},items={226821,226822,226820,226819,226818,226817,226816,226815},n="Feralheart Raiment"}
 t[1668]={bonus={{2,29094},{4,30772},{6,450577},{8,18679}},items={226718,226717,226722,226720,226721,226716,226719,226723},n="Beaststalker Armor"}
-t[1669]={bonus={{2,18679},{3,18378},{4,450577},{5,1302712},{6,14049}},items={226903,226904,226902,226901,226900,226899,226898,226897},n="Beastmaster Armor"}
+t[1669]={bonus={{2,18679},{3,18378},{4,450577},{5,1302712},{6,30772}},items={226903,226904,226902,226901,226900,226899,226898,226897},n="Beastmaster Armor"}
 t[1670]={bonus={{2,29091},{4,30777},{6,450527},{8,18679}},items={226724,226725,226730,226728,226731,226727,226726,226729},n="Magister's Regalia"}
 t[1671]={bonus={{2,18679},{3,18378},{4,450527},{5,27867},{6,14047}},items={226943,226944,226942,226941,226940,226939,226938,226937},n="Sorcerer's Regalia"}
 t[1672]={bonus={{2,29093},{4,450516},{6,450625},{8,18679}},items={226732,226738,226739,226734,226737,226733,226736,226735},n="Lightforge Armor"}
 t[1673]={bonus={{2,18679},{3,18378},{4,450625},{5,1302716},{6,14047}},items={226999,227000,226998,226997,226996,226995,226994,226993},n="Soulforge Armor"}
 t[1674]={bonus={{2,14803},{4,30779},{6,450576},{8,18679}},items={226744,226742,226746,226740,226741,226745,226743,226747},n="Vestments of the Devout"}
 t[1675]={bonus={{2,18679},{3,18378},{4,450576},{5,27778},{6,14047}},items={226967,226968,226966,226965,226964,226963,226961,226962},n="Vestments of the Virtuous"}
-t[1676]={bonus={{2,18679},{3,21347},{4,27787},{5,1302698},{6,14049}},items={226851,226852,226850,226849,226848,226847,226846,226845},n="Darkmantle Armor"}
+t[1676]={bonus={{2,18679},{3,21347},{4,27787},{5,1302698},{6,30771}},items={226851,226852,226850,226849,226848,226847,226846,226845},n="Darkmantle Armor"}
 t[1677]={bonus={{2,29096},{4,30771},{6,27787},{8,18679}},items={226701,226703,226704,226707,226702,226705,226706,226700},n="Shadowcraft Armor"}
 t[1678]={bonus={{2,29095},{4,450517},{6,450626},{8,18679}},items={226751,226752,226755,226754,226748,226750,226753,226749},n="The Elements"}
 t[1679]={bonus={{2,18679},{3,18378},{4,450626},{5,1302718},{6,14047}},items={227039,227040,227038,227037,227036,227035,227034,227033},n="The Five Thunders"}
@@ -4595,24 +5235,24 @@ t[2094]={bonus={{2,14047},{4,22804},{6,14467}},items={272617,272484,272636,27248
 t[2095]={bonus={{2,14467},{3,22804},{6,14047}},items={273337,273336,273342,273340,273343,273341},n="Warlord's Thunderfist"}
 t[2096]={bonus={{2,14047},{4,22804},{6,14467}},items={274193,274176,274195,274179,274197,274178},n="Lieutenant Commander's Thunderfist"}
 t[2097]={bonus={{2,14467},{3,22804},{6,14047}},items={274199,274198,274204,274202,274205,274203},n="Field Marshal's Thunderfist"}
-t[2098]={bonus={{2,1300947},{3,1301013},{4,1301079},{5,1301488}},items={280455,280454,280450,280451,280453,280452},n="Manaflare Regalia"}
-t[2099]={bonus={{2,1300956},{3,1301047},{4,1301088},{5,1301708}},items={280877,280876,280879,280875,280872,280878},n="Grimstitch Armor"}
-t[2100]={bonus={{2,1300966},{3,1301068},{4,1301094},{5,1301715}},items={280887,280882,280883,280888,280886,280889},n="Demonheart Raiment"}
-t[2101]={bonus={{2,1300945},{3,1301012},{4,1301078},{5,1301252}},items={280898,280897,280896,280893,280895,280894},n="Wildstalker Armor"}
-t[2102]={bonus={{2,1300968},{3,1301069},{4,1301095},{5,1301721}},items={280904,280903,280902,280899,280901,280900},n="Battlegear of Glory"}
+t[2098]={bonus={{2,1300947},{3,1301013},{4,1301079},{4,1335846},{5,1301488}},items={280455,280454,280450,280451,280453,280452},n="Manaflare Regalia"}
+t[2099]={bonus={{2,1300956},{3,1301047},{4,1301088},{4,1335843},{5,1301708}},items={280877,280876,280879,280875,280872,280878},n="Grimstitch Armor"}
+t[2100]={bonus={{2,1300966},{3,1301068},{4,1301094},{4,1335846},{5,1301715}},items={280887,280882,280883,280888,280886,280889},n="Demonheart Raiment"}
+t[2101]={bonus={{2,1300945},{3,1301012},{4,1301078},{4,1335843},{5,1301252}},items={280898,280897,280896,280893,280895,280894},n="Wildstalker Armor"}
+t[2102]={bonus={{2,1300968},{3,1301069},{4,1301095},{4,1335843},{5,1301721}},items={280904,280903,280902,280899,280901,280900},n="Battlegear of Glory"}
 t[2103]={bonus={{2,1300970},{3,1301071},{4,1301096},{5,1301722}},items={280910,280909,280908,280905,280907,280906},n="Battleplate of Glory"}
 t[2104]={bonus={{2,1300954},{3,1301041},{4,1301085},{5,1301703}},items={280918,280917,280912,280913,280915,280914},n="Vestments of Conviction"}
-t[2105]={bonus={{2,1300955},{3,1301045},{4,1301087},{5,1301706}},items={280924,280923,280919,280920,280922,280921},n="Raiments of Conviction"}
-t[2106]={bonus={{2,1300951},{3,1301036},{4,1301084},{5,1301702}},items={280930,280929,280928,280925,280927,280926},n="Justice Battlegear"}
+t[2105]={bonus={{2,1300955},{3,1301045},{4,1301087},{4,1335846},{5,1301706}},items={280924,280923,280919,280920,280922,280921},n="Raiments of Conviction"}
+t[2106]={bonus={{2,1300951},{3,1301036},{4,1301084},{4,1335843},{5,1301702}},items={280930,280929,280928,280925,280927,280926},n="Justice Battlegear"}
 t[2107]={bonus={{2,1300948},{3,1301014},{4,1301080},{5,1301694}},items={280936,280935,280934,280931,280933,280932},n="Justice Armor"}
 t[2108]={bonus={{2,1300949},{3,1301015},{4,1301083},{5,1301697}},items={280937,280942,280941,280938,280940,280939},n="Justice Battleplate"}
 t[2109]={bonus={{2,1300960},{3,1301059},{4,1301093},{5,1301713}},items={280951,280944,280950,280949,280947,280945},n="The Spiritcaller"}
-t[2110]={bonus={{2,1300957},{3,1301051},{4,1301090},{5,1301709}},items={280957,280956,280955,280952,280954,280953},n="The Spiritcaller's Rage"}
-t[2111]={bonus={{2,1300959},{3,1301053},{4,1301092},{5,1301711}},items={280963,280962,280961,280958,280960,280959},n="The Spiritcaller's Storm"}
+t[2110]={bonus={{2,1300957},{3,1301051},{4,1301090},{4,1335843},{5,1301709}},items={280957,280956,280955,280952,280954,280953},n="The Spiritcaller's Rage"}
+t[2111]={bonus={{2,1300959},{3,1301053},{4,1301092},{4,1335846},{5,1301711}},items={280963,280962,280961,280958,280960,280959},n="The Spiritcaller's Storm"}
 t[2112]={bonus={{2,1300943},{3,1301006},{4,1301077},{5,1301250}},items={280977,280976,280974,280965,280971,280967},n="Grovekeeper Raiment"}
 t[2113]={bonus={{2,1300942},{3,1301005},{4,1301076},{5,1301249}},items={280986,280987,280988,280991,280989,280990},n="Grovekeeper Rage"}
-t[2114]={bonus={{2,1300940},{3,1300975},{4,1301073},{5,1301242}},items={280998,280999,281000,281003,281001,281002},n="Grovekeeper Eclipse"}
-t[2115]={bonus={{2,1300934},{3,1300999},{4,1301075},{5,1301247}},items={280992,280993,280994,280997,280995,280996},n="Grovekeeper Ferocity"}
+t[2114]={bonus={{2,1300940},{3,1300975},{4,1301073},{4,1335846},{5,1301242}},items={280998,280999,281000,281003,281001,281002},n="Grovekeeper Eclipse"}
+t[2115]={bonus={{2,1300934},{3,1300999},{4,1301075},{4,1335843},{5,1301247}},items={280992,280993,280994,280997,280995,280996},n="Grovekeeper Ferocity"}
 t[2130]={bonus={{2,1315080},{3,1330858}},items={284102,284101,284100},n="Rider of the Plaguelands"}
 t[2131]={bonus={{2,1317038},{2,1317039}},items={284715,284716},n="Partners in Crime"}
 t[2132]={bonus={{2,1318244}},items={285331,285330,285329},n="Blessing of Kalimdor"}
@@ -24263,6 +24903,9 @@ t[265360]={5,1}
 t[265838]={2000000,0}
 t[265839]={2000000,0}
 t[265840]={2000000,0}
+t[266151]={476473,95294}
+t[266152]={300000,75000}
+t[266153]={300000,75000}
 t[266997]={800,0}
 t[267283]={40000,10000}
 t[267336]={1,0}
@@ -24277,7 +24920,7 @@ t[268417]={360,90}
 t[268418]={460,115}
 t[268422]={800,0}
 t[268423]={800,0}
-t[268484]={37297,7459}
+t[268484]={32768,0}
 t[268502]={10000,2500}
 t[268503]={10000,2500}
 t[268814]={20,15}
@@ -25109,7 +25752,7 @@ t[279267]={16311,3262}
 t[279268]={85794,17158}
 t[279269]={49999,9999}
 t[279270]={49999,9999}
-t[279271]={320000,80000}
+t[279271]={20000,5000}
 t[279272]={100000,25000}
 t[279273]={331739,66347}
 t[279295]={500000,125000}
@@ -28726,16 +29369,28 @@ t[1272441]=6866
 t[1276954]=265734
 t[1277050]=265748
 t[1277112]=265773
+t[1277779]=266144
+t[1277780]=266145
+t[1277781]=266146
+t[1277782]=266147
+t[1277783]=266149
+t[1277784]=266150
 t[1278974]=267003
 t[1278991]=216570
+t[1280130]=267307
+t[1280274]=267360
 t[1280553]=267454
 t[1280586]=267489
+t[1281971]=267246
 t[1282189]=267630
 t[1282429]=268422
 t[1282430]=268423
 t[1282793]=266434
 t[1283400]=279961
+t[1284093]=268928
+t[1284493]=268984
 t[1284659]=269008
+t[1285845]=269615
 t[1286792]=269900
 t[1286796]=269902
 t[1287900]=6635
@@ -28923,6 +29578,7 @@ t[1301538]=277052
 t[1301539]=277053
 t[1301540]=277054
 t[1301541]=277055
+t[1301752]=277154
 t[1302161]=277132
 t[1302286]=217497
 t[1302293]=276631
@@ -32623,6 +33279,12 @@ t[1266943]={202,300,320,330,340}
 t[1270632]={185,1,80,82,85}
 t[1270633]={185,25,30,37,45}
 t[1270635]={185,35,40,47,55}
+t[1277779]={171,1,315,315,315}
+t[1277780]={164,1,315,315,315}
+t[1277781]={333,1,315,315,315}
+t[1277782]={202,1,315,315,315}
+t[1277783]={165,1,315,315,315}
+t[1277784]={197,1,315,315,315}
 t[1283400]={185,90,95,95,95}
 t[1286792]={202,190,190,197,205}
 t[1286796]={202,140,150,155,160}
@@ -38711,6 +39373,12 @@ t[1277634]={{613,1,0,0,0,16,0,0}}
 t[1277638]={{613,1,0,0,0,16,0,0}}
 t[1277639]={{613,1,0,0,0,16,0,0}}
 t[1277640]={{613,1,0,0,0,16,0,0}}
+t[1277779]={{171,1,315,315,0,0,1,0}}
+t[1277780]={{164,1,315,315,0,0,1,0}}
+t[1277781]={{333,1,315,315,0,0,1,0}}
+t[1277782]={{202,1,315,315,0,0,1,0}}
+t[1277783]={{165,1,315,315,0,0,1,0}}
+t[1277784]={{197,1,315,315,0,0,1,0}}
 t[1278062]={{182,1,0,0,2,0,1,0}}
 t[1278067]={{356,1,0,0,2,0,1,0}}
 t[1278068]={{393,1,0,0,2,0,1,0}}
@@ -38861,14 +39529,14 @@ t[1298496]={{777,1,0,0,0,0,1,0}}
 t[1299026]={{125,1,0,0,2,0,1,0}}
 t[1299332]={{51,1,0,0,0,0,1,0}}
 t[1299341]={{778,1,0,0,0,0,1,0}}
+end)()
+;(function() local t = D.sla
 t[1299346]={{163,1,0,0,0,0,1,0}}
 t[1299348]={{163,1,0,0,0,0,1,0}}
 t[1299445]={{50,1,0,0,0,4,1,0}}
 t[1299446]={{50,1,0,0,0,4,1,0}}
 t[1299447]={{50,1,0,0,0,4,1,0}}
 t[1299914]={{165,1,320,330,0,0,1,0}}
-end)()
-;(function() local t = D.sla
 t[1299915]={{165,1,320,330,0,0,1,0}}
 t[1299916]={{165,1,320,330,0,0,1,0}}
 t[1299917]={{165,1,320,330,0,0,1,0}}
@@ -39535,6 +40203,7 @@ t[1287813]={420057}
 t[1293329]={651942}
 t[1295308]={627467}
 t[1295739]={654504}
+t[1296356]={655315}
 t[1300441]={659943}
 t[1301784]={660724}
 t[1302502]={651948}
@@ -42794,10 +43463,10 @@ t["Normal||6949|Neutral"]={days=1,first=1797268366,firstDay="2026-12-14",last=17
 t["PvP||6800|Alliance"]={days=6,first=1796777612,firstDay="2026-12-09",last=1797214705,lastDay="2026-12-14",realm="",realmId=6800,ruleset="PvP",scans=17,side="Alliance"}
 t["PvP||6801|Alliance"]={days=1,first=1797129562,firstDay="2026-12-13",last=1797153566,lastDay="2026-12-13",realm="",realmId=6801,ruleset="PvP",scans=4,side="Alliance"}
 t["PvP||6938|Horde"]={days=3,first=1796826601,firstDay="2026-12-09",last=1797085396,lastDay="2026-12-12",realm="",realmId=6938,ruleset="PvP",scans=5,side="Horde"}
-t["RP-PvP||6936|Horde"]={days=6,first=1796789834,firstDay="2026-12-09",last=1797220236,lastDay="2026-12-14",realm="",realmId=6936,ruleset="RP-PvP",scans=30,side="Horde"}
+t["RP-PvP||6936|Horde"]={days=6,first=1796789834,firstDay="2026-12-09",last=1797272982,lastDay="2026-12-14",realm="",realmId=6936,ruleset="RP-PvP",scans=31,side="Horde"}
 t["RP-PvP||6943|Alliance"]={days=2,first=1797202131,firstDay="2026-12-13",last=1797236698,lastDay="2026-12-14",realm="",realmId=6943,ruleset="RP-PvP",scans=2,side="Alliance"}
 t["RP-PvP||6943|Neutral"]={days=1,first=1797204302,firstDay="2026-12-13",last=1797204302,lastDay="2026-12-13",realm="",realmId=6943,ruleset="RP-PvP",scans=1,side="Neutral"}
-t["Roleplay||6944|Alliance"]={days=1,first=1797167463,firstDay="2026-12-13",last=1797178388,lastDay="2026-12-13",realm="",realmId=6944,ruleset="Roleplay",scans=2,side="Alliance"}
+t["Roleplay||6944|Alliance"]={days=2,first=1797167463,firstDay="2026-12-13",last=1797272963,lastDay="2026-12-14",realm="",realmId=6944,ruleset="Roleplay",scans=3,side="Alliance"}
 t["Roleplay||6944|Neutral"]={days=1,first=1797201224,firstDay="2026-12-13",last=1797201224,lastDay="2026-12-13",realm="",realmId=6944,ruleset="Roleplay",scans=1,side="Neutral"}
 t["Roleplay||7055|Alliance"]={days=4,first=1796875554,firstDay="2026-12-10",last=1797195699,lastDay="2026-12-13",realm="",realmId=7055,ruleset="Roleplay",scans=10,side="Alliance"}
 t["Roleplay||7055|Neutral"]={days=1,first=1796935440,firstDay="2026-12-10",last=1796935440,lastDay="2026-12-10",realm="",realmId=7055,ruleset="Roleplay",scans=1,side="Neutral"}
