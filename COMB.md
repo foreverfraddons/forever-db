@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-13 23:34 UTC against the published database (data ee7660aa7da2a354). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-14 00:41 UTC against the published database (data e24561f979961537). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 12868 |
-| held (waiting for 2 players) | 1164 |
-| removed (junk / fake) | 83 |
+| kept | 13319 |
+| held (waiting for 2 players) | 1175 |
+| removed (junk / fake) | 84 |
 | recordings checked | 42 |
 
 ## Senders
@@ -20,19 +20,19 @@ Checked 2026-12-13 23:34 UTC against the published database (data ee7660aa7da2a3
 | u291dfdc68f12 | 839 | 33 | 0 |  |
 | u4d75d9779c1b | 380 | 11 | 0 |  |
 | u4f815cc1a4b6 | 1186 | 46 | 1 |  |
-| u526e7d695fad | 1250 | 39 | 19 |  |
+| u526e7d695fad | 1319 | 40 | 19 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
-| u673856c8f840 | 890 | 26 | 26 |  |
+| u673856c8f840 | 893 | 27 | 27 |  |
 | u6dc422ef42ba | 481 | 10 | 0 |  |
-| u6f984c61879d | 1003 | 31 | 1 |  |
+| u6f984c61879d | 1155 | 40 | 1 |  |
 | u93a104862cce | 219 | 0 | 35 |  |
 | u9d49447a6009 | 717 | 744 | 1 |  |
-| ua33bbe570418 | 2008 | 44 | 0 |  |
+| ua33bbe570418 | 2235 | 44 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | udee98454002d | 991 | 26 | 0 |  |
 | ue5e94c147cc3 | 1456 | 71 | 0 |  |
 
-## Removed (83)
+## Removed (84)
 
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -70,6 +70,7 @@ Checked 2026-12-13 23:34 UTC against the published database (data ee7660aa7da2a3
 - `u673856c8f840` resp c7139 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7440 - impossible respawn {'lo': 55, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7442 - impossible respawn {'hi': 159, 'lo': 65, 'n': 0, 's': 0}
+- `u673856c8f840` resp c7450 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7451 - impossible respawn {'lo': 195, 'n': 0, 's': 0}
 - `u673856c8f840` resp c8956 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
 - `u673856c8f840` resp c8959 - impossible respawn {'lo': 23, 'n': 0, 's': 0}
@@ -118,7 +119,7 @@ Checked 2026-12-13 23:34 UTC against the published database (data ee7660aa7da2a3
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1164)
+## Held (1175)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -317,12 +318,13 @@ Checked 2026-12-13 23:34 UTC against the published database (data ee7660aa7da2a3
 - `u526e7d695fad` item 9790 - name "Raider's Shield of the Prophet", the database says "Raider's Shield"
 - `u526e7d695fad` item 9820 - name 'Durable Boots of the Physician', the database says 'Durable Boots'
 - `u526e7d695fad` item 9867 - name 'Renegade Cloak of the Gorilla', the database says 'Renegade Cloak'
-- `u526e7d695fad` npc 1860 - name 'Sarkresh', the database says 'Bizjub'
+- `u526e7d695fad` npc 1860 - name 'Phannos', the database says 'Bizjub'
 - `u526e7d695fad` npc 1863 - name 'Vilva', the database says 'Bronriel'
 - `u526e7d695fad` npc 416 - name 'Pagnip', the database says 'Pagmat'
 - `u526e7d695fad` obj 106319 - name 'Belgrave', the database says 'Battered Chest'
 - `u526e7d695fad` obj 1732 - name 'Rhynne Rhavynsclaw', the database says 'Tin Vein'
 - `u526e7d695fad` obj 2849 - name 'Aurora Lightblessed', the database says 'Battered Chest'
+- `u526e7d695fad` obj 694855 - name 'Rabbit', the database says 'Overgrown Duskweed'
 - `u526e7d695fad` resp c1083 - 24 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c424 - 306 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c441 - 22 s from 1 timing(s) (needs 3, or 2 players)
@@ -352,6 +354,7 @@ Checked 2026-12-13 23:34 UTC against the published database (data ee7660aa7da2a3
 - `u673856c8f840` resp c11741 - 64 s from 2 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c7154 - 350 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c7155 - 42 s from 1 timing(s) (needs 3, or 2 players)
+- `u673856c8f840` resp c7441 - 41 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c9163 - 59 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c9167 - 46 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp o164778 - 338 s from 1 timing(s) (needs 3, or 2 players)
@@ -369,6 +372,13 @@ Checked 2026-12-13 23:34 UTC against the published database (data ee7660aa7da2a3
 - `u6dc422ef42ba` item 14981 - name 'Exalted Epaulets of Strength', the database says 'Exalted Epaulets'
 - `u6dc422ef42ba` obj 142142 - name 'Thunderhead Stagwing', the database says 'Sungrass'
 - `u6f984c61879d` item 10092 - name 'Gothic Plate Spaulders of the Beast', the database says 'Gothic Plate Spaulders'
+- `u6f984c61879d` item 10120 - name 'Ornate Cloak of the Beast', the database says 'Ornate Cloak'
+- `u6f984c61879d` item 10179 - name 'Mystical Boots of the Eagle', the database says 'Mystical Boots'
+- `u6f984c61879d` item 10183 - name "Swashbuckler's Boots of the Bear", the database says "Swashbuckler's Boots"
+- `u6f984c61879d` item 10210 - name 'Elegant Mantle of Shadow Protection', the database says 'Elegant Mantle'
+- `u6f984c61879d` item 10216 - name 'Elegant Belt of the Eagle', the database says 'Elegant Belt'
+- `u6f984c61879d` item 10225 - name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'
+- `u6f984c61879d` item 12025 - name 'Selenium Chain of the Whale', the database says 'Selenium Chain of Frost Protection'
 - `u6f984c61879d` item 14249 - name 'Lunar Vest of the Physician', the database says 'Lunar Vest'
 - `u6f984c61879d` item 14252 - name 'Lunar Coronet of the Whale', the database says 'Lunar Coronet'
 - `u6f984c61879d` item 14263 - name 'Bloodwoven Mask of the Owl', the database says 'Bloodwoven Mask'
@@ -395,6 +405,8 @@ Checked 2026-12-13 23:34 UTC against the published database (data ee7660aa7da2a3
 - `u6f984c61879d` item 9756 - name 'Nomad Trousers of the Bear', the database says 'Nomad Trousers'
 - `u6f984c61879d` item 9785 - name "Raider's Bracers of the Wolf", the database says "Raider's Bracers"
 - `u6f984c61879d` item 9786 - name "Raider's Cloak of Spirit", the database says "Raider's Cloak"
+- `u6f984c61879d` item 9952 - name "Chieftain's Gloves of the Bandit", the database says "Chieftain's Gloves"
+- `u6f984c61879d` item 9974 - name "Overlord's Shield of the Falcon", the database says "Overlord's Shield"
 - `u6f984c61879d` npc 11016 - name "Arko'narin", the database says "Captured Arko'narin"
 - `u6f984c61879d` npc 12239 - name 'Spirit of Gelk', the database says 'Gelk'
 - `u6f984c61879d` npc 12240 - name 'Spirit of Kolk', the database says 'Kolk'
@@ -409,15 +421,4 @@ Checked 2026-12-13 23:34 UTC against the published database (data ee7660aa7da2a3
 - `u9d49447a6009` item 11118 - name 'Archaedischer Stein des Schattenschutzes', the database says 'Archaedic Stone of Concentration'
 - `u9d49447a6009` item 11284 - name 'Genaue Patronen', the database says 'Accurate Slugs'
 - `u9d49447a6009` item 11416 - name 'Zierlicher Brustkorb', the database says 'Delicate Ribcage'
-- `u9d49447a6009` item 11417 - name 'Gefiederter Flügel', the database says 'Feathery Wing'
-- `u9d49447a6009` item 11418 - name 'Hohler Flügelknochen', the database says 'Hollow Wing Bone'
-- `u9d49447a6009` item 11502 - name 'Schultern der Gelehrsamkeit', the database says 'Loreskin Shoulders'
-- `u9d49447a6009` item 117 - name 'Zähes Stockfleisch', the database says 'Tough Jerky'
-- `u9d49447a6009` item 1179 - name 'Eiskalte Milch', the database says 'Ice Cold Milk'
-- `u9d49447a6009` item 12037 - name 'Eigenartiges Fleisch', the database says 'Mystery Meat'
-- `u9d49447a6009` item 1205 - name 'Melonensaft', the database says 'Melon Juice'
-- `u9d49447a6009` item 12203 - name 'Rotes Wolfsfleisch', the database says 'Red Wolf Meat'
-- `u9d49447a6009` item 12205 - name 'Weißes Spinnenfleisch', the database says 'White Spider Meat'
-- `u9d49447a6009` item 12207 - name 'Riesenei', the database says 'Giant Egg'
-- `u9d49447a6009` item 12208 - name 'Zartes Wolfsfleisch', the database says 'Tender Wolf Meat'
-- ... and 864 more (comb.json has them all)
+- ... and 875 more (comb.json has them all)

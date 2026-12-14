@@ -1394,7 +1394,7 @@
    "u526e7d695fad",
    "npc",
    "1860",
-   "name 'Sarkresh', the database says 'Bizjub'"
+   "name 'Phannos', the database says 'Bizjub'"
   ],
   [
    "held",
@@ -1430,6 +1430,13 @@
    "obj",
    "2849",
    "name 'Aurora Lightblessed', the database says 'Battered Chest'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "obj",
+   "694855",
+   "name 'Rabbit', the database says 'Overgrown Duskweed'"
   ],
   [
    "held",
@@ -1873,11 +1880,25 @@
    "impossible respawn {'lo': 55, 'n': 0, 's': 0}"
   ],
   [
+   "held",
+   "u673856c8f840",
+   "resp",
+   "c7441",
+   "41 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
    "removed",
    "u673856c8f840",
    "resp",
    "c7442",
    "impossible respawn {'hi': 159, 'lo': 65, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c7450",
+   "impossible respawn {'lo': 35, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -2072,6 +2093,55 @@
    "held",
    "u6f984c61879d",
    "item",
+   "10120",
+   "name 'Ornate Cloak of the Beast', the database says 'Ornate Cloak'"
+  ],
+  [
+   "held",
+   "u6f984c61879d",
+   "item",
+   "10179",
+   "name 'Mystical Boots of the Eagle', the database says 'Mystical Boots'"
+  ],
+  [
+   "held",
+   "u6f984c61879d",
+   "item",
+   "10183",
+   "name \"Swashbuckler's Boots of the Bear\", the database says \"Swashbuckler's Boots\""
+  ],
+  [
+   "held",
+   "u6f984c61879d",
+   "item",
+   "10210",
+   "name 'Elegant Mantle of Shadow Protection', the database says 'Elegant Mantle'"
+  ],
+  [
+   "held",
+   "u6f984c61879d",
+   "item",
+   "10216",
+   "name 'Elegant Belt of the Eagle', the database says 'Elegant Belt'"
+  ],
+  [
+   "held",
+   "u6f984c61879d",
+   "item",
+   "10225",
+   "name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'"
+  ],
+  [
+   "held",
+   "u6f984c61879d",
+   "item",
+   "12025",
+   "name 'Selenium Chain of the Whale', the database says 'Selenium Chain of Frost Protection'"
+  ],
+  [
+   "held",
+   "u6f984c61879d",
+   "item",
    "14249",
    "name 'Lunar Vest of the Physician', the database says 'Lunar Vest'"
   ],
@@ -2249,6 +2319,20 @@
    "item",
    "9786",
    "name \"Raider's Cloak of Spirit\", the database says \"Raider's Cloak\""
+  ],
+  [
+   "held",
+   "u6f984c61879d",
+   "item",
+   "9952",
+   "name \"Chieftain's Gloves of the Bandit\", the database says \"Chieftain's Gloves\""
+  ],
+  [
+   "held",
+   "u6f984c61879d",
+   "item",
+   "9974",
+   "name \"Overlord's Shield of the Falcon\", the database says \"Overlord's Shield\""
   ],
   [
    "held",
@@ -8770,8 +8854,8 @@
    "removed": 1
   },
   "u526e7d695fad": {
-   "held": 39,
-   "ok": 1250,
+   "held": 40,
+   "ok": 1319,
    "removed": 19
   },
   "u61d6b1f8015a": {
@@ -8780,9 +8864,9 @@
    "removed": 0
   },
   "u673856c8f840": {
-   "held": 26,
-   "ok": 890,
-   "removed": 26
+   "held": 27,
+   "ok": 893,
+   "removed": 27
   },
   "u6dc422ef42ba": {
    "held": 10,
@@ -8790,8 +8874,8 @@
    "removed": 0
   },
   "u6f984c61879d": {
-   "held": 31,
-   "ok": 1003,
+   "held": 40,
+   "ok": 1155,
    "removed": 1
   },
   "u93a104862cce": {
@@ -8806,7 +8890,7 @@
   },
   "ua33bbe570418": {
    "held": 44,
-   "ok": 2008,
+   "ok": 2235,
    "removed": 0
   },
   "ubd6262608c0c": {
