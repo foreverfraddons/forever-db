@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-14 00:41 UTC against the published database (data e24561f979961537). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-14 02:39 UTC against the published database (data 8684a1a14955a927). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 13319 |
+| kept | 13479 |
 | held (waiting for 2 players) | 1175 |
-| removed (junk / fake) | 84 |
+| removed (junk / fake) | 87 |
 | recordings checked | 42 |
 
 ## Senders
@@ -19,20 +19,20 @@ Checked 2026-12-14 00:41 UTC against the published database (data e24561f9799615
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12 | 839 | 33 | 0 |  |
 | u4d75d9779c1b | 380 | 11 | 0 |  |
-| u4f815cc1a4b6 | 1186 | 46 | 1 |  |
-| u526e7d695fad | 1319 | 40 | 19 |  |
+| u4f815cc1a4b6 | 1197 | 46 | 1 |  |
+| u526e7d695fad | 1334 | 40 | 20 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
-| u673856c8f840 | 893 | 27 | 27 |  |
+| u673856c8f840 | 987 | 27 | 29 |  |
 | u6dc422ef42ba | 481 | 10 | 0 |  |
-| u6f984c61879d | 1155 | 40 | 1 |  |
+| u6f984c61879d | 1174 | 40 | 1 |  |
 | u93a104862cce | 219 | 0 | 35 |  |
 | u9d49447a6009 | 717 | 744 | 1 |  |
-| ua33bbe570418 | 2235 | 44 | 0 |  |
+| ua33bbe570418 | 2256 | 44 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | udee98454002d | 991 | 26 | 0 |  |
 | ue5e94c147cc3 | 1456 | 71 | 0 |  |
 
-## Removed (84)
+## Removed (87)
 
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -41,6 +41,7 @@ Checked 2026-12-14 00:41 UTC against the published database (data e24561f9799615
 - `u526e7d695fad` resp c127 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c14270 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c171 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c2554 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c422 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c440 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c442 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -70,8 +71,10 @@ Checked 2026-12-14 00:41 UTC against the published database (data e24561f9799615
 - `u673856c8f840` resp c7139 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7440 - impossible respawn {'lo': 55, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7442 - impossible respawn {'hi': 159, 'lo': 65, 'n': 0, 's': 0}
+- `u673856c8f840` resp c7445 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7450 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7451 - impossible respawn {'lo': 195, 'n': 0, 's': 0}
+- `u673856c8f840` resp c7455 - impossible respawn {'hi': 576, 'lo': 64, 'n': 0, 's': 0}
 - `u673856c8f840` resp c8956 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
 - `u673856c8f840` resp c8959 - impossible respawn {'lo': 23, 'n': 0, 's': 0}
 - `u673856c8f840` resp c9164 - impossible respawn {'lo': 121, 'n': 0, 's': 0}

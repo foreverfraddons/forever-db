@@ -1491,6 +1491,13 @@
    "removed",
    "u526e7d695fad",
    "resp",
+   "c2554",
+   "impossible respawn {'lo': 6, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u526e7d695fad",
+   "resp",
    "c422",
    "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
   ],
@@ -1897,6 +1904,13 @@
    "removed",
    "u673856c8f840",
    "resp",
+   "c7445",
+   "impossible respawn {'lo': 6, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
    "c7450",
    "impossible respawn {'lo': 35, 'n': 0, 's': 0}"
   ],
@@ -1906,6 +1920,13 @@
    "resp",
    "c7451",
    "impossible respawn {'lo': 195, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c7455",
+   "impossible respawn {'hi': 576, 'lo': 64, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -8850,13 +8871,13 @@
   },
   "u4f815cc1a4b6": {
    "held": 46,
-   "ok": 1186,
+   "ok": 1197,
    "removed": 1
   },
   "u526e7d695fad": {
    "held": 40,
-   "ok": 1319,
-   "removed": 19
+   "ok": 1334,
+   "removed": 20
   },
   "u61d6b1f8015a": {
    "held": 0,
@@ -8865,8 +8886,8 @@
   },
   "u673856c8f840": {
    "held": 27,
-   "ok": 893,
-   "removed": 27
+   "ok": 987,
+   "removed": 29
   },
   "u6dc422ef42ba": {
    "held": 10,
@@ -8875,7 +8896,7 @@
   },
   "u6f984c61879d": {
    "held": 40,
-   "ok": 1155,
+   "ok": 1174,
    "removed": 1
   },
   "u93a104862cce": {
@@ -8890,7 +8911,7 @@
   },
   "ua33bbe570418": {
    "held": 44,
-   "ok": 2235,
+   "ok": 2256,
    "removed": 0
   },
   "ubd6262608c0c": {
