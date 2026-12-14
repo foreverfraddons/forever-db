@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-14 02:39 UTC against the published database (data 8684a1a14955a927). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-14 04:26 UTC against the published database (data 734f45b07d579526). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 13479 |
-| held (waiting for 2 players) | 1175 |
-| removed (junk / fake) | 87 |
+| kept | 13607 |
+| held (waiting for 2 players) | 1182 |
+| removed (junk / fake) | 91 |
 | recordings checked | 42 |
 
 ## Senders
@@ -20,11 +20,11 @@ Checked 2026-12-14 02:39 UTC against the published database (data 8684a1a14955a9
 | u291dfdc68f12 | 839 | 33 | 0 |  |
 | u4d75d9779c1b | 380 | 11 | 0 |  |
 | u4f815cc1a4b6 | 1197 | 46 | 1 |  |
-| u526e7d695fad | 1334 | 40 | 20 |  |
+| u526e7d695fad | 1428 | 42 | 22 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
-| u673856c8f840 | 987 | 27 | 29 |  |
+| u673856c8f840 | 1020 | 32 | 31 |  |
 | u6dc422ef42ba | 481 | 10 | 0 |  |
-| u6f984c61879d | 1174 | 40 | 1 |  |
+| u6f984c61879d | 1175 | 40 | 1 |  |
 | u93a104862cce | 219 | 0 | 35 |  |
 | u9d49447a6009 | 717 | 744 | 1 |  |
 | ua33bbe570418 | 2256 | 44 | 0 |  |
@@ -32,7 +32,7 @@ Checked 2026-12-14 02:39 UTC against the published database (data 8684a1a14955a9
 | udee98454002d | 991 | 26 | 0 |  |
 | ue5e94c147cc3 | 1456 | 71 | 0 |  |
 
-## Removed (87)
+## Removed (91)
 
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -42,6 +42,8 @@ Checked 2026-12-14 02:39 UTC against the published database (data 8684a1a14955a9
 - `u526e7d695fad` resp c14270 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c171 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c2554 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c2555 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c2556 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c422 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c440 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c442 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -62,6 +64,8 @@ Checked 2026-12-14 02:39 UTC against the published database (data 8684a1a14955a9
 - `u673856c8f840` resp c1831 - impossible respawn {'lo': 32, 'n': 0, 's': 0}
 - `u673856c8f840` resp c2358 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u673856c8f840` resp c2359 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
+- `u673856c8f840` resp c2556 - impossible respawn {'lo': 70, 'n': 0, 's': 0}
+- `u673856c8f840` resp c2559 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
 - `u673856c8f840` resp c269127 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840` resp c6011 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
 - `u673856c8f840` resp c6512 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
@@ -122,7 +126,7 @@ Checked 2026-12-14 02:39 UTC against the published database (data 8684a1a14955a9
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1175)
+## Held (1182)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -313,8 +317,10 @@ Checked 2026-12-14 02:39 UTC against the published database (data 8684a1a14955a9
 - `u526e7d695fad` item 6564 - name 'Shimmering Cloak of the Owl', the database says 'Shimmering Cloak'
 - `u526e7d695fad` item 6585 - name 'Scouting Cloak of Stamina', the database says 'Scouting Cloak'
 - `u526e7d695fad` item 6595 - name 'Battleforge Gauntlets of the Knight', the database says 'Battleforge Gauntlets'
+- `u526e7d695fad` item 6610 - name "Sage's Robe of Spirit", the database says "Sage's Robe"
 - `u526e7d695fad` item 6616 - name "Sage's Pants of the Eagle", the database says "Sage's Pants"
-- `u526e7d695fad` item 7412 - name 'Infiltrator Gloves of the Eagle', the database says 'Infiltrator Gloves'
+- `u526e7d695fad` item 7409 - name 'Infiltrator Boots of the Falcon', the database says 'Infiltrator Boots'
+- `u526e7d695fad` item 7412 - name 'Infiltrator Gloves of the Monkey', the database says 'Infiltrator Gloves'
 - `u526e7d695fad` item 7609 - name "Elder's Amber Stave of the Channeler", the database says "Elder's Amber Stave"
 - `u526e7d695fad` item 9784 - name "Raider's Boots of the Owl", the database says "Raider's Boots"
 - `u526e7d695fad` item 9785 - name "Raider's Bracers of Stamina", the database says "Raider's Bracers"
@@ -345,8 +351,11 @@ Checked 2026-12-14 02:39 UTC against the published database (data 8684a1a14955a9
 - `u673856c8f840` item 15394 - name 'Jadefire Pants of the Tiger', the database says 'Jadefire Pants'
 - `u673856c8f840` item 1639 - name 'Grinning Axe of Healing', the database says 'Grinning Axe'
 - `u673856c8f840` item 3185 - name 'Acrobatic Staff of Agility', the database says 'Acrobatic Staff'
+- `u673856c8f840` item 6610 - name "Sage's Robe of Spirit", the database says "Sage's Robe"
 - `u673856c8f840` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
 - `u673856c8f840` item 7408 - name 'Infiltrator Shoulders of the Channeler', the database says 'Infiltrator Shoulders'
+- `u673856c8f840` item 7409 - name 'Infiltrator Boots of the Falcon', the database says 'Infiltrator Boots'
+- `u673856c8f840` item 7419 - name 'Phalanx Cloak of the Channeler', the database says 'Phalanx Cloak'
 - `u673856c8f840` item 9867 - name 'Renegade Cloak of the Gorilla', the database says 'Renegade Cloak'
 - `u673856c8f840` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
 - `u673856c8f840` obj 166863 - name 'Ravasaur Hunter', the database says 'Fresh Threshadon Carcass'
@@ -355,6 +364,8 @@ Checked 2026-12-14 02:39 UTC against the published database (data 8684a1a14955a9
 - `u673856c8f840` resp c11735 - 29 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c11740 - 53 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c11741 - 64 s from 2 timing(s) (needs 3, or 2 players)
+- `u673856c8f840` resp c2555 - 21 s from 1 timing(s) (needs 3, or 2 players)
+- `u673856c8f840` resp c2565 - 44 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c7154 - 350 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c7155 - 42 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c7441 - 41 s from 1 timing(s) (needs 3, or 2 players)
@@ -417,11 +428,4 @@ Checked 2026-12-14 02:39 UTC against the published database (data 8684a1a14955a9
 - `u9d49447a6009` item 10091 - name 'Gotische Plattengamaschen der Bestie', the database says 'Gothic Plate Leggings'
 - `u9d49447a6009` item 10285 - name 'Schattenseide', the database says 'Shadow Silk'
 - `u9d49447a6009` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
-- `u9d49447a6009` item 10290 - name 'Rosa Farbstoff', the database says 'Pink Dye'
-- `u9d49447a6009` item 10620 - name 'Thoriumerz', the database says 'Thorium Ore'
-- `u9d49447a6009` item 1074 - name 'Harte Spinnenbeinspitze', the database says 'Hard Spider Leg Tip'
-- `u9d49447a6009` item 10858 - name 'Pläne: Robuster Eisenschlägel', the database says 'Plans: Solid Iron Maul'
-- `u9d49447a6009` item 11118 - name 'Archaedischer Stein des Schattenschutzes', the database says 'Archaedic Stone of Concentration'
-- `u9d49447a6009` item 11284 - name 'Genaue Patronen', the database says 'Accurate Slugs'
-- `u9d49447a6009` item 11416 - name 'Zierlicher Brustkorb', the database says 'Delicate Ribcage'
-- ... and 875 more (comb.json has them all)
+- ... and 882 more (comb.json has them all)

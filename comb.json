@@ -1337,6 +1337,13 @@
    "held",
    "u526e7d695fad",
    "item",
+   "6610",
+   "name \"Sage's Robe of Spirit\", the database says \"Sage's Robe\""
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
    "6616",
    "name \"Sage's Pants of the Eagle\", the database says \"Sage's Pants\""
   ],
@@ -1344,8 +1351,15 @@
    "held",
    "u526e7d695fad",
    "item",
+   "7409",
+   "name 'Infiltrator Boots of the Falcon', the database says 'Infiltrator Boots'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
    "7412",
-   "name 'Infiltrator Gloves of the Eagle', the database says 'Infiltrator Gloves'"
+   "name 'Infiltrator Gloves of the Monkey', the database says 'Infiltrator Gloves'"
   ],
   [
    "held",
@@ -1493,6 +1507,20 @@
    "resp",
    "c2554",
    "impossible respawn {'lo': 6, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u526e7d695fad",
+   "resp",
+   "c2555",
+   "impossible respawn {'lo': 36, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u526e7d695fad",
+   "resp",
+   "c2556",
+   "impossible respawn {'lo': 53, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -1701,6 +1729,13 @@
    "held",
    "u673856c8f840",
    "item",
+   "6610",
+   "name \"Sage's Robe of Spirit\", the database says \"Sage's Robe\""
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
    "7355",
    "name \"Elder's Bracers of the Prophet\", the database says \"Elder's Bracers\""
   ],
@@ -1710,6 +1745,20 @@
    "item",
    "7408",
    "name 'Infiltrator Shoulders of the Channeler', the database says 'Infiltrator Shoulders'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "7409",
+   "name 'Infiltrator Boots of the Falcon', the database says 'Infiltrator Boots'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "7419",
+   "name 'Phalanx Cloak of the Channeler', the database says 'Phalanx Cloak'"
   ],
   [
    "held",
@@ -1815,6 +1864,34 @@
    "resp",
    "c2359",
    "impossible respawn {'lo': 36, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "resp",
+   "c2555",
+   "21 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c2556",
+   "impossible respawn {'lo': 70, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c2559",
+   "impossible respawn {'lo': 38, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "resp",
+   "c2565",
+   "44 s from 1 timing(s) (needs 3, or 2 players)"
   ],
   [
    "removed",
@@ -8875,9 +8952,9 @@
    "removed": 1
   },
   "u526e7d695fad": {
-   "held": 40,
-   "ok": 1334,
-   "removed": 20
+   "held": 42,
+   "ok": 1428,
+   "removed": 22
   },
   "u61d6b1f8015a": {
    "held": 0,
@@ -8885,9 +8962,9 @@
    "removed": 0
   },
   "u673856c8f840": {
-   "held": 27,
-   "ok": 987,
-   "removed": 29
+   "held": 32,
+   "ok": 1020,
+   "removed": 31
   },
   "u6dc422ef42ba": {
    "held": 10,
@@ -8896,7 +8973,7 @@
   },
   "u6f984c61879d": {
    "held": 40,
-   "ok": 1174,
+   "ok": 1175,
    "removed": 1
   },
   "u93a104862cce": {
