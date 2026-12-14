@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-14 15:59 UTC against the published database (data 171ad3f92c2498e5). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-14 17:45 UTC against the published database (data e785c7d1f3773eba). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 14175 |
-| held (waiting for 2 players) | 1286 |
-| removed (junk / fake) | 91 |
+| kept | 15293 |
+| held (waiting for 2 players) | 1669 |
+| removed (junk / fake) | 93 |
 | recordings checked | 43 |
 
 ## Senders
@@ -15,25 +15,25 @@ Checked 2026-12-14 15:59 UTC against the published database (data 171ad3f92c2498
 |---|---|---|---|---|
 | relay-fmh2tcimhii3 | 27 | 50 | 0 |  |
 | relay-m8ua7qb3lt18 | 61 | 1 | 0 |  |
-| relay-omfe48s82oc9 | 149 | 5 | 0 |  |
+| relay-omfe48s82oc9 | 596 | 11 | 0 |  |
 | relay-rx3arspcuu2o | 1065 | 27 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u4d75d9779c1b | 630 | 18 | 0 |  |
 | u4f815cc1a4b6 | 1197 | 46 | 1 |  |
 | u526e7d695fad | 1428 | 42 | 22 |  |
 | u61d6b1f8015a | 144 | 0 | 0 |  |
-| u673856c8f840 | 1032 | 32 | 31 |  |
-| u6dc422ef42ba | 481 | 10 | 0 |  |
-| u6f984c61879d | 1215 | 40 | 1 |  |
+| u673856c8f840 | 1071 | 33 | 33 |  |
+| u6dc422ef42ba | 490 | 10 | 0 |  |
+| u6f984c61879d | 1274 | 40 | 1 |  |
 | u8c967cb1ffe0 | 30 | 95 | 0 |  |
 | u93a104862cce | 219 | 0 | 35 |  |
-| u9d49447a6009 | 717 | 744 | 1 |  |
+| u9d49447a6009 | 1074 | 1113 | 1 |  |
 | ua33bbe570418 | 2256 | 44 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| udee98454002d | 1069 | 26 | 0 |  |
-| ue5e94c147cc3 | 1456 | 71 | 0 |  |
+| udee98454002d | 1121 | 27 | 0 |  |
+| ue5e94c147cc3 | 1611 | 77 | 0 |  |
 
-## Removed (91)
+## Removed (93)
 
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -68,6 +68,7 @@ Checked 2026-12-14 15:59 UTC against the published database (data 171ad3f92c2498
 - `u673856c8f840` resp c2556 - impossible respawn {'lo': 70, 'n': 0, 's': 0}
 - `u673856c8f840` resp c2559 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
 - `u673856c8f840` resp c269127 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u673856c8f840` resp c269275 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
 - `u673856c8f840` resp c6011 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
 - `u673856c8f840` resp c6512 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
 - `u673856c8f840` resp c6514 - impossible respawn {'lo': 50, 'n': 0, 's': 0}
@@ -77,6 +78,7 @@ Checked 2026-12-14 15:59 UTC against the published database (data 171ad3f92c2498
 - `u673856c8f840` resp c7440 - impossible respawn {'lo': 55, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7442 - impossible respawn {'hi': 159, 'lo': 65, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7445 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
+- `u673856c8f840` resp c7449 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7450 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7451 - impossible respawn {'lo': 195, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7455 - impossible respawn {'hi': 576, 'lo': 64, 'n': 0, 's': 0}
@@ -127,7 +129,7 @@ Checked 2026-12-14 15:59 UTC against the published database (data 171ad3f92c2498
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 
-## Held (1286)
+## Held (1669)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -180,10 +182,16 @@ Checked 2026-12-14 15:59 UTC against the published database (data 171ad3f92c2498
 - `relay-fmh2tcimhii3` qst 96010 - title 'Die Fragmente der Pylonen', the database says 'Fragments of the Pylons'
 - `relay-fmh2tcimhii3` qst 96018 - title 'Energie für die Pylonen', the database says 'Powering the Pylons'
 - `relay-m8ua7qb3lt18` obj 566779 - name 'Chrisi', the database says 'Heavy Thorium Vein'
+- `relay-omfe48s82oc9` item 11986 - name 'Thallium Hoop of Shadow Protection', the database says 'Thallium Hoop of the Champion'
+- `relay-omfe48s82oc9` item 15158 - name 'Nocturnal Shoulder Pads of the Elder', the database says 'Nocturnal Shoulder Pads'
 - `relay-omfe48s82oc9` item 15214 - name 'Nobles Brand of Defense', the database says 'Nobles Brand'
+- `relay-omfe48s82oc9` item 15594 - name 'Steadfast Cloak of the Boar', the database says 'Steadfast Cloak'
 - `relay-omfe48s82oc9` item 7486 - name "Captain's Breastplate of Agility", the database says "Captain's Breastplate"
 - `relay-omfe48s82oc9` item 8196 - name 'Ebon Scimitar of the Hierophant', the database says 'Ebon Scimitar'
+- `relay-omfe48s82oc9` obj 2891 - name 'Skullsplitter Mystic', the database says "Balia'mah Trophy Skulls"
+- `relay-omfe48s82oc9` obj 2892 - name "Veteran Adventurer's Loyal Companion", the database says "Ziata'jai Trophy Skulls"
 - `relay-omfe48s82oc9` obj 620422 - name 'Black Skeletal Horse', the database says 'Riverweed'
+- `relay-omfe48s82oc9` obj 620424 - name 'Eastsea Raider', the database says 'Freshly Picked Berries'
 - `relay-omfe48s82oc9` obj 649094 - name 'Black Skeletal Horse', the database says 'Rock Pile'
 - `relay-rx3arspcuu2o` item 14122 - name 'Ritual Bands of Intellect', the database says 'Ritual Bands'
 - `relay-rx3arspcuu2o` item 14131 - name 'Ritual Belt of Stamina', the database says 'Ritual Belt'
@@ -376,6 +384,7 @@ Checked 2026-12-14 15:59 UTC against the published database (data 171ad3f92c2498
 - `u673856c8f840` resp c11741 - 64 s from 2 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c2555 - 21 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c2565 - 44 s from 1 timing(s) (needs 3, or 2 players)
+- `u673856c8f840` resp c7100 - 20 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c7154 - 350 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c7155 - 42 s from 1 timing(s) (needs 3, or 2 players)
 - `u673856c8f840` resp c7441 - 41 s from 1 timing(s) (needs 3, or 2 players)
@@ -422,11 +431,4 @@ Checked 2026-12-14 15:59 UTC against the published database (data 171ad3f92c2498
 - `u6f984c61879d` item 6538 - name 'Willow Robe of Shadow Protection', the database says 'Willow Robe'
 - `u6f984c61879d` item 6542 - name 'Willow Cape of Stamina', the database says 'Willow Cape'
 - `u6f984c61879d` item 6546 - name "Soldier's Leggings of Power", the database says "Soldier's Leggings"
-- `u6f984c61879d` item 6553 - name "Bard's Trousers of Strength", the database says "Bard's Trousers"
-- `u6f984c61879d` item 7535 - name 'Cabalist Belt of the Falcon', the database says 'Cabalist Belt of the Champion'
-- `u6f984c61879d` item 8196 - name 'Ebon Scimitar of the Bandit', the database says 'Ebon Scimitar'
-- `u6f984c61879d` item 9748 - name 'Simple Robe of Nature Protection', the database says 'Simple Robe'
-- `u6f984c61879d` item 9756 - name 'Nomad Trousers of the Bear', the database says 'Nomad Trousers'
-- `u6f984c61879d` item 9785 - name "Raider's Bracers of the Wolf", the database says "Raider's Bracers"
-- `u6f984c61879d` item 9786 - name "Raider's Cloak of Spirit", the database says "Raider's Cloak"
-- ... and 986 more (comb.json has them all)
+- ... and 1369 more (comb.json has them all)
