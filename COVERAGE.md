@@ -8,6 +8,15 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | npcs with a gap | 73 |
 | objects with a gap | 5 |
 
+## Where players stood vs the database (ihz)
+
+14 spots checked against the known spawns: 0 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 1 more than a floor (6 yd) off the known spawn height.
+
+
+| Key | Name | Continent | x | y | height | known height | players |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| c15659 | Auctioneer Jaxon | 0 | -8813.3 | 661.9 | 61.2 | 97 | 1 |
+
 | Zone | Quests | g | e | s | t | x | n | Examples |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | (no zone) | 43 | 16 | 30 | 1 | 0 | 32 | 11 | 1 The "Chow" Quest (123)aa (ex), 912 Stonesplinter Trogg Disguise (gex), 1288 Vimes's Report (x) |
