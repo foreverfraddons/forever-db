@@ -5033,6 +5033,13 @@
    "removed",
    "u93a104862cce",
    "resp",
+   "c3198",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862cce",
+   "resp",
    "c6497",
    "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
   ],
@@ -14207,7 +14214,7 @@
   },
   "u673856c8f840": {
    "held": 34,
-   "ok": 1174,
+   "ok": 1196,
    "removed": 35
   },
   "u6dc422ef42ba": {
@@ -14217,7 +14224,7 @@
   },
   "u6f984c61879d": {
    "held": 50,
-   "ok": 1348,
+   "ok": 1392,
    "removed": 1
   },
   "u8c967cb1ffe0": {
@@ -14227,8 +14234,8 @@
   },
   "u93a104862cce": {
    "held": 0,
-   "ok": 330,
-   "removed": 42
+   "ok": 356,
+   "removed": 43
   },
   "u9d49447a6009": {
    "held": 1133,

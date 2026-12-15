@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-14 23:51 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-15 01:45 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 16000 |
+| kept | 16092 |
 | held (waiting for 2 players) | 1917 |
-| removed (junk / fake) | 103 |
+| removed (junk / fake) | 104 |
 | recordings checked | 46 |
 
 ## Senders
@@ -25,18 +25,18 @@ Checked 2026-12-14 23:51 UTC against the published database (data 3e2eec06ee214d
 | u4f815cc1a4b6 | 1211 | 46 | 1 |  |
 | u526e7d695fad | 1428 | 42 | 22 |  |
 | u61d6b1f8015a | 261 | 1 | 0 |  |
-| u673856c8f840 | 1174 | 34 | 35 |  |
+| u673856c8f840 | 1196 | 34 | 35 |  |
 | u6dc422ef42ba | 491 | 10 | 0 |  |
-| u6f984c61879d | 1348 | 50 | 1 |  |
+| u6f984c61879d | 1392 | 50 | 1 |  |
 | u8c967cb1ffe0 | 111 | 301 | 0 |  |
-| u93a104862cce | 330 | 0 | 42 |  |
+| u93a104862cce | 356 | 0 | 43 |  |
 | u9d49447a6009 | 1137 | 1133 | 1 |  |
 | ua33bbe570418 | 2367 | 54 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | udee98454002d | 1121 | 27 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
 
-## Removed (103)
+## Removed (104)
 
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -130,6 +130,7 @@ Checked 2026-12-14 23:51 UTC against the published database (data 3e2eec06ee214d
 - `u93a104862cce` resp c267006 - impossible respawn {'lo': 197, 'n': 0, 's': 0}
 - `u93a104862cce` resp c271968 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
 - `u93a104862cce` resp c276020 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u93a104862cce` resp c3198 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp c6497 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp c6511 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
 - `u93a104862cce` resp c6512 - impossible respawn {'n': 0, 's': 0}
