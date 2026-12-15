@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-15 05:51 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-15 10:06 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 16183 |
-| held (waiting for 2 players) | 1920 |
+| kept | 16404 |
+| held (waiting for 2 players) | 1925 |
 | removed (junk / fake) | 104 |
-| recordings checked | 46 |
+| recordings checked | 47 |
 
 ## Senders
 
@@ -21,10 +21,10 @@ Checked 2026-12-15 05:51 UTC against the published database (data 3e2eec06ee214d
 | relay-vtim2y | 5 | 0 | 0 |  |
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
-| u4d75d9779c1b | 630 | 18 | 0 |  |
+| u4d75d9779c1b | 643 | 19 | 0 |  |
 | u4f815cc1a4b6 | 1257 | 47 | 1 |  |
 | u526e7d695fad | 1428 | 42 | 22 |  |
-| u61d6b1f8015a | 265 | 1 | 0 |  |
+| u61d6b1f8015a | 348 | 1 | 0 |  |
 | u673856c8f840 | 1207 | 34 | 35 |  |
 | u6dc422ef42ba | 491 | 10 | 0 |  |
 | u6f984c61879d | 1392 | 50 | 1 |  |
@@ -33,7 +33,7 @@ Checked 2026-12-15 05:51 UTC against the published database (data 3e2eec06ee214d
 | u9d49447a6009 | 1137 | 1133 | 1 |  |
 | ua33bbe570418 | 2393 | 56 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| udee98454002d | 1121 | 27 | 0 |  |
+| udee98454002d | 1246 | 31 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
 
 ## Removed (104)
@@ -143,7 +143,7 @@ Checked 2026-12-15 05:51 UTC against the published database (data 3e2eec06ee214d
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (1920)
+## Held (1925)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -286,6 +286,7 @@ Checked 2026-12-15 05:51 UTC against the published database (data 3e2eec06ee214d
 - `u4d75d9779c1b` item 9845 - name "Conjurer's Shoes of Healing", the database says "Conjurer's Shoes"
 - `u4d75d9779c1b` item 9916 - name "Tracker's Belt of the Gorilla", the database says "Tracker's Belt"
 - `u4d75d9779c1b` item 9925 - name "Tracker's Wristguards of the Beast", the database says "Tracker's Wristguards"
+- `u4d75d9779c1b` npc 13016 - name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'
 - `u4d75d9779c1b` obj 2040 - name 'Feathery Wing', the database says 'Mithril Deposit'
 - `u4f815cc1a4b6` item 10065 - name 'Duskwoven Robe of the Channeler', the database says 'Duskwoven Robe'
 - `u4f815cc1a4b6` item 10097 - name "Councillor's Circlet of Shadow Protection", the database says "Councillor's Circlet"
@@ -444,5 +445,4 @@ Checked 2026-12-15 05:51 UTC against the published database (data 3e2eec06ee214d
 - `u6f984c61879d` item 15263 - name 'Royal Mallet of the Beast', the database says 'Royal Mallet'
 - `u6f984c61879d` item 15287 - name 'Crusader Bow of Agility', the database says 'Crusader Bow'
 - `u6f984c61879d` item 15306 - name 'Feral Bindings of Arcane Protection', the database says 'Feral Bindings'
-- `u6f984c61879d` item 15374 - name "Wolf Rider's Leggings of the Beast", the database says "Wolf Rider's Leggings"
-- ... and 1620 more (comb.json has them all)
+- ... and 1625 more (comb.json has them all)

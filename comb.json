@@ -1,6 +1,6 @@
 {
  "blocked": [],
- "checked": 46,
+ "checked": 47,
  "combed": 40,
  "log": [
   [
@@ -989,6 +989,13 @@
    "item",
    "9925",
    "name \"Tracker's Wristguards of the Beast\", the database says \"Tracker's Wristguards\""
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "npc",
+   "13016",
+   "name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'"
   ],
   [
    "held",
@@ -13601,6 +13608,13 @@
    "held",
    "udee98454002d",
    "item",
+   "15303",
+   "name 'Grizzly Pants of the Gorilla', the database says 'Grizzly Pants'"
+  ],
+  [
+   "held",
+   "udee98454002d",
+   "item",
    "15324",
    "name 'Burnside Rifle of the Champion', the database says 'Burnside Rifle'"
   ],
@@ -13615,8 +13629,29 @@
    "held",
    "udee98454002d",
    "item",
+   "15970",
+   "name 'Native Branch of the Wolf', the database says 'Native Branch'"
+  ],
+  [
+   "held",
+   "udee98454002d",
+   "item",
    "22225",
    "name 'Dragonskin Cowl of Shadow Resistance', the database says 'Dragonskin Cowl'"
+  ],
+  [
+   "held",
+   "udee98454002d",
+   "item",
+   "4564",
+   "name 'Spiked Club of the Eagle', the database says 'Spiked Club'"
+  ],
+  [
+   "held",
+   "udee98454002d",
+   "item",
+   "4569",
+   "name 'Staunch Hammer of Healing', the database says 'Staunch Hammer'"
   ],
   [
    "held",
@@ -14214,8 +14249,8 @@
    "removed": 0
   },
   "u4d75d9779c1b": {
-   "held": 18,
-   "ok": 630,
+   "held": 19,
+   "ok": 643,
    "removed": 0
   },
   "u4f815cc1a4b6": {
@@ -14230,7 +14265,7 @@
   },
   "u61d6b1f8015a": {
    "held": 1,
-   "ok": 265,
+   "ok": 348,
    "removed": 0
   },
   "u673856c8f840": {
@@ -14274,8 +14309,8 @@
    "removed": 0
   },
   "udee98454002d": {
-   "held": 27,
-   "ok": 1121,
+   "held": 31,
+   "ok": 1246,
    "removed": 0
   },
   "ue5e94c147cc3": {
