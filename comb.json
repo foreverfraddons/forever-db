@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 50,
- "combed": 41,
+ "checked": 51,
+ "combed": 42,
  "log": [
   [
    "held",
@@ -896,6 +896,13 @@
    "held",
    "u4d75d9779c1b",
    "item",
+   "15213",
+   "name 'Mercenary Blade of Fire Protection', the database says 'Mercenary Blade'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
    "1613",
    "name 'Spiritchaser Staff of the Hierophant', the database says 'Spiritchaser Staff'"
   ],
@@ -973,8 +980,22 @@
    "held",
    "u4d75d9779c1b",
    "item",
+   "9836",
+   "name 'Banded Armor of Nature Protection', the database says 'Banded Armor'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
    "9845",
    "name \"Conjurer's Shoes of Healing\", the database says \"Conjurer's Shoes\""
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "9862",
+   "name \"Archer's Trousers of Strength\", the database says \"Archer's Trousers\""
   ],
   [
    "held",
@@ -996,6 +1017,13 @@
    "npc",
    "13016",
    "name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "obj",
+   "103821",
+   "name 'Gloria Fyde', the database says \"Doan's Strongbox\""
   ],
   [
    "held",
@@ -14208,6 +14236,11 @@
   ]
  ],
  "stats": {
+  "relay-e99rmfaltjmr": {
+   "held": 0,
+   "ok": 20,
+   "removed": 0
+  },
   "relay-fmh2tcimhii3": {
    "held": 50,
    "ok": 27,
@@ -14249,8 +14282,8 @@
    "removed": 0
   },
   "u4d75d9779c1b": {
-   "held": 19,
-   "ok": 643,
+   "held": 23,
+   "ok": 852,
    "removed": 0
   },
   "u4f815cc1a4b6": {
@@ -14270,7 +14303,7 @@
   },
   "u673856c8f840": {
    "held": 34,
-   "ok": 1207,
+   "ok": 1216,
    "removed": 35
   },
   "u6dc422ef42ba": {
@@ -14300,7 +14333,7 @@
   },
   "ua33bbe570418": {
    "held": 56,
-   "ok": 2393,
+   "ok": 2535,
    "removed": 0
   },
   "ubd6262608c0c": {
@@ -14310,7 +14343,7 @@
   },
   "udee98454002d": {
    "held": 31,
-   "ok": 1246,
+   "ok": 1261,
    "removed": 0
   },
   "ue5e94c147cc3": {
