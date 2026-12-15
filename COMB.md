@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-15 01:45 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-15 03:46 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 16092 |
-| held (waiting for 2 players) | 1917 |
+| kept | 16179 |
+| held (waiting for 2 players) | 1920 |
 | removed (junk / fake) | 104 |
 | recordings checked | 46 |
 
@@ -22,16 +22,16 @@ Checked 2026-12-15 01:45 UTC against the published database (data 3e2eec06ee214d
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u4d75d9779c1b | 630 | 18 | 0 |  |
-| u4f815cc1a4b6 | 1211 | 46 | 1 |  |
+| u4f815cc1a4b6 | 1257 | 47 | 1 |  |
 | u526e7d695fad | 1428 | 42 | 22 |  |
 | u61d6b1f8015a | 261 | 1 | 0 |  |
-| u673856c8f840 | 1196 | 34 | 35 |  |
+| u673856c8f840 | 1207 | 34 | 35 |  |
 | u6dc422ef42ba | 491 | 10 | 0 |  |
 | u6f984c61879d | 1392 | 50 | 1 |  |
 | u8c967cb1ffe0 | 111 | 301 | 0 |  |
-| u93a104862cce | 356 | 0 | 43 |  |
+| u93a104862cce | 360 | 0 | 43 |  |
 | u9d49447a6009 | 1137 | 1133 | 1 |  |
-| ua33bbe570418 | 2367 | 54 | 0 |  |
+| ua33bbe570418 | 2393 | 56 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | udee98454002d | 1121 | 27 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
@@ -143,7 +143,7 @@ Checked 2026-12-15 01:45 UTC against the published database (data 3e2eec06ee214d
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (1917)
+## Held (1920)
 
 - `relay-fmh2tcimhii3` item 10286 - name 'Herz der Wildnis', the database says 'Heart of the Wild'
 - `relay-fmh2tcimhii3` item 10321 - name 'Muster: Smokinghemd', the database says 'Pattern: Tuxedo Shirt'
@@ -329,6 +329,7 @@ Checked 2026-12-15 01:45 UTC against the published database (data 3e2eec06ee214d
 - `u4f815cc1a4b6` item 15325 - name 'Sharpshooter Harquebus of the Bear', the database says 'Sharpshooter Harquebus'
 - `u4f815cc1a4b6` item 15431 - name 'Peerless Leggings of Strength', the database says 'Peerless Leggings'
 - `u4f815cc1a4b6` item 15432 - name 'Peerless Shoulders of the Monkey', the database says 'Peerless Shoulders'
+- `u4f815cc1a4b6` item 15434 - name 'Supreme Sash of the Bear', the database says 'Supreme Sash'
 - `u4f815cc1a4b6` item 15439 - name 'Supreme Crown of the Bandit', the database says 'Supreme Crown'
 - `u4f815cc1a4b6` item 15693 - name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'
 - `u4f815cc1a4b6` npc 1756 - name "Onyxia's Elite Guard", the database says 'Stormwind Royal Guard'
@@ -444,5 +445,4 @@ Checked 2026-12-15 01:45 UTC against the published database (data 3e2eec06ee214d
 - `u6f984c61879d` item 15287 - name 'Crusader Bow of Agility', the database says 'Crusader Bow'
 - `u6f984c61879d` item 15306 - name 'Feral Bindings of Arcane Protection', the database says 'Feral Bindings'
 - `u6f984c61879d` item 15374 - name "Wolf Rider's Leggings of the Beast", the database says "Wolf Rider's Leggings"
-- `u6f984c61879d` item 15376 - name "Wolf Rider's Padded Armor of Stamina", the database says "Wolf Rider's Padded Armor"
-- ... and 1617 more (comb.json has them all)
+- ... and 1620 more (comb.json has them all)
