@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-17 00:00 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-17 05:43 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 20592 |
-| held (waiting for 2 players) | 3012 |
-| removed (junk / fake) | 136 |
+| kept | 21132 |
+| held (waiting for 2 players) | 3081 |
+| removed (junk / fake) | 140 |
 | recordings checked | 58 |
 
 ## Senders
@@ -24,23 +24,23 @@ Checked 2026-12-17 00:00 UTC against the published database (data 3e2eec06ee214d
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u4d75d9779c1b | 1945 | 48 | 1 |  |
-| u4f815cc1a4b6 | 1377 | 49 | 1 |  |
-| u526e7d695fad | 1728 | 44 | 22 |  |
-| u61d6b1f8015a | 348 | 1 | 0 |  |
-| u673856c8f840 | 1574 | 37 | 49 |  |
+| u4f815cc1a4b6 | 1413 | 51 | 1 |  |
+| u526e7d695fad | 1813 | 44 | 22 |  |
+| u61d6b1f8015a | 535 | 1 | 0 |  |
+| u673856c8f840 | 1641 | 40 | 53 |  |
 | u6dc422ef42ba | 498 | 10 | 0 |  |
-| u6f984c61879d | 1539 | 63 | 1 |  |
+| u6f984c61879d | 1596 | 69 | 1 |  |
 | u8c967cb1ffe0 | 114 | 317 | 0 |  |
-| u93a104862cce | 632 | 0 | 60 |  |
+| u93a104862cce | 636 | 0 | 60 |  |
 | u9d49447a6009 | 1318 | 1206 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ud6ffba990f0b | 259 | 245 | 0 |  |
+| ud6ffba990f0b | 363 | 303 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
 | uf32e8563464f | 555 | 677 | 0 |  |
 
-## Removed (136)
+## Removed (140)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
@@ -89,8 +89,10 @@ Checked 2026-12-17 00:00 UTC against the published database (data 3e2eec06ee214d
 - `u673856c8f840` resp c269127 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840` resp c269275 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
 - `u673856c8f840` resp c270094 - impossible respawn {'lo': 46, 'n': 0, 's': 0}
+- `u673856c8f840` resp c4131 - impossible respawn {'lo': 65, 'n': 0, 's': 0}
+- `u673856c8f840` resp c4140 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
 - `u673856c8f840` resp c4142 - impossible respawn {'lo': 7, 'n': 0, 's': 0}
-- `u673856c8f840` resp c4150 - impossible respawn {'lo': 65, 'n': 0, 's': 0}
+- `u673856c8f840` resp c4147 - impossible respawn {'lo': 18, 'n': 0, 's': 0}
 - `u673856c8f840` resp c4151 - impossible respawn {'lo': 41, 'n': 0, 's': 0}
 - `u673856c8f840` resp c6011 - impossible respawn {'lo': 56, 'n': 0, 's': 0}
 - `u673856c8f840` resp c6512 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
@@ -113,7 +115,9 @@ Checked 2026-12-17 00:00 UTC against the published database (data 3e2eec06ee214d
 - `u673856c8f840` resp c9684 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840` resp c9862 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u673856c8f840` resp o166863 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
+- `u673856c8f840` resp o19868 - impossible respawn {'lo': 40, 'n': 0, 's': 0}
 - `u673856c8f840` resp o19871 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u673856c8f840` resp o19873 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u673856c8f840` resp o20725 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
 - `u6f984c61879d` qst 7741 - bad or never-in-game quest
 - `u93a104862cce` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
@@ -179,7 +183,7 @@ Checked 2026-12-17 00:00 UTC against the published database (data 3e2eec06ee214d
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (3012)
+## Held (3081)
 
 - `relay-7diiwlb7g17l` obj 2849 - name 'Redridge Mystic', the database says 'Battered Chest'
 - `relay-e99rmfaltjmr` item 15226 - name 'Giant Club of Defense', the database says 'Giant Club'
@@ -398,11 +402,13 @@ Checked 2026-12-17 00:00 UTC against the published database (data 3e2eec06ee214d
 - `u4f815cc1a4b6` item 10234 - name 'Engraved Boots of Magic', the database says 'Engraved Boots'
 - `u4f815cc1a4b6` item 10236 - name 'Engraved Leggings of the Bear', the database says 'Engraved Leggings'
 - `u4f815cc1a4b6` item 10248 - name "Master's Bracers of Nature Protection", the database says "Master's Bracers"
+- `u4f815cc1a4b6` item 10255 - name "Master's Belt of the Hierophant", the database says "Master's Belt"
 - `u4f815cc1a4b6` item 10258 - name "Adventurer's Cape of Intellect", the database says "Adventurer's Cape"
 - `u4f815cc1a4b6` item 10274 - name 'Masterwork Pauldrons of Spirit', the database says 'Masterwork Pauldrons'
 - `u4f815cc1a4b6` item 10367 - name 'Hyperion Shield of the Whale', the database says 'Hyperion Shield'
 - `u4f815cc1a4b6` item 10380 - name "Commander's Gauntlets of the Owl", the database says "Commander's Gauntlets"
 - `u4f815cc1a4b6` item 10383 - name "Commander's Pauldrons of the Defender", the database says "Commander's Pauldrons"
+- `u4f815cc1a4b6` item 10385 - name 'Hyperion Greaves of the Champion', the database says 'Hyperion Greaves'
 - `u4f815cc1a4b6` item 10390 - name 'Hyperion Pauldrons of the Wolf', the database says 'Hyperion Pauldrons'
 - `u4f815cc1a4b6` item 11978 - name 'Jasper Link of the Bear', the database says 'Jasper Link of Agility'
 - `u4f815cc1a4b6` item 11980 - name 'Opal Ring of Power', the database says 'Opal Ring of the Monkey'
@@ -479,6 +485,4 @@ Checked 2026-12-17 00:00 UTC against the published database (data 3e2eec06ee214d
 - `u673856c8f840` hz o176586 - stood 60 yd from every known spawn (needs 2 players)
 - `u673856c8f840` item 10236 - name 'Engraved Leggings of Stamina', the database says 'Engraved Leggings'
 - `u673856c8f840` item 10289 - name 'Durable Hat of the Eagle', the database says 'Durable Hat of Spirit'
-- `u673856c8f840` item 10787 - name "Atal'ai Gloves of Arcane Wrath", the database says "Atal'ai Gloves"
-- `u673856c8f840` item 10788 - name "Atal'ai Girdle of the Tiger", the database says "Atal'ai Girdle"
-- ... and 2712 more (comb.json has them all)
+- ... and 2781 more (comb.json has them all)
