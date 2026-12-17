@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-17 05:43 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-17 12:54 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 21132 |
-| held (waiting for 2 players) | 3081 |
-| removed (junk / fake) | 140 |
+| kept | 21441 |
+| held (waiting for 2 players) | 3119 |
+| removed (junk / fake) | 141 |
 | recordings checked | 58 |
 
 ## Senders
@@ -23,24 +23,24 @@ Checked 2026-12-17 05:43 UTC against the published database (data 3e2eec06ee214d
 | relay-vtim2y | 5 | 0 | 0 |  |
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
-| u4d75d9779c1b | 1945 | 48 | 1 |  |
+| u4d75d9779c1b | 2075 | 52 | 1 |  |
 | u4f815cc1a4b6 | 1413 | 51 | 1 |  |
 | u526e7d695fad | 1813 | 44 | 22 |  |
-| u61d6b1f8015a | 535 | 1 | 0 |  |
+| u61d6b1f8015a | 653 | 2 | 0 |  |
 | u673856c8f840 | 1641 | 40 | 53 |  |
 | u6dc422ef42ba | 498 | 10 | 0 |  |
 | u6f984c61879d | 1596 | 69 | 1 |  |
 | u8c967cb1ffe0 | 114 | 317 | 0 |  |
-| u93a104862cce | 636 | 0 | 60 |  |
+| u93a104862cce | 682 | 0 | 61 |  |
 | u9d49447a6009 | 1318 | 1206 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ud6ffba990f0b | 363 | 303 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
-| uf32e8563464f | 555 | 677 | 0 |  |
+| uf32e8563464f | 570 | 710 | 0 |  |
 
-## Removed (140)
+## Removed (141)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
@@ -165,6 +165,7 @@ Checked 2026-12-17 05:43 UTC against the published database (data 3e2eec06ee214d
 - `u93a104862cce` resp c267006 - impossible respawn {'lo': 197, 'n': 0, 's': 0}
 - `u93a104862cce` resp c271968 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
 - `u93a104862cce` resp c276020 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u93a104862cce` resp c2955 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp c3101 - impossible respawn {'lo': 67, 'n': 0, 's': 0}
 - `u93a104862cce` resp c3183 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
 - `u93a104862cce` resp c3198 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -183,7 +184,7 @@ Checked 2026-12-17 05:43 UTC against the published database (data 3e2eec06ee214d
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (3081)
+## Held (3119)
 
 - `relay-7diiwlb7g17l` obj 2849 - name 'Redridge Mystic', the database says 'Battered Chest'
 - `relay-e99rmfaltjmr` item 15226 - name 'Giant Club of Defense', the database says 'Giant Club'
@@ -335,6 +336,7 @@ Checked 2026-12-17 05:43 UTC against the published database (data 3e2eec06ee214d
 - `u291dfdc68f12` item 3192 - name 'Short Bastard Sword of the Bear', the database says 'Short Bastard Sword'
 - `u291dfdc68f12` item 6547 - name "Soldier's Gauntlets of the Falcon", the database says "Soldier's Gauntlets"
 - `u291dfdc68f12` npc 13016 - name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'
+- `u4d75d9779c1b` item 10063 - name 'Duskwoven Amice of the Channeler', the database says 'Duskwoven Amice'
 - `u4d75d9779c1b` item 10087 - name 'Gothic Plate Gauntlets of the Beast', the database says 'Gothic Plate Gauntlets'
 - `u4d75d9779c1b` item 10090 - name 'Gothic Plate Helmet of the Knight', the database says 'Gothic Plate Helmet'
 - `u4d75d9779c1b` item 11118 - name 'Archaedic Stone of the Beast', the database says 'Archaedic Stone of Concentration'
@@ -357,6 +359,7 @@ Checked 2026-12-17 05:43 UTC against the published database (data 3e2eec06ee214d
 - `u4d75d9779c1b` item 7475 - name 'Regal Cuffs of the Physician', the database says 'Regal Cuffs'
 - `u4d75d9779c1b` item 7476 - name 'Regal Sash of the Whale', the database says 'Regal Sash'
 - `u4d75d9779c1b` item 7491 - name "Captain's Shoulderguards of the Bandit", the database says "Captain's Shoulderguards"
+- `u4d75d9779c1b` item 7536 - name "Champion's Wall Shield of the Monkey", the database says "Champion's Wall Shield"
 - `u4d75d9779c1b` item 7554 - name 'Willow Branch of Intellect', the database says 'Willow Branch'
 - `u4d75d9779c1b` item 863 - name 'Gloom Reaper of Magic', the database says 'Gloom Reaper'
 - `u4d75d9779c1b` item 864 - name 'Knightly Longsword of the Channeler', the database says 'Knightly Longsword'
@@ -377,6 +380,8 @@ Checked 2026-12-17 05:43 UTC against the published database (data 3e2eec06ee214d
 - `u4d75d9779c1b` item 9916 - name "Tracker's Belt of the Gorilla", the database says "Tracker's Belt"
 - `u4d75d9779c1b` item 9920 - name "Tracker's Gloves of the Channeler", the database says "Tracker's Gloves"
 - `u4d75d9779c1b` item 9925 - name "Tracker's Wristguards of the Beast", the database says "Tracker's Wristguards"
+- `u4d75d9779c1b` item 9953 - name "Chieftain's Headdress of the Sorcerer", the database says "Chieftain's Headdress"
+- `u4d75d9779c1b` item 9960 - name "Warmonger's Gauntlets of Intellect", the database says "Warmonger's Gauntlets"
 - `u4d75d9779c1b` item 9970 - name 'Embossed Plate Leggings of the Champion', the database says 'Embossed Plate Leggings'
 - `u4d75d9779c1b` npc 13016 - name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'
 - `u4d75d9779c1b` obj 103821 - name 'Gloria Fyde', the database says "Doan's Strongbox"
@@ -479,10 +484,6 @@ Checked 2026-12-17 05:43 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` zbord * - 5 entries - zbord only from your own accounts (fixes.json combtrust)
 - `u526e7d695fad` zcrossDel * - 1 entries - zcrossDel only from your own accounts (fixes.json combtrust)
 - `u61d6b1f8015a` npc 1863 - name 'Hestai', the database says 'Bronriel'
+- `u61d6b1f8015a` obj 4149 - name 'Consecration', the database says 'Solid Chest'
 - `u673856c8f840` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
-- `u673856c8f840` ftime 3242>559 - 38 s, the database says 57 s
-- `u673856c8f840` hz o153454 - stood 60 yd from every known spawn (needs 2 players)
-- `u673856c8f840` hz o176586 - stood 60 yd from every known spawn (needs 2 players)
-- `u673856c8f840` item 10236 - name 'Engraved Leggings of Stamina', the database says 'Engraved Leggings'
-- `u673856c8f840` item 10289 - name 'Durable Hat of the Eagle', the database says 'Durable Hat of Spirit'
-- ... and 2781 more (comb.json has them all)
+- ... and 2819 more (comb.json has them all)
