@@ -1,19 +1,20 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-16 17:56 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-17 00:00 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 19167 |
-| held (waiting for 2 players) | 2685 |
-| removed (junk / fake) | 132 |
-| recordings checked | 57 |
+| kept | 20592 |
+| held (waiting for 2 players) | 3012 |
+| removed (junk / fake) | 136 |
+| recordings checked | 58 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
-| relay-e99rmfaltjmr | 323 | 16 | 0 |  |
+| relay-7diiwlb7g17l | 34 | 1 | 0 |  |
+| relay-e99rmfaltjmr | 469 | 25 | 0 |  |
 | relay-fmh2tcimhii3 | 27 | 50 | 0 |  |
 | relay-gy0hud | 23 | 0 | 1 |  |
 | relay-m8ua7qb3lt18 | 61 | 1 | 0 |  |
@@ -22,24 +23,24 @@ Checked 2026-12-16 17:56 UTC against the published database (data 3e2eec06ee214d
 | relay-vtim2y | 5 | 0 | 0 |  |
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
-| u4d75d9779c1b | 1581 | 38 | 1 |  |
+| u4d75d9779c1b | 1945 | 48 | 1 |  |
 | u4f815cc1a4b6 | 1377 | 49 | 1 |  |
-| u526e7d695fad | 1491 | 42 | 22 |  |
+| u526e7d695fad | 1728 | 44 | 22 |  |
 | u61d6b1f8015a | 348 | 1 | 0 |  |
 | u673856c8f840 | 1574 | 37 | 49 |  |
 | u6dc422ef42ba | 498 | 10 | 0 |  |
-| u6f984c61879d | 1513 | 60 | 1 |  |
+| u6f984c61879d | 1539 | 63 | 1 |  |
 | u8c967cb1ffe0 | 114 | 317 | 0 |  |
-| u93a104862cce | 544 | 0 | 56 |  |
-| u9d49447a6009 | 1137 | 1133 | 1 |  |
+| u93a104862cce | 632 | 0 | 60 |  |
+| u9d49447a6009 | 1318 | 1206 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ud6ffba990f0b | 149 | 147 | 0 |  |
+| ud6ffba990f0b | 259 | 245 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
-| uf32e8563464f | 316 | 546 | 0 |  |
+| uf32e8563464f | 555 | 677 | 0 |  |
 
-## Removed (132)
+## Removed (136)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
@@ -141,6 +142,8 @@ Checked 2026-12-16 17:56 UTC against the published database (data 3e2eec06ee214d
 - `u93a104862cce` resp c1665 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1769 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1778 - impossible respawn {'lo': 31, 'n': 0, 's': 0}
+- `u93a104862cce` resp c1779 - impossible respawn {'lo': 45, 'n': 0, 's': 0}
+- `u93a104862cce` resp c1782 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1826 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1831 - impossible respawn {'lo': 39, 'n': 0, 's': 0}
@@ -150,7 +153,9 @@ Checked 2026-12-16 17:56 UTC against the published database (data 3e2eec06ee214d
 - `u93a104862cce` resp c1939 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1940 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1946 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
+- `u93a104862cce` resp c1971 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1983 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u93a104862cce` resp c2120 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862cce` resp c251169 - impossible respawn {'lo': 331, 'n': 0, 's': 0}
 - `u93a104862cce` resp c260428 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u93a104862cce` resp c267006 - impossible respawn {'lo': 197, 'n': 0, 's': 0}
@@ -174,21 +179,31 @@ Checked 2026-12-16 17:56 UTC against the published database (data 3e2eec06ee214d
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (2685)
+## Held (3012)
 
+- `relay-7diiwlb7g17l` obj 2849 - name 'Redridge Mystic', the database says 'Battered Chest'
 - `relay-e99rmfaltjmr` item 15226 - name 'Giant Club of Defense', the database says 'Giant Club'
 - `relay-e99rmfaltjmr` item 15234 - name 'Greater Scythe of the Physician', the database says 'Greater Scythe'
+- `relay-e99rmfaltjmr` item 15261 - name 'Sequoia Branch of Frost Protection', the database says 'Sequoia Branch'
 - `relay-e99rmfaltjmr` item 1625 - name 'Exquisite Flamberge of the Bandit', the database says 'Exquisite Flamberge'
+- `relay-e99rmfaltjmr` item 7432 - name 'Twilight Cowl of the Whale', the database says 'Twilight Cowl'
 - `relay-e99rmfaltjmr` item 7434 - name 'Twilight Boots of the Channeler', the database says 'Twilight Boots'
 - `relay-e99rmfaltjmr` item 7475 - name 'Regal Cuffs of the Physician', the database says 'Regal Cuffs'
 - `relay-e99rmfaltjmr` item 7476 - name 'Regal Sash of the Whale', the database says 'Regal Sash'
 - `relay-e99rmfaltjmr` item 9286 - name 'Field Plate Armor of Nature Protection', the database says 'Field Plate Armor'
+- `relay-e99rmfaltjmr` item 9388 - name "Revelosh's Armguards of the Channeler", the database says "Revelosh's Armguards"
+- `relay-e99rmfaltjmr` item 9410 - name 'Cragfists of the Champion', the database says 'Cragfists'
 - `relay-e99rmfaltjmr` item 9854 - name "Archer's Jerkin of Nature's Wrath", the database says "Archer's Jerkin"
+- `relay-e99rmfaltjmr` item 9879 - name 'Sorcerer Bracelets of Intellect', the database says 'Sorcerer Bracelets'
 - `relay-e99rmfaltjmr` item 9900 - name 'Jazeraint Gauntlets of the Hierophant', the database says 'Jazeraint Gauntlets'
 - `relay-e99rmfaltjmr` item 9934 - name 'Brigade Pauldrons of the Falcon', the database says 'Brigade Pauldrons'
+- `relay-e99rmfaltjmr` obj 126049 - name "Krom Stoutarm's Chest", the database says 'Magenta Cap Clusters'
+- `relay-e99rmfaltjmr` obj 128293 - name 'Stonevault Rockchewer', the database says 'Magenta Cap Clusters'
 - `relay-e99rmfaltjmr` obj 1624 - name 'Young Stranglethorn Tiger', the database says 'Kingsblood'
 - `relay-e99rmfaltjmr` obj 1735 - name 'Low Plains Buzzard', the database says 'Iron Deposit'
+- `relay-e99rmfaltjmr` obj 2040 - name 'Helmfrith Hammer', the database says 'Mithril Deposit'
 - `relay-e99rmfaltjmr` obj 2041 - name 'Retribution Aura', the database says 'Liferoot'
+- `relay-e99rmfaltjmr` obj 2743 - name 'Stonevault Cave Hunter', the database says 'Carved Stone Urn'
 - `relay-e99rmfaltjmr` obj 2867 - name 'Long Soft Tail', the database says 'Excavation Supply Crate'
 - `relay-e99rmfaltjmr` obj 4149 - name 'Blind Eastwood', the database says 'Solid Chest'
 - `relay-e99rmfaltjmr` obj 623246 - name 'Twilight Neophyte', the database says 'Twilight Page'
@@ -318,10 +333,12 @@ Checked 2026-12-16 17:56 UTC against the published database (data 3e2eec06ee214d
 - `u291dfdc68f12` npc 13016 - name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'
 - `u4d75d9779c1b` item 10087 - name 'Gothic Plate Gauntlets of the Beast', the database says 'Gothic Plate Gauntlets'
 - `u4d75d9779c1b` item 10090 - name 'Gothic Plate Helmet of the Knight', the database says 'Gothic Plate Helmet'
+- `u4d75d9779c1b` item 11118 - name 'Archaedic Stone of the Beast', the database says 'Archaedic Stone of Concentration'
 - `u4d75d9779c1b` item 12011 - name 'Forest Hoop of the Eagle', the database says 'Forest Hoop of the Tiger'
 - `u4d75d9779c1b` item 14174 - name "Buccaneer's Boots of Stamina", the database says "Buccaneer's Boots"
 - `u4d75d9779c1b` item 15213 - name 'Mercenary Blade of Fire Protection', the database says 'Mercenary Blade'
 - `u4d75d9779c1b` item 15226 - name 'Giant Club of Defense', the database says 'Giant Club'
+- `u4d75d9779c1b` item 15261 - name 'Sequoia Branch of Frost Protection', the database says 'Sequoia Branch'
 - `u4d75d9779c1b` item 1613 - name 'Spiritchaser Staff of the Hierophant', the database says 'Spiritchaser Staff'
 - `u4d75d9779c1b` item 1625 - name 'Exquisite Flamberge of the Bandit', the database says 'Exquisite Flamberge'
 - `u4d75d9779c1b` item 1994 - name 'Ebonclaw Reaver of the Owl', the database says 'Ebonclaw Reaver'
@@ -330,7 +347,9 @@ Checked 2026-12-16 17:56 UTC against the published database (data 3e2eec06ee214d
 - `u4d75d9779c1b` item 3195 - name 'Barbaric Battle Axe of Arcane Protection', the database says 'Barbaric Battle Axe'
 - `u4d75d9779c1b` item 4575 - name 'Medicine Staff of the Monkey', the database says 'Medicine Staff'
 - `u4d75d9779c1b` item 6583 - name 'Scouting Bracers of Magic', the database says 'Scouting Bracers'
+- `u4d75d9779c1b` item 7432 - name 'Twilight Cowl of the Whale', the database says 'Twilight Cowl'
 - `u4d75d9779c1b` item 7440 - name 'Sentinel Trousers of Healing', the database says 'Sentinel Trousers of Strength'
+- `u4d75d9779c1b` item 7444 - name 'Sentinel Boots of the Prophet', the database says 'Sentinel Boots'
 - `u4d75d9779c1b` item 7475 - name 'Regal Cuffs of the Physician', the database says 'Regal Cuffs'
 - `u4d75d9779c1b` item 7476 - name 'Regal Sash of the Whale', the database says 'Regal Sash'
 - `u4d75d9779c1b` item 7491 - name "Captain's Shoulderguards of the Bandit", the database says "Captain's Shoulderguards"
@@ -339,20 +358,26 @@ Checked 2026-12-16 17:56 UTC against the published database (data 3e2eec06ee214d
 - `u4d75d9779c1b` item 864 - name 'Knightly Longsword of the Channeler', the database says 'Knightly Longsword'
 - `u4d75d9779c1b` item 9286 - name 'Field Plate Armor of Nature Protection', the database says 'Field Plate Armor'
 - `u4d75d9779c1b` item 9289 - name 'Field Plate Boots of Magic', the database says 'Field Plate Boots'
+- `u4d75d9779c1b` item 9388 - name "Revelosh's Armguards of the Channeler", the database says "Revelosh's Armguards"
 - `u4d75d9779c1b` item 9777 - name 'Bandit Bracers of the Monkey', the database says 'Bandit Bracers'
 - `u4d75d9779c1b` item 9786 - name "Raider's Cloak of Frost Protection", the database says "Raider's Cloak"
 - `u4d75d9779c1b` item 9806 - name 'Superior Gloves of the Gorilla', the database says 'Superior Gloves'
 - `u4d75d9779c1b` item 9836 - name 'Banded Armor of Nature Protection', the database says 'Banded Armor'
 - `u4d75d9779c1b` item 9845 - name "Conjurer's Shoes of Healing", the database says "Conjurer's Shoes"
 - `u4d75d9779c1b` item 9862 - name "Archer's Trousers of Strength", the database says "Archer's Trousers"
+- `u4d75d9779c1b` item 9879 - name 'Sorcerer Bracelets of Intellect', the database says 'Sorcerer Bracelets'
+- `u4d75d9779c1b` item 9889 - name "Huntsman's Cap of Fire Protection", the database says "Huntsman's Cap"
 - `u4d75d9779c1b` item 9900 - name 'Jazeraint Gauntlets of the Hierophant', the database says 'Jazeraint Gauntlets'
 - `u4d75d9779c1b` item 9908 - name 'Royal Cape of the Elder', the database says 'Royal Cape'
+- `u4d75d9779c1b` item 9915 - name 'Royal Headband of Stamina', the database says 'Royal Headband'
 - `u4d75d9779c1b` item 9916 - name "Tracker's Belt of the Gorilla", the database says "Tracker's Belt"
+- `u4d75d9779c1b` item 9920 - name "Tracker's Gloves of the Channeler", the database says "Tracker's Gloves"
 - `u4d75d9779c1b` item 9925 - name "Tracker's Wristguards of the Beast", the database says "Tracker's Wristguards"
 - `u4d75d9779c1b` item 9970 - name 'Embossed Plate Leggings of the Champion', the database says 'Embossed Plate Leggings'
 - `u4d75d9779c1b` npc 13016 - name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'
 - `u4d75d9779c1b` obj 103821 - name 'Gloria Fyde', the database says "Doan's Strongbox"
 - `u4d75d9779c1b` obj 165658 - name 'Clean Up Bags', the database says 'Dark Iron Deposit'
+- `u4d75d9779c1b` obj 173266 - name 'Wooden Outhouse', the database says 'Goodsteel Ledger'
 - `u4d75d9779c1b` obj 2040 - name 'Feathery Wing', the database says 'Mithril Deposit'
 - `u4f815cc1a4b6` item 10065 - name 'Duskwoven Robe of the Channeler', the database says 'Duskwoven Robe'
 - `u4f815cc1a4b6` item 10097 - name "Councillor's Circlet of Shadow Protection", the database says "Councillor's Circlet"
@@ -411,7 +436,8 @@ Checked 2026-12-16 17:56 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` item 3184 - name 'Hook Dagger of Magic', the database says 'Hook Dagger'
 - `u526e7d695fad` item 3185 - name 'Acrobatic Staff of Agility', the database says 'Acrobatic Staff'
 - `u526e7d695fad` item 4567 - name 'Merc Sword of Healing', the database says 'Merc Sword'
-- `u526e7d695fad` item 4570 - name 'Birchwood Maul of the Wolf', the database says 'Birchwood Maul'
+- `u526e7d695fad` item 4570 - name 'Birchwood Maul of the Owl', the database says 'Birchwood Maul'
+- `u526e7d695fad` item 6537 - name 'Willow Boots of Intellect', the database says 'Willow Boots'
 - `u526e7d695fad` item 6539 - name 'Willow Belt of Spirit', the database says 'Willow Belt'
 - `u526e7d695fad` item 6540 - name 'Willow Pants of Spirit', the database says 'Willow Pants'
 - `u526e7d695fad` item 6545 - name "Soldier's Armor of the Bear", the database says "Soldier's Armor"
@@ -438,6 +464,7 @@ Checked 2026-12-16 17:56 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` obj 694855 - name 'Rabbit', the database says 'Overgrown Duskweed'
 - `u526e7d695fad` resp c1083 - 24 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c424 - 306 s from 1 timing(s) (needs 3, or 2 players)
+- `u526e7d695fad` resp c426 - 61 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c441 - 22 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c517 - 50 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c548 - 26 s from 1 timing(s) (needs 3, or 2 players)
@@ -454,26 +481,4 @@ Checked 2026-12-16 17:56 UTC against the published database (data 3e2eec06ee214d
 - `u673856c8f840` item 10289 - name 'Durable Hat of the Eagle', the database says 'Durable Hat of Spirit'
 - `u673856c8f840` item 10787 - name "Atal'ai Gloves of Arcane Wrath", the database says "Atal'ai Gloves"
 - `u673856c8f840` item 10788 - name "Atal'ai Girdle of the Tiger", the database says "Atal'ai Girdle"
-- `u673856c8f840` item 12002 - name 'Marble Circle of Stamina', the database says 'Marble Circle of Fire Protection'
-- `u673856c8f840` item 15394 - name 'Jadefire Pants of the Tiger', the database says 'Jadefire Pants'
-- `u673856c8f840` item 1639 - name 'Grinning Axe of Healing', the database says 'Grinning Axe'
-- `u673856c8f840` item 3185 - name 'Acrobatic Staff of Agility', the database says 'Acrobatic Staff'
-- `u673856c8f840` item 6610 - name "Sage's Robe of Spirit", the database says "Sage's Robe"
-- `u673856c8f840` item 7355 - name "Elder's Bracers of the Prophet", the database says "Elder's Bracers"
-- `u673856c8f840` item 7408 - name 'Infiltrator Shoulders of the Channeler', the database says 'Infiltrator Shoulders'
-- `u673856c8f840` item 7409 - name 'Infiltrator Boots of the Falcon', the database says 'Infiltrator Boots'
-- `u673856c8f840` item 7419 - name 'Phalanx Cloak of the Channeler', the database says 'Phalanx Cloak'
-- `u673856c8f840` item 9867 - name 'Renegade Cloak of the Gorilla', the database says 'Renegade Cloak'
-- `u673856c8f840` item 9940 - name "Abjurer's Hood of Intellect", the database says "Abjurer's Hood"
-- `u673856c8f840` obj 166863 - name 'Ravasaur Hunter', the database says 'Fresh Threshadon Carcass'
-- `u673856c8f840` obj 175802 - name 'Andorhal Watch', the database says 'Small Lockbox'
-- `u673856c8f840` obj 75299 - name 'Renegade Cloak of the Gorilla', the database says 'Large Solid Chest'
-- `u673856c8f840` resp c11735 - 29 s from 1 timing(s) (needs 3, or 2 players)
-- `u673856c8f840` resp c11740 - 53 s from 1 timing(s) (needs 3, or 2 players)
-- `u673856c8f840` resp c2555 - 21 s from 1 timing(s) (needs 3, or 2 players)
-- `u673856c8f840` resp c2565 - 44 s from 1 timing(s) (needs 3, or 2 players)
-- `u673856c8f840` resp c7100 - 20 s from 1 timing(s) (needs 3, or 2 players)
-- `u673856c8f840` resp c7154 - 350 s from 1 timing(s) (needs 3, or 2 players)
-- `u673856c8f840` resp c7155 - 42 s from 1 timing(s) (needs 3, or 2 players)
-- `u673856c8f840` resp c7441 - 41 s from 1 timing(s) (needs 3, or 2 players)
-- ... and 2385 more (comb.json has them all)
+- ... and 2712 more (comb.json has them all)
