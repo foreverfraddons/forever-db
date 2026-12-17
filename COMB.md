@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-17 18:25 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-17 22:29 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 27301 |
-| held (waiting for 2 players) | 3718 |
-| removed (junk / fake) | 146 |
+| kept | 27788 |
+| held (waiting for 2 players) | 4064 |
+| removed (junk / fake) | 147 |
 | recordings checked | 59 |
 
 ## Senders
@@ -23,25 +23,25 @@ Checked 2026-12-17 18:25 UTC against the published database (data 3e2eec06ee214d
 | relay-vtim2y | 5 | 0 | 0 |  |
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
-| u4d75d9779c1b | 2343 | 56 | 1 |  |
-| u4f815cc1a4b6 | 1413 | 51 | 1 |  |
-| u526e7d695fad | 1905 | 47 | 23 |  |
+| u4d75d9779c1b | 2408 | 57 | 1 |  |
+| u4f815cc1a4b6 | 1443 | 51 | 1 |  |
+| u526e7d695fad | 1906 | 47 | 23 |  |
 | u61d6b1f8015a | 653 | 2 | 0 |  |
-| u673856c8f840 | 1641 | 40 | 53 |  |
+| u673856c8f840 | 1663 | 42 | 53 |  |
 | u6dc422ef42ba | 498 | 10 | 0 |  |
 | u6f984c61879d | 1596 | 69 | 1 |  |
-| u8c967cb1ffe0 | 165 | 415 | 0 |  |
-| u93a104862cce | 846 | 0 | 65 |  |
-| u9d49447a6009 | 1318 | 1206 | 1 |  |
+| u8c967cb1ffe0 | 307 | 709 | 0 |  |
+| u93a104862cce | 917 | 0 | 66 |  |
+| u9d49447a6009 | 1451 | 1255 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ucf7276ec3c14 | 4547 | 121 | 0 |  |
+| ucf7276ec3c14 | 4570 | 121 | 0 |  |
 | ud6ffba990f0b | 560 | 421 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
 | uf32e8563464f | 935 | 962 | 0 |  |
 
-## Removed (146)
+## Removed (147)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
@@ -184,13 +184,14 @@ Checked 2026-12-17 18:25 UTC against the published database (data 3e2eec06ee214d
 - `u93a104862cce` resp o1571 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u93a104862cce` resp o1594 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp o164662 - impossible respawn {'lo': 145, 'n': 0, 's': 0}
+- `u93a104862cce` resp o172619 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u93a104862cce` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862cce` resp o176753 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (3718)
+## Held (4064)
 
 - `relay-7diiwlb7g17l` item 6552 - name "Bard's Tunic of the Monkey", the database says "Bard's Tunic"
 - `relay-7diiwlb7g17l` item 6557 - name "Bard's Boots of Arcane Wrath", the database says "Bard's Boots"
@@ -354,6 +355,7 @@ Checked 2026-12-17 18:25 UTC against the published database (data 3e2eec06ee214d
 - `u4d75d9779c1b` item 14174 - name "Buccaneer's Boots of Stamina", the database says "Buccaneer's Boots"
 - `u4d75d9779c1b` item 15213 - name 'Mercenary Blade of Fire Protection', the database says 'Mercenary Blade'
 - `u4d75d9779c1b` item 15226 - name 'Giant Club of Defense', the database says 'Giant Club'
+- `u4d75d9779c1b` item 15253 - name 'Beheading Blade of the Boar', the database says 'Beheading Blade'
 - `u4d75d9779c1b` item 15261 - name 'Sequoia Branch of Frost Protection', the database says 'Sequoia Branch'
 - `u4d75d9779c1b` item 1613 - name 'Spiritchaser Staff of the Hierophant', the database says 'Spiritchaser Staff'
 - `u4d75d9779c1b` item 1625 - name 'Exquisite Flamberge of the Bandit', the database says 'Exquisite Flamberge'
@@ -491,5 +493,4 @@ Checked 2026-12-17 18:25 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` resp c1083 - 24 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c424 - 306 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c426 - 61 s from 1 timing(s) (needs 3, or 2 players)
-- `u526e7d695fad` resp c441 - 22 s from 1 timing(s) (needs 3, or 2 players)
-- ... and 3418 more (comb.json has them all)
+- ... and 3764 more (comb.json has them all)
