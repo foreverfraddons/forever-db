@@ -1,19 +1,19 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-18 14:59 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-18 19:45 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 31605 |
-| held (waiting for 2 players) | 4537 |
-| removed (junk / fake) | 173 |
-| recordings checked | 60 |
+| kept | 32917 |
+| held (waiting for 2 players) | 4605 |
+| removed (junk / fake) | 189 |
+| recordings checked | 63 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
-| relay-7diiwlb7g17l | 162 | 3 | 0 |  |
+| relay-7diiwlb7g17l | 311 | 8 | 0 |  |
 | relay-e99rmfaltjmr | 523 | 26 | 0 |  |
 | relay-fmh2tcimhii3 | 27 | 50 | 0 |  |
 | relay-gy0hud | 23 | 0 | 1 |  |
@@ -24,25 +24,25 @@ Checked 2026-12-18 14:59 UTC against the published database (data 3e2eec06ee214d
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u4d75d9779c1b | 2498 | 58 | 1 |  |
-| u4f815cc1a4b6 | 1519 | 54 | 1 |  |
-| u526e7d695fad | 2168 | 47 | 23 |  |
+| u4f815cc1a4b6 | 1574 | 55 | 1 |  |
+| u526e7d695fad | 2236 | 48 | 23 |  |
 | u61d6b1f8015a | 653 | 2 | 0 |  |
-| u673856c8f840 | 1814 | 50 | 57 |  |
-| u6dc422ef42ba | 498 | 10 | 0 |  |
+| u673856c8f840 | 1823 | 50 | 58 |  |
+| u6dc422ef42ba | 541 | 10 | 0 |  |
 | u6f984c61879d | 1640 | 69 | 1 |  |
-| u84d7aaace3be | 1718 | 41 | 14 |  |
+| u84d7aaace3be | 2230 | 65 | 29 |  |
 | u8c967cb1ffe0 | 339 | 779 | 0 |  |
-| u93a104862cce | 1304 | 0 | 73 |  |
+| u93a104862cce | 1360 | 0 | 73 |  |
 | u9d49447a6009 | 1451 | 1255 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ucf7276ec3c14 | 5148 | 128 | 1 |  |
-| ud6ffba990f0b | 658 | 524 | 0 |  |
+| ucf7276ec3c14 | 5502 | 130 | 1 |  |
+| ud6ffba990f0b | 658 | 525 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
-| uf32e8563464f | 1310 | 1202 | 0 |  |
+| uf32e8563464f | 1376 | 1236 | 0 |  |
 
-## Removed (173)
+## Removed (189)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
@@ -113,6 +113,7 @@ Checked 2026-12-18 14:59 UTC against the published database (data 3e2eec06ee214d
 - `u673856c8f840` resp c7450 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7451 - impossible respawn {'lo': 195, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7455 - impossible respawn {'hi': 576, 'lo': 64, 'n': 0, 's': 0}
+- `u673856c8f840` resp c7458 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
 - `u673856c8f840` resp c8956 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
 - `u673856c8f840` resp c8959 - impossible respawn {'lo': 23, 'n': 0, 's': 0}
 - `u673856c8f840` resp c9164 - impossible respawn {'lo': 121, 'n': 0, 's': 0}
@@ -130,12 +131,27 @@ Checked 2026-12-18 14:59 UTC against the published database (data 3e2eec06ee214d
 - `u84d7aaace3be` resp c11562 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c11876 - impossible respawn {'lo': 50, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c13019 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1529 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1534 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1536 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1537 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1543 - impossible respawn {'lo': 68, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1544 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1553 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1654 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1655 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1656 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1660 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1665 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c1675 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c2555 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c2559 - impossible respawn {'lo': 509, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c2587 - impossible respawn {'lo': 45, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c264079 - impossible respawn {'lo': 78, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c264096 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c267006 - impossible respawn {'lo': 376, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c270573 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c275437 - impossible respawn {'lo': 426, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c4674 - impossible respawn {'lo': 90, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c4712 - impossible respawn {'lo': 96, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp o1759 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -218,10 +234,15 @@ Checked 2026-12-18 14:59 UTC against the published database (data 3e2eec06ee214d
 - `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (4537)
+## Held (4605)
 
+- `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'
+- `relay-7diiwlb7g17l` item 4571 - name 'War Knife of Agility', the database says 'War Knife'
 - `relay-7diiwlb7g17l` item 6552 - name "Bard's Tunic of the Monkey", the database says "Bard's Tunic"
 - `relay-7diiwlb7g17l` item 6557 - name "Bard's Boots of Arcane Wrath", the database says "Bard's Boots"
+- `relay-7diiwlb7g17l` item 6570 - name 'Shimmering Sash of Spirit', the database says 'Shimmering Sash'
+- `relay-7diiwlb7g17l` item 9782 - name 'Bandit Jerkin of Healing', the database says 'Bandit Jerkin'
+- `relay-7diiwlb7g17l` npc 1860 - name 'Mezzgorg', the database says 'Bizjub'
 - `relay-7diiwlb7g17l` obj 2849 - name 'Redridge Mystic', the database says 'Battered Chest'
 - `relay-e99rmfaltjmr` item 15226 - name 'Giant Club of Defense', the database says 'Giant Club'
 - `relay-e99rmfaltjmr` item 15234 - name 'Greater Scythe of the Physician', the database says 'Greater Scythe'
@@ -485,10 +506,12 @@ Checked 2026-12-18 14:59 UTC against the published database (data 3e2eec06ee214d
 - `u4f815cc1a4b6` item 15693 - name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'
 - `u4f815cc1a4b6` npc 1756 - name "Onyxia's Elite Guard", the database says 'Stormwind Royal Guard'
 - `u4f815cc1a4b6` npc 1860 - name "Grak'kresh", the database says 'Bizjub'
+- `u4f815cc1a4b6` obj 1624 - name 'Prayer of Shadow Protection', the database says 'Kingsblood'
 - `u526e7d695fad` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
 - `u526e7d695fad` ftime 12>5 - 144 s, the database says 60 s
 - `u526e7d695fad` ftime 6>5 - 309 s, the database says 201 s
 - `u526e7d695fad` item 10289 - name 'Durable Hat of the Eagle', the database says 'Durable Hat of Spirit'
+- `u526e7d695fad` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'
 - `u526e7d695fad` item 15211 - name 'Militant Shortsword of the Gorilla', the database says 'Militant Shortsword'
 - `u526e7d695fad` item 2078 - name 'Northern Shortsword of Holy Wrath', the database says 'Northern Shortsword'
 - `u526e7d695fad` item 3184 - name 'Hook Dagger of Magic', the database says 'Hook Dagger'
@@ -513,11 +536,4 @@ Checked 2026-12-18 14:59 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` item 9785 - name "Raider's Bracers of Stamina", the database says "Raider's Bracers"
 - `u526e7d695fad` item 9790 - name "Raider's Shield of the Prophet", the database says "Raider's Shield"
 - `u526e7d695fad` item 9820 - name 'Durable Boots of the Physician', the database says 'Durable Boots'
-- `u526e7d695fad` item 9867 - name 'Renegade Cloak of the Gorilla', the database says 'Renegade Cloak'
-- `u526e7d695fad` npc 1860 - name 'Phannos', the database says 'Bizjub'
-- `u526e7d695fad` npc 1863 - name 'Vilva', the database says 'Bronriel'
-- `u526e7d695fad` npc 416 - name 'Pagnip', the database says 'Pagmat'
-- `u526e7d695fad` obj 106319 - name 'Belgrave', the database says 'Battered Chest'
-- `u526e7d695fad` obj 1732 - name 'Rhynne Rhavynsclaw', the database says 'Tin Vein'
-- `u526e7d695fad` obj 2849 - name 'Aurora Lightblessed', the database says 'Battered Chest'
-- ... and 4237 more (comb.json has them all)
+- ... and 4305 more (comb.json has them all)
