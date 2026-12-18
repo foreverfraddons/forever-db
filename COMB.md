@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-17 22:29 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-18 01:46 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 27788 |
-| held (waiting for 2 players) | 4064 |
+| kept | 28318 |
+| held (waiting for 2 players) | 4276 |
 | removed (junk / fake) | 147 |
 | recordings checked | 59 |
 
@@ -25,21 +25,21 @@ Checked 2026-12-17 22:29 UTC against the published database (data 3e2eec06ee214d
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u4d75d9779c1b | 2408 | 57 | 1 |  |
 | u4f815cc1a4b6 | 1443 | 51 | 1 |  |
-| u526e7d695fad | 1906 | 47 | 23 |  |
+| u526e7d695fad | 2056 | 47 | 23 |  |
 | u61d6b1f8015a | 653 | 2 | 0 |  |
 | u673856c8f840 | 1663 | 42 | 53 |  |
 | u6dc422ef42ba | 498 | 10 | 0 |  |
-| u6f984c61879d | 1596 | 69 | 1 |  |
+| u6f984c61879d | 1640 | 69 | 1 |  |
 | u8c967cb1ffe0 | 307 | 709 | 0 |  |
-| u93a104862cce | 917 | 0 | 66 |  |
+| u93a104862cce | 1052 | 0 | 66 |  |
 | u9d49447a6009 | 1451 | 1255 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ucf7276ec3c14 | 4570 | 121 | 0 |  |
-| ud6ffba990f0b | 560 | 421 | 0 |  |
+| ud6ffba990f0b | 599 | 489 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
-| uf32e8563464f | 935 | 962 | 0 |  |
+| uf32e8563464f | 1097 | 1106 | 0 |  |
 
 ## Removed (147)
 
@@ -191,7 +191,7 @@ Checked 2026-12-17 22:29 UTC against the published database (data 3e2eec06ee214d
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (4064)
+## Held (4276)
 
 - `relay-7diiwlb7g17l` item 6552 - name "Bard's Tunic of the Monkey", the database says "Bard's Tunic"
 - `relay-7diiwlb7g17l` item 6557 - name "Bard's Boots of Arcane Wrath", the database says "Bard's Boots"
@@ -493,4 +493,4 @@ Checked 2026-12-17 22:29 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` resp c1083 - 24 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c424 - 306 s from 1 timing(s) (needs 3, or 2 players)
 - `u526e7d695fad` resp c426 - 61 s from 1 timing(s) (needs 3, or 2 players)
-- ... and 3764 more (comb.json has them all)
+- ... and 3976 more (comb.json has them all)
