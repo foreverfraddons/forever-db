@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-18 08:08 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-18 14:59 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 29418 |
-| held (waiting for 2 players) | 4356 |
-| removed (junk / fake) | 155 |
-| recordings checked | 59 |
+| kept | 31605 |
+| held (waiting for 2 players) | 4537 |
+| removed (junk / fake) | 173 |
+| recordings checked | 60 |
 
 ## Senders
 
@@ -23,15 +23,16 @@ Checked 2026-12-18 08:08 UTC against the published database (data 3e2eec06ee214d
 | relay-vtim2y | 5 | 0 | 0 |  |
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
-| u4d75d9779c1b | 2408 | 57 | 1 |  |
+| u4d75d9779c1b | 2498 | 58 | 1 |  |
 | u4f815cc1a4b6 | 1519 | 54 | 1 |  |
 | u526e7d695fad | 2168 | 47 | 23 |  |
 | u61d6b1f8015a | 653 | 2 | 0 |  |
-| u673856c8f840 | 1785 | 48 | 55 |  |
+| u673856c8f840 | 1814 | 50 | 57 |  |
 | u6dc422ef42ba | 498 | 10 | 0 |  |
 | u6f984c61879d | 1640 | 69 | 1 |  |
-| u8c967cb1ffe0 | 329 | 738 | 0 |  |
-| u93a104862cce | 1177 | 0 | 71 |  |
+| u84d7aaace3be | 1718 | 41 | 14 |  |
+| u8c967cb1ffe0 | 339 | 779 | 0 |  |
+| u93a104862cce | 1304 | 0 | 73 |  |
 | u9d49447a6009 | 1451 | 1255 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
@@ -39,9 +40,9 @@ Checked 2026-12-18 08:08 UTC against the published database (data 3e2eec06ee214d
 | ud6ffba990f0b | 658 | 524 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
-| uf32e8563464f | 1097 | 1106 | 0 |  |
+| uf32e8563464f | 1310 | 1202 | 0 |  |
 
-## Removed (155)
+## Removed (173)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
@@ -73,6 +74,8 @@ Checked 2026-12-18 08:08 UTC against the published database (data 3e2eec06ee214d
 - `u673856c8f840` resp c11737 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u673856c8f840` resp c11738 - impossible respawn {'lo': 40, 'n': 0, 's': 0}
 - `u673856c8f840` resp c11739 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
+- `u673856c8f840` resp c11803 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u673856c8f840` resp c15200 - impossible respawn {'lo': 81, 'n': 0, 's': 0}
 - `u673856c8f840` resp c1826 - impossible respawn {'lo': 66, 'n': 0, 's': 0}
 - `u673856c8f840` resp c1831 - impossible respawn {'lo': 32, 'n': 0, 's': 0}
 - `u673856c8f840` resp c2358 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
@@ -124,6 +127,20 @@ Checked 2026-12-18 08:08 UTC against the published database (data 3e2eec06ee214d
 - `u673856c8f840` resp o20725 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
 - `u673856c8f840` resp o58 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
 - `u6f984c61879d` qst 7741 - bad or never-in-game quest
+- `u84d7aaace3be` resp c11562 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c11876 - impossible respawn {'lo': 50, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c13019 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c2555 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c2559 - impossible respawn {'lo': 509, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c2587 - impossible respawn {'lo': 45, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c264079 - impossible respawn {'lo': 78, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c264096 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c270573 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c4674 - impossible respawn {'lo': 90, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c4712 - impossible respawn {'lo': 96, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp o1759 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp o1769 - impossible respawn {'hi': 701, 'lo': 568, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp o22245 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
 - `u93a104862cce` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862cce` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862cce` resp c11077 - impossible respawn {'lo': 24, 'n': 0, 's': 0}
@@ -188,18 +205,20 @@ Checked 2026-12-18 08:08 UTC against the published database (data 3e2eec06ee214d
 - `u93a104862cce` resp c8596 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
 - `u93a104862cce` resp c8600 - impossible respawn {'lo': 57, 'n': 0, 's': 0}
 - `u93a104862cce` resp c9464 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u93a104862cce` resp o141853 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp o1571 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u93a104862cce` resp o1594 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp o164662 - impossible respawn {'lo': 145, 'n': 0, 's': 0}
 - `u93a104862cce` resp o172619 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u93a104862cce` resp o175802 - impossible respawn {'lo': 187, 'n': 0, 's': 0}
 - `u93a104862cce` resp o176753 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
+- `u93a104862cce` resp o181098 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 - `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (4356)
+## Held (4537)
 
 - `relay-7diiwlb7g17l` item 6552 - name "Bard's Tunic of the Monkey", the database says "Bard's Tunic"
 - `relay-7diiwlb7g17l` item 6557 - name "Bard's Boots of Arcane Wrath", the database says "Bard's Boots"
@@ -410,6 +429,7 @@ Checked 2026-12-18 08:08 UTC against the published database (data 3e2eec06ee214d
 - `u4d75d9779c1b` obj 103821 - name 'Gloria Fyde', the database says "Doan's Strongbox"
 - `u4d75d9779c1b` obj 165658 - name 'Clean Up Bags', the database says 'Dark Iron Deposit'
 - `u4d75d9779c1b` obj 173266 - name 'Wooden Outhouse', the database says 'Goodsteel Ledger'
+- `u4d75d9779c1b` obj 1734 - name 'Crushridge Ogre', the database says 'Gold Vein'
 - `u4d75d9779c1b` obj 2040 - name 'Feathery Wing', the database says 'Mithril Deposit'
 - `u4f815cc1a4b6` item 10065 - name 'Duskwoven Robe of the Channeler', the database says 'Duskwoven Robe'
 - `u4f815cc1a4b6` item 10097 - name "Councillor's Circlet of Shadow Protection", the database says "Councillor's Circlet"
@@ -500,5 +520,4 @@ Checked 2026-12-18 08:08 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` obj 106319 - name 'Belgrave', the database says 'Battered Chest'
 - `u526e7d695fad` obj 1732 - name 'Rhynne Rhavynsclaw', the database says 'Tin Vein'
 - `u526e7d695fad` obj 2849 - name 'Aurora Lightblessed', the database says 'Battered Chest'
-- `u526e7d695fad` obj 694855 - name 'Rabbit', the database says 'Overgrown Duskweed'
-- ... and 4056 more (comb.json has them all)
+- ... and 4237 more (comb.json has them all)
