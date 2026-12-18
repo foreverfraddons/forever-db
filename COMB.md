@@ -1,19 +1,19 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-18 01:46 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-18 08:08 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 28318 |
-| held (waiting for 2 players) | 4276 |
-| removed (junk / fake) | 147 |
+| kept | 29418 |
+| held (waiting for 2 players) | 4356 |
+| removed (junk / fake) | 155 |
 | recordings checked | 59 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
-| relay-7diiwlb7g17l | 156 | 3 | 0 |  |
+| relay-7diiwlb7g17l | 162 | 3 | 0 |  |
 | relay-e99rmfaltjmr | 523 | 26 | 0 |  |
 | relay-fmh2tcimhii3 | 27 | 50 | 0 |  |
 | relay-gy0hud | 23 | 0 | 1 |  |
@@ -24,24 +24,24 @@ Checked 2026-12-18 01:46 UTC against the published database (data 3e2eec06ee214d
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u4d75d9779c1b | 2408 | 57 | 1 |  |
-| u4f815cc1a4b6 | 1443 | 51 | 1 |  |
-| u526e7d695fad | 2056 | 47 | 23 |  |
+| u4f815cc1a4b6 | 1519 | 54 | 1 |  |
+| u526e7d695fad | 2168 | 47 | 23 |  |
 | u61d6b1f8015a | 653 | 2 | 0 |  |
-| u673856c8f840 | 1663 | 42 | 53 |  |
+| u673856c8f840 | 1785 | 48 | 55 |  |
 | u6dc422ef42ba | 498 | 10 | 0 |  |
 | u6f984c61879d | 1640 | 69 | 1 |  |
-| u8c967cb1ffe0 | 307 | 709 | 0 |  |
-| u93a104862cce | 1052 | 0 | 66 |  |
+| u8c967cb1ffe0 | 329 | 738 | 0 |  |
+| u93a104862cce | 1177 | 0 | 71 |  |
 | u9d49447a6009 | 1451 | 1255 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ucf7276ec3c14 | 4570 | 121 | 0 |  |
-| ud6ffba990f0b | 599 | 489 | 0 |  |
+| ucf7276ec3c14 | 5148 | 128 | 1 |  |
+| ud6ffba990f0b | 658 | 524 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
 | uf32e8563464f | 1097 | 1106 | 0 |  |
 
-## Removed (147)
+## Removed (155)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
@@ -88,6 +88,7 @@ Checked 2026-12-18 01:46 UTC against the published database (data 3e2eec06ee214d
 - `u673856c8f840` resp c260422 - impossible respawn {'hi': 86, 'lo': 80, 'n': 0, 's': 0}
 - `u673856c8f840` resp c260444 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840` resp c260826 - impossible respawn {'lo': 86, 'n': 0, 's': 0}
+- `u673856c8f840` resp c262397 - impossible respawn {'lo': 23, 'n': 0, 's': 0}
 - `u673856c8f840` resp c269127 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840` resp c269275 - impossible respawn {'lo': 16, 'n': 0, 's': 0}
 - `u673856c8f840` resp c270094 - impossible respawn {'lo': 46, 'n': 0, 's': 0}
@@ -121,9 +122,12 @@ Checked 2026-12-18 01:46 UTC against the published database (data 3e2eec06ee214d
 - `u673856c8f840` resp o19871 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u673856c8f840` resp o19873 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u673856c8f840` resp o20725 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
+- `u673856c8f840` resp o58 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
 - `u6f984c61879d` qst 7741 - bad or never-in-game quest
 - `u93a104862cce` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862cce` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
+- `u93a104862cce` resp c11077 - impossible respawn {'lo': 24, 'n': 0, 's': 0}
+- `u93a104862cce` resp c11613 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
 - `u93a104862cce` resp c12433 - impossible respawn {'lo': 25, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1501 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1502 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -151,6 +155,7 @@ Checked 2026-12-18 01:46 UTC against the published database (data 3e2eec06ee214d
 - `u93a104862cce` resp c1779 - impossible respawn {'lo': 45, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1782 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1809 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
+- `u93a104862cce` resp c1816 - impossible respawn {'lo': 40, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1826 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1831 - impossible respawn {'lo': 39, 'n': 0, 's': 0}
 - `u93a104862cce` resp c1888 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
@@ -180,6 +185,8 @@ Checked 2026-12-18 01:46 UTC against the published database (data 3e2eec06ee214d
 - `u93a104862cce` resp c6512 - impossible respawn {'n': 0, 's': 0}
 - `u93a104862cce` resp c6570 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u93a104862cce` resp c7047 - impossible respawn {'lo': 439, 'n': 0, 's': 0}
+- `u93a104862cce` resp c8596 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
+- `u93a104862cce` resp c8600 - impossible respawn {'lo': 57, 'n': 0, 's': 0}
 - `u93a104862cce` resp c9464 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp o1571 - impossible respawn {'lo': 15, 'n': 0, 's': 0}
 - `u93a104862cce` resp o1594 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
@@ -189,9 +196,10 @@ Checked 2026-12-18 01:46 UTC against the published database (data 3e2eec06ee214d
 - `u93a104862cce` resp o176753 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
+- `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (4276)
+## Held (4356)
 
 - `relay-7diiwlb7g17l` item 6552 - name "Bard's Tunic of the Monkey", the database says "Bard's Tunic"
 - `relay-7diiwlb7g17l` item 6557 - name "Bard's Boots of Arcane Wrath", the database says "Bard's Boots"
@@ -414,6 +422,8 @@ Checked 2026-12-18 01:46 UTC against the published database (data 3e2eec06ee214d
 - `u4f815cc1a4b6` item 10168 - name 'Templar Crown of the Boar', the database says 'Templar Crown'
 - `u4f815cc1a4b6` item 10170 - name 'Templar Pauldrons of the Owl', the database says 'Templar Pauldrons'
 - `u4f815cc1a4b6` item 10187 - name "Swashbuckler's Eyepatch of Intellect", the database says "Swashbuckler's Eyepatch"
+- `u4f815cc1a4b6` item 10189 - name "Swashbuckler's Shoulderpads of Arcane Protection", the database says "Swashbuckler's Shoulderpads"
+- `u4f815cc1a4b6` item 10204 - name 'Heavy Lamellar Shield of the Boar', the database says 'Heavy Lamellar Shield'
 - `u4f815cc1a4b6` item 10210 - name 'Elegant Mantle of Intellect', the database says 'Elegant Mantle'
 - `u4f815cc1a4b6` item 10214 - name 'Elegant Gloves of the Channeler', the database says 'Elegant Gloves'
 - `u4f815cc1a4b6` item 10225 - name 'Nightshade Gloves of Intellect', the database says 'Nightshade Gloves'
@@ -435,6 +445,7 @@ Checked 2026-12-18 01:46 UTC against the published database (data 3e2eec06ee214d
 - `u4f815cc1a4b6` item 12045 - name 'Swamp Pendant of the Channeler', the database says 'Swamp Pendant of Intellect'
 - `u4f815cc1a4b6` item 13386 - name 'Archivist Cape of Spirit', the database says 'Archivist Cape'
 - `u4f815cc1a4b6` item 13409 - name 'Tearfall Bracers of the Eagle', the database says 'Tearfall Bracers'
+- `u4f815cc1a4b6` item 14301 - name "Bonecaster's Bindings of the Channeler", the database says "Bonecaster's Bindings"
 - `u4f815cc1a4b6` item 14315 - name 'Celestial Kilt of the Prophet', the database says 'Celestial Kilt'
 - `u4f815cc1a4b6` item 15194 - name 'Grand Legguards of the Falcon', the database says 'Grand Legguards'
 - `u4f815cc1a4b6` item 15219 - name 'Dimensional Blade of the Champion', the database says 'Dimensional Blade'
@@ -490,7 +501,4 @@ Checked 2026-12-18 01:46 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` obj 1732 - name 'Rhynne Rhavynsclaw', the database says 'Tin Vein'
 - `u526e7d695fad` obj 2849 - name 'Aurora Lightblessed', the database says 'Battered Chest'
 - `u526e7d695fad` obj 694855 - name 'Rabbit', the database says 'Overgrown Duskweed'
-- `u526e7d695fad` resp c1083 - 24 s from 1 timing(s) (needs 3, or 2 players)
-- `u526e7d695fad` resp c424 - 306 s from 1 timing(s) (needs 3, or 2 players)
-- `u526e7d695fad` resp c426 - 61 s from 1 timing(s) (needs 3, or 2 players)
-- ... and 3976 more (comb.json has them all)
+- ... and 4056 more (comb.json has them all)

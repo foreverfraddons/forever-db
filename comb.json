@@ -1561,6 +1561,20 @@
    "held",
    "u4f815cc1a4b6",
    "item",
+   "10189",
+   "name \"Swashbuckler's Shoulderpads of Arcane Protection\", the database says \"Swashbuckler's Shoulderpads\""
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6",
+   "item",
+   "10204",
+   "name 'Heavy Lamellar Shield of the Boar', the database says 'Heavy Lamellar Shield'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6",
+   "item",
    "10210",
    "name 'Elegant Mantle of Intellect', the database says 'Elegant Mantle'"
   ],
@@ -1703,6 +1717,13 @@
    "item",
    "13409",
    "name 'Tearfall Bracers of the Eagle', the database says 'Tearfall Bracers'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6",
+   "item",
+   "14301",
+   "name \"Bonecaster's Bindings of the Channeler\", the database says \"Bonecaster's Bindings\""
   ],
   [
    "held",
@@ -2422,6 +2443,20 @@
    "held",
    "u673856c8f840",
    "item",
+   "12020",
+   "name 'Thallium Choker of Strength', the database says 'Thallium Choker of Stamina'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "15243",
+   "name 'Deadly Kris of the Eagle', the database says 'Deadly Kris'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
    "15394",
    "name 'Jadefire Pants of the Tiger', the database says 'Jadefire Pants'"
   ],
@@ -2480,6 +2515,34 @@
    "item",
    "7419",
    "name 'Phalanx Cloak of the Channeler', the database says 'Phalanx Cloak'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "7435",
+   "name 'Twilight Mantle of the Elder', the database says 'Twilight Mantle'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "7458",
+   "name \"Knight's Boots of the Boar\", the database says \"Knight's Boots\""
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "7489",
+   "name \"Captain's Gauntlets of Healing\", the database says \"Captain's Gauntlets\""
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "7492",
+   "name \"Captain's Cloak of Power\", the database says \"Captain's Cloak\""
   ],
   [
    "held",
@@ -2683,6 +2746,13 @@
    "resp",
    "c260826",
    "impossible respawn {'lo': 86, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c262397",
+   "impossible respawn {'lo': 23, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -2991,6 +3061,13 @@
    "resp",
    "o20725",
    "impossible respawn {'lo': 17, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "o58",
+   "impossible respawn {'lo': 26, 'n': 0, 's': 0}"
   ],
   [
    "held",
@@ -3801,6 +3878,118 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "17194",
+   "name '\u041f\u0440\u0430\u0437\u0434\u043d\u0438\u0447\u043d\u044b\u0435 \u043f\u0440\u044f\u043d\u043e\u0441\u0442\u0438', the database says 'Holiday Spices'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17196",
+   "name '\u041f\u0440\u0430\u0437\u0434\u043d\u0438\u0447\u043d\u0430\u044f \u0432\u044b\u043f\u0438\u0432\u043a\u0430', the database says 'Holiday Spirits'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17200",
+   "name '\u0420\u0435\u0446\u0435\u043f\u0442: \u0438\u043c\u0431\u0438\u0440\u043d\u043e\u0435 \u043f\u0435\u0447\u0435\u043d\u044c\u0435', the database says 'Recipe: Gingerbread Cookie'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17201",
+   "name '\u0420\u0435\u0446\u0435\u043f\u0442: \u0433\u043e\u0433\u043e\u043b\u044c-\u043c\u043e\u0433\u043e\u043b\u044c', the database says 'Recipe: Egg Nog'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17202",
+   "name '\u0421\u043d\u0435\u0436\u043e\u043a', the database says 'Snowball'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17303",
+   "name '\u041e\u0431\u0435\u0440\u0442\u043e\u0447\u043d\u0430\u044f \u0431\u0443\u043c\u0430\u0433\u0430 \u0441 \u0433\u043e\u043b\u0443\u0431\u044b\u043c\u0438 \u043b\u0435\u043d\u0442\u0430\u043c\u0438', the database says 'Blue Ribboned Wrapping Paper'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17304",
+   "name '\u041e\u0431\u0435\u0440\u0442\u043e\u0447\u043d\u0430\u044f \u0431\u0443\u043c\u0430\u0433\u0430 \u0441 \u0437\u0435\u043b\u0435\u043d\u044b\u043c\u0438 \u043b\u0435\u043d\u0442\u0430\u043c\u0438', the database says 'Green Ribboned Wrapping Paper'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17307",
+   "name '\u041e\u0431\u0435\u0440\u0442\u043e\u0447\u043d\u0430\u044f \u0431\u0443\u043c\u0430\u0433\u0430 \u0441 \u043b\u0438\u043b\u043e\u0432\u044b\u043c\u0438 \u043b\u0435\u043d\u0442\u0430\u043c\u0438', the database says 'Purple Ribboned Wrapping Paper'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17344",
+   "name '\u041b\u0435\u0434\u0435\u043d\u0446\u043e\u0432\u0430\u044f \u043f\u0430\u043b\u043e\u0447\u043a\u0430', the database says 'Candy Cane'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17402",
+   "name '\u0417\u0438\u043c\u043d\u0438\u0439 \u044d\u043b\u044c \u041f\u0440\u0435\u0434\u043a\u043e\u0432', the database says \"Greatfather's Winter Ale\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17403",
+   "name '\u0428\u0438\u043f\u0443\u0447\u043a\u0430 \u0425\u0438\u0442\u0440\u043e\u0439 \u0428\u0435\u0441\u0442\u0435\u0440\u0435\u043d\u043a\u0438', the database says 'Steamwheedle Fizzy Spirits'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17404",
+   "name '\u0421\u0431\u043e\u0440\u043d\u0430\u044f \u0441\u043e\u043b\u044f\u043d\u043a\u0430 \u0441 \u0444\u0430\u0441\u043e\u043b\u044c\u044e', the database says 'Blended Bean Brew'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17405",
+   "name '\u0427\u0430\u0439 \"\u0417\u0435\u043b\u0435\u043d\u044b\u0439 \u0441\u0430\u0434\"', the database says 'Green Garden Tea'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17406",
+   "name '\u041f\u0440\u0430\u0437\u0434\u043d\u0438\u0447\u043d\u044b\u0439 \u0441\u044b\u0440', the database says 'Holiday Cheesewheel'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17407",
+   "name '\u0414\u043e\u043c\u0430\u0448\u043d\u0438\u0439 \u043f\u0438\u0440\u043e\u0436\u043e\u043a \u0413\u0440\u0430\u043a\u043a\u0443', the database says \"Graccu's Homemade Meat Pie\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "17408",
+   "name '\u041e\u0441\u0442\u0440\u044b\u0439 \u0431\u0438\u0444\u0448\u0442\u0435\u043a\u0441', the database says 'Spicy Beefstick'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "1835",
    "name '\u0413\u0440\u044f\u0437\u043d\u044b\u0439 \u043a\u043e\u0436\u0430\u043d\u044b\u0439 \u043f\u043e\u044f\u0441', the database says 'Dirty Leather Belt'"
   ],
@@ -4482,6 +4671,20 @@
    "item",
    "3382",
    "name '\u041c\u0430\u043b\u044b\u0439 \u044d\u043b\u0438\u043a\u0441\u0438\u0440 \u0442\u0440\u043e\u043b\u043b\u044c\u0435\u0439 \u043a\u0440\u043e\u0432\u0438', the database says \"Minor Troll's Blood Elixir\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "34261",
+   "name '\u0412\u044b\u043a\u0440\u043e\u0439\u043a\u0430: \u0437\u0435\u043b\u0435\u043d\u044b\u0435 \u0437\u0438\u043c\u043d\u0438\u0435 \u043e\u0434\u0435\u0436\u0434\u044b', the database says 'Pattern: Green Winter Clothes'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "34262",
+   "name '\u0412\u044b\u043a\u0440\u043e\u0439\u043a\u0430: \u0437\u0438\u043c\u043d\u0438\u0435 \u0441\u0430\u043f\u043e\u0433\u0438', the database says 'Pattern: Winter Boots'"
   ],
   [
    "held",
@@ -5222,6 +5425,20 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "13420",
+   "name '\u041b\u0438\u043a\u043e\u0441\u0442\u0430 \u041c\u0435\u0434\u043d\u043e\u043a\u043d\u043e\u043f', the database says 'Penney Copperpinch'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "13445",
+   "name '\u0414\u0435\u0434\u0443\u0448\u043a\u0430 \u0417\u0438\u043c\u0430', the database says 'Great-father Winter'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "1387",
    "name '\u0422\u0438\u0441\u0442\u0430', the database says 'Thysta'"
   ],
@@ -5280,6 +5497,13 @@
    "npc",
    "1499",
    "name '\u041c\u0438\u0440\u043e\u0432\u043e\u0439 \u0441\u0443\u0434\u044c\u044f \u0421\u0435\u0432\u0440\u0435\u043d', the database says 'Magistrate Sevren'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "14990",
+   "name '\u042d\u043c\u0438\u0441\u0441\u0430\u0440 \u041e\u0441\u043a\u0432\u0435\u0440\u043d\u0438\u0442\u0435\u043b\u0435\u0439', the database says 'Defilers Emissary'"
   ],
   [
    "held",
@@ -6371,7 +6595,7 @@
    "u8c967cb1ffe0",
    "npc",
    "3296",
-   "name '\u041e\u0440\u0433\u0440\u0438\u043c\u043c\u0430\u0440\u0441\u043a\u0438\u0439 \u0440\u0443\u0431\u0430\u043a\u0430', the database says 'Orgrimmar Grunt'"
+   "name '\u041e\u0440\u0433\u0440\u0438\u043c\u043c\u0430\u0440\u0441\u043a\u0430\u044f \u0440\u0443\u0431\u0430\u043a\u0430', the database says 'Orgrimmar Grunt'"
   ],
   [
    "held",
@@ -6748,6 +6972,27 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "5603",
+   "name '\u0420\u0443\u0431\u0430\u043a\u0430 \u041c\u043e\u0438\u043a\u0430', the database says 'Grunt Mojka'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "5609",
+   "name '\u0417\u0430\u0437\u043e', the database says 'Zazo'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "5610",
+   "name '\u041a\u043e\u0437\u0438\u0448', the database says 'Kozish'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "5611",
    "name '\u041a\u0430\u0431\u0430\u0442\u0447\u0438\u043a \u041c\u043e\u0440\u0430\u0433', the database says 'Barkeep Morag'"
   ],
@@ -6841,6 +7086,13 @@
    "npc",
    "620",
    "name '\u041a\u0443\u0440\u0438\u0446\u0430', the database says 'Chicken'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "6466",
+   "name '\u0413\u0430\u043c\u043e\u043d', the database says 'Gamon'"
   ],
   [
    "held",
@@ -6944,6 +7196,13 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "6929",
+   "name '\u0425\u043e\u0437\u044f\u0439\u043a\u0430 \u0442\u0430\u0432\u0435\u0440\u043d\u044b \u0413\u0440\u0438\u0448\u043a\u0430', the database says 'Innkeeper Gryshka'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "694",
    "name '\u041c\u0435\u0442\u0430\u0442\u0435\u043b\u044c \u0442\u043e\u043f\u043e\u0440\u043e\u0432 \u0438\u0437 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u041a\u0440\u043e\u0432\u0430\u0432\u043e\u0433\u043e \u0421\u043a\u0430\u043b\u044c\u043f\u0430', the database says 'Bloodscalp Axe Thrower'"
   ],
@@ -7037,6 +7296,13 @@
    "npc",
    "738",
    "name '\u0420\u044f\u0434\u043e\u0432\u043e\u0439 \u0422\u043e\u0440\u0441\u0435\u043d', the database says 'Private Thorsen'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "7484",
+   "name '\u0422\u043e\u0442\u0435\u043c \u043d\u0435\u0438\u0441\u0442\u043e\u0432\u0441\u0442\u0432\u0430 \u0432\u0435\u0442\u0440\u0430 III', the database says 'Windfury Totem III'"
   ],
   [
    "held",
@@ -8365,8 +8631,22 @@
    "held",
    "u8c967cb1ffe0",
    "qst",
+   "6962",
+   "title '\u0423\u0433\u043e\u0449\u0435\u043d\u0438\u0435 \u0434\u043b\u044f \u0414\u0435\u0434\u0443\u0448\u043a\u0438 \u0417\u0438\u043c\u044b', the database says 'Treats for Great-father Winter'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
    "6963",
    "title '\u041f\u0440\u043e\u043f\u0430\u0432\u0448\u0435\u0435 \u0443\u0433\u043e\u0449\u0435\u043d\u0438\u0435 \u0417\u0438\u043c\u043d\u0435\u0433\u043e \u041f\u043e\u043a\u0440\u043e\u0432\u0430', the database says 'Stolen Winter Veil Treats'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
+   "6964",
+   "title '\u041f\u043e\u0432\u043e\u0434 \u0434\u043b\u044f \u043f\u0440\u0430\u0437\u0434\u043d\u0438\u043a\u0430', the database says 'The Reason for the Season'"
   ],
   [
    "held",
@@ -8549,6 +8829,20 @@
    "resp",
    "c11075",
    "impossible respawn {'lo': 51, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862cce",
+   "resp",
+   "c11077",
+   "impossible respawn {'lo': 24, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862cce",
+   "resp",
+   "c11613",
+   "impossible respawn {'lo': 36, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -8738,6 +9032,13 @@
    "resp",
    "c1809",
    "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862cce",
+   "resp",
+   "c1816",
+   "impossible respawn {'lo': 40, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -8941,6 +9242,20 @@
    "resp",
    "c7047",
    "impossible respawn {'lo': 439, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862cce",
+   "resp",
+   "c8596",
+   "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u93a104862cce",
+   "resp",
+   "c8600",
+   "impossible respawn {'lo': 57, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -18256,6 +18571,13 @@
    "held",
    "ucf7276ec3c14",
    "item",
+   "14237",
+   "name 'Darkmist Armor of the Owl', the database says 'Darkmist Armor'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
    "14245",
    "name 'Darkmist Girdle of Spirit', the database says 'Darkmist Girdle'"
   ],
@@ -18265,6 +18587,13 @@
    "item",
    "14272",
    "name \"Gaea's Handwraps of Intellect\", the database says \"Gaea's Handwraps\""
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "14908",
+   "name 'Brutish Legguards of the Beast', the database says 'Brutish Legguards'"
   ],
   [
    "held",
@@ -18334,7 +18663,7 @@
    "ucf7276ec3c14",
    "item",
    "15234",
-   "name 'Greater Scythe of Holy Wrath', the database says 'Greater Scythe'"
+   "name 'Greater Scythe of the Bandit', the database says 'Greater Scythe'"
   ],
   [
    "held",
@@ -18382,6 +18711,13 @@
    "held",
    "ucf7276ec3c14",
    "item",
+   "15384",
+   "name 'Rageclaw Helm of the Tiger', the database says 'Rageclaw Helm'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
    "15386",
    "name 'Rageclaw Shoulder Pads of the Bandit', the database says 'Rageclaw Shoulder Pads'"
   ],
@@ -18397,7 +18733,7 @@
    "ucf7276ec3c14",
    "item",
    "15606",
-   "name 'Ancient Belt of the Tiger', the database says 'Ancient Belt'"
+   "name 'Ancient Belt of the Wolf', the database says 'Ancient Belt'"
   ],
   [
    "held",
@@ -18410,8 +18746,22 @@
    "held",
    "ucf7276ec3c14",
    "item",
+   "15632",
+   "name 'Formidable Cape of the Bandit', the database says 'Formidable Cape'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
    "15977",
    "name 'Vital Orb of Fiery Wrath', the database says 'Vital Orb'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "3184",
+   "name 'Hook Dagger of the Gorilla', the database says 'Hook Dagger'"
   ],
   [
    "held",
@@ -18495,7 +18845,14 @@
    "ucf7276ec3c14",
    "item",
    "6575",
-   "name 'Defender Cloak of Spirit', the database says 'Defender Cloak'"
+   "name 'Defender Cloak of Intellect', the database says 'Defender Cloak'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "6576",
+   "name 'Defender Girdle of the Whale', the database says 'Defender Girdle'"
   ],
   [
    "held",
@@ -18601,6 +18958,13 @@
    "item",
    "8196",
    "name 'Ebon Scimitar of the Champion', the database says 'Ebon Scimitar'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "865",
+   "name 'Leaden Mace of the Defender', the database says 'Leaden Mace'"
   ],
   [
    "held",
@@ -18883,6 +19247,13 @@
    "name 'Solid Chest', the database says 'Kongron Scrollchewer'"
   ],
   [
+   "removed",
+   "ucf7276ec3c14",
+   "obj",
+   "1735",
+   "bad or test name 'Spellbook |cffffd200(P)|r'"
+  ],
+  [
    "held",
    "ucf7276ec3c14",
    "obj",
@@ -19138,6 +19509,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "1202",
+   "name 'Wallschild', the database says 'Wall Shield'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "1205",
    "name 'Melonensaft', the database says 'Melon Juice'"
   ],
@@ -19187,6 +19565,20 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "14098",
+   "name 'Eingeborenenumhang', the database says 'Native Cloak'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "1411",
+   "name 'Verwitterter Stab', the database says 'Withered Staff'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "1412",
    "name 'Kunstloses Bastardschwert', the database says 'Crude Bastard Sword'"
   ],
@@ -19201,6 +19593,20 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "1419",
+   "name 'Abgenutzte Lederstiefel', the database says 'Worn Leather Boots'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "1430",
+   "name 'Flickwerkhandschuhe', the database says 'Patchwork Gloves'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "1433",
    "name 'Flickwerkr\u00fcstung', the database says 'Patchwork Armor'"
   ],
@@ -19210,6 +19616,13 @@
    "item",
    "14341",
    "name 'Runenfaden', the database says 'Rune Thread'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "14544",
+   "name 'Insignien des Lieutenants', the database says \"Lieutenant's Insignia\""
   ],
   [
    "held",
@@ -19663,6 +20076,20 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "17187",
+   "name 'Beb\u00e4nderter Rundschild', the database says 'Banded Buckler'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17188",
+   "name 'Beringter Rundschild', the database says 'Ringed Buckler'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "17194",
    "name 'Festtagsgew\u00fcrze', the database says 'Holiday Spices'"
   ],
@@ -19819,6 +20246,34 @@
    "item",
    "1836",
    "name 'Schmutzige Lederarmschienen', the database says 'Dirty Leather Bracers'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "1845",
+   "name 'Kettenpanzerg\u00fcrtel', the database says 'Chainmail Belt'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "1846",
+   "name 'Kettenpanzerarmschienen', the database says 'Chainmail Bracers'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "1852",
+   "name 'Schuppenpanzerarmschienen', the database says 'Scalemail Bracers'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "1853",
+   "name 'Schuppenpanzerg\u00fcrtel', the database says 'Scalemail Belt'"
   ],
   [
    "held",
@@ -20174,6 +20629,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "2445",
+   "name 'Gro\u00dfer Metallschild', the database says 'Large Metal Shield'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "247786",
    "name 'Magiepartikel', the database says 'Mote of Magic'"
   ],
@@ -20391,6 +20853,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "2635",
+   "name 'Lockerer Ketteng\u00fcrtel', the database says 'Loose Chain Belt'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "2645",
    "name 'Lockere Kettenhandschuhe', the database says 'Loose Chain Gloves'"
   ],
@@ -20559,6 +21028,20 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "285",
+   "name 'Schuppenpanzerweste', the database says 'Scalemail Vest'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "286",
+   "name 'Schuppenpanzerhose', the database says 'Scalemail Pants'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "286728",
    "name 'Hammer der Kolkar', the database says 'Kolkar Hammer'"
   ],
@@ -20575,6 +21058,13 @@
    "item",
    "286746",
    "name \"Shal'mas Schal\", the database says \"Shal'ma's Shawl\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "287",
+   "name 'Schuppenpanzerstiefel', the database says 'Scalemail Boots'"
   ],
   [
    "held",
@@ -21000,6 +21490,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "4903",
+   "name 'Auge des brennenden Schatten', the database says 'Eye of Burning Shadow'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "4905",
    "name 'Sarkoths zerst\u00fcckelte Klaue', the database says \"Sarkoth's Mangled Claw\""
   ],
@@ -21266,6 +21763,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "6535",
+   "name 'Schrifttafel der Verga', the database says 'Tablet of Verga'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "6713",
    "name 'Zerfetzte Hose', the database says 'Ripped Pants'"
   ],
@@ -21329,6 +21833,20 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "718",
+   "name 'Schuppenpanzerhandschuhe', the database says 'Scalemail Gloves'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "768",
+   "name 'Holzf\u00e4lleraxt', the database says 'Lumberjack Axe'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "774",
    "name 'Malachit', the database says 'Malachite'"
   ],
@@ -21357,8 +21875,36 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "847",
+   "name 'Kettenpanzerr\u00fcstung', the database says 'Chainmail Armor'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "848",
+   "name 'Kettenpanzerhose', the database says 'Chainmail Pants'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "849",
+   "name 'Kettenpanzerstiefel', the database says 'Chainmail Boots'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "85",
    "name 'Schmutzige Lederweste', the database says 'Dirty Leather Vest'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "850",
+   "name 'Kettenpanzerhandschuhe', the database says 'Chainmail Gloves'"
   ],
   [
    "held",
@@ -21484,7 +22030,7 @@
    "ud6ffba990f0b",
    "npc",
    "14304",
-   "name \"Elitesoldatin der Kor'kron\", the database says \"Kor'kron Elite\""
+   "name \"Elitesoldat der Kor'kron\", the database says \"Kor'kron Elite\""
   ],
   [
    "held",
@@ -21554,7 +22100,7 @@
    "ud6ffba990f0b",
    "npc",
    "1860",
-   "name 'Hukgak', the database says 'Bizjub'"
+   "name 'Jhazvhug', the database says 'Bizjub'"
   ],
   [
    "held",
@@ -21618,6 +22164,13 @@
    "npc",
    "2419",
    "name 'Todeswache Humbert', the database says 'Deathguard Humbert'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "249698",
+   "name 'Frostiger Peitschling', the database says 'Frosty Lashling'"
   ],
   [
    "held",
@@ -21742,6 +22295,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "3108",
+   "name 'Verkrusteter Brandungskriecher', the database says 'Encrusted Surf Crawler'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "3116",
    "name 'Pl\u00fcnderin der Staubschwingen', the database says 'Dustwind Pillager'"
   ],
@@ -21834,7 +22394,7 @@
    "ud6ffba990f0b",
    "npc",
    "3197",
-   "name 'Fanatiker der Burning Blade', the database says 'Burning Blade Fanatic'"
+   "name 'Fanatikerin der Burning Blade', the database says 'Burning Blade Fanatic'"
   ],
   [
    "held",
@@ -21876,7 +22436,7 @@
    "ud6ffba990f0b",
    "npc",
    "3296",
-   "name 'Grunzer von Orgrimmar', the database says 'Orgrimmar Grunt'"
+   "name 'Grunzerin von Orgrimmar', the database says 'Orgrimmar Grunt'"
   ],
   [
    "held",
@@ -21919,6 +22479,20 @@
    "npc",
    "5624",
    "name 'W\u00e4chter von Undercity', the database says 'Undercity Guardian'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "5676",
+   "name 'Beschworener Leerwandler', the database says 'Summoned Voidwalker'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "5822",
+   "name 'H\u00f6llenwirker Hoohn', the database says 'Felweaver Scornn'"
   ],
   [
    "held",
@@ -22106,6 +22680,13 @@
    "held",
    "ud6ffba990f0b",
    "obj",
+   "58595",
+   "name 'Geheimlager der Burning Blade', the database says 'Burning Blade Stash'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "obj",
    "657397",
    "name 'Golddorn', the database says 'Goldthorn'"
   ],
@@ -22176,6 +22757,13 @@
    "held",
    "ud6ffba990f0b",
    "qst",
+   "1504",
+   "title 'Die Bindung', the database says 'The Binding'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
    "2161",
    "title 'Die B\u00fcrde eines Peons', the database says \"A Peon's Burden\""
   ],
@@ -22198,6 +22786,20 @@
    "ud6ffba990f0b",
    "qst",
    "5726",
+   "title 'Verborgene Feinde', the database says 'Hidden Enemies'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "5727",
+   "title 'Verborgene Feinde', the database says 'Hidden Enemies'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "5728",
    "title 'Verborgene Feinde', the database says 'Hidden Enemies'"
   ],
   [
@@ -22262,6 +22864,13 @@
    "qst",
    "7021",
    "title 'Altvater Winter ist hier!', the database says 'Great-father Winter is Here!'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "7061",
+   "title 'Das Winterhauchfest', the database says 'The Feast of Winter Veil'"
   ],
   [
    "held",
@@ -22332,6 +22941,13 @@
    "qst",
    "823",
    "title 'Bericht an Orgnil', the database says 'Report to Orgnil'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "832",
+   "title 'Brennende Schatten', the database says 'Burning Shadows'"
   ],
   [
    "held",
@@ -30968,7 +31584,7 @@
  "stats": {
   "relay-7diiwlb7g17l": {
    "held": 3,
-   "ok": 156,
+   "ok": 162,
    "removed": 0
   },
   "relay-e99rmfaltjmr": {
@@ -31022,13 +31638,13 @@
    "removed": 1
   },
   "u4f815cc1a4b6": {
-   "held": 51,
-   "ok": 1443,
+   "held": 54,
+   "ok": 1519,
    "removed": 1
   },
   "u526e7d695fad": {
    "held": 47,
-   "ok": 2056,
+   "ok": 2168,
    "removed": 23
   },
   "u61d6b1f8015a": {
@@ -31037,9 +31653,9 @@
    "removed": 0
   },
   "u673856c8f840": {
-   "held": 42,
-   "ok": 1663,
-   "removed": 53
+   "held": 48,
+   "ok": 1785,
+   "removed": 55
   },
   "u6dc422ef42ba": {
    "held": 10,
@@ -31052,14 +31668,14 @@
    "removed": 1
   },
   "u8c967cb1ffe0": {
-   "held": 709,
-   "ok": 307,
+   "held": 738,
+   "ok": 329,
    "removed": 0
   },
   "u93a104862cce": {
    "held": 0,
-   "ok": 1052,
-   "removed": 66
+   "ok": 1177,
+   "removed": 71
   },
   "u9d49447a6009": {
    "held": 1255,
@@ -31077,13 +31693,13 @@
    "removed": 0
   },
   "ucf7276ec3c14": {
-   "held": 121,
-   "ok": 4570,
-   "removed": 0
+   "held": 128,
+   "ok": 5148,
+   "removed": 1
   },
   "ud6ffba990f0b": {
-   "held": 489,
-   "ok": 599,
+   "held": 524,
+   "ok": 658,
    "removed": 0
   },
   "udee98454002d": {
