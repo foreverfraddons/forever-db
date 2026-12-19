@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 67,
- "combed": 58,
+ "checked": 68,
+ "combed": 59,
  "log": [
   [
    "held",
@@ -2065,8 +2065,71 @@
    "held",
    "u526e7d695fad",
    "item",
+   "14221",
+   "name \"Geomancer's Bracers of the Hierophant\", the database says \"Geomancer's Bracers\""
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "15130",
+   "name \"Cutthroat's Vest of the Whale\", the database says \"Cutthroat's Vest\""
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
    "15211",
    "name 'Militant Shortsword of the Gorilla', the database says 'Militant Shortsword'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "15243",
+   "name 'Deadly Kris of the Eagle', the database says 'Deadly Kris'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "15372",
+   "name \"Wolf Rider's Gloves of the Gorilla\", the database says \"Wolf Rider's Gloves\""
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "15558",
+   "name \"Pillager's Crown of the Eagle\", the database says \"Pillager's Crown\""
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "15561",
+   "name \"Pillager's Leggings of the Whale\", the database says \"Pillager's Leggings\""
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "15594",
+   "name 'Steadfast Cloak of the Whale', the database says 'Steadfast Cloak'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "15977",
+   "name 'Vital Orb of the Falcon', the database says 'Vital Orb'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "1990",
+   "name 'Ballast Maul of Defense', the database says 'Ballast Maul'"
   ],
   [
    "held",
@@ -2503,6 +2566,27 @@
    "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
   ],
   [
+   "held",
+   "u526e7d695fad",
+   "resp",
+   "c7872",
+   "26 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "removed",
+   "u526e7d695fad",
+   "resp",
+   "c7873",
+   "impossible respawn {'lo': 29, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u526e7d695fad",
+   "resp",
+   "c7874",
+   "impossible respawn {'lo': 10, 'n': 0, 's': 0}"
+  ],
+  [
    "removed",
    "u526e7d695fad",
    "resp",
@@ -2536,6 +2620,13 @@
    "npc",
    "1863",
    "name 'Hestai', the database says 'Bronriel'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "1624",
+   "name 'Notlegolas Notlegolas', the database says 'Kingsblood'"
   ],
   [
    "held",
@@ -2632,6 +2723,27 @@
    "held",
    "u673856c8f840",
    "item",
+   "1207",
+   "name 'Murphstar of the Falcon', the database says 'Murphstar'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "14221",
+   "name \"Geomancer's Bracers of the Hierophant\", the database says \"Geomancer's Bracers\""
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "15130",
+   "name \"Cutthroat's Vest of the Whale\", the database says \"Cutthroat's Vest\""
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
    "15243",
    "name 'Deadly Kris of the Eagle', the database says 'Deadly Kris'"
   ],
@@ -2648,6 +2760,27 @@
    "item",
    "15548",
    "name 'Thick Scale Gauntlets of Intellect', the database says 'Thick Scale Gauntlets'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "15558",
+   "name \"Pillager's Crown of the Eagle\", the database says \"Pillager's Crown\""
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "15594",
+   "name 'Steadfast Cloak of the Whale', the database says 'Steadfast Cloak'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "15977",
+   "name 'Vital Orb of the Falcon', the database says 'Vital Orb'"
   ],
   [
    "held",
@@ -2730,6 +2863,13 @@
    "held",
    "u673856c8f840",
    "item",
+   "9849",
+   "name \"Conjurer's Hood of Stamina\", the database says \"Conjurer's Hood\""
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
    "9867",
    "name 'Renegade Cloak of the Gorilla', the database says 'Renegade Cloak'"
   ],
@@ -2767,6 +2907,13 @@
    "obj",
    "75299",
    "name 'Renegade Cloak of the Gorilla', the database says 'Large Solid Chest'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "obj",
+   "75300",
+   "name \"Conjurer's Hood of Stamina\", the database says 'Large Solid Chest'"
   ],
   [
    "removed",
@@ -3166,6 +3313,20 @@
    "resp",
    "c7458",
    "impossible respawn {'lo': 53, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c7872",
+   "impossible respawn {'lo': 65, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "resp",
+   "c7874",
+   "22 s from 1 timing(s) (needs 3, or 2 players)"
   ],
   [
    "held",
@@ -21672,6 +21833,13 @@
    "held",
    "ucf7276ec3c14",
    "item",
+   "10206",
+   "name \"Overlord's Girdle of Spirit\", the database says \"Overlord's Girdle\""
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
    "11118",
    "name 'Archaedic Stone of the Whale', the database says 'Archaedic Stone of Concentration'"
   ],
@@ -21847,8 +22015,15 @@
    "held",
    "ucf7276ec3c14",
    "item",
+   "15279",
+   "name 'Ivory Wand of the Sorcerer', the database says 'Ivory Wand'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
    "15287",
-   "name 'Crusader Bow of Defense', the database says 'Crusader Bow'"
+   "name 'Crusader Bow of the Gorilla', the database says 'Crusader Bow'"
   ],
   [
    "held",
@@ -22359,7 +22534,7 @@
    "ucf7276ec3c14",
    "npc",
    "1860",
-   "name \"Zag'gron\", the database says 'Bizjub'"
+   "name 'Thogkrit', the database says 'Bizjub'"
   ],
   [
    "held",
@@ -22409,6 +22584,27 @@
    "obj",
    "153451",
    "name 'Solid Chest', the database says 'Kongron Scrollchewer'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "obj",
+   "164659",
+   "name 'Research Equipment', the database says 'Green Power Crystal'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "obj",
+   "164779",
+   "name 'Bloodpetal Sprout', the database says 'Green Power Crystal'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "obj",
+   "164781",
+   "name 'Green Power Crystal', the database says 'Yellow Power Crystal'"
   ],
   [
    "removed",
@@ -22610,8 +22806,22 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "10939",
+   "name 'Gro\u00dfe Magieessenz', the database says 'Greater Magic Essence'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "10940",
    "name 'Seltsamer Staub', the database says 'Strange Dust'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "11082",
+   "name 'Gro\u00dfe Astralessenz', the database says 'Greater Astral Essence'"
   ],
   [
    "held",
@@ -22743,6 +22953,20 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "1274",
+   "name 'Hopfen', the database says 'Hops'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "12958",
+   "name 'Rezept: Arkanit transmutieren', the database says 'Recipe: Transmute Arcanite'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "1366",
    "name 'Struppige Lederhose', the database says 'Ragged Leather Pants'"
   ],
@@ -22780,6 +23004,13 @@
    "item",
    "1380",
    "name 'Ausgefranste Robe', the database says 'Frayed Robe'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "14048",
+   "name 'Runenstoffballen', the database says 'Bolt of Runecloth'"
   ],
   [
    "held",
@@ -23338,6 +23569,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "16583",
+   "name 'D\u00e4monenstatuette', the database says 'Demonic Figurine'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "16602",
    "name 'Troll-Gl\u00fccksbringer', the database says 'Troll Charm'"
   ],
@@ -23410,6 +23648,97 @@
    "item",
    "17006",
    "name 'Kobaltblaue Beinsch\u00fctzer', the database says 'Cobalt Legguards'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17020",
+   "name 'Arkanes Pulver', the database says 'Arcane Powder'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17021",
+   "name 'Wilde Beeren', the database says 'Wild Berries'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17026",
+   "name 'Wilder Dornwurz', the database says 'Wild Thornroot'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17028",
+   "name 'Heilige Kerze', the database says 'Holy Candle'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17029",
+   "name 'Hochheilige Kerze', the database says 'Sacred Candle'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17031",
+   "name 'Rune der Teleportation', the database says 'Rune of Teleportation'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17032",
+   "name 'Rune der Portale', the database says 'Rune of Portals'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17033",
+   "name 'Symbol der Offenbarung', the database says 'Symbol of Divinity'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17034",
+   "name 'Ahornsamenkorn', the database says 'Maple Seed'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17035",
+   "name 'Schlingendornsamenkorn', the database says 'Stranglethorn Seed'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17036",
+   "name 'Eschenholzsamenkorn', the database says 'Ashwood Seed'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17037",
+   "name 'Hainbuchensamenkorn', the database says 'Hornbeam Seed'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "17038",
+   "name 'Eisenholzsamenkorn', the database says 'Ironwood Seed'"
   ],
   [
    "held",
@@ -23618,6 +23947,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "18046",
+   "name 'Rezept: Zartes Wolfsteak', the database says 'Recipe: Tender Wolf Steak'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "1812",
    "name 'Kurzstielige Streitaxt', the database says 'Short-handled Battle Axe'"
   ],
@@ -23627,6 +23963,13 @@
    "item",
    "1821",
    "name 'Verformte Klinge', the database says 'Warped Blade'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "18256",
+   "name 'Magieerf\u00fcllte Phiole', the database says 'Imbued Vial'"
   ],
   [
    "held",
@@ -23793,6 +24136,20 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "21177",
+   "name 'Symbol der K\u00f6nige', the database says 'Symbol of Kings'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "211786",
+   "name 'Schriftrolle: CHAP BALK WELLES', the database says 'Scroll: CHAP BALK WELLES'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "211853",
    "name 'Schriftrolle: VOCE WELL', the database says 'Scroll: VOCE WELL'"
   ],
@@ -23809,6 +24166,13 @@
    "item",
    "21219",
    "name 'Rezept: Weisenfisch Supreme', the database says 'Recipe: Sagefish Delight'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "21228",
+   "name 'Mithrilbeschlagener Koffer', the database says 'Mithril Bound Trunk'"
   ],
   [
    "held",
@@ -24108,6 +24472,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "2459",
+   "name 'Hurtigkeitstrank', the database says 'Swiftness Potion'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "247786",
    "name 'Magiepartikel', the database says 'Mote of Magic'"
   ],
@@ -24159,6 +24530,13 @@
    "item",
    "248683",
    "name 'Abgefangene Kiste: Erz des Lehrlings', the database says 'Waylaid Crate: Apprentice Ore'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "248684",
+   "name 'Abgefangene Kiste: Textilien des Lehrlings', the database says 'Waylaid Crate: Apprentice Textiles'"
   ],
   [
    "held",
@@ -24556,6 +24934,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "255007",
+   "name 'Golemisofeder', the database says 'Golem Isospring'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "2589",
    "name 'Leinenstoff', the database says 'Linen Cloth'"
   ],
@@ -24766,6 +25151,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "2778",
+   "name 'Billige Donnerb\u00fcchse', the database says 'Cheap Blunderbuss'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "277952",
    "name 'Glatter Felsen', the database says 'Smooth Boulder'"
   ],
@@ -24775,6 +25167,13 @@
    "item",
    "2780",
    "name 'Leichter Jagdbogen', the database says 'Light Hunting Bow'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "279186",
+   "name 'Das noch schlagende Herz von Sturmherz', the database says \"Stormheart's Still-beating Heart\""
   ],
   [
    "held",
@@ -25011,6 +25410,20 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "3357",
+   "name 'Lebenswurz', the database says 'Liferoot'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "3358",
+   "name 'Khadgars Schnurrbart', the database says \"Khadgar's Whisker\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "3365",
    "name 'Ausgefranste Armschienen', the database says 'Frayed Bracers'"
   ],
@@ -25048,6 +25461,13 @@
    "item",
    "3385",
    "name 'Geringer Manatrank', the database says 'Lesser Mana Potion'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "3388",
+   "name 'Geringes Trollblutelixier', the database says \"Lesser Troll's Blood Elixir\""
   ],
   [
    "held",
@@ -25123,6 +25543,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "3818",
+   "name 'Blassblatt', the database says 'Fadeleaf'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "3821",
    "name 'Golddorn', the database says 'Goldthorn'"
   ],
@@ -25146,6 +25573,13 @@
    "item",
    "4291",
    "name 'Seidenfaden', the database says 'Silken Thread'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "4304",
+   "name 'Dickes Leder', the database says 'Thick Leather'"
   ],
   [
    "held",
@@ -25564,6 +25998,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "5058",
+   "name 'Silithidenei', the database says 'Silithid Egg'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "5064",
    "name 'Kralle der Hexenschwingen', the database says 'Witchwing Talon'"
   ],
@@ -25615,6 +26056,27 @@
    "item",
    "5119",
    "name 'Feines loses Haar', the database says 'Fine Loose Hair'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "5133",
+   "name 'Undichter Muskelmagen', the database says 'Seeping Gizzard'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "5268",
+   "name 'Gesprungene Silithidenschale', the database says 'Cracked Silithid Shell'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "5269",
+   "name 'Silithidensekret', the database says 'Silithid Ichor'"
   ],
   [
    "held",
@@ -25697,6 +26159,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "5565",
+   "name 'H\u00f6llenstein', the database says 'Infernal Stone'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "5772",
    "name 'Muster: Rote Wolltasche', the database says 'Pattern: Red Woolen Bag'"
   ],
@@ -25718,8 +26187,22 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "6057",
+   "name 'Rezept: Naturschutztrank', the database says 'Recipe: Nature Protection Potion'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "6062",
    "name 'Schwere Kordel-Armschienen', the database says 'Heavy Cord Bracers'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "6068",
+   "name 'Rezept: Schatten\u00f6l', the database says 'Recipe: Shadow Oil'"
   ],
   [
    "held",
@@ -25844,6 +26327,20 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "6502",
+   "name 'Violette Schuppenr\u00fcstung', the database says 'Violet Scale Armor'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "6503",
+   "name 'Harlekin-Roben', the database says 'Harlequin Robes'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "6529",
    "name 'Gl\u00e4nzendes Schmuckst\u00fcck', the database says 'Shiny Bauble'"
   ],
@@ -25944,6 +26441,13 @@
    "item",
    "718",
    "name 'Schuppenpanzerhandschuhe', the database says 'Scalemail Gloves'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "732",
+   "name 'Okraschote', the database says 'Okra'"
   ],
   [
    "held",
@@ -26082,6 +26586,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "8925",
+   "name 'Kristallphiole', the database says 'Crystal Vial'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "8950",
    "name 'Hausgemachter Kirschkuchen', the database says 'Homemade Cherry Pie'"
   ],
@@ -26109,9 +26620,51 @@
   [
    "held",
    "ud6ffba990f0b",
+   "item",
+   "9303",
+   "name 'Rezept: Stein der Weisen', the database says \"Recipe: Philosopher's Stone\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "9304",
+   "name 'Rezept: Eisen in Gold transmutieren', the database says 'Recipe: Transmute Iron to Gold'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "9305",
+   "name 'Rezept: Mithril in Echtsilber transmutieren', the database says 'Recipe: Transmute Mithril to Truesilver'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "10079",
+   "name 'Kriegerheld Moonhorn', the database says 'Brave Moonhorn'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "10537",
+   "name 'Klippenbeh\u00fcter Longhorn', the database says 'Cliffwatcher Longhorn'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
    "npc",
    "10556",
    "name 'Fauler Peon', the database says 'Lazy Peon'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "10668",
+   "name 'Geschlagener Kadaver', the database says 'Beaten Corpse'"
   ],
   [
    "held",
@@ -26131,6 +26684,20 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "10719",
+   "name 'Herold von Thrall', the database says 'Herald of Thrall'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "10757",
+   "name 'Siedender Elementar', the database says 'Boiling Elemental'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "10880",
    "name 'Kriegsrufer Gorlach', the database says 'Warcaller Gorlach'"
   ],
@@ -26145,6 +26712,20 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "1109",
+   "name 'Fleischrei\u00dfer', the database says 'Fleshripper'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "11116",
+   "name 'Gastwirt Abeqwa', the database says 'Innkeeper Abeqwa'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "11378",
    "name \"Gro\u00dfknecht Thazz'ril\", the database says \"Foreman Thazz'ril\""
   ],
@@ -26152,8 +26733,22 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "114",
+   "name 'Erntebeh\u00fcter', the database says 'Harvest Watcher'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "11871",
    "name 'Grinsender Hund', the database says 'Grinning Dog'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "121",
+   "name 'Pfadpirscherin der Defias', the database says 'Defias Pathstalker'"
   ],
   [
    "held",
@@ -26236,6 +26831,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "14123",
+   "name 'Stahlkieferschnapper', the database says 'Steeljaw Snapper'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "14304",
    "name \"Elitesoldatin der Kor'kron\", the database says \"Kor'kron Elite\""
   ],
@@ -26299,6 +26901,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "15732",
+   "name 'Bediener des Wunderformers', the database says 'Wonderform Operator'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "15760",
    "name 'Winterfeiernder', the database says 'Winter Reveler'"
   ],
@@ -26341,8 +26950,22 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "2242",
+   "name 'Spion des Syndikats', the database says 'Syndicate Spy'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "2250",
    "name 'Bergyeti', the database says 'Mountain Yeti'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "2251",
+   "name 'Riesenyeti', the database says 'Giant Yeti'"
   ],
   [
    "held",
@@ -26362,6 +26985,34 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "2254",
+   "name 'Crushridge-Raufer', the database says 'Crushridge Mauler'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "2256",
+   "name 'Crushridge-Vollstrecker', the database says 'Crushridge Enforcer'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "2271",
+   "name 'Schildwache von Dalaran', the database says 'Dalaran Shield Guard'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "2287",
+   "name 'Crushridge-Kriegstreiber', the database says 'Crushridge Warmonger'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "2350",
    "name 'Waldmooskrabbler', the database says 'Forest Moss Creeper'"
   ],
@@ -26376,6 +27027,34 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "2354",
+   "name 'Heimt\u00fcckischer Graub\u00e4r', the database says 'Vicious Gray Bear'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "2356",
+   "name 'Alter Graub\u00e4r', the database says 'Elder Gray Bear'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "2358",
+   "name 'Beschw\u00f6rer von Dalaran', the database says 'Dalaran Summoner'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "2384",
+   "name 'Verhungernder Bergl\u00f6we', the database says 'Starving Mountain Lion'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "2405",
    "name 'Todeswache von Tarrens M\u00fchle', the database says 'Tarren Mill Deathguard'"
   ],
@@ -26383,8 +27062,22 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "2408",
+   "name 'Schnappkiefer', the database says 'Snapjaw'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "2419",
    "name 'Todeswache Humbert', the database says 'Deathguard Humbert'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "246848",
+   "name 'Wache der Kirin Tor', the database says 'Kirin Tor Guard'"
   ],
   [
    "held",
@@ -26481,6 +27174,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "270094",
+   "name 'Sturmherz', the database says 'Stormheart'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "271929",
    "name \"Windbrunnen der Shen'dorei\", the database says \"Shen'dorei Windwell\""
   ],
@@ -26525,6 +27225,13 @@
    "npc",
    "2959",
    "name 'Pr\u00e4riepirscher', the database says 'Prairie Stalker'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "2960",
+   "name 'Pr\u00e4riewolfalpha', the database says 'Prairie Wolf Alpha'"
   ],
   [
    "held",
@@ -26782,6 +27489,20 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "3238",
+   "name 'Sturmechse', the database says 'Stormhide'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "3239",
+   "name 'Donnerkopf', the database says 'Thunderhead'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "3240",
    "name 'Sturmschnauze', the database says 'Stormsnout'"
   ],
@@ -26817,8 +27538,43 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "32454",
+   "name 'Einwohner von Dalaran', the database says 'Dalaran Citizen'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "3246",
    "name 'Fl\u00fcchtiger Ebenenschreiter', the database says 'Fleeting Plainstrider'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "3248",
+   "name 'Brachlandgiraffe', the database says 'Barrens Giraffe'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "3250",
+   "name 'Silithidkrabbler', the database says 'Silithid Creeper'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "3251",
+   "name 'Silithidlarve', the database says 'Silithid Grub'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "3252",
+   "name 'Silithidschw\u00e4rmer', the database says 'Silithid Swarmer'"
   ],
   [
    "held",
@@ -27027,6 +27783,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "3503",
+   "name 'Silithidbesch\u00fctzer', the database says 'Silithid Protector'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "3566",
    "name 'Flachlandstreuner', the database says 'Flatland Prowler'"
   ],
@@ -27181,8 +27944,29 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "4120",
+   "name 'Donnernder Felsklopper', the database says 'Thundering Boulderkin'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "4124",
+   "name 'Nadelpuma', the database says 'Needles Cougar'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "4127",
    "name 'Fleischrei\u00dferhy\u00e4ne', the database says 'Hecklefang Hyena'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "4129",
+   "name 'Fleischrei\u00dferkl\u00e4ffer', the database says 'Hecklefang Snarler'"
   ],
   [
    "held",
@@ -27195,8 +27979,43 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "4196",
+   "name 'Silithidschwarm', the database says 'Silithid Swarm'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "4316",
    "name 'Rudelhund der Kolkar', the database says 'Kolkar Packhound'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "5422",
+   "name 'Skorpidj\u00e4ger', the database says 'Scorpid Hunter'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "5425",
+   "name 'Verhungernde Eiterpfote', the database says 'Starving Blisterpaw'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "5523",
+   "name 'Kriegsgruppenkodo', the database says 'War Party Kodo'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "5594",
+   "name 'Alchimist Pestlezugg', the database says 'Alchemist Pestlezugg'"
   ],
   [
    "held",
@@ -27225,6 +28044,13 @@
    "npc",
    "5774",
    "name 'Reitwolf', the database says 'Riding Wolf'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "5781",
+   "name 'Silithidkrabblerei', the database says 'Silithid Creeper Egg'"
   ],
   [
    "held",
@@ -27272,6 +28098,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "6176",
+   "name \"Bath'rah der Windbeh\u00fcter\", the database says \"Bath'rah the Windwatcher\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "6491",
    "name 'Geistheilerin', the database says 'Spirit Healer'"
   ],
@@ -27314,8 +28147,22 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "7380",
+   "name 'Siamkatze', the database says 'Siamese'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "7543",
    "name 'Dunkelwelpling', the database says 'Dark Whelpling'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "7547",
+   "name 'Azurblauer Welpling', the database says 'Azure Whelpling'"
   ],
   [
    "held",
@@ -27342,6 +28189,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "7733",
+   "name 'Gastwirt Fizzgrimble', the database says 'Innkeeper Fizzgrimble'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "7792",
    "name 'Aturk der Amboss', the database says 'Aturk the Anvil'"
   ],
@@ -27351,6 +28205,13 @@
    "npc",
    "7793",
    "name 'Ochse', the database says 'Ox'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "8661",
+   "name 'Auktionator Beardo', the database says 'Auctioneer Beardo'"
   ],
   [
    "held",
@@ -27377,8 +28238,29 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "883",
+   "name 'Reh', the database says 'Deer'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "8996",
    "name 'Leerwandlerdiener', the database says 'Voidwalker Minion'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "9460",
+   "name 'Haudrauf von Gadgetzan', the database says 'Gadgetzan Bruiser'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "9525",
+   "name 'Kriegerheld des Freiwindpostens', the database says 'Freewind Brave'"
   ],
   [
    "held",
@@ -27482,6 +28364,27 @@
    "held",
    "ud6ffba990f0b",
    "obj",
+   "2041",
+   "name 'Lebenswurz', the database says 'Liferoot'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "obj",
+   "2042",
+   "name 'Blassblatt', the database says 'Fadeleaf'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "obj",
+   "2043",
+   "name 'Khadgars Schnurrbart', the database says \"Khadgar's Whisker\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "obj",
    "2046",
    "name 'Golddorn', the database says 'Goldthorn'"
   ],
@@ -27505,6 +28408,13 @@
    "obj",
    "35591",
    "name 'Schwimmer', the database says 'Fishing Bobber'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "obj",
+   "3685",
+   "name 'Silithid-Buckel', the database says 'Silithid Mound'"
   ],
   [
    "held",
@@ -27699,6 +28609,34 @@
    "held",
    "ud6ffba990f0b",
    "qst",
+   "1147",
+   "title 'Der Schwarm w\u00e4chst', the database says 'The Swarm Grows'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "1164",
+   "title 'Von Dieben stehlen', the database says 'To Steal From Thieves'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "1196",
+   "title 'Die heilige Flamme', the database says 'The Sacred Flame'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "1197",
+   "title 'Die heilige Flamme', the database says 'The Sacred Flame'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
    "1362",
    "title 'Die Kolkar von Desolace', the database says 'The Kolkar of Desolace'"
   ],
@@ -27797,6 +28735,69 @@
    "held",
    "ud6ffba990f0b",
    "qst",
+   "4542",
+   "title 'Nachricht zum Freiwindposten', the database says 'Message to Freewind Post'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "4767",
+   "title 'Windreiter', the database says 'Wind Rider'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "4821",
+   "title 'Fremdartiges Ei', the database says 'Alien Egg'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "4841",
+   "title 'Befriedung der Zentauren', the database says 'Pacify the Centaur'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "4921",
+   "title 'In der Schlacht vermisst', the database says 'Lost in Battle'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "493",
+   "title 'Reise in das Vorgebirge von Hillsbrad', the database says 'Journey to Hillsbrad Foothills'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "496",
+   "title 'Elixier des Leidens', the database says 'Elixir of Suffering'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "501",
+   "title 'Elixier der Schmerzen', the database says 'Elixir of Pain'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "509",
+   "title 'Elixier der Pein', the database says 'Elixir of Agony'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
    "5441",
    "title 'Faule Peons', the database says 'Lazy Peons'"
   ],
@@ -27827,6 +28828,13 @@
    "qst",
    "5761",
    "title 'Vernichtung der Bestie', the database says 'Slaying the Beast'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "5881",
+   "title 'Hinzurufen der Reserve', the database says 'Calling in the Reserves'"
   ],
   [
    "held",
@@ -27930,6 +28938,13 @@
    "held",
    "ud6ffba990f0b",
    "qst",
+   "78145",
+   "title 'Handbuch arkanischer Systeme', the database says 'Arcanic Systems Manual'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
    "786",
    "title 'Vereitelung der Kolkaraggression', the database says 'Thwarting Kolkar Aggression'"
   ],
@@ -27944,6 +28959,20 @@
    "held",
    "ud6ffba990f0b",
    "qst",
+   "79007",
+   "title '...\\xa0und diese Notiz, die Ihr gefunden habt.', the database says '... and that note you found'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "79094",
+   "title \"Die Lehren von Ta'zo\", the database says \"The Lessons of Ta'zo\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
    "79096",
    "title 'Ataeric: Arkane Merkw\u00fcrdigkeiten', the database says 'Ataeric: On Arcane Curiosities'"
   ],
@@ -27953,6 +28982,13 @@
    "qst",
    "79097",
    "title 'Baxtan: \u00dcber zerst\u00f6rerische Magie', the database says 'Baxtan: On Destructive Magics'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "79192",
+   "title 'Trittsteine', the database says 'Stepping Stones'"
   ],
   [
    "held",
@@ -28035,6 +29071,13 @@
    "held",
    "ud6ffba990f0b",
    "qst",
+   "843",
+   "title 'Ganns Rekultivierung', the database says \"Gann's Reclamation\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
    "858",
    "title 'Z\u00fcndung', the database says 'Ignition'"
   ],
@@ -28051,6 +29094,13 @@
    "qst",
    "867",
    "title 'R\u00e4uberische Harpyien', the database says 'Harpy Raiders'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "868",
+   "title 'Eierjagd', the database says 'Egg Hunt'"
   ],
   [
    "held",
@@ -28091,6 +29141,13 @@
    "held",
    "ud6ffba990f0b",
    "qst",
+   "91904",
+   "title 'Eine ganz gro\u00dfe Kiste', the database says 'A Sealed Crate'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
    "94213",
    "title 'Handwerksverf\u00fcgung: Geringer Manatrank', the database says \"Craftsman's Writ: Lesser Mana Potion\""
   ],
@@ -28107,6 +29164,13 @@
    "qst",
    "94251",
    "title 'Handwerksverf\u00fcgung: Ph\u00f6nixhose', the database says \"Craftsman's Writ: Phoenix Pants\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "95774",
+   "title 'Ihr Name ist Olgra', the database says 'Her Name Is Olgra'"
   ],
   [
    "held",
@@ -28219,6 +29283,27 @@
    "qst",
    "97907",
    "title 'Grundlagen des Zeltens: Bergbau', the database says 'Camping 101: Mining'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "97985",
+   "title 'Donnernde Herzen', the database says 'Thundering Hearts'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "98070",
+   "title 'Ausgekreischt', the database says 'Stop the Screeching'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "98887",
+   "title 'Konflikt auf den Darkspear-Inseln', the database says 'Conflict at Darkspear Islands'"
   ],
   [
    "held",
@@ -38693,27 +39778,27 @@
   },
   "u4f815cc1a4b6": {
    "held": 56,
-   "ok": 1615,
+   "ok": 1681,
    "removed": 1
   },
   "u526e7d695fad": {
-   "held": 49,
-   "ok": 2411,
-   "removed": 23
+   "held": 59,
+   "ok": 2506,
+   "removed": 25
   },
   "u61d6b1f8015a": {
-   "held": 2,
-   "ok": 684,
+   "held": 3,
+   "ok": 841,
    "removed": 0
   },
   "u673856c8f840": {
-   "held": 52,
-   "ok": 1887,
-   "removed": 58
+   "held": 61,
+   "ok": 1973,
+   "removed": 59
   },
   "u6dc422ef42ba": {
    "held": 11,
-   "ok": 629,
+   "ok": 641,
    "removed": 0
   },
   "u6f984c61879d": {
@@ -38723,7 +39808,7 @@
   },
   "u84d7aaace3be": {
    "held": 71,
-   "ok": 2501,
+   "ok": 2503,
    "removed": 29
   },
   "u8c967cb1ffe0": {
@@ -38733,7 +39818,7 @@
   },
   "u93a104862cce": {
    "held": 0,
-   "ok": 1360,
+   "ok": 1529,
    "removed": 73
   },
   "u9d49447a6009": {
@@ -38757,13 +39842,13 @@
    "removed": 0
   },
   "ucf7276ec3c14": {
-   "held": 132,
-   "ok": 5530,
+   "held": 137,
+   "ok": 5945,
    "removed": 1
   },
   "ud6ffba990f0b": {
-   "held": 807,
-   "ok": 1121,
+   "held": 934,
+   "ok": 1248,
    "removed": 0
   },
   "udee98454002d": {

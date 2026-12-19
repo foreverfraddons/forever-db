@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-19 02:41 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-19 08:39 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 34776 |
-| held (waiting for 2 players) | 5329 |
-| removed (junk / fake) | 189 |
-| recordings checked | 67 |
+| kept | 35905 |
+| held (waiting for 2 players) | 5481 |
+| removed (junk / fake) | 192 |
+| recordings checked | 68 |
 
 ## Senders
 
@@ -25,26 +25,26 @@ Checked 2026-12-19 02:41 UTC against the published database (data 3e2eec06ee214d
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u3f88c0b30b7f | 1 | 0 | 0 |  |
 | u4d75d9779c1b | 2682 | 65 | 1 |  |
-| u4f815cc1a4b6 | 1615 | 56 | 1 |  |
-| u526e7d695fad | 2411 | 49 | 23 |  |
-| u61d6b1f8015a | 684 | 2 | 0 |  |
-| u673856c8f840 | 1887 | 52 | 58 |  |
-| u6dc422ef42ba | 629 | 11 | 0 |  |
+| u4f815cc1a4b6 | 1681 | 56 | 1 |  |
+| u526e7d695fad | 2506 | 59 | 25 |  |
+| u61d6b1f8015a | 841 | 3 | 0 |  |
+| u673856c8f840 | 1973 | 61 | 59 |  |
+| u6dc422ef42ba | 641 | 11 | 0 |  |
 | u6f984c61879d | 1640 | 69 | 1 |  |
-| u84d7aaace3be | 2501 | 71 | 29 |  |
+| u84d7aaace3be | 2503 | 71 | 29 |  |
 | u8c967cb1ffe0 | 445 | 915 | 0 |  |
-| u93a104862cce | 1360 | 0 | 73 |  |
+| u93a104862cce | 1529 | 0 | 73 |  |
 | u9d49447a6009 | 1451 | 1255 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
 | uae51eaa1f37e | 99 | 138 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ucf7276ec3c14 | 5530 | 132 | 1 |  |
-| ud6ffba990f0b | 1121 | 807 | 0 |  |
+| ucf7276ec3c14 | 5945 | 137 | 1 |  |
+| ud6ffba990f0b | 1248 | 934 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
 | uf32e8563464f | 1552 | 1376 | 0 |  |
 
-## Removed (189)
+## Removed (192)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
@@ -70,6 +70,8 @@ Checked 2026-12-19 02:41 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` resp c590 - impossible respawn {'lo': 20, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c626 - impossible respawn {'lo': 17, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c712 - impossible respawn {'lo': 30, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c7873 - impossible respawn {'lo': 29, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c7874 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u526e7d695fad` resp o32 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
 - `u673856c8f840` resp c1057 - impossible respawn {'lo': 26, 'n': 0, 's': 0}
 - `u673856c8f840` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
@@ -116,6 +118,7 @@ Checked 2026-12-19 02:41 UTC against the published database (data 3e2eec06ee214d
 - `u673856c8f840` resp c7451 - impossible respawn {'lo': 195, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7455 - impossible respawn {'hi': 576, 'lo': 64, 'n': 0, 's': 0}
 - `u673856c8f840` resp c7458 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
+- `u673856c8f840` resp c7872 - impossible respawn {'lo': 65, 'n': 0, 's': 0}
 - `u673856c8f840` resp c8956 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
 - `u673856c8f840` resp c8959 - impossible respawn {'lo': 23, 'n': 0, 's': 0}
 - `u673856c8f840` resp c9164 - impossible respawn {'lo': 121, 'n': 0, 's': 0}
@@ -236,7 +239,7 @@ Checked 2026-12-19 02:41 UTC against the published database (data 3e2eec06ee214d
 - `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (5329)
+## Held (5481)
 
 - `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'
 - `relay-7diiwlb7g17l` item 4571 - name 'War Knife of Agility', the database says 'War Knife'
@@ -530,12 +533,12 @@ Checked 2026-12-19 02:41 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` ftime 6>5 - 309 s, the database says 201 s
 - `u526e7d695fad` item 10289 - name 'Durable Hat of the Eagle', the database says 'Durable Hat of Spirit'
 - `u526e7d695fad` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'
+- `u526e7d695fad` item 14221 - name "Geomancer's Bracers of the Hierophant", the database says "Geomancer's Bracers"
+- `u526e7d695fad` item 15130 - name "Cutthroat's Vest of the Whale", the database says "Cutthroat's Vest"
 - `u526e7d695fad` item 15211 - name 'Militant Shortsword of the Gorilla', the database says 'Militant Shortsword'
-- `u526e7d695fad` item 2078 - name 'Northern Shortsword of Holy Wrath', the database says 'Northern Shortsword'
-- `u526e7d695fad` item 3184 - name 'Hook Dagger of Magic', the database says 'Hook Dagger'
-- `u526e7d695fad` item 3185 - name 'Acrobatic Staff of Agility', the database says 'Acrobatic Staff'
-- `u526e7d695fad` item 4567 - name 'Merc Sword of Shadow Protection', the database says 'Merc Sword'
-- `u526e7d695fad` item 4570 - name 'Birchwood Maul of the Owl', the database says 'Birchwood Maul'
-- `u526e7d695fad` item 6537 - name 'Willow Boots of Intellect', the database says 'Willow Boots'
-- `u526e7d695fad` item 6539 - name 'Willow Belt of Spirit', the database says 'Willow Belt'
-- ... and 5029 more (comb.json has them all)
+- `u526e7d695fad` item 15243 - name 'Deadly Kris of the Eagle', the database says 'Deadly Kris'
+- `u526e7d695fad` item 15372 - name "Wolf Rider's Gloves of the Gorilla", the database says "Wolf Rider's Gloves"
+- `u526e7d695fad` item 15558 - name "Pillager's Crown of the Eagle", the database says "Pillager's Crown"
+- `u526e7d695fad` item 15561 - name "Pillager's Leggings of the Whale", the database says "Pillager's Leggings"
+- `u526e7d695fad` item 15594 - name 'Steadfast Cloak of the Whale', the database says 'Steadfast Cloak'
+- ... and 5181 more (comb.json has them all)
