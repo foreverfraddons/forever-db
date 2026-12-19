@@ -1,13 +1,13 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-19 08:39 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-19 14:39 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 35905 |
-| held (waiting for 2 players) | 5481 |
-| removed (junk / fake) | 192 |
-| recordings checked | 68 |
+| kept | 36638 |
+| held (waiting for 2 players) | 5715 |
+| removed (junk / fake) | 201 |
+| recordings checked | 69 |
 
 ## Senders
 
@@ -25,26 +25,26 @@ Checked 2026-12-19 08:39 UTC against the published database (data 3e2eec06ee214d
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u3f88c0b30b7f | 1 | 0 | 0 |  |
 | u4d75d9779c1b | 2682 | 65 | 1 |  |
-| u4f815cc1a4b6 | 1681 | 56 | 1 |  |
+| u4f815cc1a4b6 | 1683 | 57 | 1 |  |
 | u526e7d695fad | 2506 | 59 | 25 |  |
-| u61d6b1f8015a | 841 | 3 | 0 |  |
+| u61d6b1f8015a | 854 | 4 | 0 |  |
 | u673856c8f840 | 1973 | 61 | 59 |  |
-| u6dc422ef42ba | 641 | 11 | 0 |  |
+| u6dc422ef42ba | 669 | 11 | 0 |  |
 | u6f984c61879d | 1640 | 69 | 1 |  |
-| u84d7aaace3be | 2503 | 71 | 29 |  |
-| u8c967cb1ffe0 | 445 | 915 | 0 |  |
+| u84d7aaace3be | 2895 | 73 | 38 |  |
+| u8c967cb1ffe0 | 445 | 916 | 0 |  |
 | u93a104862cce | 1529 | 0 | 73 |  |
 | u9d49447a6009 | 1451 | 1255 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
 | uae51eaa1f37e | 99 | 138 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ucf7276ec3c14 | 5945 | 137 | 1 |  |
+| ucf7276ec3c14 | 5954 | 128 | 1 |  |
 | ud6ffba990f0b | 1248 | 934 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
-| uf32e8563464f | 1552 | 1376 | 0 |  |
+| uf32e8563464f | 1841 | 1614 | 0 |  |
 
-## Removed (192)
+## Removed (201)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
@@ -157,11 +157,20 @@ Checked 2026-12-19 08:39 UTC against the published database (data 3e2eec06ee214d
 - `u84d7aaace3be` resp c267006 - impossible respawn {'lo': 376, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c270573 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c275437 - impossible respawn {'lo': 426, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c3241 - impossible respawn {'lo': 54, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c3242 - impossible respawn {'lo': 14, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c3272 - impossible respawn {'hi': 154, 'lo': 49, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c3273 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c3278 - impossible respawn {'lo': 70, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c3385 - impossible respawn {'lo': 31, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c3393 - impossible respawn {'lo': 50, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c3394 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c4674 - impossible respawn {'lo': 90, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c4712 - impossible respawn {'lo': 96, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp o1759 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp o1769 - impossible respawn {'hi': 701, 'lo': 568, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp o22245 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp o3737 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862cce` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862cce` resp c11077 - impossible respawn {'lo': 24, 'n': 0, 's': 0}
@@ -239,7 +248,7 @@ Checked 2026-12-19 08:39 UTC against the published database (data 3e2eec06ee214d
 - `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (5481)
+## Held (5715)
 
 - `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'
 - `relay-7diiwlb7g17l` item 4571 - name 'War Knife of Agility', the database says 'War Knife'
@@ -528,6 +537,7 @@ Checked 2026-12-19 08:39 UTC against the published database (data 3e2eec06ee214d
 - `u4f815cc1a4b6` npc 1860 - name "Grak'kresh", the database says 'Bizjub'
 - `u4f815cc1a4b6` obj 153451 - name 'Solid Chest', the database says 'Kongron Scrollchewer'
 - `u4f815cc1a4b6` obj 1624 - name 'Prayer of Shadow Protection', the database says 'Kingsblood'
+- `u4f815cc1a4b6` obj 2041 - name 'Hearthstone', the database says 'Liferoot'
 - `u526e7d695fad` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
 - `u526e7d695fad` ftime 12>5 - 144 s, the database says 60 s
 - `u526e7d695fad` ftime 6>5 - 309 s, the database says 201 s
@@ -540,5 +550,4 @@ Checked 2026-12-19 08:39 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` item 15372 - name "Wolf Rider's Gloves of the Gorilla", the database says "Wolf Rider's Gloves"
 - `u526e7d695fad` item 15558 - name "Pillager's Crown of the Eagle", the database says "Pillager's Crown"
 - `u526e7d695fad` item 15561 - name "Pillager's Leggings of the Whale", the database says "Pillager's Leggings"
-- `u526e7d695fad` item 15594 - name 'Steadfast Cloak of the Whale', the database says 'Steadfast Cloak'
-- ... and 5181 more (comb.json has them all)
+- ... and 5415 more (comb.json has them all)
