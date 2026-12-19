@@ -1,20 +1,20 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-19 18:50 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-19 22:05 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 37058 |
-| held (waiting for 2 players) | 5747 |
-| removed (junk / fake) | 210 |
-| recordings checked | 69 |
+| kept | 37957 |
+| held (waiting for 2 players) | 5946 |
+| removed (junk / fake) | 216 |
+| recordings checked | 71 |
 
 ## Senders
 
 | sender | kept | held | removed | |
 |---|---|---|---|---|
-| relay-7diiwlb7g17l | 417 | 9 | 0 |  |
-| relay-e99rmfaltjmr | 655 | 34 | 0 |  |
+| relay-7diiwlb7g17l | 508 | 13 | 0 |  |
+| relay-e99rmfaltjmr | 751 | 40 | 0 |  |
 | relay-fmh2tcimhii3 | 27 | 50 | 0 |  |
 | relay-gy0hud | 23 | 0 | 1 |  |
 | relay-m8ua7qb3lt18 | 61 | 1 | 0 |  |
@@ -24,30 +24,31 @@ Checked 2026-12-19 18:50 UTC against the published database (data 3e2eec06ee214d
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u3f88c0b30b7f | 1 | 0 | 0 |  |
-| u4d75d9779c1b | 2682 | 65 | 1 |  |
-| u4f815cc1a4b6 | 1683 | 57 | 1 |  |
-| u526e7d695fad | 2641 | 61 | 28 |  |
+| u4d75d9779c1b | 2781 | 67 | 1 |  |
+| u4f815cc1a4b6 | 1686 | 57 | 1 |  |
+| u526e7d695fad | 2727 | 64 | 29 |  |
 | u61d6b1f8015a | 854 | 4 | 0 |  |
-| u673856c8f840 | 2024 | 68 | 59 |  |
-| u6dc422ef42ba | 669 | 11 | 0 |  |
+| u673856c8f840 | 2100 | 69 | 59 |  |
+| u6dc422ef42ba | 801 | 19 | 0 |  |
 | u6f984c61879d | 1640 | 69 | 1 |  |
-| u84d7aaace3be | 2984 | 79 | 44 |  |
+| u84d7aaace3be | 3130 | 84 | 49 |  |
 | u8c967cb1ffe0 | 445 | 916 | 0 |  |
-| u93a104862cce | 1539 | 0 | 73 |  |
+| u93a104862cce | 1598 | 0 | 73 |  |
 | u9d49447a6009 | 1451 | 1255 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
-| uae51eaa1f37e | 99 | 138 | 0 |  |
+| uae51eaa1f37e | 112 | 226 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ucf7276ec3c14 | 5954 | 128 | 1 |  |
 | ud6ffba990f0b | 1248 | 934 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
-| uf32e8563464f | 1870 | 1630 | 0 |  |
+| uf32e8563464f | 1968 | 1712 | 0 |  |
 
-## Removed (210)
+## Removed (216)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176224 - bad or test name '|cFF3fc7ebEirwen|r |cFF1e66d3[55]|r'
+- `u526e7d695fad` resp c1054 - impossible respawn {'hi': 36, 'lo': 265, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c121 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c122 - impossible respawn {'lo': 62, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c126 - impossible respawn {'lo': 60, 'n': 0, 's': 0}
@@ -155,6 +156,8 @@ Checked 2026-12-19 18:50 UTC against the published database (data 3e2eec06ee214d
 - `u84d7aaace3be` resp c2555 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c2559 - impossible respawn {'lo': 509, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c2587 - impossible respawn {'lo': 45, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c261367 - impossible respawn {'lo': 63, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c262119 - impossible respawn {'lo': 45, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c264079 - impossible respawn {'lo': 78, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c264096 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c267006 - impossible respawn {'lo': 376, 'n': 0, 's': 0}
@@ -168,11 +171,13 @@ Checked 2026-12-19 18:50 UTC against the published database (data 3e2eec06ee214d
 - `u84d7aaace3be` resp c3272 - impossible respawn {'hi': 154, 'lo': 49, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c3273 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c3278 - impossible respawn {'lo': 70, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c3381 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c3385 - impossible respawn {'lo': 31, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c3393 - impossible respawn {'lo': 50, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c3394 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c3415 - impossible respawn {'lo': 48, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c3461 - impossible respawn {'lo': 18, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp c3471 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c4674 - impossible respawn {'lo': 90, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp c4712 - impossible respawn {'lo': 96, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp o175708 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
@@ -180,6 +185,7 @@ Checked 2026-12-19 18:50 UTC against the published database (data 3e2eec06ee214d
 - `u84d7aaace3be` resp o1769 - impossible respawn {'hi': 701, 'lo': 568, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp o22245 - impossible respawn {'lo': 35, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp o3737 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
+- `u84d7aaace3be` resp o4072 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862cce` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862cce` resp c11077 - impossible respawn {'lo': 24, 'n': 0, 's': 0}
@@ -257,9 +263,11 @@ Checked 2026-12-19 18:50 UTC against the published database (data 3e2eec06ee214d
 - `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (5747)
+## Held (5946)
 
 - `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'
+- `relay-7diiwlb7g17l` item 15231 - name 'Splitting Hatchet of the Bandit', the database says 'Splitting Hatchet'
+- `relay-7diiwlb7g17l` item 15250 - name 'Glimmering Flamberge of Arcane Protection', the database says 'Glimmering Flamberge'
 - `relay-7diiwlb7g17l` item 4571 - name 'War Knife of Agility', the database says 'War Knife'
 - `relay-7diiwlb7g17l` item 6552 - name "Bard's Tunic of the Monkey", the database says "Bard's Tunic"
 - `relay-7diiwlb7g17l` item 6557 - name "Bard's Boots of Arcane Wrath", the database says "Bard's Boots"
@@ -267,12 +275,20 @@ Checked 2026-12-19 18:50 UTC against the published database (data 3e2eec06ee214d
 - `relay-7diiwlb7g17l` item 9782 - name 'Bandit Jerkin of Healing', the database says 'Bandit Jerkin'
 - `relay-7diiwlb7g17l` npc 1860 - name 'Mezzgorg', the database says 'Bizjub'
 - `relay-7diiwlb7g17l` npc 1863 - name 'Anrah', the database says 'Bronriel'
+- `relay-7diiwlb7g17l` npc 271481 - name 'Captive Fire Elemental', the database says 'Renegade Fire Elemental'
+- `relay-7diiwlb7g17l` npc 8856 - name "Tyrion's Spybot", the database says 'Priestess Tyriona'
 - `relay-7diiwlb7g17l` obj 2849 - name 'Redridge Mystic', the database says 'Battered Chest'
 - `relay-e99rmfaltjmr` item 10088 - name 'Gothic Plate Girdle of Spirit', the database says 'Gothic Plate Girdle'
 - `relay-e99rmfaltjmr` item 11118 - name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of Concentration'
+- `relay-e99rmfaltjmr` item 14258 - name 'Bloodwoven Cord of Stamina', the database says 'Bloodwoven Cord'
+- `relay-e99rmfaltjmr` item 14269 - name "Gaea's Slippers of Healing", the database says "Gaea's Slippers"
+- `relay-e99rmfaltjmr` item 15168 - name 'Imposing Pants of the Beast', the database says 'Imposing Pants'
 - `relay-e99rmfaltjmr` item 15226 - name 'Giant Club of Defense', the database says 'Giant Club'
 - `relay-e99rmfaltjmr` item 15234 - name 'Greater Scythe of the Physician', the database says 'Greater Scythe'
 - `relay-e99rmfaltjmr` item 15261 - name 'Sequoia Branch of Frost Protection', the database says 'Sequoia Branch'
+- `relay-e99rmfaltjmr` item 15262 - name 'Greater Maul of the Gorilla', the database says 'Greater Maul'
+- `relay-e99rmfaltjmr` item 15372 - name "Wolf Rider's Gloves of Intellect", the database says "Wolf Rider's Gloves"
+- `relay-e99rmfaltjmr` item 15610 - name 'Bonelink Bracers of the Physician', the database says 'Bonelink Bracers'
 - `relay-e99rmfaltjmr` item 1625 - name 'Exquisite Flamberge of the Bandit', the database says 'Exquisite Flamberge'
 - `relay-e99rmfaltjmr` item 7432 - name 'Twilight Cowl of the Whale', the database says 'Twilight Cowl'
 - `relay-e99rmfaltjmr` item 7434 - name 'Twilight Boots of the Channeler', the database says 'Twilight Boots'
@@ -435,6 +451,8 @@ Checked 2026-12-19 18:50 UTC against the published database (data 3e2eec06ee214d
 - `u4d75d9779c1b` item 12011 - name 'Forest Hoop of the Eagle', the database says 'Forest Hoop of the Tiger'
 - `u4d75d9779c1b` item 14125 - name 'Ritual Leggings of Fiery Wrath', the database says 'Ritual Leggings'
 - `u4d75d9779c1b` item 14174 - name "Buccaneer's Boots of Stamina", the database says "Buccaneer's Boots"
+- `u4d75d9779c1b` item 15162 - name 'Imposing Boots of the Champion', the database says 'Imposing Boots'
+- `u4d75d9779c1b` item 15168 - name 'Imposing Pants of the Beast', the database says 'Imposing Pants'
 - `u4d75d9779c1b` item 15213 - name 'Mercenary Blade of Fire Protection', the database says 'Mercenary Blade'
 - `u4d75d9779c1b` item 15226 - name 'Giant Club of Defense', the database says 'Giant Club'
 - `u4d75d9779c1b` item 15251 - name 'Headstriker Sword of the Beast', the database says 'Headstriker Sword'
@@ -544,19 +562,7 @@ Checked 2026-12-19 18:50 UTC against the published database (data 3e2eec06ee214d
 - `u4f815cc1a4b6` item 15439 - name 'Supreme Crown of the Bandit', the database says 'Supreme Crown'
 - `u4f815cc1a4b6` item 15693 - name 'Grand Shoulders of the Channeler', the database says 'Grand Shoulders'
 - `u4f815cc1a4b6` npc 1756 - name "Onyxia's Elite Guard", the database says 'Stormwind Royal Guard'
-- `u4f815cc1a4b6` npc 1860 - name "Grak'kresh", the database says 'Bizjub'
+- `u4f815cc1a4b6` npc 1860 - name 'Thankrast', the database says 'Bizjub'
 - `u4f815cc1a4b6` obj 153451 - name 'Solid Chest', the database says 'Kongron Scrollchewer'
 - `u4f815cc1a4b6` obj 1624 - name 'Prayer of Shadow Protection', the database says 'Kingsblood'
-- `u4f815cc1a4b6` obj 2041 - name 'Hearthstone', the database says 'Liferoot'
-- `u526e7d695fad` fpath * - 1 entries - fpath only from your own accounts (fixes.json combtrust)
-- `u526e7d695fad` ftime 12>5 - 144 s, the database says 60 s
-- `u526e7d695fad` ftime 6>5 - 309 s, the database says 201 s
-- `u526e7d695fad` item 10289 - name 'Durable Hat of the Eagle', the database says 'Durable Hat of Spirit'
-- `u526e7d695fad` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'
-- `u526e7d695fad` item 14221 - name "Geomancer's Bracers of the Hierophant", the database says "Geomancer's Bracers"
-- `u526e7d695fad` item 15130 - name "Cutthroat's Vest of the Whale", the database says "Cutthroat's Vest"
-- `u526e7d695fad` item 15211 - name 'Militant Shortsword of the Gorilla', the database says 'Militant Shortsword'
-- `u526e7d695fad` item 15223 - name 'Jagged Star of Healing', the database says 'Jagged Star'
-- `u526e7d695fad` item 15243 - name 'Deadly Kris of the Eagle', the database says 'Deadly Kris'
-- `u526e7d695fad` item 15372 - name "Wolf Rider's Gloves of the Gorilla", the database says "Wolf Rider's Gloves"
-- ... and 5447 more (comb.json has them all)
+- ... and 5646 more (comb.json has them all)
