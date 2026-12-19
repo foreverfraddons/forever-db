@@ -71,6 +71,18 @@ the navmesh for accuracy ... include any dungeons possible even."
 - Build: `MAPF=<wdt> OUT=~/work/nav/dg/m<id> python3 batch.py "$W" <id> 150`, then encode each and join them into
   one file with a single `ForeverDBNav = ForeverDBNav or {}` line at the top.
 
+## v4 (2026-12-19, EyeKneed chat) - walls flagged 0x40 (N-3: Thunder Bluff's tents)
+- WMO faces flagged 0x40 are the "wall surface" faces (TrinityCore's name); v1-v3 left every one out (taken for
+  walk-through), so tent / longhouse / inn walls with that flag were missing and routes went through them.
+- geom.py `WALL40=1` (default): a 0x40 render face is kept as a wall when it is steeper than 50 degrees, at least
+  2 yd tall (`WALL40_H`) and 1.5 yd wide horizontally (`WALL40_W`; thinner = pillar facets / rails, which cut
+  Ironforge's narrow stairs) - detail (0x04) or not. Flat 0x40 faces still left out.
+- reach: EK 86.1 -> 85.2 %, Kalimdor 81.9 -> 81.8 % (new islands: mostly objects, underwater / trigger spawns, NPCs
+  behind desks). EverArrow paths between 66 key NPCs of the 6 capitals + 6 towns: 231 / 252 on v3 and v4, none lost;
+  routes that went through inn / tent walls now go round to the door (Lakeshire, Crossroads, Razor Hill, Goldshire,
+  Thunder Bluff). Ironforge Golnir Bouldertoe (c4256): a longer way (x1.5 - 1.9) - check in game.
+- Reader: EverArrow r73 M.Candidates (a spot with a height doesn't snap to a roof far above it).
+
 ## Hand-made links (2026-12-12)
 
 `ForeverDB_Nav/ForeverDB_Nav_Links.lua`: 461 ways the geometry has but the map lost (tower / spiral stairs, bridge

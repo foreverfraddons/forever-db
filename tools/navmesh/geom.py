@@ -67,7 +67,10 @@ M2MIN = float(os.environ.get("M2MIN", "0"))
 DETAIL = os.environ.get("DETAIL") == "1"
 DOODADS = os.environ.get("DOODADS", "0") == "1"   # v3: WMOs' own doodads (bridges, stairs) - 0 = v2 behaviour
 NO40 = os.environ.get("NO40", "1") == "1"
-COL40 = os.environ.get("COL40", "0") == "1"         # v3: keep 0x40 faces that are also collision (0x08)  # faces flagged 0x40 are walk-through (checked: Orgrimmar 20 / 20 and Darnassus 17 / 20 vendor paths without them, 18 and 5 with)   # count "detail" render faces as solid too   # objects smaller than this across (yd) are left out; < 0 = no objects
+WALL40 = os.environ.get("WALL40", "1") == "1"
+WALL40_H = float(os.environ.get("WALL40_H", "2.0"))
+WALL40_W = float(os.environ.get("WALL40_W", "1.5"))      # v4 (2026-12-15, N-3): 0x40 is the "wall surface" flag - steep 0x40 render faces are walls (Thunder Bluff's tents and longhouses); flat ones stay left out
+COL40 = os.environ.get("COL40", "0") == "1"         # v3: keep 0x40 faces that are also collision (0x08)  # (v1-v3 took 0x40 for walk-through; v4: it is the wall-surface flag - flat 0x40 faces still left out, steep tall ones kept by WALL40)   # count "detail" render faces as solid too   # objects smaller than this across (yd) are left out; < 0 = no objects
 
 def chunks(d):
     return casc.chunks(d)
@@ -274,7 +277,25 @@ class World:
                     render = (f & 0x20) and (DETAIL or not (f & 0x04))
                     # 0x40 marks faces you can walk through - but only render faces; a 0x08 collision face is solid
                     # whatever else it has (v3: the Undercity's bridge decks are 0x48 collision-only faces)
-                    if NO40 and (f & 0x40) and not (COL40 and (f & 0x08)): continue
+                    if NO40 and (f & 0x40) and not (COL40 and (f & 0x08)):
+                        # (detail or not: Thunder Bluff's longhouse walls are 0x64 - render, detail, wall)
+                        if not (WALL40 and (f & 0x20)): continue
+                        # (a wall: steep in the model's own space - WMOs stand upright)
+                        pa = movt[movi[i*3]*3:movi[i*3]*3+3]; pb = movt[movi[i*3+1]*3:movi[i*3+1]*3+3]; pc = movt[movi[i*3+2]*3:movi[i*3+2]*3+3]
+                        ux, uy, uz = pb[0]-pa[0], pb[1]-pa[1], pb[2]-pa[2]; vx, vy, vz = pc[0]-pa[0], pc[1]-pa[1], pc[2]-pa[2]
+                        nx, ny, nz = uy*vz-uz*vy, uz*vx-ux*vz, ux*vy-uy*vx
+                        L = (nx*nx + ny*ny + nz*nz) ** 0.5
+                        if L <= 0 or abs(nz) / L > 0.64: continue      # (too steep to walk on: 50 degrees, the walking limit)
+                        # (and tall - a wall, not a banister / step / trim: Ironforge's narrow stairs lost their way with
+                        # every 0x40 rail in)
+                        if max(pa[2], pb[2], pc[2]) - min(pa[2], pb[2], pc[2]) < WALL40_H: continue
+                        # (and wide - a pillar's thin facets stay out: Ironforge's stairway pillar)
+                        hw = max(((pa[0]-pb[0])**2 + (pa[1]-pb[1])**2) ** 0.5, ((pb[0]-pc[0])**2 + (pb[1]-pc[1])**2) ** 0.5,
+                                 ((pa[0]-pc[0])**2 + (pa[1]-pc[1])**2) ** 0.5)
+                        if hw < WALL40_W: continue
+                        # (kept as a wall whatever "render" says - a detail wall (0x64) would fail the test below)
+                        T.append((base + movi[i * 3], base + movi[i * 3 + 1], base + movi[i * 3 + 2]))
+                        continue
                     if (f & 0x08) or render:
                         T.append((base + movi[i * 3], base + movi[i * 3 + 1], base + movi[i * 3 + 2]))
         self.wmo[(fid, dset)] = (V, T)
