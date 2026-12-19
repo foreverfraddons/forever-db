@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-18 23:40 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-19 02:41 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 34476 |
-| held (waiting for 2 players) | 5261 |
+| kept | 34776 |
+| held (waiting for 2 players) | 5329 |
 | removed (junk / fake) | 189 |
 | recordings checked | 67 |
 
@@ -25,24 +25,24 @@ Checked 2026-12-18 23:40 UTC against the published database (data 3e2eec06ee214d
 | u291dfdc68f12 | 997 | 35 | 0 |  |
 | u3f88c0b30b7f | 1 | 0 | 0 |  |
 | u4d75d9779c1b | 2682 | 65 | 1 |  |
-| u4f815cc1a4b6 | 1592 | 56 | 1 |  |
-| u526e7d695fad | 2316 | 48 | 23 |  |
-| u61d6b1f8015a | 658 | 2 | 0 |  |
+| u4f815cc1a4b6 | 1615 | 56 | 1 |  |
+| u526e7d695fad | 2411 | 49 | 23 |  |
+| u61d6b1f8015a | 684 | 2 | 0 |  |
 | u673856c8f840 | 1887 | 52 | 58 |  |
 | u6dc422ef42ba | 629 | 11 | 0 |  |
 | u6f984c61879d | 1640 | 69 | 1 |  |
-| u84d7aaace3be | 2385 | 69 | 29 |  |
+| u84d7aaace3be | 2501 | 71 | 29 |  |
 | u8c967cb1ffe0 | 445 | 915 | 0 |  |
 | u93a104862cce | 1360 | 0 | 73 |  |
 | u9d49447a6009 | 1451 | 1255 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
-| uae51eaa1f37e | 60 | 89 | 0 |  |
+| uae51eaa1f37e | 99 | 138 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ucf7276ec3c14 | 5530 | 132 | 1 |  |
 | ud6ffba990f0b | 1121 | 807 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
-| uf32e8563464f | 1551 | 1360 | 0 |  |
+| uf32e8563464f | 1552 | 1376 | 0 |  |
 
 ## Removed (189)
 
@@ -236,7 +236,7 @@ Checked 2026-12-18 23:40 UTC against the published database (data 3e2eec06ee214d
 - `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (5261)
+## Held (5329)
 
 - `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'
 - `relay-7diiwlb7g17l` item 4571 - name 'War Knife of Agility', the database says 'War Knife'
@@ -538,4 +538,4 @@ Checked 2026-12-18 23:40 UTC against the published database (data 3e2eec06ee214d
 - `u526e7d695fad` item 4570 - name 'Birchwood Maul of the Owl', the database says 'Birchwood Maul'
 - `u526e7d695fad` item 6537 - name 'Willow Boots of Intellect', the database says 'Willow Boots'
 - `u526e7d695fad` item 6539 - name 'Willow Belt of Spirit', the database says 'Willow Belt'
-- ... and 4961 more (comb.json has them all)
+- ... and 5029 more (comb.json has them all)
