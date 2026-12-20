@@ -1072,6 +1072,134 @@ def feature_checks(tmp, check):
     hz3 = (list(out3.values())[0] or {}).get("hz") or {}
     check("R-4: comb keeps a good spot (with its floor details), drops impossible ones and bad keys, holds a far one",
           list(hz3) == ["c6"] and hz3["c6"][0]["sub"] == "Goldshire" and hz3["c6"][0]["n"] == 2)
+    # R-7 dungeon rooms (nav.dg): checked by the comb, one sender's copies high-water, senders added, shipped at 2+ players / 3+
+    dgup = {"id": "bbbbbbbbbbbb", "nav": {"dg": {
+        "36": {"at": {"Mast Room": {"c657": 2, "n:Rhahk'Zor": 1, "n:Bob": 4, "o1": 0, "x9": 1, "q:Defias Pirate slain": 3},
+                      "bad|cHroom": {"c1": 1}, "": {"c1": 1}},
+               "go": {"Mast Room>Goblin Foundry": 2, "Mast Room": 1, "A>A": 1, "A>B>C": 1},
+               "door": {"Mast Room": 1, "Mast Room\n": 1}},
+        "0x": {"at": {}}, "-5": {}}}}
+    cmb4 = CB.Comb({}, {})
+    cmb4.files = []
+    out4, _, _ = cmb4.run([("dbc-u444444444444xdddddd-e1", "DBCollectorData", CB.lift_nav(json.loads(json.dumps(dgup))))])
+    dg4 = (list(out4.values())[0] or {}).get("dg") or {}
+    check("R-7: comb keeps real rooms / landmarks / joins, drops escapes, empty names, bad keys, zero counts and bad map ids",
+          list(dg4) == ["36"] and dg4["36"]["at"] == {"Mast Room": {"c657": 2, "n:Rhahk'Zor": 1, "n:Bob": 4, "q:Defias Pirate slain": 3}}
+          and dg4["36"]["go"] == {"Mast Room>Goblin Foundry": 2} and dg4["36"]["door"] == {"Mast Room": 1})
+    recs7 = [("combed/dbc-u555555555555xeeeeee-e1.DBCollectorData.json", "DBCollectorData",
+              {"dg": {"36": {"at": {"Mast Room": {"c657": 2, "n:Bob": 4, "n:Rhahk'Zor": 1}}, "go": {"A>B": 1}, "door": {"Mast Room": 1}}}}),
+             ("combed/dbc-u555555555555xffffff-e2.DBCollectorData.json", "DBCollectorData",
+              {"dg": {"36": {"at": {"Mast Room": {"c657": 3}}, "go": {"A>B": 2}}}}),
+             ("combed/dbc-u666666666666xgggggg-e1.DBCollectorData.json", "DBCollectorData",
+              {"dg": {"36": {"at": {"Mast Room": {"n:Rhahk'Zor": 1, "o5": 1}}, "go": {"A>B": 1}}}})]
+    agg7 = {}
+    B.merge_extra(recs7, agg7)
+    xdg = agg7["x"]["dg"]
+    check("R-7: one sender's copies are merged with the highest count, not added up",
+          xdg["36"]["at"]["Mast Room"]["c657"] == {"u555555555555": 3} and xdg["36"]["go"]["A>B"] == {"u555555555555": 2, "u666666666666": 1})
+    idg = F.dungeon_learn(xdg, {"Rhahk'Zor", "Mast Room"})
+    check("R-7: idg ships 3+ times or 2+ players; a name that isn't an NPC's needs 2 players; singles stay out",
+          idg == {"36": {"at": {"Mast Room": {"c657": 3, "n:Rhahk'Zor": 2}}, "go": {"A>B": 3}}})
+    one = {"36": {"at": {"Bobthemage was here": {"c657": {"u1": 5}, "q:Bobthemage": {"u1": 3}},
+                         "Mast Room": {"q:Defias Pirate slain": {"u1": 4}, "c1": {"u1": 3}}},
+                  "go": {"Mast Room>join discord.gg/x": {"u1": 5}, "Mast Room>Goblin Foundry": {"u1": 3}},
+                  "door": {"Bobthemage": {"u1": 3}, "Mast Room": {"u1": 3}}}}
+    idg1 = F.dungeon_learn(one, {"Mast Room", "Goblin Foundry"})
+    check("review: one player's texts (rooms, joins, objectives) ship only when they're names the game has",
+          idg1 == {"36": {"at": {"Mast Room": {"c1": 3}}, "go": {"Mast Room>Goblin Foundry": 3}, "door": {"Mast Room": 3}}})
+    two = {"36": {"at": {"Lost Room": {"q:Some objective": {"u1": 1, "u2": 1}}}, "go": {"Lost Room>Mast Room": {"u1": 1, "u2": 1}}}}
+    check("review: what 2 players sent ships whatever the text",
+          F.dungeon_learn(two, set()) == {"36": {"at": {"Lost Room": {"q:Some objective": 2}}, "go": {"Lost Room>Mast Room": 2}}})
+    kn = F.known_names({"npc": {1: ["Hogger"]}, "obj": {2: ["Mailbox"]}, "area": {3: ["The Deadmines", 0]},
+                        "loc": {"deDE": {"area": {"3": "Die Todesminen"}, "obj": {"2": "Briefkasten"}}}})
+    check("review: known names: NPCs, objects, areas in every locale", kn == {"Hogger", "Mailbox", "The Deadmines", "Die Todesminen", "Briefkasten"})
+    cmb5 = CB.Comb({}, {})
+    cmb5.files = []
+    bad5 = {"id": "cccccccccccc", "nav": {"dg": {"36": {"at": {"Mast Room": {"c657": float("inf"), "c1": float("nan"), "c2": 1}},
+                                                     "go": {"A>B": float("inf")}}}}}
+    try:
+        out5, _, _ = cmb5.run([("dbc-u777777777777xhhhhhh-e1", "DBCollectorData", CB.lift_nav(bad5))])
+        ok5 = (list(out5.values())[0] or {}).get("dg") == {"36": {"at": {"Mast Room": {"c2": 1}}}}
+    except Exception as e:
+        ok5 = "comb stopped: %r" % e
+    check("review: an infinite / NaN count is dropped, the checkup goes on", ok5 is True)
+    class Boom(CB.Comb):
+        def t_dg(self, tbl, s, st):
+            raise ValueError("boom")
+    cmb6 = Boom({}, {})
+    cmb6.files = []
+    try:
+        out6, _, _ = cmb6.run([("dbc-u888888888888xiiiiii-e1", "DBCollectorData",
+                                CB.lift_nav({"id": "dddddddddddd", "loot": {}, "nav": {"dg": {"36": {}}}}))])
+        ok6 = True
+    except Exception as e:
+        ok6 = "comb stopped: %r" % e
+    check("review: a table that can't be checked is left out without stopping the checkup", ok6 is True)
+    check("R-7: npc names come from every locale",
+          F.npc_names({"npc": {1: ["Hogger"]}, "loc": {"deDE": {"npc": {"2": "Behüter Blomberg"}}}}) == {"Hogger", "Behüter Blomberg"})
+    # build crash 2026-12-15..19: a recording's XP-per-level list starting at level 7 (holes = null) stopped every build
+    agg8 = {}
+    try:
+        B.merge_extra([("collected/qrec-16d32a1151c7.lua", "QuesticusCollect",
+                        {"qinfo": {"97957": {"xl": [None, None, 270, 220], "rw": [5, None, 6]}}})], agg8)
+        ok8 = agg8["x"]["qinfo"][97957]["xl"] == {3: 270, 4: 220} and agg8["x"]["qinfo"][97957]["rw"] == [5, 6]
+    except Exception as e:
+        ok8 = "merge_extra failed: %r" % e
+    check("build: XP-per-level lists with holes (null) don't stop the build; the holes are skipped", ok8 is True)
+    # R-6 spawn points: hand drops (sourced; players' recordings stay), far points flagged
+    fx6 = os.path.join(tmp, "fx-spdel.json")
+    json.dump({"spdel": {"c436": [{"i": 0, "x": -8719, "y": -2342}, {"i": 0, "x": -8696, "y": -2349}],
+                         "c255009": [{"m": 2482, "mx": 198, "my": 620}], "c9": [{"i": 0, "x": 1, "y": 1}],
+                         "c10": [{"i": 0, "x": 5, "y": 5}], "c11": [{"m": 1, "mx": 100, "my": 100}]},
+               "_about_spdel_c436": "T-0032", "_about_spdel_c255009": "T-0025", "_about_spdel_c10": "x", "_about_spdel_c11": "x"},
+              open(fx6, "w"))
+    sz = {"2482": [204, 593, 198, 620]}
+    d8 = {"spw": {"c436": [[0, -9358, -3085, -8719, -2342, -8690, -2352]], "c9": [[0, 1, 1]], "c10": [[0, 5, 5], [1, 5, 5]]},
+          "spm": {"c255009": sz, "c11": {"1": [100, 100]}}, "spz": {"c255009": sz, "c11": {"1": [100, 100]}},
+          "_nspawn": {("w", "c10", 0, 25, 5)}}
+    B.apply_fixes(d8, fx6, {"c:11": {"1": [104, 98]}}, {})
+    check("R-6: spdel drops the checked points (12 yd), not the others",
+          d8["spw"]["c436"] == [[0, -9358, -3085]] and d8["spm"]["c255009"] == {"2482": [204, 593]} and d8["spz"]["c255009"] == {"2482": [204, 593]})
+    check("R-6: spdel needs its source line; a spot a player recorded stays (new spawn / map spot)",
+          d8["spw"]["c9"] == [[0, 1, 1]] and d8["spw"]["c10"] == [[0, 5, 5], [1, 5, 5]] and d8["spm"]["c11"] == {"1": [100, 100]})
+    d9 = {"spw": {"c436": [[0] + [p for k in range(18) for p in (-9380 + k, -3050)] + [-8719, -2342, -8696, -2349, -8708, -2368]],
+                  "c5": [[0, 0, 0, 1000, 1000]], "c6": [[0] + [p for k in range(6) for p in (5000 + 300 * k, 0)]],
+                  "c7": [[0, 0, 0, 900, 900]]},
+          "spwz": {"c436": [[0] + [p for k in range(18) for p in (-9380 + k, -3050, 140)]], "c5": [[0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2]],
+                   "c6": [[0] + [p for k in range(5) for p in (k, 0, 1)]], "c7": [[0] + [p for k in range(5) for p in (k, 0, 1)]]},
+          "npc": {436: ["Blackrock Shadowcaster"]}}
+    sf, sfx = F.far_spawns(d9, {("w", "c7", 0, 920, 900)})
+    check("R-6: spfar flags a few points far from 5+ server spawns; not with fewer server spawns, a big far group or a player's point",
+          sf == {"c436": [[0, -8719, -2342, -8696, -2349, -8708, -2368]]} and sfx[0][0] == "c436" and sfx[0][5] == 18)
+    fx7 = os.path.join(tmp, "fx-spdel2.json")
+    json.dump({"spdel": {"c12": [{"m": 1, "mx": 300, "my": 300}], "c13": [{"i": 0, "x": 100, "y": 100}]},
+               "_about_spdel_c12": "x", "_about_spdel_c13": "x"}, open(fx7, "w"))
+    d11 = {"spw": {"c13": [[0, 100, 100, 5000, 5000]]}, "spm": {"c12": {"1": [100, 100]}}}
+    B.apply_extra(d11, {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc", "rare",
+                                         "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "fpath", "zcrossDel", "zbord",
+                                         "walls", "qtext", "qgreet", "de", "floors", "links", "hz", "dg")} |
+                  {"nspawn": {"c12": [{"i": 0, "x": 1, "y": 1, "m": 1, "mx": 300, "my": 300}], "c13": [{"i": 0, "x": 120, "y": 100}]}})
+    B.apply_fixes(d11, fx7, {}, {})
+    d12 = {"npc": {990001: ["Bobthemage", 10, 10]}, "area": {1: ["Ironclad Cove", 36]}, "spw": {}}
+    x12 = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc", "rare", "oskill",
+                           "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "fpath", "zcrossDel", "zbord", "walls", "qtext",
+                           "qgreet", "de", "floors", "links", "hz", "nspawn")}
+    x12["dg"] = {"36": {"at": {"Ironclad Cove": {"n:Bobthemage": {"u1": 3}, "c5": {"u1": 3}}}}}
+    B.apply_extra(d12, x12, F.known_names({"area": {1: ["Ironclad Cove", 36]}}))
+    check("review 2: a name only a recording gave (a stranger's made-up NPC) doesn't vouch for idg text",
+          d12["idg"] == {"36": {"at": {"Ironclad Cove": {"c5": 3}}}})
+    check("review: a map spot a player added and a server spawn a player saw near by stay through spdel",
+          d11["spm"]["c12"]["1"] == [100, 100, 300, 300] and d11["spw"]["c13"] == [[0, 100, 100, 5000, 5000]])
+    d10 = dict(d9, _nspawn={("w", "c7", 0, 900, 900)})
+    for k in ("qx", "qg", "qe", "quest", "obj", "item"):
+        d10.setdefault(k, {})
+    try:
+        rep10 = F.build_all(d10, place)
+        ok10 = "_nspawn" not in d10 and d10["spfar"].keys() == {"c436"} and rep10["farSpawns"]["points"] == 3 \
+            and "spfar" in F.coverage_md(rep10, "t")
+    except Exception as e:      # (a build_all that can't run on a tiny db is a test problem, said so)
+        ok10 = "build_all failed: %r" % e
+    check("R-6: build_all ships spfar, reports it in COVERAGE.md and drops the build's own player-spawn list", ok10 is True)
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))

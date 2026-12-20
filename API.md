@@ -53,6 +53,8 @@ for at least one more schema before it goes. Changes are announced in the releas
 | `RaresIn(uiMap)`, `TreasuresIn(uiMap)`, `GatherNodesIn(uiMap [, kind])` | sorted id lists for one map |
 | `Spots(key)` | `{ map = {[uiMap] = {x, y, ...}} (0-1000), world = {{continent, x, y, ...}} }` for `"c123"` / `"o45"` - convert world points with `C_Map.GetMapPosFromWorldPos` |
 | `Heights(key)` | `{ { i (continent), x, y, z, n (players) }, ... }` where players stood, and how high, to talk to / loot / use `"c123"` / `"o45"` (most players first), or nil - the exact floor to lead to |
+| `Dungeon(instance)` | a copy of `{ at = {[room] = {[landmark] = n}}, go = {["Room A>Room B"] = n}, door = {[room] = n} }` for an instance map id: what players saw in which named room (landmarks `"c123"` / `"o45"` looted, `"n:<name>"` a boss fight / an NPC talked to, `"q:<objective>"`), how rooms join and which room is at the door; or nil (`idg`) |
+| `FarSpawns(key)`, `IsFarSpawn(key, continent, x, y)` | spawn points of `"c123"` / `"o45"` far from every spawn the server databases have (an event's spawns, an old position): `{ { i, x, y }, ... }` or nil / true when a point is one of them (within 5 yd) - lead to the other spawns first (`spfar`) |
 | `Gaps(key)` | letters for what the database still lacks for `"q123"` / `"c123"` / `"o45"`, or nil (see `gaps`) |
 | `Secret(key)` | a hand-written secret (hidden object, secret chain) for the key, or nil |
 

@@ -36,13 +36,15 @@ PRICE_GAP = 100       # vendor price this many times above / below the item's ow
 ILVL_GAP = 15          # item level this far above the creature's level is unusual for a drop
 SPOT_MAX = 400
 HZ_FAR = 60            # yd: a player standing this far from every known spawn of what they talked to is unusual
+DG_INST, DG_ROOMS, DG_KEYS, DG_GO = 200, 120, 200, 400   # dungeon rooms (nav.dg): instances, rooms, landmarks a room, joins
 TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "sp", "de",
           "ftime", "zcross", "walls", "fpath", "zbord", "zcrossDel", "floors", "links", "resp",   # EverArrow's ("nav")
           "drun", "kxp",                                                                          # dungeon runs, XP per kill
           "gift",                                                                                 # gossip hand-overs (v7)
           "lootw",                                                                                # weekly loot tallies (v8)
-          "hz")                                                                                   # where players stood to interact (EverArrow r62)
-NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp", "hz")   # what EverArrow's nav
+          "hz",                                                                                   # where players stood to interact (EverArrow r62)
+          "dg")                                                                                   # dungeon rooms: landmarks, doors, joins (EverArrow r83)
+NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp", "hz", "dg")   # what EverArrow's nav
                                                                        # shares (avoid / pathk / trail are personal)
 OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel", "floors", "links")   # bend roads: only from the user's accounts
 RELAY_Q = ("resp", "nspawn", "zcross", "osummon")       # Questicus relays
@@ -73,6 +75,26 @@ def as_list(v):
 
 def num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+DG_TEXT = re.compile(r"[^\x00-\x1f\x7f|]{1,64}")
+
+
+def dg_text(v):
+    """a room name / landmark name the game could show (nav.dg): 1-64 characters, no control characters or "|" escapes"""
+    return isinstance(v, str) and v == v.strip() and bool(DG_TEXT.fullmatch(v))
+
+
+def dg_key(k):
+    """a nav.dg landmark: c<npc id> / o<object id> (looted), n:<name> (boss fight / NPC talked to), q:<objective>"""
+    k = str(k)
+    if re.fullmatch(r"[co][1-9]\d{0,6}", k):
+        return True
+    return k[:2] in ("n:", "q:") and dg_text(k[2:])
+
+
+def dg_n(n):
+    return num(n) and 1 <= n <= 100000 and n == int(n)      # (range first: inf / NaN never reach int())
 
 
 def good_id(v):
@@ -220,7 +242,11 @@ class Comb:
             if t not in TABLES or fn is None:
                 self.note("removed", s, t, "*", "not a DBCollector table", st)
                 continue
-            res = fn(as_dict(v), s, st)
+            try:
+                res = fn(as_dict(v), s, st)
+            except Exception as e:        # one odd table never stops the checkup for everyone (review, R-7)
+                self.note("removed", s, t, "*", "couldn't be checked (%s)" % type(e).__name__, st)
+                continue
             if res is not None:
                 keep[t] = res
         return keep
@@ -294,6 +320,55 @@ class Comb:
             if keep:
                 out[k] = keep
                 self.note("ok", s, "hz", k, "", st)
+        return out or None
+
+    def t_dg(self, tbl, s, st):
+        """dungeon rooms (EverArrow r83, R-7): {"<instance map id>": {at = {[room] = {[landmark] = n}}, go = {["A>B"] = n},
+        door = {[room] = n}}} - from anyone, checked: a real map id, room names the game could show (1-64 characters,
+        no control characters or "|" escapes), landmark keys c<npc> / o<object> / n:<name> / q:<objective>, counts
+        1-100000, at most DG_INST instances, DG_ROOMS rooms, DG_KEYS landmarks a room, DG_GO joins. What ships is
+        decided by the build (2+ players, or 3+ times when every text in it is a name the game has)."""
+        out = {}
+        for inst, e in list(tbl.items())[:DG_INST]:
+            if not (re.fullmatch(r"\d{1,5}", str(inst)) and 0 < int(inst) < 100000):
+                self.note("removed", s, "dg", inst, "not a map id", st)
+                continue
+            e = as_dict(e)
+            row, bad = {}, 0
+            at = {}
+            for room, keys in list(as_dict(e.get("at")).items())[:DG_ROOMS]:
+                if not dg_text(room):
+                    bad += 1
+                    continue
+                ks = {}
+                for k, n in list(as_dict(keys).items())[:DG_KEYS]:
+                    if dg_key(k) and dg_n(n):
+                        ks[str(k)] = int(n)
+                    else:
+                        bad += 1
+                if ks:
+                    at[str(room)] = ks
+            go = {}
+            for k, n in list(as_dict(e.get("go")).items())[:DG_GO]:
+                a, sep, b = str(k).partition(">")
+                if sep and dg_text(a) and dg_text(b) and a != b and ">" not in b and dg_n(n):
+                    go[str(k)] = int(n)
+                else:
+                    bad += 1
+            door = {}
+            for room, n in list(as_dict(e.get("door")).items())[:DG_ROOMS]:
+                if dg_text(room) and dg_n(n):
+                    door[str(room)] = int(n)
+                else:
+                    bad += 1
+            for t, v in (("at", at), ("go", go), ("door", door)):
+                if v:
+                    row[t] = v
+            if bad:
+                self.note("removed", s, "dg", inst, "%d entries that aren't room names / landmarks / counts" % bad, st)
+            if row:
+                out[str(int(inst))] = row
+                self.note("ok", s, "dg", inst, "", st)
         return out or None
 
     def t_resp(self, tbl, s, st):

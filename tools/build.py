@@ -48,6 +48,15 @@ def keyed(d):
     return {int(k) if isinstance(k, str) and k.lstrip("-").isdigit() else k: v for k, v in (d or {}).items()}
 
 
+def is_num(v):
+    """a number (or a number's text) - not None / bool / anything else"""
+    if isinstance(v, bool):
+        return False
+    if isinstance(v, (int, float)):
+        return v == v and abs(v) != float("inf")
+    return isinstance(v, str) and bool(re.fullmatch(r"-?\d{1,15}(\.\d{1,15})?", v.strip()))
+
+
 def as_dict(v):
     if isinstance(v, list):
         return {i + 1: x for i, x in enumerate(v)}
@@ -472,11 +481,27 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links", "hz")}
+                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg")}
     from comb import sender_of
     for path_, _, r in recs:
         # where players stood to interact (EverArrow r62 via DBCollectorData.nav.hz): every spot, with who saw it
         who_ = sender_of(path_)
+        # dungeon rooms (EverArrow r83 via DBCollectorData.nav.dg, R-7): a nav block is EverArrow's live tally, sent
+        # whole each time, so one sender's copies are merged with the highest count (never added up); the build adds
+        # senders together. x["dg"][inst][part][key] = {sender: count}
+        for inst, e in as_dict(r.get("dg")).items():
+            if not (str(inst).isdigit() and isinstance(e, dict)):
+                continue
+            for part in ("at", "go", "door"):
+                for k, v in as_dict(e.get(part)).items():
+                    if part == "at":
+                        for lk, n in as_dict(v).items():
+                            if isinstance(n, (int, float)) and not isinstance(n, bool) and n >= 1:
+                                c = x["dg"].setdefault(str(int(inst)), {}).setdefault("at", {}).setdefault(str(k), {}).setdefault(str(lk), {})
+                                c[who_] = max(c.get(who_, 0), int(n))
+                    elif isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 1:
+                        c = x["dg"].setdefault(str(int(inst)), {}).setdefault(part, {}).setdefault(str(k), {})
+                        c[who_] = max(c.get(who_, 0), int(v))
         for key, lst in as_dict(r.get("hz")).items():
             if not re.fullmatch(r"[co]\d+", str(key)):
                 continue
@@ -541,11 +566,14 @@ def merge_extra(recs, agg):
             for k in ("ch", "rw"):
                 if e.get(k) is not None:
                     v = e[k] if isinstance(e[k], list) else list(as_dict(e[k]).values())
-                    a[k] = [int(i) for i in v]
+                    a[k] = [int(float(i)) for i in v if is_num(i)]
             if e.get("xb"):
                 a["xb"] = int(e["xb"])
+            # XP per player level: a list that starts at level 1 has holes (null) for levels not seen - skipped
+            # (two of the user's recordings stopped every build from 2026-12-15 to 12-19; R-6/R-7 session)
             for lv, xp in as_dict(e.get("xl")).items():
-                a.setdefault("xl", {})[int(lv)] = int(xp)
+                if is_num(xp) and is_num(lv):
+                    a.setdefault("xl", {})[int(float(lv))] = int(float(xp))
             if e.get("minlv"):
                 a["minlv"] = min(a.get("minlv") or 999, int(e["minlv"]))
         # XP / money really received at a turn-in (Details.lua): fills what the windows didn't
@@ -700,12 +728,15 @@ def merge_extra(recs, agg):
     return x
 
 
-def apply_extra(db, x):
-    """Put Record.lua's tables in the master database (after Drop Tables, so recordings add to theirs)."""
+def apply_extra(db, x, names=frozenset()):
+    """Put Record.lua's tables in the master database (after Drop Tables, so recordings add to theirs). names: the
+    NPC / object / area names of the sources and the client only (taken before recordings are merged - a stranger's
+    recorded NPC name must not vouch for their own idg text; review round 2, R-7)."""
     if not x:
         return {}
     import features
     db["ihz"] = features.heights(x.get("hz") or {})
+    db["idg"] = features.dungeon_learn(x.get("dg") or {}, names)
     gold, skin = db.setdefault("gold", {}), db.setdefault("skin", {})
     for npc, g in x["gold"].items():
         if g["n"] < GOLD_MIN:
@@ -850,6 +881,9 @@ def apply_extra(db, x):
             groups = db["spw"].setdefault(key, [])
             for e in pts:
                 i, px, py = int(float(e["i"])), float(e["x"]), float(e["y"])
+                # every spot a player saw it at (also the ones near a known spawn): never dropped by hand, never
+                # flagged as far (R-6; review: before the near check)
+                db.setdefault("_nspawn", set()).add(("w", key, i, int(round(px)), int(round(py))))
                 near = any(g[0] == i and any((g[k] - px) ** 2 + (g[k + 1] - py) ** 2 <= 900 for k in range(1, len(g) - 1, 2)) for g in groups)
                 if near:
                     continue
@@ -865,6 +899,7 @@ def apply_extra(db, x):
                 if e.get("m") in (None, False) or e.get("mx") is None:
                     continue
                 m, mx, my = str(int(float(e["m"]))), int(float(e["mx"])), int(float(e["my"]))
+                db.setdefault("_nspawn", set()).add(("m", key, m, mx, my))
                 lst = cur.setdefault(m, [])
                 if any(abs(lst[j] - mx) <= 25 and abs(lst[j + 1] - my) <= 25 for j in range(0, len(lst) - 1, 2)):
                     continue
@@ -1401,6 +1436,7 @@ def build(base, agg):
 
 REMOVE_WORLD = 12       # yards
 REMOVE_MAP = 15         # 0-1000 map units
+OWN_NEAR, OWN_NEAR_MAP = 30, 25   # a spot a player saw protects the spawn points this near (the new-spawn radius)
 
 
 def remove_spots(db, removed):
@@ -2295,6 +2331,75 @@ def removed_near(removed, key, m, x, y):
     return False
 
 
+def drop_spots(db, fx, recorded_sp=None):
+    """fixes.json "spdel": spawn points checked as wrong (event / summoned spawns, old positions), each key with its
+    own "_about_spdel_<key>" source line - an entry without one is left out. {key: [{"i", "x", "y"} (world yards) |
+    {"m", "mx", "my"} (uiMap, 0-1000)]}: spw / spm / spz points within REMOVE_WORLD yd / REMOVE_MAP units go, unless a
+    player recorded the spot themselves (a new spawn this build added, or a map spot recorded in game) - players'
+    recordings win (R-6, 2026-12-19). -> points dropped"""
+    mine = db.get("_nspawn") or set()        # ("w", key, continent, x, y) / ("m", key, uiMap, mx, my) players saw
+    n = 0
+    for key, spots in (fx.get("spdel") or {}).items():
+        if not (re.fullmatch(r"[co]\d+", str(key)) and fx.get("_about_spdel_" + str(key)) and isinstance(spots, list)):
+            continue
+        world, maps = [], []
+        for e in spots:
+            e = e if isinstance(e, dict) else {}
+            try:
+                if e.get("i") is not None:
+                    world.append((int(e["i"]), float(e["x"]), float(e["y"])))
+                elif e.get("m") is not None:
+                    maps.append((str(int(e["m"])), float(e["mx"]), float(e["my"])))
+            except (KeyError, TypeError, ValueError):
+                continue
+        own = [(i, x, y) for t, k, i, x, y in mine if t == "w" and k == key]
+        own_m = [(str(m), x, y) for t, k, m, x, y in mine if t == "m" and k == key]
+        groups = (db.get("spw") or {}).get(key)
+        if groups and world:
+            keep = []
+            for g in groups:
+                out = [g[0]]
+                for j in range(1, len(g) - 1, 2):
+                    x, y = g[j], g[j + 1]
+                    hit = any(i == g[0] and abs(x - rx) <= REMOVE_WORLD and abs(y - ry) <= REMOVE_WORLD for i, rx, ry in world)
+                    ours = any(i == g[0] and (x - ox) ** 2 + (y - oy) ** 2 <= OWN_NEAR ** 2 for i, ox, oy in own)
+                    if hit and not ours:
+                        n += 1
+                        continue
+                    out += [x, y]
+                if len(out) > 1:
+                    keep.append(out)
+            if keep:
+                db["spw"][key] = keep
+            else:
+                del db["spw"][key]
+        rec = (recorded_sp or {}).get(key[0] + ":" + key[1:]) or {}
+        for t in ("spm", "spz"):
+            cur = (db.get(t) or {}).get(key)
+            if not (cur and maps):
+                continue
+            for m in list(cur.keys()):
+                pts, out = cur[m], []
+                mine_m = rec.get(str(m)) or rec.get(int(m) if str(m).isdigit() else m) or []
+                for j in range(0, len(pts) - 1, 2):
+                    x, y = pts[j], pts[j + 1]
+                    hit = any(mm == str(m) and abs(x - rx) <= REMOVE_MAP and abs(y - ry) <= REMOVE_MAP for mm, rx, ry in maps)
+                    ours = any(abs(x - mine_m[k]) <= OWN_NEAR_MAP and abs(y - mine_m[k + 1]) <= OWN_NEAR_MAP
+                               for k in range(0, len(mine_m) - 1, 2)) \
+                        or any(mm == str(m) and abs(x - ox) <= OWN_NEAR_MAP and abs(y - oy) <= OWN_NEAR_MAP for mm, ox, oy in own_m)
+                    if hit and not ours:
+                        n += 1
+                        continue
+                    out += [x, y]
+                if out:
+                    cur[m] = out
+                else:
+                    del cur[m]
+            if not cur:
+                del db[t][key]
+    return n
+
+
 def apply_fixes(db, path, recorded_sp=None, removed=None):
     """fixes.json: hand-checked corrections that win over the sources. Spots recorded in game stay (unless a player
     removed them in game)."""
@@ -2316,6 +2421,7 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
         if key in db.get("spw", {}):
             del db["spw"][key]           # the corrected map spots replace the world spawns too
         n += 1
+    n += drop_spots(db, fx, recorded_sp)
     for t in ("qg", "qe"):
         tbl = db.setdefault(t, {})
         for q, keys in (fx.get(t) or {}).items():
@@ -2403,9 +2509,13 @@ def main():
     merge_extra(recs, agg)
     dt = load_droptables(a.droptables)
     dts = merge_droptables(agg, dt)
+    import features
+    # before build() merges players' names into npc / obj - build() renames base's rows in place, so this must stay
+    # above it (review round 3, R-7)
+    names = features.known_names(base)
     db = build(base, agg)
     droptables_tables(db, dt)
-    extra = apply_extra(db, agg.get("x"))
+    extra = apply_extra(db, agg.get("x"), names)
     nd, ndr, ndl, nds = disenchanting(db, agg.get("x"))
     print("disenchanting: %d items (%d by the client's rules), %d loot tables, %d recorded in game" % (nd, ndr, ndl, nds))
     chained = chain_prereqs(db)

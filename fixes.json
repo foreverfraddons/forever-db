@@ -80,7 +80,8 @@
   5726,
   9207,
   9228,
-  "q7741", "q8274"
+  "q7741",
+  "q8274"
  ],
  "_about_nyi": "Grimoires that were never in the game (Blood Boil, Curse of Mannoroth, Pestilence, Create (Lesser) Bloodstone) - user's report 2026-12-06",
  "dropnpc": [
@@ -188,8 +189,39 @@
  "_about_note_r2": "Questicus V2 R-2 #5 gossip trades, 2026-12-13. Sources: lfcarry.com/guides/wow-forever-malignant-root-ring, method.gg/wow-forever/how-to-get-malignant-root-powerful-rare-ring-in-wow-forever (Rethiel); guided.news/en/guides/wow-forever-dawn-waker-eluviana-cleanse-water-globe (Onu, Je'neu Sancrea).",
  "_about_nyi_7741": "Praise from the Emerald Circle 7741: the game's own title says '<NYI> <TXT>' and it still had a giver (c10920) - audit 2026-12-13 data sweep.",
  "_about_nyi_8274": "Quest 8274 \"Test Kill Quest\": a developer test quest by its own title (independent review of the Ivy features, 2026-12-13); kept out of the quest tables and the missing-data report.",
- "combtrustFull": ["u93a104862cce66ef1ccd"],
+ "combtrustFull": [
+  "u93a104862cce66ef1ccd"
+ ],
  "secret": {},
  "_about_secret": "Hidden objects / secret chains for addons (ForeverDB secret table, API.Secret): {\"o<object>\" / \"c<npc>\" / \"q<quest>\" / \"i<item>\": short text}. Single facts from public guides only, entered by hand, each with its own \"_about_secret_<key>\": \"source\" line - an entry without one is left out (Ivy #12, 2026-12-13).",
- "_about_combtrustFull": "Full sync-app user ids (u + 20 hex) of the owner's accounts. combtrust's 'u...' entries match the first 12 characters, which can be brute-forced; once this list has the owner's full id, tools/fetch_uploads.py names an upload that only shares the first 12 characters 'v...' so it gets no trust. The full id is printed as a ::notice:: by the data checkup / build until it is filled in (audit 2026-12-13)."
+ "_about_combtrustFull": "Full sync-app user ids (u + 20 hex) of the owner's accounts. combtrust's 'u...' entries match the first 12 characters, which can be brute-forced; once this list has the owner's full id, tools/fetch_uploads.py names an upload that only shares the first 12 characters 'v...' so it gets no trust. The full id is printed as a ::notice:: by the data checkup / build until it is filled in (audit 2026-12-13).",
+ "spdel": {
+  "c436": [
+   {
+    "i": 0,
+    "x": -8719,
+    "y": -2342
+   },
+   {
+    "i": 0,
+    "x": -8696,
+    "y": -2349
+   },
+   {
+    "i": 0,
+    "x": -8708,
+    "y": -2368
+   }
+  ],
+  "c255009": [
+   {
+    "m": 2482,
+    "mx": 198,
+    "my": 620
+   }
+  ]
+ },
+ "_about_spdel": "Spawn points checked as wrong (event / summoned spawns, old positions): {key: [{i, x, y} world yards | {m, mx, my} uiMap 0-1000]}. Each key needs its own _about_spdel_<key> source line or it's left out. A spawn point within 30 yd / 25 map units of a spot a player saw it at stays (players' recordings win).",
+ "_about_spdel_c436": "Blackrock Shadowcaster: three points at Render's Rock (Keeshan's cave, -8719,-2342 / -8696,-2349 / -8708,-2368) that no server database has as a standing spawn (all 18 of vmangos/cmangos' are in Render's Valley) - the ambushers of Keeshan's escort. Bug ticket T-0032 (2026-12-19, EverArrow R-6): the player was sent there for Shadow Magic 115 and 'the mob for the quest doesn't actually spawn there'.",
+ "_about_spdel_c255009": "Veteran of the Third War (Mount Hyjal, uiMap 2482): QuestieDB's second spot 19.8, 62.0 - bug ticket T-0025 (2026-12-19, EverArrow R-6): the player stood at 19.9, 62.0 and the NPC wasn't there ('Quest isn't here'); the other spot 20.4, 59.3 stays."
 }

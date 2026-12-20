@@ -27,6 +27,8 @@ ForeverDB = {
   spm = { c61 = { [1429] = { 450, 661 } } },
   secret = { o2846 = "Behind the waterfall" },
   ihz = { c61 = { { 0, -9460.2, 62.8, 56.1, 3 } } },
+  idg = { [36] = { at = { ["Mast Room"] = { c657 = 3 } }, go = { ["A>B"] = 2 } } },
+  spfar = { c436 = { { 0, -8719, -2342, -8696, -2349 } } },
 }
 assert(loadfile(path))()
 local A = ForeverDBAPI
@@ -57,6 +59,11 @@ local copy = A.GetGatherNode(1731); copy.zones[1429] = 0
 check("results are copies (changing one leaves the database alone)", ForeverDB.gnode[1731].z[1429] == 40)
 check("Secret: a hand-written secret shows on the object", A.GetObject(2846).secret == "Behind the waterfall" and A.Secret("o1") == nil)
 check("Heights: where players stood", A.Heights("c61")[1].z == 56.1 and A.Heights("c61")[1].n == 3 and A.Heights("c1") == nil)
+check("Dungeon: rooms players learned, a copy", A.Dungeon(36).at["Mast Room"].c657 == 3 and A.Dungeon("36").go["A>B"] == 2
+  and A.Dungeon(1) == nil and (function() A.Dungeon(36).at["Mast Room"].c657 = 9; return ForeverDB.idg[36].at["Mast Room"].c657 == 3 end)())
+check("FarSpawns / IsFarSpawn", #A.FarSpawns("c436") == 2 and A.FarSpawns("c436")[2].x == -8696 and A.FarSpawns("c1") == nil
+  and A.IsFarSpawn("c436", 0, -8716, -2340) and not A.IsFarSpawn("c436", 1, -8719, -2342) and not A.IsFarSpawn("c436", 0, -9000, -2342)
+  and not A.IsFarSpawn("c1", 0, 1, 1))
 check("Spots", A.Spots("c61").map[1429][1] == 450 and A.Spots("c999") == nil)
 check("string ids work too", A.GetNPC("61").id == 61)
 

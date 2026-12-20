@@ -191,6 +191,14 @@ def coverage_md(report, build):
         if h["height_ex"]:
             lines += ["", "| Key | Name | Continent | x | y | height | known height | players |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
             lines += ["| %s | %s | %s | %s | %s | %s | %s | %s |" % tuple(str(v).replace("|", "/") for v in r) for r in h["height_ex"]]
+    fs = report.get("farSpawns")
+    if fs and fs.get("keys"):
+        lines += ["", "## Spawn points far from the servers' spawns (spfar)", "",
+                  "%d NPCs / objects have %d spawn points %d+ yd from every spawn the server databases have on that map "
+                  "(an event's spawns - an escort's ambushers, a summon - or an old position). They're flagged, not "
+                  "dropped; checked ones go in fixes.json spdel." % (fs["keys"], fs["points"], int(FAR_YD)), "",
+                  "| Key | Name | Map | Points | yd off | server spawns |", "| --- | --- | --- | --- | --- | --- |"]
+        lines += ["| %s | %s | %s | %s | %s | %s |" % tuple(str(v).replace("|", "/") for v in r) for r in fs["ex"]]
     lines += ["", "| Zone | Quests | g | e | s | t | x | n | Examples |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for zone, r in sorted(report["zones"].items(), key=lambda kv: -sum(kv[1][c] for c in "gestxn")):
         if not any(r[c] for c in "gestxn"):
@@ -482,6 +490,126 @@ def height_check(db, far=40.0, floor=6.0):
     return {"checked": checked, "far": len(far_l), "height": len(z_l), "far_ex": far_l[:25], "height_ex": z_l[:25]}
 
 
+# ------------------------------------------------------------------ R-6 spawn points far from the servers' spawns
+FAR_YD, FAR_MIN_SERVER, FAR_MAX_GROUP, FAR_OWN = 250.0, 5, 3, 30.0
+
+
+def far_spawns(db, players=()):
+    """spfar[key] = [[map, x, y, ...]]: spw points FAR_YD+ yd from every spawn the server databases have (spwz) on
+    that map, when they have FAR_MIN_SERVER+ there and no more than FAR_MAX_GROUP such points - most likely spawns of
+    an event (an escort's ambushers, a summon) or an old position (R-6, 2026-12-19). Flagged, not dropped: the
+    sources keep their say; addons lead to the other spawns first. A point a player recorded (players) is never
+    flagged (nor one within FAR_OWN yd of a spot a player saw it at). -> (spfar, examples for the report)"""
+    out, ex = {}, []
+    spwz = db.get("spwz") or {}
+    mine = {}
+    for t, k, i, x, y in players:            # ("w", key, continent, x, y): spots players saw it at
+        if t == "w":
+            mine.setdefault((k, i), []).append((x, y))
+    for key, groups in (db.get("spw") or {}).items():
+        zrows = _get(spwz, key)
+        if not (zrows and isinstance(groups, list)):
+            continue
+        for g in groups:
+            if not (isinstance(g, list) and len(g) >= 3):
+                continue
+            zp = [(r[j], r[j + 1]) for r in zrows if isinstance(r, list) and len(r) >= 4 and r[0] == g[0]
+                  for j in range(1, len(r) - 2, 3)]
+            if len(zp) < FAR_MIN_SERVER:
+                continue
+            far = []
+            for j in range(1, len(g) - 1, 2):
+                x, y = g[j], g[j + 1]
+                if any((x - a) ** 2 + (y - b) ** 2 <= FAR_OWN ** 2 for a, b in mine.get((key, g[0]), ())):
+                    continue
+                d = min(((x - a) ** 2 + (y - b) ** 2) ** 0.5 for a, b in zp)
+                if d >= FAR_YD:
+                    far.append((x, y, d))
+            if far and len(far) <= FAR_MAX_GROUP:
+                row = [g[0]]
+                for x, y, d in far:
+                    row += [x, y]
+                out.setdefault(key, []).append(row)
+                name = _name(_get(db.get("npc" if key[0] == "c" else "obj") or {}, int(key[1:])))
+                ex.append([key, name, g[0], " / ".join("%d,%d" % (x, y) for x, y, d in far), round(min(d for x, y, d in far)), len(zp)])
+    ex.sort(key=lambda r: -r[4])
+    return out, ex
+
+
+# ------------------------------------------------------------------ R-7 dungeon rooms players learned (nav.dg)
+DG_PLAYERS, DG_TIMES = 2, 3
+
+
+def npc_names(db):
+    """every NPC name the database knows, in every locale (a "n:" landmark must be one, or 2+ players saw it)"""
+    names = set()
+    for row in (db.get("npc") or {}).values():
+        n = _name(row)
+        if isinstance(n, str):
+            names.add(n)
+    for lc in (db.get("loc") or {}).values():
+        for n in ((lc or {}).get("npc") or {}).values():
+            if isinstance(n, str):
+                names.add(n)
+            elif isinstance(n, list) and n and isinstance(n[0], str):
+                names.add(n[0])
+    return names
+
+
+def known_names(db):
+    """names the game itself has, in every locale: NPCs, objects and areas - the texts a single player may add to idg"""
+    names = npc_names(db)
+    for t in ("obj", "area"):
+        for row in (db.get(t) or {}).values():
+            n = _name(row)
+            if isinstance(n, str):
+                names.add(n)
+    for lc in (db.get("loc") or {}).values():
+        for t in ("obj", "area"):
+            for n in ((lc or {}).get(t) or {}).values():
+                n = n[0] if isinstance(n, list) and n else n
+                if isinstance(n, str):
+                    names.add(n)
+    return names
+
+
+def dungeon_learn(dg, names=frozenset()):
+    """players' dungeon rooms (x["dg"][inst][part][key] = {sender: count}, one sender's copies already merged with the
+    highest count) -> idg[inst] = {at = {[room] = {[landmark] = n}}, go = {["A>B"] = n}, door = {[room] = n}}, n = the
+    senders' counts added up. An entry ships when DG_PLAYERS+ players saw it or n >= DG_TIMES - but every text in it
+    (the room names, a "n:<name>" / "q:<objective>" landmark) must be a name the game has (names: NPCs, objects, areas
+    in any locale) or DG_PLAYERS+ players must have sent it, so one player can't put a name or a message in the
+    release (review, R-7)."""
+    def ok(c, *texts):
+        players, n = len(c), sum(c.values())
+        if players >= DG_PLAYERS:
+            return True
+        return n >= DG_TIMES and all(t in names for t in texts)
+
+    def lm_text(k):
+        k = str(k)
+        return (k[2:],) if k[:2] in ("n:", "q:") else ()
+
+    out = {}
+    for inst, e in dg.items():
+        row = {}
+        at = {}
+        for room, keys in (e.get("at") or {}).items():
+            ks = {k: sum(c.values()) for k, c in keys.items() if ok(c, room, *lm_text(k))}
+            if ks:
+                at[room] = ks
+        if at:
+            row["at"] = at
+        for part in ("go", "door"):
+            v = {k: sum(c.values()) for k, c in (e.get(part) or {}).items()
+                 if ok(c, *(str(k).split(">", 1) if part == "go" else (k,)))}
+            if v:
+                row[part] = v
+        if row:
+            out[inst] = row
+    return out
+
+
 def build_all(db, place):
     """every table above into db; -> the coverage report"""
     db["seen"] = {k: v for k, v in (db.get("seen") or {}).items() if v}       # (a corpse with nothing in it: no rows)
@@ -493,6 +621,9 @@ def build_all(db, place):
     db["rarenpc"] = rares(db, place, loot)
     db["treasure"] = treasures(db, place, db["gnode"], loot)
     report["heights"] = height_check(db)
+    db["spfar"], fx = far_spawns(db, db.pop("_nspawn", None) or ())
+    report["farSpawns"] = {"keys": len(db["spfar"]), "points": sum(len(g) - 1 for v in db["spfar"].values() for g in v) // 2,
+                           "ex": fx[:30]}
     print("features: quest flags %d, gaps %d, recipes %d (%d items made), gathering nodes %d, rares %d, treasures %d"
           % (len(db["qflag"]), len(db["gaps"]), len(db["recipe"]), len(db["rmade"]), len(db["gnode"]),
              len(db["rarenpc"]), len(db["treasure"])))

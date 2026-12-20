@@ -171,6 +171,9 @@ check("EverArrow's pathing kept as one block, personal learning left out",
 check("R-4: where the player stood (hz) is kept for the upload",
   DBCollector:Nav({ v = 1, by = "EverArrow", walls = {}, hz = { c6 = { { i = 0, x = 1, y = 2, z = 3, n = 1 } } }, avoid = { 1 } }) == true
   and DBCollectorData.nav.hz.c6[1].z == 3 and DBCollectorData.nav.avoid == nil)
+check("R-7: dungeon rooms (dg) are kept for the upload",
+  DBCollector:Nav({ v = 1, by = "EverArrow", dg = { [36] = { at = { ["Mast Room"] = { c657 = 2 } }, go = { ["A>B"] = 1 } } }, trail = { 1 } }) == true
+  and DBCollectorData.nav.dg[36].at["Mast Room"].c657 == 2 and DBCollectorData.nav.trail == nil)
 -- an item opened without Disenchant stays a container
 advance(10)
 loot = { { link = link(10940, "Strange Dust"), guid = "Item-0-0-0-AC" } }
