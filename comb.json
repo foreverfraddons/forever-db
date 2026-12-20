@@ -2912,6 +2912,132 @@
    "held",
    "u61d6b1f8015a",
    "obj",
+   "175001",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175002",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175003",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175010",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175015",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175018",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175019",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175020",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175021",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175022",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175023",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175025",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175026",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175027",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175028",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175029",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "175030",
+   "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "2043",
+   "name \"Veteran Adventurer's Loyal Companion\", the database says \"Khadgar's Whisker\""
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
    "4149",
    "name 'Consecration', the database says 'Solid Chest'"
   ],
@@ -24150,8 +24276,43 @@
    "held",
    "ucf7276ec3c14",
    "item",
+   "10125",
+   "name 'Ornate Pauldrons of the Bandit', the database says 'Ornate Pauldrons'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
    "10127",
    "name 'Revenant Bracers of the Gorilla', the database says 'Revenant Bracers'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "10175",
+   "name 'Mystical Headwrap of Fiery Wrath', the database says 'Mystical Headwrap'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "10192",
+   "name \"Crusader's Boots of the Tiger\", the database says \"Crusader's Boots\""
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "10199",
+   "name \"Crusader's Leggings of the Gorilla\", the database says \"Crusader's Leggings\""
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "10201",
+   "name \"Overlord's Greaves of the Boar\", the database says \"Overlord's Greaves\""
   ],
   [
    "held",
@@ -24171,8 +24332,36 @@
    "held",
    "ucf7276ec3c14",
    "item",
+   "11765",
+   "name 'Pyremail Wristguards of Agility', the database says 'Pyremail Wristguards'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
    "11972",
    "name 'Carnelian Loop of Strength', the database says 'Carnelian Loop of the Beast'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "11990",
+   "name 'Selenium Loop of Shadow Protection', the database says 'Selenium Loop of the Owl'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "12002",
+   "name 'Marble Circle of the Gorilla', the database says 'Marble Circle of Eluding'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "12011",
+   "name 'Forest Hoop of Eluding', the database says 'Forest Hoop of the Owl'"
   ],
   [
    "held",
@@ -24194,6 +24383,13 @@
    "item",
    "12032",
    "name 'Onyx Choker of Power', the database says 'Onyx Choker of the Wolf'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "12044",
+   "name 'Arctic Pendant of the Eagle', the database says 'Arctic Pendant of Eluding'"
   ],
   [
    "held",
@@ -24320,6 +24516,13 @@
    "item",
    "15270",
    "name 'Gigantic War Axe of the Owl', the database says 'Gigantic War Axe'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "item",
+   "15271",
+   "name 'Colossal Great Axe of the Bandit', the database says 'Colossal Great Axe'"
   ],
   [
    "held",
@@ -24901,6 +25104,13 @@
    "obj",
    "153451",
    "name 'Solid Chest', the database says 'Kongron Scrollchewer'"
+  ],
+  [
+   "held",
+   "ucf7276ec3c14",
+   "obj",
+   "161495",
+   "name 'Heart of the Mountain', the database says 'Secret Safe'"
   ],
   [
    "held",
@@ -27370,6 +27580,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "275723",
+   "name 'Halikors Huf', the database says \"Halikor's Hoof\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "2770",
    "name 'Kupfererz', the database says 'Copper Ore'"
   ],
@@ -28049,6 +28266,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "4757",
+   "name 'Gesprungene Eierschalen', the database says 'Cracked Egg Shells'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "4775",
    "name 'Gesprungener Schnabel', the database says 'Cracked Bill'"
   ],
@@ -28114,6 +28338,13 @@
    "item",
    "4867",
    "name 'Gebrochenes Skorpidbein', the database says 'Broken Scorpid Leg'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "4869",
+   "name 'Fizzles Klaue', the database says \"Fizzle's Claw\""
   ],
   [
    "held",
@@ -28595,6 +28826,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "6344",
+   "name 'Formel: Armschiene - Schwache Willenskraft', the database says 'Formula: Enchant Bracer - Minor Spirit'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "6349",
    "name 'Formel: Zweihandwaffe - Geringe Intelligenz', the database says 'Formula: Enchant 2H Weapon - Lesser Intellect'"
   ],
@@ -28688,6 +28926,13 @@
    "item",
    "6713",
    "name 'Zerfetzte Hose', the database says 'Ripped Pants'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "6889",
+   "name 'Kleines Ei', the database says 'Small Egg'"
   ],
   [
    "held",
@@ -28793,6 +29038,13 @@
    "item",
    "814",
    "name 'Fl\u00e4schchen \u00d6l', the database says 'Flask of Oil'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "818",
+   "name 'Tigerauge', the database says 'Tigerseye'"
   ],
   [
    "held",
@@ -29498,6 +29750,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "268624",
+   "name 'R\u00e4uber der Grimmhauer', the database says 'Razormane Raider'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "270094",
    "name 'Sturmherz', the database says 'Stormheart'"
   ],
@@ -29729,8 +29988,22 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "3126",
+   "name 'Gepanzerter Skorpid', the database says 'Armored Scorpid'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "3127",
    "name 'Siechstachelskorpid', the database says 'Venomtail Scorpid'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "3130",
+   "name 'Donnerechse', the database says 'Thunder Lizard'"
   ],
   [
    "held",
@@ -29794,6 +30067,13 @@
    "npc",
    "3207",
    "name 'Verhexter Troll', the database says 'Hexed Troll'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "3219",
+   "name 'Kriegerheldin Leaping Deer', the database says 'Brave Leaping Deer'"
   ],
   [
    "held",
@@ -31586,6 +31866,13 @@
    "qst",
    "96825",
    "title 'Diese Frucht bei\u00dft zur\u00fcck', the database says 'This Fruit Could Bite Back'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "96877",
+   "title 'Halikors Huf', the database says \"Halikor's Hoof\""
   ],
   [
    "held",
@@ -36806,6 +37093,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "4636",
+   "name '\u041f\u0440\u043e\u0447\u043d\u044b\u0439 \u0436\u0435\u043b\u0435\u0437\u043d\u044b\u0439 \u0441\u0435\u0439\u0444', the database says 'Strong Iron Lockbox'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "4637",
    "name '\u0421\u0442\u0430\u043b\u044c\u043d\u043e\u0439 \u0441\u0435\u0439\u0444', the database says 'Steel Lockbox'"
   ],
@@ -40440,7 +40734,7 @@
    "uf32e8563464f",
    "npc",
    "3296",
-   "name '\u041e\u0440\u0433\u0440\u0438\u043c\u043c\u0430\u0440\u0441\u043a\u0430\u044f \u0440\u0443\u0431\u0430\u043a\u0430', the database says 'Orgrimmar Grunt'"
+   "name '\u041e\u0440\u0433\u0440\u0438\u043c\u043c\u0430\u0440\u0441\u043a\u0438\u0439 \u0440\u0443\u0431\u0430\u043a\u0430', the database says 'Orgrimmar Grunt'"
   ],
   [
    "held",
@@ -45560,7 +45854,7 @@
   },
   "u4f815cc1a4b6": {
    "held": 59,
-   "ok": 1719,
+   "ok": 1720,
    "removed": 2
   },
   "u526e7d695fad": {
@@ -45569,8 +45863,8 @@
    "removed": 29
   },
   "u61d6b1f8015a": {
-   "held": 8,
-   "ok": 858,
+   "held": 26,
+   "ok": 1001,
    "removed": 0
   },
   "u673856c8f840": {
@@ -45590,7 +45884,7 @@
   },
   "u84d7aaace3be": {
    "held": 85,
-   "ok": 3221,
+   "ok": 3259,
    "removed": 49
   },
   "u8c967cb1ffe0": {
@@ -45600,7 +45894,7 @@
   },
   "u93a104862cce": {
    "held": 0,
-   "ok": 1737,
+   "ok": 1835,
    "removed": 73
   },
   "u9d49447a6009": {
@@ -45624,13 +45918,13 @@
    "removed": 0
   },
   "ucf7276ec3c14": {
-   "held": 127,
-   "ok": 5955,
+   "held": 139,
+   "ok": 6487,
    "removed": 1
   },
   "ud6ffba990f0b": {
-   "held": 951,
-   "ok": 1248,
+   "held": 962,
+   "ok": 1273,
    "removed": 0
   },
   "udee98454002d": {
@@ -45644,7 +45938,7 @@
    "removed": 0
   },
   "uf32e8563464f": {
-   "held": 1862,
+   "held": 1863,
    "ok": 2063,
    "removed": 0
   }
