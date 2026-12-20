@@ -1605,6 +1605,7 @@ t[84165]={o="Bringt Deliana in Ironforge einen Gürtel des Magisters und ein Paa
 t[84166]={o="Bringt Deliana in Ironforge einen Gürtel des Lichts und ein Paar Stulpen des Lichts."}
 t[84167]={o="Bringt Deliana in Ironforge einen Gürtel des Gläubigen und ein Paar Handschuhe des Gläubigen."}
 t[84168]={o="Bringt Deliana in Ironforge einen Gürtel der Schattenkunst und ein Paar Handschuhe der Schattenkunst."}
+t[84169]={o="Bringt Deliana in Ironforge einen Gürtel der Furcht und ein Paar Wickeltücher der Furcht."}
 t[8417]={d="In den Verwüsteten Landen gibt es einen geplagten Geist, der einst ein großer Held der Horde war. Die Ehre eines Kriegers stirbt nicht mit seinem Körper und es würde für Euch von Wert sein mit ihm zu sprechen.",o="Sprecht mit dem gefallenen Helden der Horde am Eingang zu den verwüsteten Landen."}
 t[84170]={o="Bringt Deliana in Ironforge einen Gürtel der Ehre und ein Paar Stulpen der Ehre."}
 t[84171]={o="Bringt Mokvar in Orgrimmar einen Gürtel des Wildherzens und ein Paar Handschuhe des Wildherzens."}
@@ -1617,8 +1618,10 @@ t[84177]={o="Bringt Mokvar in Orgrimmar einen Gürtel der Furcht und ein Paar Wi
 t[84178]={o="Bringt Mokvar in Orgrimmar einen Gürtel der Ehre und ein Paar Stulpen der Ehre."}
 t[84179]={o="Kehrt mit einem Paar Stiefel des Wildherzens, einem Kilt des Wildherzens und einer Schiftung des Wildherzens zu Deliana in Ironforge zurück."}
 t[8418]={d="Jetzt müssen wir die gereinigten Geißelsteine kombinieren und eine Waffe herstellen, die die Reihen der Untoten erschüttert. Das ist keine einfache Aufgabe, $n. Nur die Trolle des Versunkenen Tempels besitzen diese Art seltener Magie, die fähig ist, das Böse von etwas gegen sich selbst zu richten.$b$bIm Tempel sind die Trolle bekannt als Schlitzer, Mijan, Zolo, Hukku, Zul'lor und Loro. Verspürt keine Reue für ihre verderbten Seelen... sie sind nicht frei von Bösem.",o="Bringt die Voodoofedern zu Ashlam Valorfist."}
+t[84180]={o="Kehrt mit einem Paar Bestienjägerstiefeln, einer Bestienjägerhose und einem Bestienjägermantel zu Deliana in Ironforge zurück."}
 t[84181]={o="Kehrt mit einem Paar Stiefel des Magisters, Gamaschen des Magisters und einem Mantel des Magisters zu Deliana in Ironforge zurück."}
 t[84182]={o="Kehrt mit einem Paar Stiefel des Lichts, Beinplatten des Lichts, und einer Schiftung des Lichts zu Deliana in Ironforge zurück."}
+t[84183]={o="Kehrt mit einem Paar Sandalen des Gläubigen, einem Rock des Gläubigen und einem Mantel des Gläubigen zu Deliana in Ironforge zurück."}
 t[84184]={o="Kehrt mit einem Paar Stiefel der Schattenkunst, einer Hose der Schattenkunst und einer Schiftung der Schattenkunst zu Deliana in Ironforge zurück."}
 t[84186]={o="Kehrt mit einem Paar Stiefel der Ehre, Beinplatten der Ehre und einer Schiftung der Ehre zu Deliana in Ironforge zurück."}
 t[84187]={o="Kehrt mit einem Paar Stiefel des Wildherzens, einem Kilt des Wildherzens und einer Schiftung des Wildherzens zu Mokvar in Orgrimmar zurück."}
@@ -1628,12 +1631,16 @@ t[8419]={d="$n, ein Wichtel im Teufelswald namens Impsy hat nach Euch verlangt. 
 t[84192]={o="Kehrt mit einem Paar Stiefel der Elemente, einem Kilt der Elemente und Schulterstücken der Elemente zu Mokvar in Orgrimmar zurück."}
 t[84194]={o="Kehrt mit einem Paar Stiefel der Ehre, Beinplatten der Ehre und einer Schiftung der Ehre zu Mokvar in Orgrimmar zurück."}
 t[84195]={o="Gebt Deliana Eure Gugel des Wildherzens und Eure Weste des Wildherzens."}
+t[84196]={o="Gebt Deliana Eure Bestienjägerkappe und Eure Bestienjägertunika."}
 t[84197]={o="Gebt Deliana Eure Krone des Magisters und Eure Roben des Magisters."}
 t[84198]={o="Gebt Deliana Euren Helm des Lichts und Eure Brustplatte des Lichts."}
+t[84199]={o="Gebt Deliana Eure Krone des Gläubigen und Eure Robe des Gläubigen."}
 t[842]={d="Bringt diesen unterzeichneten Anwerbungsbrief nach Crossroads.$B$BSergra Darkthorn, verflucht sei sie, hat dort das Kommando. Sie ist eine grässliche Schamanin, die Euch erst schwindelig redet, bevor Sie Euch etwas Nützliches tun lässt. Thrall ist davon überzeugt, dass sie etwas ganz Besonderes ist, aber ich bin mir da nicht so sicher.$B$BMacht Euch selbst ein Bild davon, Jungspund ...",o="Folgt der Straße von Kargals fernem Farwatch-Außenposten nach Westen. Wendet Euch bei der Einmündung nach links und folgt dann der Straße in südliche Richtung. Sucht Sergra Darkthorn an der Kreuzung zweier Straßen in Crossroads auf."}
 t[8420]={d="Vielleicht klingt es ja etwas komisch bei einem Wichtel, aber ich würde gerne meinen eigenen Begleiter haben. Das hätte ich wirklich gerne. Es ist nicht gerecht, dass Niby mich hat und ich niemanden!$b$bEs braucht ja gar nicht lebendig zu sein. Ich bräuchte etwas, um mit der Anfertigung beginnen zu können, zum Beispiel etwas Teufelsstoff. Die Satyrn hier im Teufelswald haben manchmal Teufelsstoff, Ihr müsstet also nur genug von ihnen töten, um welchen zu finden. Das hört sich doch gut an, oder?",o="Bringt ein Stück Teufelsstoff zu Impsy im Teufelswald."}
+t[84200]={o="Gebt Deliana Eure Kappe der Schattenkunst und Eure Tunika der Schattenkunst."}
 t[84203]={o="Gebt Mokvar Eure Gugel des Wildherzens und Eure Weste des Wildherzens."}
 t[84204]={o="Gebt Mokvar Eure Bestienjägerkappe und Eure Bestienjägertunika."}
+t[84205]={o="Gebt Mokvar Eure Krone des Magisters und Eure Roben des Magisters."}
 t[84208]={o="Gebt Mokvar Eure Helmkappe der Elemente und Eure Weste der Elemente."}
 t[8421]={d="Jetzt, da ich meinen Teufelsstoff habe, kann ich wirklich mit der Anfertigung *meines* Begleiters beginnen.$b$bIch werde etwas für die Augen brauchen. Vielleicht könnt Ihr mir etwas faules Holz vom Stamm der Eisenstämme besorgen, damit ich daraus ein Paar wunderschöne Augen schnitzen kann. Ihr findet sie im Norden, im Eisenwald.$b$bIch brauche auch etwas Blutgiftessenz, um meinem Begleiter diesen neuen dämonischen Duft zu verleihen. Die besudelten Schlamme haben diese Essenz und Ihr könnt sie gleich hier in der Nähe von Niby und mir finden.",o="Bringt 10 Stück faules Holz und 4 Blutgiftessenzen zu Impsy im Teufelswald."}
 t[84210]={o="Gebt Mokvar Euren Helm der Ehre und Eure Brustplatte der Ehre."}
@@ -2113,9 +2120,9 @@ t[8988]={d="Hört mir gut zu, $C. Jetzt, da wir wissen, wo das letzte Stück des
 t[8989]={d="Ein Freund von mir, Mor Grauhuf, war der Erste, der Lord Valthalaks Amulett und dem darin enthaltenen, korrumpierenden Seelenfragment zum Opfer fiel. Nachdem wir Valthalaks Zauberbuch und Amulett gestohlen hatten, flohen wir um unser Leben aus dem oberen Teil der Schwarzfelsspitze. Während unserer überstürzten Flucht fiel Mor in den unteren Teil der Schwarzfelsspitze hinab.$B$BWir erfuhren später, dass er den Fall überlebt hatte und von Kriegsmeister Voone gefangen genommen und gefoltert worden war. Später schlichen sich spektrale Assassine in die Schwarzfelsspitze ein und erschlugen Mor vor Voones Augen.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Mor Grayhoof zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[899]={d="Vielleicht kennt Ihr diesen Schmerz der Ungewissheit, $C, vielleicht auch nicht. Doch wisset: Ich stehe hier jeden Tag, vom Aufgang der Sonne bis zu ihrem Untergang, und suche den Horizont nach diesen Monstern ab. Ich habe jeden Schweinemenschen getötet, den ich seitdem gesehen habe, doch der Durst nach ihrem Blut ist noch lange nicht gestillt. Vielleicht hätte ich mich nach Taurajo begeben sollen, statt nördlich nach Crossroads.$B$BIhr, $C, könntet mir helfen.$B$BTötet sie. Tötet so viele Ihr könnt und bringt mir ihre Hauer, dann werden wir ihren Tod miteinander feiern.",o="Bringt Mankrik in Crossroads 60 Stacheleberhauer der Borstennacken."}
 t[8990]={d="Wir erfuhren später, während wir alle unser Bestes taten, um zu überleben, dass Isalien, eine Nachtelfenpriesterin, die unserer Gruppe angehörte, in die Heimatstadt der Urahnen der Nachtelfen zurückgekehrt war - jetzt als Düsterbruch bekannt. Demzufolge, was uns berichtet wurde, zog es sie sowohl aus persönlichen Gründen dorthin zurück, als auch weil sie die Geheimnisse ihres Stücks des Amuletts ergründen wollte.$B$BAllerdings gelang es ihr nicht, dieses Wissen zu erlangen. Wie uns zugetragen wurde, wurde sie am Schrein von Eldretharr von Alzzin dem Wildformer und seinen Schergen in einen Hinterhalt gelockt.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Isalien zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
-t[8991]={d="Die Geschwister, Jarien und Sothos, beschlossen, sich dem Scharlachroten Kreuzzug anzuschließen, nachdem sich unser Söldnerbund aufgelöst hatte. Das rechte Stück von Valthalaks Amulett nahmen sie mit sich. Ich war froh, sie los zu sein, aber jetzt brauchen wir dieses Stück zurück.$B$BUnseren Informationen zufolge, wurden sie vom Obersten Kreuzfahrer Dathrohan höchstpersönlich hingerichtet, da sie die Initiationsriten in seiner Kammer in der Scharlachroten Bastion nicht bestanden hatten. $B$BWie dem auch sei, wir... und damit meine ich Ihr, müssen dieses Stück des Amuletts zurückbekommen.",o="Benutzt das Räuchergefäß der Beschwörung, um die Geister von Jarien und Sothos zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["qtext"]
+t[8991]={d="Die Geschwister, Jarien und Sothos, beschlossen, sich dem Scharlachroten Kreuzzug anzuschließen, nachdem sich unser Söldnerbund aufgelöst hatte. Das rechte Stück von Valthalaks Amulett nahmen sie mit sich. Ich war froh, sie los zu sein, aber jetzt brauchen wir dieses Stück zurück.$B$BUnseren Informationen zufolge, wurden sie vom Obersten Kreuzfahrer Dathrohan höchstpersönlich hingerichtet, da sie die Initiationsriten in seiner Kammer in der Scharlachroten Bastion nicht bestanden hatten. $B$BWie dem auch sei, wir... und damit meine ich Ihr, müssen dieses Stück des Amuletts zurückbekommen.",o="Benutzt das Räuchergefäß der Beschwörung, um die Geister von Jarien und Sothos zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[8992]={d="Jetzt, wo wir alles beisammen haben, was wir benötigen, wird es Zeit, uns darüber zu unterhalten, wen Ihr als Nächstes beschwören werdet.$B$BKormok war für einen Oger ganz okay, bis er sich der Nekromantie zuwandte. Von da ab wurde es für jeden im Bund ganz schön gruselig. Es überraschte also niemanden, dass er mit seinem Stück des Amuletts in sein neues Zuhause verschwand, Scholomance.$B$BAber selbst dort, oder vielleicht gerade dort, war er nicht vor den spektralen Assassinen sicher. Sie erschlugen ihn vor den Augen seines Meisters, Ras Frostraunen.",o="Benutzt das Räuchergefäß der Beschwörung, um den Geist von Kormok zu beschwören und zu vernichten. Kehrt dann mit Lord Valthalaks zusammengesetzten Amulett und dem Räuchergefäß der Beschwörung zu Bodley im Blackrock zurück."}
 t[8994]={d="Wir sind nun beinah bereit, $C. Ich brauche nur noch einige weitere Komponenten, um das Räuchergefäß darauf abzustimmen, Lord Valthalak herbeizurufen.$B$BFür den Anfang würde ich Euch darum bitten, Euch in die Schwarzfelsspitze zu begeben und die dort heimischen Orcs zu töten. Ihre Armschienen enthalten Metallspuren, die ich benötigen werde. Da diese Armschienen nur Spuren des Metalls enthalten, werde ich eine Menge von ihnen benötigen. Um den Abstimmungsprozess abzuschließen, brauche ich weiterhin noch ein Fläschchen der obersten Macht.$B$BViel Glück, $n!",o="Bringt Bodley im Blackrock 40 Blackrockarmschienen und ein Fläschchen mit oberster Macht."}
 t[8995]={d="Die nötigen Vorbereitungen sind nun getroffen, $n.$B$BZu seinen Lebzeiten bewohnte Lord Valthalak die Kammer, in der sich nun die Bestie aufhält. Geht dorthin und benutzt dann das Räuchergefäß der Beschwörung, um Lord Valthalak herbeizurufen. Es wird ihn wiederbeleben, also werdet Ihr ihn erneut töten müssen. Es wäre sinnvoll, zuerst die Bestie zu erledigen. Bringt außerdem genug Kameraden mit, um Euch durch den oberen Teil der Schwarzfelsspitze zu kämpfen.$B$BBenutzt, sobald Ihr ihn ausgeschaltet habt, das Amulett bei seiner Leiche. Nachdem seine Seele wieder vollständig ist, wird er es vermutlich zurückverlangen.$B$BViel Glück!",o="Benutzt das Räuchergefäß der Beschwörung, um Lord Valthalak zu beschwören. Macht ihn unschädlich und benutzt dann Lord Valthalaks Amulett bei seiner Leiche. Danach werdet Ihr dem Geist von Lord Valthalak sein Amulett zurückgeben müssen."}
@@ -2633,6 +2640,7 @@ t[93269]={o="Bringt die Post von Everlook hoch zu Gastwirt Sebelia auf dem Gipfe
 t[933]={d="Südöstlich des Ortseinganges von Darnassus, an den Ufern der Teiche von Arlithrien, gibt es noch einen Mondbrunnen. Die Schildwachen können aufgrund von Angriffen und der ständig schlimmer werdenden Hinterhältigkeit der Knarzklauenfurbolgs kaum durch dieses Gebiet patrouillieren.$b$bSeid auf der Hut, wenn Ihr Euch dem Brunnen nähert, und haltet Eure Waffen stets griffbereit.",o="Füllt die Turmalinphiole und bringt sie Corithras Moonrage in Dolanaar."}
 t[9330]={d="Die Flamme, die aus dem Zentrum von Sturmwind entwendet wurde, durchflutet Euch mit Wärme. Diese durchdringende Macht ist Euch fremd, aber der Geschichtenerzähler könnte vielleicht mehr darüber wissen...",o="Bringt die Flamme von Stormwind zu dem Geschichtenerzähler."}
 t[9331]={d="Die Flamme, die aus dem Zentrum von Eisenschmiede entwendet wurde, durchflutet Euch mit Wärme. Diese durchdringende Macht ist Euch fremd, aber der Geschichtenerzähler könnte vielleicht mehr darüber wissen...",o="Bringt die Flamme von Ironforge zu dem Geschichtenerzähler."}
+t[93314]={o="Erkundet vollständig das Grüne Labyrinth, das Unterholz und die Südlichen Gipfel des Hyjalgipfels."}
 t[93317]={o="Sammelt 6 Stück Windweisenkriecherfleisch."}
 t[93318]={o="Tötet Vulgara den Unersättlichen im Shen'darhochland and bringt ihren Kopf zu Danarii Bellowveil."}
 t[93319]={o="Sammelt 10 gestohlene Windsteine von den Hochlandbanditen im Shen'darhochland."}
@@ -2665,6 +2673,7 @@ t[93551]={o="Verwendet die geschmückte Waffenscheide, um den Veteranen des Drit
 t[93552]={o="Sammelt 15 Windsteinhaufen von rohen Windsteinen im Thendalhain."}
 t[93567]={o="Erlaubt dem Veteranen des Dritten Krieges neben der zerbrochenen Kanone in Klageruh, seine Geschichte zu erzählen."}
 t[93568]={o="Bringt das teilweise verdaute Halsband zu jemandem, der mehr darüber weiß. In Shen'dralas in Desolace oder in unmittelbarer Umgebung davon sollte sich jemand finden lassen."}
+t[93572]={o="Beschützt die Draeneiflüchtlinge, während sie durch Kum'ishas Portal in die Scherbenwelt gehen. Keiner der Flüchtlinge darf sterben."}
 t[93574]={o="Findet jemanden, der Interesse an dem Leichenfresserpanzer haben könnte."}
 t[93584]={o="Tötet 10 Adepten der Blackthorne und 10 wildnisgezeichnete Kultisten."}
 t[93585]={o="Begleitet Vater Tuttle zum Sicheren Hafen."}
@@ -2688,6 +2697,7 @@ t[9368]={d="Die Zeit des Sonnenwendfests ist wieder angebrochen!$b$bJedes Jahr w
 t[93680]={o="Holt den Kanalisationsschlüssel von Dalaran für Magus Wordeen Voidglare in Tarrens Mühle."}
 t[93684]={o="Findet den Draenei, der nach Draenethyst sucht, in den Verwüsteten Landen."}
 t[93685]={o="Findet eine fehlerlose Draenethystsphäre in den Verwüsteten Landen und bringt sie zu Kum'isha dem Sammler. Doch seid gewarnt. Der Edelstein ist einer der rarsten Kristalle von ganz Azeroth. Jedes Wesen in diesem Land könnte eine fehlerlose Draenethystsphäre bei sich haben."}
+t[93686]={o="Findet eine fehlerlose Draenethystsphäre und bringt sie Kum'isha dem Sammler."}
 t[937]={d="Man hat mich mit einer kleinen Gruppe Schildwachen hierher beordert, um den Orakelbaum vor den Harpyien zu beschützen, die überall im Tal Nester gebaut haben. Wir versuchen, sie langsam aber sicher zurückzudrängen.$b$bBeim Versuch des Orakelbaums, einen Läufer mit einem Bericht nach Darnassus zu entsenden, wurde dieser von einer Gruppe eben jener Harpyien angegriffen und getötet.$b$bWenn Ihr glaubt, dieser Aufgabe gewachsen zu sein, begebt Euch zu ihren Nestern, erschlagt sie und bringt mir zum Beweis Eurer Taten deren Gürtel.",o="Beschafft 6 Blutfedergürtel und bringt sie der Schildwache Arynia Cloudsbreak in der Lichtung des Orakels."}
 t[93735]={o="Findet Riaani Nightwind im westlichen Teil von Valanaar."}
 t[93736]={o="Sammelt 10 Windhüllenessenzen von Windhüllen im Schattenwindwald."}
@@ -2973,6 +2983,7 @@ t[94774]={o="Sprecht mit Hohepriesterin Laurena in Stormwind."}
 t[94775]={o="Sprecht mit Hohepriesterin Laurena in Stormwind."}
 t[94776]={o="Sprecht mit Hohepriesterin Laurena in Stormwind."}
 t[94777]={o="Sprecht mit Hohepriesterin Laurena in Stormwind."}
+t[94779]={o="Sprecht mit Hohepriesterin Laurena in Stormwind."}
 t[94782]={o="Trefft Zet'gan beim Außenposten."}
 t[94789]={o="Findet Veyric Thundervein im Arathihochland."}
 t[94792]={o="Benutzt die Zähmerrute, um einen Steinhauteber zu zähmen. Übt Eure Fertigkeiten und bringt die Zähmerrute dann zu Josephine Carson zurück."}
@@ -3225,6 +3236,8 @@ t[95803]={o="Bringt den Kopf von Rudolph Gelhardt zu Sylvanas Windrunner in Unde
 t[95805]={o="Bringt das glimmende Räucherwerk innerhalb von zehn Minuten zum Schrein von An'she und Mu'sha in den südöstlichen Hügeln, bevor es zu Asche verbrennt."}
 t[95809]={o="Kehr zu Caitlin Grassman im Hafen von Menethil zurück."}
 t[95810]={o="Bringt das Relikt der Titanen zu Ausgrabungsleiter Whelgar an der Ausgrabungsstätte des Sumpflands."}
+t[95816]={o="Bringt das ausgefüllte Formular zu Elaine Compton im Rotkammgebirge."}
+t[95817]={o="Trefft Rotgath Stonebeard in der Nähe der Großen Schmiede in Ironforge."}
 t[95882]={o="Bringt das Auge des Spähmeisters zu Neza Bloodsnout in Rog'mar."}
 t[95883]={o="Sammelt eine gequälte Seele von den Untoten in der Nähe von Berens List im Silberwald."}
 t[95884]={o="Findet den Opfergabenstein in Berens List im Silberwald."}
@@ -3319,6 +3332,8 @@ t[96260]={o="Sammelt 3 Stränge kristalline Seide von Spinnern der Düsteranhöh
 t[96261]={o="Tötet Brutmutter Valraxx bei der Düsteranhöhe."}
 t[96262]={o="Sammelt 10 stachelige Kiefernzapfen unter gesunden Bäumen."}
 t[96264]={o="Besiegt Charlga Razorflank im Kral von Razorfen und sammelt Informationen über die Pläne der Stacheleber."}
+t[96265]={o="Bringt den verderbten Edelstein zu Thera Duskwhisper in Winterspring."}
+t[96266]={o="Bringt 2 Arkanitbarren, eine große ewige Essenz und eine aufwendige Filigranarbeit zu Thera Duskwhisper in Winterspring."}
 t[96294]={o="Bringt den Brief, den Ihr von Brutmutter Valraxx geborgen habt, zu Muln Earthfury beim Himmelsschauerplateau."}
 t[96296]={o="Findet und entfernt 6 verderbte Knoten von den Bäumen in der Nähe."}
 t[963]={d="Nach den Schlachten um den Brunnen der Ewigkeit hörte ich, dass Ameth'Aran zerstört wurde und alle Bewohner ums Leben kamen, darunter auch meine geliebte Anaya.$b$bIch hätte nie gedacht, dass mich noch heute, Tausende von Jahren später, die Erinnerungen an Anaya um den Schlaf bringen würden. Ich wanderte wie in Trance durch die Wälder von Dunkelküste und fand mich schließlich in den Ruinen von Ameth'Aran wieder... wo ich den gequälten Geist meiner Geliebten sah.$b$bSie muss befreit werden, aber ich kann es nicht über mich bringen, dies zu tun. Ihr Geist muss zerstört werden.",o="Befreit den Geist von Anaya Dawnrunner und bringt ihren Anhänger zu Cerellean Whiteclaw in Auberdine."}
@@ -3504,6 +3519,7 @@ t[97222]={o="Tragt die Torhauslieferung die Treppe in Trias' Laden hoch und stel
 t[97223]={o="Bringt die Eier der Blutkrallenmatriarchin zu Xar'Ti in Sen'jin."}
 t[97225]={o="Sammelt 8 vergessene Loagötzen auf den Echoinseln. Bringt sie Meister Gadrin in Sen'jin."}
 t[97234]={o="Bringt das verpackte Lesematerial zur Bibliothek von Stormwind."}
+t[97235]={o="Beschafft 8 verzauberte Thoriumbarren für Nelanna Keeneye in Winterspring."}
 t[97236]={o="Bringt den Fangzahn von Githyiss zu jemandem in Aldrassil, der sich für das Studium von Spinnen interessiert."}
 t[97237]={o="Findet die Lesematerialien, die sich irgendwo in der Bibliothek befinden, und kehrt dann zu Roy Lewells im Park von Stormwind zurück."}
 t[97242]={o="Sammelt Stecklinge vom Rohrkolben und Speergras, das in der Nähe der fließenden Gewässer im Tal der Ehre wächst, und bringt sie zu Kor'geld in Yelmaks Alchimie und Tränke."}
@@ -3518,6 +3534,7 @@ t[97257]={o="Wartet, bis Olariaan mit dem Ritual bei der Kohlenpfanne der Opferg
 t[97263]={o="Bringt Eldrun sein verlorengegangenes Paket."}
 t[97264]={o="Entfernt 12 alten Splitterzahn aus dem Umland und kehrt zu Sarna Braunhorn zurück."}
 t[97265]={o="Besiegt eine Auswahl an Satyrn der Zornsäer bei Sargeron in Desolace und kehrt dann zu Aka'rai im Dorf Shadowprey zurück."}
+t[97267]={o="Bringt die unbefleckte Eulenstatue zu jemandem, der daran interessiert ist."}
 t[97270]={o="Sprecht mit Griniblix dem Beobachter oberhalb der Schlägergrube in Düsterbruch."}
 t[97275]={o="Gebt Whuut Yelmaks Trank."}
 t[97277]={o="Findet das Lager von Grund und Gozwin in den Hügeln im Nordwesten. Bergt Gozwins Mechanikerlogbuch und tötet den Schneeleopardenpirscher."}
@@ -3548,6 +3565,7 @@ t[97405]={o="Knaz Blunderflame möchte, dass Ihr 3 Zauberkundige der Mosh'Ogg, 3
 t[97411]={o="Sammelt 15 Giftproben aus Silithus und bringt sie zusammen mit 20 Gold und einem Paar Armschienen des Lichts zu Mokvar in Orgrimmar."}
 t[97412]={o="Bringt Mokvar in Orgrimmar einen Gürtel des Lichts und ein Paar Stulpen des Lichts."}
 t[97413]={o="Kehrt mit einem Paar Stiefel des Lichts, ein Paar Beinplatten des Lichts und einer Schiftung des Lichts zu Mokvar in Orgrimmar zurück."}
+t[97414]={o="Gebt Mokvar Euren Helm des Lichts und Eure Brustplatte des Lichts."}
 t[97420]={o="Besorgt 4 Fässer mit Rohöl aus den Operationen der Venture Co. am Nazferitisee und kehrt dann zu Knaz Blunderflame im Schlingendorntal zurück."}
 t[97446]={o="Inspiziert die reitbaren Kodos, um Euer erstes Reittier zu wählen."}
 t[97447]={o="Sammelt 15 Blutproben aus Winterquell und bringt sie zusammen mit 20 Gold und einem Paar Bindungen der Elemente zu Deliana in Ironforge."}
@@ -3782,6 +3800,9 @@ t[98905]={o="Gewinnt ein Schlachtfeld auf den Darkspear-Inseln und kehrt dann zu
 t[98906]={o="Gewinnt ein Schlachtfeld auf den Darkspear-Inseln und kehrt dann zu Nizook Boof an der Händlerküste zurück."}
 t[98907]={o="Gewinnt ein Schlachtfeld auf den Darkspear-Inseln und kehrt dann zu Nizook Boof an der Händlerküste zurück."}
 t[98908]={o="Gewinnt ein Schlachtfeld auf den Darkspear-Inseln und kehrt dann zu Nizook Boof an der Händlerküste zurück."}
+t[98919]={o="Erringt den Sieg auf den Darkspear-Inseln, indem Ihr mindestens drei Basen gleichzeitig kontrolliert, und kehrt dann zu Nizook Boof an der Händlerküste zurück."}
+t[98970]={o="Begebt Euch zur Blackrockspitze und bringt dann Loren Rabenlocke das Auge von Blackhand und das Auge von Drakkisath."}
+t[98974]={o="Begebt Euch zur Blackrockspitze und bringt dann Loren Rabenlocke das Auge von Blackhand und das Auge von Drakkisath."}
 t[99]={d="Je mehr ich über Arugals Magie erfahre, umso mehr wächst meine Verachtung für diesen jämmerlichen Narren. Bald werde ich meine Studien zu seiner so genannten 'Arznei' beendet haben.$b$bMein Wissen wird vollständig sein, sobald ich herausgefunden habe, welche Verzauberung die seltsamen Zustände in Pyrewood verursacht. Tagsüber scheinen die Arbeiter dort ganz gewöhnliche Menschen zu sein. Doch sobald die Sonne untergeht, verwandeln sich die Dorfbewohner in Moonrage-Worgs.$b$bIch muss Energie aus den verzauberten Fesseln ziehen, die Arugal auf sie gewirkt hat. Bringt mir 6 verzauberte Pyrewood-Fesseln, $N.",o="Bringt Dalar Dawnweaver 6 Pyrewood-Fesseln zum Grabmal."}
 t[990]={d="$N, meine Herrin Raene Wolfrunner erwartet Euch in Astranaar in Ashenvale. Mit Eurer Hilfe könnten wir vielleicht wenigstens eines Teils der Verderbnis Herr werden, die sich dort breit gemacht hat.$B$BGeht von hier aus nach Süden und haltet Euch dicht an der Straße. Wenn Ihr Euch an diese Richtungsangaben haltet, erreicht Ihr problemlos Euer Ziel.",o="Sucht Raene Wolfrunner in Ashenvale auf."}
 t[99046]={o="Begebt Euch auf die Suche nach Schildwache Eralya Leafshadow auf der Straße in Richtung der Lichtung des Orakels."}
@@ -3830,7 +3851,9 @@ t[99206]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Randal Hunter."}
 t[99207]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Binjy Featherwhistle."}
 t[99208]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Velma Warnam."}
 t[99209]={o="Erlernt die Fähigkeit \"Geübtes Reiten\" von Ultham Ironhorn."}
+t[99210]={o="Inspiziert die gepanzerten Reitwidder, um Euer episches Reittier zu wählen."}
 t[99211]={o="Inspiziert die gepanzerten untoten Schlachtrösser, um Euer episches Reittier zu wählen."}
+t[99212]={o="Inspiziert die verbesserten Roboschreiter, um Euer episches Reittier zu wählen."}
 t[99213]={o="Inspiziert die gepanzerten Reitpferde, um Euer episches Reittier zu wählen."}
 t[99214]={o="Inspiziert die gepanzerten reitbaren Säbler, um Euer episches Reittier zu wählen."}
 t[99215]={o="Inspiziert die gepanzerten reitbaren Wölfe, um Euer episches Reittier zu wählen."}
@@ -3842,6 +3865,8 @@ t[99257]={o="Tötet einen verfallenen Pylonenbeschützer, um sein erschöpftes K
 t[99258]={o="Werft das erschöpfte Kristallherz in einen instabilen Manariss. Kehrt mit dem Beweis für Erfolg oder Misserfolg zu Historiker Biraxas im Tempel von Shen'dralas zurück."}
 t[99260]={o="Sprecht mit Elaadrin Evengale in Valanaar."}
 t[993]={d="Der Umhang ist fertig, $n. Jetzt ist es an der Zeit, Volcor zu suchen. Ich hoffe nur, dass wir es noch rechtzeitig schaffen.$B$BDie Magie des Umhangs hält nicht lang an, nachdem sie herbeigerufen wurde - etwa fünf Minuten. Es liegt an Euch zu entscheiden, wann Ihr sie benutzt: Ich schlage vor, dass Ihr damit wartet, bis Ihr Grimmklaue gefunden habt.$B$BFalls es wahr ist, was er mir erzählte, findet Ihr seinen Meister in einer Höhle südlich von hier. Grimmklaue wird an der Straße auf Euch warten. Gebt ihm ein Signal, indem Ihr winkt, sobald Ihr ihn gesehen habt, dann wird er Euch den Weg zu seinem Meister weisen.",o="Sucht Volcor in Dunkelküste und gebt ihm den verzauberten Mondpirscherumhang."}
+t[99326]={o="Inspiziert die Reitpferde, um Euer erstes Reittier zu wählen."}
+t[99366]={o="Inspiziert die gepanzerten Reitpferde, um Euer episches Reittier zu wählen."}
 t[994]={d="Gut, $n, dann sei es Gewalt. Lasst uns hier verschwinden, sobald Ihr bereit seid. Wir werden uns unseren Weg hinunter zur Straße erkämpfen - Grimmklaue dürfte immer noch dort sein. Sobald wir sie erreicht haben, können wir uns trennen.$B$BTerenthis wird sofort Eure Version der Geschichte hören wollen, also geht nach Auberdine, sobald wir es hier herausgeschafft haben.",o="Beschützt Volcor, bis Ihr die Straße erreicht habt und sprecht dann mit Terenthis in Auberdine."}
 t[99411]={o="Ahab Weizhuf in Bloodhoof in Mulgore möchte, dass Ihr seinen geliebten Hund Kyle den Wilden füttert. Füttert Kyle mit zartem Schreiterfleisch und kehrt anschließend zu Ahab Weizhuf zurück."}
 t[99435]={o="Folgt Reginald Windsor durch Stormwind. Schützt ihn vor Gefahren! Sprecht mit Knappe Rowe, wenn Ihr Reginald Windsor nochmal kontaktieren müsst."}
@@ -7405,6 +7430,7 @@ t[84165]="Die angemessene Entlohnung"
 t[84166]="Die angemessene Entlohnung"
 t[84167]="Die angemessene Entlohnung"
 t[84168]="Die angemessene Entlohnung"
+t[84169]="Die angemessene Entlohnung"
 t[8417]="Ein geplagter Geist"
 t[84170]="Die angemessene Entlohnung"
 t[84171]="Die angemessene Entlohnung"
@@ -7417,8 +7443,10 @@ t[84177]="Die angemessene Entlohnung"
 t[84178]="Die angemessene Entlohnung"
 t[84179]="Anthions Abschiedsworte"
 t[8418]="Erschaffung des Steins der Macht"
+t[84180]="Anthions Abschiedsworte"
 t[84181]="Anthions Abschiedsworte"
 t[84182]="Anthions Abschiedsworte"
+t[84183]="Anthions Abschiedsworte"
 t[84184]="Anthions Abschiedsworte"
 t[84186]="Anthions Abschiedsworte"
 t[84187]="Anthions Abschiedsworte"
@@ -7428,12 +7456,16 @@ t[8419]="Die Bitte eines Wichtels"
 t[84192]="Anthions Abschiedsworte"
 t[84194]="Anthions Abschiedsworte"
 t[84195]="Das Beste gibt's zum Schluss"
+t[84196]="Das Beste gibt's zum Schluss"
 t[84197]="Das Beste gibt's zum Schluss"
 t[84198]="Das Beste gibt's zum Schluss"
+t[84199]="Das Beste gibt's zum Schluss"
 t[842]="Crossroads-Wehrpflicht"
 t[8420]="Heiß und brennend"
+t[84200]="Das Beste gibt's zum Schluss"
 t[84203]="Das Beste gibt's zum Schluss"
 t[84204]="Das Beste gibt's zum Schluss"
+t[84205]="Das Beste gibt's zum Schluss"
 t[84208]="Das Beste gibt's zum Schluss"
 t[8421]="Das richtige Zeug"
 t[84210]="Das Beste gibt's zum Schluss"
@@ -8646,6 +8678,7 @@ t[93269]="Spitzen-Post"
 t[933]="Krone der Erde"
 t[9330]="Raubt die Flamme von Stormwind"
 t[9331]="Raubt die Flamme von Ironforge"
+t[93314]="Die Götter des Gipfels"
 t[93317]="Krabbensaison"
 t[93318]="GESUCHT: Vulgara der Unersättliche"
 t[93319]="Gestohlene Windsteine"
@@ -8711,6 +8744,7 @@ t[9368]="Das Fest des Feuers"
 t[93680]="Schlüssel zur Stadt"
 t[93684]="Der Gefundene"
 t[93685]="Ein Dienst für Kum'isha"
+t[93686]="Kum'ishas Bemühungen"
 t[937]="Die verzauberte Lichtung"
 t[93735]="Das kaputte Konstrukt"
 t[93736]="Unerwünschte Geister"
@@ -9007,6 +9041,7 @@ t[94774]="Göttliche Anmut"
 t[94775]="Göttliche Anmut"
 t[94776]="Göttliche Anmut"
 t[94777]="Göttliche Anmut"
+t[94779]="Göttliche Anmut"
 t[94782]="Der westliche Posten"
 t[94789]="Ruf der Luft"
 t[94792]="Die Bestie zähmen"
@@ -9262,6 +9297,9 @@ t[95803]="Ein Zeichen des guten Glaubens"
 t[95805]="Gunst von An'she und Mu'sha"
 t[95809]="Herzverwoben"
 t[95810]="Reliktbeförderung"
+t[95816]="Gut ausgeschildert"
+t[95817]="Rotgath Stonebeard"
+t[95818]="Ein schnelles Handwerk"
 t[95882]="GESUCHT: Spähmeister Vargas"
 t[95883]="Die gequälte Seele"
 t[95884]="Der Opfergabenstein"
@@ -9359,6 +9397,8 @@ t[96260]="Härter als Stahl"
 t[96261]="Die Brutmutter"
 t[96262]="Stachelige Kiefernzapfen"
 t[96264]="Elementare Hilfe"
+t[96265]="Das Geheimnis der Tiefengrabhügel"
+t[96266]="Das Geheimnis der Tiefengrabhügel"
 t[96294]="Eine düstere Wahrheit"
 t[96296]="Stinkende Verderbnis"
 t[963]="In ewiger Liebe"
@@ -9372,6 +9412,8 @@ t[96334]="Blutrote Kopftücher"
 t[96335]="Der Mann in Eisenketten"
 t[96337]="Wertvoller als Gold"
 t[96339]="Vermächtnisbelohnung: Replika des Ironforge-Luftgewehrs"
+t[96344]="Gut gemeinter Rat"
+t[96351]="Fehlende Fertigkeiten"
 t[96369]="Schlechte Nachrichten für Folkar"
 t[96376]="Staatsgeheimnisse"
 t[96377]="Staatsgeheimnisse"
@@ -9386,6 +9428,7 @@ t[96395]="Ein uralter Groll"
 t[964]="Skelettfragmente"
 t[96403]="Wichtige Erbstücke"
 t[96408]="Ein Besucher in Dun Morogh"
+t[96422]="Staub zu Staub"
 t[96435]="Ein passendes Ende"
 t[96438]="Die Schlacht an Mannorocs Koven"
 t[96449]="Aeonas geheime Zuflucht"
@@ -9554,6 +9597,7 @@ t[97222]="Torhauswaren"
 t[97223]="Blutkrallenmatriarchin"
 t[97225]="Vergessene Loagötzen"
 t[97234]="Lesezimmer"
+t[97235]="Ein Ring aus Edelsteinen"
 t[97236]="Fangzahn von Githyiss"
 t[97237]="Regalverlesen"
 t[97242]="Yelmaks Mischmasch"
@@ -9568,6 +9612,7 @@ t[97257]="Ruf des Feuers"
 t[97263]="Post ist da!"
 t[97264]="Den Splitterzahn ziehen"
 t[97265]="Zürnt den Zornsäern"
+t[97267]="Unbefleckte Eulenstatuette"
 t[97270]="Prügelei in Düsterbruch"
 t[97271]="Mehr Blut! Mehr Spektakel!"
 t[97275]="Whuut Ding will Weile haben"
@@ -9600,6 +9645,7 @@ t[97405]="Lärmbeschwerden"
 t[97411]="Ein aufrichtiges Angebot"
 t[97412]="Die angemessene Entlohnung"
 t[97413]="Anthions Abschiedsworte"
+t[97414]="Das Beste gibt's zum Schluss"
 t[97420]="Verringerung, Verwertung, Versöhnung"
 t[97446]="Euer erster Reitkodo"
 t[97447]="Ein aufrichtiges Angebot"
@@ -9833,6 +9879,8 @@ t[98893]="Konflikt auf den Darkspear-Inseln"
 t[98894]="Konflikt auf den Darkspear-Inseln"
 t[98895]="Kampf um die Darkspear-Inseln"
 t[98896]="Kampf um die Darkspear-Inseln"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[98897]="Kampf um die Darkspear-Inseln"
 t[98898]="Kampf um die Darkspear-Inseln"
 t[98899]="Kampf um die Darkspear-Inseln"
@@ -9845,6 +9893,10 @@ t[98905]="Die Schlacht um die Darkspear-Inseln!"
 t[98906]="Die Schlacht um die Darkspear-Inseln!"
 t[98907]="Die Schlacht um die Darkspear-Inseln!"
 t[98908]="Die Schlacht um die Darkspear-Inseln!"
+t[98912]="Verbessertes Überlebenspaket der Darkspear"
+t[98919]="Eroberung der Insel"
+t[98970]="Die Augen der Spitze"
+t[98974]="Die Augen der Spitze"
 t[99]="Arugals Torheit"
 t[990]="Marsch nach Ashenvale"
 t[99046]="Die verlorene Botin"
@@ -9854,8 +9906,6 @@ t[99049]="Bedrohung von unten"
 t[99050]="Gaben des Großen Baums"
 t[99051]="Bedrohung von unten"
 t[99052]="Bedrohung von unten"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["quest"]
 t[99053]="Flucht aus Ban'ethil"
 t[99073]="Leidlinderung"
 t[99079]="Langläuferin Malah"
@@ -9905,7 +9955,9 @@ t[99206]="Schnell wie der Wind"
 t[99207]="Schnell wie der Wind"
 t[99208]="Schnell wie der Wind"
 t[99209]="Schnell wie der Wind"
+t[99210]="Eine epische Fortbewegungsmethode"
 t[99211]="Eine epische Fortbewegungsmethode"
+t[99212]="Eine epische Fortbewegungsmethode"
 t[99213]="Eine epische Fortbewegungsmethode"
 t[99214]="Eine epische Fortbewegungsmethode"
 t[99215]="Eine epische Fortbewegungsmethode"
@@ -9918,6 +9970,8 @@ t[99258]="Manamanie"
 t[99260]="Fillions Mission"
 t[99267]="Ein trauriges Ende"
 t[993]="Ein verirrter Meister"
+t[99326]="Euer erstes Pferd"
+t[99366]="Eine epische Fortbewegungsmethode"
 t[994]="Flucht durch Gewalt"
 t[99411]="Kyle wird vermisst!"
 t[99435]="Die große Maskerade"
@@ -12896,6 +12950,8 @@ t[1258773]="Wasserprobe nehmen"
 t[1258812]="Totenbeschwörung"
 t[1258822]="Sprengstoff platzieren"
 t[12589]="Mithrilrohr"
+t[1258973]="Fäulnis"
+t[1258974]="Fäulnis"
 t[12590]="Gyromatischer Mikroregler"
 t[1259093]="Totenerweckung"
 t[12591]="Instabiler Auslöser"
@@ -13125,10 +13181,10 @@ t[1266916]="EZ-Thro-Granate"
 t[1266917]="SAF-T-Hülle"
 t[1266918]="SAF-T-Bombe"
 t[1266919]="Notfallfeldumhang"
-t[1266920]="Kompakter Kleintiertransportkorb"
-t[1266923]="SAF-T-Einwegfallschirm"
 end)()
 ;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["spell"]
+t[1266920]="Kompakter Kleintiertransportkorb"
+t[1266923]="SAF-T-Einwegfallschirm"
 t[1266924]="Gnomisches Armeemesser"
 t[1266925]="Plünderang"
 t[1266926]="SAF-T-Röhre"
@@ -13300,9 +13356,16 @@ t[1277639]="Notfallplan"
 t[1277640]="Notfallplan"
 t[1277662]="Verwirrender Lichtblitz"
 t[1277663]="Notfallplan"
+t[1277779]="Gesegnetes Mondbrunnenwasser"
+t[1277780]="Dunkeleisenkohlenpfanne"
+t[1277781]="Irrlichtlaterne"
+t[1277782]="Mondguckerlinse"
+t[1277783]="Trommeln des Ruhms"
+t[1277784]="Tuch der Sterne"
 t[1277794]="Wildtier zähmen"
 t[1277808]="Samen pflanzen"
 t[1277851]="Eber zähmen"
+t[1277872]="Taldramir, das flüsternde Holz"
 t[1277874]="Vergraben"
 t[1278028]="Wildtier zähmen"
 t[1278029]="Wildtier zähmen"
@@ -13312,13 +13375,18 @@ t[1278062]="Gärtnern"
 t[1278067]="Köder und Angelzubehör"
 t[1278068]="Sonnen"
 t[12787]="Hauen"
+t[1278799]="Erweckter Irrwisch"
+t[1278877]="Erweckter Irrwisch"
 t[1278903]="Portal der Himmelsgeborenen nach Dalaran"
+t[1278906]="Ausgelaugter Irrwisch"
 t[1278934]="Beschwören"
 t[1278974]="Füllen"
 t[1279]="Schattenschutz"
 t[12792]="Trotz"
+t[1279246]="Große Wucherwurzeln"
 t[1279399]="Schlachtross beschwören"
 t[1279400]="Schlachtross beschwören"
+t[1279507]="Zwiesprache halten"
 t[1279523]="Schutz entfernen"
 t[12797]="Verbesserte Rache"
 t[1280003]="Kriecher zähmen"
@@ -13327,6 +13395,9 @@ t[1280044]="Windschreiter zähmen"
 t[1280046]="Windschreiter zähmen"
 t[12802]="Gezeitenteich-Probe Nr. 1 nehmen"
 t[1280262]="Schattenmacht"
+t[1280274]="Mondbrunnenprobe nehmen"
+t[1280442]="Baum des Lebens"
+t[1280443]="Versengte Rinde"
 t[1280481]="Fuchsfangnetz"
 t[12805]="Gezeitenteich-Probe Nr. 2 nehmen"
 t[1280530]="Lunarruf"
@@ -13335,11 +13406,19 @@ t[12806]="Gezeitenteich-Probe Nr. 3 nehmen"
 t[12808]="Gezeitenteich-Probe Nr. 4 nehmen"
 t[12809]="Erschütternder Schlag"
 t[1281]="Schattenwort: Ungeschick"
+t[1281469]="Verflucht"
+t[1281470]="Verseucht"
+t[1281471]="Vergiftet"
 t[1281639]="Singen"
 t[1281641]="Musikalischen Böenspringer beschwören"
 t[1281782]="Naturgewalt"
+t[1281971]="Mondbrunnenprobe nehmen"
 t[1282]="Schattenwort: Ungeschick"
+t[1282032]="Amboss erschaffen"
 t[12821]="Ebenenlaufen"
+t[1282149]="Laut vorlesen"
+t[1282204]="Igthars mächtiger Amboss"
+t[1282217]="Amboss platzieren"
 t[1282386]="Muggs Zorn"
 t[1282398]="Samen pflanzen"
 t[12824]="Verwandlung"
@@ -13348,11 +13427,17 @@ t[12825]="Verwandlung"
 t[1282503]="Lohenwindstoß"
 t[1282576]="Ladung platzieren"
 t[12826]="Verwandlung"
+t[1282623]="Mondlichtlaterne"
+t[1282626]="Mondkerzenlaterne"
 t[1282662]="Truhe aufschließen"
+t[1282725]="Triangulation"
 t[1282736]="Samen pflanzen"
 t[1282737]="Samen pflanzen"
 t[1282738]="Samen pflanzen"
+t[1282771]="Kaylaenas Teleportationsvorrichtung"
+t[1282773]="Kaylaenas Teleportationsvorrichtung"
 t[1282775]="Fleisch servieren"
+t[1282777]="Pylonenrätsel von Un'Goro gelöst"
 t[1282843]="Einsalzen"
 t[1282953]="Reinigungsritual"
 t[1283133]="Twilight-Knecht gefangen nehmen"
@@ -13367,9 +13452,12 @@ t[1283919]="Waschechter Hexenmeister"
 t[1283932]="Über-Diablo beschwören"
 t[1284035]="Gebräu sprenkeln"
 t[1284041]="Portal nach Stormwind"
+t[1284093]="Bombe bauen"
 t[1284376]="Frostaura"
+t[1284493]="Mondgarnspule weben"
 t[1284543]="Verkleidung als Marinesoldat von Theramore"
 t[1284701]="Gebräu sprenkeln"
+t[1284780]="Vorrichtung werfen"
 t[1284783]="Ruf erhöhen"
 t[12851]="Die Hunde loslassen"
 t[1285372]="Verschwinden"
@@ -13377,6 +13465,7 @@ t[12857]="Verbesserter Schlachtruf"
 t[12858]="Verbesserter Schlachtruf"
 t[1285849]="Windschreiterreiten"
 t[1285853]="Windschreiterreiten"
+t[1285964]="Wiederbelebungszähler"
 t[12860]="Verbesserter Schlachtruf"
 t[1286011]="Schneller Himmelswindschreiter"
 t[1286021]="Schneller majestätischer Windschreiter"
@@ -13385,7 +13474,6 @@ t[1286024]="Himmelswindschreiter"
 t[1286025]="Majestätischer Windschreiter"
 t[1286026]="Stürmischer Windschreiter"
 t[12861]="Verbesserter Schlachtruf"
-t[1286114]="Sternenregen"
 t[12862]="Verbessertes Zerschmettern"
 t[1286298]="Seelenreißen"
 t[1286299]="Seelenreißen"
@@ -13465,6 +13553,8 @@ t[12904]="Gnomen-Amateurradio"
 t[12905]="Gnomen-Raketenstiefel"
 t[12906]="Gnomen-Kampfhuhn"
 t[12907]="Gnomen-Gedankenkontrollkappe"
+t[1290729]="Teufelszunder"
+t[1290793]="Chaosbrandmal"
 t[12908]="Goblinscher Drachenwerfer"
 t[1290859]="Eiserne Ration der Darkspear-Inseln"
 t[1290860]="Feldration der Darkspear-Inseln"
@@ -13488,6 +13578,8 @@ t[1291097]="Sigmoidschaden"
 t[1291101]="Schwächen analysieren"
 t[1291103]="Beschaulichkeit"
 t[1291105]="Stabilisiert"
+t[1291146]="Phasenreißen"
+t[1291148]="Prismatische Aegis"
 t[1291341]="Expertenlagerfeuer"
 t[1291515]="Keimen"
 t[1291549]="Toxin sammeln"
@@ -13511,6 +13603,7 @@ t[1292011]="Stab von Westfall"
 t[1292028]="Hinterhältiger Hieb"
 t[1292039]="Stacheln"
 t[1292052]="Beutel mit aschigen Hexenmeisterknochen"
+t[1292098]="Gewundene Galgen"
 t[1292121]="Lord von Burg Shadowfang"
 t[1292139]="Schleimiger Kiefernzapfen"
 t[1292142]="Güte"
@@ -13520,12 +13613,18 @@ t[1292158]="Schattenblitz"
 t[1292160]="Düsternishülle"
 t[1292252]="Worgenbann"
 t[1292332]="Fisch zubereiten"
+t[1292352]="Ewig gebunden"
+t[1292358]="Ewig gebunden"
+t[1292369]="Verehrer von Ravus"
+t[1292374]="Verehrer von Darlissa"
+t[1292395]="Dolchfächer"
 t[1292497]="Gipfelwächter"
 t[1292532]="Ahnenschutz"
 t[1292546]="Dauer der Mechanik verringern - Verlangsamung/Bewegungseinschränkung 10"
 t[1292560]="Graben"
 t[1292573]="Wunde"
 t[1292575]="Nachtschleicher"
+t[1292587]="Rachegeister"
 t[1292594]="Schuldeneintreiben"
 t[1292647]="Herz durchstechen"
 t[1292657]="Ätzgift"
@@ -13612,10 +13711,12 @@ t[1293005]="Rüstung durchstechen"
 t[1293069]="Verstohlenheit 10"
 t[1293085]="9-60 Batteriepack"
 t[1293088]="9-60 Batteriepack"
+t[1293092]="Schattensphäre"
 t[1293183]="Dornenstachel"
 t[1293199]="Agamaggans Umklammerung"
 t[1293241]="Falke beschwören"
 t[1293242]="Gegenstand wiederverwerten"
+t[1293251]="Schattenwelle"
 t[1293306]="Grimmiger Fetisch"
 t[1293329]="Köder für Ghansurok"
 t[1293342]="Standhaftigkeit des Wächters"
@@ -13632,6 +13733,7 @@ t[1293518]="Grastöter"
 t[1293525]="Falke beschwören"
 t[1293526]="Falke beschwören"
 t[1293527]="Falke beschwören"
+t[1293537]="Überwältigende Macht"
 t[1293539]="Scharlachrote Vergeltung"
 t[1293540]="Verbesserte Wiederbelebung"
 t[1293542]="Chance auf Zauberunterbrechung für 'Blitzheilung' verringert"
@@ -13679,6 +13781,7 @@ t[1293986]="Teufelsenergien konsumieren"
 t[1294006]="Nahrhaftes Mahl"
 t[1294014]="Süßtatzenmarmelade"
 t[1294025]="Energetisieren"
+t[1294051]="Chaotischer Angriff"
 t[1294054]="Handschuhe - Lotusklaue"
 t[1294055]="Weißer Obsidian"
 t[1294063]="Verteidiger der Baumrindenfurbolgs"
@@ -13715,8 +13818,10 @@ t[1294909]="Verstärkt"
 t[1294911]="Verstärkt"
 t[1294913]="Verstärkt"
 t[1294939]="Schreckensfrostsäbel"
+t[1294969]="Truppen beschwören"
 t[1295039]="Schlangenfluch"
 t[1295064]="Schlund von Min'loth"
+t[1295195]="Schattenwelle"
 t[1295233]="Herz der Urzeit"
 t[1295267]="Durchnässte Stiefel"
 t[1295270]="Pfadbahnerprototyp"
@@ -13726,21 +13831,34 @@ t[1295298]="Kampfgedächtnis"
 t[1295387]="Ockerfarbenes Skelettschlachtross"
 t[1295543]="Spieler finden"
 t[1295608]="Schutzkerze"
+t[1295636]="Arkankaskade"
 t[1295639]="Sumpfgas der Flusslande"
 t[1295678]="Umbrabrauner Windschreiter"
 t[1295683]="Schneller umbrabrauner Windschreiter"
 t[1295688]="Tessas Tonikum"
+t[1295704]="Mal der Verdammnis"
 t[1295720]="Geringe Flamme erfüllen"
 t[1295736]="Felsbrocken von Bolder'ok"
 t[1295738]="Wildes Huhn beschwören"
 t[1295744]="Verrotten"
+t[1295767]="Mal des Chaos"
 t[1295805]="Salziger Meeresfrüchteeintopf"
 t[1295834]="Stinknormaler Bleichhauer"
+t[1295874]="Höllenfeuer"
 t[1296017]="Schriftrolle verstehen"
+t[1296109]="Gefäß platzieren"
+t[1296115]="Gefäß platzieren"
+t[1296116]="Gefäß platzieren"
+t[1296117]="Gefäß platzieren"
+t[1296118]="Gefäß platzieren"
+t[1296119]="Gefäß platzieren"
+t[1296149]="Die Irrwische wecken"
+t[1296189]="Gute Manieren"
 t[12962]="Eiserner Wille"
 t[1296202]="Rattenfamiliar"
 t[1296225]="Frostmesser erfüllen"
 t[12963]="Verbessertes Überwältigen"
+t[1296311]="Erblühen"
 t[1296317]="Kühne Ausbildung"
 t[1296347]="Kühne Ausbildung"
 t[1296348]="Kühne Ausbildung"
@@ -13752,9 +13870,14 @@ t[1296354]="Kühne Ausbildung"
 t[12964]="Entfesselter Zorn"
 t[1296534]="Streitross der Verlassenen beschwören"
 t[1296537]="Streitross der Verlassenen beschwören"
+t[1296539]="Wichtel beschwören"
+t[1296556]="Wichtel beschwören"
 t[1296564]="Lichbann"
 t[12966]="Schlaghagel"
 t[1296664]="Unwiderstehlicher Geruch"
+t[1296665]="Blutsaugender Stoß"
+t[1296695]="Teufelsinfusion"
+t[1296713]="Teufelsjäger beschwören"
 t[1296730]="Fehlflamme"
 t[1297085]="Auge des Einflusses"
 t[1297109]="Fuchsschwanzschutz"
@@ -13817,6 +13940,8 @@ t[1298517]="Buch der Toten"
 t[1298546]="Verfeinertes Gebräu sprenkeln"
 t[1298627]="Stinkendes Miasma"
 t[1298707]="Explosiver Runensplitter"
+t[1298919]="Flammennova"
+t[1298962]="Wütender Angriff"
 t[1299]="Frostwiderstand"
 t[1299026]="Fluch brechen"
 t[1299095]="Gut gespielt!"
@@ -13837,10 +13962,12 @@ t[1299740]="Blutkette"
 t[1299743]="Woge der Totengebeine"
 t[1299850]="Feuerball"
 t[1299869]="Leichenfresser"
+t[1299908]="Heilungszauberschutz"
 t[1299914]="Geistruferkilt"
 t[1299915]="Geistruferhandschuhe"
 t[1299916]="Geistrufermantelung"
 t[1299917]="Geistruferstiefel"
+t[1299929]="Feuernova"
 t[1299948]="Bluttrinker"
 t[130]="Langsamer Fall"
 t[1300001]="Schlaf widerstehen 03"
@@ -13848,10 +13975,15 @@ t[1300128]="Gefrierbrand"
 t[1300141]="Ende der Weisheit"
 t[1300180]="Verstohlenheit"
 t[1300185]="Tödliche Wunde"
+t[1300196]="Frostaura"
 t[1300209]="Keulen"
+t[1300334]="Gletscherrüstung"
+t[1300354]="Sternenregen"
 t[1300356]="Lebenskraft"
 t[1300364]="Bewacht"
+t[1300422]="Blitzeis"
 t[1300435]="Mondschatten"
+t[1300570]="Spalten"
 t[13006]="Schrumpfstrahl"
 t[1300663]="Sicheres Fallen 08"
 t[1300667]="Totem der Manaquelle"
@@ -13944,6 +14076,7 @@ t[1301625]="Flammenwandler"
 t[1301636]="Lastkodo"
 t[1301683]="Überschreibender Signalwirker für Erntearbeiter"
 t[1301707]="Briarwood-Rohr"
+t[1301752]="Splitter zusammenfügen"
 t[1301784]="Torhauslieferung platziert"
 t[13018]="Druckwelle"
 t[1301818]="Trägt glimmendes Räucherwerk"
@@ -13961,6 +14094,7 @@ t[1302196]="Präriewolfwelpen beschwören"
 t[1302205]="Gedankenzapfen"
 t[1302217]="Schlagen erfüllen"
 t[1302219]="Unheilsflamme erfüllen"
+t[1302223]="Siegel des Behüters ermächtigen"
 t[1302227]="Funken erfüllen"
 t[1302229]="Essen"
 t[1302264]="Wachsam"
@@ -14034,6 +14168,7 @@ t[1303853]="Gnomischer Müll"
 t[1303869]="Ruhestein werfen"
 t[1303979]="Wutanfall"
 t[1304473]="Dornenfluch"
+t[1304521]="Amethrax' Phasenwechsel"
 t[13049]="Großdrachenruf"
 t[1305116]="Grabmalstaub verstreuen"
 t[1305394]="Tödliche Wunde"
@@ -14194,6 +14329,8 @@ t[1308186]="Verbeulte Schutzbrille"
 t[1308246]="Fleisch einer heimtückischen Moderklaue"
 t[1308250]="Geschenk des Cenarius"
 t[1308283]="Schattenwindeichhörnchen beschwören"
+t[1308288]="Lebenspartner"
+t[1308291]="Lebenspartner"
 t[1308351]="Schneeläufer"
 t[1308352]="Schneeläufer"
 t[1308377]="Foliant von Dalaran herstellen"
@@ -14210,6 +14347,7 @@ t[1308769]="Talusverteidigung"
 t[1308770]="Talusverteidigung"
 t[1308777]="Schildstachel"
 t[1308816]="Stillwasserschreiter"
+t[1308858]="Hauen"
 t[1308870]="Rudi Rüssler beschwören"
 t[1308911]="Giftgriffsäuberung"
 t[1308913]="Manaklinge"
@@ -14217,6 +14355,8 @@ t[1308914]="Eismesser"
 t[1308917]="Mütterlicher Blick"
 t[1308935]="Schlag"
 t[1308939]="Totem der Ältesten"
+t[1308989]="Gebrochenes Herz"
+t[1309003]="Gebrochenes Herz"
 t[1309005]="Buriza-Do-Spieß"
 t[1309050]="Katzengestalt"
 t[1309062]="Götze der urtümlichen Anziehung"
@@ -14323,6 +14463,7 @@ t[1310994]="Schnelles Richturteil"
 t[1311015]="Bollwerk des Templers"
 t[1311034]="Eiserner Glaube"
 t[1311074]="Gesegnetes Richturteil"
+t[1311134]="Überwältigende Macht"
 t[1311505]="Geerdete Elektroschocks"
 t[1311590]="Lichtwacht"
 t[1311595]="Lichtwacht"
@@ -14349,6 +14490,7 @@ t[1312745]="Diabolos"
 t[1312880]="Krokiliskenbaby beschwören"
 t[1312955]="Dornen"
 t[1313]="Geisterrüstung"
+t[1313152]="Fluch des Berges"
 t[1313342]="Lichtblitz"
 t[1313343]="Lichtblitz"
 t[1313344]="Lichtblitz"
@@ -14572,6 +14714,7 @@ t[1320864]="Speer der Atal'ai reparieren"
 t[1320898]="Kristallherz werfen"
 t[1320925]="Entflammt"
 t[1321]="Geistbrand"
+t[1321022]="Bittere Kälte"
 t[1321200]="Tiefgrüne Meeresschildkröte"
 t[1321221]="Purpurroter Hahn"
 t[1321233]="Spektralwolfrudel"
@@ -14580,8 +14723,11 @@ t[1321504]="Geist der Shen'dorei"
 t[1321560]="Grabesschöpfung"
 t[1321587]="Fäulnisheilung"
 t[13219]="Wundgift"
+t[1321936]="Krankheitswolke"
+t[1321998]="Feuerbrand"
 t[1322]="Geistbrand II"
 t[13220]="Wundgift"
+t[1322000]="Flammenpuffer"
 t[13221]="Wundgift"
 t[1322218]="Heiliges Schmiedefeuer"
 t[1322295]="Feuerblitz"
@@ -16037,6 +16183,8 @@ t[18550]="Macht des Willens"
 t[18551]="Mentale Stärke"
 t[18559]="Dämonenhacke"
 t[1856]="Verschwinden"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["spell"]
 t[18560]="Mondstoff"
 t[18562]="Rasche Heilung"
 t[18564]="Atem"
@@ -16129,8 +16277,6 @@ t[18767]="Verbesserter Feuerstein"
 t[18768]="Verbesserter Feuerstein"
 t[18769]="Unheilige Macht"
 t[18774]="Verbesserter Zauberstein"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["spell"]
 t[18775]="Verbesserter Zauberstein"
 t[18787]="Himmelssegen"
 t[18788]="Dämonische Opferung"
@@ -19039,6 +19185,8 @@ t[3627]="Verjüngung"
 t[3630]="Wildtierwut III"
 t[3637]="Verbessertes Blocken III"
 t[363881]="GLUCK, GLUCK, GLUCK!"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["spell"]
 t[364159]="Gifte"
 t[364164]="Schwertschmiedemeister"
 t[364165]="Axtschmiedemeister"
@@ -19131,8 +19279,6 @@ t[3761]="Feine Ledertunika"
 t[3762]="Lederweste des Hügelwächters"
 t[3763]="Feiner Ledergürtel"
 t[3764]="Lederhandschuhe des Hügelwächters"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["spell"]
 t[3765]="Dunkle Lederhandschuhe"
 t[3766]="Dunkler Ledergürtel"
 t[3767]="Gürtel des Hügelwächters"
@@ -22041,6 +22187,8 @@ t[7108]="Feuchtes Handtuch"
 t[7109]="Plattenpanzer"
 t[712]="Sukkubus beschwören"
 t[7126]="Handgenähte Lederweste"
+end)()
+;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["spell"]
 t[7128]="Inneres Feuer"
 t[713]="Inkubus beschwören"
 t[7133]="Feine Lederhose"
@@ -22133,8 +22281,6 @@ t[7430]="Bogenlichtschraubenschlüssel"
 t[7443]="Brust - Schwache Intelligenz"
 t[7445]="Schwache Absorption"
 t[7446]="Geringe Absorption"
-end)()
-;(function() if not W["deDE"] then return end local t = D.loc["deDE"]["spell"]
 t[745]="Gespinst"
 t[7451]="Brust erfüllen - Schwache Willenskraft"
 t[7454]="Umhang - Schwacher Widerstand"
@@ -65703,9 +65849,12 @@ t[16560]="Ciudad de Dalaran"
 t[16562]="Laderas de Trabalomas"
 t[16577]="Campamento de la Vanguardia Thalassiana"
 t[1658]="Enclave Cenarion"
+t[16587]="Cumbres del Sur"
 t[1659]="Bancal del Artesano"
+t[16590]="Laberinto Verdeante"
 t[16591]="Clarofluvial"
 t[16593]="Isla de Zephras"
+t[16597]="Cima Hyjal"
 t[166]="Mansión Friogar"
 t[1660]="Bancal del Guerrero"
 t[16602]="Castillo Bandarion"
@@ -65793,6 +65942,7 @@ t[1678]="Saliente de Sofera"
 t[1679]="Daga de Corrahn"
 t[168]="La Costa Norte"
 t[1680]="La Punta"
+t[16805]="Sotoarboleda"
 t[1681]="Costa de la Neblina"
 t[1682]="Redil de Dandred"
 t[16820]="Mar Adusto"
@@ -65805,6 +65955,8 @@ t[16849]="Cima de la Eternidad"
 t[16853]="Laderas Máculas"
 t[16867]="Santuario de Aviana"
 t[16868]="Reposo del Luto"
+t[16870]="Caída de Archimonde"
+t[16871]="Cavernas del Túmulo"
 t[16876]="Excavación de Whelgar"
 t[16877]="Marjal Perdido"
 t[16878]="Fronda del Acechador"
@@ -65852,7 +66004,18 @@ t[17066]="Aguas Infestadas de Tiburones"
 t[17144]="Retiro de Malorne"
 t[17145]="Cuna de la Tranquilidad"
 t[1717]="Horado Rajacieno"
+t[17179]="Caverna Fulgurante"
 t[1718]="El Gran Elevador"
+t[17180]="Cavernas del Túmulo"
+t[17181]="Prisión de Vor'danar"
+t[17182]="Cámara de las Cadenas"
+t[17183]="Guarida Faucenegra"
+t[17184]="Trono del Cuervo"
+t[17185]="Bosque Fúngico"
+t[17186]="Gruta Luminosa"
+t[17187]="Hoya de la Seda"
+t[17188]="Guarida del Vidente"
+t[17189]="La Extensión Sombría"
 t[17191]="Mansión Mantoniebla"
 t[172]="Isla de Fenris"
 t[17203]="Puerto de Ventormenta"

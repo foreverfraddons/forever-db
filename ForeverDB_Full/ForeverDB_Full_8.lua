@@ -3,6 +3,7 @@ ForeverDBFull = ForeverDBFull or {}
 local D = ForeverDBFull
 D.spell = D.spell or {}
 ;(function() local t = D.spell
+t[11450]={cast=3000,n="Elixir of Defense",reag={[3355]=1,[3372]=1,[3821]=1},rng={0,0},school=1}
 t[11451]={cast=3000,n="Oil of Immolation",reag={[3821]=1,[4625]=1,[8925]=1},rng={0,0},school=1}
 t[11452]={cast=3000,n="Restorative Potion",reag={[3821]=1,[7067]=1,[8925]=1},rng={0,0},school=1}
 t[11453]={cast=3000,n="Magic Resistance Potion",reag={[3358]=1,[8831]=1,[8925]=1},rng={0,0},school=1}
@@ -24,9 +25,9 @@ t[11470]={ad="Target takes 17 damage every $t1 seconds.",cast=0,dur=12000,lvl=46
 t[11471]={ad="Target takes 12 damage every $t1 seconds.",cast=0,dur=12000,lvl=38,n="Deadly Toxin II",r="Rank 2",rng={0,5},school=8}
 t[11472]={cast=3000,n="Elixir of Greater Strength",reag={[8838]=1,[8846]=1,[8925]=1},rng={0,0},school=1}
 t[11473]={cast=3000,focus=2248,n="Ghost Dye",reag={[4342]=1,[8845]=2,[8925]=1},rng={0,0},school=1}
-t[11474]={ad="Shadow damage dealt by spells and abilities is increased by up to 40.",cast=0,ccd=1000,d="Increases spell shadow damage by up to 40 for 30 min.",dur=1800000,n="Shadow Power",rng={0,0},school=4}
+t[11474]={ad="Shadow damage dealt by spells and abilities is increased by up to 40.",cast=0,ccd=1000,d="Increases spell shadow damage by up to 40 for 1 hour.",dur=3600000,n="Shadow Power",rng={0,0},school=4}
 t[11475]={cast=0,dur=-1,lvl=1,n="Summon Stormwind City Guard",rng={0,0},school=1}
-t[11476]={cast=3000,n="Elixir of Shadow Power",reag={[8845]=3,[8925]=1},rng={0,0},school=1}
+t[11476]={cast=3000,n="Elixir of Shadow Power",reag={[8845]=2,[8925]=1},rng={0,0},school=1}
 t[11477]={cast=3000,n="Potion of Demon Slaying",reag={[8845]=1,[8846]=1,[8925]=1},rng={0,0},school=1}
 t[11478]={cast=3000,n="Draught of Detect Demon",reag={[8846]=2,[8925]=1},rng={0,0},school=1}
 t[11479]={cast=25000,cd=3600000,d="Transmute a bar of Iron into a bar of Gold.\n\nThis lesser transmutation may only be performed once per hour.",n="Transmute: Iron to Gold",reag={[3575]=1},rng={0,0},school=1}
@@ -144,7 +145,7 @@ t[11693]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][
 t[11694]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=52,cast=0,cost=62,d="Gives 149 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=52,n="Health Funnel",ptype=-2,r="Rank 6",rng={0,20},school=32}
 t[11695]={ad="Transferring Life.$?s18703[ Threat generation increased by $w3%.][]",base=60,cast=0,cost=79,d="Gives 191.2 health to the caster's pet every second for 10 sec as long as the caster channels. Generates reduced threat.",dur=10000,gcd=1500,lvl=60,n="Health Funnel",ptype=-2,r="Rank 7",rng={0,20},school=32}
 t[11698]={cast=0,n="Health Funnel",r="Rank 7",rng={0,100},school=1}
-t[11699]={ad="Drains 39 health every $t1 second to the caster.",base=46,cast=0,cost=240,d="Transfers 39 health every $t1 second from the target to the caster. Lasts 5 sec.\n",dur=5000,gcd=1500,lvl=46,max=51,n="Drain Life",r="Rank 5",rng={0,20},school=32}
+t[11699]={ad="Drains 43 health every $t1 second to the caster.",base=46,cast=0,cost=240,d="Transfers 43 health every $t1 second from the target to the caster. Lasts 5 sec.\n",dur=5000,gcd=1500,lvl=46,max=51,n="Drain Life",r="Rank 5",rng={0,20},school=32}
 t[11700]={ad="Drains 51 health every $t1 second to the caster.",base=54,cast=0,cost=300,d="Transfers 51 health every $t1 second from the target to the caster. Lasts 5 sec.",dur=5000,gcd=1500,lvl=54,max=59,n="Drain Life",r="Rank 6",rng={0,20},school=32}
 t[11703]={ad="Drains 99 Mana each second to the caster.",base=44,cast=0,cost=225,d="Transfers 99 Mana every $t1 sec from the target to the caster. Lasts 5 sec.",dur=5000,gcd=1500,lvl=44,max=49,n="Drain Mana",r="Rank 3",rng={0,20},school=32}
 t[11704]={ad="Drains 136 Mana each second to the caster.",base=54,cast=0,cost=310,d="Transfers 136 Mana every $t1 sec from the target to the caster. Lasts 5 sec.",dur=5000,gcd=1500,lvl=54,max=59,n="Drain Mana",r="Rank 4",rng={0,20},school=32}
@@ -435,7 +436,7 @@ t[12288]={base=1,cast=0,d="Increases the duration of your Pummel ability by $/10
 t[12289]={base=1,cast=0,d="Gives your Hamstring ability a 0% chance to immobilize the target for 5 sec.",lvl=1,n="Improved Hamstring",rng={0,0},school=1}
 t[12290]={base=1,cast=0,d="Increases the critical strike chance of your Overpower ability by 25%.",lvl=1,n="Improved Overpower",r="Rank 1",rng={0,0},school=1}
 t[12292]={ad="Your next $n melee attacks strike an additional nearby opponent.",base=30,cast=0,cd=30000,cost=300,d="Your next $n melee attacks strike an additional nearby opponent.",dur=20000,lvl=30,n="Sweeping Strikes",ptype=1,rng={0,0},school=1}
-t[12294]={ad="Healing effects reduced by 50%.",base=40,cast=0,ccd=6000,cost=300,d="A vicious strike that deals weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",dur=10000,gcd=1500,lvl=40,n="Mortal Strike",ptype=1,r="Rank 1",rng={0,5},school=1}
+t[12294]={ad="Healing effects reduced by 50%.",base=40,cast=0,ccd=6000,cost=300,d="A vicious strike that deals 150% weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",dur=10000,gcd=1500,lvl=40,n="Mortal Strike",ptype=1,r="Rank 1",rng={0,5},school=1}
 t[12295]={base=1,cast=0,d="Tactical Mastery lets you retain up to an additional 15 Rage when you change stances.",lvl=1,n="Improved Tactical Mastery",rng={0,0},school=1}
 t[12296]={base=1,cast=0,d="Generates 1 Rage every 3 sec while in combat, and reduces Rage loss while out of combat by 30%.",lvl=1,n="Anger Management",rng={0,0},school=1}
 t[12297]={base=1,cast=0,d="Increases your Defense Skill by 20.",lvl=1,n="Anticipation",rng={0,0},school=1}
@@ -450,7 +451,7 @@ t[12310]={cast=0,d="Allows 10% of your Health regeneration to work while in comb
 t[12311]={base=1,cast=0,d="Gives your Shield Bash ability a 100% chance to Silence the target for 3 sec.",lvl=1,n="Improved Shield Bash",rng={0,0},school=1}
 t[12312]={base=1,cast=0,d="Reduces the cooldown of your Shield Wall ability by ${660000/-60000}.1 min.",lvl=1,n="Improved Shield Wall",rng={0,0},school=1}
 t[12313]={base=1,cast=0,d="Reduces the cooldown of your Disarm ability by $/1000;s1 secs.",lvl=1,n="Improved Disarm",rng={0,0},school=1}
-t[12317]={cast=0,d="Gives you a $h% chance to deal 0% increased Physical damage for 12 sec after being the victim of any damaging attack.",lvl=1,n="Enrage",rng={0,0},school=1}
+t[12317]={cast=0,d="Gives you a 30% chance to deal 0% increased Physical damage after being the victim of any damaging attack, and a $h% chance to deal 0% increased Physical damage after being the victim of a Critical Strike. Lasts 12 sec.",lvl=1,n="Enrage",rng={0,0},school=1}
 t[12318]={base=1,cast=0,d="Increases the melee attack power bonus of your Battle Shout by 5%.",lvl=1,n="Improved Battle Shout",r="Rank 1",rng={0,0},school=1}
 t[12319]={base=1,cast=0,d="Increases your melee attack speed by 1% for your next $12966n swings after dealing a melee critical strike.",lvl=1,n="Flurry",rng={0,0},school=1}
 t[12320]={base=1,cast=0,d="Improves your chance to get a critical strike with melee attacks by 5%.",lvl=1,n="Cruelty",rng={0,0},school=1}
@@ -755,8 +756,8 @@ t[13022]={ad="Fire and Arcane spells are reflected to the caster",cast=0,d="Refl
 t[13028]={cast=3000,focus=4,n="Goldthorn Tea",reag={[159]=1,[3821]=1},rng={0,0},school=1}
 t[13029]={cast=0,n=" Goldthorn Tea",rng={0,100},school=1}
 t[13030]={cast=0,n="Mighty Troll's Blood Elixir",rng={0,100},school=1}
-t[13031]={ad="Absorbs $w1 damage and increases Frost damage dealt by $w2%.",base=46,cast=0,ccd=30000,cost=360,d="Shield yourself, absorbing ${542+($SPFR*0.1)*(0/100+1)} damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",dur=60000,gcd=1500,lvl=46,max=52,n="Ice Barrier",r="Rank 2",rng={0,0},school=16}
-t[13032]={ad="Absorbs $w1 damage and increases Frost damage dealt by $w2%.",base=52,cast=0,ccd=30000,cost=420,d="Shield yourself, absorbing ${671+($SPFR*0.1)*(0/100+1)} damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",dur=60000,gcd=1500,lvl=52,max=58,n="Ice Barrier",r="Rank 3",rng={0,0},school=16}
+t[13031]={ad="Absorbs $w1 damage and increases Frost damage dealt by $w2%.",base=46,cast=0,ccd=30000,cost=360,d="Shield yourself, absorbing ${650+($SPFR*0.1)*(0/100+1)} damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",dur=60000,gcd=1500,lvl=46,max=52,n="Ice Barrier",r="Rank 2",rng={0,0},school=16}
+t[13032]={ad="Absorbs $w1 damage and increases Frost damage dealt by $w2%.",base=52,cast=0,ccd=30000,cost=420,d="Shield yourself, absorbing ${738+($SPFR*0.1)*(0/100+1)} damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",dur=60000,gcd=1500,lvl=52,max=58,n="Ice Barrier",r="Rank 3",rng={0,0},school=16}
 t[13033]={ad="Absorbs $w1 damage and increases Frost damage dealt by $w2%.",base=58,cast=0,ccd=30000,cost=480,d="Shield yourself, absorbing ${811+($SPFR*0.1)*(0/100+1)} damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",dur=60000,gcd=1500,lvl=58,max=64,n="Ice Barrier",r="Rank 4",rng={0,0},school=16}
 t[13044]={cast=0,d="Sends player to Razelikh's plateau.",lvl=1,max=1,n="Teleport to Ground",rng={0,20},school=1}
 t[13049]={cast=0,ccd=45000,d="Calls forth an Emerald Dragon Whelp to protect you in battle for a short period of time.",dur=15000,lvl=60,max=60,n="Dragon's Call",rng={0,0},school=1}
@@ -1980,7 +1981,7 @@ t[15347]={cast=0,lvl=20,n="Seal of Reckoning Effect",rng={0,0},school=2}
 t[15366]={ad="Increases chance for a melee, ranged, or spell critical by 5% and all attributes by 15. No effect while in a raid instance.",cast=0,d="Increases chance for a melee, ranged, or spell critical by 5% and all attributes by 15 for 1 hour.",dur=3600000,gcd=1500,lvl=50,n="Songflower Serenade",rng={0,30},school=8}
 t[15367]={cast=0,d="+130 Armor.",n="Increased Armor 130",rng={0,0},school=1}
 t[15388]={cast=0,n="Item +HP Leg R1",rng={0,0},school=1}
-t[15389]={cast=4000,d="Permanently adds 100 hit points to a leg or head slot item. Does not stack with other enchantments for the selected equipment slot.",n="Lesser Arcane Amalgamation",rng={0,0},school=1}
+t[15389]={cast=4000,d="Permanently adds 150 hit points to a leg or head slot item. Does not stack with other enchantments for the selected equipment slot.",n="Lesser Arcane Amalgamation",rng={0,0},school=1}
 t[15390]={cast=0,n="Item +AC Leg R1",rng={0,0},school=1}
 t[15391]={cast=4000,d="Permanently adds 125 armor to a leg or head slot item. Does not stack with other enchantments for the selected equipment slot.",n="Lesser Arcane Amalgamation",rng={0,0},school=1}
 t[15392]={cast=0,d="Reduces the cooldown of your Psychic Scream spell by $/1000;s1 sec.",n="Improved Psychic Scream",rng={0,0},school=1}
@@ -2506,7 +2507,7 @@ t[16172]={ad="Stamina reduced by 1.",cast=0,d="Reduces an enemy's Stamina by 1 f
 t[16173]={cast=0,d="Reduces the Mana cost of your totems and any spells that summon or move them by 5%.",n="Totemic Focus",rng={0,0},school=1}
 t[16176]={cast=0,d="Increases your target's armor value by 0% for 15 sec after getting a critical effect from one of your healing spells.",n="Ancestral Healing",rng={0,0},school=1}
 t[16177]={ad="Increases your armor value from items by $w1%.",cast=0,d="Increases your armor value from items by 8%.",dur=15000,n="Ancestral Fortitude",rng={0,100},school=8}
-t[16178]={cast=0,d="Increases the effectiveness of your healing spells by 10%.",n="Purification",rng={0,0},school=1}
+t[16178]={cast=0,d="Increases the effectiveness of your healing spells by 10% and reduces the cast time of Healing Wave and Chain Heal by ${500/-1000}.1 sec.",n="Purification",rng={0,0},school=1}
 t[16179]={cast=0,d="Reduces the Mana cost of your healing spells by 5% and improves your chance to hit by 5%.",n="Tidal Focus",rng={0,0},school=1}
 t[16180]={cast=0,d="Improves your chance to hit by 1%.",n="Nature's Guidance",r="Rank 1",rng={0,0},school=1}
 t[16181]={cast=0,d="Gives your healing spells a 70% chance to not lose casting time when you take damage.",n="Healing Focus",rng={0,0},school=1}
@@ -2516,8 +2517,8 @@ t[16186]={ad="11 Nature damage inflicted every $t2 sec.",cast=0,d="Inflicts 250 
 t[16187]={cast=0,d="Increases the effect of your Mana Spring Totem by 5% and increases the effect of your Healing Stream Totem by 5%.",n="Restorative Totems",rng={0,0},school=1}
 t[16188]={ad="Your next Nature spell with a casting time less than 10 secs will be an instant cast spell.",base=1,cast=0,cd=180000,d="When activated, your next Nature spell with a casting time less than 10 sec. becomes an instant cast spell.",dur=-1,lvl=1,n="Nature's Swiftness",rng={0,0},school=1}
 t[16189]={base=1,cast=0,d="The radius of your totems that affect friendly targets is increased to 30 yd.",lvl=1,n="Totemic Mastery",rng={0,0},school=1}
-t[16190]={base=1,cast=0,ccd=300000,cost=10,d="Summons a Mana Tide Totem with 5 health at the feet of the caster for ${13 sec-1} sec that restores 88 mana every $16191t1 seconds to group members within $16191a1 yards.",dur=13000,gcd=1000,lvl=1,n="Mana Tide Totem",r="Rank 1",rng={0,0},school=16}
-t[16191]={ad="Gain 88 mana every $t1 seconds.",base=1,cast=0,d="$@spelldesc16190",lvl=1,n="Mana Tide",r="Rank 1",rng={0,0},school=8}
+t[16190]={base=1,cast=0,ccd=300000,cost=10,d="Summons a Mana Tide Totem with 5 health at the feet of the caster for ${13 sec-1} sec that restores 110 mana every $16191t1 seconds to group members within $16191a1 yards.",dur=13000,gcd=1000,lvl=1,n="Mana Tide Totem",r="Rank 1",rng={0,0},school=16}
+t[16191]={ad="Gain 110 mana every $t1 seconds.",base=1,cast=0,d="$@spelldesc16190",lvl=1,n="Mana Tide",r="Rank 1",rng={0,0},school=8}
 t[16194]={cast=0,d="Increases the critical effect chance of your healing spells by 1%.",n="Tidal Mastery",rng={0,0},school=1}
 t[16195]={cast=2000,d="Place 7 Magic Knucklebones in the Charm Pouch to create a Knucklebone Pouch.",n="Create Knucklebone Pouch",reag={[12440]=6,[12442]=1},rng={0,0},school=1}
 t[16196]={cast=0,d="Improves your chance to hit by 2%.",n="Nature's Guidance",r="Rank 2",rng={0,0},school=1}
@@ -2909,9 +2910,9 @@ t[16850]={cast=0,d="Your Starfire spell has a 15% chance to stun its target for 
 t[16856]={ad="Healing effects reduced by 50%.",cast=0,d="Inflicts 200% weapon damage and leaves the target wounded, reducing the effectiveness of any healing by 50% for 5 sec.",dur=5000,lvl=1,n="Mortal Strike",ptype=1,rng={0,5},school=1}
 t[16858]={cast=0,d="Increases the Attack Power reduction of your Demoralizing Roar by 8% and the damage caused by your Ferocious Bite by 3%.",n="Feral Aggression",r="Rank 1",rng={0,0},school=1}
 t[16859]={cast=0,d="Increases the Attack Power reduction of your Demoralizing Roar by 16% and the damage caused by your Ferocious Bite by 6%.",n="Feral Aggression",r="Rank 2",rng={0,0},school=1}
-t[16860]={cast=0,d="Increases the Attack Power reduction of your Demoralizing Roar by 24% and the damage caused by your Ferocious Bite by 9%.",n="Feral Aggression",r="Rank 3",rng={0,0},school=1}
 end)()
 ;(function() local t = D.spell
+t[16860]={cast=0,d="Increases the Attack Power reduction of your Demoralizing Roar by 24% and the damage caused by your Ferocious Bite by 9%.",n="Feral Aggression",r="Rank 3",rng={0,0},school=1}
 t[16861]={cast=0,d="Increases the Attack Power reduction of your Demoralizing Roar by 32% and the damage caused by your Ferocious Bite by 12%.",n="Feral Aggression",r="Rank 4",rng={0,0},school=1}
 t[16862]={cast=0,d="Increases the Attack Power reduction of your Demoralizing Roar by 40% and the damage caused by your Ferocious Bite by 15%.",n="Feral Aggression",r="Rank 5",rng={0,0},school=1}
 t[16864]={base=20,cast=0,d="Your spells and attacks have a chance to grant you Clearcasting, reducing the Mana, Rage, or Energy cost of your next damage or healing spell or offensive ability by 100%. Clearcasting is not consumed by Wrath or by spells or abilities that cost no resources.",lvl=20,n="Omen of Clarity",rng={0,0},school=8}
@@ -3007,7 +3008,7 @@ t[17013]={ad="Increases Agility by 10.",cast=0,d="Increases Agility by 10.",dur=
 t[17014]={ad="10 damage inflicted to melee attackers.",cast=500,d="Encases the caster in a shield of bone shards for 10 sec. The sharpened fragments deal 10 damage to melee attackers.",dur=10000,n="Bone Shards",rng={0,0},school=1}
 t[17015]={cast=2500,n="Destroy Tent",rng={0,10},school=1}
 t[17016]={cast=2300,d="Place in the doorway at one of Andorhal's ruined towers as a magical marker for future troop movement.",dur=45000,focus=805,n="Placing Beacon Torch",rng={0,5},school=1}
-t[17038]={ad="Increases size, and melee attack power by 35.",cast=0,d="Increases your melee attack power by 35 and size for 20 min.",dur=1200000,n="Winterfall Firewater",rng={0,0},school=1}
+t[17038]={ad="Increases size, and melee attack power by 35.",cast=0,d="Increases your melee attack power by 35 and size for 30 min.",dur=1800000,n="Winterfall Firewater",rng={0,0},school=1}
 t[17039]={cast=0,d="Allows a blacksmith to make special Swords that are unavailable to the typical artisan weaponsmith.",n="Master Swordsmith",rng={0,0},school=1}
 t[17040]={cast=0,d="Allows a blacksmith to make special maces and hammers that are unavailable to the typical artisan weaponsmith.",n="Master Hammersmith",rng={0,0},school=1}
 t[17041]={cast=0,d="Allows a blacksmith to make special axes that are unavailable to the typical artisan weaponsmith.",n="Master Axesmith",rng={0,0},school=1}
@@ -3231,10 +3232,10 @@ t[17350]={ad="Chance to block increased by 18%.",cast=0,d="Has a chance when str
 t[17351]={ad="Chance to block increased by 18%.",cast=0,d="Chance to block increased by 18%.",dur=10000,lvl=55,n="Argent Dawn",rng={0,0},school=1}
 t[17352]={ad="Attack Power increased by 100. Attack Power against Undead increased by 100.",cast=0,d="Increases Attack Power by 100, and Attack Power against Undead by an additional 100 for 10 sec.",dur=10000,n="Argent Avenger",rng={0,0},school=1}
 t[17353]={cast=0,d="Shoots at an enemy, inflicting Physical damage.",lvl=20,n="Shoot",rng={0,100},school=1}
-t[17354]={base=38,cast=0,ccd=300000,cost=20,d="Summons a Mana Tide Totem with 5 health at the feet of the caster for ${13 sec-1} sec that restores 133 mana every $17355t1 seconds to group members within $17355a1 yards.",dur=13000,gcd=1000,lvl=38,n="Mana Tide Totem",r="Rank 2",rng={0,0},school=16}
-t[17355]={ad="Gain 133 mana every $t1 seconds.",base=38,cast=0,lvl=38,n="Mana Tide",r="Rank 2",rng={0,0},school=8}
-t[17359]={base=48,cast=0,ccd=300000,cost=30,d="Summons a Mana Tide Totem with 5 health at the feet of the caster for ${13 sec-1} sec that restores 197 mana every $17360t1 seconds to group members within $17360a1 yards.",dur=13000,gcd=1000,lvl=48,n="Mana Tide Totem",r="Rank 3",rng={0,0},school=16}
-t[17360]={ad="Gain 197 mana every $t1 seconds.",base=48,cast=0,lvl=48,n="Mana Tide",r="Rank 3",rng={0,0},school=8}
+t[17354]={base=38,cast=0,ccd=300000,cost=20,d="Summons a Mana Tide Totem with 5 health at the feet of the caster for ${13 sec-1} sec that restores 166 mana every $17355t1 seconds to group members within $17355a1 yards.",dur=13000,gcd=1000,lvl=38,n="Mana Tide Totem",r="Rank 2",rng={0,0},school=16}
+t[17355]={ad="Gain 166 mana every $t1 seconds.",base=38,cast=0,lvl=38,n="Mana Tide",r="Rank 2",rng={0,0},school=8}
+t[17359]={base=48,cast=0,ccd=300000,cost=30,d="Summons a Mana Tide Totem with 5 health at the feet of the caster for ${13 sec-1} sec that restores 246 mana every $17360t1 seconds to group members within $17360a1 yards.",dur=13000,gcd=1000,lvl=48,n="Mana Tide Totem",r="Rank 3",rng={0,0},school=16}
+t[17360]={ad="Gain 246 mana every $t1 seconds.",base=48,cast=0,lvl=48,n="Mana Tide",r="Rank 3",rng={0,0},school=8}
 t[17364]={ad="Increases damage taken from the Shaman's next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20%.",base=40,cast=0,cd=8000,d="Instantly strike for 100% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec.",dur=12000,gcd=1500,lvl=40,n="Stormstrike",pct=8,rng={0,5},school=1}
 t[17366]={cast=0,cost=95,d="Inflicts Fire damage to nearby enemies.",lvl=20,n="Fire Nova",rng={0,0},school=4}
 t[17367]={cast=0,d="Increases damage and healing done by magical spells and effects by up to 32.",dur=-1,n="Increase Spell Dam 32",rng={0,0},school=8}
@@ -3335,7 +3336,7 @@ t[17534]={cast=0,ccd=10000,d="Restores 1750 health.",n="Healing Potion",rng={0,0
 t[17535]={ad="Intellect and Spirit increased by 18.",cast=0,d="Increases Intellect and Spirit by 18 for 1 hour.",dur=3600000,n="Elixir of the Sages",rng={0,0},school=1}
 t[17536]={cast=4500,d="Awaken the sleeping druid.",n="Awaken Kerlonian",rng={0,5},school=1}
 t[17537]={ad="Strength and Stamina increased by 18.",cast=0,d="Increases Strength and Stamina by 18 for 1 hour.",dur=3600000,n="Elixir of Brute Force",rng={0,0},school=1}
-t[17538]={ad="Agility increased by $w1 and critical hit chance increases by $w2%.",cast=0,d="Increases Agility by 25 and chance to get a critical hit by 2%. Lasts for 30 min.",dur=1800000,n="Elixir of the Mongoose",rng={0,0},school=1}
+t[17538]={ad="Agility increased by $w1 and critical hit chance increases by $w2%.",cast=0,d="Increases Agility by 25 and chance to get a critical hit by 2%. Lasts for 1 hour.",dur=3600000,n="Elixir of the Mongoose",rng={0,0},school=1}
 t[17539]={ad="Magical damage dealt by spells and abilities is increased by up to 35.",cast=0,ccd=1000,d="Increases spell damage by up to 35 for 1 hour.",dur=3600000,n="Greater Arcane Elixir",rng={0,0},school=1}
 t[17540]={ad="Increased armor.",cast=0,ccd=60000,d="Increases armor by 2000 for 2 min.",dur=120000,n="Greater Stoneshield",rng={0,0},school=1}
 t[17543]={ad="Absorbs $w1 fire damage.",cast=0,ccd=1000,d="Absorbs 2600 fire damage.  Lasts 2 min.",dur=120000,n="Fire Protection",rng={0,0},school=4}
@@ -3347,8 +3348,8 @@ t[17548]={ad="Absorbs $w1 shadow damage.",cast=0,ccd=1000,d="Absorbs 2600 shadow
 t[17549]={ad="Absorbs $w1 arcane damage.",cast=0,ccd=1000,d="Absorbs 2600 arcane damage.  Lasts 2 min.",dur=120000,n="Arcane Protection",rng={0,0},school=4}
 t[17550]={cast=0,d="Attempts to remove one Curse or Bane, one Disease and one Poison from the Imbiber.",max=57,n="Purification",rng={0,0},school=1}
 t[17551]={cast=3000,n="Stonescale Oil",reag={[3372]=1,[13422]=1},rng={0,0},school=1}
-t[17552]={cast=3000,n="Mighty Rage Potion",reag={[8846]=3,[8925]=1},rng={0,0},school=1}
-t[17553]={cast=3000,n="Superior Mana Potion",reag={[8838]=2,[8839]=2,[8925]=1},rng={0,0},school=1}
+t[17552]={cast=3000,n="Mighty Rage Potion",reag={[8846]=2,[8925]=1},rng={0,0},school=1}
+t[17553]={cast=3000,n="Superior Mana Potion",reag={[8838]=1,[8839]=1,[8925]=1},rng={0,0},school=1}
 t[17554]={cast=3000,n="Elixir of Greater Defense",reag={[8838]=1,[8925]=1,[13423]=2},rng={0,0},school=1}
 t[17555]={cast=3000,n="Elixir of the Sages",reag={[8925]=1,[13463]=1,[13466]=2},rng={0,0},school=1}
 t[17557]={cast=3000,n="Elixir of Brute Force",reag={[8846]=2,[8925]=1,[13466]=2},rng={0,0},school=1}
@@ -3364,14 +3365,14 @@ t[17567]={cast=1000,cd=5000,d="Right Click to summon and dismiss your Blood Parr
 t[17570]={cast=3000,n="Greater Stoneshield Potion",reag={[8925]=1,[10620]=1,[13423]=3},rng={0,0},school=1}
 t[17571]={cast=3000,n="Elixir of the Mongoose",reag={[8925]=1,[13465]=2,[13466]=2},rng={0,0},school=1}
 t[17572]={cast=3000,n="Purification Potion",reag={[8925]=1,[13466]=2,[13467]=2},rng={0,0},school=1}
-t[17573]={cast=3000,n="Greater Arcane Elixir",reag={[8925]=1,[13463]=3,[13465]=1},rng={0,0},school=1}
+t[17573]={cast=3000,n="Greater Arcane Elixir",reag={[8925]=1,[13463]=2,[13465]=1},rng={0,0},school=1}
 t[17574]={cast=3000,n="Greater Fire Protection Potion",reag={[7068]=1,[8925]=1,[13463]=1},rng={0,0},school=1}
 t[17575]={cast=3000,n="Greater Frost Protection Potion",reag={[7070]=1,[8925]=1,[13463]=1},rng={0,0},school=1}
 t[17576]={cast=3000,n="Greater Nature Protection Potion",reag={[7067]=1,[8925]=1,[13463]=1},rng={0,0},school=1}
 t[17577]={cast=3000,n="Greater Arcane Protection Potion",reag={[8925]=1,[11176]=1,[13463]=1},rng={0,0},school=1}
 t[17578]={cast=3000,n="Greater Shadow Protection Potion",reag={[3824]=1,[8925]=1,[13463]=1},rng={0,0},school=1}
 t[17579]={cast=3000,n="Greater Holy Protection Potion",reag={[7069]=1,[8925]=1,[13463]=1},rng={0,0},school=1}
-t[17580]={cast=3000,n="Major Mana Potion",reag={[8925]=1,[13463]=3,[13467]=2},rng={0,0},school=1}
+t[17580]={cast=3000,n="Major Mana Potion",reag={[8925]=1,[13463]=2,[13467]=1},rng={0,0},school=1}
 t[17586]={cast=3000,d="Teaches you how to make a Major Healing Potion.",n="Recipe: Major Healing Potion",rng={0,100},school=1}
 t[17607]={cast=0,n="Portal Effect: Ironforge",rng={0,5},school=1}
 t[17608]={cast=0,n="Portal Effect: Darnassus",rng={0,5},school=1}
@@ -3399,10 +3400,10 @@ t[17631]={cast=0,d="Inflicts Shadow damage to nearby enemies and hits them with 
 t[17632]={cast=60000,focus=663,n="Alchemist's Stone",reag={[7076]=8,[7078]=8,[7080]=8,[7082]=8,[9262]=2,[12803]=8,[13468]=4},rng={0,0},school=1}
 t[17633]={ad="Casting speed increased by 66%.",cast=0,cost=10,d="Increases an ally's casting speed by 66% for 30 sec.",dur=30000,lvl=1,n="Arcane Focus",rng={0,30},school=64}
 t[17634]={cast=25000,focus=663,n="Flask of Petrification",reag={[8925]=1,[13423]=30,[13465]=10,[13468]=1},rng={0,0},school=1}
-t[17635]={cast=25000,focus=663,n="Flask of the Titans",reag={[8846]=30,[8925]=1,[13423]=10,[13468]=1},rng={0,0},school=1}
-t[17636]={cast=25000,focus=663,n="Flask of Distilled Wisdom",reag={[8925]=1,[13463]=30,[13467]=10,[13468]=1},rng={0,0},school=1}
-t[17637]={cast=25000,focus=663,n="Flask of Supreme Power",reag={[8925]=1,[13463]=30,[13465]=10,[13468]=1},rng={0,0},school=1}
-t[17638]={cast=25000,focus=663,n="Flask of Chromatic Resistance",reag={[8925]=1,[13465]=10,[13467]=30,[13468]=1},rng={0,0},school=1}
+t[17635]={cast=25000,focus=663,n="Flask of the Titans",reag={[8846]=20,[8925]=1,[13423]=6,[13468]=1},rng={0,0},school=1}
+t[17636]={cast=25000,focus=663,n="Flask of Distilled Wisdom",reag={[8925]=1,[13463]=20,[13467]=6,[13468]=1},rng={0,0},school=1}
+t[17637]={cast=25000,focus=663,n="Flask of Supreme Power",reag={[8925]=1,[13463]=20,[13465]=6,[13468]=1},rng={0,0},school=1}
+t[17638]={cast=25000,focus=663,n="Flask of Chromatic Resistance",reag={[8925]=1,[13465]=6,[13467]=20,[13468]=1},rng={0,0},school=1}
 t[17639]={ad="Chance to hit with attacks reduced by 10%.",cast=2000,d="Reduces an enemy's chance to hit with attacks by 10% for 12 sec.",dur=12000,lvl=60,n="Wail of the Banshee",rng={0,30},school=32}
 t[17646]={cast=2000,dur=120000,n="Summon Onyxia Whelp",rng={0,10},school=1}
 t[17647]={cast=0,dur=-1,lvl=1,n="Create Onyxia Spawner",rng={0,10},school=1}
@@ -4352,7 +4353,7 @@ t[19185]={ad="Immobile.",cast=0,dur=5000,n="Entrapment",rng={0,50000},school=1}
 t[19194]={cast=0,d="Gives the caster 0 extra $lattack:attacks;.",dur=-1,lvl=62,n="Double Attack",rng={0,0},school=1}
 t[19195]={cast=0,dur=-1,n="Hate to 90%",rng={0,0},school=1}
 t[19196]={cast=0,d="Charges an enemy, inflicting 1000 damage to the target and any of its nearby allies, as well as knocking them all back.",lvl=62,n="Surge",ptype=1,rng={0,40},school=1}
-t[19199]={cast=0,ccd=10000,d="Restores 1750 health and mana.",lvl=55,n="Tea with Sugar",rng={0,0},school=1}
+t[19199]={cast=0,ccd=10000,d="Restores 1750 health and 1400 mana.",lvl=55,n="Tea with Sugar",rng={0,0},school=1}
 t[19204]={cast=3000,d="Teaches you how to craft Devilsaur Gauntlets.",n="Pattern: Devilsaur Gauntlets",rng={0,100},school=1}
 t[19213]={cast=0,d="Teaches you how to craft an Onyxia Scale Cloak.",n=" Pattern: Onyxia Scale Cloak",rng={0,100},school=1}
 t[19223]={cast=0,lvl=20,n="Surge 2",ptype=1,rng={0,40},school=1}
@@ -5111,7 +5112,7 @@ t[20465]={cast=1500,n="Windsor Death DND",rng={0,25},school=1}
 t[20466]={cast=0,n="Lady Prestor Despawns DND",rng={0,0},school=1}
 t[20467]={base=20,cast=0,lvl=20,max=28,n="Judgement of Command",r="Rank 1",rng={0,50000},school=2}
 t[20468]={cast=0,d="While Righteous Fury is active, all damage taken is reduced by 6%.",n="Improved Righteous Fury",rng={0,0},school=1}
-t[20473]={base=40,cast=0,ccd=10000,cost=225,d="Blasts the target with Holy energy, causing 182 Holy damage to an enemy, or 187 healing to an ally.",gcd=1500,lvl=40,n="Holy Shock",r="Rank 2",rng={0,20},school=2}
+t[20473]={base=40,cast=0,ccd=10000,cost=225,d="Blasts the target with Holy energy, causing 182 Holy damage to an enemy, or 374 healing to an ally.",gcd=1500,lvl=40,n="Holy Shock",r="Rank 2",rng={0,20},school=2}
 t[20474]={cast=0,d="Throws a Lava Bomb at an enemy, inflicting $19428o1 Fire damage over 8 sec.",n="Lava Bomb",rng={0,100},school=1}
 t[20475]={ad="3200 Fire damage inflicted to nearby allies after $t1 sec.",cast=0,d="Throws a bomb at an enemy. After $t1 sec., the bomb explodes, inflicting 3200 Fire damage to the target and its nearby allies.",dur=8000,lvl=62,n="Living Bomb",rng={0,45},school=4}
 t[20476]={cast=0,lvl=60,n="Explosion",rng={0,0},school=4}
@@ -5432,8 +5433,8 @@ t[20925]={ad="Block chance increased by ${30/1}%. $w2 Holy damage dealt to attac
 t[20926]={cast=0,n="Spirit Bond",r="Rank 3",rng={0,100},school=1}
 t[20927]={ad="Block chance increased by ${30/1}%. $w2 Holy damage dealt to attacker when blocked. Damage caused by Holy Shield causes 20% additional threat.$?$n>0[ $n charges.][]",base=40,cast=0,ccd=10000,cost=150,d="Increases chance to block by 30% for 10 sec, and deals 90 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat.",dur=10000,gcd=1500,lvl=40,n="Holy Shield",r="Rank 2",rng={0,0},school=2}
 t[20928]={ad="Block chance increased by ${30/1}%. $w2 Holy damage dealt to attacker when blocked. Damage caused by Holy Shield causes 20% additional threat.$?$n>0[ $n charges.][]",base=50,cast=0,ccd=10000,cost=195,d="Increases chance to block by 30% for 10 sec, and deals 125 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat.",dur=10000,gcd=1500,lvl=50,n="Holy Shield",r="Rank 3",rng={0,0},school=2}
-t[20929]={base=48,cast=0,ccd=10000,cost=275,d="Blasts the target with Holy energy, causing 258 Holy damage to an enemy, or 276 healing to an ally.",gcd=1500,lvl=48,n="Holy Shock",r="Rank 3",rng={0,20},school=2}
-t[20930]={base=56,cast=0,ccd=10000,cost=325,d="Blasts the target with Holy energy, causing 348 Holy damage to an enemy, or 384 healing to an ally.",gcd=1500,lvl=56,n="Holy Shock",r="Rank 4",rng={0,20},school=2}
+t[20929]={base=48,cast=0,ccd=10000,cost=275,d="Blasts the target with Holy energy, causing 258 Holy damage to an enemy, or 552 healing to an ally.",gcd=1500,lvl=48,n="Holy Shock",r="Rank 3",rng={0,20},school=2}
+t[20930]={base=56,cast=0,ccd=10000,cost=325,d="Blasts the target with Holy energy, causing 348 Holy damage to an enemy, or 768 healing to an ally.",gcd=1500,lvl=56,n="Holy Shock",r="Rank 4",rng={0,20},school=2}
 t[20936]={cast=0,dur=-1,n="Spirit of Greater Healing",rng={0,0},school=2}
 t[20937]={cast=0,dur=-1,n="Hyper Resurrection 4 sec",rng={0,0},school=2}
 t[20939]={cast=0,n="Undying Soul",rng={0,0},school=1}
@@ -5602,9 +5603,9 @@ t[21336]={cast=0,dur=-1,n="Discordant Surge Visual",rng={0,0},school=1}
 t[21337]={ad="Causes 16 Nature damage to attackers.",cast=0,d="Thorns sprout from the friendly target causing 16 Nature damage to attackers when hit.  Lasts 10 min.",dur=600000,gcd=1500,lvl=20,n="Thorns",rng={0,30},school=8}
 t[21338]={cast=5000,n="Conjure Furis Felsteed DUMMY DND",rng={0,0},school=1}
 t[21339]={cast=0,d="Reduces the casting time of your Prayer of Healing by 0 sec.",dur=-1,n="Improved Prayer of Healing",rng={0,0},school=1}
-t[21340]={cast=0,dur=600000,n="Frenzy",rng={0,0},school=32}
 end)()
 ;(function() local t = D.spell
+t[21340]={cast=0,dur=600000,n="Frenzy",rng={0,0},school=32}
 t[21341]={cast=0,d="Hurls missiles of dark magic, inflicting Shadow damage to nearby enemies.",lvl=20,n="Shadow Bolt Volley",rng={0,30},school=32}
 t[21342]={cast=0,n="Mistletoe Test",rng={0,0},school=1}
 t[21343]={cast=0,d="Throw me!",n="Snowball",rng={0,30},school=1}
@@ -5796,9 +5797,9 @@ t[21546]={ad="You carry Ryson's All Seeing Eye. RUN!",cast=0,dur=900000,n="Ryson
 t[21547]={ad="Deals $o1 damage over 5 sec",cast=0,dur=5000,n="Spore Cloud",rng={0,0},school=8}
 t[21548]={cast=0,n="Spore Trees",rng={0,0},school=1}
 t[21549]={cast=3000,d="Inflicts Fire damage to an enemy.",gcd=1500,lvl=20,n="Fireball",rng={0,40},school=4}
-t[21551]={ad="Healing effects reduced by 50%.",base=48,cast=0,ccd=6000,cost=300,d="A vicious strike that deals weapon damage plus 110 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",dur=10000,gcd=1500,lvl=48,n="Mortal Strike",ptype=1,r="Rank 2",rng={0,5},school=1}
-t[21552]={ad="Healing effects reduced by 50%.",base=54,cast=0,ccd=6000,cost=300,d="A vicious strike that deals weapon damage plus 135 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",dur=10000,gcd=1500,lvl=54,n="Mortal Strike",ptype=1,r="Rank 3",rng={0,5},school=1}
-t[21553]={ad="Healing effects reduced by 50%.",base=60,cast=0,ccd=6000,cost=300,d="A vicious strike that deals weapon damage plus 160 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",dur=10000,gcd=1500,lvl=60,n="Mortal Strike",ptype=1,r="Rank 4",rng={0,5},school=1}
+t[21551]={ad="Healing effects reduced by 50%.",base=48,cast=0,ccd=6000,cost=300,d="A vicious strike that deals 150% weapon damage plus 110 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",dur=10000,gcd=1500,lvl=48,n="Mortal Strike",ptype=1,r="Rank 2",rng={0,5},school=1}
+t[21552]={ad="Healing effects reduced by 50%.",base=54,cast=0,ccd=6000,cost=300,d="A vicious strike that deals 150% weapon damage plus 135 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",dur=10000,gcd=1500,lvl=54,n="Mortal Strike",ptype=1,r="Rank 3",rng={0,5},school=1}
+t[21553]={ad="Healing effects reduced by 50%.",base=60,cast=0,ccd=6000,cost=300,d="A vicious strike that deals 150% weapon damage plus 160 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",dur=10000,gcd=1500,lvl=60,n="Mortal Strike",ptype=1,r="Rank 4",rng={0,5},school=1}
 t[21554]={cast=0,n="Ryson's All Seeing Eye",rng={0,100},school=1}
 t[21556]={cast=0,dur=1800000,n="Control Shredder",rng={0,50000},school=1}
 t[21559]={cast=2000,d="Deals 800 Fire damage to all targets in a cone in front of the caster. Also causes 5% durability damage to the chest armor of your opponent.",lvl=60,n="Shredder Armor Melt",rng={0,0},school=4}
@@ -5992,7 +5993,7 @@ t[21914]={cast=0,n="Celebras Quit Escort",rng={0,0},school=1}
 t[21916]={cast=0,dur=-1,n="Celebras Waiting",rng={0,0},school=1}
 t[21917]={cast=0,n="Celebras Stone Trap",rng={0,20},school=1}
 t[21919]={cast=0,d="Grants an extra attack on your next swing.",lvl=50,n="Thrash",rng={0,0},school=1}
-t[21920]={ad="Frost damage dealt by spells and abilities is increased by up to 15.",cast=0,ccd=1000,d="Increases spell frost damage by up to 15 for 30 min.",dur=1800000,n="Frost Power",rng={0,0},school=16}
+t[21920]={ad="Frost damage dealt by spells and abilities is increased by up to 15.",cast=0,ccd=1000,d="Increases spell frost damage by up to 15 for 1 hour.",dur=3600000,n="Frost Power",rng={0,0},school=16}
 t[21921]={ad="Pet's stamina and spell resistances increased.",cast=0,dur=4000,n="Demonic Ally",rng={0,100},school=1}
 t[21922]={cast=0,d="Your pet gains 20 stamina and 130 spell resistance against all schools of magic.",dur=-1,n="Demonic Ally",rng={0,0},school=1}
 t[21923]={cast=3000,n="Elixir of Frost Power",reag={[3358]=1,[3372]=1,[3819]=2},rng={0,0},school=1}
@@ -6020,7 +6021,7 @@ t[21951]={cast=0,d="Restores 32 mana. Restore $s2 times as much if attacking an 
 t[21952]={ad="13 Nature damage inflicted every $t1 sec.",cast=0,d="Poisons target for 13 Nature damage every $t1 sec for 7 sec.",dur=7000,lvl=50,n="Poison",rng={0,100},school=8}
 t[21953]={cast=1000,n="The Feast of Winter Veil",rng={0,50000},school=1}
 t[21954]={cast=0,d="Removes 1 poison $leffect:effects;.",lvl=51,n="Dispel Poison",rng={0,0},school=8}
-t[21955]={ad="Restores 75 health and mana every $t1 seconds.",cast=0,d="Restores $o1 health and mana over 10 sec.",dur=10000,n="Razorlash Root",rng={0,0},school=8}
+t[21955]={ad="Restores 75 health and 60 mana every $t1 seconds.",cast=0,d="Restores $o1 health and $o2 mana over 10 sec.",dur=10000,n="Razorlash Root",rng={0,0},school=8}
 t[21956]={ad="Absorbs 780 Physical damage.",cast=0,d="Absorbs 780 Physical damage.  Lasts 10 sec.",dur=10000,n="Physical Protection",rng={0,0},school=2}
 t[21957]={cast=7000,d="Places all five of the Khans' gems in the Amulet of Spirits.",n="Create Amulet of Union",reag={[17757]=1,[17761]=1,[17762]=1,[17763]=1,[17764]=1,[17765]=1},rng={0,0},school=1}
 t[21958]={cast=0,d="Reduces the hit chance of Stun and Fear effects against you by 1%.",lvl=1,n="Stout Heart",rng={0,0},school=1}
@@ -8540,7 +8541,7 @@ t[25898]={ad="Increases stats by 10%.",base=60,cast=0,cost=150,d="Gives all memb
 t[25900]={cast=0,dur=-1,n="Stun Self",rng={0,0},school=1}
 t[25901]={cast=0,d="+4 Weapon Damage.",dur=-1,n="Weapon Damage 04",rng={0,0},school=1}
 t[25902]={base=56,cast=0,d="Deals 348 Holy damage.",lvl=56,n="Holy Shock",r="Rank 4",rng={0,20},school=2}
-t[25903]={base=56,cast=0,d="Healed for 384.",lvl=56,max=60,n="Holy Shock",r="Rank 4",rng={0,40},school=2}
+t[25903]={base=56,cast=0,d="Healed for 768.",lvl=56,max=60,n="Holy Shock",r="Rank 4",rng={0,40},school=2}
 t[25904]={cast=0,n="Viscidus Teleport",rng={0,0},school=1}
 t[25905]={cast=0,dur=-1,n="Invis Self",rng={0,0},school=1}
 t[25906]={cast=0,d="Gives a chance when your harmful spells land to increase the damage of your spells and effects by 132 for 10 sec.",n="Spell Blasting",rng={0,0},school=1}
@@ -8548,8 +8549,8 @@ t[25907]={ad="Spell effects increased by 132.",cast=0,dur=10000,lvl=60,n="Spell 
 t[25909]={ad="Reduces threat caused by 20%.",base=50,cast=0,lvl=50,n="Tranquil Air",r="Rank 1",rng={0,0},school=8}
 t[25911]={base=48,cast=0,d="Deals 258 Holy damage.",lvl=48,n="Holy Shock",r="Rank 3",rng={0,20},school=2}
 t[25912]={base=40,cast=0,d="Deals 182 Holy damage.",lvl=40,n="Holy Shock",r="Rank 2",rng={0,20},school=2}
-t[25913]={base=48,cast=0,d="Healed for 276.",lvl=48,max=55,n="Holy Shock",r="Rank 3",rng={0,40},school=2}
-t[25914]={base=40,cast=0,d="Healed for 187.",lvl=40,max=47,n="Holy Shock",r="Rank 2",rng={0,40},school=2}
+t[25913]={base=48,cast=0,d="Healed for 552.",lvl=48,max=55,n="Holy Shock",r="Rank 3",rng={0,40},school=2}
+t[25914]={base=40,cast=0,d="Healed for 374.",lvl=40,max=47,n="Holy Shock",r="Rank 2",rng={0,40},school=2}
 t[25916]={ad="Increases melee attack power by 133.",base=60,cast=0,cost=260,d="Gives all members of the raid or group that share the same class with the target the Greater Blessing of Might, increasing melee attack power by 133 for 1 hour.  Players may only have one Blessing on them per Paladin at any one time.",dur=3600000,gcd=1500,lvl=60,max=60,n="Greater Blessing of Might",r="Rank 2",reag={[21177]=1},rng={0,40},school=2}
 t[25918]={ad="Restores 40 mana every $t1 seconds.",base=60,cast=0,cost=250,d="Gives all members of the raid or group that share the same class with the target the Greater Blessing of Wisdom, restoring 40 mana every $t1 seconds for 1 hour.  Players may only have one Blessing on them per Paladin at any one time.",dur=3600000,gcd=1500,lvl=60,n="Greater Blessing of Wisdom",r="Rank 2",reag={[21177]=1},rng={0,40},school=2}
 t[25921]={cast=0,n="Signet Ring of the Bronze Dragonflight CASTER R1 DND",rng={0,100},school=1}
@@ -8604,9 +8605,9 @@ t[26002]={cast=0,lvl=45,n="Suicide",rng={0,0},school=1}
 t[26003]={cast=0,n="Viscidus Suicide Trigger",rng={0,0},school=1}
 t[26004]={ad="Season's Greetings!  Increase Spirit by 20!",cast=0,d="Wish a friend some Season's Greetings!",dur=1800000,n="Mistletoe",rng={0,20},school=1}
 t[26005]={cast=0,n="Mistletoe Response",rng={0,20},school=1}
-t[26006]={cast=1000,cost=90,d="Hurls a bolt of dark magic at an enemy, inflicting Shadow damage.",gcd=1500,lvl=20,n="Shadow Bolt",rng={0,45},school=32}
 end)()
 ;(function() local t = D.spell
+t[26006]={cast=1000,cost=90,d="Hurls a bolt of dark magic at an enemy, inflicting Shadow damage.",gcd=1500,lvl=20,n="Shadow Bolt",rng={0,45},school=32}
 t[26007]={cast=0,d="Inflicts normal damage plus 1000 to an enemy, knocking it back.",lvl=40,n="Uppercut",rng={0,10},school=1}
 t[26008]={ad="A toast to your health!  +20 Stamina!",cast=0,d="Raise a toast to your friend!",dur=1800000,n="Toast",rng={0,10},school=1}
 t[26009]={cast=0,dur=300000,n="Rotate 360",rng={0,100},school=1}
@@ -9478,8 +9479,8 @@ t[27646]={cast=0,d="Hurls missiles of dark magic, inflicting Shadow damage to ne
 t[27648]={ad="Increases time between attacks by 20%.",cast=0,dur=12000,lvl=63,n="Thunderfury",rng={0,50000},school=8}
 t[27650]={ad="Physical damage increased by 100%\nMagic damage increased by 50%\nMovement speed increased by 75%.",cast=0,dur=-1,n="Vengeance",rng={0,0},school=8}
 t[27651]={cast=0,n="Picnic Blanket Ritual Effect",rng={0,20},school=1}
-t[27652]={ad="Magical resistances increased by 15.",cast=0,d="Increases all magical resistances by 15 for 30 min.",dur=1800000,n="Elixir of Resistance",rng={0,0},school=1}
-t[27653]={ad="Dodge chance increased by 3%.",cast=0,d="Increases chance to dodge by 3% for 30 min.",dur=1800000,n="Elixir of Dodging",rng={0,0},school=1}
+t[27652]={ad="Magical resistances increased by 15.",cast=0,d="Increases all magical resistances by 15 for 1 hour.",dur=3600000,n="Elixir of Resistance",rng={0,0},school=1}
+t[27653]={ad="Dodge chance increased by 3%.",cast=0,d="Increases chance to dodge by 3% for 1 hour.",dur=3600000,n="Elixir of Dodging",rng={0,0},school=1}
 t[27654]={cast=0,dur=-1,n="Love is in the Air Test",rng={0,0},school=1}
 t[27655]={cast=0,d="Flame Lash for 140 Fire damage.",lvl=60,n="Flame Lash",rng={0,100},school=4}
 t[27656]={cast=0,d="Melee and Ranged attacks have a chance to deal 140 Fire damage. Deals 3 times as much damage to Orcs.",lvl=60,n="Flame Lash",rng={0,0},school=4}
@@ -10957,7 +10958,7 @@ t[61473]={cast=0,n="ZP - Effects - Dispel Mechanics (DND)",rng={0,0},school=1}
 t[63624]={ad="Learn a Second Talent Specialization.",cast=100,d="Learn a Second Talent Specialization.",dur=30000,n="Learn a Second Talent Specialization",rng={0,50000},school=1}
 t[63644]={ad="Switch to your Secondary Talent Specialization.",cast=5000,d="Switch to your Secondary Talent Specialization.",n="Activate Secondary Spec",rng={0,50000},school=1}
 t[63645]={ad="Switch to your Primary Talent Specialization.",cast=5000,d="Switch to your Primary Talent Specialization.",n="Activate Primary Spec",rng={0,50000},school=1}
-t[64659]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=1500,d="Summons and dismisses a rideable Venomhide Ravasaur.",dur=-1,n="Venomhide Ravasaur",rng={0,0},school=1}
+t[64659]={ad="$?j1g[Increases ground speed by $j1g%. ][]",cast=3000,d="Summons and dismisses a rideable Venomhide Ravasaur.",dur=-1,n="Venomhide Ravasaur",rng={0,0},school=1}
 t[65183]={cast=0,d="Summons your Venomhide Hatchling. May only be used in Un'Goro Crater, Tanaris, or Silithus.",dur=-1,n="Summon Venomhide Hatchling",rng={0,0},school=1}
 t[66842]={base=20,cast=3000,d="Simultaneously places up to 4 totems specified in the Totem Bar.",gcd=1500,lvl=20,n="Call of the Elements",rng={0,0},school=28}
 t[66843]={base=30,cast=3000,d="Simultaneously places up to 4 totems specified in the Totem Bar. Can call different totems than Call of the Elements.",gcd=1500,lvl=30,n="Call of the Ancestors",rng={0,0},school=28}
@@ -11591,24 +11592,24 @@ t[401984]={ad="Converts Shadow damage to mana.",cast=0,d="The Shadowfiend's mele
 t[401988]={cast=0,d="The Shadowfiend's melee attacks siphon energy from the target, converting it into mana for its master.",lvl=1,n="Mana Leech",rng={0,50000},school=32}
 t[401990]={ad="Damage increased by 15%.",cast=0,cd=6000,d="Crawls through the shadows to the target enemy, and increases damage done by the Shadowfiend by 15% for 5 sec.",dur=5000,gcd=1500,lvl=1,n="Shadowcrawl",rng={0,30},school=32}
 t[401991]={cast=0,cd=6000,gcd=1500,lvl=1,n="Shadowcrawl",rng={0,35},school=32}
-t[402000]={cast=0,d="Reduces the cooldown on your Power Word: Shield spell by ${4000/-1000} sec and reduces its mana cost by 15%.",n="Soul Warding",rng={0,0},school=1}
+t[402000]={cast=0,d="Reduces the cooldown on your Power Word: Shield spell by ${4000/-1000} sec and reduces its mana cost by 60%.",n="Soul Warding",rng={0,0},school=1}
 t[402004]={ad="All damage taken reduced by 40% and resistance to Dispel mechanics increased by 65%.",cast=0,cd=180000,d="Instantly reduces all damage taken by a friendly target by 40% and increases resistance to Dispel mechanics by 65% for 8 sec.",dur=8000,gcd=1500,lvl=1,n="Pain Suppression",pct=8,rng={0,40},school=2}
 t[402010]={ad="Transformed back into its normal form.",cast=0,d="Transformed back into its normal form.",dur=300000,lvl=8,n="Polymorph Cured",rng={0,0},school=64}
 t[402069]={cast=0,dur=600000,n="Cut-throat Ambush",rng={0,5},school=1}
-t[402174]={base=30,cast=0,ccd=12000,cost=150,d="Launches a volley of holy light at the target, causing 42 Holy damage to an enemy, or 126 healing to an ally, instantly and every $402261t2 sec for 2 sec.",gcd=1500,lvl=30,n="Penance",r="Rank 1",rng={0,36},school=2}
+t[402174]={base=30,cast=0,ccd=12000,cost=150,d="Launches a volley of holy light at the target, causing 42 Holy damage to an enemy, or 252 healing to an ally, instantly and every $402261t2 sec for 2 sec.",gcd=1500,lvl=30,n="Penance",r="Rank 1",rng={0,36},school=2}
 t[402261]={base=30,cast=0,d="Deals Holy damage every $t2 sec.",dur=2000,lvl=30,n="Penance",r="Rank 1",rng={0,40},school=2}
 t[402265]={cast=3000,n="Learning",rng={0,0},school=1}
 t[402277]={base=30,cast=0,d="Healing every $t2 sec for 2 sec.",dur=2000,lvl=30,n="Penance",r="Rank 1",rng={0,40},school=2}
 t[402284]={base=30,cast=0,d="Dealing 42 Holy damage every $402261t2 sec.",lvl=30,max=39,n="Penance",r="Rank 1",rng={0,40},school=2}
-t[402289]={base=30,cast=0,d="Healing for 126 every $402277t2 sec. for 2 sec.",lvl=30,max=39,n="Penance",r="Rank 1",rng={0,40},school=2}
+t[402289]={base=30,cast=0,d="Healing for 252 every $402277t2 sec. for 2 sec.",lvl=30,max=39,n="Penance",r="Rank 1",rng={0,40},school=2}
 t[402308]={cast=3000,d="Decipher the spell notes with a Comprehension Charm to learn a new Engraving spell.",n="Translate Spell Notes",reag={[211779]=1},rng={0,0},school=1}
 t[402311]={cast=3000,d="Decipher the spell notes with a Comprehension Charm to learn a new Engraving spell.",n="Translate Spell Notes",reag={[211779]=1},rng={0,0},school=1}
 t[402319]={cast=3000,d="Combine 6 Azora Apprentice Notes to create a new engraving recipe.",n="Translate Spell Notes",reag={[204864]=6},rng={0,0},school=1}
 t[402362]={ad="Healing done increased by 10%.",cast=0,dur=15000,lvl=1,n="White",rng={0,0},school=2}
 t[402368]={ad="Spell damage done increased by 10%.",cast=0,dur=15000,lvl=1,n="Black",rng={0,0},school=32}
-t[402392]={cast=0,dur=60000,n="Teleport",rng={0,20},school=1}
 end)()
 ;(function() local t = D.spell
+t[402392]={cast=0,dur=60000,n="Teleport",rng={0,20},school=1}
 t[402668]={ad="$w1 Shadow damage every $t1 seconds. Priest's party gains mana equal to 2% of Shadow spell damage caused by the priest to this target.",cast=1500,d="Applies your Vampiric Embrace talent to your target, causes ${$<damagepower>*65/100*5} Shadow damage over 15 sec to your target, and causes all party members to gain mana equal to 2% of any Shadow spell damage you deal to the target.",dur=15000,gcd=1500,lvl=1,n="Vampiric Touch",pct=16,rng={0,30},school=32}
 t[402686]={ad="This creature has been transformed.",cast=0,dur=-1,lvl=8,n="Wild Polymorph",rng={0,50000},school=64}
 t[402779]={cast=0,d="5% of Shadow spell damage taken restores mana to the Priest's party.",lvl=1,n="Vampiric Touch",rng={0,50000},school=32}
@@ -11876,7 +11877,7 @@ t[408510]={ad="Attacks and spells used against you and your critical spells rest
 t[408511]={base=20,cast=0,d="Gaining mana when hit while Water Shield is active.",lvl=20,n="Water Shield",rng={0,0},school=8}
 t[408514]={ad="Reduces casting or channeling time lost when damaged by 30% and attacks heal the shielded target for $w1.",cast=0,d="Protects the target with an earthen shield, reducing casting or channeling time lost when damaged by 30%  and causing attacks to heal the shielded target for ${28*$<healpower>/100}.  This effect can only occur once every few seconds.  $n charges. Lasts 10 min.  Earth Shield can only be placed on one target at a time.\n",dur=600000,gcd=1500,lvl=1,n="Earth Shield",pct=5,rng={0,40},school=8}
 t[408519]={cast=0,d="Healed by Earth Shield.",lvl=1,n="Earth Shield",rng={0,50000},school=8}
-t[408521]={ad="Heals $w2 every $t2 sec.\nIncreases the effectiveness of the caster's Chain Heal spells cast directly on this target by 25%.",base=40,cast=0,ccd=12000,cost=150,d="Heals a friendly target for $o2 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%.",dur=15000,gcd=1500,lvl=40,max=48,n="Riptide",r="Rank 1",rng={0,40},school=8}
+t[408521]={ad="Heals $w2 every $t2 sec.\nIncreases the effectiveness of the caster's Chain Heal spells cast directly on this target by 50%.",base=40,cast=0,ccd=8000,cost=150,d="Heals a friendly target for $o2 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50%.",dur=15000,gcd=1500,lvl=40,max=48,n="Riptide",r="Rank 1",rng={0,40},school=8}
 t[408524]={cast=0,d="Each time you Block, you regenerate mana equal to 8% of your maximum mana and you gain Armor equal to 30% of your shield's armor value, stacking up to 5 times. You also always gain 10% increased chance to Block and 15% increased Block value.\n\nIn addition, each time you use a Shock ability, you gain 4 Spell Damage for each point of your defense skill beyond ${$PL*5}. Lasts 15 sec.\n",lvl=1,n="Shield Mastery",rng={0,0},school=1}
 t[408525]={ad="Armor increased by $w1.",cast=0,d="Increases armor by 30% of your shield's Armor value for 15 sec, stacking up to $u times.",dur=15000,lvl=1,n="Shield Mastery",rng={0,0},school=1}
 t[408531]={cast=0,d="While Rockbiter Weapon is active on your main hand weapon and you have a shield equipped, you deal 65% increased threat, gain 30% increased health, take 10% reduced damage, gain 6% reduced chance to be critically hit by melee attacks, and Earth Shock taunts targets to attack you and has a separate cooldown from other Shock spells but has its range reduced to melee range. However, the range of your Lightning Bolt, Chain Lightning, Chain Heal, Healing Wave, and Lava Burst spells is reduced by 653 yards. ",lvl=1,n="Way of Earth",rng={0,0},school=8}
@@ -12880,7 +12881,7 @@ t[425895]={ad="Time between attacks increased by 25%\nMovement speed slowed by 1
 t[426019]={ad="Granted a new kind of vision.",cast=0,d="Eat (at your own risk).",dur=900000,n="Marshroom",rng={0,0},school=1}
 t[426053]={cast=0,n="Give Marshroom",rng={0,50000},school=1}
 t[426062]={cast=0,dur=-1,n="Quest Invisibility",rng={0,0},school=1}
-t[426065]={cast=0,d="Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by ${1000/-1000}.1 sec.",n="Infusion of Light",rng={0,0},school=1}
+t[426065]={cast=0,d="Your Holy Shock and Flash of Light critical hits reduce the cast time of your Holy Light by ${1000/-1000}.1 sec for 15 sec.",n="Infusion of Light",rng={0,0},school=1}
 t[426068]={cast=0,n="Give Rune of Stars",rng={0,50000},school=1}
 t[426069]={cast=0,n="Shadow Crash",rng={0,100},school=32}
 t[426070]={cast=0,n="Shadow Crash",rng={0,100},school=32}
@@ -13978,7 +13979,7 @@ t[437053]={cast=1000,d="Honor the archivists.",n="Use Echo",rng={0,10},school=1}
 t[437054]={cast=1000,d="Honor the archivists.",n="Use Echo",rng={0,10},school=1}
 t[437055]={cast=1000,d="Honor the archivists.",n="Use Echo",rng={0,10},school=1}
 t[437059]={cast=0,d="Reduces the mana cost of your Seal spells by 10.",n="Seal Cost Reduced",rng={0,0},school=1}
-t[437063]={ad="Reduces the cast time of your next Holy Light spell by ${$w/1000}.1 sec.",cast=0,d="Reduces the cast time of your next Holy Light spell by 1 sec.",dur=15000,n="Infusion of Light",rng={0,0},school=1}
+t[437063]={ad="Reduces the cast time of your Holy Light spell by ${$w/1000}.1 sec.",cast=0,d="Reduces the cast time of your Holy Light spell.",dur=15000,n="Infusion of Light",rng={0,0},school=1}
 t[437123]={cast=1500,d="A steady shot that causes 100% ranged weapon damage.",gcd=1500,lvl=1,n="Steady Shot",pct=5,rng={8,35},school=1}
 t[437132]={ad="Increases Arcane and Nature damage taken by 20%.",cast=0,dur=12000,n="Dreamstate",rng={0,100},school=1}
 t[437138]={base=12,cast=10000,d="Brings a dead player back to life with 70 health and $q1 mana. Cannot be cast when in combat.",lvl=12,n="Revive",pct=75,r="Rank 1",rng={0,30},school=1}
@@ -21118,8 +21119,8 @@ t[1239100]={cast=0,dur=-1,n="Shadow Barrier",rng={0,30},school=32}
 t[1239114]={cast=0,dur=-1,n="Class Call",rng={0,0},school=1}
 t[1239173]={cast=0,dur=-1,n="Permanent Feign Death",rng={0,0},school=1}
 t[1239241]={cast=0,dur=-1,n="Cripple",rng={0,50000},school=32}
-t[1239242]={ad="Heals $w2 every $t2 sec.\nIncreases the effectiveness of the caster's Chain Heal spells cast directly on this target by 25%.",base=50,cast=0,ccd=12000,cost=180,d="Heals a friendly target for $o2 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%.",dur=15000,gcd=1500,lvl=50,max=58,n="Riptide",r="Rank 2",rng={0,40},school=8}
-t[1239243]={ad="Heals $w2 every $t2 sec.\nIncreases the effectiveness of the caster's Chain Heal spells cast directly on this target by 25%.",base=60,cast=0,ccd=12000,cost=230,d="Heals a friendly target for $o2 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%.",dur=15000,gcd=1500,lvl=60,max=68,n="Riptide",r="Rank 3",rng={0,40},school=8}
+t[1239242]={ad="Heals $w2 every $t2 sec.\nIncreases the effectiveness of the caster's Chain Heal spells cast directly on this target by 50%.",base=50,cast=0,ccd=8000,cost=180,d="Heals a friendly target for $o2 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50%.",dur=15000,gcd=1500,lvl=50,max=58,n="Riptide",r="Rank 2",rng={0,40},school=8}
+t[1239243]={ad="Heals $w2 every $t2 sec.\nIncreases the effectiveness of the caster's Chain Heal spells cast directly on this target by 50%.",base=60,cast=0,ccd=8000,cost=230,d="Heals a friendly target for $o2 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50%.",dur=15000,gcd=1500,lvl=60,max=68,n="Riptide",r="Rank 3",rng={0,40},school=8}
 t[1239255]={cast=0,dur=-1,n="Consumption",rng={0,0},school=1}
 t[1239256]={cast=0,n="Consumption",rng={0,0},school=32}
 t[1239317]={cast=0,n="Portal",rng={0,5},school=1}
@@ -21170,10 +21171,10 @@ t[1240694]={cast=0,n="Fel Timbers",rng={0,100},school=12}
 t[1240706]={cast=0,d="$@spelldesc1240692",n="Fel Timbers",rng={0,100},school=8}
 t[1240707]={cast=0,d="$@spelldesc1240692",dur=10000,n="Fel Timbers",rng={0,50000},school=12}
 t[1240710]={cast=0,dur=-1,n="Fel Flames",rng={0,50000},school=32}
-t[1240720]={base=40,cast=0,ccd=12000,cost=220,d="Launches a volley of holy light at the target, causing 50 Holy damage to an enemy, or 200 healing to an ally, instantly and every $402261t2 sec for 2 sec.",gcd=1500,lvl=40,n="Penance",r="Rank 2",rng={0,36},school=2}
-t[1240721]={base=50,cast=0,ccd=12000,cost=270,d="Launches a volley of holy light at the target, causing 68 Holy damage to an enemy, or 268 healing to an ally, instantly and every $402261t2 sec for 2 sec.",gcd=1500,lvl=50,n="Penance",r="Rank 3",rng={0,36},school=2}
-t[1240723]={base=40,cast=0,d="Healing for 200 every $1240732t2 sec. for 2 sec.",lvl=40,max=49,n="Penance",r="Rank 2",rng={0,40},school=2}
-t[1240724]={base=50,cast=0,d="Healing for 268 every $1240733t2 sec. for 2 sec.",lvl=50,max=59,n="Penance",r="Rank 3",rng={0,40},school=2}
+t[1240720]={base=40,cast=0,ccd=12000,cost=220,d="Launches a volley of holy light at the target, causing 50 Holy damage to an enemy, or 400 healing to an ally, instantly and every $402261t2 sec for 2 sec.",gcd=1500,lvl=40,n="Penance",r="Rank 2",rng={0,36},school=2}
+t[1240721]={base=50,cast=0,ccd=12000,cost=270,d="Launches a volley of holy light at the target, causing 68 Holy damage to an enemy, or 536 healing to an ally, instantly and every $402261t2 sec for 2 sec.",gcd=1500,lvl=50,n="Penance",r="Rank 3",rng={0,36},school=2}
+t[1240723]={base=40,cast=0,d="Healing for 400 every $1240732t2 sec. for 2 sec.",lvl=40,max=49,n="Penance",r="Rank 2",rng={0,40},school=2}
+t[1240724]={base=50,cast=0,d="Healing for 536 every $1240733t2 sec. for 2 sec.",lvl=50,max=59,n="Penance",r="Rank 3",rng={0,40},school=2}
 t[1240727]={base=40,cast=0,d="Dealing 50 Holy damage every $1240734t2 sec.",lvl=40,max=49,n="Penance",r="Rank 2",rng={0,40},school=2}
 t[1240730]={base=50,cast=0,d="Dealing 68 Holy damage every $1240736t2 sec.",lvl=50,max=59,n="Penance",r="Rank 3",rng={0,40},school=2}
 t[1240732]={base=40,cast=0,d="Healing every $t2 sec for 2 sec.",dur=2000,lvl=40,n="Penance",r="Rank 2",rng={0,40},school=2}
@@ -21350,7 +21351,7 @@ t[1243974]={cast=5000,d="Deals $S1 Fire damage to all enemies within $r yds.",n=
 t[1244245]={cast=0,d="$@spelldesc435 $@spelldesc19708 $@spelldesc1243969",dur=10000,n="Test Crocolisk Gumbo",rng={0,0},school=1}
 t[1244396]={cast=3000,d="Strikes an enemy with a lightning bolt that arcs to another nearby enemy. The spell affects up to $x1 targets, inflicting greater Nature damage to each successive target.\n",n="Chain Lightning",rng={0,30},school=8}
 t[1244416]={ad="Stunned.",cast=2800,d="Deals $S2 Physical damage to all players within $r, stunning them for 2 sec.",dur=2000,n="Stomp",rng={0,0},school=1}
-t[1244421]={cast=3000,n="Distilled Firewater",reag={[3372]=1,[3819]=4,[8846]=2},rng={0,0},school=1}
+t[1244421]={cast=3000,n="Distilled Firewater",reag={[3372]=1,[3819]=4,[8846]=1},rng={0,0},school=1}
 t[1244431]={cast=3000,n="Minor Healing Potion",reag={[2447]=1,[2678]=1,[3371]=1},rng={0,0},school=1}
 t[1244432]={cast=3000,n="Lesser Healing Potion",reag={[2450]=1,[2678]=2,[3371]=1},rng={0,0},school=1}
 t[1244433]={cast=3000,n="Healing Potion",reag={[2453]=1,[2692]=1,[3372]=1},rng={0,0},school=1}
@@ -21391,9 +21392,9 @@ t[1245130]={ad="Dealing Fire damage every $p for 15 sec.",cast=2000,d="Deals Fir
 t[1245154]={ad="Stunned for 3 sec.",cast=2000,d="Delivers a powerful roar, stunning all players within $R1 for 3 sec. ",dur=3000,n="Thunder Roar",rng={0,0},school=16}
 t[1245158]={cast=0,d="Attempt to fetch info about the target item. DNT",n="Item Script Test [DNT]",rng={0,0},school=1}
 t[1245164]={ad="Inflicts 30 Physical damage every $t2 sec for 10 sec.",cast=0,d="Causes the target to bleed, inflicting 30 Physical damage every $t2 sec for 10 sec.",dur=10000,n="Vicious Maul",rng={0,8},school=1}
-t[1245244]={ad="Magical damage dealt by spells and abilities is increased by up to 5.",cast=0,ccd=1000,d="Increases spell damage by up to 5 for 30 min.",dur=1800000,n="Minor Arcane Elixir",rng={0,0},school=1}
+t[1245244]={ad="Magical damage dealt by spells and abilities is increased by up to 5.",cast=0,ccd=1000,d="Increases spell damage by up to 5 for 1 hour.",dur=3600000,n="Minor Arcane Elixir",rng={0,0},school=1}
 t[1245246]={cast=3000,n="Minor Arcane Elixir",reag={[2447]=1,[3371]=1},rng={0,0},school=1}
-t[1245249]={ad="Increased melee damage by 1.",cast=0,ccd=1000,d="Increases Physical damage by 1 for 30 min.",dur=1800000,n="Elixir of Minor Force",rng={0,0},school=1}
+t[1245249]={ad="Increased melee damage by 1.",cast=0,ccd=1000,d="Increases Physical damage by 1 for 1 hour.",dur=3600000,n="Elixir of Minor Force",rng={0,0},school=1}
 t[1245250]={cast=3000,n="Elixir of Minor Force",reag={[765]=1,[3371]=1},rng={0,0},school=1}
 t[1245287]={cast=5125,focus=1,n="Copper Rod",reag={[2840]=1},rng={0,0},school=1}
 t[1245288]={cast=0,dur=-1,n="[DNT] Summon Large Noxious Slimes",rng={0,100},school=1}
@@ -21718,30 +21719,30 @@ t[1250617]={cast=0,dur=25000,n="The Allfur",rng={0,100},school=1}
 t[1250618]={cast=0,dur=1800000,n="The Allfur",rng={0,100},school=1}
 t[1250775]={cast=3000,n="Revealing Draught",reag={[3358]=1,[3372]=1,[3818]=3},rng={0,0},school=1}
 t[1250776]={cast=3000,n="Potion of Predatory Senses",reag={[3372]=1,[3818]=2,[3821]=2},rng={0,0},school=1}
-t[1250777]={cast=3000,n="Elixir of Cunning",reag={[8846]=2,[8925]=1,[13463]=3},rng={0,0},school=1}
-t[1250778]={cast=3000,n="Elixir of the Phalanx",reag={[8838]=4,[8925]=1,[13464]=2},rng={0,0},school=1}
+t[1250777]={cast=3000,n="Elixir of Cunning",reag={[8846]=1,[8925]=1,[13463]=3},rng={0,0},school=1}
+t[1250778]={cast=3000,n="Elixir of the Phalanx",reag={[8838]=2,[8925]=1,[13464]=2},rng={0,0},school=1}
 t[1250779]={cast=3000,n="Minor Cleric's Elixir",reag={[785]=2,[2453]=1,[3371]=1},rng={0,0},school=1}
 t[1250780]={cast=3000,n="Lesser Cleric's Elixir",reag={[3356]=2,[3357]=2,[3372]=1},rng={0,0},school=1}
 t[1250781]={cast=3000,n="Cleric's Elixir",reag={[3372]=1,[3819]=2,[4625]=2},rng={0,0},school=1}
-t[1250782]={cast=3000,n="Greater Cleric's Elixir",reag={[8831]=1,[8836]=3,[8925]=1},rng={0,0},school=1}
+t[1250782]={cast=3000,n="Greater Cleric's Elixir",reag={[8831]=1,[8836]=2,[8925]=1},rng={0,0},school=1}
 t[1250783]={cast=3000,n="Elixir of Fortitude",reag={[3372]=1,[3821]=4},rng={0,0},school=1}
-t[1250784]={cast=3000,n="Elixir of Greater Fortitude",reag={[8838]=4,[8925]=1},rng={0,0},school=1}
-t[1250785]={cast=3000,n="Elixir of Wicked Regeneration",reag={[8925]=1,[13463]=2,[13464]=3},rng={0,0},school=1}
-t[1250786]={cast=3000,n="Elixir of the Owl",reag={[13463]=4,[13465]=2,[18256]=1},rng={0,0},school=1}
-t[1250787]={cast=3000,n="Elixir of Sages",reag={[13463]=4,[13464]=2,[18256]=1},rng={0,0},school=1}
+t[1250784]={cast=3000,n="Elixir of Greater Fortitude",reag={[8838]=3,[8925]=1},rng={0,0},school=1}
+t[1250785]={cast=3000,n="Elixir of Wicked Regeneration",reag={[8925]=1,[13463]=1,[13464]=3},rng={0,0},school=1}
+t[1250786]={cast=3000,n="Elixir of the Owl",reag={[8925]=1,[13463]=3,[13465]=2},rng={0,0},school=1}
+t[1250787]={cast=3000,n="Elixir of Sages",reag={[8925]=1,[13463]=3,[13464]=2},rng={0,0},school=1}
 t[1250788]={cast=3000,n="Minor Mageblood Elixir",reag={[785]=2,[3371]=1},rng={0,0},school=1}
 t[1250789]={cast=3000,n="Lesser Mageblood Elixir",reag={[3356]=3,[3371]=1},rng={0,0},school=1}
-t[1250790]={cast=3000,n="Greater Mageblood Elixir",reag={[8836]=2,[8839]=3,[8925]=1},rng={0,0},school=1}
+t[1250790]={cast=3000,n="Greater Mageblood Elixir",reag={[8836]=1,[8839]=2,[8925]=1},rng={0,0},school=1}
 t[1250791]={cast=3000,n="Lesser Arcane Elixir",reag={[3356]=4,[3372]=1},rng={0,0},school=1}
-t[1250792]={cast=3000,n="Elixir of Nature Power",reag={[8838]=2,[8925]=1,[13464]=4},rng={0,0},school=1}
+t[1250792]={cast=3000,n="Elixir of Nature Power",reag={[8838]=1,[8925]=1,[13464]=3},rng={0,0},school=1}
 t[1250793]={cast=3000,n="Elixir of Minor Spirit",reag={[2447]=1,[2449]=2,[3371]=1},rng={0,0},school=1}
 t[1250794]={cast=3000,n="Elixir of Lesser Spirit",reag={[785]=1,[3355]=2,[3371]=1},rng={0,0},school=1}
 t[1250795]={cast=3000,n="Elixir of Spirit",reag={[3356]=1,[3358]=3,[3372]=1},rng={0,0},school=1}
-t[1250796]={cast=3000,n="Elixir of Greater Spirit",reag={[8831]=2,[8836]=3,[8925]=1},rng={0,0},school=1}
-t[1250797]={cast=3000,n="Elixir of the Whale",reag={[8846]=1,[8925]=1,[13463]=3},rng={0,0},school=1}
+t[1250796]={cast=3000,n="Elixir of Greater Spirit",reag={[8831]=2,[8836]=2,[8925]=1},rng={0,0},school=1}
+t[1250797]={cast=3000,n="Elixir of the Whale",reag={[8846]=1,[8925]=1,[13463]=2},rng={0,0},school=1}
 t[1250798]={cast=3000,n="Elixir of Strength",reag={[3355]=3,[3372]=1,[3821]=1},rng={0,0},school=1}
-t[1250799]={cast=3000,n="Elixir of Ferocity",reag={[8845]=1,[8846]=3,[8925]=1},rng={0,0},school=1}
-t[1250800]={cast=3000,n="Elixir of the Grizzly",reag={[8839]=1,[8846]=3,[8925]=1},rng={0,0},school=1}
+t[1250799]={cast=3000,n="Elixir of Ferocity",reag={[8845]=1,[8846]=2,[8925]=1},rng={0,0},school=1}
+t[1250800]={cast=3000,n="Elixir of the Grizzly",reag={[8839]=1,[8846]=2,[8925]=1},rng={0,0},school=1}
 t[1250801]={cast=3000,n="Elixir of Lesser Intellect",reag={[3356]=3,[3372]=1},rng={0,0},school=1}
 t[1250802]={cast=3000,n="Elixir of Intellect",reag={[3358]=3,[3372]=1},rng={0,0},school=1}
 t[1250834]={cast=0,n="Upgrade the Well",reag={[15994]=1},rng={0,0},school=1}
@@ -21749,32 +21750,32 @@ t[1250840]={cast=4000,n="Upgrade the Tents",reag={[15564]=2},rng={0,0},school=1}
 t[1250887]={ad="Seeing hidden Mining and Herbalism gathering nodes.",cast=0,d="Drink to improve your spatial awareness which allows you to see hidden Mining and Herbalism gathering nodes for 30 min.\n\nThis effect persists through death.",dur=1800000,gcd=1500,n="Revealing Draught",rng={0,0},school=1}
 t[1250889]={ad="While standing still, your stealth detection is increased and you may see heat trails from moving stealthed enemies.",cast=0,d="Drink to slightly increase your stealth detection. While you are not moving for 3 sec, nearby moving stealthed enemies may reveal a heat trail. Lasts for 90 sec.",dur=90000,gcd=1500,n="Potion of Predatory Senses",rng={0,0},school=1}
 t[1250900]={cast=0,d="$@spelldesc1250889",n="Potion of Predatory Senses",rng={0,50000},school=1}
-t[1250918]={ad="Agility and Intellect increased by $w1.",cast=0,d="Drink to gain 25 Agility and Intellect. Lasts for 30 min.",dur=1800000,n="Elixir of Cunning",rng={0,0},school=1}
-t[1250920]={ad="Maximum Health increased by $w1 and Armor increased by $w2.",cast=0,d="Drink to gain 400 Maximum Health and 500 Armor. Lasts for 30 min.",dur=1800000,n="Elixir of the Phalanx",rng={0,0},school=1}
-t[1250922]={ad="Healing done by spells and effects increased by up to $w1.",cast=0,d="Drink to increase healing done by spells and effects by up to 10. Lasts 30 min.",dur=1800000,n="Minor Cleric's Elixir",rng={0,0},school=1}
-t[1250924]={ad="Healing done by spells and effects increased by up to $w1.",cast=0,d="Drink to increase healing done by spells and effects by up to 20. Lasts 30 min.",dur=1800000,n="Lesser Cleric's Elixir",rng={0,0},school=1}
-t[1250925]={ad="Healing done by spells and effects increased by up to $w1.",cast=0,d="Drink to increase healing done by spells and effects by up to 30. Lasts 30 min.",dur=1800000,n="Cleric's Elixir",rng={0,0},school=1}
-t[1250926]={ad="Healing done by spells and effects increased by up to $w1.",cast=0,d="Drink to increase healing done by spells and effects by up to 40. Lasts 30 min.",dur=1800000,n="Greater Cleric's Elixir",rng={0,0},school=1}
-t[1250928]={ad="Maximum health is increased by $w1.",cast=0,d="Drink to increase your maximum health by 200. Lasts for 30 min.",dur=1800000,n="Elixir of Fortitude",rng={0,0},school=1}
-t[1250931]={ad="Maximum health is increased by $w1.",cast=0,d="Drink to increase your maximum health by 400. Lasts for 30 min.",dur=1800000,n="Elixir of Greater Fortitude",rng={0,0},school=1}
-t[1250932]={ad="Regenerate $w1 health and $w2 mana every 5 sec.",cast=0,d="Drink to restore 9 health and 10 mana every 5 sec. Lasts for 30 min.",dur=1800000,n="Elixir of Wicked Regeneration",rng={0,0},school=1}
-t[1250940]={ad="Your intellect is increased by $w1 and your chance to critically hit is increased by $w2%.",cast=0,d="Drink to increase your Intellect by 25 and chance to critically hit by 2%. Lasts for 30 min.",dur=1800000,n="Elixir of the Owl",rng={0,0},school=1}
-t[1250941]={ad="Your spirit is increased by $w1 and your chance to critically hit is increased by $w2%.",cast=0,d="Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 30 min.",dur=1800000,n="Elixir of Sages",rng={0,0},school=1}
-t[1250942]={ad="Regenerating $w1 mana every 5 sec.",cast=0,d="Drink to regenerate 3 mana every 5 sec. Lasts for 30 min.",dur=1800000,n="Minor Mageblood Elixir",rng={0,0},school=1}
-t[1250944]={ad="Regenerating $w1 mana every 5 sec.",cast=0,d="Drink to regenerate 6 mana every 5 sec. Lasts for 30 min.",dur=1800000,n="Lesser Mageblood Elixir",rng={0,0},school=1}
-t[1250948]={ad="Regenerating $w1 mana every 5 sec.",cast=0,d="Drink to regenerate 20 mana every 5 sec. Lasts for 30 min.",dur=1800000,n="Greater Mageblood Elixir",rng={0,0},school=1}
-t[1250971]={ad="Magical damage dealt by spells and abilities is increased by up to $w1.",cast=0,d="Drink to increase spell damage by up to 15. Lasts for 30 min.",dur=1800000,n="Lesser Arcane Elixir",rng={0,0},school=1}
-t[1250972]={ad="Nature damage dealt by spells and abilities is increased by up to $w1.",cast=0,d="Drink to increase nature spell damage by up to 40. Lasts for 30 min.",dur=1800000,n="Elixir of Nature Power",rng={0,0},school=1}
-t[1250974]={ad="Your Spirit is increased by $w1.",cast=0,d="Drink to increase your Spirit by 3. Lasts for 30 min.",dur=1800000,n="Elixir of Minor Spirit",rng={0,0},school=1}
-t[1250976]={ad="Your Spirit is increased by $w1.",cast=0,d="Drink to increase your Spirit by 6. Lasts for 30 min.",dur=1800000,n="Elixir of Lesser Spirit",rng={0,0},school=1}
-t[1250978]={ad="Your Spirit is increased by $w1.",cast=0,d="Drink to increase your Spirit by 10. Lasts for 30 min.",dur=1800000,n="Elixir of Spirit",rng={0,0},school=1}
-t[1250979]={ad="Your Spirit is increased by $w1.",cast=0,d="Drink to increase your Spirit by 18. Lasts for 30 min.",dur=1800000,n="Elixir of Greater Spirit",rng={0,0},school=1}
-t[1250981]={ad="Your spirit is increased by $w1 and your chance to critically hit is increased by $w2%.",cast=0,d="Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 30 min.",dur=1800000,n="Elixir of the Whale",rng={0,0},school=1}
-t[1250984]={ad="Your Strength is increased by $w1.",cast=0,d="Drink to increase your Strength by 10. Lasts for 30 min.",dur=1800000,n="Elixir of Strength",rng={0,0},school=1}
-t[1250985]={ad="Your Strength and Agility are increased by $w1.",cast=0,d="Drink to increase your Strength and Agility by 18. Lasts for 30 min.",dur=1800000,n="Elixir of Ferocity",rng={0,0},school=1}
-t[1250986]={ad="Your strength is increased by $w1 and your chance to critically hit is increased by $w2%.",cast=0,d="Drink to increase your Strength by 25 and chance to critically hit by 2%. Lasts for 30 min.",dur=1800000,n="Elixir of the Grizzly",rng={0,0},school=1}
-t[1250988]={ad="Your Intellect is increased by $w1.",cast=0,d="Drink to increase your Intellect by 6. Lasts for 30 min.",dur=1800000,n="Elixir of Lesser Intellect",rng={0,0},school=1}
-t[1250989]={ad="Your Intellect is increased by $w1.",cast=0,d="Drink to increase your Intellect by 10. Lasts for 30 min.",dur=1800000,n="Elixir of Intellect",rng={0,0},school=1}
+t[1250918]={ad="Agility and Intellect increased by $w1.",cast=0,d="Drink to gain 25 Agility and Intellect. Lasts for 1 hour.",dur=3600000,n="Elixir of Cunning",rng={0,0},school=1}
+t[1250920]={ad="Maximum Health increased by $w1 and Armor increased by $w2.",cast=0,d="Drink to gain 400 Maximum Health and 500 Armor. Lasts for 1 hour.",dur=3600000,n="Elixir of the Phalanx",rng={0,0},school=1}
+t[1250922]={ad="Healing done by spells and effects increased by up to $w1.",cast=0,d="Drink to increase healing done by spells and effects by up to 10. Lasts 1 hour.",dur=3600000,n="Minor Cleric's Elixir",rng={0,0},school=1}
+t[1250924]={ad="Healing done by spells and effects increased by up to $w1.",cast=0,d="Drink to increase healing done by spells and effects by up to 20. Lasts 1 hour.",dur=3600000,n="Lesser Cleric's Elixir",rng={0,0},school=1}
+t[1250925]={ad="Healing done by spells and effects increased by up to $w1.",cast=0,d="Drink to increase healing done by spells and effects by up to 30. Lasts 1 hour.",dur=3600000,n="Cleric's Elixir",rng={0,0},school=1}
+t[1250926]={ad="Healing done by spells and effects increased by up to $w1.",cast=0,d="Drink to increase healing done by spells and effects by up to 40. Lasts 1 hour.",dur=3600000,n="Greater Cleric's Elixir",rng={0,0},school=1}
+t[1250928]={ad="Maximum health is increased by $w1.",cast=0,d="Drink to increase your maximum health by 200. Lasts for 1 hour.",dur=3600000,n="Elixir of Fortitude",rng={0,0},school=1}
+t[1250931]={ad="Maximum health is increased by $w1.",cast=0,d="Drink to increase your maximum health by 400. Lasts for 1 hour.",dur=3600000,n="Elixir of Greater Fortitude",rng={0,0},school=1}
+t[1250932]={ad="Regenerate $w1 health and $w2 mana every 5 sec.",cast=0,d="Drink to restore 9 health and 10 mana every 5 sec. Lasts for 1 hour.",dur=3600000,n="Elixir of Wicked Regeneration",rng={0,0},school=1}
+t[1250940]={ad="Your intellect is increased by $w1 and your chance to critically hit is increased by $w2%.",cast=0,d="Drink to increase your Intellect by 25 and chance to critically hit by 2%. Lasts for 1 hour.",dur=3600000,n="Elixir of the Owl",rng={0,0},school=1}
+t[1250941]={ad="Your spirit is increased by $w1 and your chance to critically hit is increased by $w2%.",cast=0,d="Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 1 hour.",dur=3600000,n="Elixir of Sages",rng={0,0},school=1}
+t[1250942]={ad="Regenerating $w1 mana every 5 sec.",cast=0,d="Drink to regenerate 3 mana every 5 sec. Lasts for 1 hour.",dur=3600000,n="Minor Mageblood Elixir",rng={0,0},school=1}
+t[1250944]={ad="Regenerating $w1 mana every 5 sec.",cast=0,d="Drink to regenerate 6 mana every 5 sec. Lasts for 1 hour.",dur=3600000,n="Lesser Mageblood Elixir",rng={0,0},school=1}
+t[1250948]={ad="Regenerating $w1 mana every 5 sec.",cast=0,d="Drink to regenerate 20 mana every 5 sec. Lasts for 1 hour.",dur=3600000,n="Greater Mageblood Elixir",rng={0,0},school=1}
+t[1250971]={ad="Magical damage dealt by spells and abilities is increased by up to $w1.",cast=0,d="Drink to increase spell damage by up to 15. Lasts for 1 hour.",dur=3600000,n="Lesser Arcane Elixir",rng={0,0},school=1}
+t[1250972]={ad="Nature damage dealt by spells and abilities is increased by up to $w1.",cast=0,d="Drink to increase nature spell damage by up to 40. Lasts for 1 hour.",dur=3600000,n="Elixir of Nature Power",rng={0,0},school=1}
+t[1250974]={ad="Your Spirit is increased by $w1.",cast=0,d="Drink to increase your Spirit by 3. Lasts for 1 hour.",dur=3600000,n="Elixir of Minor Spirit",rng={0,0},school=1}
+t[1250976]={ad="Your Spirit is increased by $w1.",cast=0,d="Drink to increase your Spirit by 6. Lasts for 1 hour.",dur=3600000,n="Elixir of Lesser Spirit",rng={0,0},school=1}
+t[1250978]={ad="Your Spirit is increased by $w1.",cast=0,d="Drink to increase your Spirit by 10. Lasts for 1 hour.",dur=3600000,n="Elixir of Spirit",rng={0,0},school=1}
+t[1250979]={ad="Your Spirit is increased by $w1.",cast=0,d="Drink to increase your Spirit by 18. Lasts for 1 hour.",dur=3600000,n="Elixir of Greater Spirit",rng={0,0},school=1}
+t[1250981]={ad="Your spirit is increased by $w1 and your chance to critically hit is increased by $w2%.",cast=0,d="Drink to increase your Spirit by 25 and chance to critically hit by 2%. Lasts for 1 hour.",dur=3600000,n="Elixir of the Whale",rng={0,0},school=1}
+t[1250984]={ad="Your Strength is increased by $w1.",cast=0,d="Drink to increase your Strength by 10. Lasts for 1 hour.",dur=3600000,n="Elixir of Strength",rng={0,0},school=1}
+t[1250985]={ad="Your Strength and Agility are increased by $w1.",cast=0,d="Drink to increase your Strength and Agility by 18. Lasts for 1 hour.",dur=3600000,n="Elixir of Ferocity",rng={0,0},school=1}
+t[1250986]={ad="Your strength is increased by $w1 and your chance to critically hit is increased by $w2%.",cast=0,d="Drink to increase your Strength by 25 and chance to critically hit by 2%. Lasts for 1 hour.",dur=3600000,n="Elixir of the Grizzly",rng={0,0},school=1}
+t[1250988]={ad="Your Intellect is increased by $w1.",cast=0,d="Drink to increase your Intellect by 6. Lasts for 1 hour.",dur=3600000,n="Elixir of Lesser Intellect",rng={0,0},school=1}
+t[1250989]={ad="Your Intellect is increased by $w1.",cast=0,d="Drink to increase your Intellect by 10. Lasts for 1 hour.",dur=3600000,n="Elixir of Intellect",rng={0,0},school=1}
 t[1251214]={cast=4000,n="Upgrade the Cloth",reag={[14048]=1},rng={0,0},school=1}
 t[1251231]={cast=0,dur=-1,n="Taxi",rng={0,100},school=1}
 t[1251232]={cast=0,n="Ride Vehicle",rng={0,200},school=64}
@@ -21800,19 +21801,19 @@ t[1251730]={cast=3000,n="Lesser Spellblasting Potion",reag={[765]=2,[785]=1,[337
 t[1251731]={cast=3000,n="Spellblasting Potion",reag={[3355]=1,[3369]=1,[3371]=1},rng={0,0},school=1}
 t[1251732]={cast=3000,n="Greater Spellblasting Potion",reag={[3356]=2,[3372]=1,[3818]=1},rng={0,0},school=1}
 t[1251733]={cast=3000,n="Superior Spellblasting Potion",reag={[3358]=2,[3372]=1,[3819]=2},rng={0,0},school=1}
-t[1251734]={cast=3000,n="Major Spellblasting Potion",reag={[13463]=2,[13465]=1,[18256]=1},rng={0,0},school=1}
+t[1251734]={cast=3000,n="Major Spellblasting Potion",reag={[8925]=1,[13463]=2,[13465]=1},rng={0,0},school=1}
 t[1251735]={cast=3000,n="Minor Frenzy Potion",reag={[765]=1,[2449]=1,[3371]=1},rng={0,0},school=1}
 t[1251736]={cast=3000,n="Lesser Frenzy Potion",reag={[2449]=2,[2450]=1,[3371]=1},rng={0,0},school=1}
 t[1251737]={cast=3000,n="Frenzy Potion",reag={[2450]=2,[3372]=1,[3818]=2},rng={0,0},school=1}
 t[1251738]={cast=3000,n="Greater Frenzy Potion",reag={[3372]=1,[3818]=2,[4625]=3},rng={0,0},school=1}
 t[1251739]={cast=3000,n="Superior Frenzy Potion",reag={[4625]=2,[8839]=3,[8925]=1},rng={0,0},school=1}
-t[1251740]={cast=3000,n="Major Frenzy Potion",reag={[8839]=2,[13466]=3,[18256]=1},rng={0,0},school=1}
+t[1251740]={cast=3000,n="Major Frenzy Potion",reag={[8839]=2,[8925]=1,[13466]=2},rng={0,0},school=1}
 t[1251741]={cast=3000,n="Minor Mender's Potion",reag={[785]=2,[2453]=1,[3371]=1},rng={0,0},school=1}
 t[1251742]={cast=3000,n="Lesser Mender's Potion",reag={[3356]=2,[3357]=2,[3372]=1},rng={0,0},school=1}
 t[1251743]={cast=3000,n="Mender's Potion",reag={[3372]=1,[3819]=2,[4625]=2},rng={0,0},school=1}
 t[1251744]={cast=3000,n="Greater Mender's Potion",reag={[8831]=1,[8836]=2,[8925]=1},rng={0,0},school=1}
 t[1251745]={cast=3000,n="Superior Mender's Potion",reag={[8836]=1,[8838]=2,[8925]=1},rng={0,0},school=1}
-t[1251747]={cast=3000,n="Major Mender's Potion",reag={[8838]=1,[13463]=3,[18256]=1},rng={0,0},school=1}
+t[1251747]={cast=3000,n="Major Mender's Potion",reag={[8838]=1,[8925]=1,[13463]=2},rng={0,0},school=1}
 t[1251748]={cast=3000,n="Potion of Venomous Blood",reag={[8846]=3,[8925]=1,[13466]=2},rng={0,0},school=1}
 t[1251749]={cast=3000,n="Caustic Smog Potion",reag={[3369]=2,[8845]=2,[8925]=1},rng={0,0},school=1}
 t[1251750]={cast=3000,n="Disorienting Smog Potion",reag={[3369]=2,[8845]=3,[8925]=1},rng={0,0},school=1}
@@ -22603,9 +22604,9 @@ t[1260031]={cast=3000,cd=5000,d="Attempt to dispel the necromantic curse on the 
 t[1260041]={n="Aggro Area"}
 t[1260167]={cast=1000,dur=300000,n="RP Summon",rng={0,5},school=1}
 t[1260168]={cast=0,dur=-1,n="Gelkis Banner",rng={0,0},school=1}
-t[1260189]={cast=0,d="Your spells and attacks have a $h% chance to drain Health from the target, up to 4% of your maximum Health.",n="Touch of the Grave",r="Racial Passive",rng={0,0},school=1}
-t[1260198]={cast=0,d="Steals life from target enemy equal to 4% of your maximum Health.",lvl=1,n="Touch of the Grave",rng={0,100},school=32}
-t[1260201]={cast=0,d="Your spells and attacks have a $h% chance to drain Health from the target, up to 4% of your maximum Health.",n="Touch of the Grave",r="Racial Passive",rng={0,0},school=1}
+t[1260189]={cast=0,d="Your spells and attacks have a $h% chance to drain Health from the target, dealing up to 4% and restoring ${4*1.25}% of your maximum Health.",n="Touch of the Grave",r="Racial Passive",rng={0,0},school=1}
+t[1260198]={cast=0,d="Steals life from target enemy, dealing 4% and restoring ${4*1.25}% of your maximum Health.",lvl=1,n="Touch of the Grave",rng={0,100},school=32}
+t[1260201]={cast=0,d="Your spells and attacks have a $h% chance to drain Health from the target, dealing up to 4% and restoring ${4*1.25}% of your maximum Health.",n="Touch of the Grave",r="Racial Passive",rng={0,0},school=1}
 t[1260248]={cast=500,dur=120000,n="Mod Pet Spell Power Test",rng={0,50000},school=32}
 t[1260270]={ad="Regenerating $o1% of maximum Health over 6 sec.",cast=0,cd=180000,d="Regenerate $o1% of your maximum Health over 6 sec. Any movement, action, or damage taken will cancel the effect.",dur=6000,n="Rapid Regeneration",rng={0,0},school=1}
 t[1260282]={cast=0,dur=-1,n="Stick Brain [DNT]",rng={0,0},school=1}
@@ -22720,7 +22721,7 @@ t[1263079]={cast=10000,d="Craft a Sewing Machine.",n="Sewing Machine",r="Tier 3"
 t[1263080]={cast=10000,d="Craft a Loom.",n="Loom",r="Tier 4",reag={[4470]=4,[14048]=4,[273131]=1},rng={0,0},school=1}
 t[1263082]={cast=10000,d="Craft an Arcane Forge.",n="Arcane Forge",r="Tier 3",reag={[14344]=2,[16203]=4,[273128]=1},rng={0,0},school=1}
 t[1263083]={cast=10000,d="Craft an Anarchist's Workbench.",n="Anarchist's Workbench",r="Tier 3",reag={[15994]=2,[273129]=1},rng={0,0},school=1}
-t[1263086]={ad="Inflicts 36 Physical damage every $t1 sec.",cast=2000,d="Inflicts 36 Physical damage to all players within $2r yds and deals a further 8 Physical damage every $t1 sec.",dur=30000,n="Boiling Scream",rng={0,60},school=1}
+t[1263086]={ad="Inflicts 36 Physical damage every $t1 sec.",cast=2000,d="Inflicts 36 Physical damage to all players within $2r yds and deals a further 6.4 Physical damage every $t1 sec.",dur=30000,n="Boiling Scream",rng={0,60},school=1}
 t[1263095]={cast=0,n="T1 Set Piece Test",rng={0,10},school=1}
 t[1263099]={ad="Attack speed increased by 17%.",cast=2000,d="Increases attack speed by 17%.",lvl=1,n="Faster Attack I",rng={0,100},school=1}
 t[1263100]={ad="Attack speed increased by 25%.",cast=2000,d="Increases attack speed by 25%.",lvl=1,n="Faster Attack II",rng={0,100},school=1}
@@ -23002,7 +23003,7 @@ t[1268813]={cast=0,dur=-1,gcd=1500,n="Arcane Animation",rng={0,0},school=32}
 t[1268815]={ad="Assumed the form of a vicious spider.",cast=3000,d="Assumes the form of a vicious spider Wild God, gaining its abilities for 30 sec.",dur=30000,n="Spider Form",rng={0,0},school=1}
 t[1268826]={ad="Assumed the form of a mighty thunder lizard.",cast=3000,d="Assumes the form of a mighty thunder lizard for 30 sec.",dur=30000,n="Thunder Lizard Form",rng={0,0},school=1}
 t[1268954]={cast=0,dur=-1,n="Zephras Shadowgale Forest",rng={0,50000},school=1}
-t[1269045]={ad="Inflicts 10.8 Nature damage to all players every $t1 sec.",cast=0,d="Throws the Emerald Dream into turmoil, inflicting 10.8 Nature damage to all players every $t1 sec.",dur=-1,n="Dreamfall",rng={0,0},school=1}
+t[1269045]={ad="Inflicts 9.2 Nature damage to all players every $t1 sec.",cast=0,d="Throws the Emerald Dream into turmoil, inflicting 9.2 Nature damage to all players every $t1 sec.",dur=-1,n="Dreamfall",rng={0,0},school=1}
 t[1269047]={ad="Summoning a Wild Spirit every $T1 sec.",cast=0,d="Summons a Wild Spirit every $T1 sec. These spirits will close in on the Wild King's enemies and detonate.",dur=-1,n="Convoke the Spirits",rng={0,0},school=1}
 t[1269048]={ad="Conjuring a pool of Assimilation magic at a random location every $T1 sec.",cast=0,d="$@spelldesc<1269532>\n",dur=-1,n="Assimilation",rng={0,0},school=1}
 t[1269062]={cast=0,n="(DNT) Cast Major Spell",rng={0,0},school=1}
@@ -23133,8 +23134,8 @@ t[1270633]={cast=3000,focus=4,n="Skywall Souffle",reag={[2678]=1,[6889]=1},rng={
 t[1270635]={cast=3000,focus=4,n="Pincer Bites",reag={[2675]=1,[2678]=1},rng={0,0},school=1}
 t[1270643]={ad="Mana regeneration reduced by 100% for 30 sec.",cast=5000,d="The power of the Emerald Dream seeps out of Nythus, reducing his mana regeneration by 100% for 30 sec.",dur=30000,n="Unstable Dream",rng={0,400},school=1}
 t[1270648]={ad="Stunned. Incoming damage increased by $S2%.",cast=0,d="Nythus has awakened from the dream, and is unable to maintain his connection to the waking world. He is stunned, and all incoming damage is increased by $S2%.",dur=10000,n="Dreamless Waking",rng={0,0},school=1}
-t[1270650]={ad="72 Arcane damage inflicted every $t1 sec.\nUpon expiration, inflicts 100 Arcane damage to players within $1270830A1 yds.",cast=1500,d="Inflicts 75 Arcane damage to an enemy, then an additional 72 damage every $1271100t1 sec.\nUpon expiration, inflicts 100 Arcane damage to players within $1270830A1 yds.",dur=20000,n="Lunar Fire",rng={0,100},school=64}
-t[1270651]={ad="75 Shadow damage inflicted every $t1 sec.\nUpon expiration, inflicts 100 Shadow damage to players within $1271008A1 yds.",cast=1500,d="Inflicts 85 Shadow damage to an enemy, then an additional 72 Shadow damage every $1271100t1 sec.\nUpon expiration, inflicts 100 Shadow damage to players within $1270830A1 yds.\n",dur=20000,n="Umbral Fire",rng={0,100},school=32}
+t[1270650]={ad="45 Arcane damage inflicted every $t1 sec.\nUpon expiration, inflicts 100 Arcane damage to players within $1270830A1 yds.",cast=1500,d="Inflicts 75 Arcane damage to an enemy, then an additional 45 damage every $1271100t1 sec.\nUpon expiration, inflicts 100 Arcane damage to players within $1270830A1 yds.",dur=20000,n="Lunar Fire",rng={0,100},school=64}
+t[1270651]={ad="75 Shadow damage inflicted every $t1 sec.\nUpon expiration, inflicts 100 Shadow damage to players within $1271008A1 yds.",cast=1500,d="Inflicts 85 Shadow damage to an enemy, then an additional 45 Shadow damage every $1271100t1 sec.\nUpon expiration, inflicts 100 Shadow damage to players within $1270830A1 yds.\n",dur=20000,n="Umbral Fire",rng={0,100},school=32}
 t[1270781]={cast=0,d="Increases the Spirit of nearby party members by $M1.",dur=-1,max=10,n="Enchanted",r="Rank 1",rng={0,0},school=4}
 t[1270782]={cast=0,gcd=1500,lvl=1,n="Dispel Magic",r="Rank 2",rng={0,30},school=2}
 t[1270784]={cast=0,lvl=50,n="Dispel Magic",rng={0,40},school=2}
@@ -23165,7 +23166,7 @@ t[1271044]={ad="TRANSPORTER FAILURE!!! SPATIAL LOCK NOT ACHIEVED!! LOCATION UNDE
 t[1271047]={cast=0,d="75 Shadow damage inflicted to players within $a1 yds.",n="Umbral Venting",rng={0,50000},school=32}
 t[1271049]={ad="Gliding on air.",cast=0,cd=180000,d="Glide downward through the air for 10 sec while controlling your direction of travel.",gcd=1500,lvl=1,n="Gliding on Air",r="Racial",rng={0,0},school=1}
 t[1271091]={cast=0,d="Inflicts $S1 Nature damage to all players.",n="Anguished Outburst",rng={0,50000},school=8}
-t[1271100]={cast=0,d="72 Arcane damage inflicted to players within $a1 yds.",n="Lunar Venting",rng={0,50000},school=64}
+t[1271100]={cast=0,d="45 Arcane damage inflicted to players within $a1 yds.",n="Lunar Venting",rng={0,50000},school=64}
 t[1271102]={ad="Tamed.",cast=0,dur=900000,n="Tame Vuldren",rng={0,30},school=8}
 t[1271103]={ad="Taming Vuldren.",cast=0,d="Begins taming a Vuldren Alpha to be your companion for 10 min. If you lose the beast's attention for any reason, the taming process will fail.",dur=20000,gcd=1500,lvl=10,n="Tame Vuldren",rng={0,30},school=8}
 t[1271266]={ad="Stealthed.",base=55,cast=1000,ccd=600000,d="Cloaks the user in a stealth field for up to 1 min. Cannot be used in combat. The field lasts for up to ${6000/1000} sec after moving.",dur=60000,lvl=55,max=60,n="Stealth Field",rng={0,0},school=1}
@@ -23177,7 +23178,7 @@ t[1271347]={cast=0,d="$@spelldesc1270940",n="Ultrasafe Rechargeable Battery",rng
 t[1271348]={cast=0,d="$@spelldesc1270940",n="Ultrasafe Rechargeable Battery",rng={0,0},school=1}
 t[1271349]={cast=0,d="$@spelldesc1270940",n="Ultrasafe Rechargeable Battery",rng={0,0},school=1}
 t[1271350]={cast=0,d="$@spelldesc1270940",n="Ultrasafe Rechargeable Battery",rng={0,0},school=1}
-t[1271351]={ad="23.8 Arcane damage inflicted every $t1 sec.\n\nUpon removal, a collapsing star forms. Enemies within the star suffer 15 Arcane damage every $1271414t2 sec and have their movement speed reduced by 10%.",cast=1500,d="Anara Chillwind channels the grace of Elune, infusing random enemies with the might of a star and inflicting 23.8 Arcane damage every $t1 sec for $d. Upon removal, a collapsing star is formed. Enemies within the star suffer 15 Arcane damage every $1271414t2 sec and have their movement speed reduced by 10%.",dur=-1,n="Lunar Mark",rng={0,0},school=64}
+t[1271351]={ad="20.5 Arcane damage inflicted every $t1 sec.\n\nUpon removal, a collapsing star forms. Enemies within the star suffer 15 Arcane damage every $1271414t2 sec and have their movement speed reduced by 10%.",cast=1500,d="Anara Chillwind channels the grace of Elune, infusing random enemies with the might of a star and inflicting 20.5 Arcane damage every $t1 sec for $d. Upon removal, a collapsing star is formed. Enemies within the star suffer 15 Arcane damage every $1271414t2 sec and have their movement speed reduced by 10%.",dur=-1,n="Lunar Mark",rng={0,0},school=64}
 t[1271352]={ad="50 Shadow damage inflicted every $t1 sec. Upon removal, an Umbral Void forms. Enemies within 20 yds suffer 15 Shadow damage every $1294914t2 sec, have their movement speed reduced by 15% and are slowly pulled toward the void. Any player that touches the Void is instantly killed.",cast=1500,d="Anara Chillwind channels the rage of Elune infusing random enemies with the weight of a singularity inflicting 50 Shadow damage every $t1 sec for $d. Upon removal, a black hole is formed. Enemies within the void suffer 15 Shadow damage every $1271414t2 sec and are slowly pulled toward the center. ",dur=-1,n="Umbral Mark",rng={0,0},school=32}
 t[1271357]={cast=0,d="$@spelldesc1271351",dur=180000,n="Collapsing Star",rng={0,50000},school=64}
 t[1271375]={cast=3000,d="$@spelldesc1271394",dur=10000,n="Blizzard",rng={0,25},school=16}

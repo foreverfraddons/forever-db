@@ -3,6 +3,7 @@ ForeverDBFull = ForeverDBFull or {}
 local D = ForeverDBFull
 D.qtext = D.qtext or {}
 ;(function() local t = D.qtext
+t[5526]={c="It is done, brave $C, and with that the Cenarion Circle is in your debt. Though the war is far from over, a great battle has been won against those who would bring about our doom.$b$bPlease - accept this as a token of our enduring gratitude. Know that you are welcomed here as a hero of the Cenarion Circle for your great deed, $N. Thank you.",d="Your knowledge of Eldre'Thalas - Dire Maul - in Feralas will now come into play, $N.  In the eastern part of the ruined city is where Alzzin the Wildshaper has exerted his corrupt dominion.  Go there with all due haste and brave whatever challenges await you.$B$BThe Fruit of Fertility, now corrupted as the Felvine, should be close to Alzzin.  When he falls, capture whatever essence of the Felvine you can.  Seal it in the Reliquary, and bring it to me.$B$BGood luck, and Cenarion's speed.",o="Find the Felvine in Dire Maul and acquire a shard from it.  Chances are you'll only be able to procure one with the demise of Alzzin the Wildshaper.  Use the Reliquary of Purity to securely seal the shard inside, and return it to Rabine Saturna in Nighthaven, Moonglade.",p="With the Sealed Reliquary of Purity in our possession, it will be possible not only to remove a corrupting threat from the world but also to study it under our judicious watch. Perhaps we can even devise new means to combat the taint of corruption that ever threatens Azeroth.$b$bI know Milli would have had it no other way..."}
 t[5527]={c="Indeed, you are as resourceful as many claim. The Cenarion Circle is blessed to have you working in our stead.$b$bWith the Reliquary once more in our hands, my mind is at ease. I feel more comfortable asking you to not only face down a malfeasant demon, but also to bring back a dangerous item in the process...",d="The first step is to find a container capable of holding an extremely corruptible substance without the handler suffering ill effects.  There is only one sort device I am aware of that could possibly contain something as vile as the Felvine: a Reliquary of Purity.$B$BDeep in the wasteland of Silithus is the remnants of the night elf village known as Southwind.  I know one was there many, many years ago.  If we are to succeed, I need you to scour those ruins in the hopes of reclaiming it.",o="Travel to Silithus and search for a Reliquary of Purity within the ruins of Southwind Village.  If you are able to find it, return with it to Rabine Saturna in Nighthaven, Moonglade.",p="A Reliquary of Purity is an artifact unto itself.  Few were ever made, and almost all of them were thought to have been lost over time.$B$BI admit I have known about the one in Southwind for a little while now.  Honestly, with the rising turmoil in Silithus, I thought to keep our secrets just that - a secret.  To poke and prod would only cause suspicions of our enemies to rise.$B$BAlas, the time for complacency is at an end, especially with the situation in Eldre'Thalas. "}
 t[5528]={c="You da big boss now, so you get free sample of my better brews!  These drinks boost you up AND give you good buzz!  These are da good ones, chief... you try and tell Kreeg yourself!"}
 t[5529]={c="Well done, $N!  It'll be a long time before they can grow another clutch of dragons.$B$B...At least, I hope it will!",d="The Argent Dawn recently learned that the Scourge are creating their own plagued dragonflight!  We must stop them -- if the Scourge gain a force of dragons they'll sweep across Azeroth unchecked!$B$BTheir necromancers are breeding plagued dragons at the Scholomance, in the middle of Darrowmere Lake.$B$BGo to the Scholomance and kill as many hatchlings as you can... before they get any bigger!",o="Kill 20 Plagued Hatchlings, then return to Betina Bigglezink at the Light's Hope Chapel.",p="Get to the Scholomance, $N.  Take out those plagued hatchlings before they grow!"}
@@ -14,14 +15,14 @@ t[5536]={c="Well done, $c. I see you're not only skilled but cunning. To defeat 
 t[5537]={c="This'll work, $N!  My turn now - I will imbue these with a suitable temper that will allow them to survive the intense forging process they will eventually go through.$B$BThe next step will be to get an appropriate mold for the key.  I know a goblin blacksmith in Tanaris that has in the past made molds for similarly macabre items.  He works for whom goblins usually work for - the highest bidder.",d="The key to Scholomance is called a Skeleton Key.  It must be forged from the remains of a skeleton - several actually - and hardened by only the strongest of metals within a suitable mold.  A signet of power from a being who naturally can open the portal to Scholomance will make the key ultimately function.$B$BFirst thing's first though, $N.  We'll need skeletal fragments for the key's forging.  Skeletons inside Andorhal should yield what we need, but the ones outside the walls might work too.",o="Bring 15 Skeletal Fragments to Alchemist Arbington at Chillwind Point, Western Plaguelands.",p="As morbid as it sounds, we'll need a decent supply of suitable skeletal fragments to make up the outer layer of the key.  They don't call it a Skeleton Key for nothing, you know."}
 t[5538]={c="Arbington said you'd deliver the goods, and deliver you have!  A deal is a deal; let me pack the fragments into the mold for you.$B$BDid Arbington imbue them already?  Excellent... otherwise, it would have been a long trip back to Chillwind Point for you.",d="The goblin you will need to speak with is Krinkle Goodsteel.  He peddles his skills to the highest bidder in Gadgetzan, within the Tanaris desert.  He'll likely be the only one who can produce the mold we need, and his services won't come cheap.  We now ask for you to dig deep by footing whatever fee he will charge.$B$BI'm an alchemist, not a banker.  If I had gold lying around, I certainly wouldn't be here.$B$BI guess I said the quiet part out loud again.  Oops.$B$BGadgetzan awaits you!  Good luck!",o="Bring the Imbued Skeletal Fragments and 15 gold coins to Krinkle Goodsteel in Gadgetzan.",p="Yeah, I know who you are, and I know why you're here.  Arbington sent word to me before you arrived.  Let's cut to the deal at hand, now shall we?$B$BI've got a mold you can use for the skeleton key, but it will cost you - fifteen gold, up front, no negotiation.  I'll pack the skeletal fragments into the mold for you, and I'll also teach you on how to forge the stem of the key without any knowledge of blacksmithing... all free of charge no less.$B$BWho says mercenaries don't offer competitive deals!"}
 t[5541]={c="Great, more ammo!  Old Loslor's shipment finally came through!  The ammo might be late, but just like my grand daddy used to tell me: late's better than never!$B$BThank you much, $N.  I already have buyers eager for this stuff!",d="Hegnar Rumbleshot sells guns off the road to Anvilmar.  Riflemen and mortar teams spend a lot of time practicing out near his shop, and he's always needing fresh ammunition.$B$BBut... the last crate of ammo I sent him got lost along the way.  My courier said he was camped near the Grizzled Den when wendigo chased him away... and the fool left Rumbleshot's ammo behind!$B$B$N, can you get that ammo and take it to Rumbleshot?  He's been waiting on it and I'm sure he's running low.",o="Bring Rumbleshot's Ammo to Hegnar Rumbleshot in Dun Morogh.",p="I hope you're not here for ammo, because I'm almost out!"}
-t[5542]={c="Well done, $N. Come. Rest. Let us eat and talk of days long past!",d="If you are going to remain here, I ask only that you earn your keep. We have many nuisances that could use some 'discipline.'$B$BYou can start with the Plaguehounds and their runts.$B$BI cannot offer much in return, but you are guaranteed a warm meal and some conversation should you succeed.",o="Slay 20 Plaguehound Runts, 5 Plaguehounds and 5 Frenzied Plaguehounds. Return to Tirion Fordring when the task is complete.",p="Do not pity the demon dogs, $r. They are abominations!"}
-t[5543]={c="You are a shining example of decency, $r! It has been long since I have felt the blood of heroes pump through my veins. Your acts of bravery are uplifting!",d="Woe to those that foolishly wander into the Plaguelands. All manner of foulness inhabit these woods - from the fanatical Scarlet Crusade, who will kill any that do not bear the mark of the Crusade, to the murderous Scourge, who only look to bolster their numbers by adding more undead to their ranks.$B$BEven the wildlife have been transformed into rapacious, man eating beasts. I ask that you destroy those that would strike from the skies: The Plaguebats.",o="Slay 30 Plaguebats and return to Tirion Fordring.",p="Do not underestimate the winged vermin, $r. The Plague has given them supernatural abilities."}
-t[5544]={c="May the Light watch over you! Bless you, young one.",d="My food supplies are running low, $r. I am ashamed to admit that I might not have enough food to share with you.$B$BCould you assist an old man with a simple task? Around here, the only manner of beast unaffected by the ravages of the Plague are the Carrion worms. While rather bland in taste, the meat of the worms can easily be preserved to last for months. I will need several hundred pounds to restock for the coming winter!",o="Seek out the Carrion Grubs and Devourers of the region. Slay them and harvest their meat. Return to Tirion Fordring when you have gathered 15 Slabs of Carrion Worm Meat.",p="You will grow to tolerate the taste, $r."}
+t[5542]={c="Well done, $N. Come. Rest. Let us eat and talk of days long past!",d="If you are going to remain here, I ask only that you earn your keep. We have many nuisances that could use some 'discipline.'\n\nYou can start with the Plaguehounds and their runts.\n\nI cannot offer much in return, but you are guaranteed a warm meal and some conversation should you succeed.",o="Slay 20 Plaguehound Runts, 5 Plaguehounds and 5 Frenzied Plaguehounds. Return to Tirion Fordring when the task is complete.",p="Do not pity the demon dogs, $r. They are abominations!",rec=1}
+t[5543]={c="You are a shining example of decency, $r! It has been long since I have felt the blood of heroes pump through my veins. Your acts of bravery are uplifting!",d="Woe to those that foolishly wander into the Plaguelands. All manner of foulness inhabit these woods - from the fanatical Scarlet Crusade, who will kill any that do not bear the mark of the Crusade, to the murderous Scourge, who only look to bolster their numbers by adding more undead to their ranks.\n\nEven the wildlife have been transformed into rapacious, man eating beasts. I ask that you destroy those that would strike from the skies: The Plaguebats.",o="Slay 30 Plaguebats and return to Tirion Fordring.",p="Do not underestimate the winged vermin, $r. The Plague has given them supernatural abilities.",rec=1}
+t[5544]={c="May the Light watch over you! Bless you, young one.",d="My food supplies are running low, $r. I am ashamed to admit that I might not have enough food to share with you.\n\nCould you assist an old man with a simple task? Around here, the only manner of beast unaffected by the ravages of the Plague are the Carrion worms. While rather bland in taste, the meat of the worms can easily be preserved to last for months. I will need several hundred pounds to restock for the coming winter!",o="Seek out the Carrion Grubs and Devourers of the region. Slay them and harvest their meat. Return to Tirion Fordring when you have gathered 15 Slabs of Carrion Worm Meat.\n",p="You will grow to tolerate the taste, $r.",rec=1}
 t[5545]={c="Excellent! Thanks to you, I should be able to complete the order in time. To show my gratitude, I would like to offer some coin as compensation for your troubles.$B$BThank you and farewell.",d="I've got a real problem on my hands. I have a deadline looming for an order of lumber, and I'm running out of time. The wolves and bears north of here have chased my workers away from the bundles of wood that they've already chopped.$B$BI've already talked to Deputy Rainer about clearing the animals, but I need someone to go collect the wood for me. If you could collect eight bundles of wood for me I might just make my deadline.",o="Bring 8 Bundles of Wood to Raelen at the Eastvale Logging Camp.",p="That deadline isn't getting any further away, $c. Please hurry and collect those bundles of wood."}
 t[5561]={c="<Smeed Scrabblescrew begins counting.>$B$BThree, four, and five... excellent, I ask for five tamed kodos and I get five tamed kodos... I am going to be rich... yes, very rich! I hope to see the look on Bibbly's green face when he hears about my success!",d="Bibbly thinks he is the only goblin in Desolace who knows how to make money.  Well, the only caravan brave enough to travel these parts relies on me.  Ever since I learned how to rejuvenate and control aged and dying kodos with my kodo kombobulator, the caravan owner Cork, Rigger, and I entered a partnership.$B$BTake the kombobulator and use it on any ancient, aged, or dying kodos; it will jolt the beast into a tamed kodo and force it to follow you.  Once you have a kodo tamed, bring it back to me.",o="Bring five Tamed Kodos and the Kodo Kombobulator back to Smeed Scrabblescrew at Scrabblescrew's Camp.",ot={"Kodos Tamed","Kodos Tamed"},p="The caravan will be here shortly; do you have the five new tamed kodos I was asking for?"}
 t[5581]={c="You are to be commended, $n.  Your effort has helped greatly in fighting the demon threat, and all of Azeroth is safer because of it.\n",d="Behold - the Hand of Iruxos. A gruesome sight indeed.$B$BYou must possess it if the demon portals at Mannoroc Coven are to be banished... which is what I now ask you to do. The Demon threat is increasing and we must close these portals to stem the tide of demons to this world. Good luck, $N... and be wary of the portal guardians.\n",o="Banish 6 Portals at Mannoroc Coven and return to Taiga Wisemane at Shadowprey Village.",ot={"Portals Banished","Portals Banished"},p="Have you banished the demon portals at Mannoroc Coven?\n"}
 t[5582]={c="Excellent! This will be invaluable in my continued studies of the machinations of the Scourge. Thank you, $N, and if you find more of these scales please bring them to me!",d="This is a scale shed from a plagued dragon hatchling.  But unlike the other pocked, oozing scales on the infant beast, this rare scale is healthy and unmarred.$B$BBetina Bigglezink will want a sample of this to study.",o="Bring the Healthy Dragon Scale to Betina Bigglezink at the Light's Hope Chapel in Eastern Plaguelands.",p="$N, do you have something to show me?"}
-t[5601]={c="Where is my sister Jessica?  She left so long ago, when I was just a little girl.  She cried so much when she went away.  I don't know why she cried!  Maybe she fell and hit her toe.$B$BWhen Jessica was here we used to play games and dance and pick pretty flowers around the house.  And sometimes we'd hide when we saw daddy coming home, then jump out and surprise him!$B$BCome back, Jessica!  If you come back then maybe daddy will too and we can all play together again...",d="I fled Lordaeron during the great war, and was lucky to escape before the Scourge swept through my homeland and turned it into a plagued nightmare!  I was lucky, but my family was not.  I fear they were all killed during the battle of Darrowshire.$B$BDarrowshire is a village in the Eastern Kingdoms, nestled in the southern hills of what is now the Eastern Plaguelands.  Will you go there and search for my family?  I miss them so much, especially my little sister Pamela.$B$BPlease, find her for me!",o="Find Pamela Redpath in Darrowshire."}
+t[5601]={c="Where is my sister Jessica?  She left so long ago, when I was just a little girl.  She cried so much when she went away.  I don't know why she cried!  Maybe she fell and hit her toe.\n\nWhen Jessica was here we used to play games and dance and pick pretty flowers around the house.  And sometimes we'd hide when we saw daddy coming home, then jump out and surprise him!\n\nCome back, Jessica!  If you come back then maybe daddy will too and we can all play together again...",d="I fled Lordaeron during the great war, and was lucky to escape before the Scourge swept through my homeland and turned it into a plagued nightmare!  I was lucky, but my family was not.  I fear they were all killed during the battle of Darrowshire.$B$BDarrowshire is a village in the Eastern Kingdoms, nestled in the southern hills of what is now the Eastern Plaguelands.  Will you go there and search for my family?  I miss them so much, especially my little sister Pamela.$B$BPlease, find her for me!",o="Find Pamela Redpath in Darrowshire.",rec=1}
 t[5621]={c="You have done well and you have served Elune. For that, I thank you.$B$BPlease, take this robe as a token of my thanks. It signifies you have earned your place among our order. If you wish, wear it with pride, but either way, we will always recognize you as one of our own.$B$BGo with Elune, $N, and thank you.",d="I need your help, $N. I am needed here to train the other students, but you, you can help one of our injured Sentinels just south of Dolanaar. She was hurt patrolling the town and could use our aid. Her name is Shaya.$B$BWhen you find her, heal her wounds, and then fortify her body with your spells. This will at least protect her from harm longer if she finds trouble. Return to me here after you've done your duty to Elune.",o="Find Sentinel Shaya and heal her wounds using Lesser Heal (Rank 2). Afterwards, grant her Power Word: Fortitude and then return to Laurna Morninglight in Dolanaar.",ot={"Heal and fortify Sentinel Shaya"},p="Our spells of Fortify are very powerful, Delor. They allow our companions to take further injury from all types of attacks and survive in situations where they would normally fall. But this is nothing when compared to our abilities to heal. There are no greater healers than a priest--do well to remember that. Your power alone can turn the tides of battle easily."}
 t[5622]={c="I'm happy to see Shanda has sent you to find me, $N. Teaching young priests the ways of Elune gives me great satisfaction.",d="$N, you must travel to Dolanaar when your business here in Shadowglen is done. There, you will find Laurna Morninglight. She will instruct you further in the ways of Elune, and it is with her that you will earn your first garments denoting your station as a $gpriest:priestess; of Elune.$B$BTake care, and may you be protected in your journeys.",o="Speak to Laurna Morninglight in Teldrassil."}
 t[5623]={c="I'm glad you've arrived, $N. We have much to discuss about your future and your path within the Light.",d="Hello again, young $gpriest:priestess;. The time has come for you to learn more about our religion. After you've completed whatever tasks you have here in Northshire, please seek out Priestess Josetta in Goldshire. She has more to teach you and has heard that you are growing strong in the ways of the Light. She looks forward to tutoring you more.",o="Speak to Priestess Josetta in Elwynn Forest."}
@@ -85,18 +86,18 @@ t[5708]={o="Speak to Aelthalyste in the Undercity."}
 t[5709]={o="Speak to Aelthalyste in the Undercity."}
 t[5713]={c="You bring most welcome news $c. It is good to hear that Aynasha is alive and well thanks to you. I would hope that you might accept a reward for your valor. May Elune watch over you and light your path.",d="I was traveling to Auberdine with an important message when I was attacked by the furbolg Marosh and his trackers. During the attack I was poisoned, leaving me barely able to stand. I can make an antidote, but it will take time before it is ready.$B$BI would ask that you defend me until I can apply the antidote. I will aid you with my bow as best I can.$B$BShould we survive, I will be able deliver my message to Auberdine, while you speak with Onaeya at Maestra's Post to inform her of this incident.",e="Protect Aynasha",o="Protect Sentinel Aynasha, then speak with Onaeya at Maestra's Post in Ashenvale.",p="Have you seen of Sentinel Aynasha on the road? She left on an important mission but she has not yet returned."}
 t[5721]={c="The fighting is over!  I heard my daddy whisper to me.  He scared away all the ghosts and he says he's coming home!  I'm so happy!$B$BHe also said I should welcome you if came to our house, so I made some tea!$B$BI hope you like lots of sugar!",d="Now, $N, you will take part in battle of Darrowshire, and you will save Joseph Redpath.$B$BPlace this relic bundle in the Darrowshire town square, and the spirits of Darrowshire will rise.  Join their battle and assure that these two things come to pass: Davil must survive beyond the death of Horgus, and Redpath must survive to be corrupted, then defeated.$B$BAfter defeating the corrupted Redpath, his spirit will be saved.  Speak with him, then return to his daughter Pamela.",o="Place the Relic Bundle at the Darrowshire town square. Prevent Davil Lightfire's death until the death of Horgus. Prevent Captain Redpath's death until Redpath the Corrupted appears. Defeat Redpath the Corrupted. Speak with the spirit of Joseph Redpath when he appears at the town square, then speak with Pamela at her home.",ot={"Accept Redpath's Forgiveness"},p="I think I heard ghosts outside. They whisper scary things to me..."}
-t[5722]={c="The body looks seriously beaten by clubs or fists, but most of the corpse's clothing and equipment still looks present. It seems the troggs do not overly care much for material wealth.$B$BYou begin to search the body for anything of interest that might help Magatha.",d="The troggs are not the only thing that interested Magatha in Ragefire Chasm. She has heard word that one of her servants, a Maur Grimtotem, found something peculiar while in the Chasm, but he never made it out to show her what. She'd like Maur's body found--if it still exists--and any signs of what he found while attempting to speak to the troggs.$B$BReturn to Magatha any items of interest, and I'm sure she would be very generous in her reward.$B$BAgain, seek the Chasm in the darkest areas of Orgrimmar.",o="Search Ragefire Chasm for Maur Grimtotem's corpse and search it for any items of interest."}
-t[5723]={c="I am glad to see you took Magatha's task seriously. Thank you, $N. I'm sure the troggs will have a harder time coming to the surface with their numbers so greatly reduced.$B$BPerhaps in the future we can take time to figure out where such creatures came from, and what they really want.",d="Beneath the city of Orgrimmar, stout creatures known as troggs started coming to the surface from deep below the lava filled tunnels. In her ever-benevolence, Magatha sought to make peace with the creatures, but they turned on her diplomats, killing them. She will not allow such treatment of the tauren people and now consider the creatures a threat to all of the Horde.$B$BShe asks that you put an end to this trogg threat before it overwhelms the Horde from below. Find Ragefire Chasm and destroy them all.",o="Search Orgrimmar for Ragefire Chasm, then kill 8 Ragefire Troggs and 8 Ragefire Shaman before returning to Rahauro in Thunder Bluff.",p="How goes your search for the Chasm? And the troggs?$B$BThe threat cannot be allowed to persist--it will only injure our orc brethren if it continues."}
-t[5724]={c="Excellent, $N. Thank you.$B$BMagatha told me that if you were successful in finding her clansman that you be given this. Please, take it in thanks.",d="You find a satchel under the body of the tauren. It is still gripped tightly in his arms as though he was trying to protect it while being attacked by the troggs.$B$BRemoving the satchel from his vice-like grip, you stow it with your own equipment and prepare to make your way out of the tunnels and back to Rahauro in Thunder Bluff.",o="Take the Grimtotem Satchel to Rahauro in Thunder Bluff.",p="Were you able to find anything, $N? Any clues as to why one of her clansman had to die needlessly would be helpful."}
-t[5725]={c="Good, $c. You have done well in serving the Dark Lady. Your continued perseverance and ambition will be of great use to the Lady's subjects. Return to me again in the future. Perhaps I will have other tasks for you that will aid the Dark Lady in her attempts at overtaking the Lich King and completely freeing the Scourge.",d="Many denizens of the Legion bestow gifts on their followers as you may well know. Some of these gifts the Dark Lady feels would be better off in her hands than in the hands of those with... lesser vision.$B$BA sect of the Shadow Council hidden in caverns below Orgrimmar known as the Searing Blade are a prime example. The Lady tells me that members of the Searing Blade have come into the possession of two powerful spell books--she would like to \"borrow\" these books from them. You will get them for her.",o="Bring the books Spells of Shadow and Incantations from the Nether to Varimathras in Undercity.",p="There are a hundred other tasks awaiting my attention, $c. Do you have the books?"}
-t[5726]={c="Good, $N! The spirits be praised, perhaps you are the one who will finally put my greatest fears to rest! Who would suspect someone so young and so brave would rise up and champion our cause? You remind me of myself when I was younger. I will ensure that you are justly rewarded for your efforts if we both survive the coming storm.$B$BBut there is time for more praise later. You've not accomplished anything in comparison to what you will face... but this is a good start.",d="One thing I will not tolerate are traitors in our midst, $N. But I would be a fool to play my hand so early--it would not sufficiently cut the corruption out of our lands and only cause the infection to grow worse.$B$BBut you, a young adventurer, could go places my agents could not... could learn the truth... could find the true head of the beast.$B$BIf you are brave enough, then enter Skull Rock to the east of Orgrimmar, find a lieutenant's insignia off one of the Burning Blade there, and return to me.",o="Bring a Lieutenant's Insignia to Thrall in Orgrimmar.",p="Do you have the insignia yet, $N?$B$BIt will be a vital tool in infiltrating what I believe is the greatest threat to the Horde, and finally finding peace in our new home.$B$BYou will learn how intricate a web men and orcs alike can weave when they are motivated by greed and power. The hidden agendas, the corruption, all of it will become clear. You will find yourself in the midst of a war you never knew existed."}
-t[5727]={c="Excellent! Most excellent, $c!$B$BWhat you have done this day is only the first step in a much broader foundation--a foundation that we will build the destruction of the Shadow Council on, once and for all.$B$BTell me all he said... and leave not one word out--it may be more important than you realize.",d="Now let us see if this insignia you found is worth the effort.$B$BThere is a warlock within the city who believes he has my trust. He does not know that I realize where his true loyalties lie. He is in fact the leader of the Burning Blade. But do not rush off to do battle with him; he has a purpose, and we shall use him against our enemies.$B$BTake this insignia to him in the Cleft of Shadow here in Orgrimmar, speak to him and see if he believes you are one of his own, then return to me here.",e="Gauge Neeru Fireblade's reaction to you being a member of the Burning Blade",o="Take the Lieutenant's Insignia to Neeru Fireblade and speak to him. Gauge if he believes you are a member of the Burning Blade and then return to Thrall in Orgrimmar.",p="Well, $c? Does he believe our ploy, or are things worse than I had first estimated?$B$BProving valuable to Neeru will make our infiltration of the Shadow Council much easier. He will have plenty of information that we can use to route out those who would destroy all we have built in Durotar."}
-t[5728]={c="I am glad you've returned, $N. Some of those loyal to me brought word immediately that the caverns below Orgrimmar were in disarray now that their leaders have been slain. I even heard reports that Neeru was more than agitated. It seems we've put a dent in his armor. I can't say I'm displeased... even with such a minor victory.",d="Hmm, leaders of the Searing Blade... this concerns me most. If they are the ones of value to Neeru, then those are who we must target first. This satyr... Bazzalan, and the other Neeru mentioned--what was he, a warlock?--must be slain.$B$BReturn to the Cleft of Shadow and enter Ragefire Chasm, $N. Find these two leaders of the Searing Blade, and kill them. But be careful not to let Neeru know it was you who did this. You must retain your identity as one of his $gbrothers:sisters; in arms.",o="Kill Bazzalan and Jergosh the Invoker before returning to Thrall in Orgrimmar.",p="Have you found them yet, $N? The leaders of the Searing Blade.$B$BI knew the Shadow Council sought to take Orgrimmar and all of the Horde from me, but I hadn't realized how quickly they were able to infiltrate the city. So many arms this beast has... we can cut them off until exhaustion sets in, but we will be no further than when we started. I will have to have my spies double their efforts."}
-t[5729]={c="What is it?! Oh, you, $c... my apologies. My anger rivals that of a rabid kodo bull... but perhaps it is my own fault. In sending travelers into Ragefire Chasm, I should have seen the possibility that some harm would come from it. It seems both Bazzalan and Jergosh were taken unaware and slain by some of Thrall's do-gooders. A most inopportune time, but there is nothing that can be done about it now.",d="I think our next step should be to have you placed close to Neeru. If he is as agitated as reports suggest, then we may accomplish two things. One, you may be able to gain some greater knowledge about the Council or at least the Burning Blade, and two, he may just begin to trust you enough that he asks you to start to aid him. He may very well look at you as someone who can fill the void now that some of the leadership is in turmoil.$B$BReturn to the Cleft and speak to him again, but do not be too overt.",o="Speak to Neeru Fireblade in Orgrimmar."}
-t[5730]={c="Ashenvale? Hmm, I had not heard of any presence of the Council or the Burning Blade in Ashenvale. My spies will investigate, $N. You have done well.$B$BFor now, rest, and keep yourself occupied with other tasks. I will call upon you again soon.$B$BLok-Tar Ogar!",d="You are one of my lieutenants! Prepare yourself, $c. I will call upon you soon.$B$BMy time spent on the Searing Blade may be all but wasted now, but that does not mean that the Shadow Council's schemes elsewhere must suffer. I will do what I can to minimize the damage here in Ragefire Chasm. In the meantime, I will have my agents in the Barrens and Ashenvale begin work on our newest agenda. Return to me soon.",o="Speak to Thrall in Orgrimmar and tell him what you've learned."}
+t[5722]={c="The body looks seriously beaten by clubs or fists, but most of the corpse's clothing and equipment still looks present. It seems the troggs do not overly care much for material wealth.\n\nYou begin to search the body for anything of interest that might help Magatha.",d="The troggs are not the only thing that interested Magatha in Ragefire Chasm. She has heard word that one of her servants, a Maur Grimtotem, found something peculiar while in the Chasm, but he never made it out to show her what. She'd like Maur's body found--if it still exists--and any signs of what he found while attempting to speak to the troggs.\n\nReturn to Magatha any items of interest, and I'm sure she would be very generous in her reward.\n\nAgain, seek the Chasm in the darkest areas of Orgrimmar.",o="Search Ragefire Chasm for Maur Grimtotem's corpse and search it for any items of interest.",rec=1}
+t[5723]={c="I am glad to see you took Magatha's task seriously. Thank you, $N. I'm sure the troggs will have a harder time coming to the surface with their numbers so greatly reduced.\n\nPerhaps in the future we can take time to figure out where such creatures came from, and what they really want.",d="Beneath the city of Orgrimmar, stout creatures known as troggs started coming to the surface from deep below the lava filled tunnels. In her ever-benevolence, Magatha sought to make peace with the creatures, but they turned on her diplomats, killing them. She will not allow such treatment of the tauren people and now consider the creatures a threat to all of the Horde.\n\nShe asks that you put an end to this trogg threat before it overwhelms the Horde from below. Find Ragefire Chasm and destroy them all.",o="Search Orgrimmar for Ragefire Chasm, then kill 8 Ragefire Troggs and 8 Ragefire Shaman before returning to Rahauro in Thunder Bluff.",p="How goes your search for the Chasm? And the troggs?$B$BThe threat cannot be allowed to persist--it will only injure our orc brethren if it continues.",rec=1}
+t[5724]={c="Excellent, $N. Thank you.\n\nMagatha told me that if you were successful in finding her clansman that you be given this. Please, take it in thanks.",d="You find a satchel under the body of the tauren. It is still gripped tightly in his arms as though he was trying to protect it while being attacked by the troggs.\n\nRemoving the satchel from his vice-like grip, you stow it with your own equipment and prepare to make your way out of the tunnels and back to Rahauro in Thunder Bluff.",o="Take the Grimtotem Satchel to Rahauro in Thunder Bluff.",p="Were you able to find anything, $N? Any clues as to why one of her clansman had to die needlessly would be helpful.",rec=1}
+t[5725]={c="Good, $c. You have done well in serving the Dark Lady. Your continued perseverance and ambition will be of great use to the Lady's subjects. Return to me again in the future. Perhaps I will have other tasks for you that will aid the Dark Lady in her attempts at overtaking the Lich King and completely freeing the Scourge.",d="Many denizens of the Legion bestow gifts on their followers as you may well know. Some of these gifts the Dark Lady feels would be better off in her hands than in the hands of those with... lesser vision.\n\nA sect of the Shadow Council hidden in caverns below Orgrimmar known as the Searing Blade are a prime example. The Lady tells me that members of the Searing Blade have come into the possession of two powerful spell books--she would like to \"borrow\" these books from them. You will get them for her.",o="Bring the books Spells of Shadow and Incantations from the Nether to Varimathras in Undercity.",p="There are a hundred other tasks awaiting my attention, $c. Do you have the books?",rec=1}
+t[5726]={c="Good, $N! The spirits be praised, perhaps you are the one who will finally put my greatest fears to rest! Who would suspect someone so young and so brave would rise up and champion our cause? You remind me of myself when I was younger. I will ensure that you are justly rewarded for your efforts if we both survive the coming storm.\n\nBut there is time for more praise later. You've not accomplished anything in comparison to what you will face... but this is a good start.",d="One thing I will not tolerate are traitors in our midst, $N. But I would be a fool to play my hand so early--it would not sufficiently cut the corruption out of our lands and only cause the infection to grow worse.\n\nBut you, a young adventurer, could go places my agents could not... could learn the truth... could find the true head of the beast.\n\nIf you are brave enough, then enter Skull Rock to the east of Orgrimmar, find a lieutenant's insignia off one of the Burning Blade there, and return to me.",o="Bring a Lieutenant's Insignia to Thrall in Orgrimmar.",p="Do you have the insignia yet, $N?\n\nIt will be a vital tool in infiltrating what I believe is the greatest threat to the Horde, and finally finding peace in our new home.\n\nYou will learn how intricate a web men and orcs alike can weave when they are motivated by greed and power. The hidden agendas, the corruption, all of it will become clear. You will find yourself in the midst of a war you never knew existed.",rec=1}
+t[5727]={c="Excellent! Most excellent, $c!\n\nWhat you have done this day is only the first step in a much broader foundation--a foundation that we will build the destruction of the Shadow Council on, once and for all.\n\nTell me all he said... and leave not one word out--it may be more important than you realize.",d="Now let us see if this insignia you found is worth the effort.\n\nThere is a warlock within the city who believes he has my trust. He does not know that I realize where his true loyalties lie. He is in fact the leader of the Burning Blade. But do not rush off to do battle with him; he has a purpose, and we shall use him against our enemies.\n\nTake this insignia to him in the Cleft of Shadow here in Orgrimmar, speak to him and see if he believes you are one of his own, then return to me here.",e="Gauge Neeru Fireblade's reaction to you being a member of the Burning Blade",o="Take the Lieutenant's Insignia to Neeru Fireblade and speak to him. Gauge if he believes you are a member of the Burning Blade and then return to Thrall in Orgrimmar.",p="Well, $c? Does he believe our ploy, or are things worse than I had first estimated?$B$BProving valuable to Neeru will make our infiltration of the Shadow Council much easier. He will have plenty of information that we can use to route out those who would destroy all we have built in Durotar.",rec=1}
+t[5728]={c="I am glad you've returned, $N. Some of those loyal to me brought word immediately that the caverns below Orgrimmar were in disarray now that their leaders have been slain. I even heard reports that Neeru was more than agitated. It seems we've put a dent in his armor. I can't say I'm displeased... even with such a minor victory.",d="Hmm, leaders of the Searing Blade... this concerns me most. If they are the ones of value to Neeru, then those are who we must target first. This satyr... Bazzalan, and the other Neeru mentioned--what was he, a warlock?--must be slain.\n\nReturn to the Cleft of Shadow and enter Ragefire Chasm, $N. Find these two leaders of the Searing Blade, and kill them. But be careful not to let Neeru know it was you who did this. You must retain your identity as one of his brothers in arms.",o="Kill Bazzalan and Jergosh the Invoker before returning to Thrall in Orgrimmar.",p="Have you found them yet, $N? The leaders of the Searing Blade.$B$BI knew the Shadow Council sought to take Orgrimmar and all of the Horde from me, but I hadn't realized how quickly they were able to infiltrate the city. So many arms this beast has... we can cut them off until exhaustion sets in, but we will be no further than when we started. I will have to have my spies double their efforts.",rec=1}
+t[5729]={c="What is it?! Oh, you, $c... my apologies. My anger rivals that of a rabid kodo bull... but perhaps it is my own fault. In sending travelers into Ragefire Chasm, I should have seen the possibility that some harm would come from it. It seems both Bazzalan and Jergosh were taken unaware and slain by some of Thrall's do-gooders. A most inopportune time, but there is nothing that can be done about it now.",d="I think our next step should be to have you placed close to Neeru. If he is as agitated as reports suggest, then we may accomplish two things. One, you may be able to gain some greater knowledge about the Council or at least the Burning Blade, and two, he may just begin to trust you enough that he asks you to start to aid him. He may very well look at you as someone who can fill the void now that some of the leadership is in turmoil.\n\nReturn to the Cleft and speak to him again, but do not be too overt.",o="Speak to Neeru Fireblade in Orgrimmar.",rec=1}
+t[5730]={c="Ashenvale? Hmm, I had not heard of any presence of the Council or the Burning Blade in Ashenvale. My spies will investigate, $N. You have done well.\n\nFor now, rest, and keep yourself occupied with other tasks. I will call upon you again soon.\n\nLok-Tar Ogar!",d="You are one of my lieutenants! Prepare yourself, $c. I will call upon you soon.\n\nMy time spent on the Searing Blade may be all but wasted now, but that does not mean that the Shadow Council's schemes elsewhere must suffer. I will do what I can to minimize the damage here in Ragefire Chasm. In the meantime, I will have my agents in the Barrens and Ashenvale begin work on our newest agenda. Return to me soon.",o="Speak to Thrall in Orgrimmar and tell him what you've learned.",rec=1}
 t[5741]={c="The elusive Sceptre of Light!  Your acquisition of it has removed a grave threat to the world.  Well done, $c, well done.\n",d="The Burning Blade in Thunder Axe Fortress to the east is rumored to have acquired the Sceptre of Light from the Naga. Legend tells that the sceptre is able to sink entire cities under the great seas. The Burning Blade must not be allowed to possess such power.$B$BTo that end, you must retrieve the sceptre yourself!  It is held by a Burning Blade seer, who studies the sceptre from atop one of the Thunder Axe watchtowers.\n",o="Get the Sceptre of Light and then return it to Azore Aldamort at the tower in Ethel Rethor.",p="Do you have the Sceptre of Light?\n"}
 t[5742]={c="The Fordring redemption will be a difficult task. Are you prepared?",d="You have worked hard, friend. Rest your weary bones and allow me to properly introduce myself.\n",e="Tirion's Tale",o="Listen to what Tirion Fordring has to say.",p="Please, friend; sit and hear my tale."}
-t[5761]={c="Ha! You've done it! Thrall will be so pleased.$B$BI will ensure this heart is taken care of properly.$B$BFor now though, you must celebrate your victory. I will inform Thrall of your success.$B$BThank you for your aid, $c.",d="The primary task set upon me by our great Warchief is to root out the creatures responsible for infesting our lord's great city with demonic influence. The Burning Blade is one threat, but there are others; the Searing Blade for instance, who make their home in Ragefire Chasm, secretly attempting to subvert innocent members of the Horde.$B$BIf they are to be stopped, then their leader must be slain--a Felguard named Taragaman the Hungerer.$B$BKill him, and his heart will appease Thrall, of this I'm sure.",o="Enter Ragefire Chasm and slay Taragaman the Hungerer, then bring his heart back to Neeru Fireblade in Orgrimmar.",p="Have you killed the beast? He surely must be the leader of the Searing Blade in Ragefire Chasm."}
+t[5761]={c="Ha! You've done it! Thrall will be so pleased.\n\nI will ensure this heart is taken care of properly.\n\nFor now though, you must celebrate your victory. I will inform Thrall of your success.\n\nThank you for your aid, $c.",d="The primary task set upon me by our great Warchief is to root out the creatures responsible for infesting our lord's great city with demonic influence. The Burning Blade is one threat, but there are others; the Searing Blade for instance, who make their home in Ragefire Chasm, secretly attempting to subvert innocent members of the Horde.\n\nIf they are to be stopped, then their leader must be slain--a Felguard named Taragaman the Hungerer.\n\nKill him, and his heart will appease Thrall, of this I'm sure.",o="Enter Ragefire Chasm and slay Taragaman the Hungerer, then bring his heart back to Neeru Fireblade in Orgrimmar.",p="Have you killed the beast? He surely must be the leader of the Searing Blade in Ragefire Chasm.",rec=1}
 t[5762]={c="Great, my package from Koalbeard!  Thank you $N.  This crate holds special-gauge ammunition, and it'll serve us well out in the jungle!$B$BHere's your pay, and tell me, how is crusty old Kravel these days?  Still up to no good I'd wager...",d="I have a package for an old customer of mine, a dwarf named Hemet Nesingwary.  The package took weeks to arrive, and Hemet's long gone by now.  He said he was going to Stranglethorn to hunt the beasts there, but he left me some money to send his delivery when I could.  $B$BHemet's a rich dwarf and it's a good idea to keep up relations with the rich ones, yeah?  So... you want to deliver the package for me?$B$BI heard Hemet has a camp in Stranglethorn, north of Grom'gol.",o="Take Kravel's Crate to Hemet Nesingwary in Stranglethorn.",p="Is that desert dust on your collar?$B$BHm... if my nose tells true, I'd say it's not desert dust, it's desert salt!   Been to the Shimmering Flats, have you?"}
 t[5763]={c="Ah, this horn belongs to a Tauren, Roon Wildmane.  He and I had a good time hunting the beasts of Desolace.  So Roon is inviting me back, is he?$B$BWe're neck deep in the jungle right now, but thank you, $N.  Perhaps my next expedition will take me back to Desolace, the land of the centaurs.",d="Long ago, a dwarf came to this land.  His name was Hemet and he wished to hunt great beasts.  His skills with the rifle were uncanny, and we spent many days hunting together.  Even the enmity between our peoples was forgotten.$B$BWhen he left Desolace for Stranglethorn, I vowed to one day welcome him back so that we may hunt again.  Now is that time.$B$BTake this kodo horn to Hemet.  He will know it is from me.  You will find him in Stranglethorn, north of the Grom'gol Base camp.",o="Bring Roon's Kodo Horn to Hemet Nesingwary in Stranglethorn.",p="Sit, $c.  Soon enough you'll strike back into the jungle."}
 t[5781]={c="<Tirion blinks to hold back tears.>$B$BIt was destiny that we meet, $N. You have blessed me with your kindness.\n",d="To help Taelan regain what he has lost, you must gather items from his past.$B$BThe first such item is a toy that I gave to him on his 7th birthday. It was his most cherished possession: A miniature war hammer; an exact replica of my very own.$B$BAfter I was banished for treason, his mother told him that I had died. He was taken to my false grave at the Undercroft, where he buried the hammer along with my memory - forever.$B$BYou must venture to the Undercroft and recover Taelan's hammer.",o="Travel to the Undercroft - at the southernmost section of the Eastern Plaguelands - and recover Taelan's Hammer. Return to Tirion Fordring upon completion of your objective.",p="He must be redeemed."}
@@ -130,7 +131,7 @@ t[5890]={c="This is exactly what I need.  Here - take these plant salves and use
 t[5891]={c="Here are some Cenarion plant salves - I only need one lesser nether essence for this, $n. Essence is by far the most potent item I can make use of to turn swords into plowshares, as it were. If you need more salve, then find me here!",p="The power of a disenchanted magical item is felt by the essence it creates. I've devised a way to turn raw essence used by enchanters into a suitable reagent for creating Cenarion plant salve. You don't need a Cenarion beacon for this; any suitably disenchanted item that yields lesser nether essences will work.$b$bI just need a single lesser nether essence; in exchange, I will give you Cenarion plant salves. The essence is extremely potent - a little definitely goes a long way! "}
 t[5892]={c="Well done!  I'll put these supplies to good use!  Thanks, $N!",d="Before the fighting started, we stored supplies for Dun Baldar in the Irondeep mine.  The troggs that surfaced there weren't much of a problem when we had spare troops to guard the mine, but now that we're fighting with the Horde we can't maintain control of Irondeep.$B$BWe need the supplies in Irondeep, $N.  Enter the mine and bring me a load of them.",o="Bring 10 Irondeep Supplies to the Alliance Quartermaster in Dun Baldar.",p="Do you have the supplies, $N?  We can never have enough! "}
 t[5893]={c="Ah, you got them. Good work, $N! These supplies are a little musty from sitting in that dark mine for so long, but we'll make use of them nonetheless.$B$BThank you, $N. Your deeds are vital to the maintenance of our fighting forces.",d="The Coldtooth mine to the north was once an ideal place to store extra supplies, but now that the fighting with the Stormpikes grows fierce, we do not always have the spare warriors to station at the mine and protect it.  And so, control of the mine often falls to the Alliance, or to underground denizens...$B$BBut we still need our supplies, $N!  Go to the Coldtooth mine and bring me a load of them.  And be wary of enemies as you go; the tides of battle shift quickly in that place...",o="Bring 10 Coldtooth Supplies to the Horde Quatermaster in Frostwolf Keep.",p="Have you been to the Coldtooth mine, $N? Do you have the supplies I asked for?"}
-t[5901]={c="These will do nicely, $N. Thank you.$B$BIf you're ready, we can get on with the next step.",d="So, to bring pain and strife to the Scarlet Crusade, I want to take their precious lumber mill from them. I'm sure the loss of such a resource will cause them a great deal of harm in defending and rebuilding the town for their own reasons. Will you help me, $N?$B$BStart by taking this jar to Plaguewood in the Eastern Plaguelands. Fill it with the termites you find in their mounds throughout the woods. Come back when you have enough.",o="Use the Empty Termite Jar on the Termite Mounds in Eastern Plaguelands. After you've gathered 100 Plagueland Termites, return to Mickey Levine at the Bulwark in Tirisfal Glades.",p="Do you have the termites yet, $N? I am sure it is obvious to a smart $c like yourself.$B$BOnce we have enough of them, we'll make sure no one can use the lumber mill ever again!"}
+t[5901]={c="These will do nicely, $N. Thank you.$B$BIf you're ready, we can get on with the next step.",d="So, to bring pain and strife to the Scarlet Crusade, I want to take their precious lumber mill from them. I'm sure the loss of such a resource will cause them a great deal of harm in defending and rebuilding the town for their own reasons. Will you help me, $N?\n\nStart by taking this jar to Plaguewood in the Eastern Plaguelands. Fill it with the termites you find in their mounds throughout the woods. Come back when you have enough.",o="Use the Empty Termite Jar on the Termite Mounds in Eastern Plaguelands. After you've gathered 100 Plagueland Termites, return to Mickey Levine at the Bulwark in Tirisfal Glades.",p="Do you have the termites yet, $N? I am sure it is obvious to a smart $c like yourself.$B$BOnce we have enough of them, we'll make sure no one can use the lumber mill ever again!",rec=1}
 t[5902]={c="The termites are obviously getting restless as you place the barrel on top of the crate.",d="Now that we have plenty of termites, take this steel reinforced barrel to the Northridge Lumber Mill south of Hearthglen--you'll find it to the west of the road that leads you up to the town.$B$BOnce there, place the barrel in the center of the lumber mill; someplace high, like on a crate or something.$B$BAfter you open it, the rest should take care of itself. Just come back here and I'll reward you for helping me.",o="Find someplace suitable in the center of the Northridge Lumber Mill in Western Plaguelands to place the Barrel of Plagueland Termites."}
 t[5903]={c="These will do nicely, $N. Thank you. Just look at them... so many of them all huddled up. I almost feel bad for the Crusade, but then again, it was never their mill to take, now, was it?",d="I've tried many times to rout out the Scarlet Crusade through force alone, but to no avail. So, as an alternative, I've decided to make their lives more difficult.$B$BIf you are willing to help, I want to infest that lumber mill with the most terrible species of termites ever found.$B$BIn Plaguewood, near the once-great Stratholme, there is a breed that survived the plague and the Scourge combined. Find their mounds and fill this jar with them, so we can prepare them to be unleashed on the Crusade.",o="Use the Empty Termite Jar on the Termite Mounds in Eastern Plaguelands. After you've gathered 100 Plagueland Termites, return to Nathaniel Dumah at Chillwind Camp in Western Plaguelands.",p="Did you find the termite mounds, $N? I've heard they are all over Plaguewood."}
 t[5904]={c="The termites are obviously getting restless as you place the barrel on top of the crate.",d="Now that we have the termites, take this steel reinforced barrel to the Northridge Lumber Mill south of Hearthglen--you'll find it to the west of the road that leads you up to the town.$B$BOnce there, place the barrel in the center of the lumber mill; find someplace suitable, like on a crate and then open it. The termites should do their work from there and make the mill useless to the Crusade.",o="Find someplace suitable in the center of the Northridge Lumber Mill in Western Plaguelands to place the Barrel of Plagueland Termites."}
@@ -154,21 +155,21 @@ t[5961]={c="Surely the Dark Lady does not believe you worthy to meet her champio
 t[5981]={c="Excellent, $N. Your determination has been duly noted.",d="Around 4,000 years ago, Tyrande Whisperwind saved the life of the frostsaber queen, at the hands of rampaging giants. Since then, the frostsabers have been allies of the night elves.$B$BThese same giants that once were a danger to the frostsabers, still exist not too far from here. They are called the frostmaul, and they have taken over the large valley to the south.$B$BProve your loyalty to the frostsabers; kill these giants in the name of the frostsaber queen, Shy-Rotam!",o="Rivern Frostwind wants you to kill 4 Frostmaul Giants and 4 Frostmaul Preservers.",p="You must continue to prove yourself, $N."}
 t[6001]={c="You have finally taken your large step into a much larger world, $N.  I sense the teaching of the Great Bear Spirit within you, and I sense that you have received the strength that Lunaclaw possessed.$B$BThere are no further obstacles in your way... let me now teach you what it means to be a Druid of the Claw!",d="Directly east of Auberdine lay many moonkin caves.  The one closest to Auberdine has a Moonkin Stone inside it.  Lunaclaw, the defender of the stone, will face you only when Cenarion Moondust is applied to it.  Lunaclaw possesses within it a strength that you must use as one of the Claw.$B$BYou've earned the right to use this Cenarion Moondust, $N... now show me that you've earned the right to possess the strength of body and the strength of heart needed as a druid!",e="Face Lunaclaw and earn the strength of body and heart it possesses.",o="Use the Cenarion Moondust on the Moonkin Stone of Auberdine to bring forth Lunaclaw.  From there, you must face Lunaclaw and earn the strength of body and heart it possesses. Speak with Mathrengyl Bearwalker in Darnassus when you are done.",p="When you have faced the challenge that lies before you, your understanding of strength of body and strength of heart will be fully realized.  Until that time, I cannot help you further."}
 t[6002]={c="You have finally taken your large step into a much larger world, $N.  I sense the teaching of the Great Bear Spirit within you, and I sense that you have received the strength that Lunaclaw possessed.$B$BThere are no further obstacles in your way... let me now teach you what it means to be a Druid of the Claw!",d="On land west of Taurajo in the Barrens - just before it turns into Mulgore - lies a Moonkin Stone.  The moonkin are special beasts, not native to these parts.  Lunaclaw, the stone's defender, will face you when Cenarion Lunardust is applied to it.  Lunaclaw possesses within it a strength that you must use as one of the Claw.$B$BYou've earned the right to use this Cenarion Lunardust, $N... now show me that you've earned the right to possess the strength of body and the strength of heart needed as a druid!",e="Face Lunaclaw and earn the strength of body and heart it possesses.",o="Use the Cenarion Lunardust on the Moonkin Stone between Mulgore and the Barrens to bring forth Lunaclaw.  From there, you must face Lunaclaw and earn the strength of body and heart it possesses. Speak with Turak Runetotem in Thunder Bluff when you are done.",p="When you have faced the challenge that lies before you, your understanding of strength of body and strength of heart will be fully realized.  Until that time, I cannot help you further."}
-t[6004]={c="Well done, $N. I'm amazed you dealt with them so quickly. Thank you.$B$BI have yet to meet anyone that approves of the Scarlet Crusade and their methods. I believe in the Light as much as anyone else in Stormwind, but they've demonstrated that they only want to kill anyone not loyal to their movement... even innocents.",d="I was sent as a scout to do some damage and gauge the strength of Hearthglen's defenses. Some people in the Alliance feel the little town has more than historical importance. It's not my job to question what that importance is, but regardless, I'm in no shape to continue until I rest up.$B$BIf you're willing, I'd pay handsomely for some help. Start south of here at their camp near the small bulwark they've set up. If you prove strong enough, maybe I could get your help with my main goal.",o="Kill 2 Scarlet Medics, 2 Scarlet Hunters, 2 Scarlet Magi and 2 Scarlet Knights before returning to Kirsta Deepshadow in Western Plaguelands.",p="How is it going, $N? Are they stronger than you thought? I hope not. If I'm going to follow through here, then it's going to require a heck of a lot more strength than what I've already asked you to do."}
-t[6021]={c="Great, you got him!  And I hope you taught his gang a lesson too!",d="Can you believe that, after all the trouble we have in the plaguelands... we have to worry about thieves too?  And not just normal thieves, troll thieves.$B$BAnd not just normal troll thieves.  Dead troll thieves!$B$BThey're led by this big, dead troll named Zaeldarr the Outcast, and they come here at night and steal bodies from the pit below, then take them back to their evil, dead troll hideout--the Undercroft to the west.$B$BGo there and take out Zaeldarr, $N.  I'm sick to death of his mischief!",o="Bring Zaeldarr's Head to Caretaker Alen at Light's Hope Chapel.",p="Did you find the hideout, $N?  Did you take care of Zaeldarr?"}
-t[6022]={c="Disappointing. I was hoping that I'd be feeding you to my hounds, instead.$B$B<Nathanos sighs.>$B$BWell, at least they'll have something to eat.",d="You kill with purpose while you remain on my stead.$B$BYour first task is to feed my hounds.$B$BTake this mortar and pestle and travel to Corin's Crossing. Once there, you will find a robust selection of Scourge to slaughter. From their fresh carcasses I need living rot. Take that living rot and grind it up in the mortar, then let it sit to coagulate. Bring the coagulated rot back here.$B$BAnd imbecile, realize that living rot from the undead doesn't remain 'living' for very long. You must kill quickly!",o="Travel to Corin's Crossing to the east and slaughter the Scourge that inhabit the town. Collect 7 pieces of Living Rot in under 10 minutes. Use the Mortar and Pestle to grind the Living Rot into Coagulated Rot.",p="Are you crying? If this is too 'tedious' for you, 'hero,' I recommend that you head back to the Dark Lady and inform her of the horrible mistreatment you received at my farmstead.$B$BNow get out of my sight!"}
+t[6004]={c="Well done, $N. I'm amazed you dealt with them so quickly. Thank you.$B$BI have yet to meet anyone that approves of the Scarlet Crusade and their methods. I believe in the Light as much as anyone else in Stormwind, but they've demonstrated that they only want to kill anyone not loyal to their movement... even innocents.",d="I was sent as a scout to do some damage and gauge the strength of Hearthglen's defenses. Some people in the Alliance feel the little town has more than historical importance. It's not my job to question what that importance is, but regardless, I'm in no shape to continue until I rest up.\n\nIf you're willing, I'd pay handsomely for some help. Start south of here at their camp near the small bulwark they've set up. If you prove strong enough, maybe I could get your help with my main goal.",o="Kill 2 Scarlet Medics, 2 Scarlet Hunters, 2 Scarlet Magi and 2 Scarlet Knights before returning to Kirsta Deepshadow in Western Plaguelands.",p="How is it going, $N? Are they stronger than you thought? I hope not. If I'm going to follow through here, then it's going to require a heck of a lot more strength than what I've already asked you to do.",rec=1}
+t[6021]={c="Great, you got him!  And I hope you taught his gang a lesson too!",d="Can you believe that, after all the trouble we have in the plaguelands... we have to worry about thieves too?  And not just normal thieves, troll thieves.\n\nAnd not just normal troll thieves.  Dead troll thieves!\n\nThey're led by this big, dead troll named Zaeldarr the Outcast, and they come here at night and steal bodies from the pit below, then take them back to their evil, dead troll hideout--the Undercroft to the west.\n\nGo there and take out Zaeldarr, $N.  I'm sick to death of his mischief!",o="Bring Zaeldarr's Head to Caretaker Alen at Light's Hope Chapel.",p="Did you find the hideout, $N?  Did you take care of Zaeldarr?",rec=1}
+t[6022]={c="Disappointing. I was hoping that I'd be feeding you to my hounds, instead.$B$B<Nathanos sighs.>$B$BWell, at least they'll have something to eat.",d="You kill with purpose while you remain on my stead.\n\nYour first task is to feed my hounds.\n\nTake this mortar and pestle and travel to Corin's Crossing. Once there, you will find a robust selection of Scourge to slaughter. From their fresh carcasses I need living rot. Take that living rot and grind it up in the mortar, then let it sit to coagulate. Bring the coagulated rot back here.\n\nAnd imbecile, realize that living rot from the undead doesn't remain 'living' for very long. You must kill quickly!",o="Travel to Corin's Crossing to the east and slaughter the Scourge that inhabit the town. Collect 7 pieces of Living Rot in under 10 minutes. Use the Mortar and Pestle to grind the Living Rot into Coagulated Rot.",p="Are you crying? If this is too 'tedious' for you, 'hero,' I recommend that you head back to the Dark Lady and inform her of the horrible mistreatment you received at my farmstead.$B$BNow get out of my sight!",rec=1}
 t[6023]={c="Thank you, $N. You've been more help than I could have hoped for. The air here just seems to suck my will. I feel tired, and I can tell I'm not getting any better the longer I'm here.$B$BI'm not really sure how I'm going to infiltrate Hearthglen itself and report on how strong the Scarlet Crusade's presence is.$B$BBut that's another matter, before you leave, here, take this... as payment for your help. Thank you again.",d="My real mission was to weaken the Scarlet Crusade's outlying forces and then infiltrate Hearthglen to gauge their numbers. I'm still in no shape to do it on my own, so perhaps I could ask you to aid me again, $N? From what information I gathered before being discovered, the Crusade has two important members that are the backbone of their forces outside the town: Huntsman Radley and Cavalier Durgen. Kill them, and we're making progress. They should be along Hearthglen Pass outside the town proper.",o="Kill Huntsman Radley and Cavalier Durgen before returning to Kirsta Deepshadow in Western Plaguelands.",p="Have you found them yet, $N? With the two of them taken care of, I can proceed to enter Hearthglen to take a closer look at their setup. I can't do it without your help. Please, find Radley and Durgen for me."}
-t[6024]={c="Hameya's chest is opened!!",d="Kill me.  Before it's too late.$B$BI am Hameya.  While traveling to Zul'Mashar, my brethren and I ate some bad meat... and we changed.  We are infected.$B$BI can feel the lich's words now, urging me to reach Zul'Mashar and infect more of my people.  I cannot resist, and so I wrote this scroll before my will left me.$B$BI buried a chest in dirt next to a wagon behind this crypt, but only my key will open it.  I have the key.  If you want my treasure, then find me.$B$BKill me.  Before it's too late.",o="Kill Infiltrator Hameya.  Use his key on the Mound of Dirt behind the Undercroft.",p="This chest buried here is securely locked."}
+t[6024]={c="Hameya's chest is opened!!",d="Kill me.  Before it's too late.\n\nI am Hameya.  While traveling to Zul'Mashar, my brethren and I ate some bad meat... and we changed.  We are infected.\n\nI can feel the lich's words now, urging me to reach Zul'Mashar and infect more of my people.  I cannot resist, and so I wrote this scroll before my will left me.\n\nI buried a chest in dirt next to a wagon behind this crypt, but only my key will open it.  I have the key.  If you want my treasure, then find me.\n\nKill me.  Before it's too late.",o="Kill Infiltrator Hameya.  Use his key on the Mound of Dirt behind the Undercroft.",p="This chest buried here is securely locked.",rec=1}
 t[6025]={c="You've done it, $N! Thank you!$B$BI'll return to Elling... I mean Stormwind as soon as I can. Here, take this coin, it's the least I can do for you. You're a credit to your people, $N. Thank you and good luck.",d="What? Really? You want to know more? But you've already done so much for me, $N. I couldn't possibly ask you to enter Hearthglen itself on my behalf.$B$BAre you sure, $N? Hearthglen is much more dangerous than the Pass--I cannot provide you any protection  or even information about what you might face.$B$BWell, if you really are willing to help, then enter the town and find a high place to gain a good view of the town. From there you can gauge their numbers and report them back to me. But be careful....",e="Overlook Hearthglen from a high vantage point",o="Enter Hearthglen and find a high vantage point from which you can see the town and gauge the Scarlet Crusade's forces, then return to Kirsta Deepshadow in Western Plaguelands.",p="It's a dangerous task, $N. I envy your courage."}
 t[6026]={c="I can pay you half up front and half when the job is done. ",d="These here Argent Dawn people commissioned ol' Smokey to do a little demolition work for 'em. Smokey's mammy ain't raised no dummy. When gold coin is slapped on the table, Smokey's services are available. That's my motto!$B$BNow I'd be willing to split the commission with you if you're willing to do a little legwork. Here's the deal: I'm going to head over to Plaguewood and mark the buildings we need destroyed. You gather the components for the bombs. Meet back here when you've got everything. Deal?",o="Smokey LaRue wants you to get 2 Thorium Bars, 1 Golden Rod, 8 Hi-Explosive Bombs, and 8 Unstable Triggers. You will have to find a blacksmith and an engineer for these items.",p="Trust ol' Smokey, $r. The reward will be worth it. These Argent Dawn folk don't mess around when it comes to payment.\n"}
 t[6027]={c="The long lost Book of the Ancients!  I will ensure this book is passed on to the high council.  You've done well today, and for that you are to be thanked... as a hero should be thanked!\n",d="$n, I entrust you with the Gem of the Serpent. Place this gem on the Serpent Statue's hand on Ranazjar Isle, a small island northwest of here. Placing it will summon the one who protects the Book of the Ancients. This book contains the secrets of the naga, secrets that have been kept for centuries.  Bring this book to me, and we will learn much about our scaled foes!",o="Get the Book of the Ancients and return it to Azore Aldamort at the tower in Ethel Rethor.",p="Ah, $n!  It's good to see you again.  Do you have the Book of the Ancients?\n"}
 t[6028]={c="Very resourceful, Gregor is.  He's been dealing with the Steamwheedle Cartel for some time now, and has become an expert on the \"art\" of goblin negotiations.  Though it's true that the goblins' primary loyalties lie with those who have the largest coin purses, they also know and respect the value of diplomacy.  If anything, it provides them with repeat customers...$B$BAt any rate, the Argent Dawn acknowledges you for your effort.  Please have this, with our thanks.",d="I am looking for a responsible individual to aid me in a small but nonetheless important matter.  I'm here as a representative of the Argent Dawn's interests to the local governance of Everlook.  I need to get a progress report to Argent Officer Pureheart at Chillwind Camp; it's a ways from here, located along the southern fringe of the Western Plaguelands.$B$BIf I may be so bold - this would be a perfect means to introduce yourself to my superior and perhaps earn some work from her!",o="Deliver the Everlook Report to Argent Officer Pureheart at Chillwind Camp, Western Plaguelands.",p="Greetings, $c.  On behalf of the Argent Dawn, I offer you safety and shelter while you are here at Chillwind Camp.  I might also have some work for you..."}
 t[6029]={c="Resourceful for a human, Gregor is.  He's been dealing with the Steamwheedle Cartel for some time now, and has become an expert on the \"art\" of goblin negotiations.  Though it's true that the goblins' primary loyalties lie with those who have the largest coin purses, they also know and respect the value of diplomacy.  If anything, it provides them with repeat customers...\n\nAt any rate, the Argent Dawn acknowledges you for your effort.  Please have this, with our thanks.",d="I'm looking for a responsible individual to aid me in a small but nonetheless important matter.  I'm here as a representative of the Argent Dawn's interests to the local governance of Everlook.  I need to get a progress report to Argent Officer Garush at the Bulwark; it's a ways from here, located along the western fringe of the Western Plaguelands, east of Tirisfal Glades.$B$BIf I may be so bold - this would be a perfect means to introduce yourself to my superior and perhaps earn some work from him!",o="Deliver the Everlook Report to Argent Officer Garush at the Bulwark, Western Plaguelands.",p="Greetings, $c.  On behalf of the Argent Dawn, I offer you safety and shelter while you are here at Bulwark.  I might also offer you the chance to fight for a cause that's worth fighting for!",rec=1}
-t[6030]={c="This... this is a very special book you have brought me.  I'd like to tell you that \"special\" in this case means \"unique and quite possibly illuminating\", but that remains to be seen.$B$B\"Ooooooo?\"  Who in their right mind thinks this up?$B$BWell now, I've heard of this Umbranse that Gregor spoke of, so this isn't without merit.  I'll do my best to decipher it.  As for you... please, have this - courtesy of the Argent Dawn.  While you are here, perhaps there are some other things you can aid us with.",d="A recluse medium found in these parts by the name of Umbranse has provided the Argent Dawn with quite a literary masterpiece... one that amounts to quite possibly the largest collection of jibber-jabber I've ever seen written.$B$BOne of the Dawn's most respected leaders, Duke Nicholas Zverenhoff, is a brilliant linguist.  Could you take this to him for me - for a reward, of course?  Light's Hope Chapel - that's where he's currently at, far in the eastern part of the Eastern Plaguelands.",o="Deliver the book, \"Studies in Spirit Speaking\", to Duke Nicholas Zverenhoff at Light's Hope Chapel, Eastern Plaguelands.",p="May the Light guide you in these troubling times, $c.  What brings you here to this beacon of hope in the middle of darkness and despair?"}
+t[6030]={c="This... this is a very special book you have brought me.  I'd like to tell you that \"special\" in this case means \"unique and quite possibly illuminating\", but that remains to be seen.\n\n\"Ooooooo?\"  Who in their right mind thinks this up?\n\nWell now, I've heard of this Umbranse that Gregor spoke of, so this isn't without merit.  I'll do my best to decipher it.  As for you... please, have this - courtesy of the Argent Dawn.  While you are here, perhaps there are some other things you can aid us with.",d="A recluse medium found in these parts by the name of Umbranse has provided the Argent Dawn with quite a literary masterpiece... one that amounts to quite possibly the largest collection of jibber-jabber I've ever seen written.$B$BOne of the Dawn's most respected leaders, Duke Nicholas Zverenhoff, is a brilliant linguist.  Could you take this to him for me - for a reward, of course?  Light's Hope Chapel - that's where he's currently at, far in the eastern part of the Eastern Plaguelands.",o="Deliver the book, \"Studies in Spirit Speaking\", to Duke Nicholas Zverenhoff at Light's Hope Chapel, Eastern Plaguelands.",p="May the Light guide you in these troubling times, $c.  What brings you here to this beacon of hope in the middle of darkness and despair?",rec=1}
 t[6031]={c="Ah, you brought the cloth.  Such fine material it is!$B$BThank you, $N.  You are a true friend.  Please accept this in exchange.",d="In Timbermaw, we are content.  We do not like strangers.  This is good for us, but it is bad for trade.$B$BNot long ago, a rare night elf friend came to Timbermaw and she wore a runecloth cloak.  Runecloth is rare among us, but the cloak was so fine my people want me to make more runecloth clothing.$B$BWill you bring me runecloth?  If you bring me enough, then I will give you something in trade.",o="Bring 30 Runecloth to Meilosh in Timbermaw Hold.",p="Do you have the runecloth?  My people are eager for more items of runecloth!"}
 t[6032]={c="Ah, very good. This mooncloth will be used for garments sacred to our people. Thank you, $N. Now I will train you.",d="Although the people of Timbermaw delight in the feel of runecloth, it is not sacred to us.  But mooncloth is sacred.$B$BBring me a small supply of this holy cloth, and I will teach you a secret fashioning technique. ",o="Bring 2 Mooncloth to Meilosh in Timbermaw Hold.",p="Have you brought the mooncloth, $N?"}
 t[6041]={c="You're much darker than I remember. You got that look going for you; the look that says, 'I've been charred by a high explosive bomb.'$B$B<Smokey laughs.>$B$BAnyhow! Here's your cut of the loot. I've thrown in a little something extra to help soothe the burns.",d="While you were gathering the supplies, I had some of my people handle marking the Scourge buildings we need demolished.$B$BHere's the plan: I'm going to give you ten sticks of my special compound. You're going to take them over to Plaguewood and plant them inside the Scourge structures that I've had marked for detonation.$B$B<Smokey snaps his fingers.>$B$BBing! It's just that easy.",o="Travel to Plaguewood, northwest of Light's Hope. Destroy 8 Scourge Structures by using Smokey's Special Compound at the Mark of Detonation planted inside each building. Smokey has had the Ziggurats and Slaughterhouses marked. Once you plant the bomb, leave the building and marvel at your handiwork. By the way, Smokey's Special Compound is rather... unstable.",ot={"Scourge Structures Destroyed"},p="I got supplies left over to make a few more sticks of the special compound. Just let ol' Smokey know if you need more."}
-t[6042]={c="It's incredible what a little anger and rage can get accomplished.",d="You cannot take two steps off of this farm without running into one of those obnoxious bats. I want to be able to take the hounds out and slaughter Scourge without being accosted by any damned, dirty bats. Obviously, I have better things to do with my time than mindlessly kill bats day in and day out. You, however, do not.$B$BWhat? Your training? This is your training! Now get out of my sight and don't come back until you've killed a fair number of those winged demons. Don't disappoint me.",o="Slay 20 Noxious Plaguebats and 10 Monstrous Plaguebats. Return to Nathanos Blightcaller when you are finished.",p="It could have been worse. I could have had you collecting bat guano.$B$B<Nathanos stares at you in contemplation.>$B$BHrm... Hey! Wait a minute. Where are you going?"}
+t[6042]={c="It's incredible what a little anger and rage can get accomplished.",d="You cannot take two steps off of this farm without running into one of those obnoxious bats. I want to be able to take the hounds out and slaughter Scourge without being accosted by any damned, dirty bats. Obviously, I have better things to do with my time than mindlessly kill bats day in and day out. You, however, do not.\n\nWhat? Your training? This is your training! Now get out of my sight and don't come back until you've killed a fair number of those winged demons. Don't disappoint me.",o="Slay 20 Noxious Plaguebats and 10 Monstrous Plaguebats. Return to Nathanos Blightcaller when you are finished.",p="It could have been worse. I could have had you collecting bat guano.$B$B<Nathanos stares at you in contemplation.>$B$BHrm... Hey! Wait a minute. Where are you going?",rec=1}
 t[6061]={c="Signs have appeared to me from the Earthmother; you have done well.",d="As a tauren, it is important to follow the traditions of our ancestors by fighting mighty creatures. By besting these creatures, we are able to intake their spirits, allowing us to become closer to the Earthmother.$B$BIn the same way, taming a beast to fight alongside us helps us become one with nature around us. Eventually, you will learn to tame a beast of your choosing. But all things take practice, and you have much to learn. Begin by taking this taming rod; you must tame an adult plainstrider.",e="Tame an Adult Plainstrider",o="Use the Taming Rod to tame an Adult Plainstrider. Practice your skills, then return the Taming Rod to Yaw Sharpmane in Bloodhoof Village.",p="Practice your skills, $N. Tame the adult plainstrider."}
 t[6062]={c="You have done well, $N. I believe you are ready for your next task.",d="It is an admirable skill to command one's authority over nature. As a hunter, you must strive to learn to use the force and power inherent to any creature of your choosing.$B$BGaining control of an animal is not an easy feat; it is a task that you must undertake with much determination.$B$BFor your first assignment, take this taming rod and use it to tame a dire mottled boar. You can find them quite close to Razor Hill. Practice your skills in battle with the boar at your side, then return to me.",e="Tame a Dire Mottled Boar",o="Use the Taming Rod to tame a Dire Mottled Boar. Practice your skills, then return the Taming Rod to Thotar in Razor Hill.",p="Good luck, young hunter."}
 t[6063]={c="Excellent, $N! You are quite a fast learner.",d="As a hunter, it is important to remember the responsibility you hold in your hands. Nature is not a power that can be bent to obey our desires; it is one that is to be respected and acknowledged as something stronger than your very existence.$B$B$N, you must prove your understanding of this before you will gain the ability to tame an animal to be your companion.$B$BYour first task is to take this taming rod. With it, you will be able to tame a webwood lurker. Tame it, and practice your skills as a hunter.",e="Tame a Webwood Lurker",o="Use the Taming Rod to tame a Webwood Lurker. Practice your skills, then return the Taming Rod to Dazalar in Dolanaar.",p="You will learn, $N, and one day you will be a great hunter."}
@@ -208,7 +209,7 @@ t[6128]={c="This is good, $N, so much so that it should be enough to make some a
 t[6129]={c="You have done well in tending to the sickly gazelles of the Barrens; they are unwitting victims of a greater taint and corruption that is spreading all throughout the land.  You tauren are most eager to understand the ways of Cenarius; you, like your elders in Thunder Bluff, are proving that the need for balance transcends artificial racial barriers.$B$B$N, you've proven your worth as an friend of nature and the Circle - take this as a symbol of such.",d="I was able to make enough salve for ten doses of curing, $N.  While I work with local authorities to try and make some more salve, I'd like for you to help us get a head start.  All around the northern Barrens are sickly gazelles; use the salve on them and cure their malaise.$B$BDendrite Starblaze in Moonglade will want to talk to you when you're done, I'm sure.  Please extend our thanks to the Cenarion Circle there... and let me say thanks to you directly for the help you've given!",o="Use the Curative Animal Salve on 10 Sickly Gazelles that are located throughout the northern part of the Barrens; doing so should cure them.  Sickly Gazelles have been reported north of the east-west road that runs through the Crossroads.",ot={"Sickly Gazelle cured"},p="Have you completed what was asked of you by Tonga Runetotem at the Crossroads? Your work is not complete unless it is."}
 t[6130]={c="Welcome back - I've been following your progress on this lesson since you left, and I must admit I was surprised to learn about the situation at the Crossroads.  This does bear some further investigation, as the introduction of such poisons into the environment is most upsetting to the balance.$B$BYou handled yourself with grace under pressure.  For that, I can find no better way to reward you than with permanent power over poison.  Use it well, $N... use it well.",d="You've learned what it means to cure poison without the benefit of spiritual aid.  Remember what others must endure in fighting poisonous afflictions as you soon embrace your newfound power over poison.$B$BYou should now return to Turak Runetotem in Thunder Bluff, $N.  He, no doubt, has a very important spell to teach you now that the student understands the lesson given unto $g him : her;.$B$BFarewell, young druid.  We shall speak again.",o="Return to Turak Runetotem on the Elder Rise, Thunder Bluff."}
 t[6132]={c="My sister Melizza said you'd be coming.  Thanks a lot for getting her out of the jam she was in; it's too bad that she's already probably found herself in a new one!",d="Get me out of here!$B$BI came up to the Valley of Spears to talk to the Maraudines.  I thought I could do a little business with them... but they don't want to talk!  I think they want to eat me!$B$BGet me out of here and my brother Hornizz will pay you big!  He's at our camp next to the kodo graveyard, to the east.$B$BLet's hurry, $N.  Not two minutes ago I heard some centaurs talking about getting wood for their cookpot... ",o="Escort Melizza Brimbuzzle, then speak with Hornizz Brimbuzzle at the Kodo Graveyard in Desolace.",p="Have you seen my sister Melizza? She's always on the go, which gets her into trouble all the time."}
-t[6133]={c="I trust you did not read the registry. Not even you would do something that idiotic...",d="The high elves of the Quel'Lithien lodge possesses something that belongs to me, $c: A document detailing my life as a mortal.$B$BBefore you ask; no, you most certainly are not privy to such information. Just do as I tell you, worm: Recover the registry.$B$BAnd imbecile, be sure to leave as much strife and grief as possible in your wake. Leave them suffering...",o="Travel to the northern borders of the Eastern Plaguelands and recover the Quel'Thalas Registry. The item is somewhere in the Quel'Lithien lodge. You must also slay 8 Rangers, 8 Pathstriders, and 8 Woodsmen.",p="Do not leave me waiting, $c."}
+t[6133]={c="I trust you did not read the registry. Not even you would do something that idiotic...",d="The high elves of the Quel'Lithien lodge possesses something that belongs to me, $c: A document detailing my life as a mortal.\n\nBefore you ask; no, you most certainly are not privy to such information. Just do as I tell you, worm: Recover the registry.\n\nAnd imbecile, be sure to leave as much strife and grief as possible in your wake. Leave them suffering...",o="Travel to the northern borders of the Eastern Plaguelands and recover the Quel'Thalas Registry. The item is somewhere in the Quel'Lithien lodge.\n\nYou must also slay 8 Rangers, 8 Pathstriders, and 8 Woodsmen.",p="Do not leave me waiting, $c.",rec=1}
 t[6134]={c="There it is!  Looks like you got some of it on you too.  Kinda slimey, eh?$B$BWell, thanks a lot for all the trouble, $N.  This stuff will be worth a fortune... if I can convince the centaurs what it is!",d="There's a valley to the southeast, the Valley of Bones, haunted by Magram ghosts.  Sounds scary, doesn't it?  Well think how scary it is to the Magram!  If we captured ghost energy from that place, I bet it'd be worth plenty to those centaurs.$B$BHere, take this crate of ghost magnets.  If you place one between the two big skeletons in the valley, the Dead Goliaths, then ghosts will wander to it.  Distance yourself, take out the ghosts and get their ghost-o-plasm--that's what we'll sell to the Magram.",o="Bring 8 Ghost-o-plasms and the Crate of Ghost Magnets to Hornizz Brimbuzzle in Desolace.",p="Where's my ghost-o-plasm, $N?"}
 t[6135]={c="Excellent work, imbecile. I shall fashion this fur into something you can use.\n",d="Up until now, you have completed the missions I have assigned; even if not in the most timely manner.$B$BI suppose you think that you are ready for a challenge. Yes... Yes, imbecile, perhaps you are ready for a more involved set of missions.$B$BThe albino demon bat, Duskwing, roams the countryside just north of here. Track him down and destroy him. Return to me with a patch of his white fur and you shall be rewarded.\n",o="Find Duskwing and slay him. From the corpse, recover a Patch of Duskwing's Fur and return it to Nathanos Blightcaller. It is said that Duskwing roams the countryside to the north of Marris Stead.",p="I would not recommend that you take on this challenge alone, $c."}
 t[6136]={c="Keep this up and I may have to promote you from imbecile to mental deficient, first class.\n",d="Past the Argent Dawn encampment of Light's Hope and west of Northdale, you will find the corpulent maggot beast, Borelgore.$B$BI've lost entire regiments to that monster. His size knows no bounds! The more he eats the greater his girth becomes...$B$BWhile I would not suffer any emotional harm should the beast devour you, I would prefer that you were the victor. I recommend you enlist the help of others for this mission. Borelgore has been known to devour small battalions foolish enough to attack him.",o="Find Borelgore in the northern wastes of Eastern Plaguelands and destroy him. Return to Nathanos Blightcaller when the mission is complete.",p="Have I told you lately that I hate you?"}
@@ -221,7 +222,7 @@ t[6146]={c="Where have you been? We had thought the Scourge had captured you.",d
 t[6147]={c="The fools! My deception went unnoticed! Prepare yourself, $C. We must strike with cold cunning!",d="The Grand Crusader makes an unusual request. Hrm, regardless... what he asks will be done. Return to the Scarlet Bastion and notify him that the Oracle will be en route shortly.$B$BWe will take every precaution to ensure that she makes it to Stratholme unharmed.",o="Return to Nathanos Blightcaller with the new information."}
 t[6148]={c="They will be reeling from this blow for years! Well done, $N! You have earned not only my respect but also this reward.",d="Demetria is chief advisor to the Grand Crusader. She is called the Oracle due to her 'otherworldly' senses. She has successfully assisted the Crusade in several of their victories against the Scourge.$B$BWhile this ruse was successful in exposing her, if she truly does possess psychic powers, she will undoubtedly be expecting some sort of trouble. You are going to provide that 'trouble.'$B$BTrack down the Oracle and terminate her. They should be moving out of Tyr's Hand as we speak. Make me proud, worm.\n",o="The Scarlet Crusade is on the move. Somewhere along the road from Tyr's Hand to Stratholme you will find the Oracle, Demetria, and her entourage. Hunt her down and slay her. Return to Nathanos Blightcaller should you succeed.",p="What is your status, $N?"}
 t[6161]={c="Chest opens to reveal Rackmore's treasure!",d="Rackmore's log tells of how his ship was sailing for Feathermoon Stronghold when it was attacked by seafaring creatures.  To prevent his treasure from falling into enemy hands, he hid his chest on Ranazjar Isle.$B$BTo open the chest requires two keys, a silver and a gold.  These keys were lost, but if the keys and the chest are found, a treasure awaits!",o="Find Rackmore's Silver Key.  Find Rackmore's Golden Key.  Find and open Rackmore's Chest.",p="This chest is securely locked."}
-t[6162]={c="You bring honor to me for following through with your word. My husband died in battle--he would have been proud of that. But I could not rest until I knew that the creature that has forced me to live my life alone paid for what it had done.$B$BThank you again, $N.",d="My husband traveled Felwood for the honor of our clan, doing battle against the Shadow Council and other corrupt atrocities!$B$BAfter he escaped death numerous times, I received a letter from him saying that a druid asked him for help against a great befouled furbolg named Overlord Ror--the two were never heard from again.$B$BI want this Ror's clawed hand, $N. I want it to pay for leaving me a widow! I believe the creature is to the south... near the Ashenvale border.",o="Kill Overlord Ror and return his claw to Dreka'Sur at Bloodvenom Post in Felwood.",p="Do you have the beast's claw yet, $N? It will pay for its crimes. I don't care if it's corrupt or just angry for living in such a dismal forest. No furbolg will live for long committing such crimes against my family!"}
+t[6162]={c="You bring honor to me for following through with your word. My husband died in battle--he would have been proud of that. But I could not rest until I knew that the creature that has forced me to live my life alone paid for what it had done.$B$BThank you again, $N.",d="My husband traveled Felwood for the honor of our clan, doing battle against the Shadow Council and other corrupt atrocities!\n\nAfter he escaped death numerous times, I received a letter from him saying that a druid asked him for help against a great befouled furbolg named Overlord Ror--the two were never heard from again.\n\nI want this Ror's clawed hand, $N. I want it to pay for leaving me a widow! I believe the creature is to the south... near the Ashenvale border.",o="Kill Overlord Ror and return his claw to Dreka'Sur at Bloodvenom Post in Felwood.",p="Do you have the beast's claw yet, $N? It will pay for its crimes. I don't care if it's corrupt or just angry for living in such a dismal forest. No furbolg will live for long committing such crimes against my family!",rec=1}
 t[6163]={c="I wonder... did it beg for mercy? Could it know what mercy is?$B$B<Nathanos spits.>$B$BI will hang this beast's head upon my wall.$B$BYou have earned a spot amongst one of my champions, $N.$B$B<Nathanos salutes.>",d="I was overwhelmed. On this very stead, I stood... held my ground in defense of Lordaeron. The farm and all on it were waylaid by a gigantic wave of Scourge.$B$BThe wretch. The filth. It hovered above me, entrails hanging from its gaping chest cavity.$B$BI woke as Scourge. For so long I was helpless. My mind had coalesced with the Lich King's.$B$BShe came for me... somewhere, somehow, I knew she would. Free.$B$BAnd now, I must have my vengeance - my vengeance on that which took from me my life. Destroy it.",o="Travel to Stratholme and slay Ramstein the Gorger. Take his head as a souvenir for Nathanos.",p="After Sylvanas freed me, I hunted the beast across these wastes for months. It fled to the safety of Stratholme. The bastard..."}
 t[6164]={c="There it is!  And oh my!  I forgot how full it was!$B$BThis is a glorious day, $N!  Stupendous!  Insanely good, I say!",d="I'm ready for business!  What you do want?$B$BOh wait... I can't open up shop without my receipt book.  How am I to keep track of things without my receipt book?$B$BI must have left it in town somewhere.  I had a room in the inn... the book must be there.$B$BBring me my book.  Please, bring it to me!  Bring me my book and you'll see!  I'll set up shop and you'll see that my prices are INSANE!",o="Bring Augustus' Receipt Book to Augustus the Touched in Terrordale.",p="Do you have my receipt book?  I can't wait to get back to business!"}
 t[6181]={c="You have to get this note to Stormwind?  That's not a problem, you can take one of my gryphons!",d="Although we don't get much aid from Stormwind directly, I do have a contact in the city who helps supply us with armor.  His name is Osric Strang.  His shop, Limited Immunity, is in the Old Town of Stormwind.$B$BOur supply of armor dwindles, and I must contact Osric for more.  Can you take him this note?$B$BThe fastest way to Stormwind is through Thor, our gryphon master.  He's just down the hill; bring him my note, and then take a gryphon to Stormwind.",o="Bring Lewis' Note to Thor the gryphon master.",p="You look like you're in a hurry.  Well, then you came to the right place!"}
@@ -238,10 +239,10 @@ t[6283]={c="Already I feel the anger leave me. What will I do with my time? Know
 t[6284]={c="Good hunting, $N! Besseleth is an old predator in these parts... I will miss her not. Take this reward as a token for being the forest champion.$B$B<Maggran rubs the wound caused by Besseleth.>$B$BPerhaps now many more will travel to Sun Rock Retreat without fearing what lurks in the dark.",d="Warning: Proceed into Sishir Canyon west of here at your own risk.$B$BBesseleth and her eight-legged children of the forest have claimed this canyon as their webbed lair.$B$BMaggran Earthbinder in Sun Rock Retreat has placed a bounty on Besseleth. Slay her and bring proof of your killing to Maggran; there you will receive your reward for disposing this eight-legged menace.",o="Kill Besseleth and bring Besseleth's Fang to Maggran at Sun Rock Retreat.",p="Besseleth is a ruthless predator... I fear for those that travel Webwinder Path at night. It's then that she and her children prey upon innocent travelers. I myself fell prey to her two-foot fang of death, but luckily I was able to fend her off and get to safety. I would give anything to see that monster destroyed."}
 t[6285]={c="Great, you brought the armor!  We'll get this divvied to those who need it immediately.$B$BThank you, $N.  Your efforts have been a great help to us.  And now that you're no stranger to gryphons, I hope you'll come and lend your aid to Sentinel Hill often!",d="The gryphon master in Westfall is Thor.  If you've spoken to him before, then you can take one of my gryphons to him.$B$BThat's a good lesson to know: gryphons are always trained to fly to their capital city, but they'll only take you to a remote gryphon master after you've already been there.$B$BYou've already been to Thor, so just speak with me again when you're ready to take a gryphon to Westfall.  Once there, you can deliver Osric's Crate to Quartermaster Lewis.",o="Buy a gryphon ride to Sentinel Hill from the gryphon master Dungar Longdrink, then take Osric's Crate to Lewis at Sentinel Hill.",p="You're back from Stormwind?  Did Osric send the armor?"}
 t[6301]={c="Ah, $N, you have the Gaea seeds. Watch and see how the blessing of the Earthmother can cause even these small kernels of life to bloom and flourish.$B$B<Tammra begins to chant.>",d="Industrial greed and continuous war have wrecked the lands of Stonetalon. Only the blessings of the Earthmother can cure such injury.$B$B$N, I will require you to seek a special seed, the Gaea seed. They are only found here in Stonetalon Mountain, north of Sun Rock Retreat at Mirkfallon Lake, near the water's edge.$B$BOnce you bring me the seeds I will imbue them with shamanistic power to speed their growth.",o="Tammra Windfield at Sun Rock Retreat wants you to gather 10 Gaea Seeds.",p="The continuous destruction caused by war and those that seek a profit from lumber pains me deeply. To aid the cycle of rebirth and replenish the lands, I need Gaea seeds. Do you have them, $c?"}
-t[6321]={c="Ah, an order for supplies.  You will want to take this to the Undercity, no doubt.  And quickly, for the Sepulcher must not be left under stocked.",d="Executor Hadrec asked me to take stock of our equipment at the Sepulcher.  With the Scourge, and worse, lurking in the woods, he doesn't want the Deathguards to lack gear they might need.$B$BI found that we are, in general, well stocked, but we do need more weapons to replace those lost in the field.$B$BHere is a requisition order of what is needed, for the weapon dealer Gordon Wendham in the Undercity.  Take the order to our bat master, Karos Razok, and speak with him about transport to the Undercity.",o="Bring Podrig's Order to Karos Razok.",p="You appear to be on official business..."}
-t[6322]={c="This crate must reach the Sepulcher in Silverpine?  That is easily done; our bats fly there daily.",d="I have placed the Sepulcher's supplies into this crate.  If you have already visited the Sepulcher and spoken with their bat master, then you may ride a bat back to him.$B$BSpeak with the Undercity's bat master, Michael Garrett.  He can provide you with a bat to the Sepulcher.",o="Bring Gordon's Crate to Michael Garrett.",p="If you must travel a long distance, then a bat is your best option."}
-t[6323]={c="An order from the Sepulcher?  Very well.  It is an honor to serve those who serve our Dark Lady.",d="One of my bats can take you to the Undercity, for a small fee.  Speak with me again when you are ready so that we may arrange your transport.$B$BYou will find Gordon Wendham in the Trade Quarter of the Undercity.  That is the same quarter where my bat will land.",o="Buy a bat ride to the Undercity from the bat master Karos Razok, then take Podrig's Order to Gordon Wendham in the Undercity.",p="I keep my weapons in top condition.  They are cleaned and ready for use."}
-t[6324]={c="Good work, $N.  These weapons will ensure our Deathguards don't get caught unprepared.$B$BYou have done a valuable service for our Dark Lady.",d="The bat master in the Sepulcher is Karos Razok.  If you have already met him, then I can give you a bat to fly back to him.$B$BOur bats will always fly to the Undercity, but to travel to more remote locales their rider must first visit the area and speak with its bat master.$B$BYou have met Karos in the Sepulcher, so you may now fly bats there.  Speak with me again when you are ready.",o="Buy a bat ride to the Sepulcher from the bat master Michael Garrett, then bring Gordon's Crate to Deathguard Podrig in the Sepulcher.",p="$N, you return.  Do you have our supplies from the Undercity?"}
+t[6321]={c="Ah, an order for supplies.  You will want to take this to the Undercity, no doubt.  And quickly, for the Sepulcher must not be left under stocked.",d="Executor Hadrec asked me to take stock of our equipment at the Sepulcher.  With the Scourge, and worse, lurking in the woods, he doesn't want the Deathguards to lack gear they might need.\n\nI found that we are, in general, well stocked, but we do need more weapons to replace those lost in the field.\n\nHere is a requisition order of what is needed, for the weapon dealer Gordon Wendham in the Undercity.  Take the order to our bat master, Karos Razok, and speak with him about transport to the Undercity.",o="Bring Podrig's Order to Karos Razok.",p="You appear to be on official business...",rec=1}
+t[6322]={c="This crate must reach the Sepulcher in Silverpine?  That is easily done; our bats fly there daily.",d="I have placed the Sepulcher's supplies into this crate.  If you have already visited the Sepulcher and spoken with their bat master, then you may ride a bat back to him.\n\nSpeak with the Undercity's bat master, Michael Garrett.  He can provide you with a bat to the Sepulcher.",o="Bring Gordon's Crate to Michael Garrett.",p="If you must travel a long distance, then a bat is your best option.",rec=1}
+t[6323]={c="An order from the Sepulcher?  Very well.  It is an honor to serve those who serve our Dark Lady.",d="One of my bats can take you to the Undercity, for a small fee.  Speak with me again when you are ready so that we may arrange your transport.\n\nYou will find Gordon Wendham in the Trade Quarter of the Undercity.  That is the same quarter where my bat will land.",o="Buy a bat ride to the Undercity from the bat master Karos Razok, then take Podrig's Order to Gordon Wendham in the Undercity.",p="I keep my weapons in top condition.  They are cleaned and ready for use.",rec=1}
+t[6324]={c="Good work, $N.  These weapons will ensure our Deathguards don't get caught unprepared.\n\nYou have done a valuable service for our Dark Lady.",d="The bat master in the Sepulcher is Karos Razok.  If you have already met him, then I can give you a bat to fly back to him.\n\nOur bats will always fly to the Undercity, but to travel to more remote locales their rider must first visit the area and speak with its bat master.\n\nYou have met Karos in the Sepulcher, so you may now fly bats there.  Speak with me again when you are ready.",o="Buy a bat ride to the Sepulcher from the bat master Michael Garrett, then bring Gordon's Crate to Deathguard Podrig in the Sepulcher.",p="$N, you return.  Do you have our supplies from the Undercity?",rec=1}
 t[6341]={c="Ah, you wish to get this to Auberdine?  Very well...",d="The fishermen of Rut'theran village do very well, for the fish here are extremely large and abundant.  I would like to compare the bounty here with that of the mainland.$B$BI have a collection of fish bones and scales that I would like taken to a colleague of mine in Darkshore.  His name is Laird, he is a fish vendor in the village of Auberdine.$B$BBring my collection to our hippogryph master, Vesprystus, and speak to him about traveling to Auberdine.",o="Bring Nessa's Collection to Vesprystus.",p="How may I help you?  Are you in need of transport?"}
 t[6342]={c="A package from Nessa?  Thank you, $N!  She told me she would send me samples of the fish caught near Rut'theran village.  She thinks they may be very different from the fish caught here...$B$BMy!  This jawbone is nearly twice the size of the same fish found here.  And these scales are as big as a closed fist!  Amazing!",d="From Rut'theran, there are two methods of travel to Auberdine: by ferry and by hippogryph.  Both are quick and reliable, but if you have not yet flown to Auberdine by hippogryph, then I suggest you do.$B$BIt is sound advice to speak with the hippogryph master in every town that has one.  Once you speak to the master, you can then fly there from other towns.$B$BHere is Nessa's collection.  Speak with me again when you are ready to fly to Auberdine and deliver Nessa's collection to Laird.",o="Ride a hippogryph to Auberdine from the hippogryph master Vesprystus, then bring Nessa's Collection to Laird.",p="Have you come from Teldrassil?  Tell me, how is the fishing there?"}
 t[6343]={c="This is very interesting.  The fish here are large, but I didn't think the difference in bounties between here and the mainland was so great.  There must be a reason for this...$B$BWell thank you, $N.  I will discuss with the villagers the news you brought.  Perhaps, one day, we will find the root of this oddity.  But until then, we shall reap its benefits!",d="I must send a response to Nessa.  She'll be very interested to know how different the fish here are from those along Teldrassil's coastline.  We can only guess the cause, but it is my suspicion that the world tree itself is affecting the wildlife around it!$B$BPlease, take this response to Nessa.  If you wish to take a hippogryph back to Rut'theran then speak with the hippogryph master Caylais Moonfeather.  If you wish to take the ferry, then one regularly departs from the dock to the northwest.",o="Bring Laird's Response to Nessa Shadowsong.",p="$N, you're back from Auberdine?  Did you speak with Laird?"}
@@ -265,7 +266,7 @@ t[6391]={c="Ah, the lastest list of Brock's best pupils.  I have a batch of hono
 t[6392]={c="You brought the picks.  Great!  I'll get these to my mining students.  I'm sure they're eager to use them on the ore deposits of Loch Modan.$B$BThank you for your help, $N.  I am in your debt, but I hope this money will at least cover your travel costs.",d="For a small fee you can buy a gryphon ride to Thelsamar... as long as you've already been there.  Gryphons will only fly you to places you've already been, so be sure to speak with every gryphon master you see so you can fly to him later.$B$BYou've already been to Thorgrum, the gryphon master of Thelsamar, so now you can return to him.  And once in Thelsamar, you can deliver the picks to Brock Stoneseeker.$B$BSpeak with me when you're ready to go.",o="Buy a gryphon to Thelsamar from the gryphon master Gryth Thurden, then bring the Honorary Picks to Brock Stoneseeker in Thelsamar.",p="Ah, $N.  Have you returned from Ironforge?"}
 t[6393]={c="The water spirits within me bubble with the excitement. $N, you have given me a glorious victory to report to the Tribunal of the Tides.",d="The Tribunal of the Tides has sent me to wage war on the fire elementals here in Stonetalon Mountain. Neptulon the Tidehunter, Lord of all water elementals, has taken a personal interest in seeing our fiery cousins extinguished.$B$B$N, you can help me gain favor with the Tribunal by destroying the fire elementals in Charred Vale. When destroyed, the fire elementals leave Incendrites. Return these to me and be rewarded.",o="Bring 10 Incendrites to Tsunaman at Sun Rock Retreat.",p="The Tribunal of the Tides grows impatient. They seek to end this war that has raged across all dimensions for eons. My brethren are anxious to hear news of the glorious victory over the hated fire elementals. Have you the Incendrites that I require?"}
 t[6394]={c="Great, you got it!  Thanks a lot, $N.  This is my favorite pick!  Now if my peons ever finish chopping down these trees, maybe we can find a nice cave to mine!",d="$N, you are a dependable $r.  Can I count on you for another task?$B$BSome time ago I was surveying the cave to the north for minerals, and I left my favorite pick behind.  When I later returned to retrieve it I found the cave was filled with vicious beasts!  Will you go into the cave, the Burning Blade Coven, and get my pick?$B$BI left it in a chamber with waterfalls.  My pick has a spell on it so you can see it in the dark, so you won't have to worry about finding it... just what's guarding it!",o="Bring Thazz'ril's Pick to Foreman Thazz'ril.",p="Have you entered the Burning Blade Coven, $N?  Did you find my pick?"}
-t[6395]={c="You have done a good deed today, $N.  Although our struggle against the Scourge continues, let us hope that Marla and Samuel will find peace together in their final resting place.",d="My friend Marla Fipps lived with her husband Samuel before the plague, but when the plague came Samuel succumbed and joined the Scourge's ranks.$B$BMarla was spared an undeath only to die at the hands of her now mindless husband.  So strong was her love, however, that her last dying wish was to be buried with her beloved Samuel.$B$BSamuel Fipps roams at a ruined camp along the road northeast of Deathknell.  Defeat him and grant Marla's wish: bury him at her grave, in the first row of our graveyard.",o="Bring Samuel Fipps' Remains to Marla's Grave, then return to Novice Elreth.",ot={"Samuel's Remains Buried"},p="We must respect our dead, $N.  It is one of the ways in which we differ from the Scourge..."}
+t[6395]={c="You have done a good deed today, $N.  Although our struggle against the Scourge continues, let us hope that Marla and Samuel will find peace together in their final resting place. As a token of my gratitude, please take one of these manuals I found.",d="My friend Marla Fipps lived with her husband Samuel before the plague, but when the plague came Samuel succumbed and joined the Scourge's ranks.\n\nMarla was spared an undeath only to die at the hands of her now mindless husband.  So strong was her love, however, that her last dying wish was to be buried with her beloved Samuel.\n\nSamuel Fipps roams at a ruined camp along the road northeast of Deathknell.  Defeat him and grant Marla's wish: bury him at her grave, in the first row of our graveyard.",o="Bring Samuel Fipps' Remains to Marla's Grave, then return to Novice Elreth.",ot={"Samuel's Remains Buried"},p="We must respect our dead, $N.  It is one of the ways in which we differ from the Scourge...",rec=1}
 t[6401]={c="My goodness, my niece Kaya is alive! That is good news indeed. Thank you, $n.\n",d="Tell Tammra Windfield, Kaya's aunt who's at Sun Rock Retreat, about the good news! Kaya is alive! We had thought she was lost after the brutal attack on our village. Follow the path to the west to get to Sun Rock Retreat.\n\n",o="Tell Tammra Windfield in Sun Rock Retreat the good news."}
 t[6402]={c="Before we begin, I ask that you first gather an army. We face a dragon, after all!",d="You are to meet with Windsor at the gates of Stormwind.$B$BWhat Windsor is about to unveil will shake the very foundation of the kingdom!$B$BDo not attempt to venture there alone, $N. You must amass an army! Gather your compatriots. To arms! \n\n",o="Travel to Stormwind City and venture to the city gates. Speak with Squire Rowe so that he may let Marshal Windsor know that you have arrived."}
 t[6403]={c="<Bolvar holds the shattered medallion.>$B$BThe magic held within must be reignited. The dragon's eye must be attuned.$B$BWindsor's sacrifice has freed our Kingdom, but the threat of Onyxia and her kin is ever looming.$B$BThis medallion is what held my mind and body captive. It is also what gave me access to Onyxia's own mind - to her secrets. Albeit the visions are muddled now, some things I do remember.",d="It has been quite the adventure, friend. I owe you a great debt of gratitude. Perhaps, when all is said and done...$B$BAs you have no doubt ascertained by now, Lady Prestor is Onyxia: Brood of Deathwing, twin to the tyrant of the Spire, Nefarian.$B$BFor too long she has held our kingdom in her captivating gaze. Even the Highlord is controlled by her trickery - a puppet. It all ends today... The spell will be broken.$B$BWorry not, for together, we shall be victorious!$B$BAre you ready?",e="Reginald's March",o="Follow Reginald Windsor through Stormwind. Protect him from harm! Speak to Squire Rowe if you need to contact Reginald Windsor again.",p="I... I... I was powerless."}
@@ -376,7 +377,7 @@ t[6963]={c="Y-y-you can h-h-hear me!  Thank the b-b-bottom line!$B$BI'm not real
 t[6964]={c="The Feast of Winter Veil, you say?  Alas, in times past it held a more substantial meaning to us tauren.  Nowadays, it seems as though others have turned the legend of this season of renewal into something that helps to sell candies and presents.$B$BIt's no surprise that Furmund is bitter about that sort of change.  He and other tauren like him cling to our past like a banner of war.  While I think a little celebration is always good, it is important to remember the origins of the Feast.",d="Gifts, treats, presents... bah, I say!$B$BThose goblins pollute the true meaning of this season - the Feast of Winter Veil.  This is a time of renewal; the land slumbers under a blanket of snow brought forth by Greatfather Winter, who is NOT the bumbling fool over there in the red suit!$B$BIf you're interested in learning what the Feast is all about for yourself, ask Sagorne Creststrider.  I'm sure he'll be surprised that someone cares about history rather than getting presents.",o="Speak with Sagorne Creststrider in the Valley of Wisdom of Orgrimmar about the Feast of Winter Veil."}
 t[6981]={c="Oh... I have never seen anything like this...",d="The shard is a brilliant green, and although solid, what looks like smoke swirls just below the surface. You can't help staring into the depths of the crystal; at the same time, you know there is something very disturbing about it.$B$BMaybe you should see if anyone in Ratchet can tell you more about this strange shard.",e="Speak with someone in Ratchet about the Glowing Shard",o="Travel to Ratchet to find someone that can tell you more about the glowing shard. Then, deliver the shard as you are directed.",p="Hello, $r. What can I do for you?"}
 t[6982]={c="Ah, you got them. Good work, $N! These supplies are a little musty from sitting in that dark mine for so long, but we'll make use of them nonetheless.$B$BThank you, $N. Your deeds are vital to the maintenance of our fighting forces.",d="The Coldtooth mine is a storage depot for the Horde.  I can't stomach the food they give their troops, and the state of their arms and armor is atrocious!  But... in times like these when supplies are so important, we can use what they have.$B$BEnter the Coldtooth mine and bring me back their supplies.  That will help keep the Alliance in fighting shape, and remove much needed equipment from the Horde's warriors.$B$BGood luck, $N.  The mine is to the distant south, deep in Horde territory.",o="Bring 10 Coldtooth Supplies to the Alliance Quartermaster in Dun Baldar.",p="Did you enter the Coldtooth mine in Horde territory, $N?  Did you raid their supplies?"}
-t[6983]={c="You found it!  You've saved Smokywood Pasture's Feast of Winter Veil!$B$BPoor Sacks... we'll be sure to send a team out there and figure out a way to unfreeze him.  Hopefully, he'll be back in time for the day of the Feast; he'll need to make up missed time working though.  Still, this wouldn't even be possible if it weren't for you!",d="A c-c-creature called \"The Abominable Greench\" is the one w-w-who stole our shipment of t-t-treats, $N.  Be c-c-careful though!  He is t-t-the one who turned me into this s-s-snowy mess!$B$BYou're g-g-gonna need some help in f-f-facing him.  I've seen him w-w-wander all around where the y-y-yeti are; he's s-s-surely here s-s-somewhere!  F-f-find the treats $N, take them b-b-back to Smokywood Pastures in Orgrimmar, and t-t-tell them I n-n-need to be unfrozen!",o="Locate and return the Stolen Treats to Kaymard Copperpinch in Orgrimmar. It was last thought to be in the possession of the Abominable Greench, found somewhere in the snowy regions of the Alterac Mountains.",p="$N - our Feast of Winter Veil will be ruined without those treats to restock!  Graccu himself will miss out on sharing his delicious meat pies with all the good boys and girls this season..."}
+t[6983]={c="You found it!  You've saved Smokywood Pasture's Feast of Winter Veil!$B$BPoor Sacks... we'll be sure to send a team out there and figure out a way to unfreeze him.  Hopefully, he'll be back in time for the day of the Feast; he'll need to make up missed time working though.  Still, this wouldn't even be possible if it weren't for you!",d="A c-c-creature called \"The Abominable Greench\" is the one w-w-who stole our shipment of t-t-treats, $N.  Be c-c-careful though!  He is t-t-the one who turned me into this s-s-snowy mess!$B$BYou're g-g-gonna need some help in f-f-facing him.  I've seen him w-w-wander all around where the y-y-yeti are; he's s-s-surely here s-s-somewhere!  F-f-find the treats $N, take them b-b-back to Smokywood Pastures in Orgrimmar, and t-t-tell them I n-n-need to be unfrozen!",o="Locate and return the Stolen Treats to Kaymard Copperpinch in Orgrimmar.  It was last thought to be in the possession of the Abominable Greench, found somewhere in the snowy regions of the Alterac Mountains.",p="$N - our Feast of Winter Veil will be ruined without those treats to restock!  Graccu himself will miss out on sharing his delicious meat pies with all the good boys and girls this season..."}
 t[6984]={c="Ho ho hello, adventurer!$B$BThe goblins told me that you have earned a special gift this holiday season, and I am pleased to give it to you.  Here you go - have a wondrous Feast of Winter Veil this and every season in the future.",d="We at Smokywood Pastures appreciate the recovery of the stolen treats, $N.  For that, we'd like to offer you a special gift... presented by none other than Great-father Winter himself!$B$BPlease, speak with Great-father Winter, and he will give you your Feast of Winter Veil gift from us here at Smokywood Pastures.  From our farm to your plate, it's always Smokywood Pastures wholesome goodness... thanks to you, of course!",o="Speak with Great-father Winter in Orgrimmar."}
 t[6985]={c="You got them! Nicely done, $N! And I hope you saw a few dwarves during your raid, and shed their blood for the Frostwolves!",d="The Stormpike dwarves are using the Irondeep mine as a storage depot.  I want you to raid that mine and bring me its supplies.  This will curtail the Stormpikes' efforts in Alterac Valley, and will provide us with needed equipment!$B$BBe wary, $N.  The Irondeep mine is deep in Alliance territory, and control of the mine is as shifting as the snows of Alterac.",o="Bring 10 Irondeep Supplies to the Horde Quartermaster in Frostwolf Keep.",p="Did you enter the Irondeep mine, $N? Did you raid its supplies?"}
 t[7001]={c="I can only hope that those charged with collecting ram hides are as determined as you, $N.$B$BAt this rate, we will have the stables full in a matter of hours!",d="The war in the valley has taken its toll on our soldiers. We must revitalize our forces!$B$BIf we can fill up the stables, the Wolf Riders will once more be able to ride out into the field of battle.$B$BTake this muzzle and track down the frostwolves that inhabit the nearby forest. Once you find a wolf, use the muzzle to tame the beast. Bring the tamed beast back to me so that I may place it in the stable.$B$BWhen we have enough wolves stabled, the Wolf Riders will rejoin their patrol on our front lines.",e="Frostwolf Muzzled and Returned",o="Locate a Frostwolf in Alterac Valley. Use the Frostwolf Muzzle when you are near the Frostwolf to 'tame' the beast. Once tamed, the Frostwolf will follow you back to the Frostwolf Stable Master. Speak with the Frostwolf Stable Master to earn credit for the capture.",p="Without your help, the Frostwolf Wolf Riders would not have mounts to ride into battle. You do us a great service!"}
@@ -393,13 +394,13 @@ t[7028]={c="Ha ha ha! I knew you'd be back.$B$B<Willow mutters.>$B$B...So easy t
 t[7029]={c="Thank you for returning this, $N. With the remaining liquid you brought me, I can continue my studies.$B$BWhile there is still much to do, you have helped to heal some of the corruption that Vyletongue spread through Maraudon. Please take this with my gratitude.",d="A satyr known as Vyletongue has corrupted the caverns of Maraudon, stunting the growth of many of the plants inside.$B$BTake this vial, $N. Fill it at the orange crystal pool found inside the caverns; the coating inside the vial will counter the toxins, turning it into a healing agent.$B$BFind the Vylestem vines inside the orange caverns, and use the purified liquid on them. The corruption will be purged from the plant, but do know that Vyletongue will still control it. He may use it against you...",o="Fill the Coated Cerulean Vial at the orange crystal pool in Maraudon. Use the Filled Cerulean Vial on the Vylestem Vines to force the corrupted Noxxious Scion to emerge. Heal 8 plants by killing these Noxxious Scion, then return to Vark Battlescar in Shadowprey Village.",ot={"Vylestem Vines healed"},p="If you are able to heal the plant, it will again begin to grow. We must do what we can, $N..."}
 t[7041]={c="Thank you for returning this, $N. With the remaining liquid you brought me, I can continue my studies.$B$BWhile there is still much to do, you have helped to heal some of the corruption that Vyletongue spread through Maraudon. Please take this with my gratitude.",d="A satyr known as Vyletongue has corrupted the caverns of Maraudon, stunting the growth of many of the plants inside.$B$BTake this vial, $N. Fill it at the corrupted orange pool found inside the caverns; the coating inside the vial will counter the toxins, turning it into a healing agent.$B$BFind the Vylestem vines inside the orange caverns, and use the purified liquid on them. The corruption will be purged from the plant, but do know that Vyletongue will still control it. He may use it against you...",o="Fill the Coated Cerulean Vial at the orange crystal pool in Maraudon. Use the Filled Cerulean Vial on the Vylestem Vines to force the corrupted Noxxious Scion to emerge. Heal 8 plants by killing these Noxxious Scion, then return to Talendria in Nijel's Point.",ot={"Vylestem Vines healed"},p="If you are able to heal the plant, it will again begin to grow. We must do what we can, $N..."}
 t[7042]={c="Y-y-you can h-h-hear me!  Thank the b-b-bottom line!$B$BI'm not really a s-s-snowman - my n-n-name is Sacks, and I w-w-work for the Ironforge b-b-branch of Smokywood Pastures... I g-g-got sent out here to look for a m-m-missing package, when I was attacked by a c-c-creature I have never seen b-b-before!$B$BSo v-v-very cold...",d="Listen... not to shatter the magic of the season here, but Smokywood Pastures could use some assistance - the kind you adventuring types are known to give.$B$BWe're missing an important shipment of treats that was restocking us for the season, and now we're missing the agent of Smokywood Pastures that we sent out to the field to find it!  Please - the shipment was last reported in the Alterac Mountains, and that's where our man went to look for it.$B$BSee if both are out there, safe and sound!",o="Locate the Smokywood Pastures investigator that has gone missing in the snowy regions of the Alterac Mountains."}
-t[7043]={c="You found it!  You've saved Smokywood Pasture's Feast of Winter Veil!$B$BPoor Sacks... we'll be sure to send a team out there and figure out a way to unfreeze him.  Hopefully, he'll be back in time for the day of the Feast; he'll need to make up missed time working though.  Still, this wouldn't even be possible if it weren't for you!",d="A c-c-creature called \"The Abominable Greench\" is the one w-w-who stole our shipment of t-t-treats, $N.  Be c-c-careful though!  He is t-t-the one who turned me into this s-s-snowy mess!$B$BYou're g-g-gonna need some help in f-f-facing him.  I've seen him w-w-wander all around where the y-y-yeti are; he's s-s-surely here s-s-somewhere!  F-f-find the treats $N, take them b-b-back to Smokywood Pastures in Ironforge, and t-t-tell them I n-n-need to be unfrozen!",o="Locate and return the Stolen Treats to Wulmort Jinglepocket in Ironforge. It was last thought to be in the possession of the Abominable Greench, found somewhere in the snowy regions of the Alterac Mountains.",p="$N - our Feast of Winter Veil will be ruined without those treats to restock!  Graccu himself will miss out on sharing his delicious meat pies with all the good boys and girls this season..."}
+t[7043]={c="You found it!  You've saved Smokywood Pasture's Feast of Winter Veil!$B$BPoor Sacks... we'll be sure to send a team out there and figure out a way to unfreeze him.  Hopefully, he'll be back in time for the day of the Feast; he'll need to make up missed time working though.  Still, this wouldn't even be possible if it weren't for you!",d="A c-c-creature called \"The Abominable Greench\" is the one w-w-who stole our shipment of t-t-treats, $N.  Be c-c-careful though!  He is t-t-the one who turned me into this s-s-snowy mess!$B$BYou're g-g-gonna need some help in f-f-facing him.  I've seen him w-w-wander all around where the y-y-yeti are; he's s-s-surely here s-s-somewhere!  F-f-find the treats $N, take them b-b-back to Smokywood Pastures in Ironforge, and t-t-tell them I n-n-need to be unfrozen!",o="Locate and return the Stolen Treats to Wulmort Jinglepocket in Ironforge.  It was last thought to be in the possession of the Abominable Greench, found somewhere in the snowy regions of the Alterac Mountains.",p="$N - our Feast of Winter Veil will be ruined without those treats to restock!  Graccu himself will miss out on sharing his delicious meat pies with all the good boys and girls this season..."}
 t[7044]={c="Now that you have recovered the two parts of my scepter, I have hope that Maraudon may one day be rid of the Vyle corruption.",d="A dark satyr called Lord Vyletongue spread his evil through these twisting caves, poisoning the minds of all inside. He still resides beyond the purple crystals.$B$BVyletongue also created a living symbol of his corruption called Noxxion that dwells beyond the orange crystals. Together, they have stolen the two parts of my brother's scepter. Celebras, my brother... he wanders blindly inside, cursed by corruption.$B$BYou must help him! Find the pieces, and speak to my brother... somehow.",o="Recover the two parts of the Scepter of Celebras: the Celebrian Rod and the Celebrian Diamond. Find a way to speak with Celebras.",p="I have awoken from a nightmare that seemed it would never end..."}
 t[7045]={c="Ho ho hello, adventurer!$B$BThe goblins told me that you have earned a special gift this holiday season, and I am pleased to give it to you.  Here you go - have a wondrous Feast of Winter Veil this and every season in the future.",d="We at Smokywood Pastures appreciate the recovery of the stolen treats, $N.  For that, we'd like to offer you a special gift... presented by none other than Greatfather Winter himself!$B$BPlease, speak with Greatfather Winter, and he will give you your Feast of Winter Veil gift from us here at Smokywood Pastures.  From our farm to your plate, it's always Smokywood Pastures wholesome goodness... thanks to you, of course!",o="Speak with Greatfather Winter in Ironforge."}
 t[7046]={c="Please take this, and know that the power allotted to you now must be used for good. Continue your journey through the caverns, and with hope, you will find the remains of my uncle. Much danger awaits you, $N.$B$BSpeak with me again should the need arise.",d="My scepter was once a source of hope for me. Its power allowed me the freedom to travel quickly through these caverns. I had hoped to bring peace to the spirit of my uncle... It is a task that I now pass to you.$B$BFor the two parts to once again become one, I will need your assistance in performing the ritual. Please follow me, and listen to my instructions while I channel the energy required to reunite the rod with the diamond.$B$BTogether, we shall create the Scepter of Celebras once again!",e="Create the Scepter of Celebras",o="Assist Celebras the Redeemed while he creates the Scepter of Celebras. Speak with him when the ritual is complete.",p="If you wish to restart the ritual, please abandon our first attempt and then speak to me again."}
-t[7061]={c="The legends and lore surrounding the Winter Veil are ones that have faded from the forefront of public though over the years.  Yes, I know that the goblins are helping to revive the season for their own ends, the fact that our people reflect upon it at least in some form does good to keep such lore alive.$B$BYour desire to go beyond the material and learn about our past is an admirable trait, young $c.  I salute your wisdom.",d="Here - if you are interested in learning more about the Feast of Winter Veil, read this book.  While I think our recognition of the legend is the appropriate one, I'm enough of a student of legends to appreciate the collection of all information into a single source.$B$BWhen you're done, take the book to Cairne Bloodhoof in Thunder Bluff.  I know for a fact he'd be interested in hearing that others have taken an interest in the lore of our people.  ",o="Feel free to read the book, \"The Feast of Winter Veil\", to learn more about the holiday. When you are finished with the book, deliver it to Cairne Bloodhoof in Thunder Bluff.",p="I bid you welcome to Mulgore and our humble community of Thunder Bluff, friend.  I always take an interest in those who choose to take an interest in the kingdom, its people, and its lore.  Is this why you are standing before me?"}
+t[7061]={c="The legends and lore surrounding the Winter Veil are ones that have faded from the forefront of public though over the years.  Yes, I know that the goblins are helping to revive the season for their own ends, the fact that our people reflect upon it at least in some form does good to keep such lore alive.$B$BYour desire to go beyond the material and learn about our past is an admirable trait, young $c.  I salute your wisdom.",d="Here - if you are interested in learning more about the Feast of Winter Veil, read this book.  While I think our recognition of the legend is the appropriate one, I'm enough of a student of legends to appreciate the collection of all information into a single source.$B$BWhen you're done, take the book to Cairne Bloodhoof in Thunder Bluff.  I know for a fact he'd be interested in hearing that others have taken an interest in the lore of our people.  ",o="Feel free to read the book, \"The Feast of Winter Veil\", to learn more about the holiday.  When you are finished with the book, deliver it to Cairne Bloodhoof in Thunder Bluff.",p="I bid you welcome to Mulgore and our humble community of Thunder Bluff, friend.  I always take an interest in those who choose to take an interest in the kingdom, its people, and its lore.  Is this why you are standing before me?"}
 t[7062]={c="The Feast of Winter Veil, you say?  Alas, in times past it held a more substantial meaning to us dwarves.  Nowadays, it seems as though others have turned the legend of Greatfather Winter into something that helps to sell candies and presents.$B$BIt's no surprise that Goli is bitter about that sort of change.  He and other dwarves like him cling to our past like a banner of war.  While I think a little celebration is always good, it is important to remember the origins of the Feast.",d="Gifts, treats, presents... bah, I say!$B$BThose goblins pollute the true meaning of this season - the Feast of Winter Veil.  This is a time of renewal; the land slumbers under a blanket of snow brought forth by Greatfather Winter, who is NOT the bumbling fool over there in the red suit!$B$BIf you're interested in learning what the Feast is all about for yourself, ask Historian Karnik at the Explorer's League.  I'm sure he'll be surprised that someone cares about history rather than getting presents.",o="Speak with Historian Karnik at the Explorer's League in Ironforge about the Feast of Winter Veil."}
-t[7063]={c="The legends and lore surrounding the Winter Veil are ones that have faded from the forefront of public thought over the years.  While I recognize that the goblins are helping to revive the season for their own ends, the fact that the citizenry thinks about it at least in some form does good to keep such lore alive.$B$BYour desire to go beyond the material and learn about our past is an admirable trait, young $c.  I salute your erudite nature.",d="Here - if you are interested in learning more about the Feast of Winter Veil, read this book.  While I think our recognition of the legend is the appropriate one, I'm enough of a scholar to appreciate the collection of all information into a single source.$B$BWhen you're done, take the book to King Magni Bronzebeard.  I know for a fact he'd be interested in hearing that others have taken an interest in the older legends.  ",o="Feel free to read the book, \"The Feast of Winter Veil\", to learn more about the holiday. When you are finished with the book, deliver it to King Magni Bronzebeard in Ironforge.",p="I bid you welcome to the Kingdom of Ironforge, friend.  I always take an interest in those who choose to take an interest in the kingdom, its people, and its lore.  Is this why you are standing before me?"}
+t[7063]={c="The legends and lore surrounding the Winter Veil are ones that have faded from the forefront of public thought over the years.  While I recognize that the goblins are helping to revive the season for their own ends, the fact that the citizenry thinks about it at least in some form does good to keep such lore alive.$B$BYour desire to go beyond the material and learn about our past is an admirable trait, young $c.  I salute your erudite nature.",d="Here - if you are interested in learning more about the Feast of Winter Veil, read this book.  While I think our recognition of the legend is the appropriate one, I'm enough of a scholar to appreciate the collection of all information into a single source.$B$BWhen you're done, take the book to King Magni Bronzebeard.  I know for a fact he'd be interested in hearing that others have taken an interest in the older legends.  ",o="Feel free to read the book, \"The Feast of Winter Veil\", to learn more about the holiday.  When you are finished with the book, deliver it to King Magni Bronzebeard in Ironforge.",p="I bid you welcome to the Kingdom of Ironforge, friend.  I always take an interest in those who choose to take an interest in the kingdom, its people, and its lore.  Is this why you are standing before me?"}
 t[7064]={c="This is most wonderful news, $N! Thank you!$B$BI will speak with Marandis and ask his wisdom on the topic of Zaetar's remains, but at least you have overcome the hardest of the tasks.$B$BI was told that if we were successful in our mission, I had permission to reward those who aided us. I was given these items as tokens from our people--you may choose one.",d="Deep in Maraudon lives an evil creature of chaos--Princess Theradras is an elemental force of earth related to the Old Gods. Ages ago, she and Zaetar, first son of Cenarius, began a relationship. The offspring of their time together became known to the people of Kalimdor as centaur. Ever-thankful creatures, the centaur killed Zaetar, and now hold Zaetar's remains. My quest here is to find those powerful enough to slay Theradras so we may recover Zaetar's remains before returning to Stonetalon.",o="Slay Princess Theradras and return to Selendra near Shadowprey Village in Desolace.",p="I would prefer to fight this battle on our own, but we are left with no other options--we need those more powerful, and the races of Azeroth have proven without a doubt they can overcome such things when they work together. So it is to you we turn for help.$B$BI only hope it is enough.$B$BZaetar, brother to Remulos, brought many pains to this world, and ultimately it caused his own death. I just hope I have not caused more death by asking you to aid us."}
 t[7065]={c="This is most wonderful news, $N! Thank you!$B$BAlthough it concerns me that you were not able to bring back Zaetar's remains, who am I to question the will of Cenarius' first born. Perhaps now the will of the centaur will break and their thirst for blood will lesson--we can only hope.$B$BIf successful in our mission, I was given these items to reward any who aided us. You may choose one as a token of thanks.",d="In the depths of Maraudon lives a creature of chaos and evil, $N. Princess Theradras is an elemental force of earth related somehow to the Old Gods. Ages ago, she was sought out by Zaetar, first son of Cenarius. The offspring of their... relationship are the creatures known as centaur. Ever-thankful creatures, the centaur killed Zaetar, and now Theradras keeps his remains. My quest here is to find those powerful enough to slay Theradras so we may recover Zaetar's remains before returning to Stonetalon.",o="Slay Princess Theradras and return to Keeper Marandis at Nijel's Point in Desolace.",p="I feel the weight of imposing my plea on the mortal races, but we are left with no other options. The races of Azeroth have proven without a doubt they can overcome such things when they work together, so it is to them I ask for help.$B$BI only hope it is enough.$B$BZaetar, brother to Remulos, brought many pains to this world, and ultimately it caused his own death. There is a lesson there to all of us if we are wise enough to see it."}
 t[7066]={c="So my brother has finally found peace? I am proud to have lived to see this day. In all his arrogance and anger, I truly thought he was lost to us, but this... this symbol of his sacrifice only proves that he is not lost--he has only been reborn. He takes his place in nature as was his duty.$B$BThank you, $N. By bringing this to me, you have secured a small amount of hope that I thought I had once lost. This seed will be important to the people of this war-torn land some day... I can sense it.",d="The misbegotten centaur--my sons and daughters--have need of their father.$B$BLook around you--this place rings of hope and all that my father Cenarius preaches. It sprung from me! And I cannot take that away from them... not even for their crimes against me.$B$BBut there is one thing I would ask of you to ease my brother's mind. Take this... it is the first seed that fell from the life my remains nourished. Tell him my spirit remains here, and that I live on. I am sure he will understand.",o="Seek out Remulos in Moonglade and give him the Seed of Life.",p="You have the scent of corruption on you, $N... much like many adventurers these days. But something about you is different. Is there something you've come to speak to me about? You have an aura about you that seems familiar, but I cannot place it.$B$BPlease, I implore you, tell me why you've sought an audience with me."}
@@ -519,10 +520,10 @@ t[7625]={c="There it is! I can hardly believe you got it! You must have struck a
 t[7626]={c="Very good! I hope these elixirs weren't too hard to get. Sometimes alchemists can be so miserly with their creations...$B$BI'll make the bell and keep it until you're ready for your ritual.",d="A Bell of Dethmoora, named after the late warlock Dethmoora Darkeyes, is one of the three tools needed to create a Circle of Greater Summoning.  When properly atuned with the Wheel and the Candle, these items conduct vast stores of arcane power.$B$BMy servant Gorzeeki can construct such a bell, but to do so he will need a large supply of elixirs of shadow power.  Procure the elixirs from an alchemist and bring them to Gorzeeki.",o="Bring 10 Elixirs of Shadow Power to Gorzeeki Wildeyes in the Burning Steppes.",p="You have those elixirs, $N?  Mor'zul told me you need a Bell of Dethmoora, and making one of those takes a lot of shadow power!"}
 t[7627]={c="There they are! I hear that dark iron ore is only found in the depths of Blackrock, and I'm sure these shards weren't easy to find either. I am often awed at the dedication you warlocks have. If you instead bent all that energy into the art of bug catching, oh... such a feast you would enjoy!$B$BSorry, a small digression. I'll create the wheel and keep it for you until you're ready for your ritual.",d="A Wheel of the Black March contains and directs the violent energies required for the Circle of Greater Summoning.  For Gozeeki to construct a wheel, he will need both large brilliant shards from an enchanter, and dark iron ore from a master miner.$B$BAcquire these and bring them to my servant.",o="Bring 6 Large Brilliant Shards and 25 Dark Iron Ore to Gorzeeki in the Burning Steppes.",p="The Wheel of the Black March isn't easy to make, and takes a lot of materials.  Have you gathered them yet?"}
 t[7628]={c="Ah, very good. I'll need these to contain the fires of the candle. Now that I have the scales, I'll make the candle and hold onto it until you're ready to begin your ritual for the Circle of Greater Summoning.",d="A Doomsday Candle stores fire and directs it at those who would disrupt your ritual.  When creating your Circle of Greater Summoning, if your candle is lit then any wayward demons will be burned by its flames!$B$BContaining that fire is not easy, and requires the essence within the scales of a black dragon.  Acquire those scales from a skinner and bring them to Gorzeeki Wildeyes.",o="Bring 35 Black Dragonscales to Gorzeeki Wildeyes in the Burning Steppes.",p="Did you bring the dragonscales, $N?  I don't want to start on the candle until I have them... or I might blow up the whole camp!"}
-t[7629]={c="Ah, good. J'eevee created the parchment. How was the Scholomance? Charming, don't you think? And the bugs there... I hear they're delicious!$B$BWell done, $N, and thank you for returning my jar. I've had it for a long time... and it's not for sale!",d="There is one more process required for Mor'zul's parchment; I need paper infused with Xorothian stardust.  And... I'm afraid I can't do that here.  I don't have the equipment!$B$BThere is an alchemy lab, however, with everything needed.  It's in the Scholomance, on the isle of Caer Darrow in the Plaguelands.$B$BI can't make the trip, but here - take this jar.  There's an imp inside who is quite clever.  Let him out at the alchemy lab and he'll infuse the parchment.",o="Bring the Imp in a Jar to the alchemy lab in the Scholomance.  After the parchment is created, return the jar to Gorzeeki Wildeyes.",ot={"Parchment Created"},p="Have you been to the Scholomance, $N? Has the imp yet infused the parchment with the stardust?"}
-t[7630]={c="You got it! Nicely done! Now I can create the lodestone. When you're finally ready for your ritual to create the Circle of Greater Summoning, you'll want a lodestone to make sure the ritual doesn't fizzle out!",d="Now that the Bell, Wheel and Candle are made, I should make a black lodestone.  During your ritual, you'll need that lodestone to maintain the other ritual objects if they should fail.$B$BTo make the lodestone, I require arcanite.  Do you have any?  If not, then... you'll have to get the arcanite from an alchemist.$B$BReturn to me when you have the arcanite, and then I'll make the black lodestone.",o="Bring 3 Arcanite Bars to Gorzeeki in the Burning Steppes.",p="Do you have the arcanite, $N? Once I have it I can make you the black lodestone."}
 end)()
 ;(function() local t = D.qtext
+t[7629]={c="Ah, good. J'eevee created the parchment. How was the Scholomance? Charming, don't you think? And the bugs there... I hear they're delicious!$B$BWell done, $N, and thank you for returning my jar. I've had it for a long time... and it's not for sale!",d="There is one more process required for Mor'zul's parchment; I need paper infused with Xorothian stardust.  And... I'm afraid I can't do that here.  I don't have the equipment!$B$BThere is an alchemy lab, however, with everything needed.  It's in the Scholomance, on the isle of Caer Darrow in the Plaguelands.$B$BI can't make the trip, but here - take this jar.  There's an imp inside who is quite clever.  Let him out at the alchemy lab and he'll infuse the parchment.",o="Bring the Imp in a Jar to the alchemy lab in the Scholomance.  After the parchment is created, return the jar to Gorzeeki Wildeyes.",ot={"Parchment Created"},p="Have you been to the Scholomance, $N? Has the imp yet infused the parchment with the stardust?"}
+t[7630]={c="You got it! Nicely done! Now I can create the lodestone. When you're finally ready for your ritual to create the Circle of Greater Summoning, you'll want a lodestone to make sure the ritual doesn't fizzle out!",d="Now that the Bell, Wheel and Candle are made, I should make a black lodestone.  During your ritual, you'll need that lodestone to maintain the other ritual objects if they should fail.$B$BTo make the lodestone, I require arcanite.  Do you have any?  If not, then... you'll have to get the arcanite from an alchemist.$B$BReturn to me when you have the arcanite, and then I'll make the black lodestone.",o="Bring 3 Arcanite Bars to Gorzeeki in the Burning Steppes.",p="Do you have the arcanite, $N? Once I have it I can make you the black lodestone."}
 t[7631]={c="The Xorothian Dreadsteed's spirit is beaten.  Although rage pulses through its ghostly flanks, you know that the beast's soul is yours...$B$BIt whispers dark magic into your mind and instills within you the knowledge to summon a dreadsteed.",d="All the preparations are made.  Now, you must perform the ritual to create a Circle of Greater Summoning, then use the parchment infused with Xorothian stardust... to open a portal to Xoroth.$B$BI have written the instructions for the ritual onto a scroll.  Study it closely, for you must perform each step exactly if you wish to succeed.$B$BFortune to you, $N.  And may the souls of your enemies swiftly find their way into your shard pouch.",o="Read Mor'zul's Instructions.  Summon a Xorothian Dreadsteed, defeat it, then bind its spirit to you."}
 t[7632]={c="Of course I recognize my own leaves. Look at that! It's in perfect condition.$B$BHow good of you to return it, $C.$B$BPerhaps you could be of service to us and we to you.",d="The epidermis of the leaf glows a bright green. The surface is extremely rugose, exposing several veins and wrinkles.$B$BIf you had to take a guess, you would say this leaf came from something ancient and powerful.$B$BMaybe you should find the original owner of this leaf?",o="Find the owner of the Ancient Petrified Leaf. Good luck, <Name>; It's a big world.",p="<Vartrus groans.>"}
 t[7633]={c="Your diligence and integrity has been noted, $C.$B$BWe are Ancients: Protectors of this once great forest. Our physical forms were destroyed 10,000 years ago when Archimonde and the Burning Legion marched upon Hyjal. Our spirits, however, remain intact.$B$BThere are tasks that we can offer. Tasks that if completed will open up the secrets of the Ancients to you.$B$BKnow this, should you complete these tasks, merely return to this rock and we shall answer the calling."}
@@ -893,8 +894,8 @@ t[8272]={c="How does it feel, $N? How does it feel to crush your enemies and wat
 t[8273]={c="Now isn't this interesting? You say you found this tablet on a small, deserted island at The Overlook Cliffs in The Hinterlands, $c? Very interesting indeed. <Oran carefully puts the tablet away and rubs her hands together.>$B$BI thank you for your efforts in this matter. Our Dark Lady shall be very pleased with this discovery. Here, allow me to reward you proportionately."}
 t[8274]={d="Got some time to spare?  Kill me some Murlocs and I'll give you something shiny!",o="Kill 5 Murlocs and come back to the test character."}
 t[8275]={c="Excellent, a new recruit answering the call to arms against the silithid. Welcome to Cenarion Hold, $C. I am pleased to see the words of our emissaries are reaching heroes of your caliber. You will find no shortage of opportunities to help us in our efforts here and I expect you'll quickly prove to be a valuable ally to our cause.",d="Attention, heroes of the Alliance!  The silithid menace has been left unchecked for too long.  Unfettered by any real opposition, they've been preparing all this time for a large-scale expansion.  $B$BCenarion Circle forces are gathering in Silithus to take the fight to these wretched creatures and all able-bodied adventurers are hereby called to join us!$B$BDon't wait until it's too late!  Aid us in the defense of Azeroth! Report to Windcaller Proudhorn at Cenarion Hold for specific instructions!",o="Talk to Windcaller Proudhorn at Cenarion Hold in Silithus."}
-t[8276]={c="Excellent, a new recruit answering the call to arms against the silithid.  Welcome to Cenarion Hold, $C.  I am pleased to see the words of our emissaries are reaching heroes of your caliber.  You will find no shortage of opportunities to help us in our efforts here and I expect you'll quickly prove to be a valuable ally to our cause.",d="Attention, champions of the Horde!  There's a threat we've left unchallenged for too long.  Tremors in the earth near silithid hives all around Azeroth have alerted us to large movements in their numbers as they prepare for expansion.$B$BCenarion Circle forces are gathering in Silithus to take the fight to the silithid before it's too late!  No more shall they defile our lands!$B$BAll able-bodied combatants are to report to Windcaller Proudhorn at Cenarion Hold!  The silithid shall be vanquished!",o="Talk to Windcaller Proudhorn at Cenarion Hold in Silithus."}
-t[8277]={c="Cross your fingers, friend!  Here's to hoping we can save Noggle!",d="Beetix Ficklespragg at your service!  My cousin Noggle makes a living gathering rare herbs for Cenarion Hold alchemists.  Or used to, anyway.  He came back from his last trip with a strong poison running though his veins.$B$BI've managed to slow down the venom, but to fully neutralize it I need poison samples from whatever stung him.$B$BNoggle arrived from the north, so I'd bet my shirt stonelash scorpids or sand skitterers did it.  Bring me some stingers and fangs and I'll try to make an antidote for him.",o="Beetix Ficklespragg at Cenarion Hold in Silithus wants you to gather 8 Stonelash Scorpid Stingers and 8 Sand Skitterer Fangs. Return to her when you have completed the task.",p="Are you done collecting those samples?  We could lose Noggle any minute now!"}
+t[8276]={c="Excellent, a new recruit answering the call to arms against the silithid.  Welcome to Cenarion Hold, $C.  I am pleased to see the words of our emissaries are reaching heroes of your caliber.  You will find no shortage of opportunities to help us in our efforts here and I expect you'll quickly prove to be a valuable ally to our cause.",d="Attention, champions of the Horde!  There's a threat we've left unchallenged for too long.  Tremors in the earth near silithid hives all around Azeroth have alerted us to large movements in their numbers as they prepare for expansion.\n\nCenarion Circle forces are gathering in Silithus to take the fight to the silithid before it's too late!  No more shall they defile our lands!\n\nAll able-bodied combatants are to report to Windcaller Proudhorn at Cenarion Hold!  The silithid shall be vanquished!",o="Talk to Windcaller Proudhorn at Cenarion Hold in Silithus.",rec=1}
+t[8277]={c="Cross your fingers, friend!  Here's to hoping we can save Noggle!",d="Beetix Ficklespragg at your service!  My cousin Noggle makes a living gathering rare herbs for Cenarion Hold alchemists.  Or used to, anyway.  He came back from his last trip with a strong poison running though his veins.\n\nI've managed to slow down the venom, but to fully neutralize it I need poison samples from whatever stung him.\n\nNoggle arrived from the north, so I'd bet my shirt stonelash scorpids or sand skitterers did it.  Bring me some stingers and fangs and I'll try to make an antidote for him.",o="Beetix Ficklespragg at Cenarion Hold in Silithus wants you to gather 8 Stonelash Scorpid Stingers and 8 Sand Skitterer Fangs. Return to her when you have completed the task.",p="Are you done collecting those samples?  We could lose Noggle any minute now!",rec=1}
 t[8278]={c="Yes!  It seems to be working, Noggle is coming to.  We owe ya big time!",d="Blasted!  The antidote didn't work.  Noggle must've been stung by one of the stronger creatures in the far south.$B$BI'm going to need you to go there and get me some more samples, $N.  The good news is that since their poison is stronger I won't require as many.  The bad news is that there are more kinds of poisonous creatures crawling around the southern area so you'll have to draw from more sources.",o="Beetix Ficklespragg at Cenarion Hold in Silithus wants you to gather 3 Stonelash Pincer Stingers, 3 Stonelash Flayer Stingers and 3 Rock Stalker Fangs.",p="This is our last chance to save Noggle!  Hurry!"}
 t[8279]={c="Yes! These are the parts to the book!  Let's get started then, $N.$B$BSwap every third word with words from the second chapter... then swap every other word with words from the first chapter...  Wait, did I get that backwards?",d="The Twilight's Hammer are not kind to those that leave their ranks.  They hunt me to this day like I'm some sort of beast!  Needless to say, an enemy of theirs is a friend of mine!$B$BTo decipher this Tablet I'll need the book used by their scribes to encode secret messages: the Twilight Lexicon.  It's such an important tool that they keep its three chapters in different locations!  The officers entrusted with the Lexicon are known as Twilight Keepers, look for them at the Twilight's Hammer camps.",o="Bring the three chapters of the Twilight Lexicon to Hermit Ortell in Silithus.",p="Who goes there?  Oh, it's you!  Did you find all the Lexicon chapters yet?"}
 t[8280]={c="You have my sincere gratitude.  Your efforts in helping Cenarion Hold have shown true courage.",d="Cenarion Hold is a location of utmost strategic importance.  I'm convinced that while we hold it our victory over the silithid is guaranteed.  Provided our influx supplies can be maintained, that is.$B$BDesert worms have proven to be more of a threat to our supply caravans than even the silithid themselves.  Just this morning, a large shipment of morrowgrain was ravaged by a group of dredge strikers.  I need you to thin their numbers to ensure our supplies aren't jeopardized.",o="Windcaller Proudhorn at Cenarion Hold in Silithus wants you to kill 15 Dredge Strikers.",p="The dredge strikers are a serious threat and must be dealt with quickly!"}
@@ -1047,7 +1048,7 @@ t[8446]={c="I must remove the taint from this object. This may shed some light o
 t[8447]={c="Take his ring, $N. It has served its purpose for Malfurion. It shall now serve a new purpose for you...",d="The waters of Lake Elune'ara should dissolve the nightmares engulfing this object. Give me a moment to perform the cleansing, $N.",e="Waking Legends.",o="Wait for Keeper Remulos at the Moonglade to cleanse the Nightmare Engulfed Object."}
 t[8458]={d="I believe I can find this demon lord given the proper reagents.$B$BIf he is indeed as powerful as I suspect, I will need items gathered from deadly creatures. But you act in the Warchief's name, so I am sure you will accept my task.$B$BFirst, I will have to break any wards he has against scrying. For this, I will need the scalp from a satyr--but not any satyr. The scalp must come from a Hatefury shadowstalker.$B$BSearch for them among the ancient ruins in the northeast of Desolace.",o="Bring a Shadowstalker Scalp to Maurin Bonesplitter in Desolace."}
 t[8459]={d="Description",o="Log"}
-t[8460]={c="We suffer much from the events of the past.  Thank you for what you have done to help protect the Timbermaw.  As a sign of our growing friendship, please accept this humble offering.",d="The Timbermaw are the only furbolg tribe to escape the corruption. However, many other races kill furbolg blindly now, without bothering to see if they are friend or foe. For this reason, the Timbermaw furbolg trust very few.$B$BAre you interested in proving yourself? Drive back the corrupted Deadwood tribe of Felwood and we may one day consider you an ally. You'll find the first Deadwood tribe - warriors, pathfinders and gardeners - to my west.",o="Grazle wants you to prove yourself by killing 6 Deadwood Warriors, 6 Deadwood Pathfinders, and 6 Deadwood Gardeners.  Return to him in southern Felwood near the Emerald Sanctuary when you are done.",p="Keep at it, $N.  If you are to earn our trust, you will need to prove yourself to us."}
+t[8460]={c="We suffer much from the events of the past.  Thank you for what you have done to help protect the Timbermaw.  As a sign of our growing friendship, please accept this humble offering.",d="The Timbermaw are the only furbolg tribe to escape the corruption. However, many other races kill furbolg blindly now, without bothering to see if they are friend or foe. For this reason, the Timbermaw furbolg trust very few.\n\nAre you interested in proving yourself? Drive back the corrupted Deadwood tribe of Felwood and we may one day consider you an ally. You'll find the first Deadwood tribe - warriors, pathfinders and gardeners - to my west.",o="Grazle wants you to prove yourself by killing 6 Deadwood Warriors, 6 Deadwood Pathfinders, and 6 Deadwood Gardeners.  Return to him in southern Felwood near the Emerald Sanctuary when you are done.",p="Keep at it, $N.  If you are to earn our trust, you will need to prove yourself to us.",rec=1}
 t[8461]={c="I sense that you have achieved victory.  Victory... such a hollow word considering what had to be done.  Regardless, you've proven yourself to be worthy of our trust.$B$BIt may take some time before the Timbermaw welcome you without hostility within the Hold.  Still, your perseverance will erode any suspicion my brethren may have about you.  So long as you never betray us and raise weapons against us, we will find common ground.",d="There is a camp of Deadwood furbolgs directly to our southwest.  Corruption permeates the camp, and I wish to put an end to it before they become a problem.$B$BThe Deadwood tribe is evil, but it is the effects of the fel that pollutes their minds.  Their hostility is not truly an innate quality, yet they cannot be helped.  It saddens me that we must fight our own brethren.$B$BPlease, $N - I ask you to do what must be done.  Simply spare me the details; such troublesome images upset me far too much.",o="Nafien would like you to kill 6 Deadwood Den Watchers, 6 Deadwood Avengers, and 6 Deadwood Shamans.  Return to him in northern Felwood near the entrance to Timbermaw Hold.",p="Once you gain the trust of the Timbermaw, I am confident there will be something we will be able to do for you.  The Timbermaw do not forget their allies, especially in dark times such as these."}
 t[8462]={c="Ah... I have heard the word on the wind about those not of our tribe who seek to ally themselves with the Timbermaw furbolgs.  I welcome you, but you must be warned that my tribe reacts poorly to strangers.$B$BThese are trying times, and we can only trust those who choose to fight the corruption of the land along side of us... and have proven themselves to us accordingly.  Those who have not done so will be met with open hostility should they enter the Hold.",d="Perhaps you are capable of handling a larger threat that we Timbermaw face.  You certainly have shown yourself capable here...$B$BAnother of my kind stands guard outside the entrance to Timbermaw Hold, along this road far to the north.  His name is Nafien; while he may appear to be a feral and unsavory beast, fear him not.  He only seeks aid against the malign forces that threaten our home.",o="Travel north along the main road in Felwood and speak with the furbolg named Nafien.  He stands guard outside the entrance to Timbermaw Hold."}
 t[8464]={c="Thank you for what you have done, as saddening as it is.  Accept this as a token of thanks.$B$BI would ask of you to please continue helping us, $N.  We have very few allies on which to call upon, and without your aid, the threats against my tribe would surely be too much for us to handle alone.",d="The Timbermaw tend to stay to themselves, $N.  While we do allow safe passage to those we trust, we try to avoid other furbolg tribes if at all possible.$B$BThe Winterfall tribe as of late has become increasingly hostile towards us.  They seem to be in a state of rage, completely engulfed by their own fear and hatred of anything they do not understand.$B$BI must ask you to thin their numbers as to lessen the threat against us.  Seek them out in Winterfall Village, far to the east of here.",o="Salfa wants you to kill 8 Winterfall Shaman, 8 Winterfall Den Watchers, and 8 Winterfall Ursa. Salfa is located just outside the entrance to Timbermaw Hold in Winterspring.",p="We very much appreciate what you have done for the Timbermaw, $N.  Your continued efforts will surely earn my tribe's trust and respect."}
@@ -1085,10 +1086,10 @@ t[8513]={c="Wow! Seems like you were just here volunteering to help. Thank you v
 t[8514]={c="Golly, that sure is a lot of medium leather that you've brought round, $g sir : ma'am;! I'm gonna make sure that all of that gets put to proper use, yes indeed. With your help we'll have filled our estimation for medium leather in no time!$B$BThanks, $N!",d="Yes $g sir : ma'am;, looks like we've collected $2063w pieces of medium leather to date. I know it's a lot to ask, but if you're still willing, I could use your help in attempting to put a dent in the rest of my quota.",o="Bring 10 medium leather to Private Porter at the airfield in Dun Morogh.",p="Yes $g sir : ma'am;, looks like we've collected many pieces of medium leather, but we need more. I can assure you that it will all be put to good use; not one piece will get wasted. I know it's a lot to ask, but if you're still willing, I could use your help in attempting to put a dent in the rest of my quota."}
 t[8515]={c="Oh, I knew you could do it, $c, I just knew it! I'll get these into the right hands as soon as I can. Now, let's see here. Hmm, looks like our tally is coming along rather nicely. You should check back with me in just a moment once I'm done counting to see if we need more.  Cuz if we do, you're the one I want out there gathering it up for me!",d="Oh boy, this is going to be great! $C, the Ahn'Qiraj war effort is in full swing, and I've been put in charge of keeping track of all of the thick leather that comes in. We'll make tons of things with it, but first we need to get a ton of it. And I mean that literally! That's where you come in.$B$BSo, do you think you can go out there and bring me back a nice, fat stack of thick leather? Do yah, do yah?!",o="Bring 10 Thick Leather to Marta Finespindle at the Military Ward in Ironforge.",p="Is that the thick leather you have there in your pack, $c? Is it? I can't wait for you to hand it over! Everyone is going to be so pleased with us don't you think?"}
 t[8516]={c="You did it again! That is simply amazing how you go out there, collect all of this stuff, and then bring it back here and hand it over. I tell ya, when they find out how much you've been helping out around here you're not going to be able to walk down the street without people asking you for your autograph!$B$BThanks again for your very generous donation of thick leather, $N.",d="Yep, the stack's still not high enough. $N, we still haven't reached our goal of $2071w thick leather. Just think of all the things that we can make with all of that leather! All kinds of armor and weapons. Stuff for inside the steam tanks and rifle scopes! Engineering goggles, and I bet if it ends up that we collect too much we could give the rest to the Horde for their zeppelins!$B$BYou gonna bring me back some more thick leather?",o="Bring 10 thick leather to Marta Finespindle at the airfield in Dun Morogh.",p="Yep, the stack's still not high enough. $N, we still haven't reached our thick leather goal. Just think of all the things that we can make with all of that leather! All kinds of armor and weapons. Stuff for inside the steam tanks and rifle scopes! And engineering goggles, those are always fun!$B$BYou gonna bring me back some more thick leather?"}
-t[8517]={c="Many are the soldiers that will benefit from your contribution here today, $c. I shall see to it personally that the Alliance is made aware of your efforts. Allow me a moment to store these bandages properly and update my count, and then you should check back with me to see if I am in need of more.$B$BMay the Light of Elune shine upon you, $r!",d="The war at Ahn'Qiraj is going to be long and bloody. It is a very wise thing that the Alliance is doing by enlisting the aid of you, and those like you, to build up the materiel necessary before plunging headlong into conflict.$B$BI have been asked to head up the collection of linen bandages for the war, and I am hoping that you are going to assist me in amassing as many as we need. It is no light matter, but at least the linen bandages are the least difficult to create. Are you with us, $c?",o="Bring 20 Linen Bandages to Sentinel Silversky at the Military Ward in Ironforge.",p="Do you have the twenty linen bandages that I require, $c?"}
-t[8518]={c="You are to be commended, $N. While there are those that would take advantage of the economics of our war footing to line their pockets in a fervor of greed, you have proven time and again that your devotion to the Alliance, and indeed to all of Azeroth, comes first.$B$BBlessings of Elune be with you always!",d="Ever am I amazed by the selflessness exhibited when so many would instead turn to selfishness instead. $C, I am still in need of a number of linen bandages before my assignment here is fulfilled. Will you aid me once more in the collection of those bandages?",o="Bring 20 linen bandages to Sentinel Silversky at the airfield in Dun Morogh.",p="Ever am I amazed by the selflessness exhibited when so many would instead turn to selfishness instead. $C, I am still in need of a number of linen bandages before my assignment here is fulfilled. Will you aid me once more in the collection of those bandages?"}
 end)()
 ;(function() local t = D.qtext
+t[8517]={c="Many are the soldiers that will benefit from your contribution here today, $c. I shall see to it personally that the Alliance is made aware of your efforts. Allow me a moment to store these bandages properly and update my count, and then you should check back with me to see if I am in need of more.$B$BMay the Light of Elune shine upon you, $r!",d="The war at Ahn'Qiraj is going to be long and bloody. It is a very wise thing that the Alliance is doing by enlisting the aid of you, and those like you, to build up the materiel necessary before plunging headlong into conflict.$B$BI have been asked to head up the collection of linen bandages for the war, and I am hoping that you are going to assist me in amassing as many as we need. It is no light matter, but at least the linen bandages are the least difficult to create. Are you with us, $c?",o="Bring 20 Linen Bandages to Sentinel Silversky at the Military Ward in Ironforge.",p="Do you have the twenty linen bandages that I require, $c?"}
+t[8518]={c="You are to be commended, $N. While there are those that would take advantage of the economics of our war footing to line their pockets in a fervor of greed, you have proven time and again that your devotion to the Alliance, and indeed to all of Azeroth, comes first.$B$BBlessings of Elune be with you always!",d="Ever am I amazed by the selflessness exhibited when so many would instead turn to selfishness instead. $C, I am still in need of a number of linen bandages before my assignment here is fulfilled. Will you aid me once more in the collection of those bandages?",o="Bring 20 linen bandages to Sentinel Silversky at the airfield in Dun Morogh.",p="Ever am I amazed by the selflessness exhibited when so many would instead turn to selfishness instead. $C, I am still in need of a number of linen bandages before my assignment here is fulfilled. Will you aid me once more in the collection of those bandages?"}
 t[8519]={c="After Staghelm's betrayal, I gathered the shattered pieces of the Scepter of the Shifting Sands and returned here. I had every intention of protecting the scepter from those that would seek to use it to cause harm to our world - thus was born the charge of the Dragonflights.$B$BA scepter divided amongst the four mighty Aspects would prove to be nearly impossible to restore for those willfully seeking chaos... or so I thought. What a fool I was. Even now I am hunted by that cursed flight.",d="As you regain your composure and focus your gaze, you notice that something stirs within the crystal. Upon closer inspection, you realize that you are looking into the past... a memory... long forgotten.",e="The War of the Shifting Sands",o="Learn all that you can of the past, then speak with Anachronos at the Caverns of Time in Tanaris."}
 t[8520]={c="$C, you did it! Thanks to you we are another step closer to achieving our goal with silk bandages. I'll get them stored away, and then we can talk more if you like.",d="With the Ahn'Qiraj War looming we need to do everything that we can to see to it that our soldiers have everything that they need. We're doing just that right here. For my part I've been placed in charge of seeing to it that we collect enough silk bandages.$B$BDo you think you can help me out, $c?",o="Bring 20 Silk Bandages to Nurse Stonefield at the Military Ward in Ironforge.",p="Hello, $c, have you been able to get those twenty silk bandages yet?"}
 t[8521]={c="You are such a selfless person. Thank you very much for your contribution to the war effort. It's people like you that are going to make the difference between success and failure at Ahn'Qiraj. I just hope that all of this will be enough.$B$BThanks again, $N.",d="It is very kind of you to offer to help me again $c. It looks like we've collected $2082w silk bandages, so we'll need more.",o="Bring 20 silk bandages to Nurse Stonefield at the airfield in Dun Morogh.",p="It is very kind of you to offer to help me again, $c. It looks like we've collected a goodly number of the silk bandages we've been tasked with, but we still need more. $N, is there any way that you could see fit to put together another bundle and return them to me here? The Alliance and I will be most grateful."}
@@ -1310,7 +1311,7 @@ t[8742]={c="The Scepter of the Shifting Sands is whole once more, $N.$B$BIt must
 t[8743]={c="From the ground near the gong springs a special crystal. Perhaps favor from the Brood.",p="The Scarab Gong looms ominously before you. Steel yourself, $N; for once the Scarab Gong is rung, the gates of Ahn'Qiraj will be opened.$B$BFrom the slackened maw of the beast can only come chaos and destruction. Defend your people!"}
 t[8744]={c="The tag on this present reads:$b$bTo $N,$b$bMay your feast of Great-Winter be merry and bright!"}
 t[8745]={c="Greetings, champion. I am Jonathan, keeper of the sacred gong and eternal watcher of the Bronze Flight.$B$BI have been empowered by the Timeless One himself to grant you an item of your choosing from his timeless treasure trove. May it aid you in your battles against C'Thun."}
-t[8746]={c="You did it!  Huzzah!$B$BMetzen flew back into Great-father Winter's stables - yes Metzen can really fly - just a little while ago!  The dust worked like a charm; I knew it would.  You've saved the Feast of Winter Veil as well as Smokywood Pastures from disaster.  Thank you, $N.$B$BListen... because of what you've done here, I want you to have this.  It's something VERY special; if you have a mount, I think you'll get a kick out of it.  Happy Winter Veil!",d="DISASTER has struck!  Metzen the Reindeer has been kidnapped!$B$BMetzen is one of Great-father Winter's eight reindeer - and property of Smokywood Pastures.  We've received not one but TWO ransom letters from groups claiming to have Metzen.  With the holiday season well under way, we're strapped to the coin box here!  Please - find Metzen and return him to us!$B$BCheck out the ransom letters for clues, and sprinkle this reindeer dust on him - it will free him from any of his bonds!$B$BPlease, hurry!",o="Find Metzen the Reindeer. Use the notes provided to you for clues as to where he is being held. When you find Metzen, have the Pouch of Reindeer Dust in your possession so you can sprinkle some of the dust on him; this should free Metzen from his bonds of captivity. Return the Pouch of Reindeer Dust to Kaymard Copperpinch in Orgrimmar once Metzen is freed.",ot={"Find Metzen the Reindeer and rescue him"},p="$N!  Did you find him?  Were the notes in the satchel I gave you enough information to locate Metzen?  I hate to think of that those cruel thugs might do to him... but there's no way we can afford to pay such an exorbitant ransom!"}
+t[8746]={c="You did it!  Huzzah!$B$BMetzen flew back into Great-father Winter's stables - yes Metzen can really fly - just a little while ago!  The dust worked like a charm; I knew it would.  You've saved the Feast of Winter Veil as well as Smokywood Pastures from disaster.  Thank you, $N.$B$BListen... because of what you've done here, I want you to have this.  It's something VERY special; if you have a mount, I think you'll get a kick out of it.  Happy Winter Veil!",d="DISASTER has struck!  Metzen the Reindeer has been kidnapped!$B$BMetzen is one of Great-father Winter's eight reindeer - and property of Smokywood Pastures.  We've received not one but TWO ransom letters from groups claiming to have Metzen.  With the holiday season well under way, we're strapped to the coin box here!  Please - find Metzen and return him to us!$B$BCheck out the ransom letters for clues, and sprinkle this reindeer dust on him - it will free him from any of his bonds!$B$BPlease, hurry!",o="Find Metzen the Reindeer.  Use the notes provided to you for clues as to where he is being held. When you find Metzen, have the Pouch of Reindeer Dust in your possession so you can sprinkle some of the dust on him; this should free Metzen from his bonds of captivity. Return the Pouch of Reindeer Dust to Kaymard Copperpinch in Orgrimmar once Metzen is freed.",ot={"Find Metzen the Reindeer and rescue him"},p="$N!  Did you find him?  Were the notes in the satchel I gave you enough information to locate Metzen?  I hate to think of that those cruel thugs might do to him... but there's no way we can afford to pay such an exorbitant ransom!"}
 t[8747]={c="Impressive, little one. You have gone through much trouble to gain the favor of the Bronze Flight. Your dedication is noted.$B$BThe signet ring of the defender will offer superior protection against the forces of evil.$B$BBe warned, once you have chosen your path, you will have no recourse should you change your mind."}
 t[8748]={c="Your rise amongst the rank of the Brood is most impressive, $n. May you never stray from the path of the protector!",p="Your continued defense of the children of Kalimdor has been acknowledged. Hand me your signet ring so that I may enhance its powers."}
 t[8749]={c="Your rise amongst the rank of the Brood is most impressive, $n. May you never stray from the path of the protector!",p="You honor my kind, $N. Strike down the enemies of Kalimdor! Show them what it means to deface the land of eternal starlight.$b$bYou have earned another enhancement. Hand me your signet ring so that I may bolster its power."}
@@ -1326,7 +1327,7 @@ t[8758]={c="Your rise amongst the rank of the Brood is most impressive, $n. May 
 t[8759]={c="Your rise amongst the rank of the Brood is most impressive, $n. May you never stray from the path of the invoker!",p="You honor my kind, $N. Strike down the enemies of Kalimdor! Show them what it means to deface the land of eternal starlight.$b$bYou have earned another enhancement. Hand me your signet ring so that I may bolster its power."}
 t[8760]={c="Your rise amongst the rank of the Brood is most impressive, $n. May you never stray from the path of the invoker!",p="Dedication of this magnitude is a rarity. You have shown that your will is unfaltering, $N. You shall be greatly rewarded for your stalwart watch over our world.$b$bHand me your signet ring so that I may strengthen its enchantment."}
 t[8761]={c="Rise, Grand Invoker! Rise and be recognized!",p="Never have I seen such tenacity! The Bronze Flight grants you one final enchantment. The Timeless One himself has requested it so!$b$bHand me your signet ring so that I may make the necessary adjustments."}
-t[8762]={c="You did it!  Huzzah!$B$BMetzen flew back into Greatfather Winter's stables - yes Metzen can really fly - just a little while ago!  The dust worked like a charm; I knew it would.  You've saved the Feast of Winter Veil as well as Smokywood Pastures from disaster.  Thank you, $N.$B$BListen... because of what you've done here, I want you to have this.  It's something VERY special; if you have a mount, I think you'll get a kick out of it.  Happy Winter Veil!",d="DISASTER has struck!  Metzen the Reindeer has been kidnapped!$B$BMetzen is one of Greatfather Winter's eight reindeer - and property of Smokywood Pastures.  We've received not one but TWO ransom letters from groups claiming to have Metzen.  With the holiday season well under way, we're strapped to the coin box here!  Please - find Metzen and return him to us!$B$BCheck out the ransom letters for clues, and sprinkle this reindeer dust on him - it will free him from any of his bonds!$B$BPlease, hurry!",o="Find Metzen the Reindeer. Use the notes provided to you for clues as to where he is being held. When you find Metzen, have the Pouch of Reindeer Dust in your possession so you can sprinkle some of the dust on him; this should free Metzen from his bonds of captivity. Return the Pouch of Reindeer Dust to Wulmort Jinglepocket in Ironforge once Metzen is freed.",ot={"Find Metzen the Reindeer and rescue him"},p="$N!  Were the notes in the satchel I gave you enough information to locate Metzen?  I hate to think of that those cruel thugs might do to him... but there's no way we can afford to pay such an exorbitant ransom!"}
+t[8762]={c="You did it!  Huzzah!$B$BMetzen flew back into Greatfather Winter's stables - yes Metzen can really fly - just a little while ago!  The dust worked like a charm; I knew it would.  You've saved the Feast of Winter Veil as well as Smokywood Pastures from disaster.  Thank you, $N.$B$BListen... because of what you've done here, I want you to have this.  It's something VERY special; if you have a mount, I think you'll get a kick out of it.  Happy Winter Veil!",d="DISASTER has struck!  Metzen the Reindeer has been kidnapped!$B$BMetzen is one of Greatfather Winter's eight reindeer - and property of Smokywood Pastures.  We've received not one but TWO ransom letters from groups claiming to have Metzen.  With the holiday season well under way, we're strapped to the coin box here!  Please - find Metzen and return him to us!$B$BCheck out the ransom letters for clues, and sprinkle this reindeer dust on him - it will free him from any of his bonds!$B$BPlease, hurry!",o="Find Metzen the Reindeer.  Use the notes provided to you for clues as to where he is being held. When you find Metzen, have the Pouch of Reindeer Dust in your possession so you can sprinkle some of the dust on him; this should free Metzen from his bonds of captivity. Return the Pouch of Reindeer Dust to Wulmort Jinglepocket in Ironforge once Metzen is freed.",ot={"Find Metzen the Reindeer and rescue him"},p="$N!  Were the notes in the satchel I gave you enough information to locate Metzen?  I hate to think of that those cruel thugs might do to him... but there's no way we can afford to pay such an exorbitant ransom!"}
 t[8763]={c="The machine lets off a little rumble and a small amount of steam as it starts working. It is not too long thereafter until it stops, heralded by another small jet of steam erupting from it. A door hatch opens, revealing a batch of preserved holly!",d="Listen... I'm not really supposed to be telling you this, but since you're the hero of the day and all...$B$BThere's fresh holly everywhere this time of the year, but it never lasts.  We've got a machine that preserves holly - it never goes bad!  We use it to spice up the holiday... and profits during the summer!$B$BI'll let you use the preserver, but only if you're a master cook.  You'll need some deeprock salt and two, three, oh let's say five gold.  It'll net you a nice batch that's yours to keep.",o="Bring 1 Deeprock Salt and 5 gold coins to any Holly Preserver machine, upon which you will receive 5 Preserved Holly.",p="The \"Holly Preserver\" machine looks like some sort of still at first, but a careful examination of it reveals some goblin-esque changes to it. Still, your skill at cooking seems to allow you to understand how the machine works. $B$BThere is already fresh holly in the machine - you simply need to provide some deeprock salt and five gold coins to get the machine working."}
 t[8764]={c="Be well, $n. If you change your mind, I shall be here to assist you.",p="Champion, should you decide to walk another path, present me with your signet ring and a mountain of scarabs from our enemies in Ahn'Qiraj."}
 t[8765]={c="Be well, $n. If you change your mind, I shall be here to assist you.",p="Champion, should you decide to walk another path, present me with your signet ring and a mountain of scarabs from our enemies in Ahn'Qiraj."}
@@ -1659,11 +1660,11 @@ t[9117]={c="The vestments are ready, $N. Smite those that would harm our world i
 t[9118]={c="Exellent $N !$B, you got everything just as i asked and now i can make a Bindings of Faith.",d="<Father Montoy makes some strange gestures in the air in front of you.>$B$BBlessed $g boy:girl;, have you found the vestments of the fallen? The poor souls whose last breaths were taken on the field of battle - stripped of everything including their dignity.$B$BBring me the desecrated remnants of the departed along with reagents of purification and you shall know faith.",o="Father Inigo Montoy at Light's Hope Chapel in the Eastern Plaguelands will make Bindings of Faith if you bring him the following: 1 Desecrated Bindings, 6 Wartorn Cloth Scraps, 1 Arcane Crystal and 1 Nexus Crystal.",p="You got some missing parts for the quest please go and get them all!"}
 t[9120]={d="The phylactery is all that remains of the master of Naxxramas. Your better judgment dictates that you destroy the phylactery, preventing the lich from ever reforming. Thankfully, you seldom listen to that internal voice of reason.$B$BSomeone at Light's Hope will pay you hugely for this artifact. Who cares if Kel'Thuzad regenerates to full power?",o="Take the Phylactery of Kel'Thuzad to Light's Hope Chapel in the Eastern Plaguelands."}
 t[9121]={c="You will feel a slight tingle, $N. That sensation means it's working. Once complete, you will be able to enter Naxxramas by stepping upon the rune portal in Plaguewood.\n",d="In the thick of Plaguewood lies the entrance to the dread citadel of Naxxramas. Previously, all attempts to enter had been stymied by the magical wards placed upon the rune portal. That is, until now.$B$BWe have devised a way to gain entry via arcane cloaking - an old cantrip of the Kirin Tor with a few modifications of my own. Since your dedication to the cause of the Dawn is somewhat lacking, $N, the price will be high. You may decline and choose to return when you are revered or exalted for a discount.",o="Archmage Angela Dosantos at Light's Hope Chapel in the Eastern Plaguelands wants 5 Arcane Crystals, 2 Nexus Crystals, 1 Righteous Orb and 60 gold pieces. You must also be Honored with the Argent Dawn.",p="None have entered Naxxramas and lived to tell the tale."}
+end)()
+;(function() local t = D.qtext
 t[9122]={c="You will feel a slight tingle, $N. That sensation means it's working. Once complete, you will be able to enter Naxxramas by stepping upon the rune portal in Plaguewood.\n",d="In the thick of Plaguewood lies the entrance to the dread citadel of Naxxramas. Previously, all attempts to enter had been stymied by the magical wards placed upon the rune portal. That is, until now.$B$BWe have devised a way to gain entry via a permanent arcane cloaking of sorts - an old cantrip of the Kirin Tor with a few modifications of my own. With that said, the cloaking is costly. Since your dedication to the cause of the Dawn is admirable, we are willing to incur some of those costs.",o="Archmage Angela Dosantos at Light's Hope Chapel in the Eastern Plaguelands wants 2 Arcane Crystals, 1 Nexus Crystal and 30 gold pieces. You must also be Revered with the Argent Dawn.",p="None have entered Naxxramas and lived to tell the tale."}
 t[9123]={c="You will feel a slight tingle, $N. That sensation means it's working. Once complete, you will be able to enter Naxxramas by stepping upon the rune portal in Plaguewood.",d="In the thick of Plaguewood lies the entrance to the dread citadel of Naxxramas. Previously, all attempts to enter had been stymied by the magical wards placed upon the rune portal. That is, until now.$B$BWe have devised a way to gain entry via a permanent arcane cloaking of sorts - an old cantrip of the Kirin Tor with a few modifications of my own. With that said, the cloaking is costly; however, your dedication to the cause of the Dawn is unwavering! We will waive all cost associations.",o="Archmage Angela Dosantos at Light's Hope Chapel in the Eastern Plaguelands will grant you Arcane Cloaking at no cost. You must be Exalted with the Argent Dawn.",p="None have entered Naxxramas and lived to tell the tale."}
 t[9124]={c="Ah, that'll do nicely, $N. Remember, I'm always accepting more parts. For every bundle you bring me, I'll reward you with an insignia.",d="How would you like to earn yourself one of these shiny coins?$B$B<Leopold holds up an insignia of the Crusade.>$B$BI've got a little problem that you might be able to help me with, $N. You see, I make Cryptstalker armor for those daft enough to venture into Naxxramas. While they supply me with the core material requirements for the armor, I always run out of the crypt fiend parts. Bring me back a bundle of parts and I'll pay you with an insignia - usable at the quartermaster.",o="Huntsman Leopold at Light's Hope Chapel in the Eastern Plaguelands wants 30 Crypt Fiend Parts.",p="How goes the hunt?"}
-end)()
-;(function() local t = D.qtext
 t[9125]={c="Most excellent, $n! These will definitely come to good use.",p="You did an exemplary job on the first bundle, $N. If you have more, I will take them now. For every bundle that you turn in, I will reward you with another insignia."}
 t[9126]={c="You work fast, $N. Fast like a fox... Say, have I ever told you about the time I was in a barber shop quartet?$B$BRemind me to tell you that story one of these days.",d="Don Julio's Bonescythe armor pattern requires bone fragments - a lot of bone fragments. While those crazy enough to venture into Naxxramas provide me with enough of the core materials to make the armor, I'm always looking for more Scourge bone fragments.$B$BSo what do you think? Interested in getting your hands dirty and destroying some Scourge at the same time? It's a win-win situation.",o="Rohan the Assassin at Light's Hope Chapel in the Eastern Plaguelands wants 30 Bone Fragments.",p="I can direct you to skeleton infested locales, $c."}
 t[9127]={c="My dream of becoming a full-time dancer at the Gadgetzan disco is soon to become a reality! Keep up the good work, $n.",p="A man in my line of work can never have too many bone fragments, $N. Whenever you have a surplus of fragments, bring them to me and I'll reward you with another insignia."}
@@ -1845,6 +1846,7 @@ t[79482]={o="Locate the Smokywood Pastures investigator that has gone missing in
 t[79483]={o="Locate the Smokywood Pastures investigator that has gone missing in the snowy regions of the Alterac Mountains."}
 t[79492]={o="Find Metzen the Reindeer. Use the notes provided to you for clues as to where he is being held. When you find Metzen, have the Pouch of Reindeer Dust in your possession so you can sprinkle some of the dust on him; this should free Metzen from his bonds of captivity. Return the Pouch of Reindeer Dust to Wulmort Jinglepocket in Ironforge once Metzen is freed."}
 t[79495]={o="Find Metzen the Reindeer. Use the notes provided to you for clues as to where he is being held. When you find Metzen, have the Pouch of Reindeer Dust in your possession so you can sprinkle some of the dust on him; this should free Metzen from his bonds of captivity. Return the Pouch of Reindeer Dust to Kaymard Copperpinch in Orgrimmar once Metzen is freed."}
+t[79535]={o="Bring Basilisks: Should Petrification be Feared? to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
 t[79536]={o="You will need to hand in 20 books to complete this quest, however you can hand 1 in at any time."}
 t[79624]={o="Find an ogre who can read the Illegible Recipe."}
 t[79677]={o="Gather the ingredients for Skonk's dish, then bring them to him in Arathi Highlands"}
@@ -1854,6 +1856,12 @@ t[79939]={o="Recover clues about the recent battle at Mannoroc Coven, and return
 t[79940]={o="Speak with Katherine the Pure and learn more about the broken hammer."}
 t[79945]={o="Bring the Orders from the Grand Crusader back to Katherine the Pure."}
 t[79946]={o="Speak with Katherine to learn more about Aeonas, and then find him in the Scarlet Monastery."}
+t[79947]={o="Bring Geomancy: The Stone-Cold Truth to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[79948]={o="Bring Defensive Magics 101 to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[79949]={o="Bring A Web of Lies: Debunking Myths and Legends to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[79950]={o="Bring Demons and You to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[79951]={o="Bring Mummies: A Guide to the Unsavory Undead to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[79952]={o="Bring RwlRwlRwlRwl! to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
 t[79963]={o="Heal Aeonas."}
 t[79970]={o="Meet Aeonas at the Cathedral of Light in Stormwind."}
 t[79974]={o="Dusting off a messenger bag emerging from the soil, you find a parchment nestled among the supplies."}
@@ -1933,6 +1941,13 @@ t[81900]={o="Find an expert on the beasts of the Blasted Lands."}
 t[81917]={o="Bring 5 infernal chain links to Bloodmage Lynnore in the Blasted Lands"}
 t[81919]={o="Bring the fel lifeblood of Calefactus the Unleashed to Bloodmage Lynnore in the Blasted Lands"}
 t[81924]={o="Prove yourself to the guardian spirits of Feralas, Azshara, and the Hinterlands, then return to Tyrisius in Feralas."}
+t[81947]={o="Bring Sanguine Sorcery to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[81949]={o="Bring Legends of the Tidesages to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[81952]={o="Bring Everyday Etiquette to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[81953]={o="Bring Stonewrought Design to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[81954]={o="Bring Venomous Journeys to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[81955]={o="Bring A Mind of Metal to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
+t[81956]={o="Bring the Conjurer's Codex to Garion Wendell in Stormwind or Owen Thadd in the Undercity."}
 t[82062]={o="Speak with the Rugged Traveler."}
 t[82068]={o="Complete a Nightmare Incursion mission in Feralas or Hinterlands and then report to Field Captain Korlian or Field Captain Arunnel."}
 t[82084]={o="Track down and collect the spellbook materials requested by the librarian."}
@@ -2025,7 +2040,7 @@ t[85712]={o="To become an armorsmith, you must make the following items and retu
 t[85713]={o="To become an Armorsmith, you must make the following items and return them to Grumnus: 4 Ornate Mithril Helms, 2 Ornate Mithril Boots, 1 Ornate Mithril Breastplate."}
 t[86574]={o="Collect 6 Stonetalon Supplies from Pridewing Wyverns and deliver them to Innkeeper Faralia."}
 t[86576]={o="Bring 15 Glittering Sunstones to Mor'rogal."}
-t[86577]={o="Bring 8 Putrescent Bear Organs and 10 Putrescent Wolf Organs to Kelek Skykeeper."}
+t[86577]={c="Ah, these samples are... gooey.\n\nSee how they are covered in tumors and pustules? These animals were suffering excruciating pain. Doubtless that drives their aggression.\n\nBut I do not know how to cure it. I suspect the solution lies on Hyjal, and we simply suffer the aftereffects.",o="Bring 8 Putrescent Bear Organs and 10 Putrescent Wolf Organs to Kelek Skykeeper.",p="We must get to the bottom of the corruption that is turning Felwood into a demon-haunted wilderness!",rec=1}
 t[86585]={o="Raise the standard of Ironforge, call out the trogg Headsplitter and kill it, then report to Captain Rugelfuss."}
 t[86611]={o="Take the Stag Lord's Bauble to someone in Talonbranch Glade who may know about it."}
 t[86612]={o="Take the Stag Lord's Bauble to someone in Bloodvenom Post who may know about it."}
@@ -2041,7 +2056,7 @@ t[86757]={o="Bring 6 Jagged Orc Swords and 4 Curved Orc Daggers to Shandrina."}
 t[86758]={o="Find and defeat the crocolisk Daggerfang and bring back Marek's knife."}
 t[86776]={o="Bring 10 Bronze Bars to Morhan Coppertongue."}
 t[86777]={o="Kill Master Feardred, and bring his amulet to Korsa."}
-t[86784]={o="Collect 6 Dry Branches and bring them to Eleanor Shackleton."}
+t[86784]={c="Extra firewood? That is always welcome. It will keep these old bones warm through the cold nights of the Glades.\n\nI have a sling for collecting wood myself, so you might as well hang onto that basket.",d="My associate Eleanor Shackleton prides herself on traveling the wilds, surviving against weather and monsters. She is currently camped not far from here, in the hills to the west, and I remember a piece of advice that she once gave me: \"When you think you have enough firewood, gather five times more.\"\n\nIf you have some spare time, you could collect some wood in this basket and take it to her camp. I'm sure she could give you a few tips about the existence of a traveling adventurer.",o="Collect 6 Dry Branches and bring them to Eleanor Shackleton.",p="Welcome to my fire, traveler.",rec=1}
 t[86791]={o="Find the Blackmaw scouting party near the Legashi camps east of Ursolan."}
 t[86792]={o="Kill 6 Legashi Hellraisers, 4 Legashi Soulstealers, and 2 Legashi Blackguards for Korsa outside Legashi Stronghold."}
 t[86796]={o="Help Graal break out of Legashi Stronghold, then inform Korsa outside Legashi Stronghold."}
@@ -2151,12 +2166,12 @@ t[91877]={o="Find Maerion Thaelemaches somewhere on Mount Hyjal."}
 t[91881]={o="Meet Sefira Everbright at the outpost."}
 t[91882]={o="Search Mount Hyjal for remnants of the Grand Alliance."}
 t[91883]={o="Slay Zarrat Wormwing and return Omnuron's Spear."}
-t[91920]={o="Gather 3 murloc eyes and bring them to Apothecary Renferrel at the Sepulcher."}
+t[91920]={d="I wouldn't dare to question the effectiveness of Apothecary Renferrel's formulae, however I would be lying if I said that the potion made any noticeable difference.\n\nAlong the shore of Lake Lordamere are a swarm of murlocs, and of note, murlocs have eyes. I suspect the apothecary's willingness to try new things is suppressed by his recent obsession with hearts. Bring him a few.\n\nIf my choice is to inevitably die a second death or have Renferrel kill me for questioning his methods, I choose the latter.",o="Gather 3 murloc eyes and bring them to Apothecary Renferrel at the Sepulcher.",rec=1}
 t[91921]={o="Bring Quinn's potion to Quinn Yorick at the Ivar Patch, north of the Sepulcher."}
 t[91923]={o="Find and destroy Celastrus the Bitter, and return to Thylaen with its broken frond."}
-t[91952]={o="Find the hermit Ketharas on Mount Hyjal."}
-t[92008]={o="Retrieve Kaylaena Springbolt's parts order from Nami in Everlook."}
-t[92009]={o="Gently transport the crate of parts and baubles to Kaylaena Springwhisper in Mount Hyjal."}
+t[91952]={c="Greta is correct. The destruction of Archimonde at the end of the war rained down fel tainted ash all across the mountain. While I have been working to rehabilitate the landscape, progress is slow. Nature will eventually reassert itself, but the process may take many years.\n\nStill, it is good to know that there are still other people who care.",o="Find the hermit Ketharas on Mount Hyjal.",rec=1}
+t[92008]={c="Yes, of course I have Kaylaena's order. I was wondering when she would pick it up!\n\nEvery time she gets an order picked up, it's a new face I see running errands for her! What's she up to now anyway? Still trying to make the perfect trinket to fend off rogues in duels?",d="Another new face? \n\nI shouldn't be surprised with the strength of our so-called wards these days. How's the fel down there? I haven't been away from this workshop in weeks. Say, while you're here, I do have some favors you may be able to help me with if you find yourself in the mood for errands.\n\nYou wouldn't believe how tricky it is to get proper parts all the way up here, let alone general building material for engineering. Nami in Everlook has a parts order waiting for me - care for a winter sprint?",o="Retrieve Kaylaena Springbolt's parts order from Nami in Everlook.",rec=1}
+t[92009]={d="There's something you should know about this order. There's a few inverted mana cells padded as well as I could at the bottom of the box. The cells have a tendency to discharge when they get bumped, and when not stabilized in time. It takes about two hours for the contents to fizzle.\n\nKaylaena will know what to do when she receives them, but I suggest going slow if you're going to ride saddled up Mount Hyjal.\n\nIf you need a refill, come back and I'll top off the canisters. Be careful, you know?",o="Gently transport the crate of parts and baubles to Kaylaena Springwhisper in Mount Hyjal.",rec=1}
 t[92011]={o="Scavenge the remains of the Horde base and return 5 Frayed Wire, 5 Scrap Metal, and 5 Calcified Excrement to Kaylaena."}
 t[92014]={o="Return 9 Rustleaf Fox Tails to Johun \"Punchy\" Dillas in Hyjal."}
 t[92015]={o="Make skunks leave the area around Johun's equipment without killing them."}
@@ -2188,9 +2203,9 @@ t[92343]={o="Gather 10 Nordrassil Root Caps inside Blackmaw Hold for Nara Wildma
 t[92344]={o="Gather 10 Nordrassil Root Caps inside Blackmaw Hold for Mathrengyl Bearwalker in Darnassus."}
 t[92345]={o="Speak to Mathrengyl Bearwalker at the Cenarion Enclave in Darnassus."}
 t[92346]={o="Speak to Nara Wildmane at Elder Rise in Thunder Bluff."}
-t[92401]={o="Investigate the disappearance of Edward Heartweaver in the Ruins of Lordaeron."}
+t[92401]={d="It's my husband Edward...\n\nHe has not returned from his weekly journey to the graveyard in the Lordaeron ruins. Our son was lost when Arthas razed the city, and my dear Edward is still filled with guilt and sorrow that we never found his body. I've tried to warn him against searching those overrun ruins, but he refuses to give up. I try not to worry, but it's been days.\n\nThere are things there I cannot contend with but if you are willing, I need to know the fate of my husband.",o="Investigate the disappearance of Edward Heartweaver in the Ruins of Lordaeron.",rec=1}
 t[92415]={o="Bring the Blood-Stained Letter to Orphan Matron Nightingale in Stormwind City."}
-t[92421]={o="Collect 25 Intact Limbs within The Ruins of Lordaeron for Morbin Lightbane in the Undercity."}
+t[92421]={d="As a paladin of the Forsaken, it is my duty to exact the will of our Dark Lady while tending to our people's needs. We are fortunate with an opportunity to accomplish both.\n\nAbove the Undercity, the scourge still roam unchecked in great numbers. Our forces dwindle trying to reclaim our land, and decaying flesh cannot be reknit. Not without replacements.\n\nWould that our glorious captain Garek Bandarion still be with us, I know what he would wish. To finish what he started and heal our kin. For Lordaeron!",o="Collect 25 Intact Limbs within The Ruins of Lordaeron for Morbin Lightbane in the Undercity.",rec=1}
 t[92422]={o="Kill Rath'mael in the Ruins of Lordaeron for Deathguard Kristof in Brill."}
 t[92432]={o="Report to the Image of Archmage Modera near the City of Dalaran."}
 t[92433]={o="Bring 6 Savory Stag Sliders to Hnaz Blunderflame in Elderwild."}
@@ -2241,7 +2256,7 @@ t[92579]={o="Deliver Aonda's Written Report to Valennia Stormfist in Valanaar."}
 t[92591]={o="Use the Survivor's Torch on the Bone Pile, then collect the Reanimator's Amulet."}
 t[92592]={o="Use the Survivor's Torch on the Bone Pile, then collect the Reanimator's Amulet."}
 t[92593]={o="Enter Dae'gun and locate a high vantage point, then report details to Johun."}
-t[92594]={o="Destroy 15 Tainted Shrubbery for Kaylaena Springwhisper at the workshop in the Tainted Foothills."}
+t[92594]={d="While you're traveling around the mountain, I can't resist asking for another small favor...\n\nDid you see all those fel shrubberies and plants littering the hills down below? It turns out they burn rather well, which is both good, and bad. Handy for feeding into a small furnace, but also a risk when it twists together and binds up gears...or bootstraps!\n\nThin their numbers on your way down, and I'll pick up the weeds myself once they've dried out.",o="Destroy 15 Tainted Shrubbery for Kaylaena Springwhisper at the workshop in the Tainted Foothills.",rec=1}
 t[92595]={o="Listen to what Illaya Amberwind has to say."}
 t[92596]={o="Have a seat and speak with Rathiril Sunlance."}
 t[92597]={o="Use your Read Leyline racial ability at the leyline in Thendal Grove."}
@@ -2353,6 +2368,7 @@ t[93225]={o="Acquire 5 Carved Centaur Totems by slaying centaur of any clan thro
 t[93226]={o="Bring the Totem Tote to the Magram Quartermaster at Magram Village in the Desolace to significantly increase your reputation with that clan. You must be of at least Neutral standing with the Magram Clan Centaur."}
 t[93227]={o="Bring the Totem Tote to the Gelkis Quartermaster at Gelkis Village in the Desolace to significantly increase your reputation with that clan. You must be of at least Neutral standing with the Gelkis Clan Centaur."}
 t[93269]={o="Take mail from Everlook up to Innkeeper Sebelia on the summit of Mount Hyjal."}
+t[93314]={o="Fully explore the Verdant Labyrinth, the Undergrove, and the Southern Peaks areas of Hyjal Summit."}
 t[93317]={o="Collect 6 pieces of Windsong Crawler Meat."}
 t[93318]={o="Kill Vulgara the Insatiable in the Shen'dar Highlands and bring her head to Danarii Bellowveil."}
 t[93319]={o="Collect 10 Pilfered Windstones from the Highlands Bandits in the Shen'dar Highlands."}
@@ -2828,7 +2844,7 @@ t[95295]={o="Speak to Friz's contact in Booty Bay."}
 t[95296]={o="Speak with Wharfmaster Steamfizzle at Steamwheedle Port in Tanaris."}
 t[95309]={o="Enter the Alcaz Prison and find Commander Folkar."}
 t[95312]={o="Speak with Fizbuz Mithril in Gadgetzan."}
-t[95314]={o="Collect 8 Bottles of Whispering Elixir from Shadowvale, then return to Carolai Anise in Brill."}
+t[95314]={c="You say there is evil in Shadowvale? I admit, I am not surprised. The forest folk were an odd lot, and they did not care for visitors. Some believe the Whispering Forest itself is cursed, and the elixir distilled from its roots carries that same curse...\n\n...but enough of superstition and rumors, $N. Thank you for the elixirs. Here, take this as payment.",d="Before the Scourge invasion, the reclusive village of Shadowvale was known for its Whispering Elixir. Distilled from herbs found only in Tyr's Fall, the elixir was sought by apothecaries, mystics, and poisoners alike even after being banned in the city.\n\nI've had requests from a number of buyers eager to get their hands on some elixir. Travel to the ruins of Shadowvale deep in the Whispering Forest to the west. I'm prepared to offer significant compensation if you can recover some bottles for me.",o="Collect 8 Bottles of Whispering Elixir from Shadowvale, then return to Carolai Anise in Brill.",p="I trust you did not get lost?",rec=1}
 t[95315]={o="Deliver Captain Nials' Correspondence to Demar Brant at Farholde Keep along the southeastern coast in the Riverglades."}
 t[95316]={o="Use the pinecones to destroy the Ashen Reign workstations."}
 t[95317]={o="Find 12 Fel Ash Experimentation Notes."}
@@ -2913,7 +2929,7 @@ t[95793]={o="Slay 12 Felguard Sentinels in Dae'gun."}
 t[95795]={o="Return to Dorin Songblade."}
 t[95798]={o="Bring the I'lalai Fetish to Abra Cadabra in Dalaran."}
 t[95799]={o="Bring Loremaster Dibbs' I'lalai Translations to Historian Karnik in Ironforge."}
-t[95803]={d="Now that we've claimed the head of the tarnished commander, I need you to deliver it to the Undercity. Sylvanas Windrunner mistrusts us greatly, and all but openly disparages us.\n\nDeliver Rudolph Gelhardt's head to the Dark Lady. Show her that we tend to our own house and are devoted to the prosperity of the forsaken.",o="Bring the head of Rudolph Gelhardt to Sylvanas Windrunner in the Undercity.",rec=1}
+t[95803]={c="I don't doubt Danitha's sincerity and desire to earn a place for your kind amongst the Forsaken. However, I suspect that this isn't the last time we'll see one of your brothers and sisters go mad and turn the light against their own people.\n\nThere may come a time when I decide that tolerating your misbegotten order is no longer in the best interests of the Forsaken. I suggest you continue to serve your people diligently.\n\nWe will be watching.",d="Now that we've claimed the head of the tarnished commander, I need you to deliver it to the Undercity. Sylvanas Windrunner mistrusts us greatly, and all but openly disparages us.\n\nDeliver Rudolph Gelhardt's head to the Dark Lady. Show her that we tend to our own house and are devoted to the prosperity of the forsaken.",o="Bring the head of Rudolph Gelhardt to Sylvanas Windrunner in the Undercity.",p="Why are you addressing me, $c?",rec=1}
 t[95805]={o="Carry the Smoldering Incense to the shrine of An'she and Mu'sha in the southeastern hills before the incense burns to ash in ten minutes!"}
 t[95809]={o="Return to Caitlin Grassman in Menethil Harbor."}
 t[95810]={o="Bring the Titan Relic to Prospector Whelgar in the Wetlands excavation site."}
@@ -2943,7 +2959,7 @@ t[95957]={o="Deliver Zizplink's Frothing Mug to Gray Dawnbright in Powderfuse Po
 t[95961]={o="Find Gray Dawnbright in Powderfuse Port."}
 t[95975]={o="Gather 20 Wildflowers and deliver them to Tessa Dawnbright in Farholde Keep."}
 t[95981]={o="Slay 8 Dalaran Wizards and 8 Dalaran Watchers for Shadow Priest Allister in the Sepulcher."}
-t[95982]={o="Bring 10 Briny Seafood Stew to Jasper Geartoggle in Powderfuse Port."}
+t[95982]={d="Folks keep dumpin' their furry friends here like I know what I'm doin'. And then they blame me if they come back and their horse or wolf or... whatever they brought is dead or ran off. What do I look like, I'm runnin' a charity?\n\nYou look like you know your way around a trough. Mind whippin' me up some grub I can use to keep these beasties in check?\n\nIf you can't make it yourself, someone might be willin' to sell you some. And hurry! Last thing I need is a stampede of hungry animals.",o="Bring 10 Briny Seafood Stew to Jasper Geartoggle in Powderfuse Port.",rec=1}
 t[95983]={o="Bring the Gnawed Skull to Watcher Cornelius at Terral's Watch."}
 t[95984]={o="Bring an Intact Tallstrider Beak to Watcher Cornelius at Terral's Watch."}
 t[95986]={o="Use the Tallstrider Call to call forth the leader of the lion pride. Slay the beast and retrieve its hide for Watcher Cornelius at Terral's Watch."}
@@ -3016,6 +3032,8 @@ t[96260]={o="Gather 3 strands of Crystalline Silk from Gloomrise Spinners."}
 t[96261]={o="Kill Broodmother Valraxx at Gloomrise."}
 t[96262]={o="Collect 10 Prickly Pinecones under healthy trees."}
 t[96264]={o="Defeat Charlga Razorflank in Razorfen Kraul and collect information on the quilboar's plans."}
+t[96265]={o="Take the Corrupted Gemstone to Thera Duskwhisper in Winterspring."}
+t[96266]={o="Bring 2 Arcanite Bars, a Greater Eternal Essence, and an Intricate Filigree for Thera Duskwhisper in Winterspring."}
 t[96294]={o="Bring the letter you recovered from Broodmother Valraxx to Muln Earthfury at Skywatcher Plateau."}
 t[96296]={o="Find and remove 6 Corrupted Knots from the trees nearby."}
 t[96301]={o="Enter the Well of Eternity and observe its effects on the Venom-dripping Heart."}
@@ -3027,6 +3045,7 @@ t[96332]={o="Enter the Alcaz Prison and slay 15 Strashasz Soldiers, 8 Strashaz E
 t[96334]={o="Enter Alcaz Prison and collect 8 Blood Red Bandanas from the human guards there."}
 t[96335]={o="Recover the Alcaz Shackle Key from The Questioner in Alcaz Prison."}
 t[96337]={o="Use the note provided by Mason Connery to find his hidden treasure."}
+t[96351]={o="Attain 300 Skill in either Blacksmithing, Leatherworking, or Tailoring, then speak with Aisarra Nightmeadow atop Mount Hyjal."}
 t[96369]={o="Report back to Commander Folkar."}
 t[96381]={o="Enter the Alcaz Prison and slay 15  Strashasz Soldiers, 8 Strashaz Enchantresses, and bring the head of Tidemistress Ca'zass to Sully McCleary."}
 t[96390]={o="Slay 10 Dark Iron Spies in Dun Morogh."}
@@ -3052,7 +3071,7 @@ t[96603]={o="Bring 10 Motes of Unstable Magic to Archmage Celindra in Dalaran."}
 t[96604]={o="Sit near Brakk's Basic Campfire and wait until you receive the Boosted Rest buff."}
 t[96605]={o="Sit near Kaga's Basic Campfire and wait until you receive the Boosted Rest buff."}
 t[96606]={o="Sit near Lyreena's Basic Campfire and wait until you receive the Boosted Rest buff."}
-t[96607]={o="Sit near Eleanor's Basic Campfire and wait until you receive the Boosted Rest buff."}
+t[96607]={c="So now that we've learned the basics, why don't you go and learn a tradeskill from the trainers in the village nearby. They will also teach you how to create a camp fixture suitable to your new profession.",d="Greetings, $c. I can see you've got the look of an adventurer about you. This is good. The world needs more of us restless souls, seeking fortune and glory.\n\nYou'll need to learn to thrive in the wilds to be successful in this line of work. Not sure how your outdoor skills are but I can probably teach you a thing or two, if you'd be apt to learn.\n\nHave a seat near the fire and get comfortable. I'll walk you through it.",o="Sit near Eleanor's Basic Campfire and wait until you receive the Boosted Rest buff.",rec=1}
 t[96608]={o="Sit near Eric's Basic Campfire and wait until you receive the Boosted Rest buff."}
 t[96609]={o="Bring 10 bottles of Silvermoon Shimmerwine to Arille Azuregaze in Dalaran city."}
 t[96616]={o="Collect 12 Hyjal Silphium."}
@@ -3067,8 +3086,8 @@ t[96638]={o="Speak to Raan Wildwind near Shen'dar Village."}
 t[96646]={o="Speak with Zerril Softbreeze in Shen'dar Village to learn to become a cook."}
 t[96652]={o="Bring the journal to Brakk near Razor Hill."}
 t[96655]={o="Speak with Cook Torka in Razor Hill to learn to become a cook."}
-t[96656]={o="Speak to Eleanor Shackleton near Brill."}
-t[96658]={o="Speak with William Pickman in Brill to learn to become a cook."}
+t[96656]={c="I'm not affiliated with the Scarlet Crusade, if you couldn't tell. I'm just an adventurer stopping by before my next venture into the wilderness.\n\nHey, you've got the look of an adventurer yourself. How would you like to learn about camping?",d="$N, you have proven yourself trustworthy in your endeavors against the Scarlet Crusade so far. That is why I am now entrusting you with an unusual task.\n\nI've heard of a new adventurer down the road by Brill. Go and see what she's doing.",o="Speak to Eleanor Shackleton near Brill.",rec=1}
+t[96658]={c="With this, you'll be able to set up a camp anywhere out in the wilderness. What you've learned is just the basics, so you won't be able to place too many furnishings around it.\n\nRaise your cooking skill and you might just be able to learn to make even bigger fires.\n\nYou can also learn the basics of furnishing your campsites from other tradeskill trainers if you're savvy in their skills.",d="So you want to learn more about camping, huh? Good for you, $c. The first step any adventurer needs to take is to become a cook and learn how to make a campfire.\n\nCooking's not just about making tasty foods. It's also the foundation for your camp.",o="Speak with William Pickman in Brill to learn to become a cook.",rec=1}
 t[96659]={o="Deliver the Supply Bundle to Kaga Wildhoof near Bloodhoof Village."}
 t[96661]={o="Speak with Pyall Silentstride in Bloodhoof Village to learn to become a cook."}
 t[96666]={o="Raise your reputation with the Barkskin Burrow to Friendly."}
@@ -3105,17 +3124,18 @@ t[96874]={o="Ug'thok in Orgrimmar wants you to collect 5 Weathered Spines from b
 t[96875]={o="Kamari in Orgrimmar wants you to collect 5 Rough Lizard Hide from beasts in Thunder Ridge, along with 2 Cured Light Hides."}
 t[96876]={o="Return the pack to Ukor in southern Durotar."}
 t[96877]={o="Deliver Halikor's Hoof to Orgrimmar."}
-t[96895]={o="Find the Argent Dawn member near the entrance to the Undercity."}
-t[96896]={o="Observe the conversation between Danitha Morr and Leonid Barthalomew the Revered."}
-t[96897]={o="Kill 8 Dark Neophytes and 8 Dark Enforcers in Tirisfal Glades."}
-t[96898]={o="Gather 12 Necrotic Crystal Fragments in Tirisfal Glades."}
-t[96899]={o="Meet Leonid Barthalomew at Bandarion Keep in Tirisfal Glades."}
+t[96895]={c="Stay low and try not to be seen, $c. These cultists are not to be trifled with.",d="Not sure if you heard, but two emissaries of the Argent Dawn just passed through here. I don't mind the Argent Dawn, but I don't like them poking around Tirisfal unsupervised either. They were both Forsaken... but that doesn't make me any less nervous.\n\nOne of them just passed by here, headed southeast. There's a group of scourge cultists snooping around the outskirts of the city in that direction. If those two heard about them, there's no doubt that would have caught their attention.",o="Find the Argent Dawn member near the entrance to the Undercity.",rec=1}
+t[96896]={c="I plan to stay here for a time and speak with more of my friends, but I will return to Light's Hope Chapel in Eastern Plaguelands soon enough. Should you ever find yourself out that way, please do say hello. We could always use more help from able-bodied adventurers.",d="Danitha and I fought against the Scourge in the defense of the Undercity when Naxxramas attacked. We lost many good friends that day, including the hero after which this keep was named--Garek Bandarion.\n\nHe might just have been the first Forsaken to rediscover how to wield the Light as a paladin. I am encouraged to see his legacy and potential live on here with Danitha and her cohort.\n\nIf only the rest of the Forsaken felt the same way...",o="Observe the conversation between Danitha Morr and Leonid Barthalomew the Revered.",rec=1}
+t[96897]={c="Thank you for your aid, $c. If we do not wish to see Lordaeron's history repeat itself, we've got to be vigilant when threats like this spring up.",d="The Scourge are a blight on our lands, and their living servants are the worst of them. The people of Tirisfal have enough to deal with between the mindless dead and the Scarlet Crusade. If you wish to do some good, help me put an end to this scum.",o="Kill 8 Dark Neophytes and 8 Dark Enforcers in Tirisfal Glades.",rec=1}
+t[96898]={c="Thank you. This should slow the efforts of the Scourge in this area. I suspect the denizens of Tirisfal will be pulling these crystals out of the ground for years, but removing the most conspicuous of them can only help.",d="It wasn't long ago that the citadel of Naxxramas bore down upon this city, intent on wiping the Forsaken off the map. Both the Forsaken and the Argent Dawn lost much that day to secure the future of the Forsaken.\n\nDuring the battle, the great necrotic focusing crystal mounted atop Naxxramas was shattered and its fragments were scattered all over this area. I suspect that is what the cultists are here for. Help me recover the fragments and deprive the Scourge of them.",o="Gather 12 Necrotic Crystal Fragments in Tirisfal Glades.",p="I'd advise you not come into too much physical contact with those crystals. Even shattered and spent, the lingering magic in these necrotic crystals is highly dangerous.",rec=1}
+t[96899]={c="This place is full of memories for me. This place was once held by the Argent Dawn. It was from here that we prepared for many battles and skirmishes against the Scourge during their most recent push into Tirisfal Glades.\n\nWhen we withdrew to the Plaguelands I feared it would fall into disrepair. My fear was well-founded, but I am glad that Danitha and her paladins have taken over stewardship of it now.\n\nShe even named the keep after... a mutual friend.",d="You've done a great thing for the cause of the Argent Dawn here today, and I thank you. I don't know how familiar you are with the fortress of Bandarion Keep, but my commander and I were headed that way to meet with the paladins that reside there. That was before we learned of the presence of the Cult of the Damned.\n\nIf you'd like to learn more about the Argent Dawn and our mission, seek out my commander at Bandarion Keep, to the northwest of here. I'll remain here to mop up the rest of this mess.",o="Meet Leonid Barthalomew at Bandarion Keep in Tirisfal Glades.",rec=1}
 t[96912]={o="Win 10 duels."}
 t[96913]={o="Complete 3 Warsong Gulch battles."}
 t[96914]={o="Kill 25 players of the enemy faction in Warsong Gulch."}
 t[96915]={o="Complete 3 Arathi Basin battles."}
 t[96916]={o="Kill 25 players of the enemy faction in Arathi Basin."}
 t[96917]={o="Complete 3 Darkspear Islands battles."}
+t[96918]={o="Kill 25 players of the enemy faction in Darkspear Islands."}
 t[96930]={o="Return to the Curious Crow."}
 t[96931]={o="Touch the Crow Effigy on the bridge overlooking the Cradle of Tranquility to call the Wild God, Jereman."}
 t[96939]={o="Speak to the Wild God, Marrosis."}
@@ -3190,6 +3210,7 @@ t[97222]={o="Carry the Gatehouse Shipment up the stairs in Trias' shop and leave
 t[97223]={o="Bring Eggs of the Bloodtalon Matriarch to Xar'Ti in Sen'jin Village."}
 t[97225]={o="Collect 8 Forgotten Loa Idols from the Echo Isles. Bring them to Master Gadrin in Sen'jin Village."}
 t[97234]={o="Bring the wrapped reading material to the Stormwind library."}
+t[97235]={o="Acquire 8 Enchanted Thorium Bars for Nelanna Keeneye in Winterspring."}
 t[97236]={o="Deliver the Fang of Githyiss to someone interested in the study of spiders in Aldrassil."}
 t[97237]={o="Find each of the reading materials located somewhere in the library and then return to Roy Lewells in Stormwind's Park."}
 t[97242]={o="Take some cuttings from the Cattails and Speargrass growing around the water flows in the Valley of Honor and return to Kor'geld in Yelmak's Alchemy and Potions."}
@@ -3204,6 +3225,7 @@ t[97257]={o="Wait for Olariaan to begin the ritual at the Brazier of Offering an
 t[97263]={o="Deliver Eldrun's misplaced package."}
 t[97264]={o="Remove 12 Elder Shardtooth from nearby areas, then return to Sarna Brownhorn."}
 t[97265]={o="Defeat a variety of Hatefury satyr at Sargeron in Desolace and then return to Aka'rai in Shadowprey Village."}
+t[97267]={o="Bring the Unsullied Owl Statuette to someone interested."}
 t[97270]={o="Speak with Griniblix the Spectator above the Maul in Dire Maul."}
 t[97275]={o="Give Yelmak's Potion to Whuut."}
 t[97277]={o="Find Grund and Gozwin's camp in the hills to the northwest. Recover Gozwin's Mechanic's Log and kill the Snow Leopard Prowler."}
@@ -3217,7 +3239,7 @@ t[97289]={o="Bring the Head of the Baron to the body of Othmar in the Undercity.
 t[97290]={o="Report your findings to Master Apothecary Faranell in Undercity."}
 t[97291]={o="Collect a Toxic Skullcap from Tawny Grisette in the Trade Quarter, Blisterweed near the Herbalism Trainer, and Essence of Agony from the poison vendor in the Rogues' Quarter for Master Apothecary Faranell in Undercity."}
 t[97292]={o="Inject the Hissing Serum into the system above Othmar's body for Master Apothecary Faranell."}
-t[97319]={o="Find the missing cousin somewhere on Mount Hyjal."}
+t[97319]={d="A cousin of mine on Kalimdor has been cutting his way through the most dangerous sites there and, last I heard, is on his way to Mount Hyjal.\n\nThis seems like a ridiculous waste of time.\n\nIf you ever find yourself out in that part of the world, it would be good to know that he hasn't gotten himself killed. Yet.",o="Find the missing cousin somewhere on Mount Hyjal.",rec=1}
 t[97326]={o="Return 8 Smooth Boulders to Thra behind Grommash Hold."}
 t[97327]={o="Enter Blackmaw Hold and recover 5 Blackmaw Pouches for Ekkal at the Ruins of Eldarath in Azshara."}
 t[97328]={o="Recover 8 Stolen Shipments from the Ruins of Zul'Kunda in Stranglethorn Vale and return your haul to someone in Booty Bay."}
@@ -3248,14 +3270,14 @@ t[97536]={o="Jhordy Lapforge wants you to return to him after you have dumped th
 t[97538]={o="Tah Winterhoof in Thunder Bluff wants 30 Mirkweed Pods from Mirkfallon Lake."}
 t[97539]={o="Return 12 Surgical Spidersilk to Doctor Gregory Victor in Hammerfall, Arathi Highlands."}
 t[97540]={o="Show the newly quenched Tooga the way back to his wife, Torta."}
-t[97558]={o="Bring Shelene Rhobart 8 Duskbat Wing Membranes, 6 Darkhound Hides and 3 Vile Fin Murloc Skin."}
+t[97558]={c="Ah, excellent! Thank you for acquiring these. I can promise they will be put to good use.",d="One part of undeath no one mentions is what happens when we are injured. How does the skin of an $r heal itself?\n\nWell, it doesn't.\n\nOurs is a cursed life, $N. We must take from the living to further our own existence.\n\nWhen we sustain an injury, we must replace our skin which usually means animal hides. Since different hide thicknesses are better for different places on our bodies a variety is key!\n\nBring me wing membranes of a duskbat, hides from a darkhound and skin of a Vile Fin murloc.",o="Bring Shelene Rhobart 8 Duskbat Wing Membranes, 6 Darkhound Hides and 3 Vile Fin Murloc Skin.",p="Have you gathered the skin I inquired about? Our stocks are running low.\n\nIt may seem odd to ask for murloc skin but it works well for internal membranes, or surfaces like cheeks or mouths.\n\nSimilarly, the duskbat wing membranes are especially suited for more delicate areas, like faces or fingers. It prevents the skin from being too... thick.",rec=1}
 t[97583]={o="Purchase Nutritious Slime Sludge and return to your befriended excitable slime. If it seems tired, try dancing with it again to catch its attention."}
 t[97617]={o="Recover 8 Unstudied Artifacts, an Explorers' League Mining Helmet, and a Pristine Mattock and bring them to Dorgaron at the border of Loch Modan and the Badlands."}
 t[97663]={o="Slay ogres in the Dustbowl for Mus'hale's Stolen Supplies and use them to collect rubbings of the nearby stone etchings, then return to Mus'hale at Kargath."}
 t[97821]={o="Find someone in the Badlands that would be interested in this discovery."}
 t[97883]={o="Bring the Head of Rend Blackhand to Major Mattingly in Stormwind."}
 t[97884]={o="Travel to Sunnyglade in the Riverglades and recover the tome of Tremayne Family Blacksmithing Techniques."}
-t[97891]={o="Bring the Unstable Potion to Doctor Martin Felben in the Apothecarium within the time limit."}
+t[97891]={c="Ah, marvelous! I had been waiting for Alessandro's potion to arrive. The last six he sent destabilized along the way, but you've made it just in time!\n\nHere, take this for your effort. That is all for now, unless you have other business with me?\n\nIf not, remove yourself so I may continue my experiments unhindered.",d="You! Quickly, I need you to bring this potion across the slime canal to Doctor Martin Felben in the Apothecarium!\n\nIt has a very limited shelf life, and no I can't go myself, my knees rattle and pop out if I attempt to run.\n\nJust another lovely side effect of undeath, apparently.\n\nBut we're wasting time! Here, take this and go!\n\n<Alessandro makes a shooing motion.>",o="Bring the Unstable Potion to Doctor Martin Felben in the Apothecarium within the time limit.",rec=1}
 t[97894]={o="Check on Gorbold Steelhand in Auberdine in Darkshore. Borgus mentioned a boat on the southern-most dock in Stormwind Harbor that can take you there."}
 t[97899]={o="Speak with Whuut in Orgrimmar to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
 t[97900]={o="Speak with Dwukk in Razor Hill to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
@@ -3308,10 +3330,10 @@ t[97953]={o="Speak with Vance Undergloom in Brill to learn to craft a camping it
 t[97954]={o="Speak with Graham Van Talen in Undercity to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
 t[97955]={o="Speak with Nurse Neela in Brill to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
 t[97956]={o="Speak with Clyde Kellen in Brill to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
-t[97957]={o="Speak with Faruza in Brill to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
+t[97957]={c="There you have it, you can now craft your very own Incense Candle. Most folk don't care much for camps being set up in the center of town, so you'll need to head into the wilderness if you want to test it out.\n\nOh, and just remember, no camp is complete without a campfire. You'll need one of those before you start up your camp. Most cooks can teach you to make a fire. If you haven't already, you might want to check in with someone who can train you in the culinary arts to learn the basics.",d="Looks to me like you've gained some skill in herbalism. Picking flowers isn't just for dilly-dallying, you know. It can be useful... and profitable.\n\nI reckon I know someone that can teach you how to craft an Incense Candle for your camp. High spirits are a key component to keeping healers and spellcasters in the fight, and an Incense Candle can provide a boost that magic users will surely appreciate.",o="Speak with Faruza in Brill to learn to craft a camping item for your profession once you have shown proficiency in your skill.",p="Yes, I can teach you.",rec=1}
 t[97958]={o="Speak with Shelene Rhobart on the road to Undercity from Brill to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
 t[97959]={o="Speak with Brom Killian in Undercity to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
-t[97960]={o="Speak with Rand Rhobart on the road to Undercity from Brill to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
+t[97960]={c="There you have it, you can now craft your very own Camp Chair. Most folk don't care much for camps being set up in the center of town, so you'll need to head into the wilderness if you want to test it out.\n\nOh, and just remember, no camp is complete without a campfire. You'll need one of those before you start up your camp. Most cooks can teach you to make a fire. If you haven't already, you might want to check in with someone who can train you in the culinary arts to learn the basics.",d="Being able to skillfully harvest the skins and hides of fallen beasts is one of the more valuable skills an adventurer can possess.\n\nI reckon I know someone that can teach you how to craft a Camp Chair for your camp. Sometimes it's important to just take a load off, and you can use some of those hides you've gathered to make a comfy chair to sit in. A bit of relaxation can help ensure that you are at your peak condition and can strike where it counts the next time you find yourself in a dust-up.",o="Speak with Rand Rhobart on the road to Undercity from Brill to learn to craft a camping item for your profession once you have shown proficiency in your skill.",rec=1}
 t[97961]={o="Speak with Bowen Brisboise on the road to Brill from Deathknell to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
 t[97963]={o="Speak with Nyassa Swiftdraught in Shen'dar Village to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
 t[97964]={o="Speak with Aedi Thriceforged in Shen'dar Village to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
@@ -3400,9 +3422,10 @@ t[98340]={o="Speak with Dendrite Starblaze in the village of Nighthaven, Moongla
 t[98341]={o="Seek out the Avatar of Saeyleenan in the southern part Moonglade and learn what it has to share with you about the nature of the windborne cat."}
 t[98342]={o="Recover the Relic of the Fang, Relic of the Claw, and Relic of the Silent Shadow from the Stormrage Barrow Den, and return them to the Great Cat Spirit."}
 t[98362]={o="Return to Thunder Bluff and speak with Turak Runetotem on the Elder Rise."}
+t[98372]={o="Examine the body of the fallen Night Watch Guard in Duskwood."}
 t[98386]={o="Slay 12 Greater Tarantulas and destroy 6 Tarantula Eggs in Alther's Mill for Foreman Oslow in Redridge."}
 t[98387]={o="Bring 8 Stolen Weapons and 10 Blackrock Supplies to Marshal Marris in Lakeshire."}
-t[98389]={o="Free 6 Webbed Victims in Night's Web Hollow for Aramis Hammerhand in Deathknell."}
+t[98389]={c="May this help Executor Arren and so many others see our true nature. Much like in our past lives, we live to serve our people--to protect them with the gifts the Light provides us.\n\nThey will see in time that we are just as valuable to the Dark Lady's plans as any other.\n\nLight be with you.",d="Greetings, $c. Yes, I am a paladin. Not even death can stop the Light.\n\nThis is something my kind have in common with all Forsaken--we have overcome what the living view as their end. However, some even among our own fear us; they suspect we will smite them as some monstrosity.\n\nIn truth, our relationship with undeath is complex, but I am not here to hurt our own. Help me show the others this. Venture to Night's Web Hollow to the northwest and free the freshly raised fools trapped by the spiders there.",o="Free 6 Webbed Victims in Night's Web Hollow for Aramis Hammerhand in Deathknell.",rec=1}
 t[98391]={o="Speak to Sister Aquinne in Darnassus."}
 t[98392]={o="Collect Hatescreech's Amulet, Windmistress Gaedress' Amulet, and Witchmother Arysa's Amulet for Sentinel Arynia Cloudsbreak in the Oracle Glade."}
 t[98393]={o="Speak with Dendrite Starblaze in the village of Nighthaven, Moonglade."}
@@ -3429,7 +3452,7 @@ t[98471]={o="Meet Elaadrin Evengale at the cliffs overlooking The Uplands in Alt
 t[98477]={o="Bring 10 Motes of Unstable Magic to Nuara Tremorhoof."}
 t[98512]={o="Kill 10 Al'Aketh Assassins in the Shen'dar Highlands."}
 t[98517]={o="Report to Sessaria Skystride or Aarnor Galestrike on Zephras Isle to continue your training as a Shaman. You can return to Zephras via the skycutter transport that docks in Mulgore at Skywatcher Plateau, northwest of Thunder Bluff."}
-t[98545]={o="Deliver the Sealed Letter to Glix Xizzix in the Undercity."}
+t[98545]={c="Thanks for delivering this, pal.\n\nWait... he said I'd tip you? I didn't agree to that! \n\nFine. Take your pick of this junk in the lost and found. You'd be surprised how many of these Forsaken leave their stuff laying around after getting haircuts. There's a joke here about them being brainless, but I suspect in a lot of cases it might actually be true.",d="Since you are here, I'd like you to deliver this letter to an old friend of mine in the Undercity. I'd deliver myself but I have a somewhat colorful history with the Dark Lady, and it would be better if a neutral third party made the delivery.\n\nYou are looking for a goblin named Glix Xizzix in the Trade Quarter area of the Undercity. I'm sure he'd be happy to compensate you for your time.\n\n<Leonid lets out a low chuckle as he hands you the letter.>",o="Deliver the Sealed Letter to Glix Xizzix in the Undercity.",p="What's that? You say that Leonid sent you? Oh boy, haven't seen that crusty old soldier since Naxxramas was raining hell down on our heads.",rec=1}
 t[98574]={o="Read the Hallowed Memorandum and speak to Branstock Khalder in Anvilmar."}
 t[98575]={o="Read the Tainted Tablet and speak to Nartok inside the Den in the Valley of Trials."}
 t[98576]={o="Read the Glyphic Parchment and speak with Mai'ah near the entrance to the Den in the Valley of Trials."}
@@ -3460,6 +3483,24 @@ t[98916]={o="Win in Darkspear Islands while holding all four bases at the same t
 t[98917]={o="Win in Darkspear Islands while holding all four bases at the same time, then return to Brelinda McFarry at Northwatch Hold."}
 t[98918]={o="Win in Darkspear Islands while holding at least three bases at the same time, then return to Brelinda McFarry at Northwatch Hold."}
 t[98919]={o="Win in Darkspear Islands while holding at least three bases at the same time, then return to Nizook Boof at The Merchant Coast."}
+t[98969]={o="Travel to Blackrock Spire and collect the Eye of Blackhand and Eye of Drakkisath for Loren Ravenlock."}
+t[98970]={o="Travel to Blackrock Spire and collect the Eye of Blackhand and Eye of Drakkisath for Loren Ravenlock."}
+t[98974]={o="Travel to Blackrock Spire and collect the Eye of Blackhand and Eye of Drakkisath for Loren Ravenlock."}
+t[98979]={o="Travel to Stratholme and collect the Mantle of The Grand Crusader and the Shattered Pauldron of Rivendare for Loren Ravenlock."}
+t[98981]={o="Travel to Stratholme and collect the Mantle of The Grand Crusader and the Shattered Pauldron of Rivendare for Loren Ravenlock."}
+t[99004]={o="Travel to Stratholme and collect the Mantle of The Grand Crusader and the Shattered Pauldron of Rivendare for Loren Ravenlock."}
+t[99008]={o="Travel to Dire Maul and retrieve the Blood of Immol'thar."}
+t[99010]={o="Travel to Dire Maul and retrieve the Blood of Immol'thar."}
+t[99015]={o="Travel to Dire Maul and retrieve the Blood of Immol'thar."}
+t[99019]={o="Travel to the Shaper's Terrace and collect the Matriarch's Beating Heart and the Stone Heart of the Watcher for Loren Ravenlock."}
+t[99020]={o="Travel to the Shaper's Terrace and collect the Matriarch's Beating Heart and the Stone Heart of the Watcher for Loren Ravenlock."}
+t[99025]={o="Travel to the Shaper's Terrace and collect the Matriarch's Beating Heart and the Stone Heart of the Watcher for Loren Ravenlock."}
+t[99027]={o="Travel to Dire Maul and recover the Crown Jewels of Eldre'Thalas from the Gordok Tribute Chest."}
+t[99030]={o="Travel to Dire Maul and recover the Crown Jewels of Eldre'Thalas from the Gordok Tribute Chest."}
+t[99033]={o="Travel to Dire Maul and recover the Crown Jewels of Eldre'Thalas from the Gordok Tribute Chest."}
+t[99036]={o="Travel to Scholomance and retrieve an Everfrost Sample and Gandling's Signet Ring."}
+t[99039]={o="Travel to Scholomance and retrieve an Everfrost Sample and Gandling's Signet Ring."}
+t[99042]={o="Travel to Scholomance and retrieve an Everfrost Sample and Gandling's Signet Ring."}
 t[99046]={o="Search for Sentinel Eralya Leafshadow on the road leading to the Oracle Glade."}
 t[99047]={o="Seek aid from Byancie in Dolanaar for Sentinel Eralya Leafshadow."}
 t[99048]={o="Find Heglan Shadeeye north of Tiragarde Keep."}
@@ -3481,14 +3522,14 @@ t[99128]={o="Kill 7 Murlocs and 4 Murloc Streamrunner at Crystal Lake, then retu
 t[99129]={o="Speak with Remy \"Two Times\" about Jason's murloc problems."}
 t[99130]={o="Collect 6 Vials of Animal Blood and 18 Duskweed Petals for murloc bait, then return to Remy \"Two Times\" in Goldshire."}
 t[99131]={o="Return to Jason Mathers."}
-t[99134]={o="Punish 5 Deathguards for Executor Zygand."}
-t[99141]={o="Obtain reports from Deathguard Dillinger, Deathguard Kristof, and Gordo for Executor Zygand."}
-t[99142]={o="Collect 5 Tomb Weed and deliver them back to Junior Apothecary Holland."}
+t[99134]={c="There are precious few delights afforded to us in death. Thankfully, pain is chief among them.\n\nYou please me this day, and therefore you please the Dark Lady. Perhaps you can be of further use.",d="You are not a member of the Deathguard, and therefore have yet to disappoint me.\n\nAs a reward for your relative lack of incompetence, you shall punish those that have demonstrated such talents in excess.\n\nSwiftly now--$N, is it?--or I shall add your name to my ledger for someone else's reward.",o="Punish 5 Deathguards for Executor Zygand.",rec=1}
+t[99141]={d="Make no mistake, $c--the Dark Lady demands the perfect execution of her will. As an Executor, it is my duty to see that this happens.\n\nReports from several of my Deathguards are overdue. Needless to say, my patience has run out. Obtain their reports and bring them to me in the Dark Lady's name.\n\nYou will find Deathguard Dillinger just west of here, by the graveyard. Deathguard Kristof is stationed at the waystation to the east. And check on the abomination Gordo; he wanders west near Stillwater Pond.",o="Obtain reports from Deathguard Dillinger, Deathguard Kristof, and Gordo for Executor Zygand.",rec=1}
+t[99142]={c="Most glorious indeed!\n\n<Junior Apothecary Holland inspects the weeds.>\n\nHmm, I had hoped they would have matured a bit more violently. Nevertheless, progress is progress!\n\nA great many will die as a result of your actions this day. You should be proud.",d="If you're heading east, towards the Balnir Farmstead, I have more you might do for me. Good help is ever so hard to find these days, as your run-in with Gordo illuminates ever so clearly.\n\nAs I acquire doom weed I perform some minor alchemical alterations and replant them on that farmstead to cultivate my ultimate creation. I call it tomb weed, and it shall be the herald of my glorious destiny.\n\nDo keep an eye on the Scourge in the area while you're there. They seem... drawn... to the weed. Curious.",o="Collect 5 Tomb Weed and deliver them back to Junior Apothecary Holland.",p="More interruptions! Wait, it's you. Were you able to recover the tomb weed?",rec=1}
 t[99143]={o="Collect 6 pieces of shiny junk from the nearby Murloc camp."}
-t[99144]={o="Help Bareth Dawnstone escape Crusader's Outpost, and report his safety to Shari Stilwell in Brill."}
-t[99152]={o="Collect 6 Faintly Glowing Bones for Hilda the Breaker."}
+t[99144]={c="Blessings upon you for aiding Dawnstone. Our order is still taking root here and it would be devastating to lose one so promising before his time.\n\nPlease accept this as a token of our thanks. Should you ever take an interest in our ways, our monastery Bandarion Keep lies on the bluffs northwest of the Solliden Farmstead. We welcome all who seek guidance in the Light.",d="Light bless you for finding me. I was on my way from Bandarion Keep to deliver a message to Shari Stilwell in Brill when these monsters captured me. They wield the Light with a hatred in their hearts that makes what's left of my blood seethe. It goes against all I meditate for... all I strive to protect!\n\n<Bareth Dawnstone steadies himself.>\n\nI know some still take issue with my kind, but I assure you our intentions are pure. If you would aid me in escaping this place, I would be forever grateful.",o="Help Bareth Dawnstone escape Crusader's Outpost, and report his safety to Shari Stilwell in Brill.",rec=1}
+t[99152]={c="Well done, $c. With these bones we may be able to better understand how such a threat was able to go unnoticed for so long.",d="While the Tarnished in Shadowvale to the southwest are definitely a problem, we cannot allow the cellars below the town to fester into a full-blown Scourge uprising on Bandarion Keep.\n\nI need to get these trainees up to snuff in case that happens. You, however, are going to receive what I like to call a crash course.\n\nTravel beneath Shadowvale and retrieve some of their wretched bones so we can study them further. I need ones that still retain some of the initial reanimation magic--that's glowing ones.",o="Collect 6 Faintly Glowing Bones for Hilda the Breaker.",p="You'd best not be returning empty-handed. I either need the bones I asked for, or your body on a stretcher to confirm you at least gave it your all trying to get them.",rec=1}
 t[99153]={o="Find the Hidden Crystal Fragment beneath Shadowvale for Ephram Barbaro."}
-t[99156]={o="Bring Riptear's Heart to Deathguard Linnea."}
+t[99156]={c="You are a testament to the cunning and coordination that all Forsaken possess--something the mindless Scourge will never have.\n\nPlease accept this as thanks for your efforts, as promised.",d="Damn it all! A new report came in while you were on patrol. There has been a sighting of a $c abomination wandering Eastern Tirisfal Glades, near Venomweb Vale.\n\nSomething is wrong. Abominations don't just slip through the Bulwark unnoticed.\n\nKeep this matter on a strictly need-to-know basis. That said, such a creature will not fall easily; you will need allies if you wish to be more than its next meal.\n\nSee this through, and you will be duly rewarded. Bring me its heart as proof of the deed.",o="Bring Riptear's Heart to Deathguard Linnea.",p="Have you dealt with our little problem?",rec=1}
 t[99158]={o="Bring the crate of candles to Father Gavin at Misty Pine Refuge."}
 t[99159]={o="Collect 14 pieces of firewood."}
 t[99160]={o="Destroy 10 minor ice elementals."}
@@ -3518,11 +3559,14 @@ t[99234]={o="Speak with Griniblix the Spectator above the Maul in Dire Maul."}
 t[99257]={o="Slay a Decrepit Pylon Protector for their Depleted Crystal Heart and bring it to Historian Biraxas within the temple of Shen'dralas."}
 t[99258]={o="Throw the Depleted Crystal Heart into an Unstable Mana Rift. Return to Historian Biraxas within the temple of Shen'dralas with proof of success or failure."}
 t[99260]={o="Speak with Elaadrin Evengale in Valanaar."}
+t[99267]={o="Examine the body of the fallen Night Watch Guard in Duskwood once more."}
 t[99326]={o="Inspect the riding horses to choose your first mount."}
 t[99366]={o="Inspect the armored riding horses to choose your epic mount."}
 t[99367]={o="Inspect the armored riding horses to choose your epic mount."}
 t[99411]={o="Ahab Wheathoof at Bloodhoof Village in Mulgore wants you to feed his prized puppy, Kyle the Frenzied. Feed Kyle Tender Strider Meat and return to Ahab Wheathoof."}
 t[99435]={o="Follow Reginald Windsor through Stormwind. Protect him from harm! Speak to Squire Rowe if you need to contact Reginald Windsor again."}
+t[99600]={o="Descend into the depths below Hyjal and continue your search for the Wild King."}
+t[99602]={o="Kill the Wild King."}
 t[99670]={o="Return to Jereman at the Cradle of Tranquility."}
 t[100360]={o="Complete 3 shipments by delivering stocked crates to Marcy Baker at Three Corners in Redridge Mountains."}
 t[100361]={o="Complete 3 shipments by delivering stocked crates to Dokimi at the Durotar Supply and Logistics trade hub near the Crossroads in the Barrens."}
@@ -3531,19 +3575,38 @@ t[100363]={o="Fulfill 3 Craftsman's Writs for customers across the world, then r
 end)()
 D.qgreet = D.qgreet or {}
 ;(function() local t = D.qgreet
+t["c10181"]="<Lady Sylvanas Windrunner regards you silently.>"
 t["c10260"]="Welcome to Kibler's Exotic Pets! How can you help me today??"
 t["c10428"]="Whitereach Post started off as a small hunting camp... Now, everyone wants to set up shop and call this home.$b$b<Motega shrugs his shoulder>"
 t["c10537"]="We cannot take care of all the threats in this area alone. We could use another fighting hand, $n."
+t["c10666"]="Us is busy with important things!"
+t["c10667"]="Hello once again, $N.  I sense that the flow of time remains threatened by forces that are quite powerful indeed.  Your continued assistance is always welcomed by the bronze dragonflight.\n\nWhile the past is set in its ways, the future is always changing.  The decisions you make in the here and now help guide that change."
 t["c1071"]="If there's one thing time has taught me it's that no assignment is a dull one.  Protecting the Thandol Span should have been an easy task.  But with the brunt of the army fighting alongside the alliance, we were overwhelmed here and Dun Modr has fallen."
+t["c10739"]="Please, help me brother...\n\nI will soon pass from this world, and though I suffer I know I shall not any more once I pass.  The wildlife though, my brother... the wildlife suffers too, and it knows no release.  I ask for your aid with my last breaths of life."
+t["c10778"]="What is happening to everyone?  I feel... cold..."
+t["c10781"]="I am an officer of the city, working in the capacity of the Undercity's census.  Since our liberation from the Scourge, we have tried to keep an accurate track of our city's populace.  Through arcane methods and sharpened mental discipline, I am able to access these records.  If you have business with me accordingly, please proceed.  You should know if you do, at any rate."
+t["c10837"]="Welcome to the front lines, $c.  While politicians may connive and scheme amongst themselves, they'll find no such luxury afforded to them here.  This is the Bulwark, and we fight for our continued survival on a daily basis here.\n\nIf you've come here looking for a chance to prove yourself as a hero, then you'll find plenty of opportunities to do so... especially as we push towards Andorhal and whatever malign force that controls the Scourge there."
 t["c10839"]="Well met, friend.  I am Officer Garush, and I am a proud member of a world-wide organization known as the Argent Dawn.  Our cause is to fight swiftly and mercilessly against any element of evil that surfaces in Azeroth.  We are not a political body, nor do we ever wish to become one.  Our cause is singular, and to that end we call both the Horde and Alliance as friends - friends in the cause of stamping out evil!\n\nFor the Dawn, my brother!"
+t["c10881"]="Greetings and salutations, hero!  I have the latest news from both continents and points beyond for your consideration."
 t["c10926"]="I never feel warm anymore..."
+t["c11035"]="The plaguelands are an excellent place to strike against the Scourge!"
 t["c11036"]="Through knowledge, may we find salvation."
+t["c11038"]="They hand the corpses to me, I toss them in the pit."
 t["c11039"]="Greetings, $N. I am Duke Nicholas Zverenhoff of the Argent Dawn."
+t["c11044"]="Once, it is true, I was human. What might otherwise be a shortcoming works to our advantage, $N, for I know human weaknesses intimately."
 t["c1105"]="You know, I always wanted to be a Prospector, but I was born with a head for numbers and the Guild decided I would be best suited to keep the books! Studying, studying, every day of my youth..."
+t["c11055"]="The time has come, my brother in arms, to take back the night from the Scourge!"
+t["c11057"]="A fierce wind is coming - I can tell by the ache in my exposed knee.  I just hope we don't get caught up in it."
+t["c11063"]="We have all been witness to terrible tragedies, but we must not let them drag us to despair.\n\nInstead, hold those memories close so that one day, we might find a reckoning."
 t["c11259"]="Desolace is not such a bad place, if you don't mind the constant harassments from the centaurs."
 t["c1139"]="Well hello there, citizen. The name's Bluntnose, Magistrate Bluntnose, to be precise. I'm charged with overseeing the well-being of Thelsamar, and believe you me, we could always use another strong set of arms around here!"
 t["c1141"]="If you're here for the food, then welcome!  You won't find finer dining in all of Stormwind...or Azeroth!$B$BIf you're here on other matters, then please be brief.  I have a dozen dishes in preparation, and must care for each."
+t["c11554"]="We are the last of the furbolg race... The Timbermaw tribe remains uncorrupted, yet we face the same hostility from outsiders; most believe that it is not possible... that there could actually be furbolg that escaped the corruption...\n\nAngry at those that strive to make enemies too quickly, my brethren now attack any that draw near; they trust no one.\n\nBut perhaps, if you strive to make your presence peaceful with them, they might look upon you as an ally."
 t["c11596"]="My business plan never accounted for housing giant kodos... maybe I should have gone into the underwater basket weaving business instead."
+t["c11610"]="He... hello, $N. Sorry, I'm recovering from my wounds.\n\nThose Scarlet Crusaders are tougher than I had given them credit for. They almost did me in.\n\nYou should be careful too. I'd hate to see them get the jump on you."
+t["c11615"]="My family worked  the Northridge Lumber Mill in what's now Western Plaguelands. They were dedicated to the Dumah family, and now the Scarlet Crusade have taken it over along with all of Hearthglen!\n\nI will not rest until those zealots are wiped from Azeroth."
+t["c11833"]="Well met, $c. You may speak to me unless you have direct business with my mistress Magatha.\n\nI deal with most of her tasks for her so she can concentrate on more important matters. Perhaps there are some things we could discuss before you seek audience with her?"
+t["c11878"]="No doubt you are another inept simpleton sent from the Dark Lady to train under her champion.\n\n<Nathanos sighs.>\n\nI've sent every one of you back to her in pieces, I don't see why it will be any different this time.\n\nMine, however, is not to question why, but instead to do as the Dark Lady bids."
 t["c1217"]="Harumph!  As if I don't have enough to do out here in the muck, without all these distractions!"
 t["c1239"]="If you're willing to endure tales that will shiver your timbers and sog your skivvies, then get yourself a drink and sit for a spell..."
 t["c1254"]="Troggs! I swear the gods put them in this land only to torment me! Four inches deeper into the mines, then two feet back from the troggs!"
@@ -3557,24 +3620,29 @@ t["c1377"]="Driving a Steam Tank isn't for everyone.  It takes an iron grip and 
 t["c1440"]="You'll not find a greater cache of knowledge than in the Royal Library of Stormwind!"
 t["c14567"]="These Mithril Order guys are sissies."
 t["c1495"]="Greetings, $C. Be wary as you travel east toward The Bulwark. Recent surveillance reports indicate increased Scourge activity in that area, so exercise caution."
-t["c1499"]="Ah, you there! I have tasks to give, and I need not waste time explaining their crucial nature. Listen close."
-t["c1500"]="I hope you're well, all things considered.$B$BSit for a spell, and hear my tale.  It's a tragedy, of course, but one I hope will end in revenge!"
+t["c1496"]="What are you looking for?"
+t["c1499"]="Ah, you there!  I have tasks to give, and I need not waste time explaining their crucial nature.  Listen close."
+t["c1500"]="I hope you're well, all things considered.\n\nSit for a spell, and hear my tale.  It's a tragedy, of course, but one I hope will end in revenge!"
 t["c1515"]="The Scarlet Crusade is encroaching on our homeland. The foolish zealots do not realize that the loyal servants of The Dark Lady shall see to their demise."
 t["c1518"]="The Dark Lady has put forth the challenge.  It is up to us to meet it."
+t["c1569"]="No other race on Azeroth has suffered as much as our people, $c. To laugh in the face of death has become second nature for all of us."
 t["c16281"]="The Argent Dawn will turn away none who are willing to sacrifice for our cause."
 t["c16361"]="The Lich King has brought war against us from the frozen north, and only we of the Argent Dawn stand in his way."
 t["c1646"]="Greetings, I am Baros Alexston, City Architect of Stormwind."
 t["c16478"]="Good day to you, citizen. Have you come to aid us against the Scourge?"
 t["c16494"]="Good day to you, citizen. Have you come to aid us against the Scourge?"
+t["c1652"]="What are you looking for?"
 t["c16786"]="Greetings, $n. If you bring me necrotic stones from the undead invaders, I can give you access to the stores of the Argent Dawn."
 t["c16788"]="Greetings, $c. I am the Flamekeeper. During the Midsummer Fire Festival, it is my duty to keep this fire beside me burning brightly. It is an honor to be selected for such a task; I fill it gladly.$b$b How can I help you?"
 t["c1719"]="Over here, you worthless...! If you want to do something useful, listen quick!"
+t["c1742"]="What are you looking for?"
 t["c1748"]="I am Bolvar Fordragon, Highlord of Stormwind."
 t["c1776"]="We spent so much of our lives in fight, memories of peaceful times grow evermore distant."
-t["c1937"]="The Dark Lady has put the challenge forth.  Now it is up to the Royal Apothecary Society to develop a new plague.  We shall bring Arthas and his wretched army to their knees."
+t["c1855"]="Race does not dictate honor, $r. While you remain on my farmstead, I ask that you remember and respect this credo.\n\nI have known orcs who have been as honorable as the most noble of knights and humans who have been as vile as the most ruthless of Scourge.\n\nBut I shall not bore you with tales of my youth! There is much work to be done - if that is what you desire. "
+t["c1937"]="The Dark Lady has put the challenge forth. Now it is up to the Royal Apothecary Society to develop a new plague. We shall bring Arthas and his wretched army to their knees."
 t["c1938"]="The Kirin Tor did not heed my warnings!  The Alliance is a sham.  Arugal is a wreckless fool."
-t["c1950"]="My brother and I are on a scouting mission, but we are holed up in this farmhouse. The Deathstalkers need your help!"
-t["c1952"]="Hello, $c.  If you're here, then you must know that Silverpine is saturated with our enemies.  To survive, the Forsaken must drive them back!"
+t["c1950"]="My brother and I are on a vital mission, but we are holed up in this farmhouse.  The Deathstalkers need your help."
+t["c1952"]="Hello, $C.  If you're here, then you must know that Silverpine is saturated with our enemies.  To survive, the Forsaken must drive them back!"
 t["c1977"]="I was bred and educated for public service. A representative of the people. My skill was not in arms or crafts, but in words and persuasion"
 t["c2055"]="The Royal Apothecary Society shall heed The Dark Lady's call to uncover the New Plague and drive Arthas and his heathen Scourge Army from the world once and for all."
 t["c2079"]="Ah, the beauty of Shadowglen never ceases to delight my senses!"
@@ -3583,13 +3651,17 @@ t["c2083"]="Like Teldrassil itself, Dolanaar embraces those who embrace the land
 t["c2092"]="Siege engines are the pride of every pilot!"
 t["c2094"]="Greetings, $c. I'm in a bit of a pinch right now, running very low on hides."
 t["c2121"]="Information... With our scouts and agents, we control the flow of information in Lordaeron. Scourge movements, their holdings, all underneath our watchful eyes..."
+t["c2122"]="With the sanction of Lord Varimathras, the Deathstalkers' numbers grow. More blades to strike at our enemies when they least expect it."
+t["c2132"]="Nice to see a friendly face. I don't get much chitchat from Apothecary Johaan unless he wants something. He's been out of the grave too long. Someday I'll be like that, I hear. Creepy. Maybe by then I won't care."
 t["c2151"]="Hail, $C.  The roads of our fair forest are not entirely without peril.  Tread cautiously."
 t["c2215"]="In order to serve the Dark Lady and Varimathras we need to advance the front on the Human Infestation."
 t["c2216"]="We are but so close to developing the New Plague that our Dark Lady desires with such fervor."
+t["c2226"]="Greetings.  Our bats are well trained and fed.  You'll not find faster."
 t["c2229"]="To think, the place the Warchief was born and raised lies so close."
 t["c2263"]="I hope you're here to work, $C.  We have a lot to do and the Horde, the Syndicate and the Ogres aren't going to help us."
 t["c2276"]="When I was first offered the title of Southshore Magistrate I was exalted to have earned such a commission so early in my career.$B$BBut now that I'm here, I wonder if I'd have been better off shuffling papers in Stormwind."
 t["c2277"]="I have a great deal of work to do.  Are you here to aid me with my research?"
+t["c228216"]="<Nami is preoccupied, adjusting the viewfinder of the gigantic telescope.>"
 t["c2285"]="My family boasts the finest collection of jewelry and objects of fine art among all the nobles of Stormwind!$B$BAnd we are always wishing to increase the size our collection..."
 t["c234"]="A foul corruption has crept into Westfall.  While I was upholding my duty on the battlefields of Lordaeron these honest farms were overrun and made into hide-outs for thugs and murderers. The People's Militia needs your help."
 t["c235"]="Welcome to our humble abode! It's always nice to see a friendly face. And what strong arms you have. My husband and I are always looking for help around the farm. Now that most the good folk have left, it's hard to find an able body to help out."
@@ -3598,21 +3670,34 @@ t["c238"]="Sometimes I think there's a big gray cloud in the sky, just raining d
 t["c239"]="Adventure from lands far and near $bMeeting with folks both odd and queer $bBut if of me a question you ask $bYou must first complete a simple task!"
 t["c240"]="Ach, it's hard enough keeping order around here without all these new troubles popping up!  I hope you have good news, $N..."
 t["c241"]="Hey there, friend.  My name's Remy.$BI'm from Redridge to the east, and came here looking for business, looking for business.  You got any...got any??"
+t["c2425"]="Do not presume to speak to me as though you are my equal, $c. Sylvanas is my queen, and I will do as she bids.\n\nIf you do not show the proper respect, I assure you, we can find a more than suitable place for you in the Nether.\n\nBut there is no reason we cannot have words if you wish to aid the Dark Lady..."
+t["c244808"]="You may not be a paladin, but you may yet find solace in the light should you seek it."
+t["c246152"]="The light is a beacon that shines for all. What can I do for you, $c?"
 t["c246378"]="Welcome to Bandarion Keep, $c."
+t["c246389"]="Why do they call me \"The Breaker\"?\n\nTrust me, you don't want to know."
+t["c249235"]="I've got plenty to do around here, but there's always time for visitors interested in technology. The shop has certainly been more orderly than you see it now, but without my mentor Yaely around anymore I don't have anyone to nag me to pick up after myself. \n\nAh... to go back to the pre-war days."
 t["c2497"]="Eh?  You have business with Nimboya?"
 t["c2498"]="What what?!?  We all have profit to make... and we won't do it by standing idle."
 t["c2500"]="They're out there!  I can hear them at night, laughing.  Oh, they'll pay!  They...will...pay!!"
 t["c2501"]="Oy!  You here for a game of knuckles?"
+t["c250686"]="Praise to the Banshee Queen, it isn't often I have visitors out here."
 t["c2519"]="Hello! The spirits say you here to aid my chief. Say it loud, they do."
 t["c253"]="Aha! Good day, good day, Master $C! Come, sit down and have a drink. You have an enterprising look in your eye, and I think you'll find speaking to me worth your time..."
 t["c2546"]="Yarrr... ye best not be trifling with my time, matey!"
+t["c256222"]="Greetings, traveler. The road to Mount Hyjal is long and dangerous. You may rest in the shelter of this cave, if you wish. I am a friend to all who come in peace."
 t["c261"]="Hello, citizen.  You look like a $g man : woman; with a purpose - do you have business with the Stormwind Army?"
 t["c264"]="At ease, $c. If you are just passing though I suggest you stick to the roads and only travel by day. If your business is here in Darkshire, consider lending your abilities to the Night Watch. Our Skill is unquestionable but our numbers are small."
 t["c265"]="I have sensed your coming for quite some time, $n.  It was written in the pattern of the stars."
+t["c265812"]="Greetings, traveler."
+t["c265944"]="Dirge Quikcleave of Gadgetzan is a master of the culinary arts.  To better yourself you will need to seek him out."
+t["c266484"]="We paladins must earn our place amongst our Forsaken kin each day, lest we be judged as fanatics like the Scarlet Crusade. The light is not simply a tool of our foes, but a conduit for our righteous fury! It is in our devotion to the Dark Lady and the love of our home that we may channel the light to bring justice to our enemies.\n\nThe Banshee Queen keeps a close eye on us. Let her. She will see that our resolve shall never waver. We are Forsaken!"
 t["c267"]="Welcome to the town of Darkshire.  Clerk Daltry at your service.  Can I be of some assistance?"
+t["c267008"]="They named it Bandarion Keep. I wonder what Garek would make of that?"
+t["c267009"]="Be careful, $c. There are cultists nearby."
 t["c2700"]="We at Refuge Pointe hold one of the few remaining patches of Stromgarde territory in the Arathi Highlands.  And we're losing ground...$B$BIf you have words for me, then I hope they are good tidings."
 t["c2706"]="Thanks to the Warchief, even here in the ruins of our former prison some hope remains, and the Horde rises anew."
 t["c272"]="Hello, hello!  Welcome to my kitchen, $g sir : m'lady;!  This is where all of the Scarlet Raven Tavern's finest delicacies are made.  Ah, just smell the wonderful aroma!"
+t["c272526"]="Yes, I am the renowned trader who magnanimously fed the uh, starving... children...? ...of the Undercity during the recent war with the Scourge. Yes, I am the visionary businessgob and logistical genius who single-handedly armed the resistance and allowed our Dark Lady to found her nation of smelly corpses... um, I mean, \"Forsaken.\"\n\nYep, I'm him. Glix Xizzix. I'd be happy to sign an autograph. For a small fee, of course.\n\nWhat am I doing here running a barbershop, you ask? Well I got one word for you, bub--diversification. You've got to keep your revenue streams diversified!"
 t["c273"]="Keep the door closed, $C.  Never know when the Dark Riders will be passing through again."
 t["c278"]="Hello, good $gsir:lady;.  Have a seat, and a meal if you're hungry.  Don't fret if I look busy with my needlework - I'm listening to you..."
 t["c2785"]="Back away!  Stay back!  I have a pack full of blastpowder and I'm not afraid to use it!  I'll blow us all away!$B$BOh, never mind.  I thought you were someone else...."
@@ -3634,6 +3719,7 @@ t["c3050"]="The tauren are sons and daughters of the Earthmother, and we show re
 t["c313"]="Welcome to the Tower of Azora, young $C.  I am Theocritus.$B$BDo you have business with me?  Or...do I have business with you, perhaps?"
 t["c3139"]="Throm'ka, $c. There is little time for talk and much work to be done."
 t["c3188"]="There is something you wish to discuss, $c... come, sit by me."
+t["c3216"]="Listen closely to what you are told and do not quickly trust, or distrust.  For even friends serve their own ends, $c.\n\nOur great Warchief knows this, and to prove that there are warlocks within the Horde who do not wish to destroy it from within or gain control over it, I have volunteered to aid our young leader in anyway I can."
 t["c3337"]="The heft of an axe, the battlecry of your allies, the spray of blood in your face. These are the things a warrior craves, $n. I will carve out The Barrens with my sword in the name of the Horde."
 t["c3338"]="The land, the water and the sky are all as one. It is your eyes that deceive you with such separation. The Earthmother is all those things and more."
 t["c3339"]="This had better be good..."
@@ -3648,6 +3734,7 @@ t["c3441"]="To hunt a beast, one must know that beast.  One must learn and respe
 t["c3446"]="Yes yes yes! You're just the $r I'm looking for!\n\nSit! We have much to discuss!!"
 t["c3453"]="Something I can help you with, $n? There's a shipment I've got to see to otherwise."
 t["c3519"]="I, Arynia Cloudsbreak, have been tasked with protecting the sanctity of the Oracle Grove."
+t["c3549"]="Skin, glorious skin. It holds your insides... in. You might've noticed my skin's not doing so well. To think I used to worry about my pores. Hardly any skin left to worry about these days. In a way, it's very freeing."
 t["c3567"]="Well met, $n. It is good to see that $cs like yourself are taking an active part in protecting the groves."
 t["c3616"]="The wind whispers to those who listen...$B$BDo you hear it?"
 t["c3649"]="Dark forces encroach upon our borders, ancient taints resurface, and new evils emerge to topple the delicate balance of the land. In times of such darkness, we all must be vigilant."
@@ -3663,6 +3750,7 @@ t["c392"]="Do not be alarmed, $r.  I have long since passed from this land but I
 t["c3936"]="In the name of Elune, the Sentinels keep vigilant watch over all our lands, from the cobbled streets of Darnassus to the edge of Ashenvale Forest."
 t["c3995"]="The spirits are restless!"
 t["c4046"]="You must listen, young $c.  Listen to the whisperings in the darkness, for they offer guidance in these troubled times."
+t["c4047"]="Greetings, traveler."
 t["c4048"]="You look as though you have traveled from afar, $r."
 t["c4049"]="The spirit of Stonetalon weeps... It weeps from its mountain peaks, to its rivers, to its severed, dying trees."
 t["c4077"]="If I can get the proper ingredients, we can create some explosives that will not only allow me to damage the Venture's Co.'s operations, but also cause a distraction.$B$BI know you're impressed, but it gets better... I'll tell you more soon enough."
@@ -3677,12 +3765,15 @@ t["c4456"]="No, Longears isn't my real name.  And I'm not going to tell you what
 t["c4485"]="The days grow long, and still no end to the conflicts of these lands can be seen. It takes no spell caster to know that much. Take up a blade while you can, $c. War can come to our doors at any time, and if I'm not mistaken, you look to be one who revels in it."
 t["c4498"]="Greetings, $c."
 t["c4500"]="Overlord Mok'Morokk boss. You do what I say."
+t["c4551"]="How may I be of service?"
+t["c4556"]="Greetings, and welcome.  I am not very good at smiling, but trust me; I am happy to serve you."
 t["c4630"]="What a great day for racing! Oh, who am I kidding? Every day's a great day for racing!"
 t["c464"]="Hail, $C.  Ill times these are, my friend, for our town is besieged!  The Blackrock Orcs attack from Stonewatch Keep, the Shadowhides loom over the Tower of Ilgalar, and the Redridge Gnoll Pack gathers strength.  I hope you're not here for a holiday..."
 t["c469"]="Greetings, $c.  If you're a friend of Colonel Kurzen then I'll have you cut down where you stand! but if you've come to aid us, then lend an ear..."
 t["c4791"]="We may not be in open war with the Alliance, but blood is still shed between us."
 t["c4792"]="Some people think the swamp's no good... no good, they say."
 t["c4794"]="Researching in Theramore is an interesting job, but it's sure hard to find a soft bed in this town!"
+t["c4949"]="It would be wise to explain to you the depths at which our enemies will go to to hide themselves under our noses.\n\nKnow this first and foremost: our enemy is the Shadow Council. No matter what task I give you, or who I ask you to act against, know that one simple fact.\n\nMany cults exist within the Council, but only to hide its actions against the foolish.\n\nGroups like the Burning Blade, the Argus Wake, and the Searing Blade are all tools of the Council. Consider them one and the same."
 t["c5204"]="If we are to make our place in this world, then we will do so through study, and through the will to ignore our fading human instincts."
 t["c5393"]="Nethergarde keep always needs more supplies - supplies to help our mages in their research, and supplies to keep our defenders in top fighting shape."
 t["c5394"]="Don't let the heat bother you.  In the Badlands, heat is the least of your worries."
@@ -3695,7 +3786,9 @@ t["c5637"]="Pleased to meetcha, $c. Me name's Roetten. I lead Reclaimers Incorpo
 t["c5638"]="I've got a lot going on out here in Desolace, $N. Roetten wants us to pick up some reagents for one of our clients as well as fetch some of these lost items.$B$BSeein' as you're here to help out, why don't we get started?"
 t["c5641"]="The main threat Thrall wishes dealt with is the Burning Blade---members of the Horde that have given their loyalty to the demons. They seek to practice their dark magic and care little for Thrall's visions of the Horde's future here in Kalimdor."
 t["c5675"]="The summoning of beings from the chaos that lies beyond our world is essential to the mastery of the warlock arts, $N. I am glad to see the progress you have made."
+t["c5688"]="Rest your weary bones for a spell."
 t["c5767"]="Our only hope is to create something good from an already bad situation."
+t["c5769"]="The earth keeps many secrets, $c; it is our duty to ensure that those that must remain a secret for the good of all stays as such."
 t["c5770"]="If we are to protect nature, then we must embrace its strength.  And we must show this strength to those who would harm the land."
 t["c5878"]="My vision has darkened, but there are many kinds of sight..."
 t["c5887"]="I welcome you back, $n."
@@ -3709,13 +3802,16 @@ t["c656"]="There were thieves everywhere! $b$bIt was horrible.  The cave came do
 t["c6569"]="Where Troggs and Leper Gnomes roam stands our home - Gnomeregan.$B$BOur families lost, our homes displaced. Scattered.$B$BOh how I long for the days of carefree Gnomeregan life, but those days are no more. We must make our stand! We must save Gnomeregan!"
 t["c6579"]="For Gnomeregan!"
 t["c663"]="The Carevin family fights for victory under the Light. My duty under the Light is to give my life in their battle against against the undead. Master Carevin has tasked me with the extermination of the vile worgen in Duskwood. Perhaps you would assit me?"
+t["c6746"]="As the wind on the plains, you are always welcome here."
 t["c6868"]="Whatcha need, $c?  I trust that you've come out to this wasteland for a reason other than idle chit chat."
+t["c6929"]="If we are to make these new lands ours then we must have places to rest our battle weary bodies. Lay your axe by the fire and share the stories of your mighty battles."
 t["c6986"]="My name is Dran Droffers, and this over here is my dummy son Malton.  If you need salvage, or are looking to sell salvage, then we're who you need to be talking to!"
 t["c714"]="Greetings, $c! Fine day for hunting, wouldn't you say? I've been having more than a little luck with boars, myself. Perhaps you'd like a shot?"
 t["c715"]="Another fine day in the jungle!  It's going to be quite a hunt, I can feel it.  Once Barnil is done cleaning the guns, I'm taking the hunting party deep into the twisting vines.  Not such a bad way for an old war vet to spend his retirement, eh?"
 t["c733"]="You watch where you step around here, $Gson:lass;.  You might not be a part of our outfit, but that doesn't mean I won't take a cane to you if you fall out of line!"
 t["c737"]="Well, hello there. You seem like you wouldn't be opposed to making some coin, hm? I can tell from the look in your eyes. I am Mogul Kebok, overseer of operations in Azeroth, and if it is riches you seek, perhaps I can make arrangements."
 t["c7407"]="The name's Bilgewhizzle, and I am the chief engineer of the Gadgetzan Water Company.  What can I assist you with?"
+t["c7683"]="Welcome to Blue Moon Odds and Ends, $c.  If you have any questions, please let me know."
 t["c773"]="$C, eh? I am Krazek, Baron Revilgaz's secretary. I know everything about the goings on in this jungle and beyond. Perhaps you'd be interested in knowing the going price on oil in Ratchet? No? Looking for work, maybe? I can help you there."
 t["c7777"]="The Gordunni Ogres encroach upon our lands.  We send as many as are willing to face them in the desecrated ruins of Feralas. "
 t["c7802"]="So few make it this far, even fewer make it past. Do not become a statistic, $N."
@@ -3724,14 +3820,17 @@ t["c7876"]="Some people wonder what we're doing out here in the desert.  Well...
 t["c7882"]="We're here to make a profit.  And having our goods stolen is no way to make a profit."
 t["c7900"]="Hello, $N. Perhaps you have some time to chat?"
 t["c823"]="Hello there, $c.  Normally I'd be out on the beat looking after the folk of Stormwind, but a lot of the Stormwind guards are fighting in the other lands.  So here I am, deputized and offering bounties when I'd rather be on patrol..."
+t["c8403"]="Wanna buy a cockroach?"
 t["c8579"]="Greetings, $c.  Though time and drink have dulled my outer senses, my inner eyes remain strong."
 t["c900"]="What business brings you before the Court of Lakeshire and the Honorable Magistrate Solomon?"
 t["c9078"]="Dear $g boy : girl;, you have arrived just in time to assist the Kargath Expeditionary Force."
 t["c9081"]="I never miss..."
 t["c9118"]="Ugh... these pests keep me busy night and day! Haven't you seen them?\n\nI wish I could just jump down a pipe to get away from them..."
 t["c9177"]="Stand at attention, soldier!$B$BWINKY! SOUND OFF!"
+t["c9529"]="These once beautiful woods suffer under a terrible curse!  Corrupting forces twist the life here into shadows of their former selves.  If you are not an agent of this corruption, then perhaps you can aid me in reclaiming Felwood!"
 t["c9536"]="The quest for wealth is the only goal for a respectable goblin.$B$BWell, maybe wealth... and a big, loud death!"
 t["c9562"]="Greetings, $R."
+t["c9620"]="Throm-Ka, $c. My mood is poor this day, so please, unless you can help me, I would prefer to be alone."
 t["o1740"]="This collection of scrolls contains various logistic and strategic information, as well as coded correspondences."
 t["o186420"]="This collection of scrolls contains various logistic and strategic information, as well as coded correspondences."
 t["o2076"]="This cauldron churns with thick, green bubbles.  Skulls, bones and organs of unknown creatures swim within its viscous broth...$B$BAnd rising lazily to the surface are the skulls of two, once mighty trolls:$B$BGan'zulah and Nezzliok."
@@ -6147,7 +6246,7 @@ t[182]={[1]={812,908,1218,1458,1473,2114,2390,2856,3013,3185,3404,3604,3965,4204
 t[185]={[1]={1355,1382,1430,1699,3026,3067,3087,3399,4210,4552,5159,5482,6286,8306},[2]={1355,1382,1430,1699,3026,3067,3087,3399,4210,4552,5159,5482,6286,8306}}
 t[186]={[1]={1681,1701,3001,3137,3175,3357,3555,4254,4598,5392,5513,6297,8128},[2]={1681,1701,3001,3137,3175,3357,3555,4254,4598,5392,5513,6297,8128},[3]={1681,1701,3001,3137,3175,3357,3555,4254,4598,5392,5513,6297,8128},[4]={1681,1701,3001,3137,3175,3357,3555,4254,4598,5392,5513,6297,8128}}
 t[197]={[1]={1103,1300,1346,1703,2399,2627,2855,3004,3363,3484,3523,3704,4159,4193,4576,5153,5567,11048,11049,11050,11051,11052,11557},[2]={1346,2399,2627,3004,3363,3704,4159,4576,5153,5567,11049,11052,11557},[3]={1346,2399,4576,11052,11557},[4]={2399,11052,11557}}
-t[202]={[1]={1676,1702,2857,3290,3412,3494,4586,5174,5518,8736,10993,11017,11025,11026,11028,11029,11031,11037},[2]={1676,3412,5174,5518,8736,11017,11029,11031},[3]={5174,8736,11017},[4]={8736}}
+t[202]={[1]={1676,1702,2857,3290,3412,3494,4586,5174,5518,8736,10993,11017,11025,11026,11028,11029,11031,11037,249235},[2]={1676,3412,5174,5518,8736,11017,11029,11031,249235},[3]={5174,8736,11017,249235},[4]={8736,249235}}
 t[242]={[1]={2737,2796,3182},[2]={2737,2796,3182},[3]={2737,2796,3182}}
 t[333]={[1]={1317,3011,3345,3606,4213,4616,5157,5695,7949,11065,11066,11067,11068,11070,11071,11072,11073,11074},[2]={1317,3011,3345,4213,4616,5157,7949,11072,11073,11074},[3]={11072,11073,11074},[4]={11073}}
 t[356]={[1]={1651,1680,1683,1700,2367,2834,3028,3179,3332,3607,4156,4573,5161,5493,5690,5938,5941,7946,12032,12961,14740},[2]={1651,1680,1683,1700,2367,2834,3028,3179,3332,3607,4156,4573,5161,5493,5690,5938,5941,7946,12032,12961,14740}}
@@ -7425,7 +7524,7 @@ t[3187]="vq"
 t[3188]="q"
 t[3189]="q"
 t[3190]="q"
-t[3191]="q"
+t[3191]="tq"
 t[3193]="q"
 t[3194]="q"
 t[3200]="v"
@@ -8437,7 +8536,7 @@ t[6731]="vq"
 t[6734]="viq"
 t[6735]="viq"
 t[6736]="viq"
-t[6737]="iq"
+t[6737]="viq"
 t[6738]="iq"
 t[6739]="viq"
 t[6740]="viq"
@@ -8522,7 +8621,7 @@ t[7729]="q"
 t[7730]="q"
 t[7731]="viq"
 t[7733]="viq"
-t[7736]="iq"
+t[7736]="viq"
 t[7737]="viq"
 t[7740]="q"
 t[7743]="t"
@@ -9795,25 +9894,54 @@ t[17080]="q"
 t[17081]="q"
 t[17082]="q"
 t[17598]="v"
+t[28687]="i"
 t[32631]="v"
 t[41861]="f"
+t[43411]="v"
 t[214954]="vr"
 t[227853]="vr"
 t[230317]="v"
 t[230319]="v"
 t[243855]="vr"
+t[244512]="vt"
+t[244808]="t"
+t[246152]="t"
+t[246344]="t"
+t[248196]="v"
 t[248198]="v"
 t[248199]="v"
 t[248200]="v"
 t[248202]="v"
+t[248809]="v"
+t[251364]="vr"
+t[251376]="t"
+t[251507]="t"
+t[251537]="vr"
 t[251684]="t"
+t[251913]="vr"
+t[251965]="vr"
+t[251993]="vr"
 t[252376]="t"
+t[252389]="t"
+t[252479]="vr"
+t[252691]="v"
+t[253140]="v"
+t[254089]="vi"
+t[254411]="t"
 t[254695]="vr"
+t[255703]="v"
+t[255704]="v"
+t[255894]="vi"
+t[255895]="v"
+t[255897]="v"
+t[255940]="i"
 t[255993]="f"
 t[256389]="v"
 t[256400]="v"
 t[256571]="v"
+t[256655]="t"
 t[256657]="vr"
+t[256675]="vi"
 t[256729]="v"
 t[256730]="vr"
 t[256731]="v"
@@ -9821,32 +9949,63 @@ t[256732]="v"
 t[256733]="v"
 t[256734]="v"
 t[256735]="v"
+t[256736]="v"
 t[257003]="t"
+t[257006]="vt"
+t[257007]="t"
 t[257008]="vt"
 t[257037]="a"
+t[257057]="v"
 t[257087]="f"
+t[257292]="b"
+t[257294]="b"
+t[257421]="vr"
+t[257422]="vr"
+t[257595]="v"
 t[258415]="v"
 t[258466]="v"
 t[258878]="a"
 t[259585]="t"
 t[259766]="vr"
+t[259860]="v"
+t[259861]="vr"
+t[259863]="v"
+t[259962]="v"
 t[260093]="t"
+t[260343]="v"
+t[260487]="v"
+t[260543]="b"
+t[260562]="t"
+t[260565]="v"
 t[260566]="vr"
 t[260626]="f"
+t[261313]="v"
+t[263230]="v"
+t[263384]="v"
 t[263440]="vr"
 t[263570]="vr"
 t[264078]="v"
+t[264797]="vr"
 t[265574]="v"
 t[265575]="v"
+t[265576]="v"
 t[265577]="v"
 t[265883]="vr"
 t[265944]="t"
+t[266861]="vr"
+t[267326]="t"
+t[267328]="vt"
 t[267336]="v"
 t[267338]="t"
 t[268238]="vr"
 t[268745]="v"
 t[270459]="t"
-t[276067]="vr"
+t[270780]="v"
+t[271465]="vr"
+t[271478]="vr"
+t[271483]="vr"
+t[272435]="vr"
+t[276067]="vrt"
 end)()
 D.nevent = D.nevent or {}
 ;(function() local t = D.nevent
@@ -10559,6 +10718,7 @@ t[12030]={[1]={10,0,0},[2]={500,50,0},[3]={5000,125,0},[4]={50000,200,35}}
 t[12032]={[1]={100,0,0},[2]={500,50,0}}
 t[12961]={[1]={100,0,0},[2]={500,50,0}}
 t[14740]={[1]={100,0,0},[2]={500,50,0}}
+t[249235]={[1]={10,nil,1},[2]={500,nil,10},[3]={5000,nil,20},[4]={50000,nil,35}}
 end)()
 D.fvend = D.fvend or {}
 ;(function() local t = D.fvend
@@ -10871,14 +11031,16 @@ t[32631]="fd"
 t[43411]="d"
 t[242498]="f"
 t[243815]="fd"
+t[244512]="d"
 t[248198]="fd"
 t[248809]="f"
-t[251537]="f"
+t[251537]="fd"
 t[251905]="f"
 t[251955]="f"
 t[252080]="fd"
 t[252083]="f"
 t[252390]="d"
+t[252691]="fd"
 t[254089]="fd"
 t[254358]="d"
 t[254695]="fd"
@@ -10888,15 +11050,16 @@ t[255894]="fd"
 t[255895]="d"
 t[255897]="d"
 t[255940]="fd"
-t[256675]="d"
+t[256675]="fd"
 t[256731]="fd"
-t[257006]="f"
+t[257006]="fd"
 t[257057]="f"
-t[257595]="d"
+t[257595]="fd"
 t[259860]="d"
 t[259863]="fd"
-t[259962]="f"
+t[259962]="fd"
 t[260343]="d"
+t[260487]="f"
 t[261313]="fd"
 t[263570]="f"
 t[265346]="d"
@@ -10905,7 +11068,7 @@ t[265730]="fd"
 t[267000]="f"
 t[267001]="f"
 t[268663]="f"
-t[270780]="f"
+t[270780]="fd"
 t[271005]="d"
 t[271006]="f"
 t[272646]="f"
@@ -10985,18 +11148,18 @@ t["10>68"]=299
 t["10>70"]=556
 t["10>75"]=526
 t["10>76"]=289
-t["11>10"]=106
-t["11>13"]=141
+t["11>10"]=107
+t["11>13"]=142
 t["11>17"]=301
 t["11>18"]=880
 t["11>20"]=800
 t["11>21"]=488
 t["11>3203"]=583
 t["11>56"]=738
-t["11>68"]=261
+t["11>68"]=262
 t["11>70"]=573
 t["11>75"]=543
-t["11>76"]=284
+t["11>76"]=285
 t["12>14"]=517
 t["12>16"]=524
 t["12>19"]=171
@@ -11013,7 +11176,7 @@ t["12>71"]=120
 t["12>74"]=212
 t["12>8"]=391
 t["13>10"]=74
-t["13>11"]=139
+t["13>11"]=140
 t["13>17"]=118
 t["13>18"]=768
 t["13>20"]=688
@@ -11091,12 +11254,12 @@ t["20>10"]=802
 t["20>11"]=823
 t["20>13"]=704
 t["20>17"]=588
-t["20>18"]=81
+t["20>18"]=82
 t["20>21"]=327
 t["20>3203"]=375
 t["20>56"]=206
 t["20>68"]=816
-t["20>70"]=402
+t["20>70"]=403
 t["20>75"]=382
 t["20>76"]=677
 t["21>10"]=452
@@ -11128,7 +11291,7 @@ t["22>69"]=532
 t["22>72"]=381
 t["22>77"]=87
 t["22>79"]=397
-t["22>80"]=217
+t["22>80"]=218
 t["23>22"]=225
 t["23>25"]=110
 t["23>29"]=260
@@ -11136,19 +11299,19 @@ t["23>30"]=295
 t["23>3242"]=309
 t["23>38"]=385
 t["23>40"]=417
-t["23>42"]=361
-t["23>44"]=99
+t["23>42"]=362
+t["23>44"]=100
 t["23>48"]=252
 t["23>53"]=320
 t["23>55"]=229
 t["23>58"]=250
 t["23>61"]=90
-t["23>69"]=361
+t["23>69"]=362
 t["23>72"]=492
 t["23>77"]=200
 t["23>79"]=495
 t["23>80"]=162
-t["25>22"]=182
+t["25>22"]=183
 t["25>23"]=142
 t["25>29"]=150
 t["25>30"]=184
@@ -11162,7 +11325,7 @@ t["25>55"]=162
 t["25>58"]=231
 t["25>61"]=162
 t["25>72"]=382
-t["25>77"]=90
+t["25>77"]=91
 t["25>79"]=384
 t["25>80"]=52
 t["26>27"]=84
@@ -11222,7 +11385,7 @@ t["29>72"]=469
 t["29>77"]=240
 t["29>79"]=534
 t["29>80"]=200
-t["2>12"]=116
+t["2>12"]=117
 t["2>14"]=443
 t["2>16"]=450
 t["2>19"]=245
@@ -11238,7 +11401,7 @@ t["2>7"]=343
 t["2>71"]=157
 t["2>74"]=247
 t["2>8"]=317
-t["30>22"]=225
+t["30>22"]=226
 t["30>23"]=336
 t["30>25"]=194
 t["30>29"]=344
@@ -11389,8 +11552,9 @@ t["42>29"]=400
 t["42>30"]=107
 t["42>38"]=201
 t["42>40"]=201
-t["42>44"]=432
+t["42>44"]=433
 t["42>48"]=517
+t["42>53"]=562
 t["42>55"]=421
 t["42>58"]=494
 t["42>61"]=426
@@ -11430,7 +11594,7 @@ t["44>69"]=264
 t["44>72"]=553
 t["44>77"]=263
 t["44>79"]=556
-t["44>80"]=223
+t["44>80"]=224
 t["45>12"]=91
 t["45>16"]=576
 t["45>19"]=260
@@ -11457,6 +11621,7 @@ t["48>42"]=493
 t["48>44"]=241
 t["48>53"]=191
 t["48>55"]=404
+t["48>559"]=309
 t["48>58"]=471
 t["48>61"]=347
 t["48>69"]=166
@@ -11523,7 +11688,7 @@ t["53>72"]=688
 t["53>77"]=397
 t["53>79"]=691
 t["53>80"]=357
-t["559>3242"]=37
+t["559>3242"]=38
 t["559>52"]=112
 t["559>53"]=117
 t["55>22"]=224
@@ -11571,13 +11736,14 @@ t["58>77"]=318
 t["58>79"]=611
 t["58>80"]=279
 t["5>12"]=61
+t["5>14"]=542
 t["5>16"]=550
 t["5>19"]=228
 t["5>2"]=114
 t["5>3276"]=132
 t["5>4"]=134
 t["5>45"]=148
-t["5>6"]=357
+t["5>6"]=358
 t["5>66"]=484
 t["5>67"]=540
 t["5>7"]=441
@@ -11690,7 +11856,7 @@ t["6>12"]=260
 t["6>14"]=265
 t["6>16"]=253
 t["6>19"]=440
-t["6>2"]=210
+t["6>2"]=211
 t["6>3276"]=282
 t["6>4"]=274
 t["6>43"]=298
@@ -11708,7 +11874,7 @@ t["70>13"]=477
 t["70>17"]=361
 t["70>18"]=472
 t["70>20"]=401
-t["70>21"]=99
+t["70>21"]=101
 t["70>3203"]=141
 t["70>56"]=213
 t["70>68"]=589
@@ -11795,8 +11961,8 @@ t["76>68"]=139
 t["76>70"]=437
 t["76>75"]=407
 t["77>22"]=114
-t["77>23"]=221
-t["77>25"]=79
+t["77>23"]=222
+t["77>25"]=80
 t["77>29"]=230
 t["77>30"]=125
 t["77>38"]=273
@@ -11836,7 +12002,7 @@ t["79>61"]=551
 t["79>64"]=492
 t["79>65"]=774
 t["79>69"]=766
-t["79>72"]=100
+t["79>72"]=101
 t["79>73"]=94
 t["79>77"]=336
 t["79>80"]=364
@@ -11901,263 +12067,260 @@ t["8>74"]=152
 end)()
 D.ftimeEst = D.ftimeEst or {}
 ;(function() local t = D.ftimeEst
-t["10>3203"]=536
-t["12>67"]=704
-t["13>3203"]=432
-t["14>45"]=612
-t["14>5"]=482
-t["14>71"]=409
-t["16>3276"]=352
-t["16>5"]=498
-t["16>71"]=425
-t["16>74"]=320
+t["10>3203"]=538
+t["12>67"]=708
+t["13>3203"]=433
+t["14>45"]=616
+t["14>5"]=486
+t["14>71"]=412
+t["16>3276"]=353
+t["16>5"]=502
+t["16>71"]=428
+t["16>74"]=322
 t["17>3203"]=305
-t["22>3242"]=545
-t["22>559"]=611
-t["23>559"]=441
-t["25>3242"]=444
-t["25>559"]=510
-t["25>69"]=428
-t["26>3242"]=426
-t["26>559"]=492
-t["27>3242"]=521
-t["27>559"]=587
-t["28>31"]=571
-t["28>3242"]=472
-t["28>39"]=566
-t["28>49"]=308
-t["28>559"]=538
-t["28>73"]=697
-t["28>79"]=679
-t["29>3242"]=603
-t["29>559"]=669
-t["29>69"]=587
-t["30>3242"]=647
-t["30>48"]=456
-t["30>53"]=511
-t["30>559"]=713
-t["31>26"]=656
-t["31>3242"]=725
-t["31>33"]=544
-t["31>52"]=590
-t["31>559"]=791
-t["31>65"]=695
-t["3203>10"]=562
-t["3203>68"]=576
+t["22>3242"]=547
+t["22>559"]=614
+t["23>559"]=445
+t["25>3242"]=446
+t["25>559"]=513
+t["25>69"]=429
+t["26>3242"]=428
+t["26>559"]=495
+t["27>3242"]=524
+t["27>559"]=591
+t["28>31"]=573
+t["28>3242"]=474
+t["28>39"]=568
+t["28>49"]=309
+t["28>559"]=541
+t["28>73"]=700
+t["28>79"]=682
+t["29>3242"]=606
+t["29>559"]=673
+t["29>69"]=589
+t["30>3242"]=650
+t["30>48"]=457
+t["30>53"]=513
+t["30>559"]=717
+t["31>26"]=657
+t["31>3242"]=728
+t["31>33"]=546
+t["31>52"]=592
+t["31>559"]=795
+t["31>65"]=697
+t["3203>10"]=564
+t["3203>68"]=578
 t["3203>70"]=124
-t["3203>75"]=177
-t["3203>76"]=428
-t["3242>22"]=534
-t["3242>23"]=398
-t["3242>25"]=449
-t["3242>26"]=399
-t["3242>27"]=492
-t["3242>28"]=464
-t["3242>29"]=608
-t["3242>30"]=642
-t["3242>31"]=723
-t["3242>32"]=552
-t["3242>33"]=589
-t["3242>37"]=699
-t["3242>38"]=702
-t["3242>39"]=718
-t["3242>40"]=744
-t["3242>41"]=881
-t["3242>42"]=710
-t["3242>44"]=268
-t["3242>48"]=329
-t["3242>49"]=248
+t["3203>75"]=178
+t["3203>76"]=429
+t["3242>22"]=536
+t["3242>23"]=400
+t["3242>25"]=451
+t["3242>26"]=401
+t["3242>27"]=495
+t["3242>28"]=466
+t["3242>29"]=611
+t["3242>30"]=645
+t["3242>31"]=726
+t["3242>32"]=554
+t["3242>33"]=592
+t["3242>37"]=702
+t["3242>38"]=705
+t["3242>39"]=721
+t["3242>40"]=748
+t["3242>41"]=884
+t["3242>42"]=713
+t["3242>44"]=269
+t["3242>48"]=330
+t["3242>49"]=249
 t["3242>53"]=124
-t["3242>55"]=620
+t["3242>55"]=623
 t["3242>559"]=57
-t["3242>58"]=546
-t["3242>61"]=371
-t["3242>64"]=302
-t["3242>65"]=248
-t["3242>69"]=267
-t["3242>72"]=851
-t["3242>73"]=924
-t["3242>77"]=548
-t["3242>79"]=831
-t["3242>80"]=446
-t["3276>43"]=416
-t["3276>45"]=298
-t["3276>66"]=479
-t["3276>67"]=589
+t["3242>58"]=549
+t["3242>61"]=373
+t["3242>64"]=303
+t["3242>65"]=249
+t["3242>69"]=268
+t["3242>72"]=855
+t["3242>73"]=928
+t["3242>77"]=552
+t["3242>79"]=835
+t["3242>80"]=448
+t["3276>43"]=418
+t["3276>45"]=300
+t["3276>66"]=482
+t["3276>67"]=592
 t["3276>71"]=114
-t["3276>74"]=227
-t["32>3242"]=557
-t["32>559"]=623
-t["33>3242"]=612
-t["33>39"]=609
-t["33>41"]=367
-t["33>49"]=337
-t["33>52"]=477
-t["33>559"]=678
-t["33>64"]=313
-t["33>65"]=376
-t["33>73"]=535
-t["37>3242"]=717
-t["37>52"]=582
-t["37>559"]=783
-t["37>65"]=481
-t["37>79"]=501
-t["38>3242"]=732
-t["38>559"]=798
-t["39>26"]=708
-t["39>3242"]=720
-t["39>559"]=786
-t["40>3242"]=743
-t["40>559"]=809
-t["41>559"]=955
-t["41>64"]=567
-t["41>65"]=667
-t["42>3242"]=716
-t["42>53"]=580
-t["42>559"]=782
-t["43>71"]=457
-t["44>3242"]=267
-t["44>40"]=467
-t["44>559"]=333
-t["45>14"]=677
-t["48>3242"]=327
-t["48>559"]=393
-t["49>3242"]=266
-t["49>559"]=332
-t["4>14"]=604
-t["4>16"]=606
-t["4>3276"]=262
-t["4>43"]=657
-t["4>66"]=653
-t["52>33"]=463
-t["52>559"]=192
+t["3276>74"]=228
+t["32>3242"]=559
+t["32>559"]=626
+t["33>3242"]=615
+t["33>39"]=611
+t["33>41"]=368
+t["33>49"]=338
+t["33>52"]=479
+t["33>559"]=682
+t["33>64"]=314
+t["33>65"]=377
+t["33>73"]=537
+t["37>3242"]=720
+t["37>52"]=584
+t["37>559"]=787
+t["37>65"]=482
+t["37>79"]=503
+t["38>3242"]=735
+t["38>559"]=802
+t["39>26"]=710
+t["39>3242"]=723
+t["39>559"]=790
+t["40>3242"]=747
+t["40>559"]=814
+t["41>559"]=960
+t["41>64"]=569
+t["41>65"]=668
+t["42>3242"]=719
+t["42>559"]=786
+t["43>71"]=459
+t["44>3242"]=268
+t["44>40"]=469
+t["44>559"]=335
+t["45>14"]=681
+t["48>3242"]=328
+t["49>3242"]=267
+t["49>559"]=334
+t["4>14"]=607
+t["4>16"]=609
+t["4>3276"]=263
+t["4>43"]=659
+t["4>66"]=655
+t["52>33"]=465
+t["52>559"]=193
 t["53>3242"]=127
-t["53>559"]=193
-t["559>22"]=601
-t["559>23"]=465
-t["559>25"]=516
-t["559>26"]=466
-t["559>27"]=559
-t["559>28"]=531
-t["559>29"]=675
-t["559>30"]=709
-t["559>31"]=790
-t["559>32"]=619
-t["559>33"]=656
-t["559>37"]=766
-t["559>38"]=769
-t["559>39"]=785
-t["559>40"]=811
-t["559>41"]=948
-t["559>42"]=777
-t["559>44"]=335
-t["559>48"]=396
-t["559>49"]=315
-t["559>55"]=687
-t["559>58"]=613
-t["559>61"]=438
-t["559>64"]=369
-t["559>65"]=315
-t["559>69"]=334
-t["559>72"]=918
-t["559>73"]=991
-t["559>77"]=615
-t["559>79"]=898
-t["559>80"]=513
-t["55>3242"]=601
-t["55>559"]=667
-t["55>69"]=599
-t["58>3242"]=548
-t["58>38"]=539
-t["58>42"]=489
-t["58>559"]=614
-t["58>72"]=630
-t["5>14"]=531
-t["5>43"]=548
-t["61>3242"]=372
-t["61>559"]=438
-t["62>26"]=237
+t["53>559"]=194
+t["559>22"]=584
+t["559>23"]=448
+t["559>25"]=499
+t["559>26"]=449
+t["559>27"]=543
+t["559>28"]=514
+t["559>29"]=659
+t["559>30"]=693
+t["559>31"]=774
+t["559>32"]=602
+t["559>33"]=640
+t["559>37"]=750
+t["559>38"]=753
+t["559>39"]=769
+t["559>40"]=796
+t["559>41"]=932
+t["559>42"]=761
+t["559>44"]=317
+t["559>48"]=378
+t["559>49"]=297
+t["559>55"]=671
+t["559>58"]=597
+t["559>61"]=421
+t["559>64"]=351
+t["559>65"]=297
+t["559>69"]=316
+t["559>72"]=903
+t["559>73"]=976
+t["559>77"]=600
+t["559>79"]=883
+t["559>80"]=496
+t["55>3242"]=605
+t["55>559"]=672
+t["55>69"]=601
+t["58>3242"]=551
+t["58>38"]=541
+t["58>42"]=490
+t["58>559"]=618
+t["58>72"]=632
+t["5>43"]=551
+t["61>3242"]=374
+t["61>559"]=441
+t["62>26"]=238
 t["62>27"]=142
-t["62>28"]=422
-t["62>31"]=883
-t["62>32"]=797
-t["62>3242"]=672
-t["62>33"]=427
-t["62>37"]=537
-t["62>39"]=963
-t["62>41"]=719
-t["62>49"]=397
-t["62>52"]=537
-t["62>559"]=738
-t["62>64"]=547
-t["62>65"]=436
-t["62>73"]=887
-t["62>79"]=988
-t["62>80"]=691
+t["62>28"]=424
+t["62>31"]=886
+t["62>32"]=800
+t["62>3242"]=676
+t["62>33"]=429
+t["62>37"]=539
+t["62>39"]=967
+t["62>41"]=721
+t["62>49"]=399
+t["62>52"]=540
+t["62>559"]=743
+t["62>64"]=549
+t["62>65"]=438
+t["62>73"]=890
+t["62>79"]=992
+t["62>80"]=694
 t["63>22"]=509
-t["63>23"]=725
-t["63>25"]=677
-t["63>29"]=700
-t["63>30"]=722
-t["63>3242"]=1063
-t["63>38"]=677
-t["63>40"]=808
-t["63>42"]=770
-t["63>44"]=787
-t["63>48"]=939
-t["63>53"]=927
-t["63>55"]=757
-t["63>559"]=1129
-t["63>58"]=917
-t["63>61"]=824
-t["63>69"]=1070
-t["63>72"]=911
-t["63>77"]=605
-t["63>79"]=925
-t["63>80"]=738
-t["64>31"]=412
-t["64>3242"]=313
-t["64>33"]=315
-t["64>559"]=379
-t["65>3242"]=256
-t["65>33"]=378
-t["65>559"]=322
-t["66>3276"]=511
-t["67>3276"]=608
-t["67>5"]=643
-t["67>8"]=427
-t["68>3203"]=557
-t["69>3242"]=278
-t["69>559"]=344
+t["63>23"]=726
+t["63>25"]=678
+t["63>29"]=701
+t["63>30"]=723
+t["63>3242"]=1066
+t["63>38"]=678
+t["63>40"]=809
+t["63>42"]=771
+t["63>44"]=788
+t["63>48"]=941
+t["63>53"]=929
+t["63>55"]=758
+t["63>559"]=1133
+t["63>58"]=919
+t["63>61"]=826
+t["63>69"]=1073
+t["63>72"]=913
+t["63>77"]=606
+t["63>79"]=927
+t["63>80"]=740
+t["64>31"]=413
+t["64>3242"]=314
+t["64>33"]=316
+t["64>559"]=381
+t["65>3242"]=257
+t["65>33"]=379
+t["65>559"]=324
+t["66>3276"]=514
+t["67>3276"]=611
+t["67>5"]=646
+t["67>8"]=429
+t["68>3203"]=559
+t["69>3242"]=279
+t["69>559"]=346
 t["71>3276"]=123
-t["72>3242"]=854
-t["72>559"]=920
-t["72>58"]=641
-t["73>26"]=652
-t["73>28"]=703
-t["73>3242"]=918
-t["73>559"]=984
-t["74>16"]=353
-t["74>3276"]=228
-t["74>4"]=312
-t["74>5"]=169
-t["75>3203"]=198
-t["77>3242"]=532
-t["77>559"]=598
-t["77>69"]=516
-t["79>26"]=755
-t["79>3242"]=833
-t["79>33"]=643
-t["79>49"]=829
-t["79>559"]=899
-t["7>3276"]=344
-t["80>26"]=442
-t["80>3242"]=454
-t["80>559"]=520
-t["80>69"]=506
+t["72>3242"]=858
+t["72>559"]=925
+t["72>58"]=643
+t["73>26"]=653
+t["73>28"]=706
+t["73>3242"]=922
+t["73>559"]=989
+t["74>16"]=355
+t["74>3276"]=229
+t["74>4"]=314
+t["74>5"]=170
+t["75>3203"]=199
+t["77>3242"]=536
+t["77>559"]=603
+t["77>69"]=519
+t["79>26"]=757
+t["79>3242"]=837
+t["79>33"]=646
+t["79>49"]=833
+t["79>559"]=904
+t["7>3276"]=345
+t["80>26"]=443
+t["80>3242"]=456
+t["80>559"]=523
+t["80>69"]=508
 t["8>3276"]=172
-t["8>67"]=418
-t["8>71"]=295
+t["8>67"]=420
+t["8>71"]=296
 end)()
 D.bpitem = D.bpitem or {}
 ;(function() local t = D.bpitem
@@ -12307,7 +12470,7 @@ t[13]={cast=0,dur=30000,n="Swim Speed (TEST)",rng={0,0},school=1}
 t[14]={cast=0,cost=10,lvl=1,max=1,n="Mana Drain",rng={0,0},school=1}
 t[15]={cast=0,cost=10,n="Leech (TEST)",rng={0,0},school=1}
 t[16]={cast=3000,cd=30000,cost=56,dur=15000,lvl=1,max=1,n="Fear (NYI)",rng={0,30},school=32}
-t[17]={ad="Absorbs $w1 damage.",base=6,cast=0,ccd=4000,cost=45,d="Draws on the soul of the party member to shield them, absorbing $?a14748[${44*(1+20/100)}][44] damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=6,max=11,n="Power Word: Shield",r="Rank 1",rng={0,40},school=2}
+t[17]={ad="Absorbs $w1 damage.",base=6,cast=0,ccd=4000,cost=45,d="Draws on the soul of the party member to shield them, absorbing $?a14748[${57*(1+20/100)}][57] damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=6,max=11,n="Power Word: Shield",r="Rank 1",rng={0,40},school=2}
 t[18]={cast=0,cost=10,focus=1,n="Heal Self (TEST)",rng={0,0},school=1}
 t[19]={cast=0,dur=-1,n="SWORDSPECIAL (DND)",rng={0,0},school=1}
 t[22]={cast=0,cost=10,dur=10000,n="Super Food (TEST)",rng={0,0},school=1}
@@ -12483,7 +12646,7 @@ t[537]={cast=3000,d="Teaches Undying Strength (Rank 1).",n="Undying Strength",r=
 t[538]={cast=3000,d="Teaches Healing Wave (Rank 2).",n="Healing Wave",r="Rank 2",rng={0,0},school=1}
 t[540]={cast=3000,d="Teaches Nullify Disease (Rank 1).",n="Nullify Disease",r="Rank 1",rng={0,0},school=1}
 t[541]={cast=3000,d="Teaches Fire Resistance.",n="Fire Resistance",r="Rank 1",rng={0,0},school=1}
-t[543]={ad="Absorbs $w1 Fire damage.$?s11094[ $w2% chance to reflect Fire spells and effects.][]",base=20,cast=0,ccd=30000,cost=85,d="Absorbs 162 Fire damage$?s11094[ and grants a 0% chance to reflect Fire spells and effects][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=20,n="Fire Ward",r="Rank 1",rng={0,0},school=4}
+t[543]={ad="Absorbs $w1 Fire damage.$?s11094[ $w2% chance to reflect Fire spells and effects.][]",base=20,cast=0,ccd=30000,cost=85,d="Absorbs 211 Fire damage$?s11094[ and grants a 0% chance to reflect Fire spells and effects][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=20,n="Fire Ward",r="Rank 1",rng={0,0},school=4}
 t[546]={ad="Allows walking over water.",cast=0,cost=95,d="Allows the friendly target to walk across water for 10 min. Any damage will cancel the effect.",dur=600000,gcd=1500,lvl=28,n="Water Walking",reag={[17058]=1},rng={0,30},school=8}
 t[547]={base=12,cast=2500,cost=80,d="Heals a friendly target for 131.",gcd=1500,lvl=12,max=17,n="Healing Wave",r="Rank 3",rng={0,40},school=8}
 t[548]={base=14,cast=2500,cost=45,d="Casts a bolt of lightning at the target for 52 Nature damage.",gcd=1500,lvl=14,max=19,n="Lightning Bolt",r="Rank 3",rng={0,30},school=8}
@@ -12508,13 +12671,13 @@ t[587]={base=6,cast=3000,cost=60,d="Conjures 2 $lmuffin:muffins;, providing the 
 t[588]={ad="Increases armor by $w1.",base=12,cast=0,cost=30,d="A burst of Holy energy fills the caster, increasing armor by 315.  Each melee or ranged damage hit against the priest will remove one charge.  Lasts 10 min or until $n charges are used.",dur=600000,gcd=1500,lvl=12,n="Inner Fire",r="Rank 1",rng={0,0},school=2}
 t[589]={ad="5 Shadow damage every $t1 seconds.",base=4,cast=0,cost=25,d="A word of darkness that causes $o1 Shadow damage over 18 sec.",dur=18000,gcd=1500,lvl=4,n="Shadow Word: Pain",r="Rank 1",rng={0,30},school=32}
 t[591]={base=6,cast=2000,cost=30,d="Smite an enemy for 27 Holy damage.",gcd=1500,lvl=6,max=11,n="Smite",r="Rank 2",rng={0,30},school=2}
-t[592]={ad="Absorbs $w1 damage.",base=12,cast=0,ccd=4000,cost=80,d="Draws on the soul of the party member to shield them, absorbing 86 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=12,max=17,n="Power Word: Shield",r="Rank 2",rng={0,40},school=2}
+t[592]={ad="Absorbs $w1 damage.",base=12,cast=0,ccd=4000,cost=80,d="Draws on the soul of the party member to shield them, absorbing 112 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=12,max=17,n="Power Word: Shield",r="Rank 2",rng={0,40},school=2}
 t[594]={ad="10 Shadow damage every $t1 seconds.",base=10,cast=0,cost=50,d="A word of darkness that causes $o1 Shadow damage over 18 sec.",dur=18000,gcd=1500,lvl=10,n="Shadow Word: Pain",r="Rank 2",rng={0,30},school=32}
 t[595]={cast=0,ccd=600000,cost=15,d="Increase party's armor until duration expires or the priest stops praying.",dur=30000,lvl=15,n="Prayer of Protection",rng={0,0},school=2}
 t[596]={base=30,cast=3000,cost=410,d="A powerful prayer that heals the target and their party for 178. Party members must be within $a1 yards of target.",gcd=1500,lvl=30,max=39,n="Prayer of Healing",r="Rank 1",rng={0,40},school=2}
 t[597]={base=12,cast=3000,cost=105,d="Conjures 2 $lloaf:loaves; of bread, providing the mage and $ghis:her; allies with something to eat.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=12,max=21,n="Conjure Food",r="Rank 2",rng={0,0},school=64}
 t[598]={base=14,cast=2500,cost=60,d="Smite an enemy for 45 Holy damage.",gcd=1500,lvl=14,max=19,n="Smite",r="Rank 3",rng={0,30},school=2}
-t[600]={ad="Absorbs $w1 damage.",base=18,cast=0,ccd=4000,cost=130,d="Draws on the soul of the party member to shield them, absorbing 154 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=18,max=23,n="Power Word: Shield",r="Rank 3",rng={0,40},school=2}
+t[600]={ad="Absorbs $w1 damage.",base=18,cast=0,ccd=4000,cost=130,d="Draws on the soul of the party member to shield them, absorbing 200 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=18,max=23,n="Power Word: Shield",r="Rank 3",rng={0,40},school=2}
 t[601]={cast=0,d="Increases your attack rating with One-Handed Swords by 3.",dur=-1,n="Sword Mastery",r="Rank 1",rng={0,0},school=1}
 t[602]={ad="Increases armor by $w1.",base=30,cast=0,cost=105,d="A burst of Holy energy fills the caster, increasing armor by 720.  Each melee or ranged damage hit against the priest will remove one charge.  Lasts 10 min or until $n charges are used.",dur=600000,gcd=1500,lvl=30,n="Inner Fire",r="Rank 3",rng={0,0},school=2}
 t[603]={ad="Causes 1742 Shadow damage after 1 min.",base=60,cast=0,cd=60000,cost=300,d="Afflicts the target with impending doom, causing 1742 Shadow damage after 1 min.  If the target dies from this damage, there is a chance that a Doomguard will be summoned.  Cannot be cast on players. Only one Bane per Warlock can be active on any one target.\n",dur=60000,gcd=1500,lvl=60,n="Bane of Doom",rng={0,30},school=32}
@@ -12560,7 +12723,7 @@ t[680]={base=28,cast=0,ccd=10000,cost=14,d="An instant strike that causes 36% we
 t[686]={base=1,cast=1700,cost=25,d="Sends a shadowy bolt at the enemy, causing 13 Shadow damage.",gcd=1500,lvl=1,max=5,n="Shadow Bolt",r="Rank 1",rng={0,30},school=32}
 t[687]={ad="Increases armor by 40 and increases health regeneration by 3 health per 5 sec.",base=1,cast=0,cost=50,d="Protects the caster, increasing armor by 40 and increases health regeneration by 3 health per 5 sec. for 30 min.",dur=1800000,gcd=1500,lvl=1,n="Demon Skin",r="Rank 1",rng={0,0},school=32}
 t[688]={base=1,cast=10000,d="Summons an Imp under the command of the Warlock.",dur=-1,gcd=1500,lvl=1,n="Summon Imp",pct=80,r="Summon",rng={0,0},school=32}
-t[689]={ad="Drains 10 health every $t1 second to the caster.",base=14,cast=0,cost=55,d="Transfers 10 health every $t1 second from the target to the caster. Lasts 5 sec.",dur=5000,gcd=1500,lvl=14,max=19,n="Drain Life",r="Rank 1",rng={0,20},school=32}
+t[689]={ad="Drains 12 health every $t1 second to the caster.",base=14,cast=0,cost=55,d="Transfers 12 health every $t1 second from the target to the caster. Lasts 5 sec.",dur=5000,gcd=1500,lvl=14,max=19,n="Drain Life",r="Rank 1",rng={0,20},school=32}
 t[690]={cast=3000,cost=18,d="Blasts a target for 23 Fire damage.",lvl=9,max=15,n="Firebolt II",rng={0,30},school=4}
 t[691]={base=30,cast=10000,d="Summons a Felhunter under the command of the Warlock.",dur=-1,gcd=1500,lvl=30,n="Summon Felhunter",pct=100,r="Summon",reag={[6265]=1},rng={0,0},school=32}
 t[692]={cast=1000,ccd=60000,cost=17,dur=10000,lvl=1,n="Terror (TEST)",rng={0,30},school=32}
@@ -12570,7 +12733,7 @@ t[695]={base=6,cast=2200,cost=40,d="Sends a shadowy bolt at the enemy, causing 2
 t[696]={ad="Increases armor by 120 and increases health regeneration by 5 health per 5 sec.",base=10,cast=0,cost=120,d="Protects the caster, increasing armor by 120 and increases health regeneration by 5 health per 5 sec. for 30 min.",dur=1800000,gcd=1500,lvl=10,n="Demon Skin",r="Rank 2",rng={0,0},school=32}
 t[697]={base=10,cast=10000,d="Summons a Voidwalker under the command of the Warlock.",dur=-1,gcd=1500,lvl=10,n="Summon Voidwalker",pct=100,r="Summon",reag={[6265]=1},rng={0,0},school=32}
 t[698]={base=20,cast=5000,cost=300,d="Begins a ritual that summons the targeted group member.  Requires the caster and 2 additional party members to complete the ritual.  In order to participate, all players must be out of combat and right-click the portal and not move until the ritual is complete.",dur=600000,gcd=1500,lvl=20,n="Ritual of Summoning",reag={[6265]=1},rng={0,30},school=32}
-t[699]={ad="Drains 14 health every $t1 second to the caster.",base=22,cast=0,cost=85,d="Transfers 14 health every $t1 second from the target to the caster. Lasts 5 sec.",dur=5000,gcd=1500,lvl=22,max=27,n="Drain Life",r="Rank 2",rng={0,20},school=32}
+t[699]={ad="Drains 17 health every $t1 second to the caster.",base=22,cast=0,cost=85,d="Transfers 17 health every $t1 second from the target to the caster. Lasts 5 sec.",dur=5000,gcd=1500,lvl=22,max=27,n="Drain Life",r="Rank 2",rng={0,20},school=32}
 t[700]={ad="Asleep.",cast=1500,cost=60,d="Puts the enemy target to sleep for up to 20 sec.  Any damage caused will awaken the target.  Only one target can be asleep at a time.",dur=20000,gcd=1500,lvl=8,n="Sleep",r="Rank 1",rng={0,30},school=32}
 t[701]={cast=3000,cost=10,d="Blasts a target for 12 Fire damage.",lvl=1,max=7,n="Firebolt",rng={0,30},school=4}
 t[702]={ad="Physical damage done reduced by $w1.",base=4,cast=0,cost=20,d="Physical damage caused by the target is reduced by 4 for 2 min. Only one Curse per Warlock can be active on any one target.",dur=120000,gcd=1500,lvl=4,n="Curse of Weakness",r="Rank 1",rng={0,30},school=32}
@@ -12579,7 +12742,7 @@ t[704]={ad="Decreases armor by 175. Target will not flee and will ignore Fear an
 t[705]={base=12,cast=2800,cost=70,d="Sends a shadowy bolt at the enemy, causing 40 Shadow damage.",gcd=1500,lvl=12,max=17,n="Shadow Bolt",r="Rank 3",rng={0,30},school=32}
 t[706]={ad="Increases armor by 210, Shadow resistance by 3 and increases health regeneration by 7 health per 5 sec.",base=20,cast=0,cost=275,d="Protects the caster, increasing armor by 210, Shadow resistance by 3 and increases health regeneration by 7 health per 5 sec. for 30 min.",dur=1800000,gcd=1500,lvl=20,n="Demon Armor",r="Rank 1",rng={0,0},school=32}
 t[707]={ad="6 Fire damage every $t1 seconds.",base=10,cast=2000,cost=45,d="Burns the enemy for ${17*$<mult>} Fire damage and then an additional $o1 Fire damage over 15 sec.",dur=15000,gcd=1500,lvl=10,max=15,n="Immolate",r="Rank 2",rng={0,30},school=4}
-t[709]={ad="Drains 22 health every $t1 second to the caster.",base=30,cast=0,cost=135,d="Transfers 22 health every $t1 second from the target to the caster. Lasts 5 sec.",dur=5000,gcd=1500,lvl=30,max=35,n="Drain Life",r="Rank 3",rng={0,20},school=32}
+t[709]={ad="Drains 26 health every $t1 second to the caster.",base=30,cast=0,cost=135,d="Transfers 26 health every $t1 second from the target to the caster. Lasts 5 sec.",dur=5000,gcd=1500,lvl=30,max=35,n="Drain Life",r="Rank 3",rng={0,20},school=32}
 t[710]={ad="Invulnerable, but unable to act.",base=28,cast=1500,cost=100,d="Banishes the enemy target, preventing all action but making it invulnerable for up to 20 sec.  Only one target can be banished at a time.  Only works on Demons and Elementals.",dur=20000,gcd=1500,lvl=28,n="Banish",r="Rank 1",rng={0,30},school=32}
 t[711]={cast=3000,ccd=6000,cost=25,d="Blasts all enemies in a 10 yard radius with 66 flame damage.",lvl=20,max=26,n="Hellfire",rng={0,30},school=4}
 t[712]={base=20,cast=10000,d="Summons a Succubus under the command of the Warlock.",dur=-1,gcd=1500,lvl=20,n="Summon Succubus",pct=100,r="Summon",reag={[6265]=1},rng={0,0},school=32}
@@ -12880,7 +13043,7 @@ t[1459]={ad="Increases Intellect by 2.",base=1,cast=0,cost=60,d="Increases the t
 t[1460]={ad="Increases Intellect by 7.",base=14,cast=0,cost=185,d="Increases the target's Intellect by 7 for 1 hour.",dur=3600000,gcd=1500,lvl=14,max=24,n="Arcane Intellect",r="Rank 2",rng={0,30},school=64}
 t[1461]={ad="Increases Intellect by 15.",base=28,cast=0,cost=520,d="Increases the target's Intellect by 15 for 1 hour.",dur=3600000,gcd=1500,lvl=28,max=38,n="Arcane Intellect",r="Rank 3",rng={0,30},school=64}
 t[1462]={ad="Lore revealed.",cast=0,cost=40,d="Gather information about the target beast.  The tooltip will display damage, health, armor, any special resistances, and diet.",dur=30000,gcd=1500,lvl=24,n="Beast Lore",rng={0,40},school=8}
-t[1463]={ad="Absorbs physical damage, draining mana instead.",base=20,cast=0,cost=40,d="Absorbs 120 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=20,n="Mana Shield",r="Rank 1",rng={0,0},school=64}
+t[1463]={ad="Absorbs physical damage, draining mana instead.",base=20,cast=0,cost=40,d="Absorbs 144 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=20,n="Mana Shield",r="Rank 1",rng={0,0},school=64}
 t[1464]={base=30,cast=1500,ccd=15000,cost=150,d="Slams the opponent, causing weapon damage plus 32.",gcd=1500,lvl=30,n="Slam",ptype=1,r="Rank 2",rng={0,5},school=1}
 t[1468]={cast=0,n="Arcane Spirit II",rng={0,100},school=1}
 t[1477]={cast=0,n="Life Tap",r="Rank 2",rng={0,100},school=1}
@@ -13524,7 +13687,7 @@ t[3162]={ad="Strength increased by 6.",cast=0,d="Increases Strength by 6 for 1 h
 t[3163]={ad="Strength increased by 7.",cast=0,d="Increases Strength by 7 for 1 hour.",dur=3600000,n="Strength",rng={0,0},school=1}
 t[3164]={ad="Strength increased by 8.",cast=0,d="Increases Strength by 8 for 1 hour.",dur=3600000,n="Strength",rng={0,0},school=1}
 t[3165]={ad="Intellect increased by 5.",cast=0,d="Increases Intellect by 5 for 1 hour.",dur=3600000,n="Lesser Intellect",rng={0,0},school=1}
-t[3166]={ad="Intellect increased by 3.",cast=0,d="Increases Intellect by 3 for 30 min.",dur=1800000,n="Lesser Intellect",rng={0,0},school=1}
+t[3166]={ad="Intellect increased by 3.",cast=0,d="Increases Intellect by 3 for 1 hour.",dur=3600000,n="Lesser Intellect",rng={0,0},school=1}
 t[3167]={ad="Intellect increased by 7.",cast=0,d="Increases Intellect by 7 for 1 hour.",dur=3600000,n="Intellect",rng={0,0},school=1}
 t[3168]={ad="Intellect increased by 8.",cast=0,d="Increases Intellect by 8 for 1 hour.",dur=3600000,n="Intellect",rng={0,0},school=1}
 t[3169]={ad="Immune to physical attacks.",cast=0,d="Imbiber is immune to physical attacks for the next 6 sec.",dur=6000,n="Invulnerability",rng={0,0},school=1}
@@ -13821,7 +13984,7 @@ t[3733]={cast=3000,d="Teaches Demon Breath.",n="Demon Breath",r="Rank 1",rng={0,
 t[3741]={cast=0,d="Increase Holy resistance by 4.",dur=-1,lvl=5,n="Holy Resist",r="Rank 1",rng={0,0},school=1}
 t[3742]={cast=0,d="Deal 84 Nature damage, increased by 2% per stack of Static Electricity. Deals 2 times as much damage to Aquatic enemies.",lvl=45,n="Gahz'rilla Fang",rng={0,100},school=8}
 t[3744]={cast=0,n="Holy Smash",r="Rank 6",rng={0,100},school=1}
-t[3747]={ad="Absorbs $w1 damage.",base=24,cast=0,ccd=4000,cost=175,d="Draws on the soul of the party member to shield them, absorbing 226 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=24,max=29,n="Power Word: Shield",r="Rank 4",rng={0,40},school=2}
+t[3747]={ad="Absorbs $w1 damage.",base=24,cast=0,ccd=4000,cost=175,d="Draws on the soul of the party member to shield them, absorbing 294 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=24,max=29,n="Power Word: Shield",r="Rank 4",rng={0,40},school=2}
 t[3750]={cast=3000,d="Teaches Remove Curse (Rank 2).",n="Remove Curse",r="Rank 2",rng={0,0},school=1}
 t[3753]={cast=5125,n="Handstitched Leather Belt",reag={[2318]=6,[2320]=1},rng={0,0},school=1}
 t[3755]={cast=8000,n="Linen Bag",reag={[2320]=3,[2996]=3},rng={0,0},school=1}
@@ -15084,8 +15247,8 @@ t[6059]={cast=0,n="Lightning Storm",r="Rank 3",rng={0,100},school=1}
 t[6060]={base=38,cast=2500,cost=185,d="Smite an enemy for 94 Holy damage.",gcd=1500,lvl=38,max=43,n="Smite",r="Rank 6",rng={0,30},school=2}
 t[6063]={base=28,cast=3000,cost=255,d="Heal your target for 523.",gcd=1500,lvl=28,max=33,n="Heal",r="Rank 3",rng={0,40},school=2}
 t[6064]={base=34,cast=3000,cost=305,d="Heal your target for 651.",gcd=1500,lvl=34,max=39,n="Heal",r="Rank 4",rng={0,40},school=2}
-t[6065]={ad="Absorbs $w1 damage.",base=30,cast=0,ccd=4000,cost=210,d="Draws on the soul of the party member to shield them, absorbing 291 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=30,max=35,n="Power Word: Shield",r="Rank 5",rng={0,40},school=2}
-t[6066]={ad="Absorbs $w1 damage.",base=36,cast=0,ccd=4000,cost=250,d="Draws on the soul of the party member to shield them, absorbing 368 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=36,max=41,n="Power Word: Shield",r="Rank 6",rng={0,40},school=2}
+t[6065]={ad="Absorbs $w1 damage.",base=30,cast=0,ccd=4000,cost=210,d="Draws on the soul of the party member to shield them, absorbing 378 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=30,max=35,n="Power Word: Shield",r="Rank 5",rng={0,40},school=2}
+t[6066]={ad="Absorbs $w1 damage.",base=36,cast=0,ccd=4000,cost=250,d="Draws on the soul of the party member to shield them, absorbing 478 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=36,max=41,n="Power Word: Shield",r="Rank 6",rng={0,40},school=2}
 t[6070]={cast=0,n="Shadow Word: Befuddle",r="Rank 2",rng={0,100},school=1}
 t[6074]={ad="Healing 15 damage every $t1 seconds.",base=14,cast=0,cost=65,d="Heals the target of $o1 damage over 15 sec.",dur=15000,gcd=1500,lvl=14,max=19,n="Renew",r="Rank 2",rng={0,40},school=2}
 t[6075]={ad="Healing 25 damage every $t1 seconds.",base=20,cast=0,cost=105,d="Heals the target of $o1 damage over 15 sec.",dur=15000,gcd=1500,lvl=20,max=25,n="Renew",r="Rank 3",rng={0,40},school=2}
@@ -15119,7 +15282,7 @@ t[6129]={base=32,cast=3000,cost=285,d="Conjures 2 $lloaf:loaves; of pumpernickel
 t[6131]={ad="Frozen in place.",base=40,cast=0,ccd=25000,cost=115,d="Blasts enemies near the caster for ${53*$<frostdamage>} to ${$M1*$<frostdamage>} Frost damage and freezes them in place for up to 8 sec.  Damage caused may interrupt the effect.",dur=8000,gcd=1500,lvl=40,max=45,n="Frost Nova",r="Rank 3",rng={0,0},school=16}
 t[6136]={ad="Movement slowed by $w1% and time between attacks increased by $w2%.",cast=0,d="Movement slowed by 30% and time between attacks increased by 25%.",dur=5000,lvl=60,n="Chilled",r="Rank 1",rng={0,30},school=16}
 t[6141]={ad="42 Frost damage every $t3 $lsecond:seconds;.",base=28,cast=0,cost=520,d="Ice shards pelt the target area doing ${42*8 sec*$<frostdamage>} Frost damage over 8 sec.",dur=8000,gcd=1500,lvl=28,max=33,n="Blizzard",r="Rank 2",rng={0,30},school=16}
-t[6143]={ad="Absorbs $w1 Frost damage.$?$w2!=0[ $w2% chance to negate Frost damage.][]",base=22,cast=0,ccd=30000,cost=85,d="Absorbs ${162+($SPFR*0.1)*(0/100+1)} Frost damage$?s11189[ and grants a 0% chance to negate Frost damage][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=22,n="Frost Ward",r="Rank 1",rng={0,0},school=16}
+t[6143]={ad="Absorbs $w1 Frost damage.$?$w2!=0[ $w2% chance to negate Frost damage.][]",base=22,cast=0,ccd=30000,cost=85,d="Absorbs ${211+($SPFR*0.1)*(0/100+1)} Frost damage$?s11189[ and grants a 0% chance to negate Frost damage][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=22,n="Frost Ward",r="Rank 1",rng={0,0},school=16}
 t[6145]={cast=0,dur=-1,n="Eagle Eye (PT)",rng={0,100},school=1}
 t[6146]={ad="Reduces movement by 60% and attack speed by 54%.",cast=0,ccd=10000,cost=180,d="Slows the enemy's movement by 60% and their attack speed by 54% for 15 sec.",dur=15000,gcd=1500,lvl=40,n="Slow",r="Rank 2",rng={0,30},school=8}
 t[6147]={cast=0,n="INVIS Only OFF",rng={0,0},school=1}
@@ -15950,7 +16113,7 @@ t[7643]={cast=25000,n="Greater Adept's Robe",reag={[2321]=3,[2604]=3,[2997]=5},r
 t[7645]={ad="Charmed.\nTime between attacks increased by 100%.",cast=2000,cost=30,d="Takes control of a humanoid enemy up to level 25 for 10 sec., but increases the time between its attacks by 100%.",dur=10000,lvl=10,n="Dominate Mind",rng={0,20},school=32}
 t[7646]={ad="Physical damage done reduced by $w1.",base=32,cast=0,cost=95,d="Physical damage caused by the target is reduced by 18 for 2 min. Only one Curse per Warlock can be active on any one target.",dur=120000,gcd=1500,lvl=32,n="Curse of Weakness",r="Rank 4",rng={0,30},school=32}
 t[7648]={ad="28 Shadow damage every $t1 seconds.",base=34,cast=2000,cost=160,d="Corrupts the target, causing $o1 Shadow damage over 18 sec.",dur=18000,gcd=1500,lvl=34,max=39,n="Corruption",r="Rank 4",rng={0,30},school=32}
-t[7651]={ad="Drains 28 health every $t1 second to the caster.",base=38,cast=0,cost=185,d="Transfers 28 health every $t1 second from the target to the caster. Lasts 5 sec.\n",dur=5000,gcd=1500,lvl=38,max=43,n="Drain Life",r="Rank 4",rng={0,20},school=32}
+t[7651]={ad="Drains 34 health every $t1 second to the caster.",base=38,cast=0,cost=185,d="Transfers 34 health every $t1 second from the target to the caster. Lasts 5 sec.\n",dur=5000,gcd=1500,lvl=38,max=43,n="Drain Life",r="Rank 4",rng={0,20},school=32}
 t[7655]={cast=2000,d="Curses an enemy, reducing the Physical damage it deals by 100 and decreasing its magical damage by $8320s2 for $8320d. Also, the curse increases the Physical damage the caster deals by 10 and enhances its magical damage by 20 for 30 sec.",lvl=24,n="Hex of Ravenclaw",rng={0,30},school=32}
 t[7656]={ad="Physical damage dealt is reduced by 8.\nMagical damage dealt is reduced by 13.",cast=0,dur=30000,lvl=24,n="Hex of Ravenclaw",rng={0,30},school=32}
 t[7657]={ad="Physical damage dealt is increased by 10.\nMagical damage dealt is increased by 20.",cast=0,dur=30000,n="Hex of Ravenclaw",rng={0,30},school=32}
@@ -16096,7 +16259,7 @@ t[7837]={cast=5000,n="Fire Oil",reag={[3371]=1,[6359]=2},rng={0,0},school=1}
 t[7840]={ad="Increases swim speed by 100%.",cast=0,d="Increases swim speed by 100% for 20 sec.",dur=20000,n="Swim Speed",rng={0,0},school=1}
 t[7841]={cast=3000,n="Swim Speed Potion",reag={[2452]=1,[3371]=1,[6370]=1},rng={0,0},school=1}
 t[7843]={cast=0,d="Increases Fire Spell Damage by 15 for $d.",dur=-1,n="Fire Damage Bonus",rng={0,0},school=1}
-t[7844]={ad="Fire damage dealt by spells and abilities is increased by up to 10.",cast=0,ccd=1000,d="Increases spell fire damage by up to 10 for 30 min.",dur=1800000,n="Fire Power",rng={0,0},school=4}
+t[7844]={ad="Fire damage dealt by spells and abilities is increased by up to 10.",cast=0,ccd=1000,d="Increases spell fire damage by up to 10 for 1 hour.",dur=3600000,n="Fire Power",rng={0,0},school=4}
 t[7845]={cast=3000,n="Elixir of Fire Power",reag={[3356]=1,[3372]=1,[6371]=2},rng={0,0},school=1}
 t[7847]={cast=0,dur=-1,n="Lesser Spirit",rng={0,0},school=1}
 t[7848]={cast=0,dur=-1,n="Absorption",rng={0,0},school=1}
@@ -16520,17 +16683,17 @@ t[8446]={base=40,cast=1500,cost=100,d="Scorch the enemy for 93 Fire damage.",gcd
 t[8450]={ad="Reduces magic damage taken by up to 30 and healing by up to 60.",base=24,cast=0,cost=200,d="Dampens magic used against the targeted party member, decreasing damage taken from spells by up to 30 and healing spells by up to 60.  Lasts 10 min.",dur=600000,gcd=1500,lvl=24,n="Dampen Magic",r="Rank 2",rng={0,30},school=64}
 t[8451]={ad="Reduces magic damage taken by up to 60 and healing by up to 120.",base=36,cast=0,cost=300,d="Dampens magic used against the targeted party member, decreasing damage taken from spells by up to 60 and healing spells by up to 120.  Lasts 10 min.",dur=600000,gcd=1500,lvl=36,n="Dampen Magic",r="Rank 3",rng={0,30},school=64}
 t[8455]={ad="Increases magic damage taken by up to 45 and healing by up to 90.",base=30,cast=0,cost=250,d="Amplifies magic used against the targeted party member, increasing damage taken from spells by up to 45 and healing spells by up to 90.  Lasts 10 min.",dur=600000,gcd=1500,lvl=30,n="Amplify Magic",r="Rank 2",rng={0,30},school=64}
-t[8457]={ad="Absorbs $w1 Fire damage.$?s11094[ $w2% chance to reflect Fire spells and effects.][]",base=30,cast=0,ccd=30000,cost=135,d="Absorbs 285 Fire damage$?s11094[ and grants a 0% chance to reflect Fire spells and effects][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=30,n="Fire Ward",r="Rank 2",rng={0,0},school=4}
-t[8458]={ad="Absorbs $w1 Fire damage.$?s11094[ $w2% chance to reflect Fire spells and effects.][]",base=40,cast=0,ccd=30000,cost=195,d="Absorbs 463 Fire damage$?s11094[ and grants a 0% chance to reflect Fire spells and effects][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=40,n="Fire Ward",r="Rank 3",rng={0,0},school=4}
-t[8461]={ad="Absorbs $w1 Frost damage.$?$w2!=0[ $w2% chance to negate Frost damage.][]",base=32,cast=0,ccd=30000,cost=135,d="Absorbs ${284+($SPFR*0.1)*(0/100+1)} Frost damage$?s11189[ and grants a 0% chance to negate Frost damage][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=32,n="Frost Ward",r="Rank 2",rng={0,0},school=16}
-t[8462]={ad="Absorbs $w1 Frost damage.$?$w2!=0[ $w2% chance to negate Frost damage.][]",base=42,cast=0,ccd=30000,cost=195,d="Absorbs ${463+($SPFR*0.1)*(0/100+1)} Frost damage$?s11189[ and grants a 0% chance to negate Frost damage][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=42,n="Frost Ward",r="Rank 3",rng={0,0},school=16}
+t[8457]={ad="Absorbs $w1 Fire damage.$?s11094[ $w2% chance to reflect Fire spells and effects.][]",base=30,cast=0,ccd=30000,cost=135,d="Absorbs 369 Fire damage$?s11094[ and grants a 0% chance to reflect Fire spells and effects][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=30,n="Fire Ward",r="Rank 2",rng={0,0},school=4}
+t[8458]={ad="Absorbs $w1 Fire damage.$?s11094[ $w2% chance to reflect Fire spells and effects.][]",base=40,cast=0,ccd=30000,cost=195,d="Absorbs 602 Fire damage$?s11094[ and grants a 0% chance to reflect Fire spells and effects][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=40,n="Fire Ward",r="Rank 3",rng={0,0},school=4}
+t[8461]={ad="Absorbs $w1 Frost damage.$?$w2!=0[ $w2% chance to negate Frost damage.][]",base=32,cast=0,ccd=30000,cost=135,d="Absorbs ${369+($SPFR*0.1)*(0/100+1)} Frost damage$?s11189[ and grants a 0% chance to negate Frost damage][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=32,n="Frost Ward",r="Rank 2",rng={0,0},school=16}
+t[8462]={ad="Absorbs $w1 Frost damage.$?$w2!=0[ $w2% chance to negate Frost damage.][]",base=42,cast=0,ccd=30000,cost=195,d="Absorbs ${602+($SPFR*0.1)*(0/100+1)} Frost damage$?s11189[ and grants a 0% chance to negate Frost damage][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=42,n="Frost Ward",r="Rank 3",rng={0,0},school=16}
 t[8465]={cast=5125,n="Simple Dress",reag={[2320]=1,[2324]=1,[2996]=2,[6260]=1},rng={0,0},school=1}
 t[8467]={cast=12500,n="White Woolen Dress",reag={[2321]=1,[2324]=4,[2997]=3},rng={0,0},school=1}
 t[8483]={cast=25000,n="White Swashbuckler's Shirt",reag={[2324]=2,[4291]=1,[4305]=3},rng={0,0},school=1}
 t[8489]={cast=25000,n="Red Swashbuckler's Shirt",reag={[2604]=2,[4291]=1,[4305]=3},rng={0,0},school=1}
 t[8492]={ad="Movement slowed by $w1%.",base=34,cast=0,ccd=10000,cost=290,d="Targets in a cone in front of the caster take ${144*$<frostdamage>} to ${$M2*$<frostdamage>}  Frost damage and are slowed by 40% for 6 sec. The first 4 $Ltarget:targets; hit by this cone $Lis:are; slowed by an additional 10% for an additional 3 sec.\n",dur=6000,gcd=1500,lvl=34,max=39,n="Cone of Cold",r="Rank 2",rng={0,0},school=16}
-t[8494]={ad="Absorbs physical damage, draining mana instead.",base=28,cast=0,cost=60,d="Absorbs 210 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=28,n="Mana Shield",r="Rank 2",rng={0,0},school=64}
-t[8495]={ad="Absorbs physical damage, draining mana instead.",base=36,cast=0,cost=80,d="Absorbs 300 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=36,n="Mana Shield",r="Rank 3",rng={0,0},school=64}
+t[8494]={ad="Absorbs physical damage, draining mana instead.",base=28,cast=0,cost=60,d="Absorbs 252 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=28,n="Mana Shield",r="Rank 2",rng={0,0},school=64}
+t[8495]={ad="Absorbs physical damage, draining mana instead.",base=36,cast=0,cost=80,d="Absorbs 360 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=36,n="Mana Shield",r="Rank 3",rng={0,0},school=64}
 t[8502]={base=22,cast=0,lvl=22,max=27,n="Fire Nova",r="Rank 2",rng={0,0},school=4}
 t[8503]={base=32,cast=0,lvl=32,max=37,n="Fire Nova",r="Rank 3",rng={0,0},school=4}
 t[8504]={base=22,cast=0,lvl=22,max=27,n="Fire Nova",r="Rank 2",rng={0,0},school=4}
@@ -17232,7 +17395,7 @@ t[10054]={base=58,cast=3000,cost=1470,d="Conjures a mana ruby that can be used t
 t[10057]={cast=0,ccd=60000,d="Restores 850 mana.",lvl=48,n="Replenish Mana",r="Rank 3",rng={0,0},school=1}
 t[10058]={cast=0,ccd=60000,d="Restores 1100 mana.",lvl=58,n="Replenish Mana",r="Rank 4",rng={0,0},school=1}
 t[10059]={base=40,cast=10000,cd=60000,cost=850,d="Creates a portal, teleporting group members that use it to Stormwind.",dur=60000,gcd=1500,lvl=40,n="Portal: Stormwind",reag={[17032]=1},rng={0,10},school=64}
-t[10060]={ad="Spell damage and healing done increased by 20%.",base=40,cast=0,cd=180000,d="Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec.",dur=15000,lvl=40,n="Power Infusion",pct=20,rng={0,30},school=2}
+t[10060]={ad="Spell damage and healing done increased by 20%.",base=40,cast=0,cd=180000,d="Infuses the Priest and their target with power, increasing their spell damage and healing done by 20% for 15 sec.",dur=15000,lvl=40,n="Power Infusion",pct=20,rng={0,30},school=2}
 t[10061]={cast=0,dur=300000,lvl=25,n="Summon Obsidian Shard",rng={0,0},school=1}
 t[10072]={ad="Physical damage dealt is reduced by 60.",cast=0,dur=3600000,n="Splintered Obsidian",rng={0,0},school=1}
 t[10073]={cast=0,n="dmg3",rng={0,100},school=1}
@@ -17275,15 +17438,15 @@ t[10169]={ad="Increases magic damage taken by up to 75 and healing by up to 150.
 t[10170]={ad="Increases magic damage taken by up to 113 and healing by up to 225.",base=54,cast=0,cost=450,d="Amplifies magic used against the targeted party member, increasing damage taken from spells by up to 113 and healing spells by up to 225.  Lasts 10 min.",dur=600000,gcd=1500,lvl=54,n="Amplify Magic",r="Rank 4",rng={0,30},school=64}
 t[10173]={ad="Reduces magic damage taken by up to 90 and healing by up to 180.",base=48,cast=0,cost=400,d="Dampens magic used against the targeted party member, decreasing damage taken from spells by up to 90 and healing spells by up to 180.  Lasts 10 min.",dur=600000,gcd=1500,lvl=48,n="Dampen Magic",r="Rank 4",rng={0,30},school=64}
 t[10174]={ad="Reduces magic damage taken by up to 135 and healing by up to 270.",base=60,cast=0,cost=500,d="Dampens magic used against the targeted party member, decreasing damage taken from spells by up to 135 and healing spells by up to 270.  Lasts 10 min.",dur=600000,gcd=1500,lvl=60,n="Dampen Magic",r="Rank 5",rng={0,30},school=64}
-t[10177]={ad="Absorbs $w1 Frost damage.$?$w2!=0[ $w2% chance to negate Frost damage.][]",base=52,cast=0,ccd=30000,cost=255,d="Absorbs ${668+($SPFR*0.1)*(0/100+1)} Frost damage$?s11189[ and grants a 0% chance to negate Frost damage][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=52,n="Frost Ward",r="Rank 4",rng={0,0},school=16}
+t[10177]={ad="Absorbs $w1 Frost damage.$?$w2!=0[ $w2% chance to negate Frost damage.][]",base=52,cast=0,ccd=30000,cost=255,d="Absorbs ${768+($SPFR*0.1)*(0/100+1)} Frost damage$?s11189[ and grants a 0% chance to negate Frost damage][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=52,n="Frost Ward",r="Rank 4",rng={0,0},school=16}
 t[10179]={ad="Movement slowed by $w1%.",base=44,cast=3000,cost=195,d="Launches a bolt of frost at the enemy, causing ${244$*$<frostdamage>} to ${$M2*$<frostdamage>}  Frost damage and slowing movement speed by 40% for 9 sec.",dur=9000,gcd=1500,lvl=44,max=48,n="Frostbolt",r="Rank 8",rng={0,30},school=16}
 t[10180]={ad="Movement slowed by $w1%.",base=50,cast=3000,cost=225,d="Launches a bolt of frost at the enemy, causing ${308$*$<frostdamage>} to ${$M2*$<frostdamage>}  Frost damage and slowing movement speed by 40% for 9 sec.",dur=9000,gcd=1500,lvl=50,max=54,n="Frostbolt",r="Rank 9",rng={0,30},school=16}
 t[10181]={ad="Movement slowed by $w1%.",base=56,cast=3000,cost=260,d="Launches a bolt of frost at the enemy, causing ${386$*$<frostdamage>} to ${$M2*$<frostdamage>}  Frost damage and slowing movement speed by 40% for 9 sec.",dur=9000,gcd=1500,lvl=56,max=60,n="Frostbolt",r="Rank 10",rng={0,30},school=16}
 t[10185]={ad="87 Frost damage every $t3 $lsecond:seconds;.",base=44,cast=0,cost=935,d="Ice shards pelt the target area doing ${87*8 sec*$<frostdamage>} Frost damage over 8 sec.",dur=8000,gcd=1500,lvl=44,max=49,n="Blizzard",r="Rank 4",rng={0,30},school=16}
 t[10186]={ad="114 Frost damage every $t3 $lsecond:seconds;.",base=52,cast=0,cost=1160,d="Ice shards pelt the target area doing ${114*8 sec*$<frostdamage>} Frost damage over 8 sec.",dur=8000,gcd=1500,lvl=52,max=57,n="Blizzard",r="Rank 5",rng={0,30},school=16}
 t[10187]={ad="146 Frost damage every $t3 $lsecond:seconds;.",base=60,cast=0,cost=1400,d="Ice shards pelt the target area doing ${146*8 sec*$<frostdamage>} Frost damage over 8 sec.",dur=8000,gcd=1500,lvl=60,max=65,n="Blizzard",r="Rank 6",rng={0,30},school=16}
-t[10191]={ad="Absorbs physical damage, draining mana instead.",base=44,cast=0,cost=100,d="Absorbs 390 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=44,n="Mana Shield",r="Rank 4",rng={0,0},school=64}
-t[10192]={ad="Absorbs physical damage, draining mana instead.",base=52,cast=0,cost=120,d="Absorbs 480 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=52,n="Mana Shield",r="Rank 5",rng={0,0},school=64}
+t[10191]={ad="Absorbs physical damage, draining mana instead.",base=44,cast=0,cost=100,d="Absorbs 468 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=44,n="Mana Shield",r="Rank 4",rng={0,0},school=64}
+t[10192]={ad="Absorbs physical damage, draining mana instead.",base=52,cast=0,cost=120,d="Absorbs 518 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=52,n="Mana Shield",r="Rank 5",rng={0,0},school=64}
 t[10193]={ad="Absorbs physical damage, draining mana instead.",base=60,cast=0,cost=140,d="Absorbs 570 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=60,n="Mana Shield",r="Rank 6",rng={0,0},school=64}
 t[10197]={base=46,cast=0,ccd=8000,cost=280,d="Blasts the enemy for 331 Fire damage.",gcd=1500,lvl=46,max=51,n="Fire Blast",r="Rank 6",rng={0,20},school=4}
 t[10199]={base=54,cast=0,ccd=8000,cost=340,d="Blasts the enemy for 438 Fire damage.",gcd=1500,lvl=54,max=59,n="Fire Blast",r="Rank 7",rng={0,20},school=4}
@@ -17298,7 +17461,7 @@ t[10215]={ad="64 Fire damage every $t3.",base=48,cast=3000,cost=815,d="Calls dow
 t[10216]={ad="83 Fire damage every $t3.",base=56,cast=3000,cost=990,d="Calls down a pillar of fire, burning all enemies within the area for 417 Fire damage and an additional ${83*4} Fire damage over 8 sec. Only one Flamestrike can be active per Mage at a time.",dur=8000,gcd=1500,lvl=56,max=61,n="Flamestrike",r="Rank 6",rng={0,30},school=4}
 t[10219]={ad="Increases Armor by 470, Frost resistance by 12 and may slow attackers.",base=50,cast=0,cost=410,d="Increases Armor by 470 and frost resistance by 12.   If an enemy strikes the caster, they may have their movement slowed by 30% and the time between their attacks increased by 25% for 5 sec.  Only one type of Armor spell can be active on the Mage at any time.  Lasts 30 min.",dur=1800000,gcd=1500,lvl=50,n="Ice Armor",r="Rank 3",rng={0,0},school=16}
 t[10220]={ad="Increases Armor by 560, Frost resistance by 15 and may slow attackers.",base=60,cast=0,cost=500,d="Increases Armor by 560 and frost resistance by 15.   If an enemy strikes the caster, they may have their movement slowed by 30% and the time between their attacks increased by 25% for 5 sec.  Only one type of Armor spell can be active on the Mage at any time.  Lasts 30 min.",dur=1800000,gcd=1500,lvl=60,n="Ice Armor",r="Rank 4",rng={0,0},school=16}
-t[10223]={ad="Absorbs $w1 Fire damage.$?s11094[ $w2% chance to reflect Fire spells and effects.][]",base=50,cast=0,ccd=30000,cost=255,d="Absorbs 668 Fire damage$?s11094[ and grants a 0% chance to reflect Fire spells and effects][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=50,n="Fire Ward",r="Rank 4",rng={0,0},school=4}
+t[10223]={ad="Absorbs $w1 Fire damage.$?s11094[ $w2% chance to reflect Fire spells and effects.][]",base=50,cast=0,ccd=30000,cost=255,d="Absorbs 768 Fire damage$?s11094[ and grants a 0% chance to reflect Fire spells and effects][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=50,n="Fire Ward",r="Rank 4",rng={0,0},school=4}
 t[10225]={ad="Absorbs $w1 Fire damage.$?s11094[ $w2% chance to reflect Fire spells and effects.][]",base=60,cast=0,ccd=30000,cost=320,d="Absorbs 913 Fire damage$?s11094[ and grants a 0% chance to reflect Fire spells and effects][].  Lasts 30 sec.",dur=30000,gcd=1500,lvl=60,n="Fire Ward",r="Rank 5",rng={0,0},school=4}
 t[10227]={cast=0,n="Beast Tracking",rng={0,100},school=1}
 t[10228]={ad="Greater invisibility.",cast=3000,cost=300,d="Turns the caster invisible for 2 min, though this spell is unstable and may end early.",dur=120000,gcd=1500,lvl=99,n="Greater Invisibility",rng={0,0},school=64}
@@ -17685,9 +17848,9 @@ t[10890]={ad="Running in Fear.",base=56,cast=0,ccd=30000,cost=210,d="The caster 
 t[10892]={ad="71 Shadow damage every $t1 seconds.",base=42,cast=0,cost=305,d="A word of darkness that causes $o1 Shadow damage over 18 sec.",dur=18000,gcd=1500,lvl=42,n="Shadow Word: Pain",r="Rank 6",rng={0,30},school=32}
 t[10893]={ad="97 Shadow damage every $t1 seconds.",base=50,cast=0,cost=385,d="A word of darkness that causes $o1 Shadow damage over 18 sec.",dur=18000,gcd=1500,lvl=50,n="Shadow Word: Pain",r="Rank 7",rng={0,30},school=32}
 t[10894]={ad="127 Shadow damage every $t1 seconds.",base=58,cast=0,cost=470,d="A word of darkness that causes $o1 Shadow damage over 18 sec.",dur=18000,gcd=1500,lvl=58,n="Shadow Word: Pain",r="Rank 8",rng={0,30},school=32}
-t[10898]={ad="Absorbs $w1 damage.",base=42,cast=0,ccd=4000,cost=300,d="Draws on the soul of the party member to shield them, absorbing 470 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=42,max=47,n="Power Word: Shield",r="Rank 7",rng={0,40},school=2}
-t[10899]={ad="Absorbs $w1 damage.",base=48,cast=0,ccd=4000,cost=355,d="Draws on the soul of the party member to shield them, absorbing 591 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=48,max=53,n="Power Word: Shield",r="Rank 8",rng={0,40},school=2}
-t[10900]={ad="Absorbs $w1 damage.",base=54,cast=0,ccd=4000,cost=425,d="Draws on the soul of the party member to shield them, absorbing 749 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=54,max=59,n="Power Word: Shield",r="Rank 9",rng={0,40},school=2}
+t[10898]={ad="Absorbs $w1 damage.",base=42,cast=0,ccd=4000,cost=300,d="Draws on the soul of the party member to shield them, absorbing 564 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=42,max=47,n="Power Word: Shield",r="Rank 7",rng={0,40},school=2}
+t[10899]={ad="Absorbs $w1 damage.",base=48,cast=0,ccd=4000,cost=355,d="Draws on the soul of the party member to shield them, absorbing 680 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=48,max=53,n="Power Word: Shield",r="Rank 8",rng={0,40},school=2}
+t[10900]={ad="Absorbs $w1 damage.",base=54,cast=0,ccd=4000,cost=425,d="Draws on the soul of the party member to shield them, absorbing 801 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=54,max=59,n="Power Word: Shield",r="Rank 9",rng={0,40},school=2}
 t[10901]={ad="Absorbs $w1 damage.",base=60,cast=0,ccd=4000,cost=500,d="Draws on the soul of the party member to shield them, absorbing 928 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",dur=30000,gcd=1500,lvl=60,max=65,n="Power Word: Shield",r="Rank 10",rng={0,40},school=2}
 t[10906]={cast=0,lvl=1,n="Undead Horsemanship",r="Passive",rng={0,0},school=1}
 t[10907]={cast=0,lvl=1,n="Mechanostrider Piloting",r="Passive",rng={0,0},school=1}
@@ -17781,7 +17944,7 @@ t[11160]={base=1,cast=0,d="Reduces the mana cost of your Frost spells by 15% and
 t[11165]={base=1,cast=0,d="Reduces the cooldown of your Frost Nova spell by $/1000;s1 sec.",lvl=1,n="Improved Frost Nova",rng={0,0},school=1}
 t[11170]={base=1,cast=0,d="Increases the critical strike chance of all your spells against Frozen targets by 1%.",lvl=1,n="Shatter",rng={0,0},school=1}
 t[11175]={base=1,cast=0,d="Increases the duration of your Chill effects by 33% and reduces the target's speed by an additional 10%.",lvl=1,n="Permafrost",rng={0,0},school=1}
-t[11180]={base=1,cast=0,d="Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 0% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.",lvl=1,n="Winter's Chill",rng={0,0},school=1}
+t[11180]={base=1,cast=0,d="Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 0% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times. Frostbolt's chance is reduced for ranks with shorter base cast times.",lvl=1,n="Winter's Chill",rng={0,0},school=1}
 t[11185]={base=1,cast=0,d="Adds a Chill effect to your Blizzard spell. This effect lowers the target's movement speed by 40% for 1 sec.",lvl=1,n="Improved Blizzard",rng={0,0},school=1}
 t[11189]={base=1,cast=0,d="Increases the Armor and resistances granted by your Frost Armor and Ice Armor spells by 15%, gives your Frost Ward a 0% chance to negate the warded damage spell, and increases the amount absorbed by your Ice Barrier and Frost Ward by 0%.",lvl=1,n="Frost Warding",rng={0,0},school=1}
 t[11190]={base=1,cast=0,d="Increases the damage dealt by your Cone of Cold spell by 15%.",lvl=1,n="Improved Cone of Cold",rng={0,0},school=1}
@@ -17873,11 +18036,11 @@ t[11363]={ad="Increased magic resistance.",cast=0,d="Increases your resistance t
 t[11364]={ad="Resistance to all schools of magic increased by $w1.",cast=0,d="Increases your resistance to all schools of magic by 50 for 3 min.",dur=180000,lvl=20,n="Resistance",rng={0,0},school=1}
 t[11365]={cast=10000,ccd=3600000,d="Returns you to your home.  Your home is currently $z.",gcd=1500,n="Bly's Band's Escape",rng={0,0},school=1}
 t[11366]={ad="11 Fire damage every $t2 seconds.",base=20,cast=6000,cost=125,d="Hurls an immense fiery boulder that causes 110 Fire damage and an additional $o2 Fire damage over 12 sec.",dur=12000,gcd=1500,lvl=20,max=24,n="Pyroblast",r="Rank 1",rng={0,35},school=4}
-t[11371]={ad="Increases shadow resist by 10 and may disease attackers.",cast=0,cost=60,d="Increases resistance to shadow by 10.  If an enemy strikes the imbiber, the attacker has a 30% chance of being inflicted with disease that increases their damage taken by 8 for 3 min.  Lasts for 30 min.",dur=1800000,gcd=1500,n="Gift of Arthas",r="Rank 1",rng={0,0},school=8}
+t[11371]={ad="Increases shadow resist by 10 and may disease attackers.",cast=0,cost=60,d="Increases resistance to shadow by 10.  If an enemy strikes the imbiber, the attacker has a 30% chance of being inflicted with disease that increases their damage taken by 8 for 3 min.  Lasts for 1 hour.",dur=3600000,gcd=1500,n="Gift of Arthas",r="Rank 1",rng={0,0},school=8}
 t[11374]={ad="Increases physical damage taken by 8.",cast=0,d="Increases physical damage taken by 8 for 3 min",dur=180000,max=45,n="Gift of Arthas",rng={0,5},school=8}
 t[11387]={cast=0,ccd=10000,d="Restores 938 health and 938 mana.",n="Wildvine Potion",rng={0,0},school=1}
 t[11389]={ad="Detecting Undead.",cast=0,ccd=3000,d="Shows the location of all nearby undead on the minimap for 1 hour.",dur=3600000,n="Detect Undead",rng={0,0},school=1}
-t[11390]={ad="Magical damage dealt by spells and abilities is increased by up to 20.",cast=0,ccd=1000,d="Increases spell damage by up to 20 for 30 min.",dur=1800000,n="Arcane Elixir",rng={0,0},school=1}
+t[11390]={ad="Magical damage dealt by spells and abilities is increased by up to 20.",cast=0,ccd=1000,d="Increases spell damage by up to 20 for 1 hour.",dur=3600000,n="Arcane Elixir",rng={0,0},school=1}
 t[11391]={ad="You feel strange.",cast=0,dur=30000,gcd=1500,lvl=1,max=45,n="Roach Shift",rng={0,0},school=4}
 t[11392]={ad="Invisibility",cast=0,ccd=600000,cost=31,d="Gives the imbiber invisibility for 18 sec.",dur=18000,n="Invisibility",rng={0,0},school=8}
 t[11393]={ad="Intellect increased by 15.",cast=0,d="Increases Intellect by 15 for 1 hour.",dur=3600000,n="Intellect",rng={0,0},school=1}
@@ -17904,7 +18067,7 @@ t[11417]={base=40,cast=10000,cd=60000,cost=850,d="Creates a portal, teleporting 
 t[11418]={base=40,cast=10000,cd=60000,cost=850,d="Creates a portal, teleporting group members that use it to Undercity.",dur=60000,gcd=1500,lvl=40,n="Portal: Undercity",reag={[17032]=1},rng={0,10},school=64}
 t[11419]={base=50,cast=10000,cd=60000,cost=850,d="Creates a portal, teleporting group members that use it to Darnassus.",dur=60000,gcd=1500,lvl=50,n="Portal: Darnassus",reag={[17032]=1},rng={0,10},school=64}
 t[11420]={base=50,cast=10000,cd=60000,cost=850,d="Creates a portal, teleporting group members that use it to Thunder Bluff.",dur=60000,gcd=1500,lvl=50,n="Portal: Thunder Bluff",reag={[17032]=1},rng={0,10},school=64}
-t[11426]={ad="Absorbs $w1 damage and increases Frost damage dealt by ${$w2}%.",base=40,cast=0,ccd=30000,cost=305,d="Shield yourself, absorbing ${431+($SPFR*0.1)*(0/100+1)} damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",dur=60000,gcd=1500,lvl=40,max=46,n="Ice Barrier",r="Rank 1",rng={0,0},school=16}
+t[11426]={ad="Absorbs $w1 damage and increases Frost damage dealt by ${$w2}%.",base=40,cast=0,ccd=30000,cost=305,d="Shield yourself, absorbing ${517+($SPFR*0.1)*(0/100+1)} damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",dur=60000,gcd=1500,lvl=40,max=46,n="Ice Barrier",r="Rank 1",rng={0,0},school=16}
 t[11427]={cast=0,ccd=6000,d="Inflicts normal damage plus 10 to an enemy and its nearest allies, affecting up to $x1 targets.",lvl=10,n="Cleave",ptype=1,rng={0,5},school=1}
 t[11428]={ad="Stunned.",cast=0,cd=5000,d="Inflicts 70 damage to an enemy, stunning it for 2 sec.",dur=2000,lvl=1,n="Knockdown",ptype=1,rng={0,5},school=1}
 t[11430]={ad="Stunned.",cast=0,d="Slams an enemy to the ground, inflicting Physical damage and stunning it for 2 sec.",dur=2000,lvl=20,max=20,n="Slam",ptype=1,rng={0,5},school=1}
@@ -17925,5 +18088,4 @@ t[11446]={ad="Charmed.",cast=0,d="Controls a humanoid mind up to level 70.  Last
 t[11447]={cast=3000,n="Draught of Water Walking",reag={[3357]=1,[3372]=1,[6370]=1},rng={0,0},school=1}
 t[11448]={cast=3000,n="Greater Mana Potion",reag={[3358]=1,[3372]=1,[3821]=1},rng={0,0},school=1}
 t[11449]={cast=3000,n="Elixir of Agility",reag={[3372]=1,[3820]=1,[3821]=1},rng={0,0},school=1}
-t[11450]={cast=3000,n="Elixir of Defense",reag={[3355]=1,[3372]=1,[3821]=1},rng={0,0},school=1}
 end)()

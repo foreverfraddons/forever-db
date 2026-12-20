@@ -175,5 +175,40 @@ function API.Heights(key)
   return o
 end
 
+-- a dungeon's rooms as players learned them (EverArrow r83 recordings, request R-7), instance map id ->
+-- { at = { [room] = { [landmark] = n } }, go = { ["Room A>Room B"] = n }, door = { [room] = n } } (a copy), or nil.
+-- landmarks: "c<npc>" / "o<object>" looted there, "n:<name>" a boss fight / an NPC talked to, "q:<objective>"
+function API.Dungeon(inst)
+  local tb = t("idg")
+  local r = tb and (tb[num(inst) or inst] or tb[tostring(inst)])
+  return r and copy(r) or nil
+end
+
+-- spawn points of "c<npc>" / "o<object>" far from every spawn the server databases have (an event's spawns or an
+-- old position; request R-6): { { i = continent, x, y }, ... }, or nil. Lead to the other spawns first.
+function API.FarSpawns(key)
+  local r = row("spfar", key)
+  if not r then return nil end
+  local o = {}
+  for _, g in ipairs(r) do
+    for k = 2, #g - 1, 2 do o[#o + 1] = { i = g[1], x = g[k], y = g[k + 1] } end
+  end
+  return o
+end
+
+-- true when continent i, world x, y is one of "c<npc>" / "o<object>"'s far spawn points (within 5 yd)
+function API.IsFarSpawn(key, i, x, y)
+  local r = row("spfar", key)
+  if not (r and i and x and y) then return false end
+  for _, g in ipairs(r) do
+    if g[1] == i then
+      for k = 2, #g - 1, 2 do
+        if math.abs(g[k] - x) <= 5 and math.abs(g[k + 1] - y) <= 5 then return true end
+      end
+    end
+  end
+  return false
+end
+
 -- what the database still lacks for "q<quest>" / "c<npc>" / "o<object>" (letters, see API.md), or nil
 function API.Gaps(key) return row("gaps", key) end

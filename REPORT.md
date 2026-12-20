@@ -7,10 +7,10 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | Source | npc | obj | item | quest |
 |---|---|---|---|---|
 | clientloc | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
-| spells | 189 (3 only here) | 0 (0 only here) | 19466 (55 only here) | 0 (0 only here) |
-| client | 0 (0 only here) | 0 (0 only here) | 32011 (5028 only here) | 0 (0 only here) |
-| questie | 15587 (5081 only here) | 7564 (757 only here) | 24235 (246 only here) | 6117 (167 only here) |
-| att | 1780 (16 only here) | 256 (2 only here) | 15037 (3 only here) | 5213 (118 only here) |
+| spells | 190 (4 only here) | 0 (0 only here) | 19470 (0 only here) | 0 (0 only here) |
+| client | 0 (0 only here) | 0 (0 only here) | 32080 (4983 only here) | 0 (0 only here) |
+| questie | 15669 (5147 only here) | 7573 (764 only here) | 24456 (246 only here) | 6150 (174 only here) |
+| att | 1783 (3 only here) | 263 (4 only here) | 15098 (3 only here) | 5223 (101 only here) |
 | vmangos | 10381 (0 only here) | 9368 (503 only here) | 17707 (0 only here) | 4433 (0 only here) |
 | cmangos | 10384 (0 only here) | 10743 (650 only here) | 17718 (0 only here) | 4245 (0 only here) |
 | pfquest | 10385 (4 only here) | 8985 (19 only here) | 17712 (0 only here) | 4433 (0 only here) |
@@ -19,49 +19,48 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | terrain | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | inflight | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 
-Merged: npc 15866, obj 12132, item 32343, quest 6416, qg 5724, qe 6092, vend 3943, rew 3220, drop 11323, odrop 3766, idrop 2750, qx 6117, nfac 7666, dng 237, ind 260, spwz 15112, taxi 101, umap 60, umaa 61, area 1404, ach 493, ctree 6797, crit 3409, mtree 2895, hol 23, sla 7390, ieff 9026, seff 3931, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 44, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 488, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3861, toy 22, spell 33172, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17610, golock 830, gofish 33, smake 3384, lockpick 49, glock 53, tcost 313, iflight 2, slagone 1121, sbuild 1, sobj 436, isparse 19466, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19466, qclient 6711, start 832, world 3136, spw 15879, spz 16559, qtext 6072
+Merged: npc 15936, obj 12142, item 32349, quest 6432, qg 5753, qe 6125, vend 3943, rew 3230, drop 11392, odrop 3787, idrop 2750, qx 6150, nfac 7681, dng 239, ind 497, spwz 15112, taxi 101, umap 60, umaa 61, area 1421, ach 493, ctree 6799, crit 3413, mtree 2900, hol 23, sla 7390, ieff 9049, seff 4008, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 44, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 488, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3861, toy 22, spell 33176, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17618, golock 830, gofish 33, smake 3384, lockpick 49, glock 53, tcost 313, iflight 2, slagone 1121, sbuild 1, sobj 436, isparse 19470, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19470, qclient 6715, start 718, world 3136, spw 15879, spz 16556, qtext 6115
 
-Forever-only entries (only the Forever source has them): npc 5100, obj 759, item 5332, quest 285
+Forever-only entries (only the Forever source has them): npc 5154, obj 768, item 5232, quest 275
 
 ## Disagreements
 
 | Field | Entries where sources disagree |
 |---|---|
-| item.name | 1768 |
+| item.name | 1769 |
 | item.subclass | 1742 |
-| item.classes | 1247 |
-| item.reqLevel | 974 |
+| item.classes | 1249 |
+| item.reqLevel | 973 |
 | npc.minLv | 642 |
 | npc.maxLv | 629 |
 | item.class | 593 |
-| item.ilvl | 554 |
+| item.ilvl | 561 |
 | item.skillRank | 461 |
 | item.races | 297 |
 | quest.minLevel | 290 |
-| item.quality | 289 |
-| npc.name | 134 |
+| item.quality | 286 |
 | quest.level | 125 |
 | item.slot | 64 |
 | item.skill | 44 |
-| obj.name | 42 |
+| obj.name | 43 |
 | quest.title | 41 |
+| npc.name | 33 |
 | npc.rank | 18 |
 | npc.sub | 11 |
-| start | 1 |
 
 Drop rates compared across 2+ sources: 231978, differing more than 3x: 6776
 
 ## Examples
 
 **item.name**
-- 727: {"client": "Notched Shortsword", "questie": "Notched Shortsword of the Falcon", "vmangos": "Notched Shortsword", "cmangos": "Notched Shortsword", "pfquest": "Notched Shortsword"} -> chose 'Notched Shortsword'
-- 789: {"client": "Stout Battlehammer", "questie": "Stout Battlehammer of Nature Protection", "vmangos": "Stout Battlehammer", "cmangos": "Stout Battlehammer", "pfquest": "Stout Battlehammer"} -> chose 'Stout Battlehammer'
-- 790: {"client": "Forester's Axe", "questie": "Forester's Axe of the Whale", "vmangos": "Forester's Axe", "cmangos": "Forester's Axe", "pfquest": "Forester's Axe"} -> chose "Forester's Axe"
-- 862: {"questie": "Runed Ring of Intellect", "vmangos": "Runed Ring", "cmangos": "Runed Ring", "pfquest": "Runed Ring"} -> chose 'Runed Ring of Intellect'
-- 863: {"client": "Gloom Reaper", "questie": "Gloom Reaper of the Defender", "vmangos": "Gloom Reaper", "cmangos": "Gloom Reaper", "pfquest": "Gloom Reaper"} -> chose 'Gloom Reaper'
-- 865: {"client": "Leaden Mace", "questie": "Leaden Mace of the Falcon", "vmangos": "Leaden Mace", "cmangos": "Leaden Mace", "pfquest": "Leaden Mace"} -> chose 'Leaden Mace'
-- 866: {"client": "Monk's Staff", "questie": "Monk's Staff of Spirit", "vmangos": "Monk's Staff", "cmangos": "Monk's Staff", "pfquest": "Monk's Staff"} -> chose "Monk's Staff"
-- 1207: {"client": "Murphstar", "questie": "Murphstar of Agility", "vmangos": "Murphstar", "cmangos": "Murphstar", "pfquest": "Murphstar"} -> chose 'Murphstar'
+- 727: {"client": "Notched Shortsword", "questie": "Notched Shortsword of Nature Protection", "vmangos": "Notched Shortsword", "cmangos": "Notched Shortsword", "pfquest": "Notched Shortsword"} -> chose 'Notched Shortsword'
+- 789: {"client": "Stout Battlehammer", "questie": "Stout Battlehammer of the Whale", "vmangos": "Stout Battlehammer", "cmangos": "Stout Battlehammer", "pfquest": "Stout Battlehammer"} -> chose 'Stout Battlehammer'
+- 790: {"client": "Forester's Axe", "questie": "Forester's Axe of Intellect", "vmangos": "Forester's Axe", "cmangos": "Forester's Axe", "pfquest": "Forester's Axe"} -> chose "Forester's Axe"
+- 862: {"questie": "Runed Ring of the Eagle", "vmangos": "Runed Ring", "cmangos": "Runed Ring", "pfquest": "Runed Ring"} -> chose 'Runed Ring of the Eagle'
+- 863: {"client": "Gloom Reaper", "questie": "Gloom Reaper of the Bandit", "vmangos": "Gloom Reaper", "cmangos": "Gloom Reaper", "pfquest": "Gloom Reaper"} -> chose 'Gloom Reaper'
+- 865: {"client": "Leaden Mace", "questie": "Leaden Mace of the Wolf", "vmangos": "Leaden Mace", "cmangos": "Leaden Mace", "pfquest": "Leaden Mace"} -> chose 'Leaden Mace'
+- 866: {"client": "Monk's Staff", "questie": "Monk's Staff of Shadow Protection", "vmangos": "Monk's Staff", "cmangos": "Monk's Staff", "pfquest": "Monk's Staff"} -> chose "Monk's Staff"
+- 1207: {"client": "Murphstar", "questie": "Murphstar of the Tiger", "vmangos": "Murphstar", "cmangos": "Murphstar", "pfquest": "Murphstar"} -> chose 'Murphstar'
 
 **item.subclass**
 - 40: {"spells": 1, "client": 1, "vmangos": 0, "cmangos": 0} -> chose 1
@@ -173,16 +172,6 @@ Drop rates compared across 2+ sources: 231978, differing more than 3x: 6776
 - 1604: {"client": 3, "vmangos": 2, "cmangos": 2} -> chose 3
 - 1913: {"spells": 2, "client": 2, "vmangos": 1, "cmangos": 1} -> chose 2
 
-**npc.name**
-- 72: {"questie": "Antaris the Trader", "vmangos": "[UNUSED] Antaris the Trader", "cmangos": "[UNUSED] Antaris the Trader", "pfquest": "[UNUSED] Antaris the Trader"} -> chose 'Antaris the Trader'
-- 75: {"questie": "Vasha Iceveil", "vmangos": "[UNUSED] Vashaum Nightwither", "cmangos": "[UNUSED] Vashaum Nightwither", "pfquest": "[UNUSED] Vashaum Nightwither"} -> chose 'Vasha Iceveil'
-- 150: {"questie": "Brother Milius", "vmangos": "[UNUSED] Brother Milius", "cmangos": "[UNUSED] Brother Milius", "pfquest": "[UNUSED] Brother Milius"} -> chose 'Brother Milius'
-- 207: {"questie": "Narasim Aluswynd", "vmangos": "[UNUSED] Riverpaw Hideflayer", "cmangos": "[UNUSED] Riverpaw Hideflayer", "pfquest": "[UNUSED] Riverpaw Hideflayer"} -> chose 'Narasim Aluswynd'
-- 219: {"questie": "Groundskeeper Lomar", "vmangos": "[UNUSED] Logan Mar", "cmangos": "[UNUSED] Logan Mar", "pfquest": "[UNUSED] Logan Mar"} -> chose 'Groundskeeper Lomar'
-- 416: {"questie": "Unknown", "vmangos": "Imp", "cmangos": "Imp", "pfquest": "Imp"} -> chose 'Unknown'
-- 417: {"questie": "Unknown", "vmangos": "Felhunter", "cmangos": "Felhunter", "pfquest": "Felhunter"} -> chose 'Unknown'
-- 1233: {"vmangos": "Shaethis Darkoak", "cmangos": "[UNUSED] Shaethis Darkoak", "pfquest": "Shaethis Darkoak"} -> chose 'Shaethis Darkoak'
-
 **quest.level**
 - 172: {"questie": 60, "vmangos": 60, "cmangos": 60, "pfquest": 29} -> chose 60
 - 299: {"questie": 27, "vmangos": 28, "cmangos": 28, "pfquest": 28} -> chose 27
@@ -233,6 +222,16 @@ Drop rates compared across 2+ sources: 231978, differing more than 3x: 6776
 - 685: {"questie": "WANTED: Otto and Falconcrest", "vmangos": "Wanted!  Otto and Falconcrest", "cmangos": "Wanted!  Otto and Falconcrest", "pfquest": "Wanted!  Otto and Falconcrest"} -> chose 'WANTED: Otto and Falconcrest'
 - 1425: {"questie": "Deliver the First Shipment", "vmangos": "Deliver the Shipment", "cmangos": "Deliver the Shipment", "pfquest": "Deliver the Shipment"} -> chose 'Deliver the First Shipment'
 
+**npc.name**
+- 72: {"questie": "Antaris the Trader", "vmangos": "[UNUSED] Antaris the Trader", "cmangos": "[UNUSED] Antaris the Trader", "pfquest": "[UNUSED] Antaris the Trader"} -> chose 'Antaris the Trader'
+- 75: {"questie": "Vasha Iceveil", "vmangos": "[UNUSED] Vashaum Nightwither", "cmangos": "[UNUSED] Vashaum Nightwither", "pfquest": "[UNUSED] Vashaum Nightwither"} -> chose 'Vasha Iceveil'
+- 150: {"questie": "Brother Milius", "vmangos": "[UNUSED] Brother Milius", "cmangos": "[UNUSED] Brother Milius", "pfquest": "[UNUSED] Brother Milius"} -> chose 'Brother Milius'
+- 207: {"questie": "Narasim Aluswynd", "vmangos": "[UNUSED] Riverpaw Hideflayer", "cmangos": "[UNUSED] Riverpaw Hideflayer", "pfquest": "[UNUSED] Riverpaw Hideflayer"} -> chose 'Narasim Aluswynd'
+- 219: {"questie": "Groundskeeper Lomar", "vmangos": "[UNUSED] Logan Mar", "cmangos": "[UNUSED] Logan Mar", "pfquest": "[UNUSED] Logan Mar"} -> chose 'Groundskeeper Lomar'
+- 416: {"questie": "Lazkol", "vmangos": "Imp", "cmangos": "Imp", "pfquest": "Imp"} -> chose 'Lazkol'
+- 417: {"questie": "Luudhun", "vmangos": "Felhunter", "cmangos": "Felhunter", "pfquest": "Felhunter"} -> chose 'Luudhun'
+- 1233: {"vmangos": "Shaethis Darkoak", "cmangos": "[UNUSED] Shaethis Darkoak", "pfquest": "Shaethis Darkoak"} -> chose 'Shaethis Darkoak'
+
 **npc.rank**
 - 219: {"questie": 1, "vmangos": 0, "cmangos": 0} -> chose 1
 - 471: {"questie": 0, "vmangos": 4, "cmangos": 4} -> chose 0
@@ -253,7 +252,4 @@ Drop rates compared across 2+ sources: 231978, differing more than 3x: 6776
 - 5492: {"questie": "Church of the Holy Light", "vmangos": "Paladin Trainer", "cmangos": "Paladin Trainer"} -> chose 'Church of the Holy Light'
 - 6777: {"questie": "Specialty Engineer", "vmangos": "Speciality Engineer", "cmangos": "Speciality Engineer"} -> chose 'Specialty Engineer'
 
-**start**
-- 11463: {"questie": 4281, "att": 4135, "vmangos": 4281, "cmangos": 4281, "pfquest": 4281} -> chose None
-
-- **Navmesh out of date:** built from 1.60.1.71346, newest client 1.60.1.71427
+- **Navmesh out of date:** built from 1.60.1.71346, newest client 1.60.1.71542
