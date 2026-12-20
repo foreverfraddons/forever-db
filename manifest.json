@@ -1,7 +1,7 @@
 {
  "build": "2026-12-20",
  "chainPrereqs": 160,
- "combed": 62,
+ "combed": 63,
  "counts": {
   "abord": 833,
   "ach": 493,
@@ -22,7 +22,7 @@
   "dis": 1,
   "dloot": 37,
   "dng": 239,
-  "drop": 11325,
+  "drop": 11327,
   "drule": 54,
   "dstat": 28,
   "enc": 18,
@@ -41,15 +41,15 @@
   "gnode": 150,
   "gofish": 33,
   "gofocus": 2805,
-  "gold": 3042,
+  "gold": 3052,
   "golock": 830,
   "hol": 23,
-  "idg": 1,
+  "idg": 3,
   "idis": 12112,
   "idrop": 2766,
   "ieff": 9049,
   "iflight": 2,
-  "ihz": 815,
+  "ihz": 825,
   "iinfo": 19470,
   "ind": 502,
   "iprice": 17618,
@@ -58,7 +58,7 @@
   "itemx": 0,
   "kovrep": 41,
   "krep": 626,
-  "kxp": 1342,
+  "kxp": 1363,
   "lcrit": 6,
   "legacy": 6,
   "links": 0,
@@ -76,7 +76,7 @@
   "nspell": 3861,
   "nsvc": 3450,
   "nyi": 504,
-  "obj": 12505,
+  "obj": 12506,
   "odrop": 3787,
   "oskill": 53,
   "osummon": 0,
@@ -117,8 +117,8 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 3829,
-  "seenr": 1602,
+  "seen": 3839,
+  "seenr": 1621,
   "seff": 4008,
   "sfitem": 18,
   "sfobj": 137,
@@ -133,7 +133,7 @@
   "spell": 33176,
   "spf": 34,
   "spfar": 67,
-  "spm": 8529,
+  "spm": 8535,
   "spw": 15878,
   "spwz": 15112,
   "spz": 16547,
@@ -166,10 +166,10 @@
   "zsub": 43
  },
  "dropTables": {
-  "built": 1797788767,
-  "kills": 243886,
-  "mobs": 3659,
-  "submissions": 232
+  "built": 1797795960,
+  "kills": 246249,
+  "mobs": 3664,
+  "submissions": 233
  },
  "fixes": 65,
  "gaps": {
@@ -177,12 +177,12 @@
   "objects with a gap": 5,
   "quests with a gap": 99
  },
- "hash": "42adeb6163fae92f",
+ "hash": "7ac4501afe2e9327",
  "recorded": {
   "newSpawns": 3,
   "questRewardsFromGame": 368
  },
- "recordings": 66,
+ "recordings": 67,
  "schema": 1,
  "sourceList": [
   {
@@ -227,7 +227,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "9d7c5ec",
+   "ref": "918c39e",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -251,7 +251,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "63f637f",
+   "ref": "e700cd8",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
@@ -280,5 +280,5 @@
   }
  ],
  "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings",
- "waitingForComb": 71
+ "waitingForComb": 72
 }
