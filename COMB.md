@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-19 22:05 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-20 00:55 UTC against the published database (data 3e2eec06ee214de7). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 37957 |
-| held (waiting for 2 players) | 5946 |
+| kept | 38272 |
+| held (waiting for 2 players) | 6241 |
 | removed (junk / fake) | 216 |
 | recordings checked | 71 |
 
@@ -26,14 +26,14 @@ Checked 2026-12-19 22:05 UTC against the published database (data 3e2eec06ee214d
 | u3f88c0b30b7f | 1 | 0 | 0 |  |
 | u4d75d9779c1b | 2781 | 67 | 1 |  |
 | u4f815cc1a4b6 | 1686 | 57 | 1 |  |
-| u526e7d695fad | 2727 | 64 | 29 |  |
-| u61d6b1f8015a | 854 | 4 | 0 |  |
+| u526e7d695fad | 2729 | 64 | 29 |  |
+| u61d6b1f8015a | 862 | 4 | 0 |  |
 | u673856c8f840 | 2100 | 69 | 59 |  |
 | u6dc422ef42ba | 801 | 19 | 0 |  |
 | u6f984c61879d | 1640 | 69 | 1 |  |
-| u84d7aaace3be | 3130 | 84 | 49 |  |
-| u8c967cb1ffe0 | 445 | 916 | 0 |  |
-| u93a104862cce | 1598 | 0 | 73 |  |
+| u84d7aaace3be | 3220 | 86 | 49 |  |
+| u8c967cb1ffe0 | 540 | 1067 | 0 |  |
+| u93a104862cce | 1615 | 0 | 73 |  |
 | u9d49447a6009 | 1451 | 1255 | 1 |  |
 | ua33bbe570418 | 2535 | 56 | 0 |  |
 | uae51eaa1f37e | 112 | 226 | 0 |  |
@@ -42,7 +42,7 @@ Checked 2026-12-19 22:05 UTC against the published database (data 3e2eec06ee214d
 | ud6ffba990f0b | 1248 | 934 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1611 | 77 | 0 |  |
-| uf32e8563464f | 1968 | 1712 | 0 |  |
+| uf32e8563464f | 2071 | 1854 | 0 |  |
 
 ## Removed (216)
 
@@ -263,7 +263,7 @@ Checked 2026-12-19 22:05 UTC against the published database (data 3e2eec06ee214d
 - `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (5946)
+## Held (6241)
 
 - `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'
 - `relay-7diiwlb7g17l` item 15231 - name 'Splitting Hatchet of the Bandit', the database says 'Splitting Hatchet'
@@ -565,4 +565,4 @@ Checked 2026-12-19 22:05 UTC against the published database (data 3e2eec06ee214d
 - `u4f815cc1a4b6` npc 1860 - name 'Thankrast', the database says 'Bizjub'
 - `u4f815cc1a4b6` obj 153451 - name 'Solid Chest', the database says 'Kongron Scrollchewer'
 - `u4f815cc1a4b6` obj 1624 - name 'Prayer of Shadow Protection', the database says 'Kingsblood'
-- ... and 5646 more (comb.json has them all)
+- ... and 5941 more (comb.json has them all)
