@@ -8,7 +8,7 @@
    "relay-7diiwlb7g17l",
    "item",
    "12007",
-   "name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'"
+   "name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of Intellect'"
   ],
   [
    "held",
@@ -64,7 +64,7 @@
    "relay-7diiwlb7g17l",
    "npc",
    "1860",
-   "name 'Mezzgorg', the database says 'Bizjub'"
+   "name 'Mezzgorg', the database says 'Sartaz'"
   ],
   [
    "held",
@@ -79,13 +79,6 @@
    "npc",
    "271481",
    "name 'Captive Fire Elemental', the database says 'Renegade Fire Elemental'"
-  ],
-  [
-   "held",
-   "relay-7diiwlb7g17l",
-   "npc",
-   "8856",
-   "name \"Tyrion's Spybot\", the database says 'Priestess Tyriona'"
   ],
   [
    "held",
@@ -106,7 +99,7 @@
    "relay-e99rmfaltjmr",
    "item",
    "11118",
-   "name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of Concentration'"
+   "name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of the Wolf'"
   ],
   [
    "held",
@@ -175,6 +168,13 @@
    "held",
    "relay-e99rmfaltjmr",
    "item",
+   "15632",
+   "name 'Formidable Cape of Holy Wrath', the database says 'Formidable Cape'"
+  ],
+  [
+   "held",
+   "relay-e99rmfaltjmr",
+   "item",
    "1625",
    "name 'Exquisite Flamberge of the Bandit', the database says 'Exquisite Flamberge'"
   ],
@@ -217,8 +217,22 @@
    "held",
    "relay-e99rmfaltjmr",
    "item",
+   "7487",
+   "name \"Captain's Leggings of the Bandit\", the database says \"Captain's Leggings\""
+  ],
+  [
+   "held",
+   "relay-e99rmfaltjmr",
+   "item",
    "7556",
    "name 'Twilight Orb of Shadow Protection', the database says 'Twilight Orb of the Elder'"
+  ],
+  [
+   "held",
+   "relay-e99rmfaltjmr",
+   "item",
+   "8194",
+   "name 'Goblin Nutcracker of Stamina', the database says 'Goblin Nutcracker'"
   ],
   [
    "held",
@@ -294,8 +308,8 @@
    "held",
    "relay-e99rmfaltjmr",
    "npc",
-   "13016",
-   "name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'"
+   "12241",
+   "name 'Spirit of Magra', the database says 'Magra'"
   ],
   [
    "held",
@@ -736,7 +750,7 @@
    "relay-omfe48s82oc9",
    "item",
    "11986",
-   "name 'Thallium Hoop of Shadow Protection', the database says 'Thallium Hoop of the Champion'"
+   "name 'Thallium Hoop of Shadow Protection', the database says 'Thallium Hoop of the Hierophant'"
   ],
   [
    "held",
@@ -883,7 +897,7 @@
    "relay-rx3arspcuu2o",
    "item",
    "4566",
-   "name 'Sturdy Quarterstaff of the Bear', the database says 'Sturdy Quarterstaff'"
+   "name 'Sturdy Quarterstaff of the Bear', the database says 'Sturdy Quarterstaff of the Eagle'"
   ],
   [
    "held",
@@ -932,7 +946,7 @@
    "relay-rx3arspcuu2o",
    "npc",
    "1860",
-   "name 'Hukthak', the database says 'Bizjub'"
+   "name 'Hukthak', the database says 'Sartaz'"
   ],
   [
    "held",
@@ -946,7 +960,7 @@
    "relay-rx3arspcuu2o",
    "npc",
    "416",
-   "name 'Rultuk', the database says 'Pagmat'"
+   "name 'Rultuk', the database says 'Noknip'"
   ],
   [
    "held",
@@ -1128,7 +1142,7 @@
    "u291dfdc68f12",
    "item",
    "12026",
-   "name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant of the Eagle'"
+   "name 'Quicksilver Pendant of the Boar', the database says 'Quicksilver Pendant of the Channeler'"
   ],
   [
    "held",
@@ -1142,14 +1156,14 @@
    "u291dfdc68f12",
    "item",
    "12035",
-   "name 'Obsidian Pendant of the Knight', the database says 'Obsidian Pendant of the Sorcerer'"
+   "name 'Obsidian Pendant of the Knight', the database says 'Obsidian Pendant of the Bandit'"
   ],
   [
    "held",
    "u291dfdc68f12",
    "item",
    "12926",
-   "name 'Flaming Band of the Owl', the database says 'Flaming Band of Intellect'"
+   "name 'Flaming Band of the Owl', the database says 'Flaming Band of the Eagle'"
   ],
   [
    "held",
@@ -1237,13 +1251,6 @@
   ],
   [
    "held",
-   "u291dfdc68f12",
-   "npc",
-   "13016",
-   "name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'"
-  ],
-  [
-   "held",
    "u4d75d9779c1b",
    "item",
    "10063",
@@ -1282,14 +1289,14 @@
    "u4d75d9779c1b",
    "item",
    "11118",
-   "name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of Concentration'"
+   "name 'Archaedic Stone of the Boar', the database says 'Archaedic Stone of the Wolf'"
   ],
   [
    "held",
    "u4d75d9779c1b",
    "item",
    "12011",
-   "name 'Forest Hoop of the Eagle', the database says 'Forest Hoop of the Tiger'"
+   "name 'Forest Hoop of the Eagle', the database says 'Forest Hoop of the Owl'"
   ],
   [
    "held",
@@ -1337,6 +1344,13 @@
    "held",
    "u4d75d9779c1b",
    "item",
+   "15235",
+   "name 'Crescent Edge of the Bandit', the database says 'Crescent Edge'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
    "15251",
    "name 'Headstriker Sword of the Beast', the database says 'Headstriker Sword'"
   ],
@@ -1353,6 +1367,27 @@
    "item",
    "15261",
    "name 'Sequoia Branch of Frost Protection', the database says 'Sequoia Branch'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "15270",
+   "name 'Gigantic War Axe of the Physician', the database says 'Gigantic War Axe'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "15287",
+   "name 'Crusader Bow of the Gorilla', the database says 'Crusader Bow'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "15632",
+   "name 'Formidable Cape of Spirit', the database says 'Formidable Cape'"
   ],
   [
    "held",
@@ -1380,7 +1415,7 @@
    "u4d75d9779c1b",
    "item",
    "2078",
-   "name 'Northern Shortsword of Magic', the database says 'Northern Shortsword'"
+   "name 'Northern Shortsword of Magic', the database says 'Northern Shortsword of Intellect'"
   ],
   [
    "held",
@@ -1395,6 +1430,20 @@
    "item",
    "3195",
    "name 'Barbaric Battle Axe of Arcane Protection', the database says 'Barbaric Battle Axe'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "4088",
+   "name 'Dreadblade of the Sorcerer', the database says 'Dreadblade'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "4089",
+   "name 'Ricochet Blunderbuss of the Bandit', the database says 'Ricochet Blunderbuss'"
   ],
   [
    "held",
@@ -1666,6 +1715,13 @@
    "held",
    "u4d75d9779c1b",
    "item",
+   "9968",
+   "name 'Embossed Plate Girdle of the Champion', the database says 'Embossed Plate Girdle'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
    "9970",
    "name 'Embossed Plate Leggings of the Champion', the database says 'Embossed Plate Leggings'"
   ],
@@ -1673,8 +1729,8 @@
    "held",
    "u4d75d9779c1b",
    "npc",
-   "13016",
-   "name 'Deeprun Rat', the database says 'Enthralled Deeprun Rat'"
+   "12241",
+   "name 'Spirit of Magra', the database says 'Magra'"
   ],
   [
    "held",
@@ -1738,6 +1794,13 @@
    "item",
    "10099",
    "name \"Councillor's Gloves of the Sorcerer\", the database says \"Councillor's Gloves\""
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6",
+   "item",
+   "10101",
+   "name \"Councillor's Pants of Frozen Wrath\", the database says \"Councillor's Pants\""
   ],
   [
    "held",
@@ -1890,6 +1953,13 @@
    "held",
    "u4f815cc1a4b6",
    "item",
+   "10364",
+   "name 'Templar Shield of Nature Protection', the database says 'Templar Shield'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6",
+   "item",
    "10367",
    "name 'Hyperion Shield of the Whale', the database says 'Hyperion Shield'"
   ],
@@ -1926,21 +1996,21 @@
    "u4f815cc1a4b6",
    "item",
    "11978",
-   "name 'Jasper Link of the Bear', the database says 'Jasper Link of Agility'"
+   "name 'Jasper Link of the Bear', the database says 'Jasper Link of the Boar'"
   ],
   [
    "held",
    "u4f815cc1a4b6",
    "item",
    "11980",
-   "name 'Opal Ring of Power', the database says 'Opal Ring of the Monkey'"
+   "name 'Opal Ring of Power', the database says 'Opal Ring of the Bandit'"
   ],
   [
    "held",
    "u4f815cc1a4b6",
    "item",
    "12045",
-   "name 'Swamp Pendant of the Channeler', the database says 'Swamp Pendant of Intellect'"
+   "name 'Swamp Pendant of the Channeler', the database says 'Swamp Pendant of Stamina'"
   ],
   [
    "held",
@@ -2045,7 +2115,7 @@
    "u4f815cc1a4b6",
    "item",
    "15395",
-   "name 'Jadefire Epaulets of the Wolf', the database says 'Jadefire Epaulets'"
+   "name 'Jadefire Epaulets of the Wolf', the database says 'Jadefire Epaulets of the Owl'"
   ],
   [
    "held",
@@ -2094,7 +2164,7 @@
    "u4f815cc1a4b6",
    "npc",
    "1860",
-   "name 'Thankrast', the database says 'Bizjub'"
+   "name 'Thankrast', the database says 'Sartaz'"
   ],
   [
    "held",
@@ -2109,6 +2179,13 @@
    "obj",
    "1624",
    "name 'Prayer of Shadow Protection', the database says 'Kingsblood'"
+  ],
+  [
+   "removed",
+   "u4f815cc1a4b6",
+   "obj",
+   "176215",
+   "bad or test name '|cFFfff468Soy|r |cFF1e66d3[58]|r'"
   ],
   [
    "removed",
@@ -2148,6 +2225,13 @@
   [
    "held",
    "u526e7d695fad",
+   "hz",
+   "o106319",
+   "stood 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
    "item",
    "10289",
    "name 'Durable Hat of the Eagle', the database says 'Durable Hat of Spirit'"
@@ -2157,7 +2241,7 @@
    "u526e7d695fad",
    "item",
    "12007",
-   "name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of the Eagle'"
+   "name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of Intellect'"
   ],
   [
    "held",
@@ -2248,7 +2332,7 @@
    "u526e7d695fad",
    "item",
    "2078",
-   "name 'Northern Shortsword of Holy Wrath', the database says 'Northern Shortsword'"
+   "name 'Northern Shortsword of Holy Wrath', the database says 'Northern Shortsword of Intellect'"
   ],
   [
    "held",
@@ -2263,6 +2347,13 @@
    "item",
    "3185",
    "name 'Acrobatic Staff of Agility', the database says 'Acrobatic Staff'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "4561",
+   "name 'Scalping Tomahawk of Magic', the database says 'Scalping Tomahawk'"
   ],
   [
    "held",
@@ -2423,14 +2514,14 @@
    "u526e7d695fad",
    "npc",
    "1860",
-   "name 'Makdok', the database says 'Bizjub'"
+   "name 'Makdok', the database says 'Sartaz'"
   ],
   [
    "held",
    "u526e7d695fad",
    "npc",
    "1863",
-   "name 'Fierwena', the database says 'Bronriel'"
+   "name 'Hesora', the database says 'Bronriel'"
   ],
   [
    "held",
@@ -2444,14 +2535,7 @@
    "u526e7d695fad",
    "npc",
    "416",
-   "name 'Garfip', the database says 'Pagmat'"
-  ],
-  [
-   "held",
-   "u526e7d695fad",
-   "npc",
-   "8856",
-   "name \"Tyrion's Spybot\", the database says 'Priestess Tyriona'"
+   "name 'Pipuri', the database says 'Noknip'"
   ],
   [
    "held",
@@ -2485,8 +2569,36 @@
    "held",
    "u526e7d695fad",
    "obj",
+   "562106",
+   "name 'Stop All', the database says 'Waterlogged Toolbox'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "obj",
+   "657065",
+   "name 'Subway Bench', the database says 'Banc du tram'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "obj",
    "694855",
    "name 'Rabbit', the database says 'Overgrown Duskweed'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "obj",
+   "696357",
+   "name 'Stone Bench', the database says 'Banc en pierre'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "obj",
+   "696596",
+   "name 'Wooden Chair', the database says 'Chaise en bois'"
   ],
   [
    "removed",
@@ -2780,7 +2892,7 @@
    "u61d6b1f8015a",
    "npc",
    "1860",
-   "name 'Zangmon', the database says 'Bizjub'"
+   "name 'Zangmon', the database says 'Sartaz'"
   ],
   [
    "held",
@@ -2802,6 +2914,34 @@
    "obj",
    "4149",
    "name 'Consecration', the database says 'Solid Chest'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "656723",
+   "name 'Wooden Chair', the database says '\u0414\u0435\u0440\u0435\u0432\u044f\u043d\u043d\u044b\u0439 \u0441\u0442\u0443\u043b'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "656743",
+   "name 'Wooden Chair', the database says '\u0414\u0435\u0440\u0435\u0432\u044f\u043d\u043d\u044b\u0439 \u0441\u0442\u0443\u043b'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "656751",
+   "name 'Wooden Chair', the database says '\u0414\u0435\u0440\u0435\u0432\u044f\u043d\u043d\u044b\u0439 \u0441\u0442\u0443\u043b'"
+  ],
+  [
+   "held",
+   "u61d6b1f8015a",
+   "obj",
+   "656755",
+   "name 'Wooden Chair', the database says '\u0414\u0435\u0440\u0435\u0432\u044f\u043d\u043d\u044b\u0439 \u0441\u0442\u0443\u043b'"
   ],
   [
    "held",
@@ -2829,14 +2969,14 @@
    "u673856c8f840",
    "ftime",
    "3242>72",
-   "493 s, the database says 851 s"
+   "493 s, the database says 855 s"
   ],
   [
    "held",
    "u673856c8f840",
    "ftime",
    "559>69",
-   "198 s, the database says 334 s"
+   "198 s, the database says 316 s"
   ],
   [
    "held",
@@ -2913,14 +3053,14 @@
    "u673856c8f840",
    "item",
    "12002",
-   "name 'Marble Circle of Stamina', the database says 'Marble Circle of Fire Protection'"
+   "name 'Marble Circle of Stamina', the database says 'Marble Circle of Eluding'"
   ],
   [
    "held",
    "u673856c8f840",
    "item",
    "12020",
-   "name 'Thallium Choker of Strength', the database says 'Thallium Choker of Stamina'"
+   "name 'Thallium Choker of Strength', the database says 'Thallium Choker of the Bandit'"
   ],
   [
    "held",
@@ -2934,7 +3074,7 @@
    "u673856c8f840",
    "item",
    "12926",
-   "name 'Flaming Band of the Whale', the database says 'Flaming Band of Intellect'"
+   "name 'Flaming Band of the Whale', the database says 'Flaming Band of the Eagle'"
   ],
   [
    "held",
@@ -3101,15 +3241,8 @@
    "held",
    "u673856c8f840",
    "npc",
-   "10658",
-   "name \"Winna's Kitten\", the database says 'Corrupted Cat'"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "npc",
    "417",
-   "name 'Sruushon', the database says 'Khaafenn'"
+   "name 'Sruushon', the database says 'Luudhun'"
   ],
   [
    "held",
@@ -3124,6 +3257,13 @@
    "obj",
    "175802",
    "name 'Andorhal Watch', the database says 'Small Lockbox'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "obj",
+   "656723",
+   "name 'Wooden Chair', the database says '\u0414\u0435\u0440\u0435\u0432\u044f\u043d\u043d\u044b\u0439 \u0441\u0442\u0443\u043b'"
   ],
   [
    "held",
@@ -3154,13 +3294,6 @@
    "impossible respawn {'lo': 11, 'n': 0, 's': 0}"
   ],
   [
-   "held",
-   "u673856c8f840",
-   "resp",
-   "c11735",
-   "29 s from 1 timing(s) (needs 3, or 2 players)"
-  ],
-  [
    "removed",
    "u673856c8f840",
    "resp",
@@ -3180,13 +3313,6 @@
    "resp",
    "c11739",
    "impossible respawn {'lo': 6, 'n': 0, 's': 0}"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "resp",
-   "c11740",
-   "53 s from 1 timing(s) (needs 3, or 2 players)"
   ],
   [
    "removed",
@@ -3553,13 +3679,6 @@
    "22 s from 1 timing(s) (needs 3, or 2 players)"
   ],
   [
-   "held",
-   "u673856c8f840",
-   "resp",
-   "c8532",
-   "35 s from 1 timing(s) (needs 3, or 2 players)"
-  ],
-  [
    "removed",
    "u673856c8f840",
    "resp",
@@ -3621,13 +3740,6 @@
    "resp",
    "c9862",
    "impossible respawn {'lo': 15, 'n': 0, 's': 0}"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "resp",
-   "o164778",
-   "338 s from 1 timing(s) (needs 3, or 2 players)"
   ],
   [
    "removed",
@@ -3774,21 +3886,21 @@
    "u6dc422ef42ba",
    "item",
    "12016",
-   "name 'Jungle Ring of the Champion', the database says 'Jungle Ring of the Bandit'"
+   "name 'Jungle Ring of the Champion', the database says 'Jungle Ring of the Tiger'"
   ],
   [
    "held",
    "u6dc422ef42ba",
    "item",
    "12026",
-   "name 'Quicksilver Pendant of Agility', the database says 'Quicksilver Pendant of the Eagle'"
+   "name 'Quicksilver Pendant of Agility', the database says 'Quicksilver Pendant of the Channeler'"
   ],
   [
    "held",
    "u6dc422ef42ba",
    "item",
    "12926",
-   "name 'Flaming Band of the Owl', the database says 'Flaming Band of Intellect'"
+   "name 'Flaming Band of the Owl', the database says 'Flaming Band of the Eagle'"
   ],
   [
    "held",
@@ -3949,21 +4061,21 @@
    "u6f984c61879d",
    "item",
    "11934",
-   "name \"Emperor's Seal of Fire Resistance\", the database says \"Emperor's Seal of Magic\""
+   "name \"Emperor's Seal of Fire Resistance\", the database says \"Emperor's Seal of Intellect\""
   ],
   [
    "held",
    "u6f984c61879d",
    "item",
    "12013",
-   "name 'Desert Ring of Frost Protection', the database says 'Desert Ring of the Boar'"
+   "name 'Desert Ring of Frost Protection', the database says 'Desert Ring of the Gorilla'"
   ],
   [
    "held",
    "u6f984c61879d",
    "item",
    "12025",
-   "name 'Selenium Chain of the Whale', the database says 'Selenium Chain of Frost Protection'"
+   "name 'Selenium Chain of the Whale', the database says 'Selenium Chain of Regeneration'"
   ],
   [
    "held",
@@ -4291,13 +4403,6 @@
    "held",
    "u6f984c61879d",
    "npc",
-   "11016",
-   "name \"Arko'narin\", the database says \"Captured Arko'narin\""
-  ],
-  [
-   "held",
-   "u6f984c61879d",
-   "npc",
    "12239",
    "name 'Spirit of Gelk', the database says 'Gelk'"
   ],
@@ -4313,7 +4418,7 @@
    "u6f984c61879d",
    "npc",
    "416",
-   "name 'Kupnam', the database says 'Pagmat'"
+   "name 'Kupnam', the database says 'Noknip'"
   ],
   [
    "removed",
@@ -4488,7 +4593,7 @@
    "u84d7aaace3be",
    "item",
    "2073",
-   "name 'Dwarven Hatchet of Healing', the database says 'Dwarven Hatchet'"
+   "name 'Dwarven Hatchet of Healing', the database says 'Dwarven Hatchet of the Wolf'"
   ],
   [
    "held",
@@ -4516,7 +4621,7 @@
    "u84d7aaace3be",
    "item",
    "4566",
-   "name 'Sturdy Quarterstaff of Healing', the database says 'Sturdy Quarterstaff'"
+   "name 'Sturdy Quarterstaff of Healing', the database says 'Sturdy Quarterstaff of the Eagle'"
   ],
   [
    "held",
@@ -4579,14 +4684,14 @@
    "u84d7aaace3be",
    "npc",
    "416",
-   "name 'Piptal', the database says 'Pagmat'"
+   "name 'Piptal', the database says 'Noknip'"
   ],
   [
    "held",
    "u84d7aaace3be",
    "npc",
    "417",
-   "name 'Ghaafenn', the database says 'Khaafenn'"
+   "name 'Ghaafenn', the database says 'Luudhun'"
   ],
   [
    "held",
@@ -5210,13 +5315,6 @@
    "resp",
    "o1759",
    "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
-  ],
-  [
-   "held",
-   "u84d7aaace3be",
-   "resp",
-   "o176753",
-   "54 s from 1 timing(s) (needs 3, or 2 players)"
   ],
   [
    "removed",
@@ -9934,7 +10032,7 @@
    "u8c967cb1ffe0",
    "npc",
    "416",
-   "name '\u0420\u0438\u043f\u0442\u0430\u0443', the database says 'Pagmat'"
+   "name '\u0420\u0438\u043f\u0442\u0430\u0443', the database says 'Noknip'"
   ],
   [
    "held",
@@ -11662,7 +11760,21 @@
    "held",
    "u8c967cb1ffe0",
    "obj",
+   "656733",
+   "name '\u0414\u0435\u0440\u0435\u0432\u044f\u043d\u043d\u044b\u0439 \u0441\u0442\u0443\u043b', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "obj",
    "656734",
+   "name '\u0414\u0435\u0440\u0435\u0432\u044f\u043d\u043d\u044b\u0439 \u0441\u0442\u0443\u043b', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "obj",
+   "656735",
    "name '\u0414\u0435\u0440\u0435\u0432\u044f\u043d\u043d\u044b\u0439 \u0441\u0442\u0443\u043b', the database says 'Wooden Chair'"
   ],
   [
@@ -13406,7 +13518,7 @@
    "u9d49447a6009",
    "item",
    "11118",
-   "name 'Archaedischer Stein des Schattenschutzes', the database says 'Archaedic Stone of Concentration'"
+   "name 'Archaedischer Stein des Schattenschutzes', the database says 'Archaedic Stone of the Wolf'"
   ],
   [
    "held",
@@ -13511,7 +13623,7 @@
    "u9d49447a6009",
    "item",
    "11998",
-   "name 'Jettschleife der Willenskraft', the database says 'Jet Loop of the Beast'"
+   "name 'Jettschleife der Willenskraft', the database says 'Jet Loop of the Bear'"
   ],
   [
    "held",
@@ -13637,7 +13749,7 @@
    "u9d49447a6009",
    "item",
    "14114",
-   "name 'Ureinwohnerfu\u00dflappen des arkanen Zorns', the database says 'Aboriginal Footwraps'"
+   "name 'Ureinwohnerfu\u00dflappen des arkanen Zorns', the database says 'Aboriginal Footwraps of the Sorcerer'"
   ],
   [
    "held",
@@ -18166,7 +18278,7 @@
    "u9d49447a6009",
    "npc",
    "1860",
-   "name \"Zhar'los\", the database says 'Bizjub'"
+   "name \"Zhar'los\", the database says 'Sartaz'"
   ],
   [
    "held",
@@ -22058,7 +22170,7 @@
    "ua33bbe570418",
    "item",
    "15210",
-   "name 'Raider Shortsword of Strength', the database says 'Raider Shortsword'"
+   "name 'Raider Shortsword of Strength', the database says 'Raider Shortsword of the Falcon'"
   ],
   [
    "held",
@@ -22100,7 +22212,7 @@
    "ua33bbe570418",
    "item",
    "2073",
-   "name 'Dwarven Hatchet of Magic', the database says 'Dwarven Hatchet'"
+   "name 'Dwarven Hatchet of Magic', the database says 'Dwarven Hatchet of the Wolf'"
   ],
   [
    "held",
@@ -22232,6 +22344,13 @@
    "held",
    "ua33bbe570418",
    "npc",
+   "13016",
+   "name 'Enthralled Deeprun Rat', the database says 'Deeprun Rat'"
+  ],
+  [
+   "held",
+   "ua33bbe570418",
+   "npc",
    "1749",
    "name 'Lady Onyxia', the database says 'Lady Katrana Prestor'"
   ],
@@ -22254,7 +22373,7 @@
    "ua33bbe570418",
    "npc",
    "416",
-   "name 'Chotik', the database says 'Pagmat'"
+   "name 'Chotik', the database says 'Noknip'"
   ],
   [
    "held",
@@ -24046,35 +24165,35 @@
    "ucf7276ec3c14",
    "item",
    "11118",
-   "name 'Archaedic Stone of the Whale', the database says 'Archaedic Stone of Concentration'"
+   "name 'Archaedic Stone of the Whale', the database says 'Archaedic Stone of the Wolf'"
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "11972",
-   "name 'Carnelian Loop of Strength', the database says 'Carnelian Loop of the Gorilla'"
+   "name 'Carnelian Loop of Strength', the database says 'Carnelian Loop of the Beast'"
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "12020",
-   "name 'Thallium Choker of the Sorcerer', the database says 'Thallium Choker of Stamina'"
+   "name 'Thallium Choker of the Sorcerer', the database says 'Thallium Choker of the Bandit'"
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "12031",
-   "name 'Lodestone Necklace of the Channeler', the database says 'Lodestone Necklace of the Eagle'"
+   "name 'Lodestone Necklace of the Channeler', the database says 'Lodestone Necklace of the Owl'"
   ],
   [
    "held",
    "ucf7276ec3c14",
    "item",
    "12032",
-   "name 'Onyx Choker of Power', the database says 'Onyx Choker of the Gorilla'"
+   "name 'Onyx Choker of Power', the database says 'Onyx Choker of the Wolf'"
   ],
   [
    "held",
@@ -24145,13 +24264,6 @@
    "item",
    "15158",
    "name 'Nocturnal Shoulder Pads of Spirit', the database says 'Nocturnal Shoulder Pads'"
-  ],
-  [
-   "held",
-   "ucf7276ec3c14",
-   "item",
-   "15210",
-   "name 'Raider Shortsword of the Falcon', the database says 'Raider Shortsword'"
   ],
   [
    "held",
@@ -24739,7 +24851,7 @@
    "ucf7276ec3c14",
    "npc",
    "1860",
-   "name 'Thogkrit', the database says 'Bizjub'"
+   "name 'Thogkrit', the database says 'Sartaz'"
   ],
   [
    "held",
@@ -24943,6 +25055,13 @@
    "item",
    "10317",
    "name 'Muster: Rosa Magiestoffhemd', the database says 'Pattern: Pink Mageweave Shirt'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "10938",
+   "name 'Geringe Magieessenz', the database says 'Lesser Magic Essence'"
   ],
   [
    "held",
@@ -26369,6 +26488,27 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "216619",
+   "name 'Studentenfutter', the database says 'Student Fodder'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "217314",
+   "name 'Mondsichtgewehr', the database says 'Moonsight Rifle'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "217315",
+   "name 'Pr\u00e4zisionsbogen', the database says 'Precision Bow'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "2208",
    "name 'Poignard', the database says 'Poniard'"
   ],
@@ -27377,6 +27517,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "281660",
+   "name 'Eiserner Stern', the database says 'Iron Star'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "2835",
    "name 'Rauer Stein', the database says 'Rough Stone'"
   ],
@@ -27538,6 +27685,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "3334",
+   "name 'Bauernschaufel', the database says \"Farmer's Shovel\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "3355",
    "name 'Wildstahlblume', the database says 'Wild Steelbloom'"
   ],
@@ -27624,6 +27778,20 @@
    "item",
    "34262",
    "name 'Muster: Winterstiefel', the database says 'Pattern: Winter Boots'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "3464",
+   "name 'Gefiederter Pfeil', the database says 'Feathered Arrow'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "3465",
+   "name 'Explosivgeschoss', the database says 'Exploding Shot'"
   ],
   [
    "held",
@@ -29030,7 +29198,14 @@
    "ud6ffba990f0b",
    "npc",
    "14990",
-   "name 'Abgesandter der Entweihten', the database says 'Defilers Emissary'"
+   "name 'Abgesandte der Entweihten', the database says 'Defilers Emissary'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "15188",
+   "name 'Abgesandter Blackhoof', the database says 'Cenarion Emissary Blackhoof'"
   ],
   [
    "held",
@@ -29072,7 +29247,7 @@
    "ud6ffba990f0b",
    "npc",
    "1860",
-   "name 'Ormgarth', the database says 'Bizjub'"
+   "name 'Ormgarth', the database says 'Sartaz'"
   ],
   [
    "held",
@@ -29234,6 +29409,13 @@
    "npc",
    "249698",
    "name 'Frostiger Peitschling', the database says 'Frosty Lashling'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "254100",
+   "name 'B\u00fcrgerin von Zephras', the database says 'Zephras Citizen'"
   ],
   [
    "held",
@@ -30030,6 +30212,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "3908",
+   "name 'Totem des heilenden Flusses IV', the database says 'Healing Stream Totem IV'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "3917",
    "name 'Beschmutzter Wasserelementar', the database says 'Befouled Water Elemental'"
   ],
@@ -30115,7 +30304,7 @@
    "ud6ffba990f0b",
    "npc",
    "416",
-   "name 'Zepgup', the database says 'Pagmat'"
+   "name 'Zepgup', the database says 'Noknip'"
   ],
   [
    "held",
@@ -30200,6 +30389,13 @@
    "npc",
    "5822",
    "name 'H\u00f6llenwirker Hoohn', the database says 'Felweaver Scornn'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "5873",
+   "name 'Totem der Steinhaut', the database says 'Stoneskin Totem'"
   ],
   [
    "held",
@@ -30326,6 +30522,13 @@
    "npc",
    "7567",
    "name 'Purpurrote Natter', the database says 'Crimson Snake'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "7730",
+   "name 'Grunzerin des Steinkrallengebirges', the database says 'Stonetalon Grunt'"
   ],
   [
    "held",
@@ -30732,6 +30935,20 @@
    "qst",
    "1060",
    "title \"Brief an Jin'Zil\", the database says \"Letter to Jin'Zil\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "1061",
+   "title 'Die Geister des Steinkrallengebirges', the database says 'The Spirits of Stonetalon'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "1062",
+   "title 'Goblin-Eindringlinge', the database says 'Goblin Invaders'"
   ],
   [
    "held",
@@ -31145,6 +31362,20 @@
    "qst",
    "79948",
    "title 'Das Einmaleins der Verteidigungsmagie', the database says 'Defensive Magics 101'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "79974",
+   "title 'Feuchte Angelegenheit', the database says 'Wet Job'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "79980",
+   "title 'Weg hier', the database says 'Scramble'"
   ],
   [
    "held",
@@ -31578,7 +31809,7 @@
    "udee98454002d",
    "item",
    "12926",
-   "name 'Flaming Band of the Whale', the database says 'Flaming Band of Intellect'"
+   "name 'Flaming Band of the Whale', the database says 'Flaming Band of the Eagle'"
   ],
   [
    "held",
@@ -31844,35 +32075,35 @@
    "ue5e94c147cc3",
    "item",
    "11934",
-   "name \"Emperor's Seal of the Owl\", the database says \"Emperor's Seal of Magic\""
+   "name \"Emperor's Seal of the Owl\", the database says \"Emperor's Seal of Intellect\""
   ],
   [
    "held",
    "ue5e94c147cc3",
    "item",
    "12004",
-   "name 'Obsidian Band of the Tiger', the database says 'Obsidian Band of the Gorilla'"
+   "name 'Obsidian Band of the Tiger', the database says 'Obsidian Band of the Defender'"
   ],
   [
    "held",
    "ue5e94c147cc3",
    "item",
    "12026",
-   "name 'Quicksilver Pendant of Spirit', the database says 'Quicksilver Pendant of the Eagle'"
+   "name 'Quicksilver Pendant of Spirit', the database says 'Quicksilver Pendant of the Channeler'"
   ],
   [
    "held",
    "ue5e94c147cc3",
    "item",
    "12035",
-   "name 'Obsidian Pendant of the Whale', the database says 'Obsidian Pendant of the Sorcerer'"
+   "name 'Obsidian Pendant of the Whale', the database says 'Obsidian Pendant of the Bandit'"
   ],
   [
    "held",
    "ue5e94c147cc3",
    "item",
    "12046",
-   "name 'Jungle Necklace of the Falcon', the database says 'Jungle Necklace of the Prophet'"
+   "name 'Jungle Necklace of the Falcon', the database says 'Jungle Necklace of Spirit'"
   ],
   [
    "held",
@@ -31961,6 +32192,13 @@
   [
    "held",
    "ue5e94c147cc3",
+   "npc",
+   "417",
+   "name 'Khaafenn', the database says 'Luudhun'"
+  ],
+  [
+   "held",
+   "ue5e94c147cc3",
    "obj",
    "181074",
    "name 'Sergeant Fortey Tide', the database says 'Arena Spoils'"
@@ -32026,7 +32264,7 @@
    "ue5e94c147cc3",
    "item",
    "14114",
-   "name 'Aboriginal Footwraps of Stamina', the database says 'Aboriginal Footwraps'"
+   "name 'Aboriginal Footwraps of Stamina', the database says 'Aboriginal Footwraps of the Sorcerer'"
   ],
   [
    "held",
@@ -32117,14 +32355,14 @@
    "ue5e94c147cc3",
    "item",
    "11990",
-   "name 'Selenium Loop of Regeneration', the database says 'Selenium Loop of Concentration'"
+   "name 'Selenium Loop of Regeneration', the database says 'Selenium Loop of the Owl'"
   ],
   [
    "held",
    "ue5e94c147cc3",
    "item",
    "15281",
-   "name 'Glowstar Rod of the Sorcerer', the database says 'Glowstar Rod'"
+   "name 'Glowstar Rod of the Sorcerer', the database says 'Glowstar Rod of Stamina'"
   ],
   [
    "held",
@@ -32474,28 +32712,28 @@
    "uf32e8563464f",
    "item",
    "11979",
-   "name '\u0425\u0440\u0438\u0437\u043e\u043b\u0438\u0442\u043e\u0432\u044b\u0439 \u043e\u0431\u0440\u0443\u0447 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u0438\u043d\u0442\u0435\u043b\u043b\u0435\u043a\u0442\u0430', the database says 'Peridot Circle of the Sorcerer'"
+   "name '\u0425\u0440\u0438\u0437\u043e\u043b\u0438\u0442\u043e\u0432\u044b\u0439 \u043e\u0431\u0440\u0443\u0447 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u0438\u043d\u0442\u0435\u043b\u043b\u0435\u043a\u0442\u0430', the database says 'Peridot Circle of Spirit'"
   ],
   [
    "held",
    "uf32e8563464f",
    "item",
    "12006",
-   "name '\u041a\u043e\u043b\u044c\u0446\u043e \u0414\u043e\u043b\u0438\u043d \u0441 \u0437\u0430\u0449\u0438\u0442\u043e\u0439 \u043e\u0442 \u043e\u0433\u043d\u044f', the database says 'Meadow Ring of the Bear'"
+   "name '\u041a\u043e\u043b\u044c\u0446\u043e \u0414\u043e\u043b\u0438\u043d \u0441 \u0437\u0430\u0449\u0438\u0442\u043e\u0439 \u043e\u0442 \u043e\u0433\u043d\u044f', the database says 'Meadow Ring of Frost Protection'"
   ],
   [
    "held",
    "uf32e8563464f",
    "item",
    "12046",
-   "name '\u041e\u0436\u0435\u0440\u0435\u043b\u044c\u0435 \u0414\u0436\u0443\u043d\u0433\u043b\u0435\u0439 \u0441 \u043c\u0435\u0442\u043a\u043e\u0439 \u0437\u0432\u0435\u0440\u044f', the database says 'Jungle Necklace of the Prophet'"
+   "name '\u041e\u0436\u0435\u0440\u0435\u043b\u044c\u0435 \u0414\u0436\u0443\u043d\u0433\u043b\u0435\u0439 \u0441 \u043c\u0435\u0442\u043a\u043e\u0439 \u0437\u0432\u0435\u0440\u044f', the database says 'Jungle Necklace of Spirit'"
   ],
   [
    "held",
    "uf32e8563464f",
    "item",
    "12048",
-   "name '\u041f\u0440\u0438\u0437\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043f\u043e\u0434\u0432\u0435\u0441\u043a\u0430 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u043c\u0435\u0434\u0432\u0435\u0434\u044f', the database says 'Prismatic Pendant of the Falcon'"
+   "name '\u041f\u0440\u0438\u0437\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043f\u043e\u0434\u0432\u0435\u0441\u043a\u0430 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u043c\u0435\u0434\u0432\u0435\u0434\u044f', the database says 'Prismatic Pendant of the Prophet'"
   ],
   [
    "held",
@@ -33244,7 +33482,7 @@
    "uf32e8563464f",
    "item",
    "15281",
-   "name '\u0416\u0435\u0437\u043b \u0421\u0438\u044f\u044e\u0449\u0435\u0439 \u0437\u0432\u0435\u0437\u0434\u044b \u0441 \u043c\u0435\u0442\u043a\u043e\u0439 \u0432\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a\u0430', the database says 'Glowstar Rod'"
+   "name '\u0416\u0435\u0437\u043b \u0421\u0438\u044f\u044e\u0449\u0435\u0439 \u0437\u0432\u0435\u0437\u0434\u044b \u0441 \u043c\u0435\u0442\u043a\u043e\u0439 \u0432\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a\u0430', the database says 'Glowstar Rod of Stamina'"
   ],
   [
    "held",
@@ -35609,6 +35847,55 @@
    "held",
    "uf32e8563464f",
    "item",
+   "278552",
+   "name '\u0417\u0430\u0445\u0432\u0430\u0442\u044b \u0432\u043d\u0443\u0448\u0435\u043d\u0438\u044f', the database says 'Grips of Influence'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "278556",
+   "name '\u0421\u0430\u0439\u0430\u0430\u0434\u0441\u043a\u0438\u0435 \u0441\u0430\u043d\u0434\u0430\u043b\u0438\u0438', the database says 'Sayaadstep Sandals'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "278656",
+   "name '\u0421\u043d\u0435\u0436\u043d\u044b\u0435 \u0431\u0435\u0433\u0443\u043d\u044b', the database says 'Snowrunners'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "278664",
+   "name '\u0412\u0438\u0441\u0435\u043b\u044c\u043d\u0430\u044f \u0432\u0435\u0442\u0432\u044c', the database says 'Gallowsbough'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "278927",
+   "name '\u041e\u0447\u0438\u0449\u0435\u043d\u043d\u044b\u0439 \u043e\u0431\u043e\u0434\u043e\u043a', the database says 'Purified Loop'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "278958",
+   "name '\u041d\u0430\u0431\u0435\u0434\u0440\u0435\u043d\u043d\u0438\u043a\u0438 \u0432\u0435\u043b\u0438\u043a\u043e\u0433\u043e \u043c\u0435\u0434\u0432\u0435\u0434\u044f', the database says 'Greatbear Legguards'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "278991",
+   "name '\u0414\u0440\u0435\u0432\u043d\u0438\u0439 \u0432\u0435\u0440\u0434\u0438\u043a\u0442', the database says 'Ancient Verdict'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "279031",
    "name '\u041e\u0441\u043a\u0432\u0435\u0440\u043d\u0435\u043d\u043d\u044b\u0439 \u0448\u043b\u0435\u043c \u0441\u0442\u0440\u0430\u0436\u0430', the database says 'Corrupted Helm of the Warden'"
   ],
@@ -35772,6 +36059,13 @@
    "item",
    "280076",
    "name '\u0420\u043e\u0433\u0430 \u0412\u0430\u0440\u0440\u043e\u043a\u0441\u0430', the database says 'Horns of Varrox'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "280579",
+   "name '\u0421\u0435\u0440\u044b\u0439 \u0435\u0437\u0434\u043e\u0432\u043e\u0439 \u0441\u0430\u0431\u043b\u0435\u0437\u0443\u0431 \u0441\u0442\u0440\u0430\u0436\u0430', the database says 'Gray Warden Saber Mount'"
   ],
   [
    "held",
@@ -38977,7 +39271,7 @@
    "uf32e8563464f",
    "npc",
    "1860",
-   "name '\u0424\u0430\u043d\u043a\u0430\u0442\u0445\u0435', the database says 'Bizjub'"
+   "name '\u0424\u0430\u043d\u043a\u0430\u0442\u0445\u0435', the database says 'Sartaz'"
   ],
   [
    "held",
@@ -45205,13 +45499,13 @@
  ],
  "stats": {
   "relay-7diiwlb7g17l": {
-   "held": 13,
-   "ok": 508,
+   "held": 12,
+   "ok": 509,
    "removed": 0
   },
   "relay-e99rmfaltjmr": {
-   "held": 40,
-   "ok": 751,
+   "held": 43,
+   "ok": 1027,
    "removed": 0
   },
   "relay-fmh2tcimhii3": {
@@ -45250,8 +45544,8 @@
    "removed": 0
   },
   "u291dfdc68f12": {
-   "held": 35,
-   "ok": 997,
+   "held": 34,
+   "ok": 998,
    "removed": 0
   },
   "u3f88c0b30b7f": {
@@ -45260,28 +45554,28 @@
    "removed": 0
   },
   "u4d75d9779c1b": {
-   "held": 67,
-   "ok": 2781,
+   "held": 74,
+   "ok": 3000,
    "removed": 1
   },
   "u4f815cc1a4b6": {
-   "held": 57,
-   "ok": 1686,
-   "removed": 1
+   "held": 59,
+   "ok": 1719,
+   "removed": 2
   },
   "u526e7d695fad": {
-   "held": 64,
-   "ok": 2729,
+   "held": 69,
+   "ok": 2990,
    "removed": 29
   },
   "u61d6b1f8015a": {
-   "held": 4,
-   "ok": 862,
+   "held": 8,
+   "ok": 858,
    "removed": 0
   },
   "u673856c8f840": {
-   "held": 69,
-   "ok": 2100,
+   "held": 65,
+   "ok": 2104,
    "removed": 59
   },
   "u6dc422ef42ba": {
@@ -45290,23 +45584,23 @@
    "removed": 0
   },
   "u6f984c61879d": {
-   "held": 69,
-   "ok": 1640,
+   "held": 68,
+   "ok": 1641,
    "removed": 1
   },
   "u84d7aaace3be": {
-   "held": 86,
-   "ok": 3220,
+   "held": 85,
+   "ok": 3221,
    "removed": 49
   },
   "u8c967cb1ffe0": {
-   "held": 1067,
-   "ok": 540,
+   "held": 1069,
+   "ok": 538,
    "removed": 0
   },
   "u93a104862cce": {
    "held": 0,
-   "ok": 1615,
+   "ok": 1737,
    "removed": 73
   },
   "u9d49447a6009": {
@@ -45315,8 +45609,8 @@
    "removed": 1
   },
   "ua33bbe570418": {
-   "held": 56,
-   "ok": 2535,
+   "held": 57,
+   "ok": 2534,
    "removed": 0
   },
   "uae51eaa1f37e": {
@@ -45330,12 +45624,12 @@
    "removed": 0
   },
   "ucf7276ec3c14": {
-   "held": 128,
-   "ok": 5954,
+   "held": 127,
+   "ok": 5955,
    "removed": 1
   },
   "ud6ffba990f0b": {
-   "held": 934,
+   "held": 951,
    "ok": 1248,
    "removed": 0
   },
@@ -45345,13 +45639,13 @@
    "removed": 0
   },
   "ue5e94c147cc3": {
-   "held": 77,
-   "ok": 1611,
+   "held": 78,
+   "ok": 1610,
    "removed": 0
   },
   "uf32e8563464f": {
-   "held": 1854,
-   "ok": 2071,
+   "held": 1862,
+   "ok": 2063,
    "removed": 0
   }
  }
