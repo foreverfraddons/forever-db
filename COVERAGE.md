@@ -10,7 +10,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-768 spots checked against the known spawns: 6 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 52 more than a floor (6 yd) off the known spawn height.
+805 spots checked against the known spawns: 6 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 54 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -23,6 +23,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 | Key | Name | Continent | x | y | height | known height | players |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| c11026 | Sprite Jumpsprocket | 0 | -8351.5 | 646.1 | 80.8 | 96 | 1 |
 | c11069 | Jenova Stoneshield | 0 | -8432.3 | 556.5 | 66.6 | 95 | 1 |
 | c1285 | Thurman Mullby | 0 | -8830.5 | 598.6 | 61.9 | 96 | 1 |
 | c1286 | Edna Mullby | 0 | -8823.5 | 599.6 | 61.8 | 96 | 1 |
@@ -34,6 +35,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | c13435 | Khole Jinglepocket | 0 | -8810.3 | 640.9 | 61.4 | 94 | 1 |
 | c1351 | Brother Cassius | 0 | -8518.5 | 797.3 | 61.4 | 107 | 1 |
 | c15659 | Auctioneer Jaxon | 0 | -8813.3 | 661.9 | 61.2 | 97 | 1 |
+| c15659 | Auctioneer Jaxon | 0 | -8812.8 | 655.3 | 60.9 | 97 | 1 |
 | c1646 | Baros Alexston | 0 | -8549.5 | 721.0 | 58.9 | 102 | 1 |
 | c1749 | Lady Katrana Prestor | 0 | -8439.2 | 333.5 | 69.9 | 123 | 1 |
 | c2327 | Shaina Fuller | 0 | -8515.0 | 804.0 | 62.3 | 107 | 1 |
@@ -46,8 +48,6 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | c5499 | Lilyssia Nightbreeze | 0 | -8991.7 | 756.9 | 65.3 | 98 | 1 |
 | c5500 | Tel'Athir | 0 | -8987.6 | 757.7 | 64.6 | 98 | 1 |
 | c5505 | Theridran | 0 | -8739.8 | 1094.1 | 65.5 | 94 | 1 |
-| c5506 | Maldryn | 0 | -8749.7 | 1123.2 | 63.2 | 93 | 1 |
-| c5566 | Tannysa | 0 | -8969.8 | 778.6 | 61.4 | 96 | 1 |
 
 ## Spawn points far from the servers' spawns (spfar)
 

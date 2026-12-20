@@ -41,7 +41,7 @@
   "gnode": 150,
   "gofish": 33,
   "gofocus": 2805,
-  "gold": 2996,
+  "gold": 3002,
   "golock": 830,
   "hol": 23,
   "idg": 0,
@@ -49,7 +49,7 @@
   "idrop": 2766,
   "ieff": 9049,
   "iflight": 2,
-  "ihz": 757,
+  "ihz": 789,
   "iinfo": 19470,
   "ind": 502,
   "iprice": 17618,
@@ -58,7 +58,7 @@
   "itemx": 0,
   "kovrep": 41,
   "krep": 626,
-  "kxp": 1269,
+  "kxp": 1298,
   "lcrit": 6,
   "legacy": 6,
   "links": 0,
@@ -76,7 +76,7 @@
   "nspell": 3861,
   "nsvc": 3447,
   "nyi": 504,
-  "obj": 12499,
+  "obj": 12505,
   "odrop": 3787,
   "oskill": 53,
   "osummon": 0,
@@ -117,8 +117,8 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 3790,
-  "seenr": 1417,
+  "seen": 3794,
+  "seenr": 1449,
   "seff": 4008,
   "sfitem": 18,
   "sfobj": 137,
@@ -133,7 +133,7 @@
   "spell": 33176,
   "spf": 34,
   "spfar": 67,
-  "spm": 8398,
+  "spm": 8435,
   "spw": 15878,
   "spwz": 15112,
   "spz": 16547,
@@ -155,7 +155,7 @@
   "vend": 3826,
   "vendx": 28,
   "vlim": 296,
-  "vp": 578,
+  "vp": 581,
   "walls": 2,
   "wmo": 1081,
   "world": 3136,
@@ -166,10 +166,10 @@
   "zsub": 43
  },
  "dropTables": {
-  "built": 1797730924,
-  "kills": 230883,
-  "mobs": 3635,
-  "submissions": 223
+  "built": 1797742501,
+  "kills": 231258,
+  "mobs": 3636,
+  "submissions": 224
  },
  "fixes": 65,
  "gaps": {
@@ -177,7 +177,7 @@
   "objects with a gap": 5,
   "quests with a gap": 99
  },
- "hash": "380ee731e0dbf9e1",
+ "hash": "1a8ca19687c12adf",
  "recorded": {
   "newSpawns": 3,
   "questRewardsFromGame": 368
@@ -227,7 +227,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "94f5709",
+   "ref": "f6a4ba5",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -251,7 +251,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "d0bdfb3",
+   "ref": "72db3e1",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
