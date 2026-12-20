@@ -10,7 +10,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-818 spots checked against the known spawns: 6 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 54 more than a floor (6 yd) off the known spawn height.
+835 spots checked against the known spawns: 7 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 54 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | c3222 | Brave Wildrunner | 1 | -2209.3 | -396.9 | 143 | 1 |
 | c1738 | Deathguard Terrence | 0 | 2228.6 | 255.0 | 131 | 1 |
 | c3367 | Felika | 1 | 1737.3 | -4447.9 | 114 | 1 |
+| c10881 | Bluff Runner Windstrider | 1 | -1289.8 | 101.9 | 57 | 1 |
 | o2043 | Khadgar's Whisker | 0 | -1850.0 | -3047.2 | 54 | 1 |
 | c10665 | Junior Apothecary Holland | 0 | 2397.8 | 397.1 | 52 | 1 |
 
