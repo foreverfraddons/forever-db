@@ -41,7 +41,7 @@
   "gnode": 150,
   "gofish": 33,
   "gofocus": 2805,
-  "gold": 3052,
+  "gold": 3053,
   "golock": 830,
   "hol": 23,
   "idg": 3,
@@ -117,7 +117,7 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 3839,
+  "seen": 3841,
   "seenr": 1621,
   "seff": 4008,
   "sfitem": 18,
@@ -133,7 +133,7 @@
   "spell": 33176,
   "spf": 34,
   "spfar": 67,
-  "spm": 8535,
+  "spm": 8539,
   "spw": 15878,
   "spwz": 15112,
   "spz": 16547,
@@ -166,9 +166,9 @@
   "zsub": 43
  },
  "dropTables": {
-  "built": 1797795960,
-  "kills": 246249,
-  "mobs": 3664,
+  "built": 1797805269,
+  "kills": 247059,
+  "mobs": 3667,
   "submissions": 233
  },
  "fixes": 65,
@@ -177,7 +177,7 @@
   "objects with a gap": 5,
   "quests with a gap": 99
  },
- "hash": "7ac4501afe2e9327",
+ "hash": "b9c3f5d47de34bfc",
  "recorded": {
   "newSpawns": 3,
   "questRewardsFromGame": 368
@@ -227,7 +227,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "918c39e",
+   "ref": "6b1dd74",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -251,7 +251,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "e700cd8",
+   "ref": "c9f2777",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
