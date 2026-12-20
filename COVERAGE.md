@@ -10,7 +10,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-805 spots checked against the known spawns: 6 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 54 more than a floor (6 yd) off the known spawn height.
+818 spots checked against the known spawns: 6 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 54 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
