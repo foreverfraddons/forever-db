@@ -10,7 +10,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-893 spots checked against the known spawns: 7 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 57 more than a floor (6 yd) off the known spawn height.
+934 spots checked against the known spawns: 7 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 57 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | c1285 | Thurman Mullby | 0 | -8830.5 | 598.6 | 61.9 | 96 | 1 |
 | c1286 | Edna Mullby | 0 | -8823.5 | 599.6 | 61.8 | 96 | 1 |
 | c1287 | Marda Weller | 0 | -8790.4 | 612.5 | 61.4 | 97 | 1 |
-| c1289 | Gunther Weller | 0 | -8792.0 | 611.4 | 61.4 | 97 | 1 |
+| c1289 | Gunther Weller | 0 | -8792.0 | 611.4 | 61.3 | 97 | 1 |
 | c1289 | Gunther Weller | 0 | -8789.0 | 608.2 | 61.4 | 97 | 1 |
 | c1295 | Lara Moore | 0 | -8777.5 | 642.3 | 61.0 | 97 | 1 |
 | c1313 | Maria Lumere | 0 | -8985.7 | 755.3 | 64.6 | 98 | 1 |
