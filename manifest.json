@@ -1,7 +1,7 @@
 {
  "build": "2026-12-21",
  "chainPrereqs": 160,
- "combed": 63,
+ "combed": 65,
  "counts": {
   "abord": 833,
   "ach": 493,
@@ -36,12 +36,12 @@
   "fvend": 350,
   "gaps": 172,
   "gevent": 99,
-  "gift": 7,
+  "gift": 8,
   "glock": 53,
-  "gnode": 150,
+  "gnode": 152,
   "gofish": 33,
   "gofocus": 2805,
-  "gold": 3090,
+  "gold": 3115,
   "golock": 830,
   "hol": 23,
   "idg": 4,
@@ -49,7 +49,7 @@
   "idrop": 2766,
   "ieff": 9049,
   "iflight": 2,
-  "ihz": 913,
+  "ihz": 958,
   "iinfo": 19470,
   "ind": 502,
   "iprice": 17618,
@@ -58,7 +58,7 @@
   "itemx": 0,
   "kovrep": 41,
   "krep": 626,
-  "kxp": 1410,
+  "kxp": 1440,
   "lcrit": 6,
   "legacy": 6,
   "links": 0,
@@ -74,9 +74,9 @@
   "npc": 15112,
   "nrep": 1415,
   "nspell": 3861,
-  "nsvc": 3453,
+  "nsvc": 3454,
   "nyi": 504,
-  "obj": 12544,
+  "obj": 12560,
   "odrop": 3787,
   "oskill": 53,
   "osummon": 0,
@@ -110,15 +110,15 @@
   "repnpc": 43,
   "repquest": 72,
   "resp": 89,
-  "rew": 3299,
+  "rew": 3304,
   "rfac": 75,
   "rfaci": 75,
   "rmade": 2242,
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 3867,
-  "seenr": 1752,
+  "seen": 3903,
+  "seenr": 1833,
   "seff": 4008,
   "sfitem": 18,
   "sfobj": 137,
@@ -133,10 +133,10 @@
   "spell": 33176,
   "spf": 34,
   "spfar": 67,
-  "spm": 8622,
+  "spm": 8679,
   "spw": 15878,
   "spwz": 15112,
-  "spz": 16547,
+  "spz": 16548,
   "start": 718,
   "talent": 432,
   "taxi": 101,
@@ -155,7 +155,7 @@
   "vend": 3826,
   "vendx": 28,
   "vlim": 296,
-  "vp": 603,
+  "vp": 607,
   "walls": 2,
   "wmo": 1081,
   "world": 3136,
@@ -166,10 +166,10 @@
   "zsub": 43
  },
  "dropTables": {
-  "built": 1797870518,
-  "kills": 251653,
-  "mobs": 3670,
-  "submissions": 241
+  "built": 1797894874,
+  "kills": 256526,
+  "mobs": 3675,
+  "submissions": 245
  },
  "fixes": 65,
  "gaps": {
@@ -177,19 +177,19 @@
   "objects with a gap": 5,
   "quests with a gap": 99
  },
- "hash": "c16b331c9f6ca9de",
+ "hash": "f92542db871ee61e",
  "recorded": {
   "newSpawns": 3,
   "questRewardsFromGame": 368
  },
- "recordings": 67,
+ "recordings": 69,
  "schema": 1,
  "sourceList": [
   {
    "forever": true,
    "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
    "name": "questie",
-   "ref": "05524ae",
+   "ref": "8599550",
    "repo": "Questie/QuestieDB",
    "title": "QuestieDB (WoW Forever)"
   },
@@ -227,7 +227,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "58b3328",
+   "ref": "40492ec",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -235,7 +235,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "legacy",
-   "ref": "d4164e2",
+   "ref": "5499671",
    "repo": "cjber/legacy-forever",
    "title": "LegacyForever"
   },
@@ -243,7 +243,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "3d29d53",
+   "ref": "e7d8411",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
@@ -251,7 +251,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "9a4b88f",
+   "ref": "ad935d4",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
@@ -280,5 +280,5 @@
   }
  ],
  "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings",
- "waitingForComb": 72
+ "waitingForComb": 74
 }

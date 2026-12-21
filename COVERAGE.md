@@ -10,7 +10,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-934 spots checked against the known spawns: 7 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 57 more than a floor (6 yd) off the known spawn height.
+973 spots checked against the known spawns: 7 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 59 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -33,7 +33,8 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | c1289 | Gunther Weller | 0 | -8789.0 | 608.2 | 61.4 | 97 | 1 |
 | c1295 | Lara Moore | 0 | -8777.5 | 642.3 | 61.0 | 97 | 1 |
 | c1313 | Maria Lumere | 0 | -8985.7 | 755.3 | 64.6 | 98 | 1 |
-| c13435 | Khole Jinglepocket | 0 | -8810.3 | 640.9 | 61.4 | 94 | 1 |
+| c13435 | Khole Jinglepocket | 0 | -8810.3 | 640.9 | 61.1 | 94 | 1 |
+| c13436 | Guchie Jinglepocket | 0 | -8808.9 | 639.4 | 60.9 | 94 | 1 |
 | c1351 | Brother Cassius | 0 | -8518.5 | 797.3 | 61.4 | 107 | 1 |
 | c15659 | Auctioneer Jaxon | 0 | -8813.3 | 661.9 | 61.2 | 97 | 1 |
 | c15659 | Auctioneer Jaxon | 0 | -8812.8 | 655.3 | 60.9 | 97 | 1 |
@@ -43,12 +44,11 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | c2456 | Newton Burnside | 0 | -8931.7 | 615.3 | 78.2 | 100 | 1 |
 | c2879 | Karrina Mekenda | 0 | -8422.8 | 551.0 | 66.9 | 96 | 1 |
 | c313 | Theocritus | 0 | -9555.1 | -728.0 | 63.0 | 99 | 1 |
+| c313 | Theocritus | 0 | -9551.4 | -724.9 | 91.4 | 99 | 1 |
 | c4551 | Michael Garrett | 0 | 1566.5 | 263.0 | -66.1 | -43 | 1 |
 | c482 | Elling Trias | 0 | -8854.8 | 575.7 | 74.9 | 101 | 1 |
 | c5483 | Erika Tate | 0 | -8610.9 | 359.4 | 61.7 | 100 | 1 |
 | c5494 | Catherine Leland | 0 | -8802.1 | 765.1 | 60.3 | 96 | 1 |
-| c5499 | Lilyssia Nightbreeze | 0 | -8991.7 | 756.9 | 65.3 | 98 | 1 |
-| c5500 | Tel'Athir | 0 | -8987.6 | 757.7 | 64.6 | 98 | 1 |
 
 ## Spawn points far from the servers' spawns (spfar)
 
