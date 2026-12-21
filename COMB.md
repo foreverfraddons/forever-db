@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-21 00:45 UTC against the published database (data b9c3f5d47de34bfc). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-21 07:14 UTC against the published database (data 053ed329029b9380). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 43298 |
-| held (waiting for 2 players) | 7646 |
-| removed (junk / fake) | 226 |
+| kept | 44019 |
+| held (waiting for 2 players) | 7837 |
+| removed (junk / fake) | 228 |
 | recordings checked | 72 |
 
 ## Senders
@@ -25,26 +25,26 @@ Checked 2026-12-21 00:45 UTC against the published database (data b9c3f5d47de34b
 | u291dfdc68f12 | 998 | 34 | 0 |  |
 | u3f88c0b30b7f | 1 | 0 | 0 |  |
 | u4d75d9779c1b | 3115 | 74 | 1 |  |
-| u4f815cc1a4b6 | 1746 | 59 | 2 |  |
-| u526e7d695fad | 3147 | 83 | 29 |  |
-| u61d6b1f8015a | 1007 | 26 | 0 |  |
-| u673856c8f840 | 2243 | 66 | 60 |  |
+| u4f815cc1a4b6 | 1848 | 63 | 2 |  |
+| u526e7d695fad | 3221 | 86 | 30 |  |
+| u61d6b1f8015a | 1125 | 28 | 0 |  |
+| u673856c8f840 | 2390 | 72 | 61 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1641 | 68 | 1 |  |
 | u84d7aaace3be | 3950 | 107 | 56 |  |
 | u8c967cb1ffe0 | 629 | 1166 | 0 |  |
-| u93a104862cce | 1909 | 0 | 74 |  |
+| u93a104862cce | 2010 | 0 | 74 |  |
 | u9d49447a6009 | 2625 | 1908 | 1 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uae51eaa1f37e | 169 | 277 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
-| ucf7276ec3c14 | 6717 | 142 | 1 |  |
-| ud6ffba990f0b | 1284 | 969 | 0 |  |
+| ucf7276ec3c14 | 6824 | 146 | 1 |  |
+| ud6ffba990f0b | 1356 | 1141 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
 | uf32e8563464f | 2246 | 2155 | 0 |  |
 
-## Removed (226)
+## Removed (228)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176215 - bad or test name '|cFFfff468Soy|r |cFF1e66d3[58]|r'
@@ -59,6 +59,7 @@ Checked 2026-12-21 00:45 UTC against the published database (data b9c3f5d47de34b
 - `u526e7d695fad` resp c2554 - impossible respawn {'lo': 6, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c2555 - impossible respawn {'lo': 36, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c2556 - impossible respawn {'lo': 53, 'n': 0, 's': 0}
+- `u526e7d695fad` resp c256807 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c422 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c433 - impossible respawn {'lo': 54, 'n': 0, 's': 0}
 - `u526e7d695fad` resp c434 - impossible respawn {'lo': 10, 'n': 0, 's': 0}
@@ -98,6 +99,7 @@ Checked 2026-12-21 00:45 UTC against the published database (data b9c3f5d47de34b
 - `u673856c8f840` resp c251199 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u673856c8f840` resp c2556 - impossible respawn {'lo': 70, 'n': 0, 's': 0}
 - `u673856c8f840` resp c2559 - impossible respawn {'lo': 38, 'n': 0, 's': 0}
+- `u673856c8f840` resp c256807 - impossible respawn {'hi': 394, 'lo': 10, 'n': 0, 's': 0}
 - `u673856c8f840` resp c260422 - impossible respawn {'hi': 86, 'lo': 80, 'n': 0, 's': 0}
 - `u673856c8f840` resp c260444 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u673856c8f840` resp c260826 - impossible respawn {'lo': 86, 'n': 0, 's': 0}
@@ -273,7 +275,7 @@ Checked 2026-12-21 00:45 UTC against the published database (data b9c3f5d47de34b
 - `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (7646)
+## Held (7837)
 
 - `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of Intellect'
 - `relay-7diiwlb7g17l` item 15231 - name 'Splitting Hatchet of the Bandit', the database says 'Splitting Hatchet'
@@ -575,4 +577,4 @@ Checked 2026-12-21 00:45 UTC against the published database (data b9c3f5d47de34b
 - `relay-rx3arspcuu2o` item 14131 - name 'Ritual Belt of Stamina', the database says 'Ritual Belt'
 - `relay-rx3arspcuu2o` item 14164 - name 'Pagan Belt of Shadow Protection', the database says 'Pagan Belt'
 - `relay-rx3arspcuu2o` item 15306 - name 'Feral Bindings of the Monkey', the database says 'Feral Bindings'
-- ... and 7346 more (comb.json has them all)
+- ... and 7537 more (comb.json has them all)
