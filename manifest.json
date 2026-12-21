@@ -92,7 +92,7 @@
   "qinfo": 411,
   "qmiss": 32,
   "qnoclient": 782,
-  "qrep": 3660,
+  "qrep": 3670,
   "qreplaced": 17,
   "qrw": 4236,
   "qsp": 181,
@@ -108,7 +108,7 @@
   "repitem": 43,
   "repkill": 15,
   "repnpc": 43,
-  "repquest": 71,
+  "repquest": 72,
   "resp": 89,
   "rew": 3271,
   "rfac": 75,
@@ -177,7 +177,7 @@
   "objects with a gap": 5,
   "quests with a gap": 99
  },
- "hash": "b5990941aa1bff1e",
+ "hash": "053ed329029b9380",
  "recorded": {
   "newSpawns": 3,
   "questRewardsFromGame": 368
@@ -227,7 +227,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "9642e94",
+   "ref": "33e8b71",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
