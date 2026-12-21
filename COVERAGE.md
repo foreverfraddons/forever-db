@@ -1,4 +1,4 @@
-# What ForeverDB still lacks (ForeverDB 2026-12-20)
+# What ForeverDB still lacks (ForeverDB 2026-12-21)
 
 Quests, quest givers / enders, vendors and trainers the database has no giver, ender, spot, details or name for yet. ForeverDB_Collector fills these in as players meet them (the gaps are also in the database itself: `gaps`). Letters: g no giver, e no ender, s giver without a spot, t ender without a spot, x no quest details, n no title / name.
 
@@ -10,7 +10,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-846 spots checked against the known spawns: 7 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 54 more than a floor (6 yd) off the known spawn height.
+886 spots checked against the known spawns: 7 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 57 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | Key | Name | Continent | x | y | height | known height | players |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | c11026 | Sprite Jumpsprocket | 0 | -8351.5 | 646.1 | 80.8 | 96 | 1 |
-| c11069 | Jenova Stoneshield | 0 | -8432.3 | 556.5 | 66.6 | 95 | 1 |
+| c11069 | Jenova Stoneshield | 0 | -8432.3 | 556.5 | 66.7 | 95 | 1 |
 | c1285 | Thurman Mullby | 0 | -8830.5 | 598.6 | 61.9 | 96 | 1 |
 | c1286 | Edna Mullby | 0 | -8823.5 | 599.6 | 61.8 | 96 | 1 |
 | c1287 | Marda Weller | 0 | -8790.4 | 612.5 | 61.4 | 97 | 1 |
@@ -41,6 +41,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | c1749 | Lady Katrana Prestor | 0 | -8439.2 | 333.5 | 69.9 | 123 | 1 |
 | c2327 | Shaina Fuller | 0 | -8515.0 | 804.0 | 62.3 | 107 | 1 |
 | c2456 | Newton Burnside | 0 | -8931.7 | 615.3 | 78.2 | 100 | 1 |
+| c2879 | Karrina Mekenda | 0 | -8422.8 | 551.0 | 66.9 | 96 | 1 |
 | c313 | Theocritus | 0 | -9555.1 | -728.0 | 63.0 | 99 | 1 |
 | c4551 | Michael Garrett | 0 | 1566.5 | 263.0 | -66.1 | -43 | 1 |
 | c482 | Elling Trias | 0 | -8854.8 | 575.7 | 74.9 | 101 | 1 |
@@ -48,7 +49,6 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | c5494 | Catherine Leland | 0 | -8802.1 | 765.1 | 60.3 | 96 | 1 |
 | c5499 | Lilyssia Nightbreeze | 0 | -8991.7 | 756.9 | 65.3 | 98 | 1 |
 | c5500 | Tel'Athir | 0 | -8987.6 | 757.7 | 64.6 | 98 | 1 |
-| c5505 | Theridran | 0 | -8739.8 | 1094.1 | 65.5 | 94 | 1 |
 
 ## Spawn points far from the servers' spawns (spfar)
 
