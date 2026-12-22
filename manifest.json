@@ -177,7 +177,7 @@
   "objects with a gap": 5,
   "quests with a gap": 99
  },
- "hash": "08802a45b3e90770",
+ "hash": "59b0a1eae1a9a646",
  "recorded": {
   "newSpawns": 3,
   "questRewardsFromGame": 368
@@ -227,7 +227,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "6ab8e0c",
+   "ref": "be3a26a",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
