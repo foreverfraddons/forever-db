@@ -19,7 +19,7 @@ Sources in priority order: clientloc, spells, client, questie, att, vmangos, cma
 | terrain | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 | inflight | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) | 0 (0 only here) |
 
-Merged: npc 15937, obj 12142, item 32349, quest 6432, qg 5753, qe 6125, vend 3943, rew 3259, drop 11402, odrop 3787, idrop 2750, qx 6150, nfac 7681, dng 239, ind 497, spwz 15112, taxi 101, umap 60, umaa 61, area 1421, ach 493, ctree 6799, crit 3413, mtree 2900, hol 23, sla 7390, ieff 9049, seff 4008, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 44, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 488, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3861, toy 22, spell 33176, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17618, golock 830, gofish 33, smake 3384, lockpick 49, glock 53, tcost 313, iflight 2, slagone 1121, sbuild 1, sobj 436, isparse 19470, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19470, qclient 6715, start 718, world 3136, spw 15879, spz 16557, qtext 6115
+Merged: npc 15937, obj 12142, item 32349, quest 6432, qg 5753, qe 6125, vend 3943, rew 3259, drop 11402, odrop 3787, idrop 2750, qx 6150, nfac 7681, dng 239, ind 497, spwz 15112, taxi 101, umap 60, umaa 61, area 1421, ach 493, ctree 6799, crit 3413, mtree 2900, hol 23, sla 7390, ieff 9049, seff 4008, tset 9, bpet 122, ctun 104, wmo 1081, legacy 6, lcrit 6, explore 44, spf 34, zbord 58, abord 833, agrid 6, tgrid 6, qrw 4132, ptl 0, qwk 0, qgreet 200, nyi 488, trainer 556, tspell 1882, vlim 298, nsvc 3335, nevent 342, gevent 99, nspell 3861, toy 22, spell 33186, talent 432, ttab 27, iset 545, sfocus 246, gofocus 2805, petstats 26, iprice 17618, golock 830, gofish 33, smake 3384, lockpick 49, glock 53, tcost 313, iflight 2, slagone 1121, sbuild 1, sobj 436, isparse 19470, nftmpl 10384, rfac 75, ftrep 161, rfaci 75, qrepb 2678, krep 626, idis 6648, dloot 37, drule 1, iinfo 19470, qclient 6715, start 718, world 3136, spw 15879, spz 16557, qtext 6115
 
 Forever-only entries (only the Forever source has them): npc 5155, obj 768, item 5223, quest 268
 
@@ -252,4 +252,4 @@ Drop rates compared across 2+ sources: 231978, differing more than 3x: 6776
 - 5492: {"questie": "Church of the Holy Light", "vmangos": "Paladin Trainer", "cmangos": "Paladin Trainer"} -> chose 'Church of the Holy Light'
 - 6777: {"questie": "Specialty Engineer", "vmangos": "Speciality Engineer", "cmangos": "Speciality Engineer"} -> chose 'Specialty Engineer'
 
-- **Navmesh out of date:** built from 1.60.1.71346, newest client 1.60.1.71542
+- **Navmesh out of date:** built from 1.60.1.71346, newest client 1.60.1.71619

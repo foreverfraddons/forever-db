@@ -12535,13 +12535,13 @@ t[128]={ad="Absorbs magic damage.",base=36,cast=0,d="Removes all magic effects f
 t[130]={ad="Slows falling speed.",base=12,cast=0,cost=40,d="Slows falling speed for 30 sec.",dur=30000,gcd=1500,lvl=12,n="Slow Fall",reag={[17056]=1},rng={0,0},school=64}
 t[131]={ad="Waterbreathing.",cast=0,cost=50,d="Allows the target to breathe underwater for 10 min.",dur=600000,gcd=1500,lvl=22,n="Water Breathing",reag={[17057]=1},rng={0,30},school=8}
 t[132]={ad="Detect lesser invisibility.",cast=0,cost=50,d="Allows the friendly target to detect lesser invisibility for 10 min.",dur=600000,gcd=1500,lvl=26,n="Detect Invisibility",r="Rank 1",rng={0,30},school=32}
-t[133]={ad="1 Fire damage every $t2 seconds.",base=1,cast=1500,cost=30,d="Hurls a fiery ball that causes 18 Fire damage and an additional $o2 Fire damage over 4 sec.",dur=4000,gcd=1500,lvl=1,max=5,n="Fireball",r="Rank 1",rng={0,35},school=4}
+t[133]={ad="1 Fire damage every $t2 seconds.",base=1,cast=1500,cost=30,d="Hurls a fiery ball that causes 20 Fire damage and an additional $o2 Fire damage over 4 sec.",dur=4000,gcd=1500,lvl=1,max=5,n="Fireball",r="Rank 1",rng={0,35},school=4}
 t[134]={ad="Inflicting 5 Fire damage to nearby enemies every $t1 sec.",cast=1000,ccd=15000,d="Surrounds an ally with a shield of flame that inflicts 5 Fire damage to nearby enemies every $t1 sec.  Lasts 1 min.",dur=60000,lvl=9,max=22,n="Fire Shield",rng={0,30},school=4}
 t[136]={ad="Heals 25 every second.",base=12,cast=0,cost=50,d="Heals your pet 25 health every second while you focus.  Lasts 5 sec.",dur=5000,gcd=1500,lvl=12,n="Mend Pet",r="Rank 1",rng={0,20},school=8}
 t[139]={ad="Healing 9 damage every $t1 seconds.",base=8,cast=0,cost=30,d="Heals the target of $o1 damage over 15 sec.",dur=15000,gcd=1500,lvl=8,max=13,n="Renew",r="Rank 1",rng={0,40},school=2}
 t[142]={cast=2000,cost=10,n="New Magic Missile (Test)",rng={0,40},school=2}
-t[143]={ad="1 Fire damage every $t2 seconds.",base=6,cast=2000,cost=45,d="Hurls a fiery ball that causes 32 Fire damage and an additional $o2 Fire damage over 6 sec.",dur=6000,gcd=1500,lvl=6,max=10,n="Fireball",r="Rank 2",rng={0,35},school=4}
-t[145]={ad="2 Fire damage every $t2 seconds.",base=12,cast=2500,cost=65,d="Hurls a fiery ball that causes 51 Fire damage and an additional $o2 Fire damage over 6 sec.",dur=6000,gcd=1500,lvl=12,max=16,n="Fireball",r="Rank 3",rng={0,35},school=4}
+t[143]={ad="1 Fire damage every $t2 seconds.",base=6,cast=2000,cost=45,d="Hurls a fiery ball that causes 36 Fire damage and an additional $o2 Fire damage over 6 sec.",dur=6000,gcd=1500,lvl=6,max=10,n="Fireball",r="Rank 2",rng={0,35},school=4}
+t[145]={ad="2 Fire damage every $t2 seconds.",base=12,cast=2500,cost=65,d="Hurls a fiery ball that causes 58 Fire damage and an additional $o2 Fire damage over 6 sec.",dur=6000,gcd=1500,lvl=12,max=16,n="Fireball",r="Rank 3",rng={0,35},school=4}
 t[168]={ad="Increases Armor by 30 and may slow attackers.",base=1,cast=0,cost=60,d="Increases Armor by 30.  If an enemy strikes the caster, they may have their movement slowed by 30% and the time between their attacks increased by 25% for 5 sec.  Only one type of Armor spell can be active on the Mage at any time.  Lasts 30 min.",dur=1800000,gcd=1500,lvl=1,n="Frost Armor",r="Rank 1",rng={0,0},school=16}
 t[172]={ad="10 Shadow damage every $t1 seconds.",base=4,cast=2000,cost=35,d="Corrupts the target, causing $o1 Shadow damage over 12 sec.",dur=12000,gcd=1500,lvl=4,max=9,n="Corruption",r="Rank 1",rng={0,30},school=32}
 t[184]={ad="Inflicting 15 Fire damage to nearby enemies every $t1 sec.",cast=1000,ccd=15000,d="Surrounds an ally with a shield of flame that inflicts 15 Fire damage to nearby enemies every $t1 sec.  Lasts 1 min.",dur=60000,lvl=24,max=37,n="Fire Shield II",rng={0,30},school=4}
@@ -13282,9 +13282,9 @@ t[2132]={cast=0,n="Freeze",rng={0,100},school=1}
 t[2133]={cast=0,n="Freeze II",rng={0,100},school=1}
 t[2134]={cast=0,n="Freeze III",rng={0,100},school=1}
 t[2135]={cast=0,n="Freeze IV",rng={0,100},school=1}
-t[2136]={base=6,cast=0,ccd=8000,cost=40,d="Blasts the enemy for 28 Fire damage.",gcd=1500,lvl=6,max=11,n="Fire Blast",r="Rank 1",rng={0,20},school=4}
-t[2137]={base=14,cast=0,ccd=8000,cost=75,d="Blasts the enemy for 58 Fire damage.",gcd=1500,lvl=14,max=19,n="Fire Blast",r="Rank 2",rng={0,20},school=4}
-t[2138]={base=22,cast=0,ccd=8000,cost=115,d="Blasts the enemy for 100 Fire damage.",gcd=1500,lvl=22,max=27,n="Fire Blast",r="Rank 3",rng={0,20},school=4}
+t[2136]={base=6,cast=0,ccd=8000,cost=40,d="Blasts the enemy for 31 Fire damage.",gcd=1500,lvl=6,max=11,n="Fire Blast",r="Rank 1",rng={0,20},school=4}
+t[2137]={base=14,cast=0,ccd=8000,cost=75,d="Blasts the enemy for 63 Fire damage.",gcd=1500,lvl=14,max=19,n="Fire Blast",r="Rank 2",rng={0,20},school=4}
+t[2138]={base=22,cast=0,ccd=8000,cost=115,d="Blasts the enemy for 109 Fire damage.",gcd=1500,lvl=22,max=27,n="Fire Blast",r="Rank 3",rng={0,20},school=4}
 t[2139]={base=24,cast=0,ccd=30000,cost=100,d="Counters the enemy's spellcast, preventing any spell from that school of magic from being cast for 10 sec.  Generates a high amount of threat.",dur=10000,lvl=24,n="Counterspell",rng={0,30},school=64}
 t[2140]={ad="Movement slowed by 70%.",cast=0,dur=15000,lvl=15,n="Stasis Effect",r="Rank 1",rng={0,20},school=8}
 t[2147]={ad="Healing for 4752 every $t1 seconds",cast=0,d="Periodic healing",dur=-1,n="Mending",rng={0,50000},school=8}
@@ -13595,7 +13595,7 @@ t[2943]={ad="Melee attack power reduced by 43.",base=10,cast=0,d="$@spelldesc265
 t[2944]={ad="Causes 16 damage every $t1 seconds, healing the caster.",base=20,cast=0,ccd=24000,cost=215,d="Afflicts the target with a disease that causes $o1 Shadow damage over 24 sec.  Damage caused by the Devouring Plague heals the caster.",dur=24000,gcd=1500,lvl=20,n="Devouring Plague",r="Rank 1",rng={0,30},school=32}
 t[2946]={cast=0,n="Dark Sacrifice",r="Rank 1",rng={0,100},school=1}
 t[2947]={ad="Does $w1 Fire damage to attacker when struck.",base=14,cast=0,cost=60,d="Surrounds the target in a shield of fire.  Every strike against the target causes 5 Fire damage to the attacker.  Lasts 3 min.  Your pet cannot cast Fire Shield on itself.",dur=180000,gcd=1500,lvl=14,n="Fire Shield",r="Rank 1",rng={0,30},school=4}
-t[2948]={base=22,cast=1500,cost=50,d="Scorch the enemy for 39 Fire damage.",gcd=1500,lvl=22,max=26,n="Scorch",r="Rank 1",rng={0,30},school=4}
+t[2948]={base=22,cast=1500,cost=50,d="Scorch the enemy for 44 Fire damage.",gcd=1500,lvl=22,max=26,n="Scorch",r="Rank 1",rng={0,30},school=4}
 t[2949]={cast=0,n="Fire Shield",r="Rank 1",rng={0,100},school=1}
 t[2950]={cast=0,n="Anti-Holy",r="Rank 2",rng={0,100},school=1}
 t[2951]={cast=3000,ccd=6000,cost=32,d="Blasts all enemies in a 10 yard radius with 95 flame damage.",lvl=36,n="Hellfire III",rng={0,30},school=4}
@@ -13679,7 +13679,7 @@ t[3132]={ad="6 Frost damage inflicted every $t1 sec.\nMovement speed reduced by 
 t[3133]={cast=1000,ccd=30000,cost=15,dur=30000,lvl=26,n="Beast Claws III",rng={0,0},school=8}
 t[3136]={ad="Attack speed increased by 33%.",cast=0,ccd=30000,d="Increases the attack speed of nearby allies by 33% for 10 sec.",dur=10000,lvl=19,n="Frenzied Command",rng={0,30},school=8}
 t[3137]={cast=0,lvl=26,n="Abolish Poison Effect",rng={0,0},school=8}
-t[3140]={ad="3 Fire damage every $t2 seconds.",base=18,cast=3000,cost=95,d="Hurls a fiery ball that causes 77 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=18,max=22,n="Fireball",r="Rank 4",rng={0,35},school=4}
+t[3140]={ad="3 Fire damage every $t2 seconds.",base=18,cast=3000,cost=95,d="Hurls a fiery ball that causes 87 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=18,max=22,n="Fireball",r="Rank 4",rng={0,35},school=4}
 t[3143]={ad="Stunned.",cast=1000,d="Inflicts 35 Frost damage to nearby enemies, stunning them for 3 sec.",dur=3000,lvl=12,n="Glacial Roar",rng={0,5},school=16}
 t[3145]={ad="Movement speed reduced by 50%.",cast=0,ccd=15000,d="Reduces an enemy's movement speed by 50% for 5 sec.",dur=5000,lvl=15,n="Icy Grasp",rng={0,5},school=16}
 t[3146]={ad="Strength reduced by 4.\nAgility reduced by 4.",cast=1000,ccd=30000,d="Reduces nearby enemies' Strength by 4 and Agility by 4 for 30 sec.",dur=30000,lvl=15,n="Daunting Growl",rng={0,5},school=1}
@@ -14817,9 +14817,9 @@ t[5138]={ad="Drains 42 Mana each second to the caster.",base=24,cast=0,cost=95,d
 t[5140]={cast=2000,d="Perfect for destroying flying machines.",n="Detonate",rng={0,40},school=1}
 t[5141]={cast=0,dur=-1,lvl=20,n="Eject Sneed",rng={0,0},school=1}
 t[5142]={cast=0,d="Changes the caster's image into a that of a ghoul.",dur=-1,lvl=1,n="Trogg Form",rng={0,0},school=1}
-t[5143]={base=8,cast=0,cost=85,d="Launches Arcane Missiles at the enemy, causing 24 Arcane damage each second for 3 sec.",dur=3000,gcd=1500,lvl=8,max=12,n="Arcane Missiles",r="Rank 1",rng={0,30},school=64}
-t[5144]={base=16,cast=0,cost=140,d="Launches Arcane Missiles at the enemy, causing 34 Arcane damage each second for 4 sec.",dur=4000,gcd=1500,lvl=16,max=20,n="Arcane Missiles",r="Rank 2",rng={0,30},school=64}
-t[5145]={base=24,cast=0,cost=235,d="Launches Arcane Missiles at the enemy, causing 47 Arcane damage each second for 5 sec.",dur=5000,gcd=1500,lvl=24,max=28,n="Arcane Missiles",r="Rank 3",rng={0,30},school=64}
+t[5143]={base=8,cast=0,cost=85,d="Launches Arcane Missiles at the enemy, causing 27 Arcane damage each second for 3 sec.",dur=3000,gcd=1500,lvl=8,max=12,n="Arcane Missiles",r="Rank 1",rng={0,30},school=64}
+t[5144]={base=16,cast=0,cost=140,d="Launches Arcane Missiles at the enemy, causing 38 Arcane damage each second for 4 sec.",dur=4000,gcd=1500,lvl=16,max=20,n="Arcane Missiles",r="Rank 2",rng={0,30},school=64}
+t[5145]={base=24,cast=0,cost=235,d="Launches Arcane Missiles at the enemy, causing 53 Arcane damage each second for 5 sec.",dur=5000,gcd=1500,lvl=24,max=28,n="Arcane Missiles",r="Rank 3",rng={0,30},school=64}
 t[5149]={cast=0,d="Lets you train your pet with various abilities that you have learned how to teach.",lvl=10,n="Beast Training",rng={0,0},school=1}
 t[5159]={ad="$o1 Fire damage inflicted over 20 sec.\nMovement speed reduced by 40%.",cast=1500,d="Inflicts $o1 Fire damage to nearby enemies and reduces their movement speed by 40% for 20 sec.",dur=20000,lvl=18,n="Melt Ore",rng={0,5},school=4}
 t[5161]={cast=3000,d="This dig rat is still struggling, why don't you let it go?",dur=-1,lvl=1,n="Revive Dig Rat",rng={0,0},school=8}
@@ -15895,9 +15895,9 @@ t[7259]={cast=3000,n="Nature Protection Potion",reag={[3357]=1,[3372]=1,[3820]=1
 t[7265]={cast=0,dur=5000,n="ABOUT TO SPAWN",rng={0,0},school=1}
 t[7266]={cast=0,dur=-1,n="Duel",rng={0,10},school=1}
 t[7267]={cast=0,dur=3000,n="Grovel",rng={0,0},school=1}
-t[7268]={base=8,cast=0,d="Launches an Arcane Missile at the enemy, causing 24 Arcane damage.",lvl=8,max=12,n="Arcane Missile",r="Rank 1",rng={0,30},school=64}
-t[7269]={base=16,cast=0,d="Launches an Arcane Missile at the enemy, causing 34 Arcane damage.",lvl=16,max=20,n="Arcane Missiles",r="Rank 2",rng={0,30},school=64}
-t[7270]={base=24,cast=0,d="Launches an Arcane Missile at the enemy, causing 47 Arcane damage.",lvl=24,max=28,n="Arcane Missiles",r="Rank 3",rng={0,30},school=64}
+t[7268]={base=8,cast=0,d="Launches an Arcane Missile at the enemy, causing 27 Arcane damage.",lvl=8,max=12,n="Arcane Missile",r="Rank 1",rng={0,30},school=64}
+t[7269]={base=16,cast=0,d="Launches an Arcane Missile at the enemy, causing 38 Arcane damage.",lvl=16,max=20,n="Arcane Missiles",r="Rank 2",rng={0,30},school=64}
+t[7270]={base=24,cast=0,d="Launches an Arcane Missile at the enemy, causing 53 Arcane damage.",lvl=24,max=28,n="Arcane Missiles",r="Rank 3",rng={0,30},school=64}
 t[7272]={ad="Chance to hit with attacks reduced by 30%.",cast=0,d="Reduces nearby enemies' chance to hit with attacks by 30% for 12 sec.",dur=12000,lvl=6,n="Dust Cloud",rng={0,0},school=8}
 t[7273]={cast=0,ccd=1000,dur=-1,lvl=1,n="Lightning Hide",r="Rank 1",rng={0,0},school=8}
 t[7276]={cast=0,dur=-1,lvl=1,n="Poison Proc",rng={0,0},school=1}
@@ -16664,18 +16664,18 @@ t[8396]={cast=0,d="Summons and dismisses a rideable tallstrider.",dur=-1,lvl=1,n
 t[8397]={cast=0,d="2% chance when struck in melee to gain a holy shield, absorbing 216 damage for 15 sec. This chance is doubled in Wasteland and Haunted areas.",lvl=35,n="Uther's Light",rng={0,0},school=1}
 t[8398]={ad="Movement speed reduced by 50%.",cast=2000,cost=180,d="Inflicts 1362.3 Frost damage to nearby enemies, reducing their movement speed by 50% for 8 sec.",dur=8000,lvl=20,n="Frostbolt Volley",rng={0,30},school=16}
 t[8399]={ad="Asleep.",cast=1300,cost=80,d="Puts nearby enemies to sleep for up to 10 sec. Any damage caused will awaken them.",dur=10000,lvl=20,n="Sleep",rng={0,30},school=32}
-t[8400]={ad="4 Fire damage every $t2 seconds.",base=24,cast=3500,cost=140,d="Hurls a fiery ball that causes 120 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=24,max=28,n="Fireball",r="Rank 5",rng={0,35},school=4}
-t[8401]={ad="6 Fire damage every $t2 seconds.",base=30,cast=3500,cost=185,d="Hurls a fiery ball that causes 153 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=30,max=34,n="Fireball",r="Rank 6",rng={0,35},school=4}
-t[8402]={ad="6 Fire damage every $t2 seconds.",base=36,cast=3500,cost=220,d="Hurls a fiery ball that causes 187 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=36,max=40,n="Fireball",r="Rank 7",rng={0,35},school=4}
+t[8400]={ad="4 Fire damage every $t2 seconds.",base=24,cast=3500,cost=140,d="Hurls a fiery ball that causes 136 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=24,max=28,n="Fireball",r="Rank 5",rng={0,35},school=4}
+t[8401]={ad="6 Fire damage every $t2 seconds.",base=30,cast=3500,cost=185,d="Hurls a fiery ball that causes 173 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=30,max=34,n="Fireball",r="Rank 6",rng={0,35},school=4}
+t[8402]={ad="6 Fire damage every $t2 seconds.",base=36,cast=3500,cost=220,d="Hurls a fiery ball that causes 211 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=36,max=40,n="Fireball",r="Rank 7",rng={0,35},school=4}
 t[8406]={ad="Movement slowed by $w1%.",base=26,cast=3000,cost=100,d="Launches a bolt of frost at the enemy, causing ${104$*$<frostdamage>} to ${$M2*$<frostdamage>}  Frost damage and slowing movement speed by 40% for 7 sec.",dur=7000,gcd=1500,lvl=26,max=30,n="Frostbolt",r="Rank 5",rng={0,30},school=16}
 t[8407]={ad="Movement slowed by $w1%.",base=32,cast=3000,cost=130,d="Launches a bolt of frost at the enemy, causing ${134$*$<frostdamage>} to ${$M2*$<frostdamage>}  Frost damage and slowing movement speed by 40% for 8 sec.",dur=8000,gcd=1500,lvl=32,max=36,n="Frostbolt",r="Rank 6",rng={0,30},school=16}
 t[8408]={ad="Movement slowed by $w1%.",base=38,cast=3000,cost=160,d="Launches a bolt of frost at the enemy, causing ${181$*$<frostdamage>} to ${$M2*$<frostdamage>}  Frost damage and slowing movement speed by 40% for 8 sec.",dur=8000,gcd=1500,lvl=38,max=42,n="Frostbolt",r="Rank 7",rng={0,30},school=16}
-t[8412]={base=30,cast=0,ccd=8000,cost=165,d="Blasts the enemy for 163 Fire damage.",gcd=1500,lvl=30,max=35,n="Fire Blast",r="Rank 4",rng={0,20},school=4}
-t[8413]={base=38,cast=0,ccd=8000,cost=220,d="Blasts the enemy for 236 Fire damage.",gcd=1500,lvl=38,max=43,n="Fire Blast",r="Rank 5",rng={0,20},school=4}
-t[8416]={base=32,cast=0,cost=320,d="Launches Arcane Missiles at the enemy, causing 66 Arcane damage each second for 5 sec.",dur=5000,gcd=1500,lvl=32,max=36,n="Arcane Missiles",r="Rank 4",rng={0,30},school=64}
-t[8417]={base=40,cast=0,cost=410,d="Launches Arcane Missiles at the enemy, causing 95 Arcane damage each second for 5 sec.",dur=5000,gcd=1500,lvl=40,max=44,n="Arcane Missiles",r="Rank 5",rng={0,30},school=64}
-t[8418]={base=40,cast=0,d="Launches an Arcane Missile at the enemy, causing 95 Arcane damage.",lvl=40,max=44,n="Arcane Missiles",r="Rank 5",rng={0,30},school=64}
-t[8419]={base=32,cast=0,d="Launches an Arcane Missile at the enemy, causing 66 Arcane damage.",lvl=32,max=36,n="Arcane Missiles",r="Rank 4",rng={0,30},school=64}
+t[8412]={base=30,cast=0,ccd=8000,cost=165,d="Blasts the enemy for 178 Fire damage.",gcd=1500,lvl=30,max=35,n="Fire Blast",r="Rank 4",rng={0,20},school=4}
+t[8413]={base=38,cast=0,ccd=8000,cost=220,d="Blasts the enemy for 257 Fire damage.",gcd=1500,lvl=38,max=43,n="Fire Blast",r="Rank 5",rng={0,20},school=4}
+t[8416]={base=32,cast=0,cost=320,d="Launches Arcane Missiles at the enemy, causing 75 Arcane damage each second for 5 sec.",dur=5000,gcd=1500,lvl=32,max=36,n="Arcane Missiles",r="Rank 4",rng={0,30},school=64}
+t[8417]={base=40,cast=0,cost=410,d="Launches Arcane Missiles at the enemy, causing 107 Arcane damage each second for 5 sec.",dur=5000,gcd=1500,lvl=40,max=44,n="Arcane Missiles",r="Rank 5",rng={0,30},school=64}
+t[8418]={base=40,cast=0,d="Launches an Arcane Missile at the enemy, causing 107 Arcane damage.",lvl=40,max=44,n="Arcane Missiles",r="Rank 5",rng={0,30},school=64}
+t[8419]={base=32,cast=0,d="Launches an Arcane Missile at the enemy, causing 75 Arcane damage.",lvl=32,max=36,n="Arcane Missiles",r="Rank 4",rng={0,30},school=64}
 t[8422]={ad="33 Fire damage every $t3.",base=32,cast=3000,cost=490,d="Calls down a pillar of fire, burning all enemies within the area for 173 Fire damage and an additional ${33*4} Fire damage over 8 sec. Only one Flamestrike can be active per Mage at a time.",dur=8000,gcd=1500,lvl=32,max=37,n="Flamestrike",r="Rank 3",rng={0,30},school=4}
 t[8423]={ad="47 Fire damage every $t3.",base=40,cast=3000,cost=650,d="Calls down a pillar of fire, burning all enemies within the area for 246 Fire damage and an additional ${47*4} Fire damage over 8 sec. Only one Flamestrike can be active per Mage at a time.",dur=8000,gcd=1500,lvl=40,max=45,n="Flamestrike",r="Rank 4",rng={0,30},school=4}
 t[8427]={ad="62 Frost damage every $t3 $lsecond:seconds;.",base=36,cast=0,cost=720,d="Ice shards pelt the target area doing ${62*8 sec*$<frostdamage>} Frost damage over 8 sec.",dur=8000,gcd=1500,lvl=36,max=41,n="Blizzard",r="Rank 3",rng={0,30},school=16}
@@ -16687,9 +16687,9 @@ t[8437]={base=22,cast=0,cost=120,d="Causes an explosion of arcane magic around t
 t[8438]={base=30,cast=0,cost=185,d="Causes an explosion of arcane magic around the caster, causing 94 Arcane damage to all targets within $a1 yards.",gcd=1500,lvl=30,max=35,n="Arcane Explosion",r="Rank 3",rng={0,0},school=64}
 t[8439]={base=38,cast=0,cost=250,d="Causes an explosion of arcane magic around the caster, causing 135 Arcane damage to all targets within $a1 yards.",gcd=1500,lvl=38,max=43,n="Arcane Explosion",r="Rank 4",rng={0,0},school=64}
 t[8443]={base=12,cast=0,lvl=12,max=17,n="Fire Nova",r="Rank 1",rng={0,0},school=4}
-t[8444]={base=28,cast=1500,cost=65,d="Scorch the enemy for 55 Fire damage.",gcd=1500,lvl=28,max=32,n="Scorch",r="Rank 2",rng={0,30},school=4}
-t[8445]={base=34,cast=1500,cost=80,d="Scorch the enemy for 69 Fire damage.",gcd=1500,lvl=34,max=38,n="Scorch",r="Rank 3",rng={0,30},school=4}
-t[8446]={base=40,cast=1500,cost=100,d="Scorch the enemy for 93 Fire damage.",gcd=1500,lvl=40,max=44,n="Scorch",r="Rank 4",rng={0,30},school=4}
+t[8444]={base=28,cast=1500,cost=65,d="Scorch the enemy for 62 Fire damage.",gcd=1500,lvl=28,max=32,n="Scorch",r="Rank 2",rng={0,30},school=4}
+t[8445]={base=34,cast=1500,cost=80,d="Scorch the enemy for 77 Fire damage.",gcd=1500,lvl=34,max=38,n="Scorch",r="Rank 3",rng={0,30},school=4}
+t[8446]={base=40,cast=1500,cost=100,d="Scorch the enemy for 104 Fire damage.",gcd=1500,lvl=40,max=44,n="Scorch",r="Rank 4",rng={0,30},school=4}
 t[8450]={ad="Reduces magic damage taken by up to 30 and healing by up to 60.",base=24,cast=0,cost=200,d="Dampens magic used against the targeted party member, decreasing damage taken from spells by up to 30 and healing spells by up to 60.  Lasts 10 min.",dur=600000,gcd=1500,lvl=24,n="Dampen Magic",r="Rank 2",rng={0,30},school=64}
 t[8451]={ad="Reduces magic damage taken by up to 60 and healing by up to 120.",base=36,cast=0,cost=300,d="Dampens magic used against the targeted party member, decreasing damage taken from spells by up to 60 and healing spells by up to 120.  Lasts 10 min.",dur=600000,gcd=1500,lvl=36,n="Dampen Magic",r="Rank 3",rng={0,30},school=64}
 t[8455]={ad="Increases magic damage taken by up to 45 and healing by up to 90.",base=30,cast=0,cost=250,d="Amplifies magic used against the targeted party member, increasing damage taken from spells by up to 45 and healing spells by up to 90.  Lasts 10 min.",dur=600000,gcd=1500,lvl=30,n="Amplify Magic",r="Rank 2",rng={0,30},school=64}
@@ -17433,10 +17433,10 @@ t[10144]={base=42,cast=3000,cost=420,d="Conjures 2 $lloaf:loaves; of sourdough, 
 t[10145]={base=52,cast=3000,cost=585,d="Conjures 2 $lsweet roll:sweet rolls;, providing the mage and $ghis:her; allies with something to eat.\n\nConjured items disappear if logged out for more than 15 minutes.",gcd=1500,lvl=52,max=61,n="Conjure Food",r="Rank 6",rng={0,0},school=64}
 t[10146]={cast=0,n="Conjure Food",r="Rank 5",rng={0,100},school=1}
 t[10147]={cast=0,n="Conjure Food",r="Rank 6",rng={0,100},school=1}
-t[10148]={ad="8 Fire damage every $t2 seconds.",base=42,cast=3500,cost=260,d="Hurls a fiery ball that causes 235 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=42,max=46,n="Fireball",r="Rank 8",rng={0,35},school=4}
-t[10149]={ad="10 Fire damage every $t2 seconds.",base=48,cast=3500,cost=305,d="Hurls a fiery ball that causes 300 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=48,max=52,n="Fireball",r="Rank 9",rng={0,35},school=4}
-t[10150]={ad="12 Fire damage every $t2 seconds.",base=54,cast=3500,cost=350,d="Hurls a fiery ball that causes 374 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=54,max=58,n="Fireball",r="Rank 10",rng={0,35},school=4}
-t[10151]={ad="14 Fire damage every $t2 seconds.",base=60,cast=3500,cost=395,d="Hurls a fiery ball that causes 451 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=60,max=64,n="Fireball",r="Rank 11",rng={0,35},school=4}
+t[10148]={ad="8 Fire damage every $t2 seconds.",base=42,cast=3500,cost=260,d="Hurls a fiery ball that causes 266 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=42,max=46,n="Fireball",r="Rank 8",rng={0,35},school=4}
+t[10149]={ad="10 Fire damage every $t2 seconds.",base=48,cast=3500,cost=305,d="Hurls a fiery ball that causes 339 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=48,max=52,n="Fireball",r="Rank 9",rng={0,35},school=4}
+t[10150]={ad="12 Fire damage every $t2 seconds.",base=54,cast=3500,cost=350,d="Hurls a fiery ball that causes 423 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=54,max=58,n="Fireball",r="Rank 10",rng={0,35},school=4}
+t[10151]={ad="14 Fire damage every $t2 seconds.",base=60,cast=3500,cost=395,d="Hurls a fiery ball that causes 510 Fire damage and an additional $o2 Fire damage over 8 sec.",dur=8000,gcd=1500,lvl=60,max=64,n="Fireball",r="Rank 11",rng={0,35},school=4}
 t[10156]={ad="Increases Intellect by 22.",base=42,cast=0,cost=945,d="Increases the target's Intellect by 22 for 1 hour.",dur=3600000,gcd=1500,lvl=42,max=52,n="Arcane Intellect",r="Rank 4",rng={0,30},school=64}
 t[10157]={ad="Increases Intellect by 31.",base=56,cast=0,cost=1510,d="Increases the target's Intellect by 31 for 1 hour.",dur=3600000,gcd=1500,lvl=56,max=66,n="Arcane Intellect",r="Rank 5",rng={0,30},school=64}
 t[10159]={ad="Movement slowed by $w1%.",base=42,cast=0,ccd=10000,cost=380,d="Targets in a cone in front of the caster take ${204*$<frostdamage>} to ${$M2*$<frostdamage>}  Frost damage and are slowed by 40% for 6 sec. The first 4 $Ltarget:targets; hit by this cone $Lis:are; slowed by an additional 10% for an additional 3 sec.\n",dur=6000,gcd=1500,lvl=42,max=47,n="Cone of Cold",r="Rank 3",rng={0,0},school=16}
@@ -17458,15 +17458,15 @@ t[10187]={ad="146 Frost damage every $t3 $lsecond:seconds;.",base=60,cast=0,cost
 t[10191]={ad="Absorbs physical damage, draining mana instead.",base=44,cast=0,cost=100,d="Absorbs 468 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=44,n="Mana Shield",r="Rank 4",rng={0,0},school=64}
 t[10192]={ad="Absorbs physical damage, draining mana instead.",base=52,cast=0,cost=120,d="Absorbs 518 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=52,n="Mana Shield",r="Rank 5",rng={0,0},school=64}
 t[10193]={ad="Absorbs physical damage, draining mana instead.",base=60,cast=0,cost=140,d="Absorbs 570 physical damage, draining mana instead.  Drains $e mana per damage absorbed.  Lasts 1 min.",dur=60000,gcd=1500,lvl=60,n="Mana Shield",r="Rank 6",rng={0,0},school=64}
-t[10197]={base=46,cast=0,ccd=8000,cost=280,d="Blasts the enemy for 331 Fire damage.",gcd=1500,lvl=46,max=51,n="Fire Blast",r="Rank 6",rng={0,20},school=4}
-t[10199]={base=54,cast=0,ccd=8000,cost=340,d="Blasts the enemy for 438 Fire damage.",gcd=1500,lvl=54,max=59,n="Fire Blast",r="Rank 7",rng={0,20},school=4}
+t[10197]={base=46,cast=0,ccd=8000,cost=280,d="Blasts the enemy for 361 Fire damage.",gcd=1500,lvl=46,max=51,n="Fire Blast",r="Rank 6",rng={0,20},school=4}
+t[10199]={base=54,cast=0,ccd=8000,cost=340,d="Blasts the enemy for 477 Fire damage.",gcd=1500,lvl=54,max=59,n="Fire Blast",r="Rank 7",rng={0,20},school=4}
 t[10201]={base=46,cast=0,cost=315,d="Causes an explosion of arcane magic around the caster, causing 183 Arcane damage to all targets within $a1 yards.",gcd=1500,lvl=46,max=51,n="Arcane Explosion",r="Rank 5",rng={0,0},school=64}
 t[10202]={base=54,cast=0,cost=390,d="Causes an explosion of arcane magic around the caster, causing 242 Arcane damage to all targets within $a1 yards.",gcd=1500,lvl=54,max=59,n="Arcane Explosion",r="Rank 6",rng={0,0},school=64}
-t[10205]={base=46,cast=1500,cost=115,d="Scorch the enemy for 116 Fire damage.",gcd=1500,lvl=46,max=50,n="Scorch",r="Rank 5",rng={0,30},school=4}
-t[10206]={base=52,cast=1500,cost=135,d="Scorch the enemy for 150 Fire damage.",gcd=1500,lvl=52,max=56,n="Scorch",r="Rank 6",rng={0,30},school=4}
-t[10207]={base=58,cast=1500,cost=150,d="Scorch the enemy for 178 Fire damage.",gcd=1500,lvl=58,max=62,n="Scorch",r="Rank 7",rng={0,30},school=4}
-t[10211]={base=48,cast=0,cost=500,d="Launches Arcane Missiles at the enemy, causing 130 Arcane damage each second for 5 sec.",dur=5000,gcd=1500,lvl=48,max=52,n="Arcane Missiles",r="Rank 6",rng={0,30},school=64}
-t[10212]={base=56,cast=0,cost=595,d="Launches Arcane Missiles at the enemy, causing 171 Arcane damage each second for 5 sec.",dur=5000,gcd=1500,lvl=56,max=60,n="Arcane Missiles",r="Rank 7",rng={0,30},school=64}
+t[10205]={base=46,cast=1500,cost=115,d="Scorch the enemy for 130 Fire damage.",gcd=1500,lvl=46,max=50,n="Scorch",r="Rank 5",rng={0,30},school=4}
+t[10206]={base=52,cast=1500,cost=135,d="Scorch the enemy for 168 Fire damage.",gcd=1500,lvl=52,max=56,n="Scorch",r="Rank 6",rng={0,30},school=4}
+t[10207]={base=58,cast=1500,cost=150,d="Scorch the enemy for 199 Fire damage.",gcd=1500,lvl=58,max=62,n="Scorch",r="Rank 7",rng={0,30},school=4}
+t[10211]={base=48,cast=0,cost=500,d="Launches Arcane Missiles at the enemy, causing 147 Arcane damage each second for 5 sec.",dur=5000,gcd=1500,lvl=48,max=52,n="Arcane Missiles",r="Rank 6",rng={0,30},school=64}
+t[10212]={base=56,cast=0,cost=595,d="Launches Arcane Missiles at the enemy, causing 193 Arcane damage each second for 5 sec.",dur=5000,gcd=1500,lvl=56,max=60,n="Arcane Missiles",r="Rank 7",rng={0,30},school=64}
 t[10215]={ad="64 Fire damage every $t3.",base=48,cast=3000,cost=815,d="Calls down a pillar of fire, burning all enemies within the area for 325 Fire damage and an additional ${64*4} Fire damage over 8 sec. Only one Flamestrike can be active per Mage at a time.",dur=8000,gcd=1500,lvl=48,max=53,n="Flamestrike",r="Rank 5",rng={0,30},school=4}
 t[10216]={ad="83 Fire damage every $t3.",base=56,cast=3000,cost=990,d="Calls down a pillar of fire, burning all enemies within the area for 417 Fire damage and an additional ${83*4} Fire damage over 8 sec. Only one Flamestrike can be active per Mage at a time.",dur=8000,gcd=1500,lvl=56,max=61,n="Flamestrike",r="Rank 6",rng={0,30},school=4}
 t[10219]={ad="Increases Armor by 470, Frost resistance by 12 and may slow attackers.",base=50,cast=0,cost=410,d="Increases Armor by 470 and frost resistance by 12.   If an enemy strikes the caster, they may have their movement slowed by 30% and the time between their attacks increased by 25% for 5 sec.  Only one type of Armor spell can be active on the Mage at any time.  Lasts 30 min.",dur=1800000,gcd=1500,lvl=50,n="Ice Armor",r="Rank 3",rng={0,0},school=16}
@@ -17506,8 +17506,8 @@ t[10265]={cast=0,n="Juggler Vein Rupture",rng={0,0},school=1}
 t[10266]={cast=0,dur=2000,gcd=1000,lvl=20,n="Lung Puncture",rng={0,0},school=1}
 t[10267]={ad="You feel strange.",cast=0,d="Blasts enemies near the caster for 152 cold damage and freezes them in place for up to $d.",dur=-1,gcd=1500,lvl=1,max=45,n="Slush",rng={0,0},school=32}
 t[10268]={ad="Attack Speed Debuff",cast=0,d="Slows attacks by 50%.",dur=180000,lvl=1,max=80,n="Decimate",rng={0,0},school=1}
-t[10273]={base=48,cast=0,d="Launches an Arcane Missile at the enemy, causing 130 Arcane damage.",lvl=48,max=52,n="Arcane Missiles",r="Rank 6",rng={0,30},school=64}
-t[10274]={base=56,cast=0,d="Launches an Arcane Missile at the enemy, causing 171 Arcane damage.",lvl=56,max=60,n="Arcane Missiles",r="Rank 7",rng={0,30},school=64}
+t[10273]={base=48,cast=0,d="Launches an Arcane Missile at the enemy, causing 147 Arcane damage.",lvl=48,max=52,n="Arcane Missiles",r="Rank 6",rng={0,30},school=64}
+t[10274]={base=56,cast=0,d="Launches an Arcane Missile at the enemy, causing 193 Arcane damage.",lvl=56,max=60,n="Arcane Missiles",r="Rank 7",rng={0,30},school=64}
 t[10276]={cast=0,n="Wisdom Aura",r="Rank 4",rng={0,100},school=1}
 t[10277]={cast=0,d="Throws a weapon at an enemy, inflicting Physical damage.",lvl=20,n="Throw",rng={5,30},school=1}
 t[10278]={ad="Immune to physical attacks.  Cannot attack or use physical abilities.",base=38,cast=0,ccd=300000,d="A targeted party member is protected from all physical attacks for 10 sec, but during that time they cannot attack or use physical abilities.  Players may only have one Blessing on them per Paladin at any one time.  Applies Forbearance for 1 min. Cannot be cast while Forbearance is active.",dur=10000,gcd=1500,lvl=38,n="Blessing of Protection",pct=7,r="Rank 3",rng={0,30},school=2}
@@ -18045,7 +18045,7 @@ t[11362]={cast=0,d="Sends player to Gnomeregan.",lvl=1,max=1,n="Teleport to Gnom
 t[11363]={ad="Increased magic resistance.",cast=0,d="Increases your resistance to all schools of magic by 40 for 3 min.",dur=180000,lvl=20,n="Resistance",rng={0,0},school=1}
 t[11364]={ad="Resistance to all schools of magic increased by $w1.",cast=0,d="Increases your resistance to all schools of magic by 50 for 3 min.",dur=180000,lvl=20,n="Resistance",rng={0,0},school=1}
 t[11365]={cast=10000,ccd=3600000,d="Returns you to your home.  Your home is currently $z.",gcd=1500,n="Bly's Band's Escape",rng={0,0},school=1}
-t[11366]={ad="11 Fire damage every $t2 seconds.",base=20,cast=6000,cost=125,d="Hurls an immense fiery boulder that causes 110 Fire damage and an additional $o2 Fire damage over 12 sec.",dur=12000,gcd=1500,lvl=20,max=24,n="Pyroblast",r="Rank 1",rng={0,35},school=4}
+t[11366]={ad="11 Fire damage every $t2 seconds.",base=20,cast=6000,cost=125,d="Hurls an immense fiery boulder that causes 122 Fire damage and an additional $o2 Fire damage over 12 sec.",dur=12000,gcd=1500,lvl=20,max=24,n="Pyroblast",r="Rank 1",rng={0,35},school=4}
 t[11371]={ad="Increases shadow resist by 10 and may disease attackers.",cast=0,cost=60,d="Increases resistance to shadow by 10.  If an enemy strikes the imbiber, the attacker has a 30% chance of being inflicted with disease that increases their damage taken by 8 for 3 min.  Lasts for 1 hour.",dur=3600000,gcd=1500,n="Gift of Arthas",r="Rank 1",rng={0,0},school=8}
 t[11374]={ad="Increases physical damage taken by 8.",cast=0,d="Increases physical damage taken by 8 for 3 min",dur=180000,max=45,n="Gift of Arthas",rng={0,5},school=8}
 t[11387]={cast=0,ccd=10000,d="Restores 938 health and 938 mana.",n="Wildvine Potion",rng={0,0},school=1}
