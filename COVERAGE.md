@@ -1,4 +1,4 @@
-# What ForeverDB still lacks (ForeverDB 2026-12-21)
+# What ForeverDB still lacks (ForeverDB 2026-12-22)
 
 Quests, quest givers / enders, vendors and trainers the database has no giver, ender, spot, details or name for yet. ForeverDB_Collector fills these in as players meet them (the gaps are also in the database itself: `gaps`). Letters: g no giver, e no ender, s giver without a spot, t ender without a spot, x no quest details, n no title / name.
 
