@@ -54,7 +54,9 @@ class mask (qx 3 / 1 / 2), `qgDrop` / `qeDrop` remove wrong givers / enders, `qg
 `nyi` / `dropnpc` mark items / quests never in the game and remove creatures that aren't real, `secret` adds a hidden
 object / secret chain (kept only with its own `_about_secret_<key>` source line), `spdel` drops spawn points checked as
 wrong (`{key: [{i, x, y} | {m, mx, my}]}`, 12 yd / 15 map units; kept only with its own `_about_spdel_<key>` source line,
-and a spawn point within 30 yd / 25 map units of a spot a player saw it at stays). Every entry has an
+and a spawn point within 30 yd / 25 map units of a spot a player saw it at stays), `spf` replaces a Shortest Path
+Forever row checked as wrong (`{table: {key: row}}`, only keys spf has, each with its own `_about_spf_<table>_<key>`;
+COVERAGE.md lists dungeon entrances 1000+ yd from QuestieDB's spot). Every entry has an
 `_about_*` line saying where it was checked. Add a line there whenever something is confirmed in game.
 Also at build time: a breadcrumb is never its target's prerequisite (QuestieDB lists some in the target's qx 3; the
 build drops qx 3 entries that are the quest's own breadcrumbs - qx 20 - or whose breadcrumbFor - qx 6 - is the quest).

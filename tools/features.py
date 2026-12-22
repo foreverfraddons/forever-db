@@ -191,6 +191,13 @@ def coverage_md(report, build):
         if h["height_ex"]:
             lines += ["", "| Key | Name | Continent | x | y | height | known height | players |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
             lines += ["| %s | %s | %s | %s | %s | %s | %s | %s |" % tuple(str(v).replace("|", "/") for v in r) for r in h["height_ex"]]
+    en = report.get("entrances")
+    if en and en.get("far"):
+        lines += ["", "## Dungeon entrances far from QuestieDB's spot", "",
+                  "%d of %d Shortest Path Forever entrances are %d+ yd from every spot QuestieDB has for that dungeon - "
+                  "check them, fix by hand (fixes.json `spf`)." % (len(en["far"]), en["checked"], int(ENT_FAR)), "",
+                  "| Key | Dungeon | yd off |", "| --- | --- | --- |"]
+        lines += ["| %s | %s | %s |" % tuple(str(v).replace("|", "/") for v in r) for r in en["far"]]
     fs = report.get("farSpawns")
     if fs and fs.get("keys"):
         lines += ["", "## Spawn points far from the servers' spawns (spfar)", "",
@@ -458,6 +465,55 @@ def heights(hz):
     return out
 
 
+ENT_FAR = 1000.0
+
+
+def entrance_check(db, far=ENT_FAR):
+    """spf.Entrances against QuestieDB's dungeon spots (dng, same name): an entrance farther than `far` yd from every
+    spot dng has for that dungeon on its continent is listed (R-8: The Shaper's Terrace sat 4,086 yd off, in Mulgore;
+    100-330 yd is normal - a cave mouth vs a zone marker). -> {"checked", "far": [[key, name, yd], ...]}"""
+    um = {}
+    for r in (db.get("umaa") or {}).values():
+        if isinstance(r, list) and len(r) >= 12 and r[3:7] == [0, 0, 1, 1] and isinstance(r[0], int) and _nums(*r[7:12]):
+            um.setdefault(r[0], r)
+    spots = {}
+    for v in (db.get("dng") or {}).values():
+        if not (isinstance(v, list) and len(v) >= 3 and isinstance(v[0], str) and isinstance(v[2], list)):
+            continue
+        p = v[2]
+        for j in range(0, len(p) - 2, 3):
+            r = um.get(p[j]) if isinstance(p[j], int) else None
+            if r and _nums(p[j + 1], p[j + 2]):
+                x = r[10] - p[j + 2] / 1000.0 * (r[10] - r[7])
+                y = r[11] - p[j + 1] / 1000.0 * (r[11] - r[8])
+                spots.setdefault(_ent_name(v[0]), []).append((r[1], x, y))
+    out, checked = [], 0
+    for k, e in (((db.get("spf") or {}).get("Entrances")) or {}).items():
+        if not isinstance(e, dict):
+            continue
+        pts = [(x, y) for m, x, y in spots.get(_ent_name(e.get("name")), ()) if m == e.get("map")]
+        if not pts or not _nums(e.get("x"), e.get("y")):
+            continue
+        checked += 1
+        d = min(((x - e["x"]) ** 2 + (y - e["y"]) ** 2) ** 0.5 for x, y in pts)
+        if d > far:
+            out.append([k, e.get("name"), round(d)])
+    return {"checked": checked, "far": out}
+
+
+ENT_ALIAS = {"stormwind stockade": "stockade", "sunken temple": "temple of atalhakkar", "ahnqiraj temple": "temple of ahnqiraj"}
+
+
+def _ent_name(n):
+    n = str(n or "").lower().replace("'", "").replace("\u2019", "")
+    n = n[4:] if n.startswith("the ") else n
+    return ENT_ALIAS.get(n, n)
+
+
+def _nums(*v):
+    return all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in v)
+
+
 def height_check(db, far=40.0, floor=6.0):
     """players' spots (ihz) against the database: far from every known spawn of the key on that continent, or a
     known spawn height (spwz) more than a floor off. -> report dict (counts + examples)"""
@@ -621,6 +677,7 @@ def build_all(db, place):
     db["rarenpc"] = rares(db, place, loot)
     db["treasure"] = treasures(db, place, db["gnode"], loot)
     report["heights"] = height_check(db)
+    report["entrances"] = entrance_check(db)
     db["spfar"], fx = far_spawns(db, db.pop("_nspawn", None) or ())
     report["farSpawns"] = {"keys": len(db["spfar"]), "points": sum(len(g) - 1 for v in db["spfar"].values() for g in v) // 2,
                            "ex": fx[:30]}

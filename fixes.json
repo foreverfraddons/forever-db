@@ -223,5 +223,20 @@
  },
  "_about_spdel": "Spawn points checked as wrong (event / summoned spawns, old positions): {key: [{i, x, y} world yards | {m, mx, my} uiMap 0-1000]}. Each key needs its own _about_spdel_<key> source line or it's left out. A spawn point within 30 yd / 25 map units of a spot a player saw it at stays (players' recordings win).",
  "_about_spdel_c436": "Blackrock Shadowcaster: three points at Render's Rock (Keeshan's cave, -8719,-2342 / -8696,-2349 / -8708,-2368) that no server database has as a standing spawn (all 18 of vmangos/cmangos' are in Render's Valley) - the ambushers of Keeshan's escort. Bug ticket T-0032 (2026-12-19, EverArrow R-6): the player was sent there for Shadow Magic 115 and 'the mob for the quest doesn't actually spawn there'.",
- "_about_spdel_c255009": "Veteran of the Third War (Mount Hyjal, uiMap 2482): QuestieDB's second spot 19.8, 62.0 - bug ticket T-0025 (2026-12-19, EverArrow R-6): the player stood at 19.9, 62.0 and the NPC wasn't there ('Quest isn't here'); the other spot 20.4, 59.3 stays."
+ "_about_spdel_c255009": "Veteran of the Third War (Mount Hyjal, uiMap 2482): QuestieDB's second spot 19.8, 62.0 - bug ticket T-0025 (2026-12-19, EverArrow R-6): the player stood at 19.9, 62.0 and the NPC wasn't there ('Quest isn't here'); the other spot 20.4, 59.3 stays.",
+ "spf": {
+  "Entrances": {
+   "3001": {
+    "map": 1,
+    "name": "The Shaper's Terrace",
+    "x": -6114.7,
+    "y": -1242.7,
+    "zones": {
+     "1": 1449
+    }
+   }
+  }
+ },
+ "_about_spf": "Shortest Path Forever rows checked as wrong, replaced whole: {table: {key: row}}; each needs its own _about_spf_<table>_<key> source line, and only a key spf already has is replaced. COVERAGE.md lists entrances 1000+ yd from QuestieDB's spot.",
+ "_about_spf_Entrances_3001": "The Shaper's Terrace (Forever dungeon, instance map 3001): spf had map 1 -2108, -437 (Mulgore, Bloodhoof Village). QuestieDB's dungeon spot (dng 16667: Un'Goro Crater 1449, 48.0, 6.0, by Marshal's Refuge) and Questicus' map data agree on Un'Goro; position = that map spot in world yards (no height - the navmesh gives it). EyeKneed request R-8, 2026-12-19."
 }

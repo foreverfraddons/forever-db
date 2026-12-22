@@ -1146,6 +1146,35 @@ def feature_checks(tmp, check):
     except Exception as e:
         ok8 = "merge_extra failed: %r" % e
     check("build: XP-per-level lists with holes (null) don't stop the build; the holes are skipped", ok8 is True)
+    # R-8 (EyeKneed): a Shortest Path Forever row fixed by hand (sourced, existing keys only) + the entrance check
+    fx8 = os.path.join(tmp, "fx-spf.json")
+    json.dump({"spf": {"Entrances": {"3001": {"map": 1, "name": "The Shaper's Terrace", "x": -6114.7, "y": -1242.7},
+                                     "36": {"map": 0, "name": "Deadmines", "x": 1, "y": 1},
+                                     "999": {"map": 1, "name": "Nowhere", "x": 1, "y": 1}}, "Portals": {"1": {"x": 1}}},
+               "_about_spf_Entrances_3001": "R-8", "_about_spf_Entrances_999": "x", "_about_spf_Portals_1": "x"}, open(fx8, "w"))
+    d13 = {"spf": {"Entrances": {"3001": {"map": 1, "name": "The Shaper's Terrace", "x": -2108.45, "y": -437.26},
+                                 "36": {"map": 0, "name": "Deadmines", "x": -11208, "y": 1681}}}}
+    B.apply_fixes(d13, fx8, {}, {})
+    check("R-8: fixes.json spf replaces a sourced row spf has; not without a source line, not a new key or table",
+          d13["spf"]["Entrances"]["3001"]["x"] == -6114.7 and d13["spf"]["Entrances"]["36"]["x"] == -11208
+          and "999" not in d13["spf"]["Entrances"] and "Portals" not in d13["spf"])
+    d14 = {"umaa": {"1": [1449, 1, 490, 0, 0, 1, 1, -8433.33, -3166.67, -1000000, -5966.67, 533.33, 1000000],
+                    "2": [1436, 0, 40, 0, 0, 1, 1, -12000, 0, -1e6, -10000, 2000, 1e6]},
+           "dng": {"16667": ["The Shaper's Terrace", 490, [1449, 480, 60]], "1581": ["The Deadmines", 40, [1436, 425, 717]]},
+           "spf": {"Entrances": {"3001": {"map": 1, "name": "The Shaper's Terrace", "x": -2108.45, "y": -437.26},
+                                 "36": {"map": 0, "name": "Deadmines", "x": -10000 - 0.717 * 2000, "y": 2000 - 0.425 * 2000},
+                                 "34": {"map": 0, "name": "Stormwind Stockade", "x": -10000, "y": 2000}}}}
+    d14["dng"]["717"] = ["The Stockade", 34, [1436, 0, 0, [1], None, 5]]
+    ec = F.entrance_check(d14)
+    check("R-8: entrance check lists an entrance 1000+ yd from QuestieDB's spot (names matched without 'The', aliases)",
+          ec == {"checked": 3, "far": [["3001", "The Shaper's Terrace", 4086]]})
+    d14["umaa"]["3"] = [1437, 0, 1, 0, 0, 1, 1, None, 0, 0, 1, 1, 1]
+    d14["dng"]["9"] = ["Odd", 1, [[1], {}, None]]
+    check("review: odd umaa / dng rows don't stop the entrance check", F.entrance_check(d14)["checked"] == 3)
+    dd = F.entrance_check({"umaa": d14["umaa"], "dng": d14["dng"],
+                           "spf": {"Entrances": {"36": dict(d14["spf"]["Entrances"]["36"], x=-10000 - 0.717 * 2000 + 1.5)}}}, far=1)
+    check("review: the inverse map conversion is exact (1.5 yd off reads 2 yd rounded)", dd == {"checked": 1, "far": [["36", "Deadmines", 2]]})
+    check("R-8: the entrance check goes in COVERAGE.md", "Dungeon entrances far from QuestieDB" in F.coverage_md({"totals": {}, "zones": {}, "entrances": ec}, "t"))
     # R-6 spawn points: hand drops (sourced; players' recordings stay), far points flagged
     fx6 = os.path.join(tmp, "fx-spdel.json")
     json.dump({"spdel": {"c436": [{"i": 0, "x": -8719, "y": -2342}, {"i": 0, "x": -8696, "y": -2349}],

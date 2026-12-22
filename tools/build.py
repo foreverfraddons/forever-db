@@ -2400,6 +2400,23 @@ def drop_spots(db, fx, recorded_sp=None):
     return n
 
 
+def fix_spf(db, fx):
+    """fixes.json "spf": {table: {key: row}} - a Shortest Path Forever row checked as wrong is replaced whole (e.g.
+    Entrances 3001 The Shaper's Terrace sat in Mulgore; R-8, 2026-12-22). Each row needs its own
+    "_about_spf_<table>_<key>" source line, and only a table / key spf already has is replaced. -> rows replaced"""
+    n = 0
+    spf = db.get("spf") or {}
+    fs = fx.get("spf")
+    for t, rows in (fs.items() if isinstance(fs, dict) else ()):
+        if not (isinstance(rows, dict) and isinstance(spf.get(t), dict)):
+            continue
+        for k, row in rows.items():
+            if isinstance(row, dict) and str(k) in spf[t] and fx.get("_about_spf_%s_%s" % (t, k)):
+                spf[t][str(k)] = row
+                n += 1
+    return n
+
+
 def apply_fixes(db, path, recorded_sp=None, removed=None):
     """fixes.json: hand-checked corrections that win over the sources. Spots recorded in game stay (unless a player
     removed them in game)."""
@@ -2422,6 +2439,7 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
             del db["spw"][key]           # the corrected map spots replace the world spawns too
         n += 1
     n += drop_spots(db, fx, recorded_sp)
+    n += fix_spf(db, fx)
     for t in ("qg", "qe"):
         tbl = db.setdefault(t, {})
         for q, keys in (fx.get(t) or {}).items():
