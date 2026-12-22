@@ -10,7 +10,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-973 spots checked against the known spawns: 7 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 59 more than a floor (6 yd) off the known spawn height.
+991 spots checked against the known spawns: 7 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 63 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,16 +39,16 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | c15659 | Auctioneer Jaxon | 0 | -8813.3 | 661.9 | 61.2 | 97 | 1 |
 | c15659 | Auctioneer Jaxon | 0 | -8812.8 | 655.3 | 60.9 | 97 | 1 |
 | c1646 | Baros Alexston | 0 | -8549.5 | 721.0 | 58.9 | 102 | 1 |
+| c1719 | Warden Thelwater | 0 | -8801.0 | 827.4 | 59.1 | 98 | 1 |
 | c1749 | Lady Katrana Prestor | 0 | -8439.2 | 333.5 | 69.9 | 123 | 1 |
-| c2327 | Shaina Fuller | 0 | -8515.0 | 804.0 | 62.3 | 107 | 1 |
+| c2327 | Shaina Fuller | 0 | -8515.0 | 804.0 | 62.4 | 107 | 1 |
 | c2456 | Newton Burnside | 0 | -8931.7 | 615.3 | 78.2 | 100 | 1 |
+| c2457 | John Burnside | 0 | -8935.8 | 622.9 | 79.3 | 100 | 1 |
 | c2879 | Karrina Mekenda | 0 | -8422.8 | 551.0 | 66.9 | 96 | 1 |
 | c313 | Theocritus | 0 | -9555.1 | -728.0 | 63.0 | 99 | 1 |
 | c313 | Theocritus | 0 | -9551.4 | -724.9 | 91.4 | 99 | 1 |
 | c4551 | Michael Garrett | 0 | 1566.5 | 263.0 | -66.1 | -43 | 1 |
 | c482 | Elling Trias | 0 | -8854.8 | 575.7 | 74.9 | 101 | 1 |
-| c5483 | Erika Tate | 0 | -8610.9 | 359.4 | 61.7 | 100 | 1 |
-| c5494 | Catherine Leland | 0 | -8802.1 | 765.1 | 60.3 | 96 | 1 |
 
 ## Spawn points far from the servers' spawns (spfar)
 
