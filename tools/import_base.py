@@ -21,8 +21,9 @@ Master format (JSON keys are strings; ids are numbers in the values):
   start {itemId: questId}
   world {itemId: minLevel}               world drops (shared loot tables)
   spw   {"c123": [[map, x, y, x, y, ...], ...]}   world coordinates per map
+  wpath {"c123": [[map, loop, x, y, z, x, y, z, ...], ...]}   the route a creature patrols, one row per spawn (patrols())
 """
-import json, sys, os
+import json, math, sys, os
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -40,7 +41,9 @@ TABLES = ["creature_template", "creature", "gameobject_template", "gameobject", 
           # what mobs cast: cMaNGOS creature_spell_list (+ creature_template.SpellList) and EventAI creature_ai_scripts
           # (action type 11); VMaNGOS creature_spells (+ creature_template.spell_list_id) and creature_ai_events ->
           # creature_ai_scripts (command 15) - the two creature_ai_scripts tables differ, told apart by their columns
-          "creature_spell_list", "creature_spells", "creature_ai_events", "creature_ai_scripts"]
+          "creature_spell_list", "creature_spells", "creature_ai_events", "creature_ai_scripts",
+          # where creatures patrol (cMaNGOS): per spawn, else per creature
+          "creature_movement", "creature_movement_template", "dbscripts_on_creature_movement"]
 
 WORLD_DROP_USERS = 40     # a shared loot table used by this many creatures = world drop
 SPAWNZ_MAX = 30          # spwz only for things with this many spawns or fewer
@@ -80,6 +83,148 @@ EVENT_WHEN = {0: "c", 1: "o", 2: "h", 3: "c", 4: "a", 5: "x", 6: "d", 7: "x", 8:
               12: "c", 13: "i", 14: "f", 15: "f", 16: "f", 17: "x", 21: "x", 22: "x", 23: "c", 24: "c", 27: "o",
               28: "c", 29: "c", 31: "c", 32: "c", 33: "c"}
 WHEN_ORDER = "caihfodx"
+
+
+PATROL_MAPS = (0, 1)      # patrols are kept for the open world: inside instances addons get no position
+PATROL_MIN = 80           # yards from one end to the other: less isn't a route worth walking
+PATROL_SPAWNS = 3         # and only for creatures with this many spawns or fewer (one of many is found at its camp)
+PATROL_STEP = 5           # yards a simplified route may be off the real one
+
+
+def _seg_dist(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    l2 = dx * dx + dy * dy
+    u = 0 if l2 == 0 else max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2))
+    return math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy)
+
+
+def _simplify(pts, tol):
+    """Douglas-Peucker, both ends kept."""
+    keep, todo = {0, len(pts) - 1}, [(0, len(pts) - 1)]
+    while todo:
+        a, b = todo.pop()
+        best, bd = None, tol
+        for k in range(a + 1, b):
+            d = _seg_dist(pts[k], pts[a], pts[b])
+            if d > bd:
+                best, bd = k, d
+        if best is not None:
+            keep.add(best)
+            todo += [(a, best), (best, b)]
+    return [pts[k] for k in sorted(keep)]
+
+
+def _tip(q, line):
+    """q lies beyond the end of the line: more than PATROL_STEP off it, and no part of it is nearer than its end."""
+    d = min(_seg_dist(q, line[k], line[k + 1]) for k in range(len(line) - 1))
+    return d > PATROL_STEP and d >= math.dist(q[:2], line[-1][:2]) - 0.01
+
+
+def patrol_route(pts, linear=False):
+    """The points a creature walks, over and over -> (loop, points): loop 0 = there and back between two ends (the way
+    there is kept), loop 1 = a round (first point not repeated). None when it isn't a route worth walking."""
+    p = [pts[0]]
+    for q in pts[1:]:
+        if math.dist(q[:2], p[-1][:2]) >= 1:
+            p.append(q)
+    if len(p) < 2:
+        return None
+    # (every pair, thinned out on long routes)
+    st = max(1, len(p) // 150)
+    if max(math.dist(p[a][:2], p[b][:2]) for a in range(0, len(p), st) for b in range(a, len(p), st)) < PATROL_MIN:
+        return None
+    if linear:
+        return 0, _simplify(p, PATROL_STEP)
+    gap = math.dist(p[0][:2], p[-1][:2])
+    if gap > PATROL_MIN and gap > 0.35 * sum(math.dist(a[:2], b[:2]) for a, b in zip(p, p[1:])):
+        # a one-way list whose ends are far apart: nobody drew the way back, so the way there is all that is known
+        return 0, _simplify(p, PATROL_STEP)
+
+    def off(a, b):            # how far the line a lies off the line b, looked at every 10 yd (all but the odd tenth)
+        a = [(u[0] + (v[0] - u[0]) * n / m, u[1] + (v[1] - u[1]) * n / m) for u, v in zip(a, a[1:])
+             for m in (int(math.dist(u[:2], v[:2]) // 10) + 1,) for n in range(m + 1)]
+        d = sorted(min(_seg_dist(q, b[k], b[k + 1]) for k in range(len(b) - 1)) for q in a)
+        return d[int(0.9 * (len(d) - 1))]
+    # walked round and round. There and back = the round folds in two at a turning point: 120 marks at even steps,
+    # the mark where the way before it and the way after it match best, then both halves must be the same ground
+    ring = p + [p[0]]
+    at = [0]
+    for a, b in zip(ring, ring[1:]):
+        at.append(at[-1] + math.dist(a[:2], b[:2]))
+    N, marks, k = 120, [], 0
+    for n in range(N):
+        d = at[-1] * n / N
+        while at[k + 1] < d:
+            k += 1
+        u = (d - at[k]) / max(1e-9, at[k + 1] - at[k])
+        marks.append(tuple(ring[k][q] + (ring[k + 1][q] - ring[k][q]) * u for q in (0, 1)))
+    turn = min(range(N // 2), key=lambda a: sum(math.dist(marks[(a + k) % N], marks[(a - k) % N]) for k in range(1, N // 2)))
+    s = at[-1] * turn / N
+    # (the list's own points from one turning point to the other, and back)
+    first = [k for k in range(len(p)) if s - 1 <= at[k] <= s + at[-1] / 2 + 1]
+    if first:
+        out = p[first[0]:first[-1] + 1]
+        back = p[first[-1]:] + p[:first[0] + 1]
+        if len(out) >= 2 and len(back) >= 2 and off(out, back) <= 15 and off(back, out) <= 15:
+            # (the turning point is only known to 1/120 of the round: the real ends may be the next points of the list)
+            for step in (1, -1):
+                k = first[-1] if step == 1 else first[0]
+                for n in range(1, 4):
+                    q = p[(k + step * n) % len(p)]
+                    if not _tip(q, out[::step]):
+                        break
+                    out = out + [q] if step == 1 else [q] + out
+            return 0, _simplify(out, PATROL_STEP)
+    r = _simplify(p + [p[0]], PATROL_STEP)[:-1]
+    return (1, r) if len(r) >= 3 else (0, r)
+
+
+def patrols(T, out):
+    """wpath: the routes creatures patrol (cMaNGOS creature_movement per spawn, else creature_movement_template). A walk
+    whose last point turns the creature to wandering there for good (a colossus marching to its place) isn't one."""
+    c, m, mt = T["creature"], T["creature_movement"], T["creature_movement_template"]
+    gc, mc = c.col("guid"), c.col("movementtype")
+    if gc is None or mc is None or m.col("positionx") is None:
+        return                      # (another database's layout: not read)
+    # movement scripts that end the walk: SET_MOVEMENT (20) to random (1) without a timer (datalong3), and no later
+    # command back to waypoints (2)
+    ds, moves = T["dbscripts_on_creature_movement"], defaultdict(list)
+    sc = [ds.col(q) for q in ("id", "delay", "command", "datalong", "datalong3")]
+    if None not in sc:
+        for r in ds:
+            if r[sc[2]] == 20:
+                moves[r[sc[0]]].append((r[sc[1]], r[sc[3]], r[sc[4]]))
+    stops = {k for k, v in moves.items() if any(m == 1 and not timer and not any(b[1] == 2 and b[0] >= at for b in v)
+                                                for at, m, timer in v)}
+
+    def points(t, key, only=None):
+        d, end = defaultdict(list), {}
+        sid = t.col("scriptid")
+        k, n, x, y, z = (t.col(q) for q in (key, "point", "positionx", "positiony", "positionz"))
+        if None in (k, n, x, y, z):
+            return d
+        for r in t:
+            if only is None or r[only] == 0:
+                d[r[k]].append((r[n], r[x], r[y], r[z]))
+                if sid is not None and r[n] >= end.get(r[k], (0, 0))[0]:
+                    end[r[k]] = (r[n], r[sid])
+        return {a: [] if a in end and end[a][1] in stops else [q[1:] for q in sorted(v)] for a, v in d.items()}
+    own, common = points(m, "id"), points(mt, "entry", mt.col("pathid"))
+    count, rows = defaultdict(int), defaultdict(list)
+    i, mp = c.col("id"), c.col("map")
+    for r in c:
+        if r[i]:
+            count[r[i]] += 1
+            if r[mc] in (2, 4) and r[mp] in PATROL_MAPS:
+                pts = own[r[gc]] if r[gc] in own else common.get(r[i])
+                route = pts and patrol_route(pts, r[mc] == 4)
+                if route:
+                    row = [r[mp], route[0]] + [int(round(v)) for q in route[1] for v in q]
+                    if row not in rows[r[i]]:
+                        rows[r[i]].append(row)
+    for e, v in rows.items():
+        if count[e] <= PATROL_SPAWNS:
+            out["wpath"]["c%d" % e] = v
 
 
 def mob_spells(T, out):
@@ -167,7 +312,7 @@ def mob_spells(T, out):
 
 def build(tables):
     T = {k: Table(final_patch(tables.get(k))) for k in TABLES}
-    out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "spwz", "qrw",
+    out = {k: {} for k in ["npc", "obj", "item", "quest", "qg", "qe", "drop", "odrop", "idrop", "vend", "rew", "start", "world", "spw", "spwz", "wpath", "qrw",
                            "qtext", "qgreet",
                            "trainer", "tspell", "vlim", "nsvc", "nevent", "gevent", "gofocus", "petstats", "iprice", "golock", "gofish", "smake", "nftmpl", "qrepb", "krep", "idis", "dloot", "nspell"]}
 
@@ -596,6 +741,7 @@ def build(tables):
                 res.append(flat)
             out["spwz"]["%s%d" % (kind, ent)] = res
     spawns(T["creature"], "c", T["creature_spawn_entry"])
+    patrols(T, out)
 
     # --- pet stats by level (warlock demons, hunter pets): {creature: {level: [hp, mana, armor, str, agi, sta, int, spi]}}
     pl = T["pet_levelstats"]

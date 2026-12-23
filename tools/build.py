@@ -2359,7 +2359,7 @@ def drop_test_npcs(db, recorded, force=()):
     for t in ("npc", "trainer", "vlim", "gold", "nfac", "vendx", "trn", "resp", "ctype", "rare", "fcost", "vp"):
         for k in gone:
             (db.get(t) or {}).pop(k, None)
-    for t in ("spw", "spm", "spz", "seen", "qgreet", "zbordEd"):
+    for t in ("spw", "spm", "spz", "spwz", "wpath", "ptl", "seen", "qgreet", "zbordEd"):
         for k in keys:
             (db.get(t) or {}).pop(k, None)
     for t in ("qg", "qe"):
@@ -2629,6 +2629,7 @@ def main():
     print("breadcrumbs taken out of their target's prerequisites:", drop_breadcrumb_prereqs(db))
     recorded_npcs = {int(k.split(":")[1]) for k in list(agg["loot"]) + list(agg["sp"]) if str(k).startswith("c:") and str(k).split(":")[1].isdigit()}
     recorded_npcs |= {k for k in agg.get("npc", {}) if isinstance(k, int)}
+    recorded_npcs |= {int(k[1:]) for k in agg.get("ptl") or {} if re.fullmatch(r"c\d+", str(k))}    # a patrol recorded in game
     recorded_npcs |= {k for t in ("trn", "vendx") for k in (db.get(t) or {}) if isinstance(k, int)}
     print("test creatures left out:", drop_test_npcs(db, recorded_npcs, [int(n) for n in fx.get("dropnpc") or []]))
     if a.feed and os.path.exists(a.feed):

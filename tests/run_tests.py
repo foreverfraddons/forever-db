@@ -220,6 +220,53 @@ def main():
     sys.path.insert(0, os.path.join(HERE, "..", "tools"))
     import import_base
     from sqldump import Table
+    # patrol routes (wpath): there and back folded to one way, a round kept as a round, short / instance / many-spawn ones left out
+    there = [(k * 20, 3 * (k % 2), 5) for k in range(11)]
+    ends = there + there[-2:0:-1]
+    lp, r = import_base.patrol_route(ends)
+    check("wpath: there and back -> one way, both ends kept", lp == 0 and {r[0][0], r[-1][0]} == {0, 200} and len(r) == 2)
+    lp, r = import_base.patrol_route(ends[7:] + ends[:7])
+    check("wpath: ... also when the list starts in the middle", lp == 0 and {r[0][0], r[-1][0]} == {0, 200})
+    lp, r = import_base.patrol_route([(0, 0, 0), (100, 0, 0), (100, 100, 0), (0, 100, 0)])
+    check("wpath: a round stays a round", lp == 1 and len(r) == 4)
+    line = [(k * 35, 0, 5) for k in range(12)]
+    ring = line + line[-2:0:-1]
+    got = [import_base.patrol_route(ring[k:] + ring[:k]) for k in range(len(ring))]
+    check("review: both ends of a there-and-back route are kept wherever the list starts (points 35 yd apart)",
+          all(lo == 0 and {q[0][0], q[-1][0]} == {0, 385} for lo, q in got))
+    check("wpath: too short to be a route", import_base.patrol_route([(0, 0, 0), (50, 0, 0)]) is None)
+    none = Table({"cols": [], "rows": []})
+    pt = {"dbscripts_on_creature_movement": none, "creature": Table({"cols": ["guid", "id", "map", "movementtype"], "rows": [(1, 7, 1, 2), (2, 8, 1, 2), (3, 9, 33, 2), (4, 7, 1, 0)]
+                             + [(10 + k, 6, 1, 2) for k in range(4)]}),
+          "creature_movement": Table({"cols": ["id", "point", "positionx", "positiony", "positionz"],
+                                      "rows": [(g, n, x, 0, 1) for g in (1, 3, 10, 11, 12, 13) for n, x in ((2, 200), (1, 0))]}),
+          "creature_movement_template": Table({"cols": ["entry", "pathid", "point", "positionx", "positiony", "positionz"],
+                                               "rows": [(8, 0, 1, 0, 0, 1), (8, 0, 2, 150.4, 0, 1), (8, 1, 1, 9, 9, 9)]})}
+    po = {"wpath": {}}
+    import_base.patrols(pt, po)
+    check("wpath: per spawn, else per creature; open world, few spawns only",
+          po["wpath"] == {"c7": [[1, 0, 0, 0, 1, 200, 0, 1]], "c8": [[1, 0, 0, 0, 1, 150, 0, 1]]})
+    def walk(script):
+        t = dict(pt, creature=Table({"cols": ["guid", "id", "map", "movementtype"], "rows": [(1, 7, 1, 2)]}),
+                 creature_movement=Table({"cols": ["id", "point", "positionx", "positiony", "positionz", "scriptid"],
+                                          "rows": [(1, 1, 0, 0, 1, 0), (1, 2, 200, 0, 1, 55)]}),
+                 dbscripts_on_creature_movement=Table({"cols": ["id", "delay", "command", "datalong", "datalong3"], "rows": script}))
+        o7 = {"wpath": {}}
+        import_base.patrols(t, o7)
+        return len(o7["wpath"])
+    check("review: a walk that ends in wandering for good isn't a patrol; a timed wander or one that walks on is",
+          [walk([(55, 0, 20, 1, 0)]), walk([(55, 0, 20, 1, 30)]), walk([(55, 0, 20, 1, 0), (55, 9, 20, 2, 0)]), walk([(55, 0, 1, 1, 0)])]
+          == [0, 1, 1, 1])
+    pt["creature_movement"] = Table({"cols": ["id", "point", "position_x", "position_y", "position_z"], "rows": []})
+    po = {"wpath": {}}
+    import_base.patrols(pt, po)
+    check("wpath: another database's layout isn't read", po["wpath"] == {})
+    import build as B0
+    gone = {"npc": {5: ["Dropped One"], 6: ["Kept One"]}, "wpath": {"c5": [[1, 0, 0, 0, 1, 200, 0, 1]], "c6": [[1, 0, 0, 0, 1, 200, 0, 1]]},
+            "spwz": {"c5": [[1, 0, 0, 1]], "c6": [[1, 0, 0, 1]]}}
+    B0.drop_test_npcs(gone, set(), {5})
+    check("wpath: a creature taken out of the database takes its route and spawn heights along",
+          list(gone["npc"]) == [6] and list(gone["wpath"]) == ["c6"] and list(gone["spwz"]) == ["c6"])
 
     def tbl(cols, rows):
         return Table({"cols": cols, "rows": rows})
