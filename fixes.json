@@ -238,5 +238,82 @@
   }
  },
  "_about_spf": "Shortest Path Forever rows checked as wrong, replaced whole: {table: {key: row}}; each needs its own _about_spf_<table>_<key> source line, and only a key spf already has is replaced. COVERAGE.md lists entrances 1000+ yd from QuestieDB's spot.",
- "_about_spf_Entrances_3001": "The Shaper's Terrace (Forever dungeon, instance map 3001): spf had map 1 -2108, -437 (Mulgore, Bloodhoof Village). QuestieDB's dungeon spot (dng 16667: Un'Goro Crater 1449, 48.0, 6.0, by Marshal's Refuge) and Questicus' map data agree on Un'Goro; position = that map spot in world yards (no height - the navmesh gives it). EyeKneed request R-8, 2026-12-19."
+ "_about_spf_Entrances_3001": "The Shaper's Terrace (Forever dungeon, instance map 3001): spf had map 1 -2108, -437 (Mulgore, Bloodhoof Village). QuestieDB's dungeon spot (dng 16667: Un'Goro Crater 1449, 48.0, 6.0, by Marshal's Refuge) and Questicus' map data agree on Un'Goro; position = that map spot in world yards (no height - the navmesh gives it). EyeKneed request R-8, 2026-12-19.",
+ "qrw": {
+  "91858": [
+   350,
+   440,
+   null,
+   null
+  ],
+  "91859": [
+   350,
+   440,
+   null,
+   null
+  ],
+  "91860": [
+   350,
+   440,
+   null,
+   null
+  ],
+  "91861": [
+   0,
+   440,
+   null,
+   null
+  ],
+  "91862": [
+   1400,
+   1750,
+   null,
+   null
+  ],
+  "96204": [
+   1400,
+   1750,
+   null,
+   null
+  ],
+  "95034": [
+   0,
+   200,
+   null,
+   null
+  ],
+  "95036": [
+   0,
+   1750,
+   null,
+   null
+  ],
+  "95111": [
+   0,
+   1000,
+   null,
+   null
+  ],
+  "95125": [
+   0,
+   1000,
+   null,
+   null
+  ],
+  "95126": [
+   0,
+   1000,
+   null,
+   null
+  ],
+  "95140": [
+   4000,
+   2650,
+   null,
+   [
+    267369
+   ]
+  ]
+ },
+ "_about_qrw": "Quest rewards no source has and nobody has recorded yet: [money in copper, XP at full value, choice items, fixed items]. The Horde paladin's weapon chain (Diplomatic Incident ... Old Fire-Eye), entered by hand 2026-12-23 from outof.games' quest pages (Questicus request R-11), most of them checked against warcraft.wiki.gg / metaforge.app. A recording replaces them."
 }

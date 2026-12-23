@@ -191,6 +191,12 @@ def coverage_md(report, build):
         if h["height_ex"]:
             lines += ["", "| Key | Name | Continent | x | y | height | known height | players |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
             lines += ["| %s | %s | %s | %s | %s | %s | %s | %s |" % tuple(str(v).replace("|", "/") for v in r) for r in h["height_ex"]]
+    if report.get("ships"):
+        lines += ["", "## Boats and zeppelins timed by players", "",
+                  "Rides that tell when a ship was where in its round (`shipobs` in forever.json). Enough of them from "
+                  "several realms and weeks show whether timetables can ship (R-12).", "",
+                  "| Route | Rides | Realms |", "| --- | --- | --- |"]
+        lines += ["| %s | %d | %d |" % (k, n, r) for k, (n, r) in report["ships"].items()]
     en = report.get("entrances")
     if en and en.get("far"):
         lines += ["", "## Dungeon entrances far from QuestieDB's spot", "",
@@ -678,6 +684,8 @@ def build_all(db, place):
     db["treasure"] = treasures(db, place, db["gnode"], loot)
     report["heights"] = height_check(db)
     report["entrances"] = entrance_check(db)
+    so = db.get("shipobs") or {}
+    report["ships"] = {k: [len(v), len({r[3] for r in v})] for k, v in so.items()}
     db["spfar"], fx = far_spawns(db, db.pop("_nspawn", None) or ())
     report["farSpawns"] = {"keys": len(db["spfar"]), "points": sum(len(g) - 1 for v in db["spfar"].values() for g in v) // 2,
                            "ex": fx[:30]}

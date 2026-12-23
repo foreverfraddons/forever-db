@@ -1,5 +1,5 @@
 """End-to-end check of the pipeline on the tiny sample dump + sample recording."""
-import datetime, json, os, shutil, subprocess, sys, tempfile
+import datetime, json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -1188,6 +1188,98 @@ def feature_checks(tmp, check):
                            "spf": {"Entrances": {"36": dict(d14["spf"]["Entrances"]["36"], x=-10000 - 0.717 * 2000 + 1.5)}}}, far=1)
     check("review: the inverse map conversion is exact (1.5 yd off reads 2 yd rounded)", dd == {"checked": 1, "far": [["36", "Deadmines", 2]]})
     check("R-8: the entrance check goes in COVERAGE.md", "Dungeon entrances far from QuestieDB" in F.coverage_md({"totals": {}, "zones": {}, "entrances": ec}, "t"))
+    import import_base
+    # R-11: XP from VMaNGOS' own column, the formula only without one; hand rewards fill holes only
+    qcols = ["entry", "title", "questlevel", "minlevel", "reworreqmoney", "rewmoneymaxlevel"]
+    vq = import_base.build({"quest_template": {"cols": qcols + ["rewxp"], "rows": [(8376, "Armaments of War", 60, 58, 0, 39600, 6600), (5, "No XP", 60, 58, 0, 39600, 0)]}})["qrw"]
+    cq = import_base.build({"quest_template": {"cols": qcols, "rows": [(8376, "Armaments of War", 60, 58, 0, 3960)]}})["qrw"]
+    check("R-11: VMaNGOS' RewXP is the XP, not its level-60 gold; cMaNGOS keeps the formula",
+          vq[8376][1] == 6600 and 5 not in vq and cq[8376][1] == 6600)
+    fxq = os.path.join(tmp, "fx-qrw.json")
+    json.dump({"qrw": {"1": [350, 440, None, None], "2": [1, 1, None, None], "3": [1, 1], "4": [9, 9, None, None]}, "_about_qrw": "x"}, open(fxq, "w"))
+    dq = {"quest": {1: ["a", 1, 1], 2: ["b", 1, 1], 3: ["c", 1, 1]}, "qrw": {2: [7, 70, None, None]}}
+    B.apply_fixes(dq, fxq, {}, {})
+    check("R-11: hand rewards fill a missing row, never replace one, bad rows and unknown quests are left out",
+          dq["qrw"] == {1: [350, 440, None, None], 2: [7, 70, None, None]})
+    dq = {"quest": {1: ["a", 1, 1], 2: ["b", 1, 1]}, "qinfo": {2: {"xb": 0}}, "qrw": {1: [77, 0, None, [5]], 2: [7, 70, None, None]}}
+    B.apply_fixes(dq, fxq, {}, {})
+    check("review: a quest recorded without its XP gets only the XP by hand", dq["qrw"] == {1: [77, 440, None, [5]], 2: [7, 70, None, None]})
+    for rec, want in (({"m": 1, "xb": 0}, 0), ({"m": 1, "lv": 25, "xl": {"25": 0}}, 0), ({"m": 1, "lv": 25, "xl": {"40": 0}}, 440), ({"m": 1}, 440), ({"m": 1, "xb": 900}, 900), ({"xb": 0}, 0),
+                      ({"m": 1, "lv": 25, "xl": {"24": 0, "25": 900}}, 900)):
+        ag, dq = {}, {"quest": {1: ["a", 25, 1]}, "spw": {}}
+        B.merge_extra([("collected/a.lua", "QuesticusCollect", {"qinfo": {"1": rec}})], ag)
+        B.apply_extra(dq, ag["x"])
+        B.apply_fixes(dq, fxq, {}, {})
+        ds = {"quest": {1: ["a", 25, 1]}, "spw": {}, "qrw": {1: [5, 540, None, None]}}
+        ag = {}
+        B.merge_extra([("collected/a.lua", "QuesticusCollect", {"qinfo": {"1": rec}})], ag)
+        B.apply_extra(ds, ag["x"])
+        B.apply_fixes(ds, os.path.join(tmp, "no-such-file"), {}, {})
+        check("review: ... over a source's 540 -> %d" % ({440: 540}.get(want, want)), ds["qrw"][1][1] == {440: 540}.get(want, want) and "_xp0" not in ds)
+        check("review: recorded %s -> %d XP" % (json.dumps(rec), want), dq["qrw"][1][1] == want and "_xp0" not in dq and "xb0" not in dq["qinfo"][1])
+    json.dump({"qrw": {"1": [350, 440, None, None]}}, open(fxq, "w"))
+    dq = {"quest": {1: ["a", 1, 1]}}
+    B.apply_fixes(dq, fxq, {}, {})
+    check("R-11: ... and need a source line", not dq.get("qrw"))
+    # R-12: timed boat rides: checked by the comb, every ride kept once over uploads and players
+    T0 = 1798000000
+    RC = CB.realm_code
+    check("review: a realm ships as a code, never as a player's text", re.fullmatch(r"#[0-9a-f]{8}", RC("www.gold.com")) is not None and RC(RC("x")) == RC("x") != RC("y"))
+    ride = lambda k, realm="Realm": {"s": (T0 + k * 1000) * 1000, "w": 1200, "m": 3, "realm": realm, "at": T0 + k * 1000 + 200}
+    shipup = {"id": "eeeeeeeeeeee", "nav": {"ship": {"302": [ride(1), ride(2), dict(ride(3), s=5), dict(ride(3), w=float("inf")), dict(ride(3), m=1),
+                                                         dict(ride(3), realm="a|cb"), dict(ride(3), at=T0 * 100), dict(ride(3), s=float("nan")), 7],
+                                                 "999": [ride(1)], "x": [ride(1)]}}}
+    real_time, CB.time.time = CB.time.time, lambda: T0 + 90000
+    try:
+        cmb7 = CB.Comb({"spf": {"Routes": {"302": {}}}}, {})
+        cmb7.files = []
+        out7, _, _ = cmb7.run([("dbc-u999999999999xjjjjjj-e1", "DBCollectorData", CB.lift_nav(shipup))])
+        got7 = (list(out7.values())[0] or {}).get("ship")
+        check("R-12: comb keeps real rides on known routes, drops impossible times / realms / routes", got7 == {"302": [dict(ride(1), realm=RC("Realm")), dict(ride(2), realm=RC("Realm"))]})
+        agg12 = {}
+        B.merge_extra([("combed/dbc-u555555555555xeeeeee-e1.DBCollectorData.json", "DBCollectorData", {"ship": {"302": [ride(2), ride(1)]}}),
+                       ("combed/dbc-u555555555555xffffff-e2.DBCollectorData.json", "DBCollectorData", {"ship": {"302": [ride(2), ride(5)]}}),
+                       ("combed/dbc-u666666666666xgggggg-e1.DBCollectorData.json", "DBCollectorData", {"ship": {"302": {"1": ride(2, "Other")}, "bad": 3}})], agg12)
+        d12s = {"spw": {}}
+        B.apply_extra(d12s, agg12["x"])
+        check("R-12: rides of every upload and player add up, each once, oldest first",
+              [(r[3], r[0] // 1000 - T0) for r in d12s["shipobs"]["302"]] == [(RC("Realm"), 1000)] + sorted([(RC("Other"), 2000), (RC("Realm"), 2000)], key=lambda v: v[0]) + [(RC("Realm"), 5000)]
+              or d12s["shipobs"]["302"][0][0] == ride(1)["s"] and len(d12s["shipobs"]["302"]) == 4)
+        many = {"ship": {"302": [dict(ride(1), s=(T0 + k) * 1000) for k in range(120)] * 2}}
+        cmb8 = CB.Comb({"spf": {"Routes": {"302": {}}}}, {})
+        cmb8.files = []
+        out8, _, _ = cmb8.run([("dbc-u999999999999xjjjjjj-e1", "DBCollectorData", many)])
+        check("review: every ride of a player's added-up uploads is kept, each once", len(list(out8.values())[0]["ship"]["302"]) == 120)
+    finally:
+        CB.time.time = real_time
+    check("R-12: a newer snapshot (the player's last 20) adds its rides to the older ones",
+          B.high_water({"ship": {"302": [ride(1), ride(2)]}}, {"ship": {"302": [ride(2), ride(3)]}}) == {"ship": {"302": [ride(1), ride(2), ride(3)]}})
+    check("R-12: COVERAGE.md counts the rides", "| 302 | 4 | 2 |" in F.coverage_md({"totals": {}, "zones": {}, "ships": {"302": [4, 2]}}, "t"))
+    check("review: a new ride alone isn't a new database", B.digest({"a": 1, "shipobs": {"302": [1]}}) == B.digest({"a": 1, "shipobs": {}}) != B.digest({"a": 2}))
+    # R-10: Questicus' daily feed
+    import import_feed as IF
+    day = IF.datetime.date(2026, 12, 23)
+    ok_feed = {"date": "2026-12-23", "blue": [{"id": "b1", "date": "2026-12-22", "title": "T", "url": "https://a.b/c", "kind": "raid", "lines": [{"s": "World", "t": "x"}]}], "eco": []}
+    alter = lambda **kw: dict(ok_feed, blue=[dict(ok_feed["blue"][0], **kw)])
+    check("R-10: a sound feed passes", IF.problem(ok_feed, day) is None and IF.problem(dict(ok_feed, date="2026-12-25"), day) is None)
+    check("R-10: codes in a text, other links, odd fields, a date ahead, missing parts, too long texts don't",
+          all(IF.problem(f, day) for f in (alter(title="|cffff0000x"), alter(title="a\nb"), alter(url="http://a.b"), alter(url="https://a.b/\"x"), alter(x={"Bad-Key": 1}), alter(lines=[{"end": 1}]), alter(date="20261222"), dict(ok_feed, date="20261223"),
+                                           dict(ok_feed, date="2026-12-26"), dict(ok_feed, date=5), {"date": "2026-12-23", "blue": []}, dict(ok_feed, eco={}),
+                                           alter(title="x" * 500), alter(lines=[{"t": "x"}] * 100), dict(ok_feed, blue=[5]), [], None)))
+    fa, fb = os.path.join(tmp, "feed-a.json"), os.path.join(tmp, "feed-b.json")
+    def take(f, raw=None):
+        open(fa, "w").write(raw if raw is not None else json.dumps(f))
+        sys.argv, keep = ["x", fa, fb], sys.argv
+        try:
+            IF.main()
+        finally:
+            sys.argv = keep
+        return IF.load(fb)
+    old_feed = dict(ok_feed, date="2026-12-22")
+    check("R-10: a newer feed is taken over; an older, broken or unreadable one keeps the last good one",
+          take(old_feed)["date"] == "2026-12-22" and take(dict(ok_feed, date="2026-12-23"))["date"] == "2026-12-23" and take(old_feed)["date"] == "2026-12-23"
+          and take(alter(title="|x"))["date"] == "2026-12-23" and take(None, "{not json")["date"] == "2026-12-23")
+    check("R-10: the feed in the repository is sound", IF.load(os.path.join(HERE, "..", "feed", "feed.json")) is not None)
     # R-6 spawn points: hand drops (sourced; players' recordings stay), far points flagged
     fx6 = os.path.join(tmp, "fx-spdel.json")
     json.dump({"spdel": {"c436": [{"i": 0, "x": -8719, "y": -2342}, {"i": 0, "x": -8696, "y": -2349}],
