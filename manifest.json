@@ -36,7 +36,7 @@
   "ftime": 928,
   "ftimeEst": 253,
   "fvend": 350,
-  "gaps": 172,
+  "gaps": 173,
   "gevent": 99,
   "gift": 8,
   "glock": 53,
@@ -90,7 +90,7 @@
   "ptrn": 238,
   "qe": 6106,
   "qflag": 4991,
-  "qg": 5734,
+  "qg": 5735,
   "qgone": 55,
   "qgreet": 260,
   "qinfo": 411,
@@ -102,7 +102,7 @@
   "qsp": 181,
   "qsrc": 64,
   "qtext": 6089,
-  "quest": 6356,
+  "quest": 6357,
   "qwk": 145,
   "qx": 6147,
   "rare": 5,
@@ -181,9 +181,9 @@
  "gaps": {
   "npcs with a gap": 68,
   "objects with a gap": 5,
-  "quests with a gap": 99
+  "quests with a gap": 100
  },
- "hash": "d2df8c8c83abc605",
+ "hash": "be84e993865aeb76",
  "recorded": {
   "newSpawns": 3,
   "questRewardsFromGame": 315
@@ -233,7 +233,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "e16e307",
+   "ref": "89aaf9b",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -241,7 +241,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "legacy",
-   "ref": "2593569",
+   "ref": "2c9883f",
    "repo": "cjber/legacy-forever",
    "title": "LegacyForever"
   },
