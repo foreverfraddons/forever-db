@@ -38,6 +38,10 @@ def comb_checks(tmp, check):
                 "links": {"0": {"l1": {"a": 1519, "lo": 1, "hi": 2, "n": [1, 2, 3, 4], "t": 5}}},
                 "resp": {"c100": {"s": 900, "n": 3, "t": 5}, "c101": {"s": 60, "n": 1}, "c102": {"s": 2, "n": 1}}}
     a["nav"]["walls"]["0"]["w2"] = {"n": [5, 6, 7, 8], "t": 5, "f": "1519:2"}
+    a["nav"]["froute"] = {"2770:85:1": {"i": 0, "n": [10, 20.26, 0, 30, 40, 1, 50, 60, 0], "t": 9},
+                          "765+2770:85:1": {"del": True, "t": 8}, "x": {"i": 0, "n": [1, 2, 0, 3, 4, 0], "t": 9},
+                          "1:2:3": {"i": 0, "n": [1, 2, 0, 3, 4, 1], "t": 9}, "1:2:4": {"i": 0, "n": [1, 2, 0, 3, 4], "t": 9},
+                          "1:2:5": {"i": 0, "n": [1, 99999, 0, 3, 4, 0], "t": 9}}
     b = {"v": 1, "id": "bbbb", "npc": {"200": ["Fake Vendor Name", 20, 20, 0, 7]}}
     bad = {"npc": {str(1000 + i): ["http://spam%d.com" % i, 1, 1, 0, 0] for i in range(12)}}
     for n, v in (("dbc-aaaa-e1", a), ("dbc-bbbb-e1", b), ("dbc-aaaa-e1-relay-evil", bad)):
@@ -65,7 +69,7 @@ def comb_checks(tmp, check):
           and "1>2" not in c.get("ftime", {}))
     check("comb: a stranger's new flight time waits for a second player", "23>40" not in c.get("ftime", {}))
     check("comb: EverArrow's floors / links only from the user's accounts; respawns from 3 timings kept, 1 timing held, impossible removed",
-          "floors" not in c and "links" not in c and "c100" in c.get("resp", {}) and "c101" not in c.get("resp", {})
+          "floors" not in c and "links" not in c and "froute" not in c and "c100" in c.get("resp", {}) and "c101" not in c.get("resp", {})
           and "c102" not in c.get("resp", {}))
     check("comb: disenchanting checked like loot, amounts kept for what passed",
           c["de"]["5523"]["i"] == {"10940": 2} and c["de"]["5523"]["q"] == {"10940": 3})
@@ -94,6 +98,12 @@ def comb_checks(tmp, check):
     check("build: walls keep their floor, floors and links are shipped, EverArrow's respawns in resp",
           db.get("walls", {}).get("0", {}).get("w2", {}).get("f") == "1519:2" and db.get("floors", {}).get("0", {}).get("1519", {}).get("name") == "Stormwind"
           and db.get("links", {}).get("0", {}).get("l1", {}).get("lo") == 1 and db.get("resp", {}).get("c100") == 300)
+    check("build: farming loops set by hand (froute) from the user's accounts ship, a removed one as removed, broken ones not",
+          db.get("froute") == {"2770:85:1": {"i": 0, "n": [10.0, 20.3, 0, 30.0, 40.0, 1, 50.0, 60.0, 0], "t": 9},
+                               "765+2770:85:1": {"del": True, "t": 8}})
+    agg2 = dict(c, froute={"2770:85:1": {"i": 0, "n": [1, 1, 0, 2, 2, 0], "t": 3}})
+    x2 = _bb.merge_extra([("dbc-aaaa-e1", "DBCollectorData", c), ("dbc-aaaa-e2", "DBCollectorData", agg2)], agg)
+    check("build: the newest hand-set loop wins, whatever order the recordings come in", x2["froute"]["2770:85:1"]["t"] == 9)
     check("comb: trusted sender's held entries pass, junk still removed", c["npc"].get("200") and "8000" in c["loot"]["c:100"]["i"]
           and "101" not in c["npc"])
     check("comb: report written", "Weekly checkup" in open(os.path.join(d, "COMB.md")).read())
@@ -801,6 +811,9 @@ def audit_checks(tmp, check):
           hw["vend"]["2116"]["1200"] == [73, 1] and hw["npc"]["5"] == ["Kaltunk the Elder", 20, 22, 0, 5])
     check("audit: high_water still adds spots, replaces a redrawn wall, keeps a string set",
           hw["sp"]["c:5"]["1411"] == [1, 2, 3, 4] and hw["walls"]["0"]["w"] == {"n": [5, 6, 7, 8], "t": 2} and hw["q"]["1"] == ["a", "b"])
+    f1, f2 = {"froute": {"1:2:1": {"i": 0, "del": True, "t": 2}}}, {"froute": {"1:2:1": {"i": 0, "n": [1, 2, 0, 3, 4, 0], "t": 3}}}
+    check("review: a hand-set loop saved again after it was removed isn't removed any more, in either order",
+          B.high_water(f1, f2) == f2 and B.high_water(f2, f1) == f2)
     # 4. comb: one sync-app user is one sender; relayed copies count as one between them and are never trusted
     check("audit: sender of a sync-app upload is its user, whatever the collector id",
           CB.sender_of("dbc-u93a104862ccex45yfhg-e1.DBCollectorData") == CB.sender_of("dbc-u93a104862ccexzzzzzz-e3.DBCollectorData") == "u93a104862cce"

@@ -171,6 +171,9 @@ check("EverArrow's pathing kept as one block, personal learning left out",
 check("R-4: where the player stood (hz) is kept for the upload",
   DBCollector:Nav({ v = 1, by = "EverArrow", walls = {}, hz = { c6 = { { i = 0, x = 1, y = 2, z = 3, n = 1 } } }, avoid = { 1 } }) == true
   and DBCollectorData.nav.hz.c6[1].z == 3 and DBCollectorData.nav.avoid == nil)
+check("farming loops set by hand (froute) are kept for the upload",
+  DBCollector:Nav({ v = 1, by = "EverArrow", froute = { ["2770:85:1"] = { i = 0, n = { 1, 2, 0 }, t = 1 } } }) == true
+  and DBCollectorData.nav.froute["2770:85:1"].t == 1)
 check("R-7: dungeon rooms (dg) are kept for the upload",
   DBCollector:Nav({ v = 1, by = "EverArrow", dg = { [36] = { at = { ["Mast Room"] = { c657 = 2 } }, go = { ["A>B"] = 1 } } }, trail = { 1 } }) == true
   and DBCollectorData.nav.dg[36].at["Mast Room"].c657 == 2 and DBCollectorData.nav.trail == nil)

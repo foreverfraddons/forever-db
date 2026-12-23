@@ -157,6 +157,8 @@ def high_water(old, new, path=()):
     """Merge two snapshots of the same recording: numbers never go down, dict keys are only added, spot lists
     gain the new spots, other lists / rows and text take the newest non-empty value."""
     if isinstance(old, dict) and isinstance(new, dict):
+        if len(path) == 2 and path[0] == "froute":       # a hand-set loop: one whole entry, the newest (a "del" goes too)
+            return new if (new.get("t") or 0) >= (old.get("t") or 0) else old
         out = dict(old)
         for k, v in new.items():
             out[k] = high_water(old[k], v, path + (k,)) if k in old else v
@@ -476,11 +478,29 @@ def xp_penalty(qlvl, plvl):
     return 1
 
 
+def clean_froute(k, e):
+    """one farming loop set by hand -> {i, n, t} or {del, t}, None when it isn't a usable one"""
+    e = as_dict(e)
+    if not re.fullmatch(r"\d+(\+\d+)*:\d+:\d+", str(k)) or not isinstance(e.get("t"), (int, float)):
+        return None
+    if e.get("del"):
+        return {"del": True, "t": int(e["t"])}
+    n = e.get("n")
+    n = n if isinstance(n, list) else [v for _, v in sorted(as_dict(n).items(), key=lambda kv: int(kv[0]))]
+    if not isinstance(e.get("i"), (int, float)) or len(n) < 6 or len(n) % 3 or len(n) > 3000:
+        return None
+    if not all(isinstance(v, (int, float)) and abs(v) < 20000 for v in n):
+        return None
+    if sum(1 for j in range(2, len(n), 3) if n[j] == 0) < 2:
+        return None
+    return {"i": int(e["i"]), "n": [round(float(v), 1) if j % 3 != 2 else int(v) for j, v in enumerate(n)], "t": int(e["t"])}
+
+
 def merge_extra(recs, agg):
     """The tables only Questicus' Record.lua fills: money, skinning, fishing, flight costs, trainers,
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
-                         "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "zcrossDel", "zbord", "walls",
+                         "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
                          "qtext", "qgreet", "de", "floors", "links", "hz", "dg")}
     from comb import sender_of
     for path_, _, r in recs:
@@ -688,6 +708,14 @@ def merge_extra(recs, agg):
             cur = x["fpath"].get(str(k))
             if cur is None or float(e.get("t") or 0) >= cur["t"]:
                 x["fpath"][str(k)] = {"i": int(float(e["i"])), "n": [round(float(v), 1) for v in n], "t": float(e.get("t") or 0)}
+        # farming loops set by hand (EyeKneed): "<items>:<area>:<part>" -> x, y, kind (0 stop, 1 bend) ...; the newest
+        # wins, a removed one goes back to the loop EyeKneed works out
+        for k, e in as_dict(r.get("froute")).items():
+            f = clean_froute(k, e)
+            if f:
+                cur = x["froute"].get(str(k))
+                if cur is None or f["t"] >= cur["t"]:
+                    x["froute"][str(k)] = f
         # spawn points of quest mobs the database didn't have (Questicus: seen standing out of combat)
         for key, pts in as_dict(r.get("nspawn")).items():
             pts = pts if isinstance(pts, list) else list(as_dict(pts).values())
@@ -870,6 +898,9 @@ def apply_extra(db, x, names=frozenset()):
             continue
         resp[key] = int(round(min(3600, max(10, t))))
     db["fpath"] = {k: {"i": v["i"], "n": v["n"]} for k, v in x["fpath"].items()}
+    # (with its time: a player's own newer edit wins over it; a removed one ships as removed for the same reason)
+    db["froute"] = {k: ({"del": True, "t": v["t"]} if v.get("del") else {"i": v["i"], "n": v["n"], "t": v["t"]})
+                    for k, v in sorted((x.get("froute") or {}).items())}
     # new spawn points: more than 30 yards from every known one (and from each other) -> added to spw,
     # or to spm (map spots) for things the database only has map spots for
     added = 0

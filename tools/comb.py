@@ -43,10 +43,11 @@ TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "
           "gift",                                                                                 # gossip hand-overs (v7)
           "lootw",                                                                                # weekly loot tallies (v8)
           "hz",                                                                                   # where players stood to interact (EverArrow r62)
-          "dg")                                                                                   # dungeon rooms: landmarks, doors, joins (EverArrow r83)
-NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp", "hz", "dg")   # what EverArrow's nav
+          "dg",                                                                                   # dungeon rooms: landmarks, doors, joins (EverArrow r83)
+          "froute")                                                                               # farming loops set by hand (EyeKneed r70)
+NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp", "hz", "dg", "froute")   # what EverArrow's nav
                                                                        # shares (avoid / pathk / trail are personal)
-OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel", "floors", "links")   # bend roads: only from the user's accounts
+OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel", "floors", "links", "froute")   # bend roads: only from the user's accounts
 RELAY_Q = ("resp", "nspawn", "zcross", "osummon")       # Questicus relays
 
 TEST_NPC = re.compile(r"(^World .*Trainer$)|\[(UNUSED|PH)\]|\bUNUSED\b|Placeholder|\btest\b|\bDEBUG\b|\bDebug\b"
@@ -266,6 +267,9 @@ class Comb:
 
     def t_fpath(self, tbl, s, st):
         return self.own("fpath", tbl, s, st)
+
+    def t_froute(self, tbl, s, st):
+        return self.own("froute", tbl, s, st)
 
     def t_zbord(self, tbl, s, st):
         return self.own("zbord", tbl, s, st)
