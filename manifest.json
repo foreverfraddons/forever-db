@@ -121,7 +121,7 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 3969,
+  "seen": 3973,
   "seenr": 2008,
   "seff": 4008,
   "sfitem": 18,
@@ -138,9 +138,9 @@
   "spell": 33186,
   "spf": 34,
   "spfar": 67,
-  "spm": 8782,
+  "spm": 8783,
   "spw": 15878,
-  "spwz": 15112,
+  "spwz": 15111,
   "spz": 16548,
   "start": 718,
   "talent": 432,
@@ -164,6 +164,7 @@
   "walls": 0,
   "wmo": 1081,
   "world": 3136,
+  "wpath": 318,
   "zbord": 58,
   "zbordEd": 1,
   "zcross": 2,
@@ -171,10 +172,10 @@
   "zsub": 43
  },
  "dropTables": {
-  "built": 1798060967,
-  "kills": 290035,
-  "mobs": 3737,
-  "submissions": 272
+  "built": 1798066713,
+  "kills": 290386,
+  "mobs": 3740,
+  "submissions": 273
  },
  "fixes": 84,
  "gaps": {
@@ -182,7 +183,7 @@
   "objects with a gap": 5,
   "quests with a gap": 99
  },
- "hash": "d1cd14bcc3f43110",
+ "hash": "d2df8c8c83abc605",
  "recorded": {
   "newSpawns": 3,
   "questRewardsFromGame": 315
@@ -248,7 +249,7 @@
    "forever": true,
    "licence": "GPL-3.0-or-later",
    "name": "spf",
-   "ref": "2628563",
+   "ref": "1e11235",
    "repo": "cjber/shortest-path-forever",
    "title": "Shortest Path Forever"
   },
@@ -256,7 +257,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "e79a47f",
+   "ref": "7305abc",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
