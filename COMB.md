@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-22 20:34 UTC against the published database (data 0c26da723291724e). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-23 00:47 UTC against the published database (data 59b0a1eae1a9a646). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 49262 |
-| held (waiting for 2 players) | 9598 |
-| removed (junk / fake) | 249 |
+| kept | 49861 |
+| held (waiting for 2 players) | 9969 |
+| removed (junk / fake) | 250 |
 | recordings checked | 74 |
 
 ## Senders
@@ -27,26 +27,26 @@ Checked 2026-12-22 20:34 UTC against the published database (data 0c26da72329172
 | u291dfdc68f12 | 998 | 34 | 0 |  |
 | u3f88c0b30b7f | 1 | 0 | 0 |  |
 | u4d75d9779c1b | 3884 | 91 | 1 |  |
-| u4f815cc1a4b6 | 1934 | 64 | 2 |  |
-| u526e7d695fad | 3451 | 98 | 31 |  |
+| u4f815cc1a4b6 | 1990 | 66 | 2 |  |
+| u526e7d695fad | 3477 | 99 | 31 |  |
 | u61d6b1f8015a | 1125 | 28 | 0 |  |
-| u673856c8f840 | 2512 | 81 | 61 |  |
+| u673856c8f840 | 2617 | 86 | 61 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1641 | 68 | 1 |  |
-| u84d7aaace3be | 4826 | 132 | 76 |  |
-| u8c967cb1ffe0 | 792 | 1418 | 0 |  |
-| u93a104862cce | 2391 | 0 | 74 |  |
+| u84d7aaace3be | 4904 | 135 | 76 |  |
+| u8c967cb1ffe0 | 838 | 1467 | 0 |  |
+| u93a104862cce | 2418 | 0 | 74 |  |
 | u9d49447a6009 | 3208 | 2100 | 1 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uae51eaa1f37e | 274 | 384 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ucf7276ec3c14 | 7241 | 150 | 1 |  |
-| ud6ffba990f0b | 1735 | 1330 | 0 |  |
+| ud6ffba990f0b | 1735 | 1331 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 2891 | 2576 | 0 |  |
+| uf32e8563464f | 3152 | 2886 | 1 |  |
 
-## Removed (249)
+## Removed (250)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176215 - bad or test name '|cFFfff468Soy|r |cFF1e66d3[58]|r'
@@ -296,9 +296,10 @@ Checked 2026-12-22 20:34 UTC against the published database (data 0c26da72329172
 - `u93a104862cce` resp o30854 - impossible respawn {'lo': 43, 'n': 0, 's': 0}
 - `u9d49447a6009` obj 1617 - bad or test name '|cffffd100[17] Rot Hide Ichor|r'
 - `ucf7276ec3c14` obj 1735 - bad or test name 'Spellbook |cffffd200(P)|r'
+- `uf32e8563464f` drun 1797963441-90 - impossible run: qc = -2700
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (9598)
+## Held (9969)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -600,4 +601,4 @@ Checked 2026-12-22 20:34 UTC against the published database (data 0c26da72329172
 - `relay-fmh2tcimhii3` item 7002 - name 'Arktischer Rundschild', the database says 'Arctic Buckler'
 - `relay-fmh2tcimhii3` item 7073 - name 'Zerbrochener Fangzahn', the database says 'Broken Fang'
 - `relay-fmh2tcimhii3` item 7079 - name 'Kugel des Wassers', the database says 'Globe of Water'
-- ... and 9298 more (comb.json has them all)
+- ... and 9669 more (comb.json has them all)
