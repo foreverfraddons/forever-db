@@ -466,8 +466,9 @@ def build(tables):
                     out["krep"].setdefault(r[k_id], []).append([r[f], r[v], r[m] if m is not None else None])
     rew_cols = [qt.col("rewchoiceitemid%d" % k) for k in range(1, 7)] + [qt.col("rewitemid%d" % k) for k in range(1, 5)]
     rew_cols = [c for c in rew_cols if c is not None]
-    # rewards: money, full XP (classic formula from RewMoneyMaxLevel), choice items, fixed items
-    q_money, q_maxmoney = qt.col("reworreqmoney"), qt.col("rewmoneymaxlevel")
+    # rewards: money, full XP, choice items, fixed items. VMaNGOS has the XP itself (RewXP); its RewMoneyMaxLevel is the
+    # gold patch 1.10 gives at level 60 instead (up to 10 x the XP formula's at 55+; R-11). cMaNGOS: the classic formula
+    q_money, q_maxmoney, q_xp = qt.col("reworreqmoney"), qt.col("rewmoneymaxlevel"), qt.col("rewxp")
     ch_cols = [(qt.col("rewchoiceitemid%d" % k), qt.col("rewchoiceitemcount%d" % k)) for k in range(1, 7)]
     fx_cols = [(qt.col("rewitemid%d" % k), qt.col("rewitemcount%d" % k)) for k in range(1, 5)]
 
@@ -497,7 +498,7 @@ def build(tables):
         maxm = r[q_maxmoney] if q_maxmoney is not None else 0
         ch = [r[a] for a, _ in ch_cols if a is not None and r[a]]
         fixed = [r[a] for a, _ in fx_cols if a is not None and r[a]]
-        xp = full_xp(r[q_lv] if q_lv is not None else None, maxm)
+        xp = max(0, int(r[q_xp] or 0)) if q_xp is not None else full_xp(r[q_lv] if q_lv is not None else None, maxm)
         if money > 0 or xp or ch or fixed:
             out["qrw"][r[q_e]] = [max(0, money or 0), xp, ch or None, fixed or None]
         # quest dialog: d = details (the NPC's offer), o = objectives, p = progress ("have you got them?"),

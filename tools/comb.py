@@ -44,8 +44,9 @@ TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "
           "lootw",                                                                                # weekly loot tallies (v8)
           "hz",                                                                                   # where players stood to interact (EverArrow r62)
           "dg",                                                                                   # dungeon rooms: landmarks, doors, joins (EverArrow r83)
-          "froute")                                                                               # farming loops set by hand (EyeKneed r70)
-NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp", "hz", "dg", "froute")   # what EverArrow's nav
+          "froute",                                                                               # farming loops set by hand (EyeKneed r70)
+          "ship")                                                                                 # boat / zeppelin rides timed (EverArrow r92)
+NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp", "hz", "dg", "froute", "ship")   # what EverArrow's nav
                                                                        # shares (avoid / pathk / trail are personal)
 OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel", "floors", "links", "froute")   # bend roads: only from the user's accounts
 RELAY_Q = ("resp", "nspawn", "zcross", "osummon")       # Questicus relays
@@ -96,6 +97,24 @@ def dg_key(k):
 
 def dg_n(n):
     return num(n) and 1 <= n <= 100000 and n == int(n)      # (range first: inf / NaN never reach int())
+
+
+SHIP_ROUTES, SHIP_RIDES = 60, 40       # nav.ship: routes, rides a route in one upload
+SHIP_FROM, SHIP_WEEK = 1793000000, 7 * 86400     # a ride: from shortly before Forever's launch on; "at" to "s" at most a week
+
+
+def ship_ride(e, now=None):
+    """one timed ride (nav.ship, R-12) -> [s, w, m, realm, at], None when it can't be one. s = server time in ms a round
+    started, w = give or take ms, m = marks passed, at = when it was written down (s)"""
+    e = as_dict(e)
+    s, w, m, at, realm = e.get("s"), e.get("w"), e.get("m"), e.get("at"), e.get("realm")
+    now = time.time() if now is None else now
+    if not (num(s) and SHIP_FROM * 1000 <= s <= (now + 2 * 86400) * 1000 and num(w) and 0 <= w <= 60000
+            and num(m) and 2 <= m <= 1000 and num(at) and SHIP_FROM <= at <= now + 2 * 86400 and abs(at - s / 1000) <= SHIP_WEEK):
+        return None
+    if not (dg_text(realm) and ";" not in realm):
+        return None
+    return [int(s), int(w), int(m), realm, int(at)]
 
 
 def good_id(v):
@@ -324,6 +343,24 @@ class Comb:
             if keep:
                 out[k] = keep
                 self.note("ok", s, "hz", k, "", st)
+        return out or None
+
+    def t_ship(self, tbl, s, st):
+        """boat / zeppelin rides timed by EverArrow (r92, R-12): {"<spf.Routes id>": [{s, w, m, realm, at}, ...]} - from
+        anyone, checked: a route the database has, times since launch and not ahead, at most SHIP_RIDES a route."""
+        routes = ((self.db.get("spf") or {}).get("Routes")) or {}
+        out = {}
+        for k, lst in list(tbl.items())[:SHIP_ROUTES]:
+            if not re.fullmatch(r"\d{1,6}", str(k)) or (routes and str(k) not in routes):
+                self.note("removed", s, "ship", k, "not a boat / zeppelin route", st)
+                continue
+            lst = as_list(lst)[-SHIP_RIDES:]
+            keep = [r for r in map(ship_ride, lst) if r]
+            if len(keep) < len(lst):
+                self.note("removed", s, "ship", k, "%d rides with impossible times" % (len(lst) - len(keep)), st)
+            if keep:
+                out[str(k)] = [dict(zip(("s", "w", "m", "realm", "at"), r)) for r in keep]
+                self.note("ok", s, "ship", k, "", st)
         return out or None
 
     def t_dg(self, tbl, s, st):

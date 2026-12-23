@@ -1,0 +1,593 @@
+{
+ "date": "2026-12-22",
+ "blue": [
+  {
+   "id": "b1222",
+   "date": "2026-12-22",
+   "title": "Mage tuning",
+   "kind": "class",
+   "url": "https://endgametools.com/en/wow-forever/news/wow-forever-mage-tuning-december-22",
+   "lines": [
+    {
+     "s": "Classes",
+     "t": "Fire: Fireball's hit +13%, Scorch +12%, Pyroblast's hit +11%, Fire Blast +9%.",
+     "c": "MAGE"
+    },
+    {
+     "s": "Classes",
+     "t": "Arcane: Arcane Wrath +19%, Arcane Blast +14%, Arcane Missiles +13%.",
+     "c": "MAGE"
+    },
+    {
+     "s": "Classes",
+     "t": "Frost gets nothing this time.",
+     "c": "MAGE"
+    },
+    {
+     "s": "World",
+     "t": "Live with the weekly maintenance: December 22 in the Americas, December 23 in Europe."
+    },
+    {
+     "s": "Classes",
+     "t": "Blizzard expects more class changes in January."
+    }
+   ]
+  },
+  {
+   "id": "b1219",
+   "date": "2026-12-19",
+   "title": "A letter: fewer big changes ahead",
+   "kind": "release",
+   "url": "https://us.forums.blizzard.com/en/wow/t/a-letter-from-the-wow-forever-team/2455660/1",
+   "lines": [
+    {
+     "s": "World",
+     "t": "The many big changes of the past month aren't meant to stay normal: Blizzard wants them smaller and rarer from here on."
+    },
+    {
+     "s": "World",
+     "t": "The team moved fast on purpose while most players are still leveling and gearing up."
+    },
+    {
+     "s": "World",
+     "t": "Plans for new content and systems come in the new year; the letter gives no dates."
+    }
+   ]
+  },
+  {
+   "id": "b1218",
+   "date": "2026-12-18",
+   "title": "Hotfixes: camping buffs, quest loot",
+   "kind": "hotfix",
+   "url": "https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-18-2026-world-of-warcraft-blizzard-news-24315281",
+   "lines": [
+    {
+     "s": "World",
+     "t": "A camping buff no longer disappears when a similar buff lands on you: it waits and comes back."
+    },
+    {
+     "s": "Classes",
+     "t": "Warrior: Iron Will shortens fears and stuns again.",
+     "c": "WARRIOR"
+    },
+    {
+     "s": "Classes",
+     "t": "Paladins and warlocks who missed riding after their level 40 mount quest can get it for free.",
+     "c": "PALADIN WARLOCK"
+    },
+    {
+     "s": "Dungeons and raids",
+     "t": "Maraudon: Shadowshard Fragments drop for everyone in the group.",
+     "a": 2100
+    },
+    {
+     "s": "Dungeons and raids",
+     "t": "Blackmaw Hold: more than one player can loot the item for The Reliquary of Tyr.",
+     "a": 16554
+    },
+    {
+     "s": "Dungeons and raids",
+     "t": "Barrow Deeps: Sonya Darkhallow no longer keeps you in combat, and her cache can be looted."
+    },
+    {
+     "s": "Quests and items",
+     "t": "Set bonuses with attack power against a kind of enemy count for ranged attacks too.",
+     "c": "HUNTER"
+    }
+   ]
+  },
+  {
+   "id": "b1217",
+   "date": "2026-12-17",
+   "title": "Hotfixes: twice the herbs",
+   "kind": "hotfix",
+   "url": "https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-17-2026-world-of-warcraft-blizzard-news-24315281",
+   "lines": [
+    {
+     "s": "Economy",
+     "t": "Herb nodes give about twice as much, except rare and quest herbs.",
+     "p": 182
+    },
+    {
+     "s": "Economy",
+     "t": "High-level herbs have a small chance (1 to 3%) to hold a Black Lotus as well.",
+     "p": 182
+    },
+    {
+     "s": "Economy",
+     "t": "Mobs that drop food or potions drop mana potions twice as often, and food somewhat less."
+    },
+    {
+     "s": "Economy",
+     "t": "Eight cooking recipes sell for 5 silver and can be traded.",
+     "p": 185
+    },
+    {
+     "s": "Economy",
+     "t": "Formula: Enchant Bracer - Agility can be traded.",
+     "p": 333
+    },
+    {
+     "s": "Classes",
+     "t": "Warlock: Rain of Fire no longer gains from haste.",
+     "c": "WARLOCK"
+    },
+    {
+     "s": "Classes",
+     "t": "Mage: Arcane Wrath and Counterspell gain from Arcane Subtlety as they should.",
+     "c": "MAGE"
+    },
+    {
+     "s": "Dungeons and raids",
+     "t": "Barrow Deeps: a way back in as a ghost, and the Conqueror credit is fixed."
+    },
+    {
+     "s": "Dungeons and raids",
+     "t": "Hyjal Summit: The Wild King has 40% less health (the notes said 60% at first)."
+    }
+   ]
+  },
+  {
+   "id": "b1216",
+   "date": "2026-12-16",
+   "title": "Raids made easier again",
+   "kind": "raid",
+   "url": "https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-16-2026-world-of-warcraft-blizzard-news-24315281",
+   "lines": [
+    {
+     "s": "Dungeons and raids",
+     "t": "Hyjal Summit: mobs between the bosses have 15% less health and hit 10% softer. Barrow Deeps got cuts as well."
+    },
+    {
+     "s": "Dungeons and raids",
+     "t": "Many bosses have less health or hit softer, mostly by 10 to 40%."
+    },
+    {
+     "s": "Classes",
+     "t": "Warrior: Fury's Enrage raises critical damage as it should.",
+     "c": "WARRIOR"
+    },
+    {
+     "s": "Quests and items",
+     "t": "In Dreams (Western Plaguelands): fixes for when Tirion leaves, where to hand it in and the map marker."
+    },
+    {
+     "s": "Quests and items",
+     "t": "Hyjal Berries can drop from bears and furbolgs in Hyjal."
+    }
+   ]
+  },
+  {
+   "id": "b1215",
+   "date": "2026-12-15",
+   "title": "Hotfixes: Shaman, Priest, Paladin, Warrior",
+   "kind": "hotfix",
+   "url": "https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-15-2026-world-of-warcraft-blizzard-news-24315281",
+   "lines": [
+    {
+     "s": "Classes",
+     "t": "Shaman: Riptide every 8 seconds instead of 12; Tidal Focus and Mana Tide Totem are stronger.",
+     "c": "SHAMAN"
+    },
+    {
+     "s": "Classes",
+     "t": "Priest: Penance heals for twice as much, Soul Warding makes shields 60% cheaper.",
+     "c": "PRIEST"
+    },
+    {
+     "s": "Classes",
+     "t": "Paladin: Holy Shock and Flash of Light heal more, Oath of Light is stronger and costs no mana.",
+     "c": "PALADIN"
+    },
+    {
+     "s": "Classes",
+     "t": "Warrior: Mortal Strike hits for 150% weapon damage; Spearing Strike and Enrage changed.",
+     "c": "WARRIOR"
+    },
+    {
+     "s": "Dungeons and raids",
+     "t": "The Shaper's Terrace: four of its bosses drop Tarnished Undermine Reals.",
+     "a": 16667
+    },
+    {
+     "s": "Quests and items",
+     "t": "The Wild King Must Die has a reward: Rix Xizzix in Booty Bay has it for those who did it before."
+    }
+   ]
+  },
+  {
+   "id": "b1214",
+   "date": "2026-12-14",
+   "title": "Better raid gear",
+   "kind": "item",
+   "url": "https://www.bluetracker.gg/wow/topic/us-en/24315281-wow-forever-hotfixes-december-14-2026/",
+   "lines": [
+    {
+     "s": "Quests and items",
+     "t": "Gear from Barrow Deeps, Hyjal Summit and Onyxia is a little better."
+    },
+    {
+     "s": "Classes",
+     "t": "Mage: Winter's Chill from Frostbolt goes by its cast time.",
+     "c": "MAGE"
+    },
+    {
+     "s": "Dungeons and raids",
+     "t": "Hyjal Summit: the Underdusk Frenzies hit a lot softer in melee."
+    }
+   ]
+  },
+  {
+   "id": "b1211",
+   "date": "2026-12-11",
+   "title": "Cheaper flasks, longer elixirs",
+   "kind": "item",
+   "url": "https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-11-2026-world-of-warcraft-blizzard-news-24315281",
+   "lines": [
+    {
+     "s": "Economy",
+     "t": "Flask of the Titans, Distilled Wisdom and Supreme Power take a third fewer herbs; many elixirs and potions take one less.",
+     "p": 171
+    },
+    {
+     "s": "Economy",
+     "t": "Damaged Undermine Supply Crates hold more, above all raid herbs, and a rare extra more often."
+    },
+    {
+     "s": "Quests and items",
+     "t": "Stat elixirs that lasted 30 minutes last an hour."
+    },
+    {
+     "s": "Classes",
+     "t": "Mage: the lower ranks of Ice Barrier, Mana Shield and the two wards absorb 8 to 30% more.",
+     "c": "MAGE",
+     "low": 1
+    },
+    {
+     "s": "Classes",
+     "t": "Priest: Power Word: Shield absorbs 7 to 30% more below its last rank.",
+     "c": "PRIEST",
+     "low": 1
+    },
+    {
+     "s": "Classes",
+     "t": "Warlock: Drain Life is 9 to 20% stronger below its last rank.",
+     "c": "WARLOCK",
+     "low": 1
+    },
+    {
+     "s": "Dungeons and raids",
+     "t": "Hyjal Summit: Anara Chillwind's worst abilities do about a third less damage."
+    }
+   ]
+  }
+ ],
+ "eco": [
+  {
+   "id": "e1222",
+   "date": "2026-12-22",
+   "title": "Two mage farms closed",
+   "kind": "nerf",
+   "state": "closed",
+   "c": "MAGE",
+   "url": "https://www.wowhead.com/forever/news/another-mage-gold-farm-removed-shapers-terrace-hotfixed-in-wow-forever-384321",
+   "intro": "Blizzard gives the mobs in solo farms ranged attacks. Last week Krol'dok Stronghold, now The Shaper's Terrace.",
+   "steps": [
+    "The Shaper's Terrace: the lashers throw Poison Bolts, so the big pull round the green crystal gets you killed. Players reported 150 to 180 gold an hour from it.",
+    "Krol'dok Stronghold: some of its ogres have a ranged attack.",
+    "A few players still pull smaller packs there, with full spirit gear and less gold."
+   ],
+   "instead": [
+    "ehyena",
+    "ecaster"
+   ]
+  },
+  {
+   "id": "e1222rogue",
+   "date": "2026-12-22",
+   "title": "Rogue: Dire Maul tribute closed",
+   "kind": "nerf",
+   "state": "closed",
+   "area": 2557,
+   "c": "ROGUE",
+   "url": "https://www.wowhead.com/forever/news/another-solo-farm-bites-the-dust-rogue-dmt-nerfed-384327",
+   "intro": "Players report that Cho'Rush the Observer can't be sapped any more, so rogues can't sneak past him to King Gordok alone. Blizzard hasn't posted about it.",
+   "steps": [
+    "The run was said to bring about 100 to 150 gold an hour.",
+    "Players say hunters can still do the tribute run alone."
+   ],
+   "instead": [
+    "epick"
+   ]
+  },
+  {
+   "id": "elos",
+   "date": "2026-12-22",
+   "title": "Blizzard and Volley need line of sight",
+   "kind": "hotfix",
+   "state": "changed",
+   "c": "MAGE HUNTER",
+   "url": "https://foreverchanges.pro/patch-notes",
+   "intro": "Both only hit enemies that can see the middle of the area now.",
+   "steps": [
+    "Pulls round a corner or behind a wall lose most of their damage: put the middle where the pack stands.",
+    "Farms that stand on a ledge still work when the mobs below see the spot."
+   ]
+  },
+  {
+   "id": "ezf",
+   "date": "2026-12-22",
+   "title": "Zul'Farrak in 10 minutes",
+   "kind": "skip",
+   "state": "works",
+   "lv": 60,
+   "gold": [
+    55,
+    85
+   ],
+   "run": "10 to 12 min",
+   "area": 1176,
+   "c": "WARRIOR PALADIN DRUID HUNTER SHAMAN PRIEST",
+   "url": "https://conquestcapped.com/guides/wow-forever/zul-farrak-gold-farm/",
+   "intro": "A run past the trolls to seven bosses, the best paid solo dungeon most classes can do.",
+   "steps": [
+    "Go past the first trolls instead of clearing them.",
+    "Antu'sul, then Theka, then Witch Doctor Zum'rah.",
+    "Jump up the wall onto Chief Ukorz' terrace: back to the wall, jump first, then press back.",
+    "Pull the patrol onto Ukorz and Ruuzlu.",
+    "At the pool: Velratha, then ring the gong for Gahz'rilla.",
+    "Sell or disenchant the blues, leave, reset."
+   ],
+   "need": [
+    "Level 60 with good gear or world buffs",
+    "Mallet of Zul'Farrak for Gahz'rilla",
+    "Someone outside to reset, five times an hour at most"
+   ],
+   "risk": "Solo skips are what Blizzard has been closing."
+  },
+  {
+   "id": "epick",
+   "date": "2026-12-22",
+   "title": "Rogue: pickpocket Blackrock Depths",
+   "kind": "unusual",
+   "state": "changed",
+   "lv": 60,
+   "gold": [
+    45,
+    55
+   ],
+   "run": "12 to 20 min",
+   "area": 1584,
+   "c": "ROGUE",
+   "url": "https://conquestcapped.com/guides/wow-forever/solo-dungeon-farming/",
+   "intro": "A round through Blackrock Depths in stealth, no fight needed.",
+   "steps": [
+    "Pickpocket the dwarves on the way through, without waking anyone.",
+    "Boss kills and Relic Coffers raise it: with two bosses players report 70 to 100 an hour.",
+    "Since December 22 players report that Warder Stilgiss can't be sapped. Pickpocketing itself still works, as far as anyone has seen."
+   ]
+  },
+  {
+   "id": "emara",
+   "date": "2026-12-17",
+   "title": "Maraudon by the Scepter",
+   "kind": "skip",
+   "state": "works",
+   "lv": 60,
+   "gold": [
+    45,
+    55
+   ],
+   "run": "about 10 min",
+   "area": 2100,
+   "c": "PRIEST WARLOCK WARRIOR DRUID",
+   "url": "https://conquestcapped.com/guides/wow-forever/solo-dungeon-farming/",
+   "intro": "The Scepter of Celebras opens a portal straight to the inner bosses.",
+   "steps": [
+    "Use the Scepter at the entrance and take the portal.",
+    "Kill the last three or four bosses: Landslide, Rotgrip, Princess Theradras.",
+    "Leave through the portal, reset, again. Don't reset while you stand in the water."
+   ],
+   "need": [
+    "Scepter of Celebras (quest: The Scepter of Celebras)",
+    "Someone outside to reset, five times an hour at most"
+   ]
+  },
+  {
+   "id": "ehyena",
+   "date": "2026-12-17",
+   "title": "Mage: Dire Maul hyenas",
+   "kind": "class",
+   "state": "works",
+   "lv": 60,
+   "gold": [
+    35,
+    50
+   ],
+   "run": "about 12 min",
+   "area": 2557,
+   "c": "MAGE",
+   "url": "https://conquestcapped.com/guides/wow-forever/solo-dungeon-farming/",
+   "intro": "The hyena packs in Dire Maul North, pulled together and frozen.",
+   "steps": [
+    "Pull the hyenas outside the ogre halls together.",
+    "Freeze, step back, Blizzard with its middle on the pack.",
+    "Skin them all, reset."
+   ],
+   "need": [
+    "Frost",
+    "Skinning makes up much of it"
+   ]
+  },
+  {
+   "id": "ecaster",
+   "date": "2026-12-17",
+   "title": "Casters: Dire Maul East",
+   "kind": "class",
+   "state": "works",
+   "lv": 60,
+   "gold": [
+    60,
+    90
+   ],
+   "run": "15 to 20 min",
+   "area": 2557,
+   "c": "PRIEST WARLOCK MAGE",
+   "url": "https://conquestcapped.com/guides/wow-forever/solo-dungeon-farming/",
+   "intro": "Dire Maul East: three bosses and the class books.",
+   "steps": [
+    "Dot and kite the bosses you can reach without the big rooms.",
+    "Look for class books and the Ace of Elementals: they're most of the gold, so it swings from run to run."
+   ],
+   "need": [
+    "Damage over time spells"
+   ]
+  },
+  {
+   "id": "eherbs",
+   "date": "2026-12-17",
+   "title": "Twice the herbs, a chance of Black Lotus",
+   "kind": "news",
+   "state": "falls",
+   "p": 182,
+   "url": "https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-17-2026-world-of-warcraft-blizzard-news-24315281",
+   "intro": "Herb nodes give about double since the December 17 hotfix, and high-level herbs can hold a Black Lotus.",
+   "steps": [
+    "Herb and lotus prices are likely to fall for a while: sell what you have stored.",
+    "Picking still pays: more herbs for each stop.",
+    "Flasks take fewer herbs too, so they get cheaper to make."
+   ]
+  },
+  {
+   "id": "ecd",
+   "date": "2026-12-16",
+   "title": "Iron into gold, every hour",
+   "kind": "unusual",
+   "state": "works",
+   "p": 171,
+   "lv": 35,
+   "url": "https://rankedboost.com/world-of-warcraft/forever/gold-farming/crafting-and-trading/",
+   "intro": "Some transmutes have an hour's cooldown in WoW: Forever instead of two days.",
+   "steps": [
+    "Transmute: Iron to Gold and Mithril to Truesilver, whenever you pass a city.",
+    "Sell the bars to blacksmiths and engineers.",
+    "Arcanite (47 hours) and Mooncloth for tailors (95 hours) are worth setting a reminder for."
+   ],
+   "need": [
+    "Alchemy 225 and a Philosopher's Stone"
+   ]
+  },
+  {
+   "id": "ecrates",
+   "date": "2026-12-10",
+   "title": "Waylaid Crates",
+   "kind": "unusual",
+   "state": "works",
+   "lv": 10,
+   "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-gold-making/",
+   "intro": "Supply orders that drop now and then from mobs, outside and in dungeons: fill them with crafted goods or materials.",
+   "steps": [
+    "Open one and see what it asks for before you sell it.",
+    "Cheap to fill: hand it in to your faction's trade representative for Merchant's Favor, which buys recipes.",
+    "Dear to fill: sell the crate in the auction house, still empty."
+   ]
+  },
+  {
+   "id": "eweekly",
+   "date": "2026-12-10",
+   "title": "In Demand: the weekly satchel",
+   "kind": "unusual",
+   "state": "works",
+   "lv": 58,
+   "url": "https://rankedboost.com/world-of-warcraft/forever/gold-farming/level-60/",
+   "intro": "Pix Xizzix in Booty Bay pays an Undermine Satchel for a dungeon errand, once a week.",
+   "steps": [
+    "Take the quest before your first dungeon of the week.",
+    "Sell the grey treasure in the satchel to a vendor. The best ones can't be traded since December 7."
+   ]
+  },
+  {
+   "id": "etribute",
+   "date": "2026-12-08",
+   "title": "Hunter: Dire Maul tribute alone",
+   "kind": "class",
+   "state": "changed",
+   "lv": 60,
+   "gold": [
+    55,
+    90
+   ],
+   "run": "10 to 15 min",
+   "area": 2557,
+   "c": "HUNTER",
+   "url": "https://conquestcapped.com/guides/wow-forever/solo-dungeon-farming/",
+   "intro": "Killing King Gordok alone still pays. Selling the chest to buyers doesn't: only players who were there when he died can loot it.",
+   "steps": [
+    "Pass the guards, kill King Gordok, open the chest.",
+    "Sell what's in it at a vendor or disenchant it."
+   ],
+   "need": [
+    "A pet set up for it, and practice"
+   ]
+  },
+  {
+   "id": "e1201",
+   "date": "2026-12-01",
+   "title": "Mobs hit harder: solo pulls",
+   "kind": "hotfix",
+   "state": "changed",
+   "url": "https://maxdps.com/forever/farming",
+   "intro": "Mobs outside do 20% more damage and level 50+ dungeons 10% more. You have more health too.",
+   "steps": [
+    "Big solo pulls need more care than older guides say.",
+    "Lots of small, quick kills got better next to huge pulls."
+   ]
+  },
+  {
+   "id": "e1120",
+   "date": "2026-11-20",
+   "title": "Five dungeons an hour",
+   "kind": "nerf",
+   "state": "changed",
+   "url": "https://maxdps.com/forever/farming",
+   "intro": "You can enter five instances an hour, it was ten.",
+   "steps": [
+    "Runs shorter than 12 minutes don't pay more any longer: take the bosses you used to skip.",
+    "Older numbers in gold an hour from quick resets are twice too high."
+   ]
+  },
+  {
+   "id": "e1110",
+   "date": "2026-11-10",
+   "title": "Vendors pay less for crafted gear",
+   "kind": "nerf",
+   "state": "closed",
+   "url": "https://maxdps.com/forever/farming",
+   "intro": "Crafting for the vendor is over.",
+   "steps": [
+    "55 crafted armor pieces sell for about half, Iron Grenades and Minor Arcane Elixirs for a fraction.",
+    "At level 60 experience isn't turned into gold: saving quests for 60 brings nothing."
+   ]
+  }
+ ]
+}

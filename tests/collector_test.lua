@@ -174,6 +174,9 @@ check("R-4: where the player stood (hz) is kept for the upload",
 check("farming loops set by hand (froute) are kept for the upload",
   DBCollector:Nav({ v = 1, by = "EverArrow", froute = { ["2770:85:1"] = { i = 0, n = { 1, 2, 0 }, t = 1 } } }) == true
   and DBCollectorData.nav.froute["2770:85:1"].t == 1)
+check("R-12: timed boat rides (ship) are kept for the upload",
+  DBCollector:Nav({ v = 1, by = "EverArrow", ship = { ["302"] = { { s = 1798000000000, w = 1200, m = 3, realm = "R", at = 1798000100 } } } }) == true
+  and DBCollectorData.nav.ship["302"][1].m == 3)
 check("R-7: dungeon rooms (dg) are kept for the upload",
   DBCollector:Nav({ v = 1, by = "EverArrow", dg = { [36] = { at = { ["Mast Room"] = { c657 = 2 } }, go = { ["A>B"] = 1 } } }, trail = { 1 } }) == true
   and DBCollectorData.nav.dg[36].at["Mast Room"].c657 == 2 and DBCollectorData.nav.trail == nil)
