@@ -172,8 +172,10 @@ end
 -- (hz: where the player stood, and how high, to talk to / loot / use an NPC or object - EverArrow r62, request R-4;
 -- dg: what rooms of a dungeon players saw what in, and how rooms join - EverArrow r83, request R-7;
 -- froute: farming loops set by hand, EyeKneed r70; ship: when a boat / zeppelin was where in its round, EverArrow r92,
--- request R-12; avoid / pathk / trail stay personal)
-local NAV = { "walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp", "hz", "dg", "froute", "ship" }
+-- request R-12; npcok / npcmiss / nspawn: NPCs seen, not found at their spot, found at a new one, EverArrow r95,
+-- request R-14; avoid / pathk / trail stay personal)
+local NAV = { "walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp", "hz", "dg", "froute", "ship",
+  "npcok", "npcmiss", "nspawn" }
 function C:Nav(nav)
   if type(nav) ~= "table" or not C:Enabled() then return false end
   local d = D()

@@ -174,6 +174,10 @@ check("R-4: where the player stood (hz) is kept for the upload",
 check("farming loops set by hand (froute) are kept for the upload",
   DBCollector:Nav({ v = 1, by = "EverArrow", froute = { ["2770:85:1"] = { i = 0, n = { 1, 2, 0 }, t = 1 } } }) == true
   and DBCollectorData.nav.froute["2770:85:1"].t == 1)
+check("R-14: NPCs seen / not found / at a new spot are kept for the upload",
+  DBCollector:Nav({ v = 1, by = "EverArrow", npcok = { c5 = { { 0, 1, 2, 1 } } }, npcmiss = { c6 = { ["0:5:5"] = { abcdef0123 = 1798000000 } } },
+    nspawn = { c7 = { { i = 0, x = 1, y = 2 } } } }) == true
+  and DBCollectorData.nav.npcok.c5[1][4] == 1 and DBCollectorData.nav.npcmiss.c6["0:5:5"].abcdef0123 and DBCollectorData.nav.nspawn.c7[1].y == 2)
 check("R-12: timed boat rides (ship) are kept for the upload",
   DBCollector:Nav({ v = 1, by = "EverArrow", ship = { ["302"] = { { s = 1798000000000, w = 1200, m = 3, realm = "R", at = 1798000100 } } } }) == true
   and DBCollectorData.nav.ship["302"][1].m == 3)

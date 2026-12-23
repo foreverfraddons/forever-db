@@ -15,7 +15,7 @@ client's tables, the server databases and players' recordings (never a website):
                     i [items it drops]}
   treasure[object]  {lp lockpicking skill (0 = none), z {uiMap: spawns}, i [items]}
 """
-import re
+import re, time
 
 PROFESSIONS = {164, 165, 171, 185, 186, 197, 202, 333, 129, 356, 182, 393, 755}
 # race bits; Forever also marks its own faction quests with bit 32 (Alliance) / bit 33 (Horde) (independent review 1)
@@ -191,6 +191,11 @@ def coverage_md(report, build):
         if h["height_ex"]:
             lines += ["", "| Key | Name | Continent | x | y | height | known height | players |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
             lines += ["| %s | %s | %s | %s | %s | %s | %s | %s |" % tuple(str(v).replace("|", "/") for v in r) for r in h["height_ex"]]
+    if report.get("npcgone"):
+        lines += ["", "## NPCs players didn't find", "",
+                  "Marked by %d+ characters of %d+ players in the last %d days, never seen there (`npcgone`; the spot stays in "
+                  "the database)." % (MISS_CHARS, MISS_SENDERS, MISS_DAYS), "", "| Key | Name | Spots |", "| --- | --- | --- |"]
+        lines += ["| %s | %s | %s |" % tuple(str(v).replace("|", "/") for v in r) for r in report["npcgone"]]
     if report.get("ships"):
         lines += ["", "## Boats and zeppelins timed by players", "",
                   "Rides that tell when a ship was where in its round (`shipobs` in forever.json). Enough of them from "
@@ -471,6 +476,114 @@ def heights(hz):
     return out
 
 
+# ------------------------------------------------------------------ R-14 who is really there (EverArrow r95)
+OK_SPOTS = 30
+MISS_CHARS, MISS_SENDERS, MISS_DAYS = 3, 2, 60     # marks from this many different characters / senders, not older than
+SEEN_BY, SEEN_FAR, MISS_NEAR = 40.0, 80.0, 15.0    # yd: a sighting confirms spots (stood by him / from further off); a mark's spot
+
+
+def map_rows(db):
+    """uiMap -> its whole-map umaa row, to turn map spots (0-1000) into world yards (the inverse of build.ui_place)"""
+    um = {}
+    for r in (db.get("umaa") or {}).values():
+        if isinstance(r, list) and len(r) >= 12 and r[3:7] == [0, 0, 1, 1] and isinstance(r[0], int) and _nums(*r[7:12]):
+            um.setdefault(r[0], r)
+    return um
+
+
+def map_world(um, m, mx, my):
+    r = um.get(_k(m))
+    if not r or not _nums(mx, my):
+        return None
+    return r[1], r[10] - my / 1000.0 * (r[10] - r[7]), r[11] - mx / 1000.0 * (r[11] - r[8])
+
+
+def presence(db, x, sp=None, now=None, met=()):
+    """R-14 (user 2026-12-23: an NPC only goes when several characters found nobody, never where somebody saw him):
+    -> npcgone["c123" / "f<flight node>"] = [[i, x, y], ...]: spots of the database marked by MISS_CHARS+ characters of
+    MISS_SENDERS+ senders in the last MISS_DAYS days, with no sighting ever near (ihz recordings, npcok, new spawns, players'
+    map spots, or a shop / lesson / service recorded with one who has a single spot (met: npc ids)); event NPCs never. The
+    spot stays in spw / spm.
+    -> npcok["c123"] = [[i, x, y], ...]: every spot of the database somebody saw him at that ihz doesn't have within SEEN_BY
+    yd (EverArrow takes no marks there), for NPCs with up to OK_SPOTS spots - a mob's camp is nobody's place."""
+    now = time.time() if now is None else now
+    um, spw, spm = map_rows(db), db.get("spw") or {}, db.get("spm") or {}
+    near = lambda a, b, r: a[0] == b[0] and (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2 <= r * r
+
+    def spots(key):
+        out = [(g[0], g[j], g[j + 1]) for g in _get(spw, key) or [] if isinstance(g, list) for j in range(1, len(g) - 1, 2)]
+        for m, pts in (_get(spm, key) or {}).items():
+            for j in range(0, len(pts) - 1, 2):
+                w = map_world(um, m, pts[j], pts[j + 1])
+                if w and not any(near(w, s, 25) for s in out):
+                    out.append(w)
+        return out
+
+    met = {_k(n) for t in (met, x.get("vendx") or (), x.get("trn") or ()) for n in t}
+
+    def seen(key):
+        out = [(e[0], e[1], e[2], SEEN_BY) for e in (x.get("hz") or {}).get(key, ())]
+        out += [(e[0], e[1], e[2], SEEN_BY if e[3] else SEEN_FAR) for e in (x.get("npcok") or {}).get(key, ())]
+        for e in (x.get("nspawn") or {}).get(key, ()):
+            try:
+                out.append((int(float(e["i"])), float(e["x"]), float(e["y"]), SEEN_BY))
+            except (KeyError, TypeError, ValueError):
+                continue
+        for m, pts in ((sp or {}).get(key[0] + ":" + key[1:]) or {}).items():
+            for j in range(0, len(pts) - 1, 2):
+                w = map_world(um, m, pts[j], pts[j + 1])
+                if w:
+                    out.append(w + (SEEN_BY,))
+        if not out and _k(key[1:]) in met:          # (dealt with, nobody wrote down where: his only spot)
+            known = spots(key)
+            out = [p + (SEEN_BY,) for p in known] if len(known) == 1 else []
+        return out
+
+    nevent, pilots = db.get("nevent") or {}, None
+    gone = {}
+    for key, marks in sorted((x.get("npcmiss") or {}).items()):
+        if key[0] == "c":
+            if _get(nevent, _k(key[1:])):
+                continue
+            known, saw = spots(key), seen(key)
+        else:
+            t = _get(db.get("taxi") or {}, _k(key[1:]))
+            if not (isinstance(t, list) and len(t) >= 4 and _nums(*t[1:4])):
+                continue
+            if pilots is None:                   # (nobody knows who stands there: any flight master seen there counts,
+                pilots = [s for n, w in (db.get("nsvc") or {}).items() if "f" in str(w) for s in seen("c%s" % n)]
+                stood = [s for k in set(x.get("npcok") or {}) | set(x.get("hz") or {}) if k[0] == "c" for s in seen(k)]
+            known = [(t[1], t[2], t[3])]         # and whoever was seen right on the spot)
+            saw = pilots + [s for s in stood if s[3] == SEEN_BY and near(known[0], s, 12)]
+        rows = []
+        for p in known:
+            if any(near(p, s, s[3]) for s in saw):
+                continue
+            who, senders = set(), set()
+            for sp_, codes in marks.items():
+                if near(p, sp_, MISS_NEAR):
+                    for c, (t, by) in codes.items():
+                        if now - t <= MISS_DAYS * 86400:
+                            who.add(c)
+                            senders |= by
+            if len(who) >= MISS_CHARS and len({"relay" if str(b).startswith("relay-") else b for b in senders}) >= MISS_SENDERS:
+                rows.append([p[0], int(round(p[1])), int(round(p[2]))])
+        if rows:
+            gone[key] = rows
+    ok = {}
+    keys = {k for t in ("npcok", "hz", "nspawn") for k in x.get(t) or {}} | {k.replace(":", "") for k in sp or {}} | {"c%s" % n for n in met}
+    for key in sorted(k for k in keys if re.fullmatch(r"c\d+", k)):
+        known = spots(key)
+        if not known or len(known) > OK_SPOTS:
+            continue
+        ihz, saw = (db.get("ihz") or {}).get(key) or [], seen(key)
+        rows = [[p[0], int(round(p[1])), int(round(p[2]))] for p in known
+                if any(near(p, s, s[3]) for s in saw) and not any(near(p, z, SEEN_BY) for z in ihz)]
+        if rows:
+            ok[key] = rows
+    return gone, ok
+
+
 ENT_FAR = 1000.0
 
 
@@ -684,6 +797,8 @@ def build_all(db, place):
     db["treasure"] = treasures(db, place, db["gnode"], loot)
     report["heights"] = height_check(db)
     report["entrances"] = entrance_check(db)
+    report["npcgone"] = [[k, _name(_get(db.get("npc" if k[0] == "c" else "taxi") or {}, _k(k[1:]))),
+                          " / ".join("%d: %d, %d" % tuple(p) for p in v)] for k, v in sorted((db.get("npcgone") or {}).items())]
     so = db.get("shipobs") or {}
     report["ships"] = {k: [len(v), len({r[3] for r in v})] for k, v in so.items()}
     db["spfar"], fx = far_spawns(db, db.pop("_nspawn", None) or ())

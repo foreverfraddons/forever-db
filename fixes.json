@@ -315,5 +315,14 @@
    ]
   ]
  },
- "_about_qrw": "Quest rewards no source has and nobody has recorded yet: [money in copper, XP at full value, choice items, fixed items]. The Horde paladin's weapon chain (Diplomatic Incident ... Old Fire-Eye), entered by hand 2026-12-23 from outof.games' quest pages (Questicus request R-11), most of them checked against warcraft.wiki.gg / metaforge.app. A recording replaces them."
+ "_about_qrw": "Quest rewards no source has and nobody has recorded yet: [money in copper, XP at full value, choice items, fixed items]. The Horde paladin's weapon chain (Diplomatic Incident ... Old Fire-Eye), entered by hand 2026-12-23 from outof.games' quest pages (Questicus request R-11), most of them checked against warcraft.wiki.gg / metaforge.app. A recording replaces them.",
+ "nfacDrop": {
+  "221328": "H",
+  "251199": "H",
+  "258588": "A",
+  "263348": "A",
+  "275703": "A",
+  "275708": "A"
+ },
+ "_about_nfacDrop": "Wild creatures QuestieDB (the only source) calls friendly to one player side - it looks like the side of their quest: {npc: the wrong side}. Dreamwater Vicejaw (turtle, 'Hinterlands Mission II: Defeat Giant Turtles'), Head Scratcher (the bear of quest 92446), Jumbo Crawfish and Roving Tallstrider (Riverglades, ordinary beast loot), Lasher Sproutling and Blooming Lasher (Teldrassil; warcraft.wiki.gg: killable lashers). EverArrow request R-13, 2026-12-23; all 797 one-sided NPCs only QuestieDB has were looked through, the others are guards, soldiers and townsfolk. Goes by itself when the source changes its mind."
 }

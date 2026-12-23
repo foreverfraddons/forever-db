@@ -45,8 +45,10 @@ TABLES = ("loot", "skinl", "gold", "vend", "svc", "qst", "npc", "obj", "item", "
           "hz",                                                                                   # where players stood to interact (EverArrow r62)
           "dg",                                                                                   # dungeon rooms: landmarks, doors, joins (EverArrow r83)
           "froute",                                                                               # farming loops set by hand (EyeKneed r70)
-          "ship")                                                                                 # boat / zeppelin rides timed (EverArrow r92)
-NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp", "hz", "dg", "froute", "ship")   # what EverArrow's nav
+          "ship",                                                                                 # boat / zeppelin rides timed (EverArrow r92)
+          "npcok", "npcmiss", "nspawn")                                                           # NPCs seen / not there / at a new spot (EverArrow r95)
+NAV = ("walls", "fpath", "zbord", "zcross", "zcrossDel", "ftime", "floors", "links", "resp", "hz", "dg", "froute", "ship",
+       "npcok", "npcmiss", "nspawn")   # what EverArrow's nav
                                                                        # shares (avoid / pathk / trail are personal)
 OWN_ONLY = ("walls", "fpath", "zbord", "zcrossDel", "floors", "links", "froute")   # bend roads: only from the user's accounts
 RELAY_Q = ("resp", "nspawn", "zcross", "osummon")       # Questicus relays
@@ -101,6 +103,13 @@ def dg_n(n):
 
 SHIP_ROUTES, SHIP_RIDES = 60, 2000     # nav.ship: routes, rides a route of one player (incoming/ adds up their last 20s)
 SHIP_FROM, SHIP_WEEK = 1793000000, 7 * 86400     # a ride: from shortly before Forever's launch on; "at" to "s" at most a week
+
+
+NPC_SPOTS, MISS_CODES = 400, 60        # npcok / npcmiss / nspawn: spots an NPC (added up over uploads); characters of one sender
+
+
+def world_spot(i, x, y):
+    return num(i) and 0 <= i < 100000 and i == int(i) and num(x) and num(y) and abs(x) < 40000 and abs(y) < 40000
 
 
 def realm_code(v):
@@ -164,6 +173,7 @@ class Comb:
         self.umap = set((db.get("umap") or {}).keys())
         self.npc_names = {(r[0] or "").lower() for r in (db.get("npc") or {}).values() if isinstance(r, list) and r}
         self.votes = defaultdict(set)     # what each unusual entry is: senders that reported it
+        self.maps, self.found = None, defaultdict(set)      # nspawn: map rows; (npc, continent) -> {(x, y, sender)}
         self.inc_items, self.inc_npcs = set(), set()
         self.log = []                     # (outcome, sender, table, key, reason)
 
@@ -349,6 +359,110 @@ class Comb:
             if keep:
                 out[k] = keep
                 self.note("ok", s, "hz", k, "", st)
+        return out or None
+
+    # ---- who is really there (EverArrow r95, R-14)
+    def npc_known(self, k, t, s, st):
+        """is it an NPC of the database? One it doesn't have (yet) is left out quietly: that's no junk of the sender's"""
+        k = str(k)
+        npcs = self.db.get("npc") or {}
+        if not re.fullmatch(r"c[1-9]\d{0,6}", k):
+            self.note("removed", s, t, k, "not an NPC", st)
+            return False
+        return not npcs or k[1:] in npcs or int(k[1:]) in npcs
+
+    def t_npcok(self, tbl, s, st):
+        """NPCs a player saw: {"c123": [[i, x, y, near], ...]} (near: stood by him, else seen from up to ~80 yd) - from
+        anyone: it only ever keeps a spot (npcgone), it never makes one."""
+        out = {}
+        for k, lst in tbl.items():
+            if not self.npc_known(k, "npcok", s, st):
+                continue
+            rows = []
+            for e in as_list(lst)[:NPC_SPOTS]:
+                e = as_dict(e)
+                i, x, y = e.get("1"), e.get("2"), e.get("3")
+                if world_spot(i, x, y):
+                    rows.append([int(i), int(round(x)), int(round(y))] + ([1] if e.get("4") else []))
+            if rows:
+                out[str(k)] = rows
+                self.note("ok", s, "npcok", k, "", st)
+            else:
+                self.note("removed", s, "npcok", k, "no real spot", st)
+        return out or None
+
+    def t_npcmiss(self, tbl, s, st):
+        """NPCs a player didn't find: {"c123" / "f<flight node>": {"i:x:y": {character code: time}}} - from anyone, checked.
+        The build only believes MISS_CHARS different characters of MISS_SENDERS senders, and any sighting beats them."""
+        out, codes = {}, set()
+        nodes = self.db.get("taxi") or {}
+        now = time.time()
+        for k, spots in tbl.items():
+            k = str(k)
+            if re.fullmatch(r"f[1-9]\d{0,4}", k):
+                if nodes and k[1:] not in nodes:
+                    continue
+            elif not self.npc_known(k, "npcmiss", s, st):
+                continue
+            row = {}
+            for sp, marks in list(as_dict(spots).items())[:NPC_SPOTS]:
+                m = re.fullmatch(r"(\d{1,5}):(-?\d{1,5}):(-?\d{1,5})", str(sp))
+                if not (m and world_spot(*map(int, m.groups()))):
+                    continue
+                keep = {}
+                for c, t in as_dict(marks).items():
+                    if re.fullmatch(r"[0-9a-f]{6,16}", str(c)) and num(t) and SHIP_FROM <= t <= now + 2 * 86400 \
+                            and (c in codes or len(codes) < MISS_CODES):
+                        codes.add(c)
+                        keep[str(c)] = int(t)
+                if keep:
+                    row[str(sp)] = keep
+            if row:
+                out[k] = row
+                self.note("ok", s, "npcmiss", k, "", st)
+            else:
+                self.note("removed", s, "npcmiss", k, "no real spot / mark", st)
+        return out or None
+
+    def t_nspawn(self, tbl, s, st):
+        """NPCs talked to more than 30 yd from every known spot: {"c123": [{i, x, y, t, m, mx, my}, ...]}. One that isn't
+        near a spot of the server databases (spwz, HZ_FAR - not spw, which has players' earlier spots in it: one player
+        could walk an NPC anywhere) waits for a second player who found it within 30 yd, unless the sender is trusted."""
+        from features import map_rows, map_world
+        out = {}
+        spwz = self.db.get("spwz") or {}
+        if self.maps is None:
+            self.maps = map_rows(self.db)
+        for k, lst in tbl.items():
+            if not self.npc_known(k, "nspawn", s, st):
+                continue
+            keep = []
+            for e in as_list(lst)[:NPC_SPOTS]:
+                e = as_dict(e)
+                i, x, y = e.get("i"), e.get("x"), e.get("y")
+                if not world_spot(i, x, y):
+                    self.note("removed", s, "nspawn", k, "impossible spot", st)
+                    continue
+                known = any((x - r[j]) ** 2 + (y - r[j + 1]) ** 2 <= HZ_FAR ** 2 for r in as_list(spwz.get(str(k)))
+                            if isinstance(r, list) and r and r[0] == int(i) for j in range(1, len(r) - 2, 3))
+                if not known and not self.trusted(s):
+                    found = self.found[(str(k), int(i))]
+                    found.add((x, y, s))
+                    if len({p[2] for p in found if (p[0] - x) ** 2 + (p[1] - y) ** 2 <= 900}) < CONFIRM:
+                        self.note("held", s, "nspawn", k, "stood %d yd from every known spawn (needs %d players)" % (HZ_FAR, CONFIRM), st)
+                        continue
+                row = {"i": int(i), "x": int(round(x)), "y": int(round(y))}
+                if num(e.get("t")) and 0 < e["t"] < 1e11:
+                    row["t"] = int(e["t"])
+                if num(e.get("m")) and 0 < e["m"] < 100000 and (not self.umap or str(int(e["m"])) in self.umap) \
+                        and all(num(e.get(c)) and 0 <= e[c] <= 1000 for c in ("mx", "my")):
+                    w = map_world(self.maps, int(e["m"]), e["mx"], e["my"])       # (the same spot, or it's left out)
+                    if w and w[0] == int(i) and (w[1] - x) ** 2 + (w[2] - y) ** 2 <= 20 ** 2:
+                        row.update(m=int(e["m"]), mx=int(e["mx"]), my=int(e["my"]))
+                keep.append(row)
+            if keep:
+                out[str(k)] = keep
+                self.note("ok", s, "nspawn", k, "", st)
         return out or None
 
     def t_ship(self, tbl, s, st):

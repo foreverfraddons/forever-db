@@ -151,7 +151,7 @@ def drop_relayed_uploaders(recs):
 SPOT_TABLES = ("sp", "qsp", "area", "zcross", "zcrossDel", "rare")
 # append-only logs the recorder rotates (Questicus' route[char], rotated at 4,000 steps): every step seen is kept
 # (ship: each player's last 20 timed rides, EverArrow r92)
-LOG_TABLES = ("route", "ship")
+LOG_TABLES = ("route", "ship", "npcok")       # (npcok: a sighting counts for good, EverArrow r95)
 
 
 def high_water(old, new, path=()):
@@ -502,7 +502,7 @@ def merge_extra(recs, agg):
     quest details, offers, reputation, subzones, encounters, rares, gathering skills, items, creature types."""
     x = {k: {} for k in ("gold", "skinl", "fishl", "fcost", "trn", "qinfo", "qoff", "qmiss", "qrep", "zsub", "enc",
                          "rare", "oskill", "itemx", "ctype", "resp", "vendx", "osummon", "zcross", "nspawn", "fpath", "froute", "zcrossDel", "zbord", "walls",
-                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship")}
+                         "qtext", "qgreet", "de", "floors", "links", "hz", "dg", "ship", "npcok", "npcmiss")}
     from comb import sender_of, ship_ride
     for path_, _, r in recs:
         # where players stood to interact (EverArrow r62 via DBCollectorData.nav.hz): every spot, with who saw it
@@ -523,6 +523,22 @@ def merge_extra(recs, agg):
                     elif isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 1:
                         c = x["dg"].setdefault(str(int(inst)), {}).setdefault(part, {}).setdefault(str(k), {})
                         c[who_] = max(c.get(who_, 0), int(v))
+        # who is really there (EverArrow r95, R-14; its new spots come in as nspawn below): npcok[key] = [(i, x, y, near,
+        # sender)], npcmiss[key][(i, x, y)][character code] = [newest time, senders]
+        for key, lst in as_dict(r.get("npcok")).items():
+            for e in (lst if isinstance(lst, list) else list(as_dict(lst).values())):
+                if isinstance(e, dict):
+                    e = [e.get(c, e.get(int(c))) for c in "1234"]
+                if isinstance(e, list) and len(e) >= 3 and all(is_num(v) for v in e[:3]):
+                    x["npcok"].setdefault(str(key), []).append((int(float(e[0])), float(e[1]), float(e[2]), bool(e[3:4] and e[3]), who_))
+        for key, spots in as_dict(r.get("npcmiss")).items():
+            for sp, marks in as_dict(spots).items():
+                m = re.fullmatch(r"(\d+):(-?\d+):(-?\d+)", str(sp))
+                for c, t in as_dict(marks).items() if m else ():
+                    if is_num(t):
+                        g = x["npcmiss"].setdefault(str(key), {}).setdefault(tuple(map(int, m.groups())), {}).setdefault(str(c), [0, set()])
+                        g[0] = max(g[0], int(float(t)))
+                        g[1].add(who_)
         # boat / zeppelin rides timed by players (EverArrow r92, R-12): every one kept once, to work out from many whether
         # ships keep the same time on every realm and through restarts
         for k, lst in as_dict(r.get("ship")).items():
@@ -2533,6 +2549,12 @@ def apply_fixes(db, path, recorded_sp=None, removed=None):
     for key, text in (fx.get("note") or {}).items():
         note[key] = text
         n += 1
+    for k, side in (fx.get("nfacDrop") or {}).items():  # wild creatures a source calls one player side's (R-13): {npc: that side}
+        nf = db.get("nfac") or {}
+        k = int(k) if str(k).isdigit() else k
+        if fx.get("_about_nfacDrop") and nf.get(k) == side:
+            del nf[k]
+            n += 1
     # secrets (Ivy #12): hidden objects / chains, entered by hand only, each with its source in "_about_secret_<key>"
     # (single facts from public guides, never a website's data): {"o676838": "text"}
     sec = db.setdefault("secret", {})
@@ -2633,6 +2655,8 @@ def main():
     # tables for addons built from the finished data (tools/features.py): quest flags, what's still missing,
     # recipes, gathering nodes, rares, treasures; the missing-data report goes next to the master file
     import features
+    db["npcgone"], db["npcok"] = features.presence(db, agg.get("x") or {}, agg["sp"], met=agg.get("svc") or ())
+    print("NPCs: %d not at a spot of theirs, %d confirmed" % (len(db["npcgone"]), len(db["npcok"])))
     report = features.build_all(db, ui_place)
     out_dir = os.path.dirname(a.out) or "."
     os.makedirs(out_dir, exist_ok=True)

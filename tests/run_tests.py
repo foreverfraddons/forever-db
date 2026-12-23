@@ -1256,6 +1256,96 @@ def feature_checks(tmp, check):
           B.high_water({"ship": {"302": [ride(1), ride(2)]}}, {"ship": {"302": [ride(2), ride(3)]}}) == {"ship": {"302": [ride(1), ride(2), ride(3)]}})
     check("R-12: COVERAGE.md counts the rides", "| 302 | 4 | 2 |" in F.coverage_md({"totals": {}, "zones": {}, "ships": {"302": [4, 2]}}, "t"))
     check("review: a new ride alone isn't a new database", B.digest({"a": 1, "shipobs": {"302": [1]}}) == B.digest({"a": 1, "shipobs": {}}) != B.digest({"a": 2}))
+    # R-13: a wrong side off wild creatures, only while the source still says it
+    json.dump({"nfacDrop": {"5": "H", "6": "A", "7": "A"}, "_about_nfacDrop": "x"}, open(fxq, "w"))
+    dn = {"nfac": {5: "H", 6: "AH"}}
+    B.apply_fixes(dn, fxq, {}, {})
+    check("R-13: nfacDrop takes that side off, another value stays", dn["nfac"] == {6: "AH"})
+    # R-14: who is really there
+    ch = lambda n: "%010x" % n
+    navup = {"id": "abababababab", "nav": {
+        "npcok": {"c5": [[0, 100, 200, 1], [0, 1, 2], [0, float("inf"), 2], "x"], "c999": [[0, 1, 1]], "bad": [[0, 1, 1]]},
+        "npcmiss": {"c5": {"0:100:200": {ch(1): T0, "Bobthemage": T0, ch(2): 5, ch(3): float("nan")}, "junk": {ch(1): T0}}, "f7": {"0:5:5": {ch(1): T0}},
+                    "f8": {"0:5:5": {ch(1): T0}}, "c999": {"0:1:1": {ch(1): T0}}},
+        "nspawn": {"c5": [{"i": 0, "x": 140, "y": 200, "t": T0, "m": 1, "mx": 800, "my": 860}, {"i": 0, "x": 5000, "y": 5000, "m": 1, "mx": 13, "my": 13}, {"i": 0, "x": None, "y": 1}],
+                   "o5": [{"i": 0, "x": 1, "y": 1}]}}}
+    navup2 = {"id": "cdcdcdcdcdcd", "nav": {"nspawn": {"c5": [{"i": 0, "x": 5022, "y": 4985}]}}}
+    dbn = {"npc": {"5": ["A"]}, "taxi": {"7": ["F", 0, 5, 5]}, "spw": {"c5": [[0, 100, 200, 5000, 5000]]}, "spwz": {"c5": [[0, 100, 200, 9]]},
+           "umaa": {"1": [1, 0, 1, 0, 0, 1, 1, 0, 0, -9, 1000, 1000, 9]}}
+    real_time, CB.time.time = CB.time.time, lambda: T0 + 90000
+    try:
+        def combed(*ups):
+            c = CB.Comb(dbn, {})
+            c.files = []
+            return list(c.run([("dbc-u%012dxjjjjjj-e1" % n, "DBCollectorData", CB.lift_nav(json.loads(json.dumps(u)))) for n, u in enumerate(ups)])[0].values())
+        one = combed(navup)[0]
+        check("R-14: comb keeps known NPCs / flight points, real spots, character codes (no names) and possible times",
+              one["npcok"] == {"c5": [[0, 100, 200, 1], [0, 1, 2]]} and one["npcmiss"] == {"c5": {"0:100:200": {ch(1): T0}}, "f7": {"0:5:5": {ch(1): T0}}})
+        check("R-14: a new spot near a known one passes; a far one waits for a second player",
+              [p["x"] for p in one["nspawn"]["c5"]] == [140] and [p["x"] for p in combed(navup, navup2)[0]["nspawn"]["c5"]] == [140, 5000])
+        two = combed(navup, navup2)[0]["nspawn"]["c5"]
+        check("review: a map spot that isn't where x / y is, is left out", two[0]["mx"] == 800 and "mx" not in two[1])
+        far2 = lambda x, y: {"id": "e%011d" % x, "nav": {"nspawn": {"c5": [{"i": 0, "x": x, "y": y}]}}}
+        check("review: two finds count together only within 30 yd, across any grid line, negative too",
+              combed(far2(3001, 3001), far2(3059, 3059)) == [None, None] or not any((c or {}).get("nspawn") for c in combed(far2(3001, 3001), far2(3059, 3059)))
+              and all((c or {}).get("nspawn") for c in combed(far2(2999, -3010), far2(3015, -2990))))
+        newer = {"id": "f00000000000", "nav": {"npcok": dict({"c%d" % (900 + n): [[0, 1, 1]] for n in range(40)}, c5=[[0, 100, 200, 1]])}}
+        c14 = CB.Comb(dbn, {})
+        c14.files = []
+        o14, _, bl14 = c14.run([("dbc-u%012dxjjjjjj-e1" % 5, "DBCollectorData", CB.lift_nav(newer))])
+        check("review: NPCs newer than the database are no junk: the sender isn't blocked", not bl14 and list(o14.values())[0]["npcok"] == {"c5": [[0, 100, 200, 1]]})
+        # the whole way: three characters of two players found nobody, a third player saw him
+        ups = [{"id": "a%011d" % n, "nav": {"npcmiss": {"c5": {"0:100:200": {ch(n * 10 + k): T0 for k in range(2)}}}}} for n in (1, 2)]
+        saw = {"id": "a%011d" % 3, "nav": {"npcok": {"c5": [[0, 103, 201, 1]]}}}
+        def whole(*u):
+            a = {}
+            B.merge_extra([("combed/dbc-u%012dxjjjjjj-e1.DBCollectorData.json" % n, "DBCollectorData", d) for n, d in enumerate(combed(*u))], a)
+            return F.presence(json.loads(json.dumps(dbn)), a["x"], None, T0 + 86400)
+        check("review: from the upload to the table: marks alone take him out, one sighting keeps and confirms him",
+              whole(*ups) == ({"c5": [[0, 100, 200]]}, {}) and whole(*ups, saw) == ({}, {"c5": [[0, 100, 200]]}))
+    finally:
+        CB.time.time = real_time
+    um = {"1": [77, 0, 1, 0, 0, 1, 1, 0, 0, -9, 1000, 1000, 9]}
+    base14 = {"spw": {"c1": [[0, 100, 100, 900, 900]], "c4": [[0, 100, 100]], "c6": [[0, 100, 100]]}, "spm": {"c2": {"77": [500, 500]}}, "umaa": um,
+              "nevent": {4: [1]}, "taxi": {"7": ["F", 0, 300, 300]}, "nsvc": {9: "f"}, "ihz": {}}
+    marks = lambda spot, *who: {spot: {ch(c): [t, {s}] for c, t, s in who}}
+    full = ((1, T0, "a"), (2, T0, "a"), (3, T0, "b"))
+    def pres(miss, **kw):
+        return F.presence(base14, dict({"npcmiss": miss}, **{k: v for k, v in kw.items() if k != "sp"}), kw.get("sp"), T0 + 86400)
+    check("R-14: gone = 3 characters of 2 players at a spot of the database (world or map), only that spot",
+          pres({"c1": marks((0, 105, 95), *full), "c2": marks((0, 500, 500), *full)})[0] == {"c1": [[0, 100, 100]], "c2": [[0, 500, 500]]})
+    check("R-14: ... not with 2 characters, one player, marks over 60 days old, relayed copies only, an event NPC or an unknown spot",
+          pres({"c1": marks((0, 100, 100), *full[:2]), "c4": marks((0, 100, 100), *full), "c6": marks((0, 400, 100), *full)})[0] == {}
+          and pres({"c1": marks((0, 100, 100), *[(c, t, "a") for c, t, _ in full])})[0] == {}
+          and pres({"c1": marks((0, 100, 100), *full[:2], (3, T0 - 61 * 86400, "b"))})[0] == {}
+          and pres({"c1": marks((0, 100, 100), (1, T0, "relay-1"), (2, T0, "relay-2"), (3, T0, "relay"))})[0] == {})
+    m1 = {"c1": marks((0, 100, 100), *full)}
+    check("R-14: one sighting beats every mark: npcok near / far, where players stood, a new spawn, a map spot",
+          all(pres(m1, **k)[0] == {} for k in ({"npcok": {"c1": [(0, 130, 100, True, "z")]}}, {"npcok": {"c1": [(0, 170, 100, False, "z")]}},
+                                               {"hz": {"c1": [(0, 110, 100, 5, 1, "z")]}}, {"nspawn": {"c1": [{"i": 0, "x": 110, "y": 100}]}},
+                                               {"sp": {"c:1": {77: [900, 900]}}}))
+          and pres(m1, npcok={"c1": [(0, 170, 100, True, "z")]})[0] == {"c1": [[0, 100, 100]]} and pres(m1, npcok={"c1": [(1, 100, 100, True, "z")]})[0] != {})
+    check("R-14: a flight point goes the same way; any flight master seen there keeps it",
+          pres({"f7": marks((0, 300, 300), *full)})[0] == {"f7": [[0, 300, 300]]} and pres({"f7": marks((0, 300, 300), *full)}, npcok={"c9": [(0, 310, 300, True, "z")]})[0] == {})
+    base14["ihz"] = {"c6": [[0, 100, 100, 5, 1]]}
+    check("R-14: npcok ships the database's spots somebody saw him at, not those ihz has",
+          pres({}, npcok={"c1": [(0, 160, 100, False, "z")], "c6": [(0, 100, 100, True, "z")], "c2": [(0, 510, 500, True, "z")]})[1] == {"c1": [[0, 100, 100]], "c2": [[0, 500, 500]]})
+    ag = {}
+    B.merge_extra([("combed/dbc-u111111111111xaaaaaa-e%d.DBCollectorData.json" % n, "DBCollectorData",
+                    {"npcmiss": {"c1": {"0:100:100": {ch(1): T0 + n}}}, "npcok": {"c1": [[0, 1, 2], {"1": 0, "2": 3, "3": 4, "4": 1}]}}) for n in (1, 2)], ag)
+    check("R-14: build reads marks (newest time, one sender) and sightings, list or dict",
+          ag["x"]["npcmiss"] == {"c1": {(0, 100, 100): {ch(1): [T0 + 2, {"u111111111111"}]}}} and [e[:4] for e in ag["x"]["npcok"]["c1"]] == [(0, 1.0, 2.0, False), (0, 3.0, 4.0, True)] * 2)
+    base14["ihz"] = {}
+    check("review: what confirms a spot also ships as confirmed: where players stood, new spawns, map spots, a shop with one spot",
+          pres({}, hz={"c1": [(0, 110, 100, 5, 1, "z")]}, nspawn={"c1": [{"i": 0, "x": 890, "y": 900}]}, sp={"c:2": {77: [500, 500]}}, vendx={6: {}, 1: {}})[1]
+          == {"c1": [[0, 100, 100], [0, 900, 900]], "c2": [[0, 500, 500]], "c6": [[0, 100, 100]]}
+          and pres({"c6": marks((0, 100, 100), *full)}, vendx={6: {}})[0] == {})
+    check("review: somebody seen right on a flight point keeps it", pres({"f7": marks((0, 300, 300), *full)}, npcok={"c1": [(0, 305, 300, True, "z")]})[0] == {}
+          and pres({"f7": marks((0, 300, 300), *full)}, npcok={"c1": [(0, 302, 300, False, "z")]})[0] != {})
+    check("review: a shop recorded somewhere else doesn't vouch for the old spot",
+          pres({"c6": marks((0, 100, 100), *full)}, vendx={6: {}}, hz={"c6": [(0, 600, 100, 5, 1, "z")]}) == ({"c6": [[0, 100, 100]]}, {}))
+    check("R-14: a sighting stays when the player's list lets go of it", len(B.high_water({"npcok": {"c1": [[0, 1, 2]]}}, {"npcok": {"c1": [[0, 5, 5, 1]]}})["npcok"]["c1"]) == 2)
+    check("R-14: COVERAGE.md lists the NPCs nobody found", "| c1 | Bob | 0: 1, 2 |" in F.coverage_md({"totals": {}, "zones": {}, "npcgone": [["c1", "Bob", "0: 1, 2"]]}, "t"))
     # R-10: Questicus' daily feed
     import import_feed as IF
     day = IF.datetime.date(2026, 12, 23)
