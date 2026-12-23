@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 74,
- "combed": 65,
+ "checked": 75,
+ "combed": 66,
  "log": [
   [
    "held",
@@ -6228,6 +6228,34 @@
   ],
   [
    "held",
+   "u3f88c0b30b7f",
+   "item",
+   "14160",
+   "name 'Pagan Bands of Spirit', the database says 'Pagan Bands'"
+  ],
+  [
+   "held",
+   "u3f88c0b30b7f",
+   "item",
+   "15268",
+   "name 'Twin-bladed Axe of Stamina', the database says 'Twin-bladed Axe'"
+  ],
+  [
+   "held",
+   "u3f88c0b30b7f",
+   "item",
+   "3192",
+   "name 'Short Bastard Sword of Frost Protection', the database says 'Short Bastard Sword'"
+  ],
+  [
+   "held",
+   "u3f88c0b30b7f",
+   "item",
+   "9789",
+   "name \"Raider's Legguards of the Boar\", the database says \"Raider's Legguards\""
+  ],
+  [
+   "held",
    "u4d75d9779c1b",
    "item",
    "10063",
@@ -6274,6 +6302,20 @@
    "item",
    "10180",
    "name 'Mystical Belt of Intellect', the database says 'Mystical Belt'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "10795",
+   "name 'Drakeclaw Band of the Eagle', the database says 'Drakeclaw Band of the Bandit'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "10828",
+   "name 'Dire Nail of Arcane Resistance', the database says 'Dire Nail'"
   ],
   [
    "held",
@@ -6386,6 +6428,13 @@
    "item",
    "15261",
    "name 'Sequoia Branch of Frost Protection', the database says 'Sequoia Branch'"
+  ],
+  [
+   "held",
+   "u4d75d9779c1b",
+   "item",
+   "15263",
+   "name 'Royal Mallet of the Beast', the database says 'Royal Mallet'"
   ],
   [
    "held",
@@ -7182,6 +7231,13 @@
    "held",
    "u4f815cc1a4b6",
    "item",
+   "15192",
+   "name 'Grand Gauntlets of the Beast', the database says 'Grand Gauntlets'"
+  ],
+  [
+   "held",
+   "u4f815cc1a4b6",
+   "item",
    "15194",
    "name 'Grand Legguards of the Falcon', the database says 'Grand Legguards'"
   ],
@@ -7384,6 +7440,20 @@
   [
    "held",
    "u526e7d695fad",
+   "hz",
+   "o2857",
+   "stood 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "hz",
+   "o4149",
+   "stood 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
    "item",
    "10289",
    "name 'Durable Hat of the Eagle', the database says 'Durable Hat of Spirit'"
@@ -7457,6 +7527,13 @@
    "item",
    "15248",
    "name 'Gleaming Claymore of the Bear', the database says 'Gleaming Claymore'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "15261",
+   "name 'Sequoia Branch of the Champion', the database says 'Sequoia Branch'"
   ],
   [
    "held",
@@ -8029,7 +8106,42 @@
    "removed",
    "u526e7d695fad",
    "resp",
+   "c255899",
+   "impossible respawn {'lo': 55, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u526e7d695fad",
+   "resp",
+   "c256801",
+   "impossible respawn {'lo': 11, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u526e7d695fad",
+   "resp",
    "c256807",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "resp",
+   "c257901",
+   "52 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "removed",
+   "u526e7d695fad",
+   "resp",
+   "c257910",
+   "impossible respawn {'lo': 33, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u526e7d695fad",
+   "resp",
+   "c263343",
    "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
   ],
   [
@@ -8499,7 +8611,7 @@
    "u673856c8f840",
    "ftime",
    "3242>72",
-   "493 s, the database says 855 s"
+   "493 s, the database says 854 s"
   ],
   [
    "held",
@@ -8513,7 +8625,7 @@
    "u673856c8f840",
    "ftime",
    "559>69",
-   "198 s, the database says 316 s"
+   "198 s, the database says 315 s"
   ],
   [
    "held",
@@ -8703,6 +8815,13 @@
    "item",
    "15257",
    "name 'Shin Blade of the Beast', the database says 'Shin Blade'"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "item",
+   "15261",
+   "name 'Sequoia Branch of the Champion', the database says 'Sequoia Branch'"
   ],
   [
    "held",
@@ -9100,6 +9219,13 @@
    "held",
    "u673856c8f840",
    "resp",
+   "c256434",
+   "32 s from 1 timing(s) (needs 3, or 2 players)"
+  ],
+  [
+   "held",
+   "u673856c8f840",
+   "resp",
    "c2565",
    "44 s from 1 timing(s) (needs 3, or 2 players)"
   ],
@@ -9107,8 +9233,29 @@
    "removed",
    "u673856c8f840",
    "resp",
+   "c256801",
+   "impossible respawn {'lo': 10, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
    "c256807",
    "impossible respawn {'hi': 394, 'lo': 10, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c257901",
+   "impossible respawn {'lo': 25, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c257910",
+   "impossible respawn {'lo': 60, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -9137,6 +9284,13 @@
    "resp",
    "c262397",
    "impossible respawn {'lo': 23, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c263343",
+   "impossible respawn {'lo': 58, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -10075,20 +10229,6 @@
    "item",
    "9974",
    "name \"Overlord's Shield of the Falcon\", the database says \"Overlord's Shield\""
-  ],
-  [
-   "held",
-   "u6f984c61879d",
-   "loot",
-   "c:8440/10845",
-   "item level 54 from a level 1 creature (needs 2 players)"
-  ],
-  [
-   "held",
-   "u6f984c61879d",
-   "lootw",
-   "c:8440/10845",
-   "item level 54 from a level 1 creature (needs 2 players)"
   ],
   [
    "held",
@@ -22015,13 +22155,6 @@
    "removed",
    "u93a104862cce",
    "resp",
-   "c1538",
-   "impossible respawn {'lo': 24, 'n': 0, 's': 0}"
-  ],
-  [
-   "removed",
-   "u93a104862cce",
-   "resp",
    "c1547",
    "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
   ],
@@ -22190,15 +22323,15 @@
    "removed",
    "u93a104862cce",
    "resp",
-   "c267006",
-   "impossible respawn {'lo': 197, 'n': 0, 's': 0}"
+   "c271968",
+   "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
   ],
   [
    "removed",
    "u93a104862cce",
    "resp",
-   "c271968",
-   "impossible respawn {'lo': 30, 'n': 0, 's': 0}"
+   "c275437",
+   "impossible respawn {'lo': 22, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -29855,21 +29988,7 @@
    "held",
    "u9d49447a6009",
    "loot",
-   "c:8440/10838",
-   "item level 54 from a level 1 creature (needs 2 players)"
-  ],
-  [
-   "held",
-   "u9d49447a6009",
-   "loot",
    "c:8440/10846",
-   "item level 54 from a level 1 creature (needs 2 players)"
-  ],
-  [
-   "held",
-   "u9d49447a6009",
-   "lootw",
-   "c:8440/10838",
    "item level 54 from a level 1 creature (needs 2 players)"
   ],
   [
@@ -47476,6 +47595,13 @@
    "npc",
    "14442",
    "name 'J\u00e4ger Thunderhorn', the database says 'Hunter Thunderhorn'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "14720",
+   "name 'Hochf\u00fcrst Saurfang', the database says 'High Overlord Saurfang'"
   ],
   [
    "held",
@@ -71599,24 +71725,24 @@
    "removed": 0
   },
   "u3f88c0b30b7f": {
-   "held": 0,
-   "ok": 1,
+   "held": 4,
+   "ok": 262,
    "removed": 0
   },
   "u4d75d9779c1b": {
-   "held": 91,
-   "ok": 3884,
+   "held": 94,
+   "ok": 3985,
    "removed": 1
   },
   "u4f815cc1a4b6": {
-   "held": 66,
-   "ok": 1990,
+   "held": 67,
+   "ok": 2007,
    "removed": 2
   },
   "u526e7d695fad": {
-   "held": 99,
-   "ok": 3477,
-   "removed": 31
+   "held": 103,
+   "ok": 3539,
+   "removed": 35
   },
   "u61d6b1f8015a": {
    "held": 28,
@@ -71624,9 +71750,9 @@
    "removed": 0
   },
   "u673856c8f840": {
-   "held": 86,
-   "ok": 2617,
-   "removed": 61
+   "held": 88,
+   "ok": 2649,
+   "removed": 65
   },
   "u6dc422ef42ba": {
    "held": 22,
@@ -71634,13 +71760,13 @@
    "removed": 0
   },
   "u6f984c61879d": {
-   "held": 68,
-   "ok": 1641,
+   "held": 66,
+   "ok": 1643,
    "removed": 1
   },
   "u84d7aaace3be": {
    "held": 135,
-   "ok": 4904,
+   "ok": 4905,
    "removed": 76
   },
   "u8c967cb1ffe0": {
@@ -71650,12 +71776,12 @@
   },
   "u93a104862cce": {
    "held": 0,
-   "ok": 2418,
-   "removed": 74
+   "ok": 2441,
+   "removed": 73
   },
   "u9d49447a6009": {
-   "held": 2100,
-   "ok": 3208,
+   "held": 2098,
+   "ok": 3210,
    "removed": 1
   },
   "ua33bbe570418": {
@@ -71679,7 +71805,7 @@
    "removed": 1
   },
   "ud6ffba990f0b": {
-   "held": 1331,
+   "held": 1332,
    "ok": 1735,
    "removed": 0
   },
@@ -71697,6 +71823,11 @@
    "held": 2886,
    "ok": 3152,
    "removed": 1
+  },
+  "ufd99585026ee": {
+   "held": 0,
+   "ok": 46,
+   "removed": 0
   }
  }
 }
