@@ -12,6 +12,7 @@ const addon = require("./lib/addon");
 const devrepos = require("./lib/devrepos");
 const bugs = require("./lib/bugs");
 const presence = require("./lib/presence");
+const testing = require("./lib/testing");
 const { spawn } = require("child_process");
 
 const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/sync-app/server.json";
@@ -85,7 +86,7 @@ function publicState() {
     version: app.getVersion(), settings: Object.assign({}, settings, { install: undefined }), labels: col.LABELS,
     wowOk, collectorInstalled: wowOk && col.collectorInstalled(settings.wowPath),
     batches: batches.map((b) => Object.assign(b, { sent: sentKey.has(b.id + "/" + b.epoch + "/" + b.saved) })),
-    history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
+    history: history.slice(-200).reverse(), bugs: bugPublic(), owner: ownerPublic(), testing: testingSummary(), status, dev: { busy: devState.busy, message: devState.message }, update: Object.assign({}, update, { file: undefined }), addon: addonState, serverReady: !!status.server, downloads: DOWNLOADS,
   };
 }
 const push = () => { if (win && !win.isDestroyed()) win.webContents.send("state", publicState()); };
@@ -278,10 +279,12 @@ function schedule() {
   if (watcher) { watcher.close(); watcher = null; }
   if (settings.watchGame && col.isWowPath(settings.wowPath)) {
     // the game writes its saved data at logout and /reload: send a moment after that
-    let wait;
+    let wait, waitT;
     try {
       watcher = fs.watch(path.join(settings.wowPath, "WTF", "Account"), { recursive: true }, (_, name) => {
         if (name && String(name).endsWith("ForeverDB_Collector.lua")) { clearTimeout(wait); wait = setTimeout(() => syncNow("game"), 8000); }
+        // the tester addon's answers: sent a moment after the game saved them
+        if (name && String(name).endsWith("CCTester.lua")) { clearTimeout(waitT); waitT = setTimeout(() => testingTick(false), 8000); }
       });
     } catch (e) { watcher = null; }
   }
@@ -330,6 +333,8 @@ else {
     setTimeout(() => checkIn(), 6000);
     setInterval(() => checkIn(), 3 * 60000);                // the owner's Collectors page: app open / playing / addons
     setInterval(() => ownerTick(), 30000);                  // the owner's bug tickets: new ones every 30 seconds
+    setTimeout(() => testingTick(false), 15000);
+    setInterval(() => testingTick(false), 30000);           // Testing: test lists, answers, CCTester's files
     setTimeout(() => refreshMine(), 12000);
     setTimeout(() => inboxTick(), 10000);
     setInterval(() => inboxTick(), 90000);                  // the bell: notes, answers, messages
@@ -795,6 +800,7 @@ ipcMain.handle("owner-me", async () => { await ownerMe(); return ownerPublic(); 
 ipcMain.handle("owner-login", async (_, key) => ownerCall(async () => {
   await api("owner/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: String(key || "") }) });
   owner.on = true; owner.checked = Date.now(); setTimeout(ownerTick, 300);
+  setTimeout(() => { tRun.noUntil = 0; testingTick(true); }, 600);           // the Testing tab and the test lists right away
   return ownerPublic();
 }));
 ipcMain.handle("owner-logout", async () => ownerCall(async () => { await api("owner/logout", { method: "POST" }); owner.on = false; push(); return ownerPublic(); }));
@@ -903,6 +909,230 @@ ipcMain.handle("owner-jobs", (_, id) => ({ ok: true, jobs: jobsFor(Number(id)) }
 ipcMain.handle("owner-open-jobs", () => { fs.mkdirSync(jobsDir(), { recursive: true }); shell.openPath(jobsDir()); return { ok: true }; });
 ipcMain.handle("bugs-mine", async () => refreshMine());
 
+// ------------------------------------------------------------------ Testing (CC Tester addon, requests-sync-app.md R-1)
+// Testers (signed in through the dev portal) and the owner only. Every 30 seconds: the owner's app sends the chats' test
+// lists (_Testing\tests-*.json, checked like tests.py - a broken file keeps its last good copy); every tester's app sends
+// the answers given in game (CCTesterDB.mine) and writes CCTester\Tests.lua + Results.lua when something changed. The
+// check costs the server a couple of rows when nothing changed (a version number).
+const testingDir = () => path.join(ticketsDir(), "_Testing");
+const T_DEFAULT = { got: {}, failed: {}, sig: "", server: null, good: {}, listsHash: "", listAt: 0, resAt: 0, seenFails: [], failSeeded: false, appPending: [], role: "", uploaded: [] };
+let tStore = null;
+// (loaded on first use, like bugs.json: the settings and the app's folders are ready by then)
+const tS = () => tStore || (tStore = Object.assign({}, T_DEFAULT, readJson("testing.json", {})));
+let tRun = { busy: null, problems: [], error: "", checked: 0, noUntil: 0, missingDir: false, appRefused: {} };
+const saveTesting = () => writeJson("testing.json", tS());
+const newRid = () => { let s = ""; while (s.length < 12) s += crypto.randomBytes(12).toString("base64").replace(/[^0-9a-z]/g, ""); return s.slice(0, 12); };
+// the owner's view lists voided answers too (to lift them): everything that goes out - the game, the chats' results files,
+// Send to Claude, the "Not working" count and notifications - leaves the voided ones out (review R-1 #2)
+const liveBy = (by) => { const out = {}; for (const [id, arr] of Object.entries(by || {})) out[id] = (arr || []).filter((r) => !(r.void && r.hidden)); return out; };
+function testingSummary() {
+  const s = tS().server;
+  if (!s || !tS().role || tS().role === "none") return { role: null };
+  const mine = new Set();
+  for (const [id, arr] of Object.entries(s.by || {})) for (const r of arr) if (r.me) mine.add(id + "@" + r.rev);
+  const open = (s.list || []).filter((t) => !t.closed);
+  const toTest = open.filter((t) => !mine.has(t.id + "@" + t.rev)).length;
+  let fails = 0;
+  if (tS().role === "owner") { const by = liveBy(s.by); for (const t of open) fails += (by[t.id] || []).filter((r) => r.rev === t.rev && r.r !== "ok").length; }
+  return { role: tS().role, toTest, fails, problems: tRun.problems.length };
+}
+function testingPublic() {
+  const s = tS().server || {};
+  return { role: tS().role && tS().role !== "none" ? tS().role : null, me: s.me || null, list: s.list || [], by: s.by || {}, board: s.board || [],
+    earned: s.earned || {}, cents: Number(s.cents) || testing.CENTS,
+    problems: tRun.problems, error: tRun.error, checked: tRun.checked, installed: col.isWowPath(settings.wowPath) && testing.installed(settings.wowPath),
+    waiting: tS().appPending.length, signedIn: !!devState.dev, owner: owner.on, missingDir: tRun.missingDir, dir: testingDir() };
+}
+function testingTick(force) {
+  // an action during a run (answer, void, close) waits for it and then runs once more, so it sees its own change (review R-1 #7)
+  if (tRun.busy) { return tRun.busy.then(() => (tRun.busy ? tRun.busy : force ? testingTick(true) : null)); }
+  tRun.busy = testingRun(force).catch((e) => { tRun.error = String(e.message || e); }).finally(() => { tRun.busy = null; push(); });
+  return tRun.busy;
+}
+function writeGameFiles() {
+  const wow = col.isWowPath(settings.wowPath) ? settings.wowPath : "";
+  if (!wow || !testing.installed(wow)) return;
+  const s = tS().server;
+  if (!s || tS().role === "none") { testing.resultsLua(wow, { at: tS().resAt, me: { ok: false } }); return; }
+  testing.testsLua(wow, s.list, tS().listAt);
+  const mine = testing.readMine(wow);
+  const got = {}, failed = {};
+  const voided = s.voided || {};
+  for (const m of mine) {
+    if (voided[m.rid]) failed[m.rid] = voided[m.rid];                 // voided by the developer: refused in game too
+    else if (tS().got[m.rid]) got[m.rid] = tS().got[m.rid];
+    else if (tS().failed[m.rid]) failed[m.rid] = tS().failed[m.rid].why;
+  }
+  testing.resultsLua(wow, { at: tS().resAt, me: s.me, got, failed, by: liveBy(s.by), board: s.board });
+}
+async function sendTestResults(list) {
+  let changed = false;
+  for (let i = 0; i < list.length; i += 300) {
+    const part = list.slice(i, i + 300);
+    const r = await api("testing/results", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ results: part }) });
+    for (const m of part) {
+      if (r.got && r.got[m.rid] !== undefined) { tS().got[m.rid] = Math.max(tS().got[m.rid] || 0, Number(r.got[m.rid]) || m.at); delete tS().failed[m.rid]; changed = true; }
+      else if (r.failed && r.failed[m.rid]) {
+        tS().failed[m.rid] = { why: String(r.failed[m.rid]).slice(0, 120), at: m.at, v: tS().listAt }; changed = true;
+        if (m.src === "app") tRun.appRefused[m.rid] = String(r.failed[m.rid]).slice(0, 120);
+      }
+    }
+  }
+  return changed;
+}
+async function uploadTestLists(force) {
+  const r = testing.loadLists(testingDir(), tS().good);
+  tRun.problems = r.problems; tRun.missingDir = !!r.missing;
+  tS().good = r.good;
+  if (r.missing) return;
+  // a chat's file that is gone (not broken): its tests go too - sent as an empty list once (review R-1 #9)
+  const present = new Set(Object.keys(r.lists).concat(r.problems.map((p) => p.file.slice(6, -5))));
+  for (const slug of tS().uploaded || []) if (!present.has(slug) && testing.SLUG.test(slug)) { r.lists[slug] = []; delete tS().good[slug]; }
+  const hash = crypto.createHash("sha256").update(JSON.stringify(r.lists)).digest("hex");
+  if (hash === tS().listsHash && !force) return;
+  await api("owner/tests", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lists: r.lists }) });
+  tS().listsHash = hash;
+  tS().uploaded = Object.keys(r.lists).filter((k) => r.lists[k].length);
+  saveTesting();
+}
+function notifyFails(s0, before) {
+  const s = Object.assign({}, s0, { by: liveBy(s0.by) });
+  const fresh = [];
+  const seen = new Set(tS().seenFails);
+  for (const t of s.list || []) {
+    if (t.closed) continue;
+    for (const r of (s.by || {})[t.id] || []) {
+      if (r.rev !== t.rev || r.r === "ok") continue;
+      const k = r.w + "|" + t.id + "|" + r.rev + "|" + r.at;
+      if (!seen.has(k)) { seen.add(k); fresh.push({ t, r }); }
+    }
+  }
+  tS().seenFails = [...seen].slice(-3000);
+  if (!tS().failSeeded) { tS().failSeeded = true; return; }      // the first look only learns what is there
+  if (!fresh.length || before === null) return;
+  try {
+    if (Notification.isSupported()) {
+      const f = fresh[0];
+      const n = new Notification({ title: fresh.length === 1 ? "Not working: " + f.t.n + " - " + f.t.t : fresh.length + " tests marked Not working",
+        body: fresh.length === 1 ? (f.r.w + ": " + String(f.r.x || "(no words)")).slice(0, 180) : "Open ForeverDB Sync - Testing.", icon: path.join(__dirname, "build", "icon.png") });
+      n.on("click", () => { win.show(); win.focus(); win.webContents.send("go", "testing", fresh.length === 1 ? f.t.id : 0); });
+      n.show();
+    }
+    if (win && !win.isDestroyed() && !win.isFocused()) win.flashFrame(true);
+  } catch (e) { /* the tab shows them */ }
+}
+async function testingRun(force) {
+  const wow = col.isWowPath(settings.wowPath) ? settings.wowPath : "";
+  // who this PC is: asked again every 5 minutes while it is nobody (offline at start must not leave Testing off - review R-1 #8)
+  if (!devState.dev && Date.now() - devState.checked > 5 * 60000) await devMe();
+  if (!owner.on && Date.now() - owner.checked > 5 * 60000) await ownerMe();
+  // players never ask the server; a PC that was a tester asks once more - only the server's "no" (403) ends it, so
+  // being offline at start never wipes the tests out of the game
+  const was = tS().role && tS().role !== "none";
+  if (!(owner.on || devState.dev || was) || (!force && Date.now() < tRun.noUntil)) {
+    if (!(owner.on || devState.dev || was) && tS().role !== "none") { tS().role = "none"; tS().server = null; tS().sig = ""; tS().resAt = Math.floor(Date.now() / 1000); saveTesting(); }
+    writeGameFiles();
+    return;
+  }
+  tRun.error = "";
+  if (owner.on) { try { await uploadTestLists(force); } catch (e) { tRun.error = "Sending the test lists: " + String(e.message || e); } }
+  let changed = false;
+  const mine = wow ? testing.readMine(wow) : [];
+  const send = testing.pending(mine, tS(), tS().listAt).map((m) => Object.assign({}, m, { src: "game" }))
+    .concat(tS().appPending.filter((m) => !(tS().got[m.rid] >= m.at)));
+  if (send.length) {
+    try { changed = await sendTestResults(send); } catch (e) { if (e.status !== 403) tRun.error = "Sending answers: " + String(e.message || e); }
+  }
+  const sentApp = tS().appPending.length;
+  tS().appPending = tS().appPending.filter((m) => !(tS().got[m.rid] >= m.at) && !tS().failed[m.rid]);
+  if (sentApp !== tS().appPending.length) changed = true;
+  let r;
+  try { r = await api("testing/state" + (tS().sig && !force ? "?v=" + encodeURIComponent(tS().sig) : "")); } catch (e) {
+    if (e.status === 403) {
+      tRun.noUntil = Date.now() + 5 * 60000;
+      if (tS().role !== "none") { tS().role = "none"; tS().server = null; tS().sig = ""; tS().resAt = Math.floor(Date.now() / 1000); saveTesting(); }
+      writeGameFiles();
+      return;
+    }
+    throw e;
+  }
+  tRun.checked = Date.now();
+  if (!r.same) {
+    const before = tS().server;
+    const listBefore = before ? JSON.stringify(before.list) : "";
+    tS().server = { role: r.role, me: r.me, list: r.list || [], by: r.by || {}, board: r.board || [], voided: r.voided || {}, earned: r.earned || {}, cents: r.cents };
+    tS().role = r.role; tS().sig = r.v;
+    if (JSON.stringify(tS().server.list) !== listBefore) tS().listAt = Math.floor(Date.now() / 1000);
+    changed = true;
+    if (r.role === "owner") {
+      notifyFails(tS().server, before);
+      try { testing.writeResultsJson(testingDir(), testing.resultsJson(tS().server.list, liveBy(tS().server.by))); } catch (e) { tRun.error = "Writing results files: " + String(e.message || e); }
+    }
+  }
+  const voided = (tS().server && tS().server.voided) || {};
+  for (const m of mine.concat(tS().appPending)) {
+    if (!voided[m.rid]) continue;
+    const f = tS().failed[m.rid];
+    if (tS().got[m.rid] || !f || !f.void || f.why !== voided[m.rid] || f.at !== m.at) { delete tS().got[m.rid]; tS().failed[m.rid] = { why: String(voided[m.rid]).slice(0, 120), at: m.at, v: tS().listAt, void: true }; changed = true; }
+  }
+  // a void that was lifted: sent again, so the server confirms it (review R-1 #3)
+  for (const [rid, f] of Object.entries(tS().failed)) if (f && f.void && !voided[rid]) { delete tS().failed[rid]; changed = true; }
+  // what the game kept but the server no longer needs to confirm: only answers still in the game are kept
+  if (wow) {
+    const keep = new Set(mine.map((m) => m.rid).concat(tS().appPending.map((m) => m.rid)));
+    for (const k of Object.keys(tS().got)) if (!keep.has(k)) delete tS().got[k];
+    for (const k of Object.keys(tS().failed)) if (!keep.has(k)) delete tS().failed[k];
+  }
+  if (changed) { tS().resAt = Math.floor(Date.now() / 1000); saveTesting(); }
+  writeGameFiles();
+}
+ipcMain.handle("testing", async (_, refresh) => { if (refresh) await testingTick(true); return testingPublic(); });
+ipcMain.handle("testing-answer", async (_, id, rev, r, u, x) => {
+  const s = tS().server;
+  const t = s && (s.list || []).find((e) => e.id === String(id) && e.rev === Number(rev));
+  if (!t) return { ok: false, error: "That test isn't on the list any more." };
+  if (r !== "ok" && r !== "fail") return { ok: false, error: "Choose Working or Not working." };
+  const ans = { rid: newRid(), id: t.id, rev: t.rev, r, u: [1, -1].includes(Number(u)) ? Number(u) : 0,
+    x: String(x || "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "").slice(0, 1000),
+    // newer than my answer the server has, even when this PC's clock is behind the realm's (review R-1 #6)
+    at: Math.max(Math.floor(Date.now() / 1000), ...((s.by || {})[t.id] || []).filter((e) => e.me && e.rev === t.rev).map((e) => (Number(e.at) || 0) + 1),
+      ...(col.isWowPath(settings.wowPath) ? testing.readMine(settings.wowPath) : []).filter((m) => m.id === t.id && m.rev === t.rev).map((m) => m.at + 1),
+      ...tS().appPending.filter((m) => m.id === t.id && m.rev === t.rev).map((m) => m.at + 1)), av: "", gv: "", cl: "", lv: 0, fa: "", src: "app" };
+  tS().appPending.push(ans); saveTesting();
+  await testingTick(true);
+  const refused = tRun.appRefused[ans.rid];
+  delete tRun.appRefused[ans.rid];
+  return refused ? Object.assign({ ok: false, error: refused }, testingPublic()) : Object.assign({ ok: true }, testingPublic());
+});
+ipcMain.handle("testing-close", async (_, id, closed) => ownerCall(async () => {
+  await api("owner/test", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: String(id || ""), closed: closed === true ? true : closed === false ? false : null }) });
+  await testingTick(true);
+  return testingPublic();
+}));
+ipcMain.handle("testing-send", async (_, id) => ownerCall(async () => {
+  if (!owner.on) throw new Error("locked");               // jobs for the chats come from the owner's PC only
+  const s = tS().server;
+  const t = s && (s.list || []).find((e) => e.id === String(id));
+  if (!t || !testing.SLUG.test(String(t.a || ""))) throw new Error("That test isn't on the list any more.");
+  const results = (liveBy(s.by)[t.id] || []).filter((r) => r.rev === t.rev);
+  if (!results.some((r) => r.r !== "ok")) throw new Error("Nobody has marked this test Not working.");
+  fs.mkdirSync(jobsDir(), { recursive: true });
+  const file = path.join(jobsDir(), bugs.jobsFile(t.a));
+  let text = "";
+  try { text = fs.readFileSync(file, "utf8"); } catch (e) { text = ""; }
+  const next = bugs.addJob(text, t.a, testing.testJob(t, results, bugs.DATA_LINE), testing.jobName(t));
+  if (next === null) return { already: true, file: bugs.jobsFile(t.a) };
+  writeAtomic(file, next);
+  return { sent: true, file: bugs.jobsFile(t.a) };
+}));
+ipcMain.handle("testing-void", async (_, w, id, rev, why) => ownerCall(async () => {
+  const body = why === null ? { w: String(w || ""), id: String(id || ""), rev: Number(rev), lift: true } : { w: String(w || ""), id: String(id || ""), rev: Number(rev), why: String(why || "").slice(0, 120) };
+  await api("owner/void", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  await testingTick(true);
+  return testingPublic();
+}));
+ipcMain.handle("testing-open-dir", () => { fs.mkdirSync(testingDir(), { recursive: true }); shell.openPath(testingDir()); return { ok: true }; });
+
 // ------------------------------------------------------------------ dev portal (opened with Ctrl+Alt+Shift+D)
 // The tester accounts live on the server; this app never keeps a password. Signing in once unlocks this
 // install on the server, so it stays open until the owner removes or resets that tester.
@@ -962,6 +1192,7 @@ ipcMain.handle("dev-login", async (_, name, password) => {
   try {
     const r = await devApi("login", { method: "POST", body: JSON.stringify({ name: String(name || ""), password: String(password || "") }) });
     devState.dev = r.dev; devState.checked = Date.now();
+    tRun.noUntil = 0; testingTick(true);                   // the Testing tab shows up right away
     return Object.assign({ ok: true }, devPublic());
   } catch (e) { return { ok: false, error: String(e.message || e) }; }
 });

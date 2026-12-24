@@ -16,7 +16,7 @@ const newerVersion = (a, b) => { const x = String(a).split(".").map(Number), y =
 const kb = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round((b || 0) / 1024)) + " KB");
 
 let state = null, online = null, dbInfo = null, dismissedUpdate = "";
-const TITLES = { dashboard: "Dashboard", uploads: "My uploads", database: "Database", chat: "Chat", settings: "Settings", dev: "Dev portal", reports: "Bug reports", tickets: "Bug tickets", collectors: "Collectors", messages: "Messages" };
+const TITLES = { dashboard: "Dashboard", uploads: "My uploads", database: "Database", chat: "Chat", settings: "Settings", dev: "Dev portal", reports: "Bug reports", tickets: "Bug tickets", collectors: "Collectors", messages: "Messages", testing: "Testing" };
 
 // ------------------------------------------------------------------ navigation
 function go(page) {
@@ -30,6 +30,7 @@ function go(page) {
   if (page === "tickets") loadTickets();
   if (page === "collectors") loadCollectors();
   if (page === "messages") loadMessages();
+  if (page === "testing") loadTesting(false);
 }
 // ------------------------------------------------------------------ dev portal
 // Opened with Ctrl+Alt+Shift+D. Once this PC is unlocked, a "Dev portal" tab shows in the sidebar too.
@@ -725,6 +726,7 @@ function render() {
   ownerTab();
   renderReports();
   renderBell();
+  if (typeof testingNav === "function") testingNav();
   // status
   const pill = $("#statusPill");
   pill.className = "pill " + (s.status.syncing ? "busy" : s.status.last ? (s.status.last.ok ? "ok" : "bad") : "");
@@ -1079,7 +1081,7 @@ document.addEventListener("DOMContentLoaded", async function start() {
     if (devPageOpen() && was && !(s.dev && s.dev.busy)) loadDevRepos(true);
     else if (devPageOpen() && before !== JSON.stringify(s.dev)) renderDev();
   });
-  if (window.api.onGo) window.api.onGo((page, id) => { if (TITLES[page]) { go(page); if (page === "tickets" && id) openTicket(id); if (page === "reports" && id) openReport(id); if (page === "messages" && id) loadMessages(id); } });
+  if (window.api.onGo) window.api.onGo((page, id) => { if (TITLES[page]) { go(page); if (page === "tickets" && id) openTicket(id); if (page === "reports" && id) openReport(id); if (page === "messages" && id) loadMessages(id); if (page === "testing" && id) setTimeout(() => { tstView = "fails"; loadTesting(false).then(() => openTest(id)); }, 50); } });
   refreshOnline(); setInterval(refreshOnline, 5 * 60000);
   setInterval(render, 60000);
   connectChat();

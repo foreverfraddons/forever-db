@@ -1,0 +1,352 @@
+{
+ "addon": "EverArrow",
+ "folder": "EverArrow",
+ "tests": [
+  {
+   "id": "everarrow-loot-moves-you",
+   "rev": 1,
+   "title": "Dungeon map follows you when you loot",
+   "steps": [
+    "Go into a dungeon alone or in a group and let EverArrow lead you somewhere.",
+    "Kill and loot mobs on the way.",
+    "Watch your place on the dungeon map (M) and on the picture over the minimap."
+   ],
+   "expect": "After most kills or loots your place moves on to about where you really are (within 30 to 50 yards). It never jumps far ahead for long.",
+   "kind": "fix",
+   "priority": 1,
+   "added": "2026-12-24",
+   "version": "0.6.79",
+   "needs": "A dungeon. Ragefire Chasm is best",
+   "effort": {
+    "minutes": 40,
+    "difficulty": 3,
+    "travel": 2,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-group-kills",
+   "rev": 1,
+   "title": "Dungeon map in a group: kills by others",
+   "steps": [
+    "Run a dungeon in a group with EverArrow leading.",
+    "Let the others get the kills and loot for a while."
+   ],
+   "expect": "Your place still moves on at bosses and named areas, and isn't thrown somewhere wrong by the others' kills.",
+   "kind": "change",
+   "priority": 3,
+   "added": "2026-12-24",
+   "version": "0.6.79",
+   "needs": "A dungeon group",
+   "effort": {
+    "minutes": 45,
+    "difficulty": 3,
+    "travel": 2,
+    "group": 1
+   }
+  },
+  {
+   "id": "everarrow-dmap-minimap",
+   "rev": 1,
+   "title": "Dungeon picture over the minimap",
+   "steps": [
+    "Enter a dungeon and let EverArrow lead you to a boss.",
+    "Look at the minimap: the dungeon's picture should lie over it with the way drawn in.",
+    "Click the small button on the minimap to swap to the game's minimap and back.",
+    "Right-click that button."
+   ],
+   "expect": "The picture is there from the start, the button swaps both ways, and a right-click opens the big dungeon map.",
+   "kind": "new",
+   "priority": 1,
+   "added": "2026-12-23",
+   "version": "0.6.78",
+   "needs": "A dungeon",
+   "effort": {
+    "minutes": 15,
+    "difficulty": 2,
+    "travel": 2,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-dmap-look",
+   "rev": 1,
+   "title": "Dungeon map in the world map window",
+   "steps": [
+    "In a dungeon press M.",
+    "Look at the bar on top with the bosses, the dungeon's name and the edges of the window.",
+    "Resize or maximise the map window if you can."
+   ],
+   "expect": "Nothing shows through the bars, no button covers the dungeon's name, and everything grows and shrinks with the window and stays readable.",
+   "kind": "fix",
+   "priority": 2,
+   "added": "2026-12-23",
+   "version": "0.6.76",
+   "needs": "A dungeon",
+   "effort": {
+    "minutes": 10,
+    "difficulty": 2,
+    "travel": 2,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-dmap-faces",
+   "rev": 1,
+   "title": "Boss faces on the dungeon map",
+   "steps": [
+    "In a dungeon press M and look at the bosses on top and on the map.",
+    "Click each boss once and wait a few seconds."
+   ],
+   "expect": "Boss faces appear as round pictures. A red disc with a number is only a stand-in while the face loads.",
+   "kind": "new",
+   "priority": 2,
+   "added": "2026-12-23",
+   "version": "0.6.74",
+   "needs": "A dungeon",
+   "effort": {
+    "minutes": 10,
+    "difficulty": 1,
+    "travel": 2,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-glass",
+   "rev": 1,
+   "title": "See-through dungeon map",
+   "steps": [
+    "In a dungeon type /everarrow glass.",
+    "Drag a corner to resize it and change the transparency in the settings.",
+    "Set a key for it and use the key.",
+    "Walk past a bright place with it open."
+   ],
+   "expect": "The see-through map opens, clicks go through it to the game, size, transparency and key work, and you can read it on a bright background.",
+   "kind": "new",
+   "priority": 2,
+   "added": "2026-12-23",
+   "version": "0.6.74",
+   "needs": "A dungeon",
+   "effort": {
+    "minutes": 15,
+    "difficulty": 2,
+    "travel": 2,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-dungeon-quests",
+   "rev": 1,
+   "title": "Quests on the dungeon map",
+   "steps": [
+    "Take a quest for a dungeon and go in.",
+    "Press M and click Quests on the card on the right.",
+    "Click a quest, then Lead me here.",
+    "Do the step."
+   ],
+   "expect": "The quest shows its steps with the right signs, and after a step is done EverArrow goes on to the next one by itself.",
+   "kind": "new",
+   "priority": 2,
+   "added": "2026-12-23",
+   "version": "0.6.74",
+   "needs": "A dungeon quest",
+   "effort": {
+    "minutes": 45,
+    "difficulty": 3,
+    "travel": 2,
+    "group": 1
+   }
+  },
+  {
+   "id": "everarrow-orgrimmar-bridge",
+   "rev": 1,
+   "title": "Orgrimmar: Thrall to the flight master",
+   "steps": [
+    "Stand next to Thrall in Orgrimmar.",
+    "Let EverArrow lead you to the flight master."
+   ],
+   "expect": "The way goes over the connecting bridge, not round the Drag and up the spiral.",
+   "kind": "fix",
+   "priority": 1,
+   "added": "2026-12-23",
+   "version": "0.6.71",
+   "needs": "A Horde character",
+   "effort": {
+    "minutes": 5,
+    "difficulty": 1,
+    "travel": 1,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-npc-confirmed",
+   "rev": 1,
+   "title": "NPCs that are there are never marked missing",
+   "steps": [
+    "Let EverArrow or Questicus lead you to a flight master, trainer or quest giver you know is there.",
+    "Walk up slowly, stand beside him for 10 seconds, then talk to him.",
+    "Type /everarrow npcs."
+   ],
+   "expect": "The NPC is never called \"nobody there\", and he stays on your route.",
+   "kind": "fix",
+   "priority": 1,
+   "added": "2026-12-23",
+   "version": "0.6.73",
+   "effort": {
+    "minutes": 5,
+    "difficulty": 1,
+    "travel": 1,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-ship-times",
+   "rev": 1,
+   "title": "When does the zeppelin or boat come",
+   "steps": [
+    "Take a zeppelin or boat once with EverArrow on.",
+    "Later let EverArrow lead you to the same dock.",
+    "Compare the time it shows with the ship that really comes.",
+    "Type /everarrow ships."
+   ],
+   "expect": "After one ride a time is shown on the step card and under the arrow, and it is right within a few seconds (\"about\" means up to 40 seconds off).",
+   "kind": "new",
+   "priority": 2,
+   "added": "2026-12-23",
+   "version": "0.6.70",
+   "effort": {
+    "minutes": 30,
+    "difficulty": 2,
+    "travel": 3,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-flights-known",
+   "rev": 1,
+   "title": "Only flights your character has",
+   "steps": [
+    "Log in with a character that is missing some flight paths.",
+    "Open a flight master's map once.",
+    "Let EverArrow lead you somewhere far away.",
+    "Type /everarrow flights."
+   ],
+   "expect": "EverArrow never plans a flight your character doesn't have, and the list has the right names.",
+   "kind": "fix",
+   "priority": 1,
+   "added": "2026-12-23",
+   "version": "0.6.68",
+   "effort": {
+    "minutes": 10,
+    "difficulty": 2,
+    "travel": 1,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-herb-light",
+   "rev": 1,
+   "title": "Light on herbs and ore",
+   "steps": [
+    "Turn on Highlights and find a herb or ore vein.",
+    "Zoom the camera all the way out, then close in."
+   ],
+   "expect": "The light sits on the herb or vein at every zoom, not below it.",
+   "kind": "fix",
+   "priority": 3,
+   "added": "2026-12-23",
+   "version": "0.6.68",
+   "needs": "Herbalism or Mining",
+   "effort": {
+    "minutes": 10,
+    "difficulty": 1,
+    "travel": 1,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-run-order",
+   "rev": 1,
+   "title": "Run order on the dungeon map",
+   "steps": [
+    "Start a dungeon run in Questicus.",
+    "Press M in the dungeon and look at the numbers on the bosses."
+   ],
+   "expect": "Bosses carry the numbers of the run in the right order, and a click on a number leads you there.",
+   "kind": "new",
+   "priority": 2,
+   "added": "2026-12-23",
+   "version": "0.6.68",
+   "needs": "Questicus and a dungeon",
+   "effort": {
+    "minutes": 20,
+    "difficulty": 2,
+    "travel": 2,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-death-door",
+   "rev": 1,
+   "title": "Corpse run to the right dungeon door",
+   "steps": [
+    "Die inside a dungeon with several entrances (Scarlet Monastery, Dire Maul, Maraudon, Stratholme, Uldaman or Gnomeregan).",
+    "Release and follow the arrow."
+   ],
+   "expect": "The arrow leads you to the entrance for the part you died in.",
+   "kind": "fix",
+   "priority": 2,
+   "added": "2026-12-22",
+   "version": "0.6.63",
+   "needs": "A dungeon with more than one entrance",
+   "effort": {
+    "minutes": 30,
+    "difficulty": 3,
+    "travel": 3,
+    "group": 1
+   }
+  },
+  {
+   "id": "everarrow-caverns-of-time",
+   "rev": 1,
+   "title": "Can you walk into the Caverns of Time",
+   "steps": [
+    "Go to the Caverns of Time entrance in Tanaris.",
+    "Try to walk in.",
+    "Write how far you get."
+   ],
+   "expect": "Working = you can walk in. Not working = it is shut: write where you were stopped.",
+   "kind": "new",
+   "priority": 3,
+   "added": "2026-12-23",
+   "needs": "Level 40 or more is safer",
+   "effort": {
+    "minutes": 20,
+    "difficulty": 2,
+    "travel": 3,
+    "group": 0
+   }
+  },
+  {
+   "id": "everarrow-dire-maul-court",
+   "rev": 1,
+   "title": "Can you walk into Dire Maul's courtyard",
+   "steps": [
+    "Go to Dire Maul in Feralas.",
+    "Try to walk into the outer courtyard and up to each wing's door.",
+    "Write what is open and what is shut."
+   ],
+   "expect": "Working = you can reach every wing's door on foot. Not working = something is shut: write which.",
+   "kind": "new",
+   "priority": 3,
+   "added": "2026-12-23",
+   "needs": "Level 50 or more is safer",
+   "effort": {
+    "minutes": 30,
+    "difficulty": 3,
+    "travel": 3,
+    "group": 0
+   }
+  }
+ ]
+}

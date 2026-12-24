@@ -197,13 +197,15 @@ const CHATS = {
   "forever-db": "Forever DB", "bug-reporter": "Bug reporter", ccplates: "CCPlates", boab: "B.O.A.B.", buttonbox: "Button Box",
   photographer: "Photographer", reminders: "Reminders", messenger: "Messenger", healassist: "HealAssist", radialz: "Radialz",
   crawlercompendium: "Crawler Compendium", lexicon: "Lexicon", stinkyfart: "StinkyFart",
+  cctester: "CC Tester", "sync-app": "ForeverDB Sync", leaderlockbox: "LeaderLockbox",
 };
 const CC_FILES = { "unitframes.lua": "unitframes", "minimap.lua": "minimap", "buffwatcher.lua": "buffwatcher", "itemmenu.lua": "itemmenu",
   "meter.lua": "meter", "summoner.lua": "summoner", "rotational.lua": "rotational", "itemdb.lua": "forever-db", "collector.lua": "forever-db" };
 const FOLDERS = { commandcenter: "command-center", questicus: "questicus", questicusdev: "questicus", eyekneed: "eyekneed", ineed: "eyekneed",
   everarrow: "everarrow", everarrowdev: "everarrow", ccplates: "ccplates", ccboab: "boab", ccbuttonbox: "buttonbox", ccphotographer: "photographer",
   ccreminders: "reminders", ccmessenger: "messenger", healassist: "healassist", radialz: "radialz", crawlercompendium: "crawlercompendium",
-  lexiconchat: "lexicon", stinkyfart: "stinkyfart", foreverdb_bugbutton: "bug-reporter" };
+  lexiconchat: "lexicon", stinkyfart: "stinkyfart", foreverdb_bugbutton: "bug-reporter",
+  cctester: "cctester", leaderlockbox: "leaderlockbox" };
 // folder (+ file inside it, when known) -> slug; null when it isn't one of Fatedfr's addons
 function chatOf(folder, file) {
   const f = String(folder || "").toLowerCase();
@@ -362,4 +364,4 @@ function ticketMarkdown(b0, shotFiles = []) {
 
 const bugs_folderName = (b) => folderName(b);
 module.exports = { SEV, STATUS, CHATS, readReports, readOut, shotTime, findShot, prepareShot, suspects, ticketMarkdown, ticketName, folderName, safe,
-  isStale, chatOf, chatsFor, jobsFile, jobHeader, jobText, addJob, jobStatus, SLUG_OK, oneLine: one };
+  isStale, chatOf, chatsFor, jobsFile, jobHeader, jobText, addJob, jobStatus, SLUG_OK, DATA_LINE, oneLine: one };

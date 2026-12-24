@@ -122,6 +122,7 @@ function status(wow) {
   return out;
 }
 
+const APP_MARK = "-- written by ForeverDB Sync";
 function install(wow, repo, info, zipBuf) {
   const root = addonsDir(wow);
   if (!fs.existsSync(root)) throw new Error("No AddOns folder in the game folder.");
@@ -148,6 +149,17 @@ function install(wow, repo, info, zipBuf) {
           const dest = path.join(tmp, ...rel.split("/"));
           fs.mkdirSync(path.dirname(dest), { recursive: true });
           fs.copyFileSync(path.join(live, ...rel.split("/")), dest);
+        }
+      }
+      // files ForeverDB Sync writes into the addon's folder (CC Tester's Tests.lua / Results.lua, ...): the app's copy
+      // stays in place of the repository's empty one (requests-sync-app.md R-1), so a test build never loses them
+      if (fs.existsSync(live)) {
+        for (const e of fs.readdirSync(live, { withFileTypes: true })) {
+          if (!e.isFile() || !/\.lua$/i.test(e.name)) continue;
+          const src = path.join(live, e.name);
+          let head = "";
+          try { const fd = fs.openSync(src, "r"); const b = Buffer.alloc(40); const n = fs.readSync(fd, b, 0, 40, 0); fs.closeSync(fd); head = b.slice(0, n).toString("latin1"); } catch (err) { continue; }
+          if (head.startsWith(APP_MARK)) fs.copyFileSync(src, path.join(tmp, e.name));
         }
       }
       fs.writeFileSync(path.join(tmp, MARK), JSON.stringify(mark, null, 1));

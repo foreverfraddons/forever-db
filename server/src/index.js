@@ -18,6 +18,7 @@ import { Dev, CORS } from "./dev.js";
 import { Bugs } from "./bugs.js";
 import { Collectors } from "./collectors.js";
 import { Talk } from "./talk.js";
+import { Testing } from "./testing.js";
 
 // the body as text, or null once it passes max bytes (read piece by piece, so a body sent without a
 // content-length can't be bigger than max in memory either; audit 2026-12-13)
@@ -107,6 +108,7 @@ export class Hub extends DurableObject {
     this.bugs = new Bugs(this);
     this.collectors = new Collectors(this);
     this.talk = new Talk(this);
+    this.testing = new Testing(this);
   }
 
   rows(q, ...args) { const c = this.sql.exec(q, ...args); const out = c.toArray(); this.reads += c.rowsRead || 0; return out; }
@@ -156,6 +158,7 @@ export class Hub extends DurableObject {
       if (path === "upload" && request.method === "POST") return this.upload(request, url, u);
       if (path.startsWith("dev/")) return this.dev.handle(path, request, url, u);
       if (path === "presence" || path === "owner/collectors" || path === "owner/collector") return this.collectors.handle(path, request, url, u);
+      if (path.startsWith("testing/") || path === "owner/tests" || path === "owner/test" || path === "owner/void") return this.testing.handle(path, request, url, u);
       if (Talk.ROUTES.has(path)) return this.talk.handle(path, request, url, u);
       if (path === "bugs" || path.startsWith("bugs/") || path.startsWith("owner/")) return this.bugs.handle(path, request, url, u);
       return fail(404, "not found");

@@ -24,6 +24,7 @@
       <button data-page="messages"><i class="ic ic-mail"></i>Messages <em class="count" id="navMsgCount" hidden></em></button>
       <button data-page="collectors" id="navCollectors" hidden><i class="ic ic-people"></i>Collectors <em id="navCollectorsOn"></em></button>
       <button data-page="tickets" id="navTickets" hidden><i class="ic ic-ticket"></i>Bug tickets <em class="count" id="navTicketCount" hidden></em></button>
+      <button data-page="testing" id="navTesting" hidden><i class="ic ic-test"></i>Testing <em class="count" id="navTestCount" hidden></em></button>
       <button data-page="dev" id="navDev" hidden><i class="ic ic-dev"></i>Dev portal <em class="devdot">DEV</em></button>
       <hr>
       <button data-page="settings"><i class="ic ic-cog"></i>Settings <em class="dot" id="navUpd" hidden></em></button>
@@ -271,6 +272,29 @@
       <div class="lightbox" id="lightbox" hidden><img id="lightImg" alt="Screenshot, full size"><button class="btn" id="lightClose">Close</button></div>
     </section>
 
+    <section class="page" id="page-testing" hidden>
+      <div class="tixwrap">
+        <div class="card tixlist">
+          <div class="card-head"><h2 id="tstHead">Tests</h2><span class="muted" id="tstMe"></span></div>
+          <div class="seg" id="tstViews" role="tablist" aria-label="Which tests">
+            <button role="tab" data-view="fails" id="tstFailsTab" hidden>Not working <em id="tstFailsN"></em></button>
+            <button role="tab" data-view="todo">To test <em id="tstTodoN"></em></button>
+            <button role="tab" data-view="done">Tested <em id="tstDoneN"></em></button>
+            <button role="tab" data-view="board">Testers</button>
+            <button role="tab" data-view="earn">Earnings</button>
+          </div>
+          <div class="filters">
+            <select class="in" id="tstAddon" aria-label="Which addon"><option value="">Every addon</option></select>
+            <input class="in grow" id="tstSearch" placeholder="Search tests ..." aria-label="Search tests">
+          </div>
+          <div class="tstwarn" id="tstWarn" hidden></div>
+          <div class="tixrows" id="tstRows"></div>
+          <div class="tixfoot"><button class="btn ghost" id="tstRefresh">Check now</button><span class="muted" id="tstAt"></span><button class="btn ghost" id="tstOpenDir" hidden title="The chats' test lists and the results files">Open _Testing</button></div>
+        </div>
+        <div class="card tixview tkview" id="tstView"><div class="empty">Pick a test on the left.</div></div>
+      </div>
+    </section>
+
     <section class="page" id="page-dev" hidden>
       <div class="card devlock" id="devLock">
         <div class="devbadge">DEV</div>
@@ -312,5 +336,6 @@
 <script src="fx.js"></script>
 <script src="app.js"></script>
 <script src="talk.js"></script>
+<script src="testing.js"></script>
 </body>
 </html>

@@ -25,6 +25,31 @@ if (!window.api) {
   if (new URLSearchParams(location.search).get("upd")) state.update = { state: "ready", version: "1.0.5" };
   if (new URLSearchParams(location.search).get("long")) Object.assign(state.status, { last: { at: now, ok: false }, message: "The ForeverDB collector isn't installed. It comes with the ForeverDB addon." });
   const npc = [[3, "Flesh Eater", "Flesh Eater, 24, 25, 0"], [6, "Kobold Vermin", "Kobold Vermin, 1, 2, 0"], [30, "Forest Spider", "Forest Spider, 5, 6, 0"], [36, "Harvest Golem", "Harvest Golem, 11, 12, 0"], [38, "Defias Thug", "Defias Thug, 3, 4, 0"], [40, "Kobold Miner", "Kobold Miner, 6, 7, 0"], [43, "Mine Spider", "Mine Spider, 8, 9, 0"], [46, "Murloc Forager", "Murloc Forager, 9, 10, 0"]];
+  {
+    const role = new URLSearchParams(location.search).get("testing");
+    const S = Math.floor(now / 1000), H = 3600;
+    const T = (id, n, a, t, k, p, extra) => Object.assign({ id, rev: 1, a, n, f: n, v: "0.6.79", k, p, d: S - 2 * 86400, needs: "", closed: false, w: 4, m: 10, h: 2, g: 1, o: 0, t, x: "It does what the title says, every time.", s: ["Do the first thing.", "Then the second.", "Look at the result."] }, extra);
+    const d = window.DEMO_TSTD = {
+      role, me: { name: role === "owner" ? "Owner" : "Tinkwick", points: 7, ok: true },
+      list: [T("everarrow-loot-moves-you", "EverArrow", "everarrow", "Dungeon map follows you when you loot", "fix", 1, { w: 16, m: 20, h: 3, g: 2, needs: "A dungeon. Ragefire Chasm is best", x: "After most kills or loots your place moves on to about where you really are (within 30 to 50 yards). It never jumps far ahead for long." }),
+        T("everarrow-group-kills", "EverArrow", "everarrow", "Dungeon map in a group: kills by others", "change", 3, { needs: "A dungeon group" }),
+        T("questicus-route-order", "Questicus", "questicus", "Route order in Durotar", "new", 2, { rev: 2 }),
+        T("boab-bank-tab", "B.O.A.B.", "boab", "Bank tab sorts like the bags", "change", 2),
+        T("sync-app-window", "CC Tester", "sync-app", "The tester itself", "new", 1, { v: "1.0.0" }),
+        T("lexicon-autocorrect", "Lexicon", "lexicon", "Autocorrect leaves names alone", "fix", 2, { closed: true })],
+      by: {
+        "everarrow-loot-moves-you": [{ w: "Morrowgar", rev: 1, r: "fail", u: -1, x: "In Ragefire it jumped me to the last boss after the first pull.\nAfter /reload it was fine again.", at: S - 2 * H, av: "0.6.79", cl: "WARRIOR", lv: 15, p: 16 },
+          { w: "Ossa", rev: 1, r: "ok", u: 1, x: "Worked every time for me.", at: S - 5 * H, av: "0.6.79", cl: "PRIEST", lv: 16, p: 0, void: role === "owner" ? "Answered in 10 seconds from Orgrimmar" : undefined, pts: 16 }],
+        "sync-app-window": [{ me: role !== "owner", w: "Tinkwick", rev: 1, r: "ok", u: 1, x: "Kept my answer after /reload.", at: S - 26 * H, av: "1.0.0", cl: "SHAMAN", lv: 60, p: 4 }],
+        "questicus-route-order": [{ w: "Brakk", rev: 1, r: "fail", u: 0, x: "Old try.", at: S - 80 * H, av: "1.0.2" }],
+      },
+      cents: 1.27336, earned: { Tinkwick: [{ id: "sync-app-window", rev: 1, n: "CC Tester", t: "The tester itself", p: 4, at: S - 26 * H }, { id: "boab-old", rev: 2, n: "B.O.A.B.", t: "Bank search", p: 3, at: S - 90 * H }], Morrowgar: [{ id: "everarrow-loot-moves-you", rev: 1, n: "EverArrow", t: "Dungeon map follows you when you loot", p: 16, at: S - 2 * H }] },
+      board: [{ w: "Morrowgar", p: 12, ok: 9, fail: 3, at: S - 2 * H }, { me: true, w: "Tinkwick", p: 7, ok: 7, fail: 0, at: S - 26 * H }, { w: "Ossa", p: 5, ok: 4, fail: 1, at: S - 5 * H }, { w: "Brakk", p: 2, ok: 1, fail: 1, at: S - 80 * H }],
+    };
+    window.DEMO_TST = () => ({ role: d.role, me: d.me, list: d.list, by: d.by, board: d.board, earned: d.earned, cents: d.cents, checked: now - 20000, installed: true, waiting: 0, owner: role === "owner",
+      problems: role === "owner" ? [{ file: "tests-meter.json", error: "tests-meter.json: meter-dps-reset: steps must be 1 to 8 lines of up to 300 letters", kept: now - 86400000 }] : [] });
+    state.testing = role ? { role, toTest: 4, fails: role === "owner" ? 1 : 0 } : { role: null };
+  }
   const ok = (v) => Promise.resolve(v);
   window.api = {
     state: () => ok(state), syncNow: () => ok(state), setSettings: (p) => ok(Object.assign(state, { settings: Object.assign(state.settings, p) })), pickFolder: () => ok({ ok: false }),
@@ -64,6 +89,12 @@ if (!window.api) {
     ownerDms: () => ok({ ok: true, conversations: [{ user: "a2", nick: "Thistlewick", last: now - 20 * 60000, unread: 2, preview: "Could the arrow ignore flight paths?" }, { user: "a3", nick: "Collector-0a0a", last: now - 5 * 3600000, unread: 0, preview: "Thanks, works now!" }] }),
     ownerDm: (u) => ok({ ok: true, user: u, nick: u === "a2" ? "Thistlewick" : "Collector-0a0a", messages: [{ owner: 0, text: "Hi Fatedfr, quick one", at: now - 25 * 60000 }, { owner: 0, text: "Could the arrow ignore flight paths?", at: now - 20 * 60000 }] }),
     ownerDmSend: () => ok({ ok: true }), ownerMsg: () => ok({ ok: true }), ownerBugSeen: () => ok({ ok: true }), ownerFilesDelete: () => ok({ ok: true, deleted: 2 }),
+    // Testing (?testing=owner or ?testing=tester): made-up tests and testers
+    testing: () => ok(window.DEMO_TST()), testingOpenDir: () => ok({ ok: true }),
+    testingAnswer: (id, rev, r, u, x) => { const d = window.DEMO_TSTD; (d.by[id] = (d.by[id] || []).filter((e) => !e.me)).unshift({ me: true, w: d.me.name, rev, r, u, x, at: Math.floor(Date.now() / 1000), src: "app", p: (d.list.find((t) => t.id === id) || {}).w }); return ok(Object.assign({ ok: true }, window.DEMO_TST())); },
+    testingClose: (id, c) => { const t = window.DEMO_TSTD.list.find((e) => e.id === id); t.closed = !!c; t.byOwner = c !== null; return ok(Object.assign({ ok: true }, window.DEMO_TST())); },
+    testingSend: () => ok({ ok: true, sent: true, file: "jobs-everarrow.md" }),
+    testingVoid: (w, id, rev, why) => { const r = (window.DEMO_TSTD.by[id] || []).find((e) => e.w === w); if (r) { r.void = why || undefined; r.pts = r.pts || r.p; r.p = why ? 0 : r.pts; r.hidden = !!why; } return ok(Object.assign({ ok: true }, window.DEMO_TST())); },
     whatsNew: () => ok({ list: window.DEMO_WN || [], version: "1.0.26", seen: new URLSearchParams(location.search).get("wn") ? "1.0.23" : "1.0.26" }), whatsNewSeen: () => ok({ ok: true }),
     devFollow: () => ok(window.DEMO_DEV), shots: () => ok({ files: [] }), setBg: () => ok(state), pickImage: () => ok({ ok: false }), bgImage: () => ok({ ok: false }), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},
   };
