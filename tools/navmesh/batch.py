@@ -1,5 +1,5 @@
 # batch.py <wow path> <mapID> <seconds>: builds the next tiles of a continent that aren't done yet, within the time given
-import sys, os, time, subprocess
+import sys, os, re, time, subprocess
 sys.path.insert(0, os.path.expanduser("~/work")); sys.path.insert(0, os.path.expanduser("~/work/nav"))
 import casc, geom
 MAPS = {1: 782779, 0: 775971}
@@ -27,7 +27,10 @@ for tx, ty in todo:
     if not T:
         open(out, "w").write("N 0 0\n"); n += 1; continue
     geom.write_input(inp, V, T, A, box, 12.0)
-    r = subprocess.run([os.path.expanduser("~/work/nav/navtile"), inp, out + ".tmp"] + (SETW if geom.LAST_WMO >= MIN_WMO else SET))
+    r = subprocess.run([os.path.expanduser("~/work/nav/navtile"), inp, out + ".tmp"] + (SETW if geom.LAST_WMO >= MIN_WMO else SET), stderr=subprocess.PIPE, text=True)
+    # (v5: navtile says how many floors it couldn't cut into polygons at first, and how many are still left out)
+    fl = [l for l in (r.stderr or "").splitlines() if l.startswith("FLOORS ")] or ["FLOORS 0 0 0 0"]
+    open("%s/floors.log" % outdir, "a").write("%d_%d %s\n" % (tx, ty, fl[-1]))
     if r.returncode == 0: os.replace(out + ".tmp", out)
     else: open(out, "w").write("E %d\n" % r.returncode)
     n += 1
@@ -36,4 +39,12 @@ for tx, ty in todo:
     if len(w.wmo) > 400: w.wmo.clear()
     if len(w.m2) > 3000: w.m2.clear()
 left = len(todo) - n
+if left == 0 and os.path.exists("%s/floors.log" % outdir):
+    # (each tile's last line counts: a tile built again writes a new one)
+    last = {l.split()[0]: l.split() for l in open("%s/floors.log" % outdir)}
+    bad = sorted(k for k, q in last.items() if q[4] != "0" or q[5] != "0")
+    failed = sorted(k[:-4] for k in os.listdir(outdir) if re.fullmatch(r"\d+_\d+\.txt", k) and open("%s/%s" % (outdir, k)).read(1) == "E")
+    if bad: print("FLOORS LEFT OUT in", bad, "- see floors.log")
+    if failed: print("TILES THAT FAILED:", failed)
+    if not bad and not failed: print("no floor left out (%d tiles had one cut again)" % sum(q[2] != "0" for q in last.values()))
 print("map", mid, "built", n, "left", left, "of", len(w.maid), "%.0fs" % (time.time() - t0), flush=True)

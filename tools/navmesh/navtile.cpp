@@ -9,8 +9,49 @@
 #include <cstdlib>
 #include <cstring>
 #include <cmath>
+#include <algorithm>
 #include <vector>
 
+// (v5) Recast's own warnings: a floor it couldn't cut into polygons ("Bad triangulation Contour n": a region that lies over
+// itself - spiral and U-shaped stairs) is left out silently otherwise. The contours it names are kept here.
+struct Ctx : public rcContext {
+  std::vector<int> cont, regs; int other = 0;
+  Ctx() : rcContext(true) {}
+  void clear() { cont.clear(); regs.clear(); other = 0; }
+  void doLog(const rcLogCategory c, const char* m, const int) override {
+    if (c == RC_LOG_PROGRESS || strstr(m, "Expanding max contours") || strstr(m, "overlapping regions")) return;   // (no harm)
+    if (getenv("NAVLOG")) fprintf(stderr, "%s\n", m);
+    const char* p = strstr(m, "Bad triangulation Contour ");
+    const char* q = strstr(m, "outline for region "); if (!q) { q = strstr(m, "outlines for region "); if (q) ++q; }
+    if (p) cont.push_back(atoi(p + 26)); else if (q) regs.push_back(atoi(q + 19)); else ++other;
+  }
+};
+// cut one region into connected pieces no wider than B cells (each lies in one block of the grid: it can lie over itself only
+// in a spiral tighter than a block - then the next pass cuts smaller)
+static void splitRegion(rcCompactHeightfield& chf, unsigned short reg, int B) {
+  std::vector<char> todo(chf.spanCount, 0);
+  for (int i = 0; i < chf.spanCount; ++i) if (chf.spans[i].reg == reg) todo[i] = 1;
+  struct S { int x, y, i; }; std::vector<S> st; bool first = true;
+  for (int y = 0; y < chf.height; ++y) for (int x = 0; x < chf.width; ++x) {
+    const rcCompactCell& c = chf.cells[x + y * chf.width];
+    for (int i = (int)c.index, ni = (int)(c.index + c.count); i < ni; ++i) {
+      if (!todo[i]) continue;
+      if (!first && chf.maxRegions >= 0x7ffe) return;
+      unsigned short id = first ? reg : (unsigned short)(++chf.maxRegions); first = false;
+      st.push_back({x, y, i}); todo[i] = 0;
+      while (!st.empty()) {
+        S q = st.back(); st.pop_back(); chf.spans[q.i].reg = id;
+        for (int d = 0; d < 4; ++d) {
+          if (rcGetCon(chf.spans[q.i], d) == RC_NOT_CONNECTED) continue;
+          int ax = q.x + rcGetDirOffsetX(d), ay = q.y + rcGetDirOffsetY(d);
+          if (ax / B != x / B || ay / B != y / B) continue;
+          int ai = (int)chf.cells[ax + ay * chf.width].index + rcGetCon(chf.spans[q.i], d);
+          if (todo[ai]) { todo[ai] = 0; st.push_back({ax, ay, ai}); }
+        }
+      }
+    }
+  }
+}
 int main(int argc, char** argv) {
   if (argc < 3) { fprintf(stderr, "navtile in out [cs ch]\n"); return 1; }
   float cs = argc > 3 ? (float)atof(argv[3]) : 1.0f;
@@ -22,7 +63,7 @@ int main(int argc, char** argv) {
   std::vector<float> v(nv * 3); std::vector<int> t(nt * 3); std::vector<unsigned char> a(nt);
   fread(v.data(), 4, nv * 3, f); fread(t.data(), 4, nt * 3, f); fread(a.data(), 1, nt, f); fclose(f);
 
-  rcContext ctx(false);
+  Ctx ctx;
   rcConfig c; memset(&c, 0, sizeof(c));
   c.cs = cs; c.ch = ch;
   c.walkableSlopeAngle = argc > 11 ? (float)atof(argv[11]) : 50.0f;
@@ -73,10 +114,22 @@ int main(int argc, char** argv) {
   if (!rcErodeWalkableArea(&ctx, c.walkableRadius, *chf)) return 7;
   if (!rcBuildDistanceField(&ctx, *chf)) return 8;
   if (!rcBuildRegions(&ctx, *chf, c.borderSize, c.minRegionArea, c.mergeRegionArea)) return 9;
-  rcContourSet* cset = rcAllocContourSet();
-  if (!rcBuildContours(&ctx, *chf, c.maxSimplificationError, c.maxEdgeLen, *cset)) return 10;
-  rcPolyMesh* pm = rcAllocPolyMesh();
-  if (!rcBuildPolyMesh(&ctx, *cset, c.maxVertsPerPoly, *pm)) return 11;
+  rcContourSet* cset = 0; rcPolyMesh* pm = 0;
+  int first = -1, cut = 0;
+  for (int pass = 0; ; ++pass) {
+    ctx.clear();
+    cset = rcAllocContourSet();
+    if (!rcBuildContours(&ctx, *chf, c.maxSimplificationError, c.maxEdgeLen, *cset)) return 10;
+    pm = rcAllocPolyMesh();
+    if (!rcBuildPolyMesh(&ctx, *cset, c.maxVertsPerPoly, *pm)) return 11;
+    if (first < 0) first = (int)(ctx.cont.size() + ctx.regs.size());
+    if ((ctx.cont.empty() && ctx.regs.empty()) || pass >= 12) break;
+    std::vector<unsigned short> regs;
+    for (int k : ctx.cont) if (k >= 0 && k < cset->nconts) regs.push_back(cset->conts[k].reg);
+    for (int r : ctx.regs) if (std::find(regs.begin(), regs.end(), r) == regs.end()) regs.push_back((unsigned short)r);
+    for (unsigned short r : regs) { splitRegion(*chf, r, pass < 4 ? 16 : pass < 8 ? 8 : 5); ++cut; }
+    rcFreeContourSet(cset); rcFreePolyMesh(pm);
+  }
 
   FILE* o = fopen(argv[2], "w"); if (!o) return 12;
   fprintf(o, "N %d %d\n", pm->nverts, pm->npolys);
@@ -94,5 +147,6 @@ int main(int argc, char** argv) {
     fprintf(o, " %d\n", pm->areas[i]);
   }
   fclose(o);
+  if (first > 0 || ctx.other) fprintf(stderr, "FLOORS %d %d %d %d\n", first, cut, (int)(ctx.cont.size() + ctx.regs.size()), ctx.other);   // left out at first, regions cut, still left out, other warnings
   return 0;
 }

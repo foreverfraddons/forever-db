@@ -261,6 +261,8 @@ class World:
             if not g: continue
             for tag, body in chunks(g):
                 if tag != "MOGP": continue
+                # (v5: antiportal groups only tell the game what not to draw - never solid. Their sheets shut Lordaeron's archways)
+                if struct.unpack_from("<I", body, 8)[0] & 0x04000000: continue
                 mopy = movi = movt = None
                 step = 2
                 for t2, b2 in chunks(body[0x44:]):

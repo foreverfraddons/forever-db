@@ -1471,6 +1471,16 @@ def feature_checks(tmp, check):
     except Exception as e:      # (a build_all that can't run on a tiny db is a test problem, said so)
         ok10 = "build_all failed: %r" % e
     check("R-6: build_all ships spfar, reports it in COVERAGE.md and drops the build's own player-spawn list", ok10 is True)
+    # the walking map's links (N-4): whole points, on the map, and the ways that must never be lost again
+    lk = {}
+    for ln in open(os.path.join(ROOT, "ForeverDB_Nav", "ForeverDB_Nav_Links.lua"), encoding="utf-8"):
+        m = re.match(r"if ForeverDBNav\[(\d)\] then", ln)
+        if m: cur = lk.setdefault(int(m.group(1)), [])
+        elif ln.startswith("{"): cur.append([float(v) for v in ln.strip().strip("{},").split(",")])
+    check("walking map links: both continents, whole points on the map", set(lk) == {0, 1} and all(
+        len(v) >= 6 and len(v) % 3 == 0 and all(abs(c) < 17100 for c in v) for L in lk.values() for v in L))
+    near = lambda mp, x, y, r: any(abs(v[i] - x) < r and abs(v[i + 1] - y) < r for v in lk[mp] for i in range(0, len(v), 3))
+    check("walking map links: Theramore's tower, Nethergarde's tower", near(1, -3751, -4452, 5) and near(0, -10993, -3492, 5))
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))

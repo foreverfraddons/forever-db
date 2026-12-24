@@ -4,8 +4,8 @@ Ways the world's own geometry has but the walking map lost: narrow spiral / towe
 that Recast's half-yard body radius and outline simplification cut off. Each link is a line of points
 `x, y, z, x, y, z, ...` from a cut-off piece of the walking map to the reached walking map, walked either way.
 
-    ForeverDBNav[0].links = { { x, y, z, x, y, z, ... }, ... }   -- 141 links (Eastern Kingdoms)
-    ForeverDBNav[1].links = { ... }                              -- 320 links (Kalimdor)
+    ForeverDBNav[0].links = { { x, y, z, x, y, z, ... }, ... }   -- 259 links (Eastern Kingdoms)
+    ForeverDBNav[1].links = { ... }                              -- 437 links (Kalimdor)
 
 ## How they were made
 
@@ -23,6 +23,18 @@ that Recast's half-yard body radius and outline simplification cut off. Each lin
 Result 2026-12-12: spawn pieces 43 linked of 150 searched (the rest are really closed: doors that are game
 objects, ships, lifts, jumps, rooftops); bridge decks 214 of 992 (64 Eastern Kingdoms, 150 Kalimdor). Unlinked Undercity Trade Quarter ring
 (z -43): checked by hand - no stair or bridge in the geometry joins it (decoration over the canal).
+
+## Redone for v5 (2026-12-23) - after every rebuilt map
+A rebuilt map moves floors a little: some links lose an end, and new pieces are cut off. With the old and the new map in two folders
+(the three ForeverDB_Nav_*.lua files each):
+1. `prepc.py <map> <old> <new>` -> `prepc<map>.json`: every place the old map reached that stands on another piece now.
+2. `ways.py <wow> prepc<map>.json <seconds>` (build VM, in `~/work/nav/links`; first `g++ -O3 -march=native -shared -fPIC -o way.so way.cpp` there): bfs.py's search in C++ -> `par/way<map>_*.json`.
+   Join them into one file `{ "0": {...}, "1": {...} }`.
+3. `addways.py <links the prepc run used> <new> <ways.json> <out.lua>` (in the folder of that run's prepc files; it puts the first
+   argument's links into `<new>`): each end seated on its own piece; links with an end off the floor go.
+4. Again from 1 with the new links (a piece can hang on another piece): v5 took two rounds.
+5. `lost.py <old> <new> <forever.json.gz>`: the creatures and objects that are cut off. `route.lua <nav folder> <map> <routes.txt> <EverArrow NavMesh.lua> [v]`:
+   routes with EverArrow's reader.
 
 ## Readers
 

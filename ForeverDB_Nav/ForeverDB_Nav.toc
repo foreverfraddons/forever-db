@@ -6,7 +6,7 @@
 ## Version: 2026.12.20.286
 ## X-Data-Hash: 6ec23d7116921832
 ## LoadOnDemand: 1
-## X-Client-Build: 1.60.1.71346
+## X-Client-Build: 1.60.1.71542
 ## X-License: GPL-3.0 (like ForeverDB). The data comes from the game client's world files.
 ## X-Website: https://github.com/foreverfraddons/forever-db
 

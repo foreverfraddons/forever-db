@@ -3,7 +3,7 @@
 Built on a PC that has the WoW Forever client (the game's world files are read straight from its CASC storage),
 with [Recast](https://github.com/recastnavigation/recastnavigation) (zlib licence; not shipped, only used to build).
 Not built in GitHub Actions: it needs the client's files. **Rebuild when Forever ships a new client build** - the
-toc's `X-Client-Build` says which build it came from (1.60.1.71346 now).
+toc's `X-Client-Build` says which build it came from (1.60.1.71542 now).
 
 ## What's in it
 `ForeverDBNav[mapID] = { v = 2, o = 17066.67, tile = 533.333, tiles = { ["tx_ty"] = "<string>" } }` - Kalimdor (1)
@@ -83,7 +83,30 @@ the navmesh for accuracy ... include any dungeons possible even."
   Thunder Bluff). Ironforge Golnir Bouldertoe (c4256): a longer way (x1.5 - 1.9) - check in game.
 - Reader: EverArrow r73 M.Candidates (a spot with a height doesn't snap to a roof far above it).
 
+## v5 (2026-12-23, ForeverDB chat) - floors left out, antiportals, links redone (N-4)
+N-4 said the Orgrimmar spiral was sealed off. It was the whole city floor (320,000 yd2) that v4 cut off, and more: Lordaeron's
+ruins, Theramore's keep, Nethergarde Keep, the inside of Atal'Hakkar ... Three causes:
+- **Floors left out without a word (also in v1-v4):** Recast can't cut a region into polygons when it lies over itself
+  (spiral and U-shaped stairs) - "Bad triangulation" - and drops it; its log was off. navtile.cpp now reads the log and cuts just
+  that region into pieces no wider than 8 yd (then 4, 2.5) until nothing is left out: 122 floors in 86 tiles. Every other tile is
+  byte for byte as before. Each tile's count goes to `<out>/floors.log` (at first, regions cut, still out, other warnings): the last
+  two must be 0. ("overlapping regions" alone does no harm. Tried and not used: strips, `rcBuildRegionsMonotone` - long polygons lie
+  off a hill's height, 2% of the ground.)
+- **Antiportals:** WMO groups flagged 0x04000000 only tell the game what not to draw; v4 took the Undercity's 77 x 139 yd sheets for
+  walls. geom.py leaves those groups out (12 tiles change: the Undercity's two
+  and Gilneas City's ten - its houses, walls and cathedral have them too; none on Kalimdor).
+- **Links made for v3:** 57 no longer had both ends on a floor, and v4's walls cut new pieces off. Redone: `links/README.md`.
+- Checked: reach EK 85.2 / Kalimdor 81.9 % (v4 85.2 / 81.8). Creature / object spots v3 reached and the new map cuts off: v4 287,
+  v5 52 (closed rooms: no way in the game's own geometry). No creature or object spot v4 reached
+  is lost (0 of 37,009); about 0.3 ha of odd floor moved or went (one underwater polygon, Gilneas' rampart). 400 random NPC-to-NPC routes with EverArrow's
+  reader: v3 381, v4 374, v5 381; none of v4's lost or longer. City vendors: Ironforge 18 / 20 (v4 16), the others all.
+- **Reader:** polygon ids were `tileKey * 4096 + polygon`, but 14 tiles have more than 4,095 polygons (Lordaeron 31_28 ...): two
+  polygons shared an id and a path could jump 300 yd sideways. `* 65536` in NavMesh_reference.lua; every addon's copy needs it.
+- **ForeverDB_Nav_Instances was not rebuilt:** dungeons may still miss such floors (N-5).
+- Still shut, by solid textured walls in the client: the Caverns of Time (the way in at -8173, -4746), the Stratholme / Naxxramas /
+  Karazhan shells, Gurubashi arena's floor, Dire Maul's outer court. v3 went through those walls.
+
 ## Hand-made links (2026-12-12)
 
-`ForeverDB_Nav/ForeverDB_Nav_Links.lua`: 461 ways the geometry has but the map lost (tower / spiral stairs, bridge
+`ForeverDB_Nav/ForeverDB_Nav_Links.lua`: 696 ways (461 on 2026-12-12, redone for v5) the geometry has but the map lost (tower / spiral stairs, bridge
 ends), walked through the world's own floors. How, and how readers use them: `links/README.md`.

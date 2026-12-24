@@ -46,6 +46,8 @@ local function num(s, p, n)
 end
 
 local function tileKey(tx, ty) return tx * 64 + ty end
+-- (a polygon's id = tileKey * 65536 + polygon: 14 tiles have more than 4,095 polygons - with 4096 two polygons shared an id and
+-- a path could jump sideways)
 
 -- decode one tile -> { tx, ty, X1, Y1, vx, vy, vz, pa, ps, pn, pi, cx, cy, cz, nb, bucket }
 local function decode(inst, tx, ty)
@@ -204,7 +206,7 @@ function M.Candidates(inst, x, y, z, snap)
   local best, bz
   for _, k in ipairs(t.bucket[r * 16 + q] or {}) do
     if inside(t, k, x, y) then
-      out[#out + 1] = { tileKey(tx, ty) * 4096 + k, t, k }
+      out[#out + 1] = { tileKey(tx, ty) * 65536 + k, t, k }
       if z and (not bz or math.abs(t.cz[k] - z) < bz) then best, bz = #out, math.abs(t.cz[k] - z) end
     end
   end
@@ -218,7 +220,7 @@ function M.Candidates(inst, x, y, z, snap)
     if rr >= 0 and rr < 16 and qq >= 0 and qq < 16 then
       for _, k in ipairs(t.bucket[rr * 16 + qq] or {}) do
         local d = edgeDist(t, k, x, y)
-        if d <= (snap or 12) then near[#near + 1] = { tileKey(tx, ty) * 4096 + k, t, k, d } end
+        if d <= (snap or 12) then near[#near + 1] = { tileKey(tx, ty) * 65536 + k, t, k, d } end
       end
     end
   end end
@@ -234,7 +236,7 @@ function M.Candidates(inst, x, y, z, snap)
 end
 
 -- the polygon under a spot (z: closest floor to it when given, else the lowest), or the nearest within 40 yd
--- -> node id (tile key * 4096 + polygon), tile, polygon
+-- -> node id (tile key * 65536 + polygon), tile, polygon
 function M.Locate(inst, x, y, z)
   local tx, ty = tileOf(inst, x, y)
   if not tx then return nil end
@@ -259,7 +261,7 @@ function M.Locate(inst, x, y, z)
     end end
   end
   if not best then return nil end
-  return tileKey(tx, ty) * 4096 + best, t, best
+  return tileKey(tx, ty) * 65536 + best, t, best
 end
 
 -- neighbours of a polygon across the tile's edges: edges lying on the tile's border line, matched with the next
@@ -306,7 +308,7 @@ local function borderLinks(t, k)
                 local p1x, p1y, p2x, p2y
                 if horiz then p1x, p1y, p2x, p2y = ax, s, ax, e else p1x, p1y, p2x, p2y = s, ay, e, ay end
                 -- (the next tile by its place, not the table: it may be dropped from the cache and unpacked again)
-                c[#c + 1] = { tileKey(ntx, nty) * 4096 + k2, ntx, nty, k2, p1x, p1y, p2x, p2y }
+                c[#c + 1] = { tileKey(ntx, nty) * 65536 + k2, ntx, nty, k2, p1x, p1y, p2x, p2y }
               end
             end
           end
@@ -320,7 +322,7 @@ end
 -- every neighbour of node -> list of { id, tile, poly, p1x, p1y, p2x, p2y }
 local function neighbours(t, k)
   local out = {}
-  local base = tileKey(t.tx, t.ty) * 4096
+  local base = tileKey(t.tx, t.ty) * 65536
   local n, s0 = t.pn[k], t.ps[k]
   for j = 1, n do
     local o = t.ne[s0 + j - 1]
