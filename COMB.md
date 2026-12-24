@@ -1,12 +1,12 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-24 15:08 UTC against the published database (data 00e5e5f8920864db). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-24 20:38 UTC against the published database (data 71991a660885b0ae). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 53286 |
-| held (waiting for 2 players) | 11107 |
-| removed (junk / fake) | 257 |
+| kept | 53402 |
+| held (waiting for 2 players) | 11133 |
+| removed (junk / fake) | 258 |
 | recordings checked | 75 |
 
 ## Senders
@@ -28,14 +28,14 @@ Checked 2026-12-24 15:08 UTC against the published database (data 00e5e5f8920864
 | u3f88c0b30b7f | 262 | 4 | 0 |  |
 | u4d75d9779c1b | 4134 | 102 | 1 |  |
 | u4f815cc1a4b6 | 2116 | 77 | 2 |  |
-| u526e7d695fad | 3913 | 111 | 35 |  |
+| u526e7d695fad | 3985 | 113 | 35 |  |
 | u61d6b1f8015a | 1125 | 28 | 0 |  |
 | u673856c8f840 | 2707 | 92 | 65 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
 | u84d7aaace3be | 4908 | 135 | 76 |  |
-| u8c967cb1ffe0 | 964 | 1623 | 0 |  |
-| u93a104862cce | 2519 | 0 | 73 |  |
+| u8c967cb1ffe0 | 964 | 1626 | 0 |  |
+| u93a104862cce | 2549 | 0 | 74 |  |
 | u9d49447a6009 | 3210 | 2098 | 1 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uae51eaa1f37e | 428 | 547 | 0 |  |
@@ -44,10 +44,10 @@ Checked 2026-12-24 15:08 UTC against the published database (data 00e5e5f8920864
 | ud6ffba990f0b | 2426 | 1670 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 3724 | 3310 | 1 |  |
-| ufd99585026ee | 139 | 3 | 0 |  |
+| uf32e8563464f | 3725 | 3331 | 1 |  |
+| ufd99585026ee | 152 | 3 | 0 |  |
 
-## Removed (257)
+## Removed (258)
 
 - `u4d75d9779c1b` obj 1735 - bad or test name '|cffffffff141,131 / 141,200  ( 100% )|r\n\n'
 - `u4f815cc1a4b6` obj 176215 - bad or test name '|cFFfff468Soy|r |cFF1e66d3[58]|r'
@@ -230,6 +230,7 @@ Checked 2026-12-24 15:08 UTC against the published database (data 00e5e5f8920864
 - `u84d7aaace3be` resp o3737 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u84d7aaace3be` resp o4072 - impossible respawn {'lo': 5, 'n': 0, 's': 0}
 - `u93a104862cce` dg 289 - 3 entries that aren't room names / landmarks / counts
+- `u93a104862cce` drun 1798091225-389 - impossible run: time inside 44684
 - `u93a104862cce` resp c10605 - impossible respawn {'lo': 11, 'n': 0, 's': 0}
 - `u93a104862cce` resp c11075 - impossible respawn {'lo': 51, 'n': 0, 's': 0}
 - `u93a104862cce` resp c11077 - impossible respawn {'lo': 24, 'n': 0, 's': 0}
@@ -307,7 +308,7 @@ Checked 2026-12-24 15:08 UTC against the published database (data 00e5e5f8920864
 - `uf32e8563464f` drun 1797963441-90 - impossible run: qc = -2700
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (11107)
+## Held (11133)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -609,4 +610,4 @@ Checked 2026-12-24 15:08 UTC against the published database (data 00e5e5f8920864
 - `relay-fmh2tcimhii3` item 6268 - name 'Pioniertunika der Magie', the database says 'Pioneer Tunic'
 - `relay-fmh2tcimhii3` item 6272 - name 'Muster: Blaue Leinenrobe', the database says 'Pattern: Blue Linen Robe'
 - `relay-fmh2tcimhii3` item 6318 - name 'Odos Leystab', the database says "Odo's Ley Staff"
-- ... and 10807 more (comb.json has them all)
+- ... and 10833 more (comb.json has them all)
