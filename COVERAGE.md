@@ -4,7 +4,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 | | count |
 | --- | --- |
-| quests with a gap | 99 |
+| quests with a gap | 96 |
 | npcs with a gap | 68 |
 | objects with a gap | 5 |
 
@@ -91,7 +91,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 | Zone | Quests | g | e | s | t | x | n | Examples |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| (no zone) | 44 | 17 | 25 | 0 | 0 | 27 | 7 | 1 The "Chow" Quest (123)aa (ex), 912 Stonesplinter Trogg Disguise (gex), 1288 Vimes's Report (x) |
+| (no zone) | 46 | 17 | 25 | 0 | 0 | 26 | 7 | 1 The "Chow" Quest (123)aa (ex), 912 Stonesplinter Trogg Disguise (gex), 1288 Vimes's Report (x) |
 | Alcaz Prison | 15 | 0 | 0 | 5 | 5 | 0 | 0 | 95262 The Secret Prison (t), 95263 Somber News (s), 95309 No Orc Left Behind (t) |
 | Riverglades | 174 | 4 | 4 | 0 | 0 | 0 | 0 | 95181 Twilight Scouting Report (ge), 96027 Might Over Magic (ge), 96028 Magic Over Might (ge) |
 | (quest category 141: class / profession / event) | 133 | 0 | 2 | 2 | 3 | 0 | 0 | 7647 Judgment and Redemption (t), 79946 A Brother In Need (t), 79963 By The Light's Grace (st) |
@@ -103,7 +103,6 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | (quest category 366: class / profession / event) | 72 | 0 | 2 | 2 | 0 | 0 | 0 | 98977 Mossheart the Elder (es), 98983 Frostleaf the Elder (es) |
 | Krol'dok Stronghold | 15 | 2 | 2 | 0 | 0 | 0 | 0 | 94969 Krol'dok No More! (ge), 95056 Krol'dok No More! (ge) |
 | Excavation Site: Wetlands | 14 | 0 | 0 | 2 | 2 | 0 | 0 | 95647 Lost in the Thicket Things (t), 95772 Songblade Search (t), 95795 Fallen in the Fen (s) |
-| The Maul | 4 | 2 | 2 | 0 | 0 | 0 | 0 | 97271 Maul or Nothing! (ge), 99234 Brawl at the Maul (ge) |
 | Dire Maul | 39 | 2 | 1 | 0 | 0 | 0 | 0 | 1318 Unfinished Gordok Business (ge), 84555 Nostro's Compendium (g) |
 | Eastern Plaguelands | 115 | 1 | 1 | 1 | 0 | 0 | 0 | 8946 Proof of Life (s), 9378 DND FLAG The Dread Citadel - Naxxramas (ge) |
 | (quest category 368: class / profession / event) | 31 | 0 | 1 | 2 | 0 | 0 | 0 | 9292 Cracked Necrotic Crystal (s), 9310 Faint Necrotic Crystal (s), 98471 Message from the Supreme Magister (e) |
@@ -115,7 +114,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | Gnomeregan | 29 | 2 | 0 | 0 | 0 | 0 | 0 | 80324 The Mad King (g), 80325 The Mad King (g) |
 | Blackrock Depths | 43 | 0 | 0 | 1 | 1 | 0 | 0 | 82062 Ever After (st) |
 | Blackrock Spire | 38 | 0 | 0 | 1 | 1 | 0 | 0 | 5047 Pip Quickwit, At Your Service! (s), 8995 Mea Culpa, Lord Valthalak (t) |
-| Blackmaw Hold | 19 | 0 | 0 | 1 | 1 | 0 | 0 | 92067 Feeding Time! (st) |
+| Blackmaw Hold | 13 | 0 | 0 | 1 | 1 | 0 | 0 | 92067 Feeding Time! (st) |
 | Ruins of Lordaeron | 13 | 0 | 1 | 1 | 0 | 0 | 0 | 95250 Abominable Creatures (es) |
 | City of Dalaran | 12 | 0 | 0 | 1 | 1 | 0 | 0 | 96987 Opportunistic Education (st) |
 | (quest category 666: class / profession / event) | 101 | 1 | 1 | 0 | 0 | 0 | 0 | 98287 Camping 101: Engineering (ge) |

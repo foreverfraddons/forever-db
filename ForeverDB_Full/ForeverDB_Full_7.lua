@@ -3001,6 +3001,7 @@ t[96082]={o="Bandage up 3 Wounded Soldiers for Brother Lowley."}
 t[96083]={o="Speak to Sister Rowland at the chapel in Farholde Keep."}
 t[96084]={o="Collect a sample of drinking water from the plains for Sister Rowland at the chapel in Farholde Keep."}
 t[96085]={o="Find whatever creature is causing the drinking water contamination and eliminate it. Then, return to Sister Rowland at the chapel in Farholde Keep."}
+t[96087]={o="Acquire Headmaster's Records from Darkmaster Gandling, Grain Shipment Orders from Baron Rivendare, and Dathrohan's Correspondence from Grand Crusader Saidan Dathrohan, and bring them to Pix Xizzix in Booty Bay."}
 t[96088]={o="Acquire Ysera's Tear from the Shade of Eranikus in the Sunken Temple, a Mark of Xavius from Varrox Bleakhoof in Blackmaw Hold, and Freya's Sigil from Nanaya in the Shaper's Terrace, and bring them to Pix Xizzix in Booty Bay."}
 t[96101]={o="Sit near Raan's Basic Campfire and wait until you receive the Boosted Rest buff."}
 t[96102]={o="Speak with Snang in Orgrimmar to learn to craft a camping item for your profession once you have shown proficiency in your skill."}
