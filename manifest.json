@@ -22,7 +22,7 @@
   "dis": 1,
   "dloot": 37,
   "dng": 239,
-  "drop": 11337,
+  "drop": 11359,
   "drule": 54,
   "dstat": 29,
   "enc": 18,
@@ -183,7 +183,7 @@
   "objects with a gap": 5,
   "quests with a gap": 100
  },
- "hash": "3e8c683955843edb",
+ "hash": "4854b848752ffde8",
  "recorded": {
   "newSpawns": 3,
   "questRewardsFromGame": 315
@@ -233,7 +233,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "89aaf9b",
+   "ref": "fe9ef35",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
