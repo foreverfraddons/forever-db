@@ -1,11 +1,11 @@
 # Weekly checkup of other players' data (DBCollector + relays)
 
-Checked 2026-12-23 20:40 UTC against the published database (data cecf32c6daa4d6fd). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
+Checked 2026-12-24 00:50 UTC against the published database (data be84e993865aeb76). Only what passed goes into the next release; held entries are checked again next week, nothing in incoming/ is ever deleted.
 
 | | entries |
 |---|---|
-| kept | 51087 |
-| held (waiting for 2 players) | 10336 |
+| kept | 52142 |
+| held (waiting for 2 players) | 10750 |
 | removed (junk / fake) | 257 |
 | recordings checked | 75 |
 
@@ -14,7 +14,7 @@ Checked 2026-12-23 20:40 UTC against the published database (data cecf32c6daa4d6
 | sender | kept | held | removed | |
 |---|---|---|---|---|
 | relay-5dmfb49rvidg | 19 | 47 | 0 |  |
-| relay-7diiwlb7g17l | 579 | 16 | 0 |  |
+| relay-7diiwlb7g17l | 956 | 17 | 0 |  |
 | relay-e99rmfaltjmr | 1027 | 43 | 0 |  |
 | relay-fmh2tcimhii3 | 450 | 429 | 0 |  |
 | relay-gy0hud | 23 | 0 | 1 |  |
@@ -26,25 +26,25 @@ Checked 2026-12-23 20:40 UTC against the published database (data cecf32c6daa4d6
 | relay-z7lstn | 4 | 0 | 0 |  |
 | u291dfdc68f12 | 998 | 34 | 0 |  |
 | u3f88c0b30b7f | 262 | 4 | 0 |  |
-| u4d75d9779c1b | 4084 | 100 | 1 |  |
+| u4d75d9779c1b | 4134 | 102 | 1 |  |
 | u4f815cc1a4b6 | 2022 | 67 | 2 |  |
-| u526e7d695fad | 3539 | 103 | 35 |  |
+| u526e7d695fad | 3626 | 104 | 35 |  |
 | u61d6b1f8015a | 1125 | 28 | 0 |  |
 | u673856c8f840 | 2672 | 92 | 65 |  |
 | u6dc422ef42ba | 873 | 22 | 0 |  |
 | u6f984c61879d | 1643 | 66 | 1 |  |
 | u84d7aaace3be | 4908 | 135 | 76 |  |
-| u8c967cb1ffe0 | 838 | 1469 | 0 |  |
-| u93a104862cce | 2489 | 0 | 73 |  |
+| u8c967cb1ffe0 | 964 | 1623 | 0 |  |
+| u93a104862cce | 2496 | 0 | 73 |  |
 | u9d49447a6009 | 3210 | 2098 | 1 |  |
 | ua33bbe570418 | 2534 | 57 | 0 |  |
 | uae51eaa1f37e | 428 | 547 | 0 |  |
 | ubd6262608c0c | 2 | 0 | 0 |  |
 | ucf7276ec3c14 | 7241 | 150 | 1 |  |
-| ud6ffba990f0b | 1739 | 1338 | 0 |  |
+| ud6ffba990f0b | 1987 | 1459 | 0 |  |
 | udee98454002d | 1276 | 32 | 0 |  |
 | ue5e94c147cc3 | 1610 | 78 | 0 |  |
-| uf32e8563464f | 3445 | 3059 | 1 |  |
+| uf32e8563464f | 3605 | 3194 | 1 |  |
 | ufd99585026ee | 86 | 2 | 0 |  |
 
 ## Removed (257)
@@ -307,7 +307,7 @@ Checked 2026-12-23 20:40 UTC against the published database (data cecf32c6daa4d6
 - `uf32e8563464f` drun 1797963441-90 - impossible run: qc = -2700
 - `relay-gy0hud` osummon o164778 - impossible value
 
-## Held (10336)
+## Held (10750)
 
 - `relay-5dmfb49rvidg` item 17404 - name 'Bière mélangée', the database says 'Blended Bean Brew'
 - `relay-5dmfb49rvidg` item 17407 - name 'Tourte à la viande maison de Graccu', the database says "Graccu's Homemade Meat Pie"
@@ -359,6 +359,7 @@ Checked 2026-12-23 20:40 UTC against the published database (data cecf32c6daa4d6
 - `relay-7diiwlb7g17l` item 12007 - name 'Prairie Ring of Regeneration', the database says 'Prairie Ring of Intellect'
 - `relay-7diiwlb7g17l` item 15231 - name 'Splitting Hatchet of the Bandit', the database says 'Splitting Hatchet'
 - `relay-7diiwlb7g17l` item 15250 - name 'Glimmering Flamberge of Arcane Protection', the database says 'Glimmering Flamberge'
+- `relay-7diiwlb7g17l` item 3740 - name 'Decapitating Sword of Stamina', the database says 'Decapitating Sword'
 - `relay-7diiwlb7g17l` item 4571 - name 'War Knife of Agility', the database says 'War Knife'
 - `relay-7diiwlb7g17l` item 6552 - name "Bard's Tunic of the Monkey", the database says "Bard's Tunic"
 - `relay-7diiwlb7g17l` item 6557 - name "Bard's Boots of Arcane Wrath", the database says "Bard's Boots"
@@ -608,5 +609,4 @@ Checked 2026-12-23 20:40 UTC against the published database (data cecf32c6daa4d6
 - `relay-fmh2tcimhii3` item 6986 - name 'Purpurroter Lotus', the database says 'Crimson Lotus'
 - `relay-fmh2tcimhii3` item 7002 - name 'Arktischer Rundschild', the database says 'Arctic Buckler'
 - `relay-fmh2tcimhii3` item 7073 - name 'Zerbrochener Fangzahn', the database says 'Broken Fang'
-- `relay-fmh2tcimhii3` item 7079 - name 'Kugel des Wassers', the database says 'Globe of Water'
-- ... and 10036 more (comb.json has them all)
+- ... and 10450 more (comb.json has them all)
