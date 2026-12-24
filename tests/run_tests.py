@@ -1481,6 +1481,16 @@ def feature_checks(tmp, check):
         len(v) >= 6 and len(v) % 3 == 0 and all(abs(c) < 17100 for c in v) for L in lk.values() for v in L))
     near = lambda mp, x, y, r: any(abs(v[i] - x) < r and abs(v[i + 1] - y) < r for v in lk[mp] for i in range(0, len(v), 3))
     check("walking map links: Theramore's tower, Nethergarde's tower", near(1, -3751, -4452, 5) and near(0, -10993, -3492, 5))
+    # R-15: crafted gear in chance-less loot lists isn't a drop
+    gear = lambda n: [n, 3, 25, 30, 4, 2, 1]
+    dc = {"item": {1: gear("Made Helm"), 2: gear("Made and dropped"), 3: gear("Only dropped"), 4: ["Made Potion", 1, 0, 5, 0, 1, 0], 5: gear("Chest too"),
+                   6: gear("Recorded one"), 7: gear("Looted twice"), 8: gear("Odd")},
+          "rmade": {1: [11], 2: [12], 4: [14], 5: [15], 6: [16], 7: [17], 8: [18]}, "seen": {"c8": {"7": [2, 8]}},
+          "drop": {1: [[4829, 0], [1716, 0]], 2: [[4829, 0], [5, 120]], 3: [[4829, 0]], 4: [[7, 0]], 5: [[7, 0]], 6: [[8, 0]], 7: [[8, 0]], 8: None},
+          "odrop": {5: [[9, 0]], 6: [[10, 35]]}, "idrop": {}}
+    gone = F.crafted_drops(dc)
+    check("R-15: crafted gear with no chance anywhere leaves the drops, everything else stays",
+          gone == [[1, "Made Helm", 2], [5, "Chest too", 2]] and set(dc["drop"]) == {2, 3, 4, 6, 7, 8} and set(dc["odrop"]) == {6})
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))

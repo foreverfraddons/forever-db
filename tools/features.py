@@ -785,12 +785,33 @@ def dungeon_learn(dg, names=frozenset()):
     return out
 
 
+def crafted_drops(db):
+    """R-15 (Questicus, ticket T-0036): loot lists without a chance (rate 0) name what a pattern makes beside the pattern itself
+    (five leather helms on bosses of Razorfen Kraul, the Stockade, Blackfathom Deeps ...). Armour or a weapon a recipe makes, with no chance from any source: made, not dropped - its
+    drop rows go. One source with a chance, or anybody who looted it
+    (seen: too few kills for a chance yet), and nothing is touched. -> [[item, name, rows]]"""
+    out = []
+    looted = {str(k) for v in (db.get("seen") or {}).values() if isinstance(v, dict) for k, n in v.items() if (n[0] if isinstance(n, (list, tuple)) and n else n)}
+    for i in list(db.get("rmade") or {}):
+        it = _get(db.get("item") or {}, i)
+        if str(i) in looted or not (isinstance(it, list) and len(it) > 4 and it[4] in (2, 4)):
+            continue
+        rows = [(t, k, db[t][k]) for t in ("drop", "odrop", "idrop") for k in (_k(i), str(i)) if (db.get(t) or {}).get(k)]
+        if not rows or any(not isinstance(r, (list, tuple)) or len(r) < 2 or r[1] for _, _, v in rows for r in v):
+            continue
+        for t, k, _ in rows:
+            db[t].pop(k, None)
+        out.append([_k(i), _name(it), sum(len(v) for _, _, v in rows)])
+    return sorted(out)
+
+
 def build_all(db, place):
     """every table above into db; -> the coverage report"""
     db["seen"] = {k: v for k, v in (db.get("seen") or {}).items() if v}       # (a corpse with nothing in it: no rows)
     db["qflag"] = quest_flags(db)
     db["gaps"], report = coverage(db)
     db["recipe"], db["rmade"] = recipes(db)
+    report["craftedDrops"] = crafted_drops(db)
     loot = _loot_index(db)
     db["gnode"] = gather_nodes(db, place, loot)
     db["rarenpc"] = rares(db, place, loot)
@@ -807,4 +828,7 @@ def build_all(db, place):
     print("features: quest flags %d, gaps %d, recipes %d (%d items made), gathering nodes %d, rares %d, treasures %d"
           % (len(db["qflag"]), len(db["gaps"]), len(db["recipe"]), len(db["rmade"]), len(db["gnode"]),
              len(db["rarenpc"]), len(db["treasure"])))
+    if report["craftedDrops"]:
+        print("crafted, not dropped: %d items' drop rows without a chance left out (%s)"
+              % (len(report["craftedDrops"]), ", ".join("%s %s" % (r[0], r[1]) for r in report["craftedDrops"][:12])))
     return report

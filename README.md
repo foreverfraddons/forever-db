@@ -139,7 +139,7 @@ Tables:
 | `item` | name, quality, reqLevel, itemLevel, class, subclass, inventoryType, icon, allowableClass, requiredSkill, requiredSkillRank, allowableRaces, minFaction, minReputation (reputation needed to buy / use it: faction id + standing 0 Hated ... 7 Exalted) |
 | `quest` | title, level, minLevel |
 | `qg` / `qe` | quest givers / enders ("c123" creature, "o45" object) |
-| `drop` / `odrop` / `idrop` | per item: {source, chance per 10000, ...} (0 = rate unknown) |
+| `drop` / `odrop` / `idrop` | per item: {source, chance per 10000, ...} (0 = rate unknown; armour and weapons a recipe makes that have no rate anywhere are left out) |
 | `vend` | per item: vendor ids |
 | `vp` | prices seen |
 | `vlim` | `{npc: {item: [how many the vendor has, seconds until one more comes back]}}` limited-stock (restocking) items: recipes, rare materials ... (VMaNGOS / cMaNGOS `npc_vendor` maxcount / incrtime; the count seen in game wins). `vendx[npc][item].n` is the count players saw |
