@@ -1,4 +1,4 @@
-# What ForeverDB still lacks (ForeverDB 2026-12-23)
+# What ForeverDB still lacks (ForeverDB 2026-12-24)
 
 Quests, quest givers / enders, vendors and trainers the database has no giver, ender, spot, details or name for yet. ForeverDB_Collector fills these in as players meet them (the gaps are also in the database itself: `gaps`). Letters: g no giver, e no ender, s giver without a spot, t ender without a spot, x no quest details, n no title / name.
 
@@ -10,7 +10,7 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-1029 spots checked against the known spawns: 9 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 64 more than a floor (6 yd) off the known spawn height.
+1044 spots checked against the known spawns: 9 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 64 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
