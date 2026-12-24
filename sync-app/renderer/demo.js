@@ -30,9 +30,9 @@ if (!window.api) {
     const S = Math.floor(now / 1000), H = 3600;
     const T = (id, n, a, t, k, p, extra) => Object.assign({ id, rev: 1, a, n, f: n, v: "0.6.79", k, p, d: S - 2 * 86400, needs: "", closed: false, w: 4, m: 10, h: 2, g: 1, o: 0, t, x: "It does what the title says, every time.", s: ["Do the first thing.", "Then the second.", "Look at the result."] }, extra);
     const d = window.DEMO_TSTD = {
-      role, me: { name: role === "owner" ? "Owner" : "Tinkwick", points: 7, ok: true },
+      role, me: { name: role === "owner" ? "Owner" : "Tinkwick", points: 7, wait: role === "owner" ? 0 : 4, ok: true },
       list: [T("everarrow-loot-moves-you", "EverArrow", "everarrow", "Dungeon map follows you when you loot", "fix", 1, { w: 16, m: 20, h: 3, g: 2, needs: "A dungeon. Ragefire Chasm is best", x: "After most kills or loots your place moves on to about where you really are (within 30 to 50 yards). It never jumps far ahead for long." }),
-        T("everarrow-group-kills", "EverArrow", "everarrow", "Dungeon map in a group: kills by others", "change", 3, { needs: "A dungeon group" }),
+        T("everarrow-group-kills", "EverArrow", "everarrow", "Dungeon map in a group: kills by others", "change", 3, { needs: "A dungeon group", pr: ["dungeon", "group"], q: "How many kills did the others get?" }),
         T("questicus-route-order", "Questicus", "questicus", "Route order in Durotar", "new", 2, { rev: 2 }),
         T("boab-bank-tab", "B.O.A.B.", "boab", "Bank tab sorts like the bags", "change", 2),
         T("sync-app-window", "CC Tester", "sync-app", "The tester itself", "new", 1, { v: "1.0.0" }),
@@ -43,10 +43,15 @@ if (!window.api) {
         "sync-app-window": [{ me: role !== "owner", w: "Tinkwick", rev: 1, r: "ok", u: 1, x: "Kept my answer after /reload.", at: S - 26 * H, av: "1.0.0", cl: "SHAMAN", lv: 60, p: 4 }],
         "questicus-route-order": [{ w: "Brakk", rev: 1, r: "fail", u: 0, x: "Old try.", at: S - 80 * H, av: "1.0.2" }],
       },
-      cents: 1.27336, earned: { Tinkwick: [{ id: "sync-app-window", rev: 1, n: "CC Tester", t: "The tester itself", p: 4, at: S - 26 * H }, { id: "boab-old", rev: 2, n: "B.O.A.B.", t: "Bank search", p: 3, at: S - 90 * H }], Morrowgar: [{ id: "everarrow-loot-moves-you", rev: 1, n: "EverArrow", t: "Dungeon map follows you when you loot", p: 16, at: S - 2 * H }] },
+      cents: 0.0528374, waiting: role === "owner" ? [
+        { w: "Brakk", id: "everarrow-group-kills", rev: 1, r: "ok", u: 1, x: "Worked fine in the group.", at: S - 3 * H, av: "0.6.79", p: 20, pics: 0, t: "Dungeon map in a group: kills by others", n: "EverArrow", same: ["Ossa"],
+          why: "Not seen: dungeon (12 of 60); Played 95 s of 240 s; One of his first 10 answers", ev: { t: 95, need: 240, st: S - 3 * H - 400, ok: ["group"], miss: ["dungeon"], n: { group: 80, dungeon: 12 }, shots: [] } },
+        { w: "Morrowgar", id: "boab-bank-tab", rev: 1, r: "fail", u: -1, x: "The bank tab didn't sort at all.", at: S - 1 * H, av: "0.6.79", p: 4, pics: 0, t: "Bank tab sorts like the bags", n: "B.O.A.B.", same: [],
+          why: "Picked at random for a look", ev: { t: 300, need: 120, st: S - 2 * H, ok: ["bank"], miss: [], n: { bank: 2 }, shots: [] } }] : [],
+      earned: { Tinkwick: [{ id: "sync-app-window", rev: 1, n: "CC Tester", t: "The tester itself", p: 4, at: S - 26 * H }, { id: "boab-old", rev: 2, n: "B.O.A.B.", t: "Bank search", p: 3, at: S - 90 * H }], Morrowgar: [{ id: "everarrow-loot-moves-you", rev: 1, n: "EverArrow", t: "Dungeon map follows you when you loot", p: 16, at: S - 2 * H }] },
       board: [{ w: "Morrowgar", p: 12, ok: 9, fail: 3, at: S - 2 * H }, { me: true, w: "Tinkwick", p: 7, ok: 7, fail: 0, at: S - 26 * H }, { w: "Ossa", p: 5, ok: 4, fail: 1, at: S - 5 * H }, { w: "Brakk", p: 2, ok: 1, fail: 1, at: S - 80 * H }],
     };
-    window.DEMO_TST = () => ({ role: d.role, me: d.me, list: d.list, by: d.by, board: d.board, earned: d.earned, cents: d.cents, checked: now - 20000, installed: true, waiting: 0, owner: role === "owner",
+    window.DEMO_TST = () => ({ role: d.role, waiting: d.waiting, me: d.me, list: d.list, by: d.by, board: d.board, earned: d.earned, cents: d.cents, checked: now - 20000, installed: true, toSend: 0, owner: role === "owner",
       problems: role === "owner" ? [{ file: "tests-meter.json", error: "tests-meter.json: meter-dps-reset: steps must be 1 to 8 lines of up to 300 letters", kept: now - 86400000 }] : [] });
     state.testing = role ? { role, toTest: 4, fails: role === "owner" ? 1 : 0 } : { role: null };
   }
@@ -94,6 +99,8 @@ if (!window.api) {
     testingAnswer: (id, rev, r, u, x) => { const d = window.DEMO_TSTD; (d.by[id] = (d.by[id] || []).filter((e) => !e.me)).unshift({ me: true, w: d.me.name, rev, r, u, x, at: Math.floor(Date.now() / 1000), src: "app", p: (d.list.find((t) => t.id === id) || {}).w }); return ok(Object.assign({ ok: true }, window.DEMO_TST())); },
     testingClose: (id, c) => { const t = window.DEMO_TSTD.list.find((e) => e.id === id); t.closed = !!c; t.byOwner = c !== null; return ok(Object.assign({ ok: true }, window.DEMO_TST())); },
     testingSend: () => ok({ ok: true, sent: true, file: "jobs-everarrow.md" }),
+    testingApprove: (w, id) => { const d2 = window.DEMO_TSTD; d2.waiting = d2.waiting.filter((x) => !(x.w === w && (id === null || x.id === id))); return ok(Object.assign({ ok: true }, window.DEMO_TST())); },
+    testingShot: () => ok({ ok: false, error: "demo" }),
     testingVoid: (w, id, rev, why) => { const r = (window.DEMO_TSTD.by[id] || []).find((e) => e.w === w); if (r) { r.void = why || undefined; r.pts = r.pts || r.p; r.p = why ? 0 : r.pts; r.hidden = !!why; } return ok(Object.assign({ ok: true }, window.DEMO_TST())); },
     whatsNew: () => ok({ list: window.DEMO_WN || [], version: "1.0.26", seen: new URLSearchParams(location.search).get("wn") ? "1.0.23" : "1.0.26" }), whatsNewSeen: () => ok({ ok: true }),
     devFollow: () => ok(window.DEMO_DEV), shots: () => ok({ files: [] }), setBg: () => ok(state), pickImage: () => ok({ ok: false }), bgImage: () => ok({ ok: false }), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},

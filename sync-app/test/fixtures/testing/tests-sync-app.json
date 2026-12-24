@@ -21,7 +21,11 @@
     "difficulty": 1,
     "travel": 0,
     "group": 0
-   }
+   },
+   "proof": [
+    "window:CC_Tester=the tester open"
+   ],
+   "ask": "Which of the four tabs is most useful to you?"
   }
  ]
 }

@@ -10,16 +10,19 @@ const curOf = (t) => ((tst.by || {})[t.id] || []).filter((r) => r.rev === t.rev)
 const mineOf = (t) => curOf(t).find((r) => r.me);
 const failsOf = (t) => curOf(t).filter((r) => r.r !== "ok" && !(r.void && r.hidden));
 const tWhen = (sec) => (sec ? ago(sec * 1000) : "");
-const money = (pts, places) => "$" + ((Number(pts) || 0) * ((tst && tst.cents) || 1.27336) / 100).toFixed(places || 2);
+// money: totals only, in dollars and cents (Jeffrey 2026-12-24: no rates on screen, round to the nearest cent)
+const money = (pts) => "$" + (Math.round((Number(pts) || 0) * ((tst && tst.cents) || 0.0528374)) / 100).toFixed(2);
 const ptsText = (n) => fmt(n) + " point" + (n === 1 ? "" : "s");
 const sidePage = () => tstView === "board" || tstView === "earn";
+const waitKey = (x) => x.w + "|" + x.id + "|" + x.rev;
+let tstWaitOpen = "";
 
 // the sidebar tab and its number (testers: tests still to do; the owner: "Not working" answers)
 function testingNav() {
   const s = (state && state.testing) || {};
   $("#navTesting").hidden = !s.role;
   const c = $("#navTestCount");
-  const n = s.role === "owner" ? s.fails || 0 : s.toTest || 0;
+  const n = s.role === "owner" ? (s.fails || 0) + (s.waitN || 0) : s.toTest || 0;
   c.hidden = !n; c.textContent = String(n);
   c.classList.toggle("bad", s.role === "owner" && n > 0);
   if (tstPage() && !s.role) go("dashboard");
@@ -33,11 +36,12 @@ async function loadTesting(refresh) {
     $("#tstView").replaceChildren(el("div", "empty", "Only testers see the tests."));
     return;
   }
-  if (isOwner() && tstView === "todo" && !tstSig) tstView = "fails";
-  const sig = JSON.stringify([tst.list, tst.by]);
+  if (isOwner() && tstView === "todo" && !tstSig) tstView = (tst.waiting || []).length ? "waitok" : "fails";
+  const sig = JSON.stringify([tst.list, tst.by, tst.waiting]);
   const changed = sig !== tstSig; tstSig = sig;
   renderTestingList();
   if (tstOpen && changed && !typing()) openTest(tstOpen, true);
+  else if (tstView === "waitok") { if (changed && !typing()) { const k = (tst.waiting || []).some((e) => waitKey(e) === tstWaitOpen) ? tstWaitOpen : (tst.waiting || [])[0] && waitKey(tst.waiting[0]); if (k) openWaiting(k); } }
   else if (!tstOpen) { const first = rowsFor(tstView)[0]; if (tstView === "board") renderBoard(); else if (tstView === "earn") renderEarnings(); else if (first) openTest(first.id); }
 }
 const typing = () => { const a = document.activeElement; return !!(a && a.closest && a.closest("#tstView") && (a.tagName === "TEXTAREA" || a.tagName === "INPUT")) || !!(tstDraft && tstDraft.dirty); };
@@ -55,6 +59,9 @@ function renderTestingList() {
   // counts on the tabs, the addon filter, the owner's problems
   const all = tst.list || [];
   $("#tstFailsTab").hidden = !isOwner();
+  $("#tstWaitTab").hidden = !isOwner();
+  $("#tstWaitN").textContent = String((tst.waiting || []).length || "");
+  if (!isOwner() && tstView === "waitok") tstView = "todo";
   if (!isOwner() && tstView === "fails") tstView = "todo";
   const keep = { addon: $("#tstAddon").value, q: $("#tstSearch").value };
   $("#tstFailsN").textContent = String(all.filter((t) => !t.closed && failsOf(t).length).length || "");
@@ -70,7 +77,7 @@ function renderTestingList() {
   }
   const me = tst.me || {};
   $("#tstMe").textContent = me.name ? `${me.name} · ${fmt(me.points || 0)} point${me.points === 1 ? "" : "s"}` : "";
-  $("#tstAt").textContent = tst.error ? tst.error : tst.checked ? "Checked " + ago(tst.checked) + (tst.waiting ? ` · ${tst.waiting} answer${tst.waiting === 1 ? "" : "s"} waiting to send` : "") : "";
+  $("#tstAt").textContent = tst.error ? tst.error : tst.checked ? "Checked " + ago(tst.checked) + (tst.toSend ? ` · ${tst.toSend} answer${tst.toSend === 1 ? "" : "s"} waiting to send` : "") : "";
   $("#tstAt").className = tst.error ? "muted bad" : "muted";
   $("#tstOpenDir").hidden = !isOwner();
   const warn = $("#tstWarn"); warn.replaceChildren();
@@ -83,6 +90,19 @@ function renderTestingList() {
 
   const box = $("#tstRows"); box.replaceChildren();
   if (sidePage()) { box.append(el("div", "empty", tstView === "earn" ? "Your earnings are on the right." : "The board is on the right.")); return; }
+  if (tstView === "waitok") {
+    const q = $("#tstSearch").value.trim().toLowerCase(), addon = $("#tstAddon").value;
+    const ws = (tst.waiting || []).filter((x) => (!addon || String(x.id).startsWith(addon + "-")) && (!q || `${x.t} ${x.n} ${x.w} ${x.x}`.toLowerCase().includes(q)));
+    for (const x of ws) {
+      const b = el("button", "tix" + (waitKey(x) === tstWaitOpen ? " on" : ""));
+      b.append(el("b", "", x.t), el("span", "chip " + (x.r === "ok" ? "good" : "bad"), x.r === "ok" ? "Working" : "Not working"));
+      b.append(el("small", "", `${x.w} · ${x.n} · ${ptsText(x.p)} · ${tWhen(x.at)} · ${String(x.why).split("; ")[0]}`));
+      b.addEventListener("click", () => openWaiting(waitKey(x)));
+      box.append(b);
+    }
+    if (!ws.length) box.append(el("div", "empty", (tst.waiting || []).length ? "Nothing matches." : "Nothing is waiting for your OK."));
+    return;
+  }
   const rows = rowsFor(tstView);
   for (const t of rows) {
     const b = el("button", "tix" + (t.id === tstOpen ? " on" : "") + (t.closed ? " closed" : ""));
@@ -114,13 +134,15 @@ function openTest(id, keepDraft) {
   const v = $("#tstView"); v.replaceChildren(); v.scrollTop = 0;
   const head = el("div", "tkhead"); head.append(el("h2", "", t.t)); v.append(head);
   const chips = el("div", "chips");
-  chips.append(el("span", "chip good", ptsText(t.w || 1) + " (" + money(t.w || 1, 3) + ")"), el("span", "chip", t.n + (t.v ? " " + t.v : "")), el("span", "chip warn", KIND[t.k] || t.k), el("span", "chip " + (t.p === 1 ? "bad" : ""), PRIO[t.p]));
+  chips.append(el("span", "chip good", ptsText(t.w || 1)), el("span", "chip", t.n + (t.v ? " " + t.v : "")), el("span", "chip warn", KIND[t.k] || t.k), el("span", "chip " + (t.p === 1 ? "bad" : ""), PRIO[t.p]));
   if (t.closed) chips.append(el("span", "chip", t.byOwner ? "Closed by you" : "Closed"));
   if (t.rev > 1) chips.append(el("span", "chip", "Try " + t.rev + " (changed since the last try)"));
   v.append(chips);
   const DIFF = ["", "just look", "a few steps", "a dungeon or some know-how", "hard to set up", "a raid or very hard"], TRAV = ["anywhere", "a town or nearby", "another zone or a dungeon", "far away"], GRP = ["alone", "needs others", "needs a raid"];
   v.append(el("p", "muted", `About ${t.m || 5} minutes · ${DIFF[t.h || 1] || ""} · ${TRAV[t.g || 0] || ""} · ${GRP[t.o || 0] || ""}`));
   if (t.needs) v.append(el("h3", "", "You need"), el("p", "", t.needs));
+  if (t.q) v.append(el("h3", "", "Question"), el("p", "", t.q + " (answer it in your feedback)"));
+  if ((t.pr || []).length) v.append(el("p", "muted", "Proof the game watches for: " + t.pr.map((x) => String(x).split("=").pop()).join(", ") + ". Press Start test in CC Tester first."));
   v.append(el("h3", "", "Steps"));
   const ol = el("ol", "steps"); for (const s of t.s || []) ol.append(el("li", "", s)); v.append(ol);
   v.append(el("h3", "", "What should happen"), el("div", "said", t.x));
@@ -148,7 +170,7 @@ function answerCard(r) {
   if (r.u === 1) who.append(el("span", "", "👍")); else if (r.u === -1) who.append(el("span", "", "👎"));
   const bits = [tWhen(r.at), r.av ? "addon " + r.av : "", r.cl ? (r.lv ? "level " + r.lv + " " : "") + r.cl.charAt(0) + r.cl.slice(1).toLowerCase() : "", r.src === "app" ? "answered in the app" : "", r.rev && tst && (tst.list || []).find((t) => t.id === tstOpen && t.rev !== r.rev) ? "try " + r.rev : ""].filter(Boolean);
   who.append(el("span", "", bits.join(" · ")));
-  if (typeof r.p === "number" && !r.void) who.append(el("span", "pts", "+" + ptsText(r.p)));
+  if (typeof r.p === "number" && !r.void) who.append(el("span", "pts", r.c === "wait" ? ptsText(r.p) + " waiting for an OK" : "+" + ptsText(r.p)));
   c.append(who);
   if (r.x) c.append(el("div", "words", r.x));
   if (isOwner()) c.append(voidControls(r));
@@ -163,7 +185,7 @@ function voidControls(r) {
   if (r.void) {
     row.append(el("span", "chip bad", "Voided: " + r.void + (r.hidden ? "" : " (a changed answer since - earns 0)") + " · was " + ptsText(r.pts || 0)));
     const lift = el("button", "btn ghost", "Lift the void");
-    lift.addEventListener("click", async () => { lift.disabled = true; const x = await window.api.testingVoid(r.w, t.id, r.rev, null); if (!x.ok) { lift.disabled = false; say.textContent = "Didn't work: " + x.error; return; } tst = x; tstSig = JSON.stringify([tst.list, tst.by]); renderTestingList(); openTest(t.id); });
+    lift.addEventListener("click", async () => { lift.disabled = true; const x = await window.api.testingVoid(r.w, t.id, r.rev, null); if (!x.ok) { lift.disabled = false; say.textContent = "Didn't work: " + x.error; return; } tst = x; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); renderTestingList(); openTest(t.id); });
     row.append(lift, say);
     return row;
   }
@@ -179,7 +201,7 @@ function voidControls(r) {
       go2.disabled = true;
       const x = await window.api.testingVoid(r.w, t.id, r.rev, why.value.trim());
       if (!x.ok) { go2.disabled = false; say.textContent = "Didn't work: " + x.error; return; }
-      tst = x; tstSig = JSON.stringify([tst.list, tst.by]); renderTestingList(); openTest(t.id);
+      tst = x; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); renderTestingList(); openTest(t.id);
     });
     row.prepend(why); row.append(go2, no); why.focus();
   });
@@ -215,13 +237,14 @@ function answerBox(t) {
     const r = await window.api.testingAnswer(t.id, t.rev, d.r, d.u, d.x);
     save.disabled = false;
     if (!r.ok) { msg.className = "note bad"; msg.textContent = "Not sent: " + r.error; return; }
-    tst = r; tstSig = JSON.stringify([tst.list, tst.by]); tstDraft = null;
-    const waiting = r.waiting > 0;
+    tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); tstDraft = null;
+    const waiting = r.toSend > 0;
     renderTestingList(); openTest(t.id);
     const m2 = $("#tstView .answerbox .note"); if (m2) { m2.hidden = false; m2.className = "note"; m2.textContent = waiting ? "Saved here - it goes out when the server can be reached." : "Sent. It shows in the game after a /reload."; }
   });
   row.append(save, msg);
   if (t.closed) box.append(el("p", "muted", "This test is closed, but your answer still counts."));
+  box.append(el("p", "muted", "Answering in CC Tester with the test running counts best: while a test runs it watches the time played, the place, fights, bosses, casts, open windows and proof pictures. No names, chat or list of your addons are sent. An answer from here, or one missing something, waits for the developer's OK."));
   box.append(pick, ta, row);
   return box;
 }
@@ -238,13 +261,13 @@ function ownerBox(t) {
     const r = await window.api.testingClose(t.id, !t.closed);
     close.disabled = false;
     if (!r.ok) return say("Didn't work: " + r.error, true);
-    tst = r; tstSig = JSON.stringify([tst.list, tst.by]); renderTestingList(); openTest(t.id);
+    tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); renderTestingList(); openTest(t.id);
   });
   row.append(close);
   if (t.byOwner) {
     const follow = el("button", "btn ghost", "Follow the chat's file");
     follow.title = "Open or closed as " + "tests-" + t.a + ".json says";
-    follow.addEventListener("click", async () => { const r = await window.api.testingClose(t.id, null); if (!r.ok) return say("Didn't work: " + r.error, true); tst = r; tstSig = JSON.stringify([tst.list, tst.by]); renderTestingList(); openTest(t.id); });
+    follow.addEventListener("click", async () => { const r = await window.api.testingClose(t.id, null); if (!r.ok) return say("Didn't work: " + r.error, true); tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); renderTestingList(); openTest(t.id); });
     row.append(follow);
   }
   if (failsOf(t).length) {
@@ -288,33 +311,90 @@ function renderEarnings() {
   const board = (tst && tst.board) || [], earned = (tst && tst.earned) || {}, me = (tst && tst.me) || {};
   const all = board.reduce((n, b) => n + (b.p || 0), 0);
   const head = el("div", "tkhead"); head.append(el("h2", "", "Earnings")); v.append(head);
-  v.append(el("p", "muted", `A point is worth ${((tst && tst.cents) || 1.27336)} cents. Voided answers earn nothing.`));
+  v.append(el("p", "muted", "What your answers have earned. Answers waiting for the developer's OK count once he approves them; voided ones earn nothing."));
   const facts = el("div", "facts");
-  if (!isOwner() || me.points) facts.append(fact("You", `${money(me.points || 0)} · ${ptsText(me.points || 0)}`));
-  facts.append(fact("Every tester together", `${money(all)} · ${ptsText(all)}`));
+  if (!isOwner() || me.points || me.wait) facts.append(fact("You", `${money(me.points || 0)} · ${ptsText(me.points || 0)}${me.wait ? " (+" + ptsText(me.wait) + " waiting)" : ""}`));
+  facts.append(fact("Every tester together", money(all)));
   v.append(facts);
   const list = (rows, title) => {
     v.append(el("h3", "", title));
     if (!rows.length) { v.append(el("p", "muted", "Nothing yet.")); return; }
     const tbl = el("table", "tboard"), hr = el("tr");
-    for (const [h, n] of [["Test", 0], ["Addon", 0], ["Answered", 0], ["Points", 1], ["Earned", 1]]) hr.append(el("th", n ? "n" : "", h));
+    for (const [h, n] of [["Test", 0], ["Addon", 0], ["Answered", 0], ["Points", 1], ["", 0]]) hr.append(el("th", n ? "n" : "", h));
     const th = el("thead"); th.append(hr); tbl.append(th);
     const tb = el("tbody");
     for (const e of rows) {
-      const tr = el("tr"); tr.append(el("td", "", e.t + (e.rev > 1 ? " (try " + e.rev + ")" : "")), el("td", "", e.n || ""), el("td", "", tWhen(e.at)), el("td", "n", fmt(e.p)), el("td", "n", money(e.p, 3)));
+      const tr = el("tr"); tr.append(el("td", "", e.t + (e.rev > 1 ? " (try " + e.rev + ")" : "")), el("td", "", e.n || ""), el("td", "", tWhen(e.at)), el("td", "n", fmt(e.p)), el("td", "", e.c === "wait" ? "waiting for an OK" : ""));
       tb.append(tr);
     }
     tbl.append(tb); v.append(tbl);
   };
   if (isOwner()) {
-    for (const b of board) list(earned[b.w] || [], `${b.w}${b.me ? " (you)" : ""} - ${money(b.p)} (${ptsText(b.p)})`);
+    for (const b of board) list(earned[b.w] || [], `${b.w}${b.me ? " (you)" : ""} - ${money(b.p)}${b.wait ? " (+" + ptsText(b.wait) + " waiting)" : ""}`);
   } else list(earned[me.name] || [], "Your tests");
+}
+// Jeffrey's list of answers waiting for his OK: what was seen and what wasn't, the reasons, the pictures; Approve / Void
+function openWaiting(key) {
+  const x = (tst.waiting || []).find((e) => waitKey(e) === key);
+  const v = $("#tstView"); v.replaceChildren(); v.scrollTop = 0;
+  if (!x) { tstWaitOpen = ""; v.append(el("div", "empty", "Pick an answer on the left.")); return; }
+  tstWaitOpen = key; renderTestingList();
+  const t = (tst.list || []).find((e) => e.id === x.id) || { t: x.t, n: x.n, pr: [], m: 5 };
+  const head = el("div", "tkhead"); head.append(el("h2", "", x.t)); v.append(head);
+  const chips = el("div", "chips");
+  chips.append(el("span", "chip " + (x.r === "ok" ? "good" : "bad"), x.r === "ok" ? "Working" : "Not working"), el("span", "chip", x.w), el("span", "chip", x.n + (x.av ? " " + x.av : "")), el("span", "chip warn", ptsText(x.p) + " waiting"));
+  if (x.u === 1) chips.append(el("span", "chip", "👍")); else if (x.u === -1) chips.append(el("span", "chip", "👎"));
+  v.append(chips);
+  v.append(el("h3", "", "Why it waits"));
+  const ul = el("ul", "steps"); for (const r of String(x.why || "").split("; ").filter(Boolean)) ul.append(el("li", "", r)); v.append(ul);
+  if ((x.same || []).length) v.append(el("p", "note good", "Same answer with full proof from: " + x.same.join(", ") + " (a hint, not an OK by itself)."));
+  if (t.q) v.append(el("h3", "", "Question: " + t.q));
+  v.append(el("h3", "", "What the tester wrote"), el("div", "said", x.x || "(nothing)"));
+  const ev = x.ev;
+  v.append(el("h3", "", "What the game saw"));
+  if (!ev) v.append(el("p", "muted", "Nothing: answered without the test running (or from the app)."));
+  else {
+    const facts = el("div", "facts");
+    const mins = (s) => (s >= 60 ? Math.floor(s / 60) + " min " : "") + (s % 60) + " s";
+    facts.append(fact("Time played", `${mins(ev.t)} of ${mins(ev.need || 0)}`), fact("Started", ev.st ? new Date(ev.st * 1000).toLocaleString() : "-"), fact("Answered", new Date(x.at * 1000).toLocaleString()));
+    v.append(facts);
+    const signs = el("ul", "steps");
+    for (const sg of t.pr || []) { const have = (ev.n || {})[sg] || 0; signs.append(el("li", "", ((ev.ok || []).includes(sg) ? "✓ " : "✗ ") + String(sg).split("=").pop() + " (" + have + ")")); }
+    if ((t.pr || []).length) v.append(signs);
+  }
+  if (x.pics) {
+    v.append(el("h3", "", "Proof pictures (only you see them)"));
+    const th = el("div", "thumbs");
+    for (let n = 1; n <= Math.min(2, x.pics); n++) {
+      const btn = el("button"); btn.setAttribute("aria-label", "Picture " + n + ", full size"); btn.append(el("span", "muted", "loading ..."));
+      th.append(btn);
+      window.api.testingShot(x.w, x.id, x.rev, n).then((r) => {
+        if (!r.ok) { btn.replaceChildren(el("span", "muted", "couldn't load")); return; }
+        const im = el("img"); im.src = r.url; im.alt = "Proof picture " + n; btn.replaceChildren(im);
+        btn.addEventListener("click", () => { $("#lightImg").src = r.url; $("#lightbox").hidden = false; $("#lightClose").focus(); });
+      });
+    }
+    v.append(th);
+  }
+  const row = el("div", "tkactions"), msg = el("p", "note"); msg.hidden = true;
+  const say = (text, bad) => { msg.hidden = false; msg.className = "note" + (bad ? " bad" : ""); msg.textContent = text; };
+  const after = (r) => { if (!r.ok) return say("Didn't work: " + r.error, true); tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); const next = (tst.waiting || [])[0]; renderTestingList(); if (next) openWaiting(waitKey(next)); else { tstWaitOpen = ""; v.replaceChildren(el("div", "empty", "Nothing is waiting for your OK.")); } };
+  const ok = el("button", "btn primary", "Approve"), all = el("button", "btn", "Approve all of " + x.w);
+  ok.addEventListener("click", async () => { ok.disabled = true; after(await window.api.testingApprove(x.w, x.id, x.rev)); });
+  all.addEventListener("click", async () => { all.disabled = true; after(await window.api.testingApprove(x.w, null, null)); });
+  const why = el("input", "in grow"); why.placeholder = "Why void it (the tester sees this)"; why.maxLength = 120; why.setAttribute("aria-label", "Why this answer is voided");
+  const vd = el("button", "btn", "Void");
+  vd.addEventListener("click", async () => { if (!why.value.trim()) { why.focus(); return say("Write a reason first.", true); } vd.disabled = true; after(await window.api.testingVoid(x.w, x.id, x.rev, why.value.trim())); });
+  row.append(ok, all);
+  const row2 = el("div", "tkactions"); row2.append(why, vd);
+  v.append(row, row2, msg);
 }
 $$("#tstViews button").forEach((b) => b.addEventListener("click", () => {
   tstView = b.dataset.view; tstOpen = ""; tstDraft = null;
   renderTestingList();
   if (tstView === "board") renderBoard();
   else if (tstView === "earn") renderEarnings();
+  else if (tstView === "waitok") { tstWaitOpen = ""; const f = (tst.waiting || [])[0]; if (f) openWaiting(waitKey(f)); else $("#tstView").replaceChildren(el("div", "empty", "Nothing is waiting for your OK.")); }
   else { const first = rowsFor(tstView)[0]; if (first) openTest(first.id); else $("#tstView").replaceChildren(el("div", "empty", "Pick a test on the left.")); }
 }));
 $("#tstAddon").addEventListener("change", () => renderTestingList());

@@ -934,14 +934,15 @@ function testingSummary() {
   const toTest = open.filter((t) => !mine.has(t.id + "@" + t.rev)).length;
   let fails = 0;
   if (tS().role === "owner") { const by = liveBy(s.by); for (const t of open) fails += (by[t.id] || []).filter((r) => r.rev === t.rev && r.r !== "ok").length; }
-  return { role: tS().role, toTest, fails, problems: tRun.problems.length };
+  const waitN = tS().role === "owner" ? (s.waiting || []).length : 0;
+  return { role: tS().role, toTest, fails, waitN, problems: tRun.problems.length };
 }
 function testingPublic() {
   const s = tS().server || {};
   return { role: tS().role && tS().role !== "none" ? tS().role : null, me: s.me || null, list: s.list || [], by: s.by || {}, board: s.board || [],
-    earned: s.earned || {}, cents: Number(s.cents) || testing.CENTS,
+    earned: s.earned || {}, cents: Number(s.cents) || testing.CENTS, waiting: s.waiting || [],
     problems: tRun.problems, error: tRun.error, checked: tRun.checked, installed: col.isWowPath(settings.wowPath) && testing.installed(settings.wowPath),
-    waiting: tS().appPending.length, signedIn: !!devState.dev, owner: owner.on, missingDir: tRun.missingDir, dir: testingDir() };
+    toSend: tS().appPending.length, signedIn: !!devState.dev, owner: owner.on, missingDir: tRun.missingDir, dir: testingDir() };
 }
 function testingTick(force) {
   // an action during a run (answer, void, close) waits for it and then runs once more, so it sees its own change (review R-1 #7)
@@ -963,7 +964,14 @@ function writeGameFiles() {
     else if (tS().got[m.rid]) got[m.rid] = tS().got[m.rid];
     else if (tS().failed[m.rid]) failed[m.rid] = tS().failed[m.rid].why;
   }
-  testing.resultsLua(wow, { at: tS().resAt, me: s.me, got, failed, by: liveBy(s.by), board: s.board });
+  // plus a "me" row for every other result of mine the server has (older revs, closed long ago): the game's Earnings need them
+  const by = liveBy(s.by);
+  for (const m of s.mine || []) {
+    if (!/^[a-z0-9-]{3,60}$/.test(String(m.id || ""))) continue;
+    const arr = by[m.id] || (by[m.id] = []);
+    if (!arr.some((e) => e.me && e.rev === m.rev)) arr.push(Object.assign({}, m, { me: true }));
+  }
+  testing.resultsLua(wow, { at: tS().resAt, me: s.me, got, failed, by, board: s.board });
 }
 async function sendTestResults(list) {
   let changed = false;
@@ -971,7 +979,10 @@ async function sendTestResults(list) {
     const part = list.slice(i, i + 300);
     const r = await api("testing/results", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ results: part }) });
     for (const m of part) {
-      if (r.got && r.got[m.rid] !== undefined) { tS().got[m.rid] = Math.max(tS().got[m.rid] || 0, Number(r.got[m.rid]) || m.at); delete tS().failed[m.rid]; changed = true; }
+      if (r.got && r.got[m.rid] !== undefined) {
+        tS().got[m.rid] = Math.max(tS().got[m.rid] || 0, Number(r.got[m.rid]) || m.at); delete tS().failed[m.rid]; changed = true;
+        (tS().evSent || (tS().evSent = {}))[m.rid] = JSON.stringify(m.ev || null);
+      }
       else if (r.failed && r.failed[m.rid]) {
         tS().failed[m.rid] = { why: String(r.failed[m.rid]).slice(0, 120), at: m.at, v: tS().listAt }; changed = true;
         if (m.src === "app") tRun.appRefused[m.rid] = String(r.failed[m.rid]).slice(0, 120);
@@ -979,6 +990,39 @@ async function sendTestResults(list) {
     }
   }
   return changed;
+}
+// proof pictures (ev.shots = unix times): found like bug report screenshots, at most 2 per result, sent once each; only Jeffrey sees them
+async function sendTestShots(mine) {
+  // kept per test and rev (not per answer): a changed answer doesn't send the same pictures again; slots 1 and 2 stay put
+  const sent = tS().shotsSent || (tS().shotsSent = {});
+  let files = null, any = false;
+  // only the newest answer per test (two accounts on one PC can each hold one; the server takes pictures for the current one)
+  const newest = {};
+  for (const m of mine) { const k = m.id + "@" + m.rev; if (!newest[k] || m.at > newest[k].at) newest[k] = m; }
+  for (const m of Object.values(newest)) {
+    const shots = (m.ev && m.ev.shots) || [];
+    if (!shots.length || !(tS().got[m.rid] >= m.at) || tS().failed[m.rid]) continue;
+    const key = m.id + "@" + m.rev, done = sent[key] || (sent[key] = { slots: [], tried: [] });
+    for (const t of shots) {
+      if (done.slots.length >= 2) break;
+      if (done.tried.includes(t)) continue;
+      done.tried.push(t); any = true;
+      if (!files) { try { files = fs.readdirSync(path.join(settings.wowPath, "Screenshots")); } catch (e) { files = []; } }
+      const f = bugs.findShot(settings.wowPath, { t }, files);
+      const data = f && bugs.prepareShot(f, nativeImage);
+      if (!data) continue;                                   // (a missing file isn't looked for again: the picture just isn't there)
+      try {
+        await api("testing/shot", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ rid: m.rid, n: done.slots.length + 1, data }) });
+        done.slots.push(t);
+      } catch (e) {
+        // the server said no (no picture needed, an older answer, too many): that one is done; offline: tried again next time
+        if (!(e.answered && e.status >= 400 && e.status < 500 || e.status === 507)) { done.tried.pop(); throw e; }
+      }
+    }
+  }
+  const keep = new Set(mine.map((m) => m.id + "@" + m.rev));
+  for (const k of Object.keys(sent)) if (!keep.has(k)) delete sent[k];
+  return any;
 }
 async function uploadTestLists(force) {
   const r = testing.loadLists(testingDir(), tS().good);
@@ -1038,11 +1082,16 @@ async function testingRun(force) {
   if (owner.on) { try { await uploadTestLists(force); } catch (e) { tRun.error = "Sending the test lists: " + String(e.message || e); } }
   let changed = false;
   const mine = wow ? testing.readMine(wow) : [];
-  const send = testing.pending(mine, tS(), tS().listAt).map((m) => Object.assign({}, m, { src: "game" }))
+  // a waiting answer whose proof grew since (the tester ran the test again and saved): sent again (R-1 4a #7)
+  const waitingNow = new Set(((tS().server && tS().server.mine) || []).filter((m) => m.c === "wait").map((m) => m.id + "@" + m.rev));
+  const evKey = (m) => JSON.stringify(m.ev || null);
+  const more = mine.filter((m) => m.r && (tS().got[m.rid] || 0) >= m.at && waitingNow.has(m.id + "@" + m.rev) && (tS().evSent || {})[m.rid] !== evKey(m));
+  const send = testing.pending(mine, tS(), tS().listAt).concat(more).map((m) => Object.assign({}, m, { src: "game" }))
     .concat(tS().appPending.filter((m) => !(tS().got[m.rid] >= m.at)));
   if (send.length) {
     try { changed = await sendTestResults(send); } catch (e) { if (e.status !== 403) tRun.error = "Sending answers: " + String(e.message || e); }
   }
+  if (wow) { try { if (await sendTestShots(mine)) changed = true; } catch (e) { /* next tick */ } }
   const sentApp = tS().appPending.length;
   tS().appPending = tS().appPending.filter((m) => !(tS().got[m.rid] >= m.at) && !tS().failed[m.rid]);
   if (sentApp !== tS().appPending.length) changed = true;
@@ -1060,7 +1109,8 @@ async function testingRun(force) {
   if (!r.same) {
     const before = tS().server;
     const listBefore = before ? JSON.stringify(before.list) : "";
-    tS().server = { role: r.role, me: r.me, list: r.list || [], by: r.by || {}, board: r.board || [], voided: r.voided || {}, earned: r.earned || {}, cents: r.cents };
+    tS().server = { role: r.role, me: r.me, list: r.list || [], by: r.by || {}, board: r.board || [], voided: r.voided || {}, earned: r.earned || {}, cents: r.cents,
+      mine: r.mine || [], waiting: r.waiting || [] };
     tS().role = r.role; tS().sig = r.v;
     if (JSON.stringify(tS().server.list) !== listBefore) tS().listAt = Math.floor(Date.now() / 1000);
     changed = true;
@@ -1082,6 +1132,7 @@ async function testingRun(force) {
     const keep = new Set(mine.map((m) => m.rid).concat(tS().appPending.map((m) => m.rid)));
     for (const k of Object.keys(tS().got)) if (!keep.has(k)) delete tS().got[k];
     for (const k of Object.keys(tS().failed)) if (!keep.has(k)) delete tS().failed[k];
+    for (const k of Object.keys(tS().evSent || {})) if (!keep.has(k)) delete tS().evSent[k];
   }
   if (changed) { tS().resAt = Math.floor(Date.now() / 1000); saveTesting(); }
   writeGameFiles();
@@ -1130,6 +1181,17 @@ ipcMain.handle("testing-void", async (_, w, id, rev, why) => ownerCall(async () 
   await api("owner/void", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   await testingTick(true);
   return testingPublic();
+}));
+ipcMain.handle("testing-approve", async (_, w, id, rev) => ownerCall(async () => {
+  const body = id === null ? { w: String(w || ""), all: true } : { w: String(w || ""), id: String(id || ""), rev: Number(rev) };
+  await api("owner/approve", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  await testingTick(true);
+  return testingPublic();
+}));
+ipcMain.handle("testing-shot", async (_, w, id, rev, n) => ownerCall(async () => {
+  const r = await api(`owner/tshot?w=${encodeURIComponent(String(w || ""))}&id=${encodeURIComponent(String(id || ""))}&rev=${Number(rev)}&n=${Number(n)}`);
+  if (!/^\/9j\/[A-Za-z0-9+/=]+$/.test(String(r.data || ""))) throw new Error("Not a picture.");
+  return { url: "data:image/jpeg;base64," + r.data };
 }));
 ipcMain.handle("testing-open-dir", () => { fs.mkdirSync(testingDir(), { recursive: true }); shell.openPath(testingDir()); return { ok: true }; });
 

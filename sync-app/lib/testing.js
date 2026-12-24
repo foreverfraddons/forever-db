@@ -9,11 +9,13 @@ const lua = require("./lua");
 const { luaStr, replaceFile } = require("./collector");
 
 const SLUG = /^[a-z0-9-]{2,30}$/, ID = /^[a-z0-9-]{3,60}$/, FOLDER = /^[A-Za-z0-9_.-]{1,64}$/, RID = /^[0-9a-z]{12}$/;
-const KEYS = new Set(["id", "rev", "title", "steps", "expect", "kind", "priority", "needs", "version", "added", "closed", "why", "addon", "folder", "effort"]);
+const KEYS = new Set(["id", "rev", "title", "steps", "expect", "kind", "priority", "needs", "version", "added", "closed", "why", "addon", "folder", "effort", "proof", "ask"]);
+// what the game has to see before an answer counts by itself (tests.py PROOF; Proof.lua in CC Tester)
+const PROOF = /^(?:(?:dungeon|raid|group|worldmap|death|reload|relog|bank|vendor|auction|flightmap|talk|whisper|mark|screenshot|picture)|(?:fight|loot|boss|quest)(?::[1-9]\d?)?|zone:\d+(?:\|\d+)*|cast:\d+(?:\|\d+)*|class:[A-Z]+|(?:window|addon):[A-Za-z0-9_!.-]+(?:\|[A-Za-z0-9_!.-]+)*)(?:=[^=]{3,60})?$/;
 // what a test is worth (tests.py EFFORT / points(); addon 1.1.0): [default, lowest, highest]
 const EFFORT = { minutes: [5, 1, 240], difficulty: [1, 1, 5], travel: [0, 0, 3], group: [0, 0, 2] };
 const points = (e) => Math.max(1, Math.floor((e.minutes * 2 + 5) / 10) + 2 * (e.difficulty - 1) + 2 * e.travel + 3 * e.group);
-const CENTS = 1.27336;                                // what a point is worth, in cents (tests.py CENTS_PER_POINT)
+const CENTS = 0.0528374;                              // what a point is worth, in cents (tests.py CENTS_PER_POINT; never shown on screen)
 // local-only tools never go to testers (same list as tests.py)
 const PRIVATE = /QuesticusDev|EyeKneedDev|EverArrowDev|\/ekdev|\/sf test|StinkyFart_Testing/i;
 const MARK = "-- written by ForeverDB Sync";
@@ -43,7 +45,7 @@ function checkFile(name, text) {
       const v = t[k] === undefined ? "" : t[k];
       if (typeof v !== "string" || len(v) > most || (need && !v.trim())) at(`${k} must be text of ${need ? 1 : 0} to ${most} letters`);
     };
-    text("title", 90, true); text("expect", 500, true); text("needs", 200); text("version", 30); text("why", 200);
+    text("title", 90, true); text("expect", 500, true); text("needs", 200); text("version", 30); text("why", 200); text("ask", 160);
     const steps = t.steps;
     if (!Array.isArray(steps) || steps.length < 1 || steps.length > 8 || !steps.every((s) => typeof s === "string" && len(s) > 0 && len(s) <= 300)) at("steps must be 1 to 8 lines of up to 300 letters");
     const rev = t.rev === undefined ? 1 : t.rev;
@@ -60,6 +62,9 @@ function checkFile(name, text) {
     for (const [k, [, lo, hi]] of Object.entries(EFFORT)) {
       if (k in ef && (typeof ef[k] !== "number" || !Number.isInteger(ef[k]) || ef[k] < lo || ef[k] > hi)) at(`effort: ${k} must be a whole number from ${lo} to ${hi}`);
     }
+    let pr = t.proof === undefined ? [] : t.proof;
+    if (!Array.isArray(pr) || pr.length > 6 || !pr.every((x) => typeof x === "string") || new Set(pr).size !== pr.length) { at("proof must be a list of up to 6 different signs"); pr = []; }
+    for (const x of pr) if (!PROOF.test(x)) at(`proof: '${x}' isn't one of the signs in README.md`);
     let day = 0;
     const dm = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(typeof t.added === "string" ? t.added : "");
     const dt = dm && new Date(Date.UTC(+dm[1], +dm[2] - 1, +dm[3]));
@@ -73,7 +78,7 @@ function checkFile(name, text) {
         needs: t.needs || "", closed: t.closed === true, ...(() => {
           const e = {}; for (const [k, [d]] of Object.entries(EFFORT)) e[k] = k in ef ? ef[k] : d;
           return { m: e.minutes, h: e.difficulty, g: e.travel, o: e.group, w: points(e) };
-        })() });
+        })(), pr, q: t.ask || "" });
     }
   });
   if (bad.length) return { slug, error: `${name}: ` + bad.slice(0, 3).join("; ") + (bad.length > 3 ? ` (+${bad.length - 3} more)` : "") };
@@ -124,7 +129,7 @@ function readMine(wowPath) {
       const e = { rid: String(m.rid), id: String(m.id), rev: Math.floor(num(m.rev)), r: m.r === "ok" ? "ok" : m.r === "fail" ? "fail" : "",
         u: [1, -1, 0].includes(num(m.u)) ? num(m.u) : 0, x: String(m.x == null ? "" : m.x).replace(/\r\n?/g, "\n").slice(0, 2000), at: Math.floor(num(m.at)),
         av: String(m.av || "").slice(0, 30), gv: String(m.gv || "").slice(0, 30), cl: String(m.cl || "").slice(0, 20), lv: Math.floor(num(m.lv)),
-        fa: String(m.fa || "").slice(0, 20), got: m.got === true };
+        fa: String(m.fa || "").slice(0, 20), got: m.got === true, ev: cleanEv(m.ev) };
       const old = out.get(e.rid);
       if (!old || e.at > old.at) out.set(e.rid, e);
     }
@@ -132,6 +137,16 @@ function readMine(wowPath) {
   return [...out.values()];
 }
 
+// what the game saw while the test ran (m.ev): kept small; the server checks it again (it comes from a file on the tester's PC)
+function cleanEv(ev) {
+  if (!ev || typeof ev !== "object") return null;
+  const list = (a) => (Array.isArray(a) ? a : a && typeof a === "object" ? Object.values(a) : []);
+  const sig = (a) => list(a).filter((x) => typeof x === "string" && x.length <= 80 && PROOF.test(x)).slice(0, 8);
+  const n = {};
+  if (ev.n && typeof ev.n === "object" && !Array.isArray(ev.n)) for (const [k, v] of Object.entries(ev.n).slice(0, 12)) if (k.length <= 80 && PROOF.test(k)) n[k] = Math.max(0, Math.min(36000, Math.ceil(num(v))));
+  return { t: Math.max(0, Math.floor(num(ev.t))), need: Math.max(0, Math.floor(num(ev.need))), st: Math.max(0, Math.floor(num(ev.st))), ok: sig(ev.ok), miss: sig(ev.miss), n,
+    shots: list(ev.shots).map((x) => Math.floor(num(x))).filter((x) => x > 0).slice(0, 6) };
+}
 // which answers go to the server: not confirmed at this time yet; a refused one only again when the test list or its
 // own time changed since (state = { got: { rid: at }, failed: { rid: { why, at, v } } })
 function pending(mine, state, listV) {
@@ -160,6 +175,7 @@ function testsLua(wowPath, list, at) {
   for (const t of list || []) {
     if (!t || !ID.test(String(t.id || ""))) continue;
     L.push(`  { id = ${luaStr(t.id)}, rev = ${int(t.rev)}, a = ${luaStr(t.a)}, n = ${luaStr(t.n)}, f = ${luaStr(t.f)}, v = ${luaStr(t.v)}, k = ${luaStr(t.k)}, p = ${int(t.p)}, d = ${int(t.d)}, needs = ${luaStr(t.needs)}, closed = ${t.closed ? "true" : "false"}, w = ${Math.max(1, int(t.w))}, m = ${int(t.m)}, h = ${int(t.h)}, g = ${int(t.g)}, o = ${int(t.o)},`);
+    L.push(`    pr = { ${(Array.isArray(t.pr) ? t.pr : []).filter((x) => PROOF.test(String(x))).map(luaStr).join(", ")} }, q = ${luaStr(t.q || "")},`);
     L.push(`    t = ${luaStr(t.t)}, x = ${luaStr(t.x)},`);
     L.push(`    s = { ${(Array.isArray(t.s) ? t.s : []).map(luaStr).join(", ")} } },`);
   }
@@ -170,7 +186,7 @@ function testsLua(wowPath, list, at) {
 function resultsLua(wowPath, s) {
   if (!installed(wowPath)) return false;
   const L = [MARK, `CCTesterResults = { at = ${int(s.at)},`];
-  L.push(s.me && s.me.ok ? `  me = { name = ${luaStr(s.me.name)}, points = ${int(s.me.points)}, ok = true },` : "  me = { ok = false },");
+  L.push(s.me && s.me.ok ? `  me = { name = ${luaStr(s.me.name)}, points = ${int(s.me.points)}, wait = ${int(s.me.wait)}, ok = true },` : "  me = { ok = false },");
   L.push("  got = {");
   for (const [rid, at] of Object.entries(s.got || {})) if (RID.test(rid)) L.push(`    [${luaStr(rid)}] = ${int(at)},`);
   L.push("  },", "  failed = {");
@@ -180,7 +196,7 @@ function resultsLua(wowPath, s) {
     if (!ID.test(id) || !Array.isArray(arr)) continue;
     L.push(`    [${luaStr(id)}] = {`);
     for (const r of arr.slice(0, 200)) {
-      L.push(`      { ${r.me ? "me = true, " : ""}w = ${luaStr(String(r.w || "").slice(0, 40))}, rev = ${int(r.rev)}, r = ${luaStr(r.r === "ok" ? "ok" : "fail")}, u = ${[1, -1].includes(int(r.u)) ? int(r.u) : 0}, x = ${luaStr(String(r.x || "").slice(0, 1000))}, at = ${int(r.at)}, av = ${luaStr(String(r.av || "").slice(0, 30))}, p = ${Math.max(0, int(r.p))} },`);
+      L.push(`      { ${r.me ? "me = true, " : ""}w = ${luaStr(String(r.w || "").slice(0, 40))}, rev = ${int(r.rev)}, r = ${luaStr(r.r === "ok" ? "ok" : "fail")}, u = ${[1, -1].includes(int(r.u)) ? int(r.u) : 0}, x = ${luaStr(String(r.x || "").slice(0, 1000))}, at = ${int(r.at)}, av = ${luaStr(String(r.av || "").slice(0, 30))}, p = ${Math.max(0, int(r.p))}${r.c === "wait" ? ', c = "wait"' : ""} },`);
     }
     L.push("    },");
   }
@@ -245,4 +261,4 @@ function testJob(t, results, DATA_LINE) {
   return L.join("\n") + "\n";
 }
 
-module.exports = { CENTS, points, checkFile, loadLists, readMine, pending, testsLua, resultsLua, resultsJson, writeResultsJson, testJob, jobName, installed, MARK, SLUG, RID };
+module.exports = { CENTS, PROOF, points, cleanEv, checkFile, loadLists, readMine, pending, testsLua, resultsLua, resultsJson, writeResultsJson, testJob, jobName, installed, MARK, SLUG, RID };

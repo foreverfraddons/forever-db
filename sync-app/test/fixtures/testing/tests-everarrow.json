@@ -22,7 +22,12 @@
     "difficulty": 3,
     "travel": 2,
     "group": 0
-   }
+   },
+   "proof": [
+    "dungeon",
+    "fight:5",
+    "loot:5"
+   ]
   },
   {
    "id": "everarrow-group-kills",
@@ -43,7 +48,12 @@
     "difficulty": 3,
     "travel": 2,
     "group": 1
-   }
+   },
+   "proof": [
+    "dungeon",
+    "group",
+    "fight:5"
+   ]
   },
   {
    "id": "everarrow-dmap-minimap",
@@ -66,7 +76,11 @@
     "difficulty": 2,
     "travel": 2,
     "group": 0
-   }
+   },
+   "proof": [
+    "dungeon",
+    "window:EverArrowDungeonMinimap=the dungeon picture over the minimap"
+   ]
   },
   {
    "id": "everarrow-dmap-look",
@@ -88,7 +102,12 @@
     "difficulty": 2,
     "travel": 2,
     "group": 0
-   }
+   },
+   "proof": [
+    "dungeon",
+    "worldmap",
+    "picture"
+   ]
   },
   {
    "id": "everarrow-dmap-faces",
@@ -109,7 +128,12 @@
     "difficulty": 1,
     "travel": 2,
     "group": 0
-   }
+   },
+   "proof": [
+    "dungeon",
+    "worldmap",
+    "picture"
+   ]
   },
   {
    "id": "everarrow-glass",
@@ -132,7 +156,11 @@
     "difficulty": 2,
     "travel": 2,
     "group": 0
-   }
+   },
+   "proof": [
+    "dungeon",
+    "window:EverArrowDungeonGlass=the see-through map open"
+   ]
   },
   {
    "id": "everarrow-dungeon-quests",
@@ -155,7 +183,12 @@
     "difficulty": 3,
     "travel": 2,
     "group": 1
-   }
+   },
+   "proof": [
+    "dungeon",
+    "worldmap"
+   ],
+   "ask": "Which quest, and which step did it lead you to?"
   },
   {
    "id": "everarrow-orgrimmar-bridge",
@@ -176,7 +209,11 @@
     "difficulty": 1,
     "travel": 1,
     "group": 0
-   }
+   },
+   "proof": [
+    "zone:1454"
+   ],
+   "ask": "How many yards did the arrow say when you stood next to Thrall?"
   },
   {
    "id": "everarrow-npc-confirmed",
@@ -197,7 +234,11 @@
     "difficulty": 1,
     "travel": 1,
     "group": 0
-   }
+   },
+   "proof": [
+    "talk"
+   ],
+   "ask": "Which NPC did it lead you to, and in which town or zone?"
   },
   {
    "id": "everarrow-ship-times",
@@ -219,7 +260,8 @@
     "difficulty": 2,
     "travel": 3,
     "group": 0
-   }
+   },
+   "ask": "Which ship, from which dock, and how many seconds off was the time?"
   },
   {
    "id": "everarrow-flights-known",
@@ -241,7 +283,11 @@
     "difficulty": 2,
     "travel": 1,
     "group": 0
-   }
+   },
+   "proof": [
+    "flightmap"
+   ],
+   "ask": "Where did it lead you, and which flights did it use?"
   },
   {
    "id": "everarrow-herb-light",
@@ -262,7 +308,11 @@
     "difficulty": 1,
     "travel": 1,
     "group": 0
-   }
+   },
+   "proof": [
+    "picture"
+   ],
+   "ask": "Which herb or ore?"
   },
   {
    "id": "everarrow-run-order",
@@ -283,7 +333,12 @@
     "difficulty": 2,
     "travel": 2,
     "group": 0
-   }
+   },
+   "proof": [
+    "dungeon",
+    "worldmap",
+    "picture"
+   ]
   },
   {
    "id": "everarrow-death-door",
@@ -304,7 +359,11 @@
     "difficulty": 3,
     "travel": 3,
     "group": 1
-   }
+   },
+   "proof": [
+    "death"
+   ],
+   "ask": "Which dungeon, who killed you, and which entrance did the arrow lead to?"
   },
   {
    "id": "everarrow-caverns-of-time",
@@ -325,7 +384,11 @@
     "difficulty": 2,
     "travel": 3,
     "group": 0
-   }
+   },
+   "proof": [
+    "zone:1446",
+    "picture"
+   ]
   },
   {
    "id": "everarrow-dire-maul-court",
@@ -346,7 +409,11 @@
     "difficulty": 3,
     "travel": 3,
     "group": 0
-   }
+   },
+   "proof": [
+    "zone:1444",
+    "picture"
+   ]
   }
  ]
 }

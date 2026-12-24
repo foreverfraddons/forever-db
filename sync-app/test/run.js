@@ -183,6 +183,10 @@ const devTests = (async () => {
   check("testing: a good one passes", !bad({}));
   check("testing: effort checked like tests.py", /effort must be/.test(bad({ effort: { minutes: 5, speed: 2 } })) && /effort: minutes/.test(bad({ effort: { minutes: 0 } })) && /effort: group/.test(bad({ effort: { group: 3 } })) && /effort: difficulty/.test(bad({ effort: { difficulty: 2.5 } })));
   const wOf = (ef) => testing.checkFile("tests-demo.json", JSON.stringify({ addon: "D", folder: "D", tests: [{ id: "demo-a", title: "T", steps: ["a"], expect: "e", added: "2026-12-24", effort: ef }] })).list[0];
+  check("testing: proof signs checked like tests.py", !bad({ proof: ["fight:3", "zone:1454|1455", "window:Foo=its window open", "picture"] }) && /isn't one of the signs/.test(bad({ proof: ["fly:3"] }))
+    && /isn't one of the signs/.test(bad({ proof: ["fight:0"] })) && /up to 6 different/.test(bad({ proof: ["boss", "boss"] })) && /up to 6 different/.test(bad({ proof: Array(7).fill(0).map((_, i) => "fight:" + (i + 1)) })) && /ask must be/.test(bad({ ask: "x".repeat(161) })));
+  const pq = testing.checkFile("tests-demo.json", JSON.stringify({ addon: "D", folder: "D", tests: [{ id: "demo-a", title: "T", steps: ["a"], expect: "e", added: "2026-12-24", proof: ["boss"], ask: "Which?" }] })).list[0];
+  check("testing: proof and question kept", pq.pr.join() === "boss" && pq.q === "Which?");
   check("testing: points from effort (tests.py points())", wOf(undefined).w === 1 && wOf({ minutes: 30, difficulty: 3, travel: 2 }).w === 14 && wOf({ minutes: 12 }).w === 2 && wOf({ minutes: 13 }).w === 3 && wOf({ minutes: 240, difficulty: 5, travel: 3, group: 2 }).w === 68 && wOf({ group: 1 }).o === 1);
   check("testing: wrong id prefix", /must start with 'demo-'/.test(bad({ id: "other-one" })));
   check("testing: unknown field", /unknown field 'colour'/.test(bad({ colour: 1 })));
@@ -211,36 +215,37 @@ const devTests = (async () => {
   fs.mkdirSync(cct, { recursive: true });
   check("testing: no CC Tester folder, no files", !testing.testsLua(gw, l1.lists["sync-app"], 5));
   fs.writeFileSync(path.join(cct, "CCTester.toc"), "## Version: 1.0.0\n");
-  const list = l1.lists["sync-app"].concat([{ id: "sync-app-x", rev: 2, a: "sync-app", n: "Name \"q\" \\ é", f: "CCTester", v: "1", k: "fix", p: 1, d: 9, needs: "", closed: true, t: "Line\nbreak", x: "x", s: ["one", "two"] }]);
+  const list = l1.lists["sync-app"].concat([{ pr: ["fight:3", "bad sign"], q: "How many?", id: "sync-app-x", rev: 2, a: "sync-app", n: "Name \"q\" \\ é", f: "CCTester", v: "1", k: "fix", p: 1, d: 9, needs: "", closed: true, t: "Line\nbreak", x: "x", s: ["one", "two"] }]);
   check("testing: Tests.lua written", testing.testsLua(gw, list, 1766000000));
   const tl = fs.readFileSync(path.join(cct, "Tests.lua"), "latin1");
   check("testing: Tests.lua starts with the mark, plain ASCII, CRLF", tl.startsWith("-- written by ForeverDB Sync\r\n") && /^[\x00-\x7f]*$/.test(tl) && !/[^\r]\n/.test(tl));
   const rd = (txt, name) => { const t = txt.slice(txt.indexOf(name + " = ")); return lua.parse(t.slice(t.indexOf("{"))); };
   const tv = rd(tl, "CCTesterTests");
-  check("testing: Tests.lua reads back", tv.at === 1766000000 && tv.cents === 1.27336 && tv.list[0].w === 1 && tv.list[0].m === 5 && tv.list.length === 2 && tv.list[1].closed === true && tv.list[1].s[1] === "two" && tv.list[1].t === "Line\nbreak"
+  check("testing: Tests.lua reads back", tv.at === 1766000000 && tv.cents === 0.0528374 && tv.list[1].pr.join() === "fight:3" && tv.list[1].q === "How many?" && tv.list[0].w === 1 && tv.list[0].m === 5 && tv.list.length === 2 && tv.list[1].closed === true && tv.list[1].s[1] === "two" && tv.list[1].t === "Line\nbreak"
     && Buffer.from(tv.list[1].n, "latin1").toString("utf8") === "Name \"q\" \\ é");
   check("testing: unchanged list leaves the file alone", testing.testsLua(gw, list, 1766000000) === false);
-  const res = { at: 1766000100, me: { name: "Ann", points: 3, ok: true }, got: { abcdefghijk1: 1766000000, "bad key": 1 }, failed: { abcdefghijk2: "There's no such test" },
-    by: { "sync-app-window": [{ me: true, w: "Ann", rev: 1, r: "ok", u: 1, x: "fine\nreally", at: 1766000000, av: "1.0.0", p: 14 }, { w: "Bob", rev: 1, r: "fail", u: -1, x: "", at: 1, av: "" }] },
+  const res = { at: 1766000100, me: { name: "Ann", points: 3, wait: 14, ok: true }, got: { abcdefghijk1: 1766000000, "bad key": 1 }, failed: { abcdefghijk2: "There's no such test" },
+    by: { "sync-app-window": [{ me: true, w: "Ann", rev: 1, r: "ok", u: 1, x: "fine\nreally", at: 1766000000, av: "1.0.0", p: 14, c: "wait" }, { w: "Bob", rev: 1, r: "fail", u: -1, x: "", at: 1, av: "" }] },
     board: [{ me: true, w: "Ann", p: 3, ok: 2, fail: 1, at: 5 }] };
   testing.resultsLua(gw, res);
   const rl = fs.readFileSync(path.join(cct, "Results.lua"), "latin1");
   const rv = rd(rl, "CCTesterResults");
   check("testing: Results.lua reads back as the addon expects", rl.startsWith("-- written by ForeverDB Sync") && rv.me.points === 3 && rv.me.ok === true && rv.got.abcdefghijk1 === 1766000000 && !rv.got["bad key"]
-    && rv.failed.abcdefghijk2 && rv.by["sync-app-window"][0].me === true && rv.by["sync-app-window"][0].x === "fine\nreally" && rv.by["sync-app-window"][0].p === 14 && rv.by["sync-app-window"][1].p === 0 && rv.by["sync-app-window"][1].u === -1 && rv.board[0].p === 3);
+    && rv.failed.abcdefghijk2 && rv.by["sync-app-window"][0].me === true && rv.by["sync-app-window"][0].x === "fine\nreally" && rv.by["sync-app-window"][0].p === 14 && rv.by["sync-app-window"][0].c === "wait" && rv.by["sync-app-window"][1].c === undefined && rv.me.wait === 14 && rv.by["sync-app-window"][1].p === 0 && rv.by["sync-app-window"][1].u === -1 && rv.board[0].p === 3);
   testing.resultsLua(gw, { at: 2, me: { ok: false } });
   const rv2 = rd(fs.readFileSync(path.join(cct, "Results.lua"), "latin1"), "CCTesterResults");
   check("testing: not signed in as a tester", rv2.me.ok === false && rv2.me.points === undefined);
 
   // answers kept in game, from every account (WoW's own layout)
   const acc = (n) => { const d = path.join(gw, "WTF", "Account", n, "SavedVariables"); fs.mkdirSync(d, { recursive: true }); return d; };
-  fs.writeFileSync(path.join(acc("ONE"), "CCTester.lua"), '\uFEFFCCTesterDB = {\r\n\t["mine"] = {\r\n\t\t["sync-app-window@1"] = {\r\n\t\t\t["rid"] = "abcdefghijk1",\r\n\t\t\t["id"] = "sync-app-window",\r\n\t\t\t["rev"] = 1,\r\n\t\t\t["a"] = "sync-app",\r\n\t\t\t["r"] = "fail",\r\n\t\t\t["u"] = -1,\r\n\t\t\t["x"] = "Broke \\"here\\"\\\r\nsecond line é",\r\n\t\t\t["at"] = 1766000000,\r\n\t\t\t["av"] = "1.0.0",\r\n\t\t\t["cl"] = "SHAMAN",\r\n\t\t\t["lv"] = 60,\r\n\t\t\t["got"] = true,\r\n\t\t},\r\n\t\t["bad"] = {\r\n\t\t\t["rid"] = "x",\r\n\t\t},\r\n\t},\r\n}\r\nOther = 1\r\n');
+  fs.writeFileSync(path.join(acc("ONE"), "CCTester.lua"), '\uFEFFCCTesterDB = {\r\n\t["mine"] = {\r\n\t\t["sync-app-window@1"] = {\r\n\t\t\t["rid"] = "abcdefghijk1",\r\n\t\t\t["id"] = "sync-app-window",\r\n\t\t\t["rev"] = 1,\r\n\t\t\t["a"] = "sync-app",\r\n\t\t\t["r"] = "fail",\r\n\t\t\t["u"] = -1,\r\n\t\t\t["x"] = "Broke \\"here\\"\\\r\nsecond line é",\r\n\t\t\t["at"] = 1766000000,\r\n\t\t\t["av"] = "1.0.0",\r\n\t\t\t["cl"] = "SHAMAN",\r\n\t\t\t["lv"] = 60,\r\n\t\t\t["got"] = true,\r\n\t\t\t["ev"] = {\r\n\t\t\t\t["t"] = 61,\r\n\t\t\t\t["ok"] = {\r\n\t\t\t\t\t"fight:3", -- [1]\r\n\t\t\t\t\t"evil sign", -- [2]\r\n\t\t\t\t},\r\n\t\t\t\t["miss"] = {\r\n\t\t\t\t},\r\n\t\t\t\t["n"] = {\r\n\t\t\t\t\t["fight:3"] = 2.4,\r\n\t\t\t\t},\r\n\t\t\t\t["shots"] = {\r\n\t\t\t\t\t1766000010, -- [1]\r\n\t\t\t\t},\r\n\t\t\t},\r\n\t\t},\r\n\t\t["bad"] = {\r\n\t\t\t["rid"] = "x",\r\n\t\t},\r\n\t},\r\n}\r\nOther = 1\r\n');
   fs.writeFileSync(path.join(acc("TWO"), "CCTester.lua"), 'CCTesterDB = {\n["mine"] = {\n["sync-app-x@2"] = { ["rid"] = "abcdefghijk3", ["id"] = "sync-app-x", ["rev"] = 2, ["r"] = "ok", ["u"] = 0, ["x"] = "", ["at"] = 1766000500 },\n},\n}\n');
   fs.writeFileSync(path.join(acc("THREE"), "CCTester.lua"), "CCTesterDB = { broken");
   const mine = testing.readMine(gw);
   const m1 = mine.find((m) => m.rid === "abcdefghijk1");
   check("testing: answers read from every account (a broken file skipped)", mine.length === 2 && m1 && m1.r === "fail" && m1.u === -1 && m1.x === 'Broke "here"\nsecond line é' && m1.got === true && m1.lv === 60);
   const st = { got: { abcdefghijk1: 1766000000 }, failed: {} };
+  check("testing: what the game saw read and cleaned", m1.ev && m1.ev.t === 61 && m1.ev.ok.join() === "fight:3" && m1.ev.n["fight:3"] === 3 && m1.ev.shots[0] === 1766000010 && Array.isArray(m1.ev.miss), m1.ev);
   check("testing: confirmed ones aren't sent again", testing.pending(mine, st, 1).map((m) => m.rid).join() === "abcdefghijk3");
   st.failed.abcdefghijk3 = { why: "no", at: 1766000500, v: 1 };
   check("testing: a refused one waits for a new list or a new answer", !testing.pending(mine, st, 1).length && testing.pending(mine, st, 2).length === 1);

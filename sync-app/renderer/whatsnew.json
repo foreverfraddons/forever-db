@@ -1,11 +1,20 @@
 [
   {
+    "version": "1.0.32",
+    "date": "2026-12-24",
+    "lines": [
+      "Testing: answers given in CC Tester with the test running count by themselves; answers missing something wait for the developer's OK (you see which ones are waiting).",
+      "Proof pictures you take in CC Tester are sent along - only the developer sees them.",
+      "Earnings show totals only, in dollars and cents."
+    ]
+  },
+  {
     "version": "1.0.31",
     "date": "2026-12-24",
     "lines": [
       "Testing (testers and the developer only): a new Testing tab with the tests to try in game - To test, Tested, Testers and Earnings.",
       "Your answers in the CC Tester addon (/cctest) are sent by the app, and the game shows everyone's answers, your points and earnings after a /reload. You can answer in the app too.",
-      "Harder tests are worth more points, and a point is worth 1.27336 cents. Changing your answer keeps the same points; a test that changed earns again."
+      "Harder tests are worth more points. Changing your answer keeps the same points; a test that changed earns again."
     ]
   },
   {

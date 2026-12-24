@@ -158,7 +158,7 @@ export class Hub extends DurableObject {
       if (path === "upload" && request.method === "POST") return this.upload(request, url, u);
       if (path.startsWith("dev/")) return this.dev.handle(path, request, url, u);
       if (path === "presence" || path === "owner/collectors" || path === "owner/collector") return this.collectors.handle(path, request, url, u);
-      if (path.startsWith("testing/") || path === "owner/tests" || path === "owner/test" || path === "owner/void") return this.testing.handle(path, request, url, u);
+      if (path.startsWith("testing/") || path === "owner/tests" || path === "owner/test" || path === "owner/void" || path === "owner/approve" || path === "owner/tshot") return this.testing.handle(path, request, url, u);
       if (Talk.ROUTES.has(path)) return this.talk.handle(path, request, url, u);
       if (path === "bugs" || path.startsWith("bugs/") || path.startsWith("owner/")) return this.bugs.handle(path, request, url, u);
       return fail(404, "not found");
