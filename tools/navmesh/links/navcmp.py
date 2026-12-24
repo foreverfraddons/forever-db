@@ -47,3 +47,18 @@ class M:
                 if d<=tol and (b is None or d<b[0]):b=(d,i)
         return b and b[1]
     def open(s,i):return s.A[s.f(i)]>=200000
+
+class D(M):
+    """one map of any nav file (dungeons), with links given as [[x, y, z], ...] lists"""
+    def __init__(s,fn,mp,links=None):
+        g={"sys":sys,"fn":fn,"mp":mp};exec(src,g);s.p=g["polys"];s.f=g["f"];s.u=g["u"]
+        s.G=collections.defaultdict(list)
+        for i,p in enumerate(s.p):
+            xs=[q[0] for q in p[3]];ys=[q[1] for q in p[3]]
+            for a in range(int(min(xs)//8),int(max(xs)//8)+1):
+                for b in range(int(min(ys)//8),int(max(ys)//8)+1):s.G[(a,b)].append(i)
+        for w in links or []:
+            a,b=s.at(*w[0],4),s.at(*w[-1],4)
+            if a is not None and b is not None:s.u(a,b)
+        s.A=collections.Counter()
+        for i,p in enumerate(s.p):s.A[s.f(i)]+=area(p[3])

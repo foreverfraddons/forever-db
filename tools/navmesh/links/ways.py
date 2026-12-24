@@ -5,12 +5,14 @@
 import sys, os, json, math, time, heapq
 import numpy as np, ctypes
 LIB = ctypes.CDLL(os.path.expanduser('~/work/nav/links/way.so'))
+ctypes.c_int.in_dll(LIB, "narrow").value = int(os.environ.get("NARROW", "1"))   # 1: a doorway one yard wide will do; 0: half a yard clear on every side
 sys.path.insert(0, os.path.expanduser("~/work")); sys.path.insert(0, os.path.expanduser("~/work/nav"))
 t0 = time.time()
 wow, pf, budget = sys.argv[1], sys.argv[2], float(sys.argv[3]); only = int(sys.argv[4]) if len(sys.argv) > 4 else None
 P = json.load(open(pf)); mp = P["map"]
 O, TILE = 32 * 533.3333, 533.3333
 MAPS = {1: 782779, 0: 775971}
+for l in open(os.path.expanduser("~/work/nav/dungeons.txt")): MAPS[int(l.split()[0])] = int(l.split()[1])   # (dungeons too)
 here = os.path.expanduser("~/work/nav/links")
 PART = os.environ.get("PART", "01"); os.makedirs(here + "/par", exist_ok=True)
 of = "%s/par/way%d_%s.json" % (here, mp, PART)

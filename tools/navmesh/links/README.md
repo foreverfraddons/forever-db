@@ -4,8 +4,8 @@ Ways the world's own geometry has but the walking map lost: narrow spiral / towe
 that Recast's half-yard body radius and outline simplification cut off. Each link is a line of points
 `x, y, z, x, y, z, ...` from a cut-off piece of the walking map to the reached walking map, walked either way.
 
-    ForeverDBNav[0].links = { { x, y, z, x, y, z, ... }, ... }   -- 259 links (Eastern Kingdoms)
-    ForeverDBNav[1].links = { ... }                              -- 437 links (Kalimdor)
+    ForeverDBNav[0].links = { { x, y, z, x, y, z, ... }, ... }   -- 160 links (Eastern Kingdoms)
+    ForeverDBNav[1].links = { ... }                              -- 165 links (Kalimdor)
 
 ## How they were made
 
@@ -33,6 +33,7 @@ A rebuilt map moves floors a little: some links lose an end, and new pieces are 
 3. `addways.py <links the prepc run used> <new> <ways.json> <out.lua>` (in the folder of that run's prepc files; it puts the first
    argument's links into `<new>`): each end seated on its own piece; links with an end off the floor go.
 4. Again from 1 with the new links (a piece can hang on another piece): v5 took two rounds.
+   Then `verify.py` on every link: a way that isn't in the game's geometry goes.
 5. `lost.py <old> <new> <forever.json.gz>`: the creatures and objects that are cut off. `route.lua <nav folder> <map> <routes.txt> <EverArrow NavMesh.lua> [v]`:
    routes with EverArrow's reader.
 

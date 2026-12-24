@@ -102,11 +102,27 @@ ruins, Theramore's keep, Nethergarde Keep, the inside of Atal'Hakkar ... Three c
   reader: v3 381, v4 374, v5 381; none of v4's lost or longer. City vendors: Ironforge 18 / 20 (v4 16), the others all.
 - **Reader:** polygon ids were `tileKey * 4096 + polygon`, but 14 tiles have more than 4,095 polygons (Lordaeron 31_28 ...): two
   polygons shared an id and a path could jump 300 yd sideways. `* 65536` in NavMesh_reference.lua; every addon's copy needs it.
-- **ForeverDB_Nav_Instances was not rebuilt:** dungeons may still miss such floors (N-5).
 - Still shut, by solid textured walls in the client: the Caverns of Time (the way in at -8173, -4746), the Stratholme / Naxxramas /
   Karazhan shells, Gurubashi arena's floor, Dire Maul's outer court. v3 went through those walls.
 
+## v5b (2026-12-24, ForeverDB chat) - dungeons, and links that are really there (N-5)
+- **ForeverDB_Nav_Instances rebuilt** (53 maps; the old build was reproduced byte for byte first): floors had been left out in half of the maps (68 in
+  52 tiles); all back. The walls flagged 0x40 are in now (as v4 did for the continents): before, 395 of 5,137 test routes went through dungeon walls
+  (Shadowfang Keep, Zul'Farrak, Zul'Gurub, Ruins of Ahn'Qiraj most). 1,249 places where that closed a way were checked against the
+  game's geometry: 1,062 have no way through, 143 do, 44 couldn't be told (the check uses the
+  same faces as the map: it can't tell a wall that shouldn't be one). The doorways have links (209, at the end of the file: `ForeverDBNav[map].links`).
+- **Links were too loose** (v5's 291 new ones and those of 2026-12-12): a polygon's rim can poke through a thin wall or over a
+  ledge, and the search started there. way.cpp starts and ends only on floor joined to the polygon's middle now, within 1 yd of its
+  height, and takes doorways from about 1.25 yd wide (`NARROW=1`; before: 2). Everything searched again, two rounds; older links kept only
+  when `links/verify.py` finds the way between the floors on both sides: 325 on the continents (was 696). 10 loose ones stay, where a
+  creature or object can't be reached otherwise.
+  About 302,000 yd2 that v5 had joined that way (scenery, ledges, roofs) are apart again.
+- Checked: 400 + 975 random routes on the continents: none of v4's or v5's lost, none clearly longer; no creature or object spot with a height lost.
+  1,500 routes between dungeon creatures: 1,405 found before, 1,403 now (both to an invisible trigger).
+- **To check in game:** Ruins of Ahn'Qiraj, the hive walls across the way from Rajaxx to Buru at (-9327, 1390) and (-9359, 1390): solid by both
+  rules tried (0x60 faces; PHYS), so routes go round by Ossirian (2,000 yd, was 647 through them). Razorfen Kraul (2114, 1607): thorns, 714 yd round.
+
 ## Hand-made links (2026-12-12)
 
-`ForeverDB_Nav/ForeverDB_Nav_Links.lua`: 696 ways (461 on 2026-12-12, redone for v5) the geometry has but the map lost (tower / spiral stairs, bridge
+`ForeverDB_Nav/ForeverDB_Nav_Links.lua`: 325 ways (redone 2026-12-24) the geometry has but the map lost (tower / spiral stairs, bridge
 ends), walked through the world's own floors. How, and how readers use them: `links/README.md`.

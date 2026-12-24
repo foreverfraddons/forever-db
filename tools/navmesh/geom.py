@@ -67,6 +67,7 @@ M2MIN = float(os.environ.get("M2MIN", "0"))
 DETAIL = os.environ.get("DETAIL") == "1"
 DOODADS = os.environ.get("DOODADS", "0") == "1"   # v3: WMOs' own doodads (bridges, stairs) - 0 = v2 behaviour
 NO40 = os.environ.get("NO40", "1") == "1"
+PHYS = os.environ.get("PHYS", "0") == "1"
 WALL40 = os.environ.get("WALL40", "1") == "1"
 WALL40_H = float(os.environ.get("WALL40_H", "2.0"))
 WALL40_W = float(os.environ.get("WALL40_W", "1.5"))      # v4 (2026-12-15, N-3): 0x40 is the "wall surface" flag - steep 0x40 render faces are walls (Thunder Bluff's tents and longhouses); flat ones stay left out
@@ -279,6 +280,12 @@ class World:
                     render = (f & 0x20) and (DETAIL or not (f & 0x04))
                     # 0x40 marks faces you can walk through - but only render faces; a 0x08 collision face is solid
                     # whatever else it has (v3: the Undercity's bridge decks are 0x48 collision-only faces)
+                    # (PHYS=1, tried 2026-12-24, not used: the rule servers use - solid = collision (0x08), or drawn (0x20) and not detail
+                    # (0x04), whatever 0x40 says. Opens Jandice's door in Scholomance, but cuts Dire Maul in two and has fewer creatures on a floor)
+                    if PHYS:
+                        if (f & 0x08) or ((f & 0x20) and not (f & 0x04)):
+                            T.append((base + movi[i * 3], base + movi[i * 3 + 1], base + movi[i * 3 + 2]))
+                        continue
                     if NO40 and (f & 0x40) and not (COL40 and (f & 0x08)):
                         # (detail or not: Thunder Bluff's longhouse walls are 0x64 - render, detail, wall)
                         if not (WALL40 and (f & 0x20)): continue

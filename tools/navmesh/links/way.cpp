@@ -7,6 +7,8 @@
 #include <cstdint>
 #include <functional>
 using namespace std;
+// narrow: a gap two cells (1 yd) wide will do - a doorway - else half a yard clear on every side
+extern "C" { int narrow=0; double tolz=1.0; }
 static const double CS=0.5,STEP=0.75,HEAD=1.7,KNEE=0.45;
 static bool inside(const double*p,int n,double x,double y){bool c=false;for(int i=0,j=n-1;i<n;j=i++){double x1=p[3*i],y1=p[3*i+1],x2=p[3*j],y2=p[3*j+1];if((y1>y)!=(y2>y)&&x<(x2-x1)*(y-y1)/(y2-y1)+x1)c=!c;}return c;}
 // tri: n*9; polys: pts (x,y,z)*, counts; out: x,y,z per point. returns points, or -1 not on geometry, -2 targets not, -3 no way, -4 too far; nseen = cells
@@ -29,9 +31,16 @@ extern "C" int way(const double*tri,int nt,double x0,double x1,double y0,double 
   vector<int> base(N+1);for(size_t c=0;c<N;c++)base[c+1]=base[c]+(int)st[c].size();int M=base[N];
   auto at=[&](int c,double z,double tol)->int{int b=-1;double bd=1e9;for(size_t k=0;k<st[c].size();k++){double d=fabs(st[c][k]-z);if(d<bd){bd=d;b=k;}}return b>=0&&bd<=tol?base[c]+b:-1;};
   vector<int> cellof(M);vector<double> zof(M);for(size_t c=0;c<N;c++)for(size_t k=0;k<st[c].size();k++){cellof[base[c]+k]=c;zof[base[c]+k]=st[c][k];}
-  auto ok=[&](int i,int j,double z){static const int D[4][2]={{1,0},{-1,0},{0,1},{0,-1}};for(auto&d:D){int a=i+d[0],b=j+d[1];if(a<0||a>=NX||b<0||b>=NY||at(a*NY+b,z,STEP)<0)return false;}return true;};
-  auto mark=[&](const double*p,const int*cn,int n,vector<char>&m){int tot=0;for(int k=0;k<n;p+=3*cn[k],k++){int c=cn[k];double a=1e18,b=-1e18,e=1e18,f=-1e18,zc=0;for(int i=0;i<c;i++){a=min(a,p[3*i]);b=max(b,p[3*i]);e=min(e,p[3*i+1]);f=max(f,p[3*i+1]);zc+=p[3*i+2];}zc/=c;
-      for(int i=max(0,int((a-x0)/CS));i<=min(NX-1,int((b-x0)/CS));i++)for(int j=max(0,int((e-y0)/CS));j<=min(NY-1,int((f-y0)/CS));j++){double x=x0+(i+0.5)*CS,y=y0+(j+0.5)*CS;if(!inside(p,c,x,y))continue;int s=at(i*NY+j,zc,1.5);if(s>=0&&!m[s]){m[s]=1;tot++;}}}return tot;};
+  auto ok=[&](int i,int j,double z){static const int D[4][2]={{1,0},{-1,0},{0,1},{0,-1}};bool f[4];for(int k=0;k<4;k++){int a=i+D[k][0],b=j+D[k][1];f[k]=!(a<0||a>=NX||b<0||b>=NY||at(a*NY+b,z,STEP)<0);}return narrow?(f[0]||f[1])&&(f[2]||f[3]):f[0]&&f[1]&&f[2]&&f[3];};
+  // a polygon's own floor: cells whose floor lies within 1 yd of the polygon's plane there, joined step by step inside the
+  // polygon to its middle - a rim that pokes through a thin wall or over a ledge doesn't count
+  auto mark=[&](const double*p,const int*cn,int n,vector<char>&m){int tot=0;vector<int> cand,q;vector<char> in(M,0);
+    for(int k=0;k<n;p+=3*cn[k],k++){int c=cn[k];double a=1e18,b=-1e18,e=1e18,f=-1e18,mx=0,my=0;for(int i=0;i<c;i++){a=min(a,p[3*i]);b=max(b,p[3*i]);e=min(e,p[3*i+1]);f=max(f,p[3*i+1]);mx+=p[3*i]/c;my+=p[3*i+1]/c;}
+      auto H=[&](double x,double y){const double*A=p;double z=0,w=0;for(int t=1;t+1<c;t++){const double*B=p+3*t,*C=p+3*t+3;double d=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(fabs(d)<1e-9)continue;double u=((x-A[0])*(C[1]-A[1])-(y-A[1])*(C[0]-A[0]))/d,v=((B[0]-A[0])*(y-A[1])-(B[1]-A[1])*(x-A[0]))/d;if(u>=-.02&&v>=-.02&&u+v<=1.02)return A[2]+u*(B[2]-A[2])+v*(C[2]-A[2]);}for(int t=0;t<c;t++){z+=p[3*t+2];w+=1;}return z/w;};
+      cand.clear();double bd=1e18;int mid=-1;
+      for(int i=max(0,int((a-x0)/CS));i<=min(NX-1,int((b-x0)/CS));i++)for(int j=max(0,int((e-y0)/CS));j<=min(NY-1,int((f-y0)/CS));j++){double x=x0+(i+0.5)*CS,y=y0+(j+0.5)*CS;if(!inside(p,c,x,y))continue;int s=at(i*NY+j,H(x,y),tolz);if(s<0||in[s])continue;in[s]=1;cand.push_back(s);double d=hypot(x-mx,y-my);if(d<bd){bd=d;mid=s;}}
+      if(mid<0)continue;q.assign(1,mid);in[mid]=2;for(size_t h=0;h<q.size();h++){int s=q[h],i=cellof[s]/NY,j=cellof[s]%NY;if(!m[s]){m[s]=1;tot++;}static const int D[4][2]={{1,0},{-1,0},{0,1},{0,-1}};for(auto&d:D){int g=i+d[0],l=j+d[1];if(g<0||g>=NX||l<0||l>=NY)continue;int t=at(g*NY+l,zof[s],STEP);if(t>=0&&in[t]==1){in[t]=2;q.push_back(t);}}}
+      for(int s:cand)in[s]=0;}return tot;};
   vector<char> S(M),G(M);*nseen=0;if(!mark(ip,in,ni,S))return -1;if(!mark(gp,gn,ng,G))return -2;
   if(hasav)for(int s=0;s<M;s++)if(G[s]){int c=cellof[s];if(hypot(x0+(c/NY+0.5)*CS-ax,y0+(c%NY+0.5)*CS-ay)<=20)G[s]=0;}
   vector<double> dist(M,1e18);vector<int> came(M,-1);typedef pair<double,int> PI;priority_queue<PI,vector<PI>,greater<PI>> h;for(int s=0;s<M;s++)if(S[s]){dist[s]=0;h.push({0,s});}
