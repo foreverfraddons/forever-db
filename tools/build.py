@@ -839,7 +839,7 @@ def apply_extra(db, x, names=frozenset()):
         return {}
     import features
     wrong = []
-    db["ihz"] = features.heights(x.get("hz") or {}, db.get("spwz"), wrong)
+    db["ihz"] = features.heights(x.get("hz") or {}, db.get("spwz"), wrong, features.load_under())
     print("heights: %d keys, %d spots on the wrong floor left out" % (len(db["ihz"]), len(wrong)))
     # (master only, for working out timetables: {route: [[s, w, m, realm, at], ...]}, oldest first)
     db["shipobs"] = {k: [v[q] for q in sorted(v, key=lambda q: (q[1], q[0]))] for k, v in sorted((x.get("ship") or {}).items())}

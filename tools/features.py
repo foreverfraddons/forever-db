@@ -15,7 +15,7 @@ client's tables, the server databases and players' recordings (never a website):
                     i [items it drops]}
   treasure[object]  {lp lockpicking skill (0 = none), z {uiMap: spawns}, i [items]}
 """
-import re, time
+import json, os, re, time
 
 PROFESSIONS = {164, 165, 171, 185, 186, 197, 202, 333, 129, 356, 182, 393, 755}
 # race bits; Forever also marks its own faction quests with bit 32 (Alliance) / bit 33 (Horde) (independent review 1)
@@ -465,10 +465,41 @@ def _wrong_floor(rows, i, x, y, z):
     return bool(near) and all(abs(h - z) > HZ_FLOOR for h in near)
 
 
-def heights(hz, spwz=None, left=None):
+def load_under(path=None):
+    """tools/navmesh/under.json: {map: [[[x, y, z], ...], ...]}, the bare terrain under Orgrimmar and Stormwind that was taken out
+    of the walking map (N-6) -> {(map, x // 32, y // 32): [outline, ...]}"""
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "navmesh", "under.json")
+    out = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for m, polys in json.load(f).items():
+                for q in polys:
+                    xs, ys = [v[0] for v in q], [v[1] for v in q]
+                    for a in range(int(min(xs) // 32), int(max(xs) // 32) + 1):
+                        for b in range(int(min(ys) // 32), int(max(ys) // 32) + 1):
+                            out.setdefault((int(m), a, b), []).append(q)
+    return out
+
+
+def _on_under(under, i, x, y, z):
+    """is this height on that terrain (within 3 yd)?"""
+    for q in under.get((i, int(x // 32), int(y // 32)), ()):
+        a = q[0]
+        for b, c in zip(q[1:], q[2:]):
+            d = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+            if abs(d) < 1e-9:
+                continue
+            u = ((x - a[0]) * (c[1] - a[1]) - (y - a[1]) * (c[0] - a[0])) / d
+            v = ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / d
+            if u >= -0.001 and v >= -0.001 and u + v <= 1.001 and abs(a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]) - z) < 3:
+                return True
+    return False
+
+
+def heights(hz, spwz=None, left=None, under=None):
     """players' spots -> ihz[key] = [[i, x, y, z, n], ...]: spots within HZ_XY yd and HZ_Z yd of height merged
     (weighted by visits), n = how many players saw it there; the HZ_KEEP spots most players saw, most first. A spot on
-    the wrong floor (_wrong_floor) isn't given out (-> left): the recording stays, and still counts as a sighting (presence)"""
+    the wrong floor (_wrong_floor) or on the terrain under a city (under: load_under()) isn't given out (-> left): the recording stays, and still counts as a sighting (presence)"""
     out = {}
     for key, rows in hz.items():
         groups = []                              # [i, sx, sy, sz, w, players]
@@ -484,7 +515,7 @@ def heights(hz, spwz=None, left=None):
         groups.sort(key=lambda g: (-len(g[5]), -g[4]))
         spots = [[g[0], round(g[1] / g[4], 1), round(g[2] / g[4], 1), round(g[3] / g[4], 1), len(g[5])] for g in groups]
         known = _get(spwz or {}, key)
-        good = [p for p in spots if not _wrong_floor(known, *p[:4])]
+        good = [p for p in spots if not _wrong_floor(known, *p[:4]) and not (under and _on_under(under, *p[:4]))]
         if left is not None:
             left += [[key] + p for p in spots if p not in good]
         if good:

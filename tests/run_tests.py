@@ -1550,6 +1550,37 @@ def feature_checks(tmp, check):
               or not re.search(r"(?m)^## X-Extra-Files:.*\bicon\.tga\b", open(os.path.join(ROOT, t)).read())
               or open(os.path.join(ROOT, pic), "rb").read(18)[2:3] != b"\x02" or os.path.getsize(os.path.join(ROOT, pic)) < 18 + 64 * 64 * 4]
     check("AddOns list: every folder has an icon (%d folders)" % len(tocs), len(tocs) == 10 and noicon == [])
+    # N-6: the terrain under Orgrimmar and Stormwind isn't in the walking map, and heights learned there aren't given out
+    sys.path.insert(0, os.path.join(ROOT, "tools", "navmesh"))
+    import under as UN
+    und = F.load_under()
+    check("N-6: a height on the terrain under a city goes, the city's own floor and the same height elsewhere stay",
+          F.heights({"c1": [(1, 1610.8, -4262.1, -1.3, 1, "u"), (1, 1610.8, -4262.1, 28.0, 1, "u"), (1, 900.0, -4262.1, -1.3, 1, "u")]}, {}, None, und)
+          == {"c1": [[1, 1610.8, -4262.1, 28.0, 1], [1, 900.0, -4262.1, -1.3, 1]]})
+    dig = {c: i for i, c in enumerate(UN.B64)}
+    def middles(t):
+        n = lambda q, k: sum(dig[t[q + j]] << (6 * j) for j in range(k))
+        nv, np_ = n(0, 3), n(3, 3); iw, q, out = 3 if nv > 4095 else 2, 9 + nv * 7, []
+        V = [(n(9 + 7 * k, 2), n(11 + 7 * k, 2), n(13 + 7 * k, 3) / 2 + n(6, 3) - 2048) for k in range(nv)]
+        for _ in range(np_):
+            c = (dig[t[q]] >> 2) + 3; vs = [V[n(q + 1 + j * iw, iw)] for j in range(c)]; q += 1 + c * iw
+            out.append(tuple(round(sum(v[a] for v in vs) / c, 1) for a in range(3)))
+        assert q == len(t)
+        return out
+    left6 = 0
+    for m, f, tl in (("1", "Kalimdor", "39_28 39_29 40_27 40_28 40_29 41_27 41_28"), ("0", "EasternKingdoms", "29_48 30_47 30_48 30_49 31_47 31_48 31_49")):
+        nav = open(os.path.join(ROOT, "ForeverDB_Nav", "ForeverDB_Nav_%s.lua" % f)).read(); have = set()
+        for k in tl.split():
+            tx, ty = map(int, k.split("_"))
+            for x, y, z in middles(re.search(r'\["%s"\]="([^"]+)"' % k, nav).group(1)):
+                have.add((round(17066.67 - ty * 533.333 - x / 2), round(17066.67 - tx * 533.333 - y / 2), round(z)))
+        for q in json.load(open(os.path.join(ROOT, "tools", "navmesh", "under.json")))[m]:
+            left6 += tuple(round(sum(v[a] for v in q) / len(q)) for a in range(3)) in have
+    check("N-6: what under.json lists is out of the walking map (a rebuilt map needs undscan.py + under.py again): %d" % left6, left6 < 20)
+    t3 = UN.B64[4] + "AA" + "BAA" + "AAA" + "A" * 28 + "BAABACA"
+    two = UN.B64[4] + "AA" + "CAA" + "AAA" + "A" * 28 + "BAABACA" + "BAACADA"
+    check("N-6: taking a polygon out of a tile leaves the others and the corners", UN.strip(two, {0})[9 + 28:] == "BAACADA" and UN.strip(two, {1}) == t3
+          and UN.strip(two, set()) == two and UN.strip(two, {0, 1}) is None)
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))
