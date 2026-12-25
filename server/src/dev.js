@@ -24,6 +24,7 @@ const DEFAULT_REPOS = [
 // added after the list was seeded: each goes in once, so one the owner removes with his admin tool stays removed
 const LATER_REPOS = [
   ["foreverfraddons/BOAB", "B.O.A.B."],
+  ["foreverfraddons/CCMessenger", "CC Messenger"],
 ];
 const CACHE_MS = 30000;
 
