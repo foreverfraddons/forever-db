@@ -196,16 +196,17 @@ const CHATS = {
   meter: "Damage Meter", summoner: "Summoner", rotational: "Rotational", questicus: "Questicus", eyekneed: "EyeKneed", everarrow: "EverArrow",
   "forever-db": "Forever DB", "bug-reporter": "Bug reporter", ccplates: "CCPlates", boab: "B.O.A.B.", buttonbox: "Button Box",
   photographer: "Photographer", reminders: "Reminders", messenger: "Messenger", healassist: "HealAssist", radialz: "Radialz",
-  crawlercompendium: "Crawler Compendium", lexicon: "Lexicon", stinkyfart: "StinkyFart",
-  cctester: "CC Tester", "sync-app": "ForeverDB Sync", leaderlockbox: "LeaderLockbox",
+  lexicon: "Lexicon", stinkyfart: "StinkyFart",
+  cctester: "CC Tester", "sync-app": "ForeverDB Sync", leaderlockbox: "LeaderLockbox", altorders: "AltOrders",
+  // (Crawler Compendium was retired 2026-12-25 - its chat is gone, so it isn't offered any more)
 };
 const CC_FILES = { "unitframes.lua": "unitframes", "minimap.lua": "minimap", "buffwatcher.lua": "buffwatcher", "itemmenu.lua": "itemmenu",
   "meter.lua": "meter", "summoner.lua": "summoner", "rotational.lua": "rotational", "itemdb.lua": "forever-db", "collector.lua": "forever-db" };
 const FOLDERS = { commandcenter: "command-center", questicus: "questicus", questicusdev: "questicus", eyekneed: "eyekneed", ineed: "eyekneed",
   everarrow: "everarrow", everarrowdev: "everarrow", ccplates: "ccplates", ccboab: "boab", ccbuttonbox: "buttonbox", ccphotographer: "photographer",
-  ccreminders: "reminders", ccmessenger: "messenger", healassist: "healassist", radialz: "radialz", crawlercompendium: "crawlercompendium",
+  ccreminders: "reminders", ccmessenger: "messenger", healassist: "healassist", radialz: "radialz",
   lexiconchat: "lexicon", stinkyfart: "stinkyfart", foreverdb_bugbutton: "bug-reporter",
-  cctester: "cctester", leaderlockbox: "leaderlockbox" };
+  cctester: "cctester", leaderlockbox: "leaderlockbox", altorders: "altorders", itemrightclickmenu: "itemmenu" };
 // folder (+ file inside it, when known) -> slug; null when it isn't one of Fatedfr's addons
 function chatOf(folder, file) {
   const f = String(folder || "").toLowerCase();

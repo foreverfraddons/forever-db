@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.0.34",
+    "date": "2026-12-25",
+    "lines": [
+      "Bug tickets: Send to Claude knows AltOrders and ItemRightClickMenu, and no longer offers Crawler Compendium (retired)."
+    ]
+  },
+  {
     "version": "1.0.33",
     "date": "2026-12-25",
     "lines": [

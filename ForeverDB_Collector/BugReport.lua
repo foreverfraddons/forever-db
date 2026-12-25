@@ -132,8 +132,9 @@ local addonLoaded = api("C_AddOns", "IsAddOnLoaded")
 local KNOWN = {
   CommandCenter = true, Questicus = true, EyeKneed = true, EverArrow = true, HealAssist = true, Radialz = true,
   CCPlates = true, CCButtonBox = true, CCPhotographer = true, CCReminders = true, CCMessenger = true, StinkyFart = true,
-  CrawlerCompendium = true, LexiconChat = true, CCBOAB = true, ForeverDB = true, ForeverDB_Collector = true, ForeverDB_Nav = true,
-}
+  LexiconChat = true, CCBOAB = true, ForeverDB = true, ForeverDB_Collector = true, ForeverDB_Nav = true,
+  AltOrders = true, ItemRightClickMenu = true, LeaderLockbox = true, CCTester = true,
+}   -- (Crawler Compendium was retired 2026-12-25)
 local function meta(name, field)
   if not addonMeta then return nil end
   local ok, v = pcall(addonMeta, name, field)

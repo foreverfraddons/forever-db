@@ -295,6 +295,11 @@ const devTests = (async () => {
   const sent = fs.readFileSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8");
   check("bugs: receipt with the ticket number in Sent.lua (bad ones left out)", sent.includes('DBCollectorBugsSent = {\r\n  ["k3v9x0q2m7ab"] = 42,\r\n}') && !sent.includes("junk") && /DBCollectorSync = \d+/.test(sent));
   check("bugs: the receipt file is valid Lua for the reader", lua.parse(lua.block(sent, "DBCollectorBugsSent").slice(lua.block(sent, "DBCollectorBugsSent").indexOf("{"))).k3v9x0q2m7ab === 42);
+  // R-2 (2026-12-25): Crawler Compendium is retired; AltOrders and ItemRightClickMenu (the ItemMenu chat) are routed
+  check("R-2: AltOrders and ItemRightClickMenu go to their chats", bugs.chatOf("AltOrders") === "altorders" && bugs.chatOf("ItemRightClickMenu", "ItemMenu.lua") === "itemmenu"
+    && bugs.CHATS.altorders === "AltOrders" && bugs.SLUG_OK("altorders"));
+  check("R-2: Crawler Compendium has no chat any more (its errors aren't ours to send)", bugs.chatOf("CrawlerCompendium") === null && !bugs.SLUG_OK("crawlercompendium")
+    && bugs.chatsFor({ ctx: { errors: [{ m: "Interface/AddOns/CrawlerCompendium/Tome.lua:3: x", n: 1 }] } }).length === 0);
   // "Send now" (2026-12-13): Sent.lua also says how often the app syncs and which reports the server refused, and why
   col.writeSent(w, [], false, { k3v9x0q2m7ab: 42 }, { every: 45, failed: { aaaabbbbcccc: "Too many \"reports\" today\n]] -- x", "bad id": "y" } });
   const sent2 = fs.readFileSync(path.join(w, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8");
