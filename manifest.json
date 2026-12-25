@@ -22,7 +22,7 @@
   "dis": 1,
   "dloot": 37,
   "dng": 239,
-  "drop": 11357,
+  "drop": 11360,
   "drule": 54,
   "dstat": 30,
   "enc": 18,
@@ -121,7 +121,7 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 4033,
+  "seen": 4036,
   "seenr": 2086,
   "seff": 4008,
   "sfitem": 18,
@@ -138,7 +138,7 @@
   "spell": 33186,
   "spf": 34,
   "spfar": 67,
-  "spm": 8925,
+  "spm": 8926,
   "spw": 15878,
   "spwz": 15111,
   "spz": 16548,
@@ -172,10 +172,10 @@
   "zsub": 43
  },
  "dropTables": {
-  "built": 1798231778,
-  "kills": 316710,
-  "mobs": 3794,
-  "submissions": 292
+  "built": 1798237462,
+  "kills": 319111,
+  "mobs": 3798,
+  "submissions": 294
  },
  "fixes": 84,
  "gaps": {
@@ -183,7 +183,7 @@
   "objects with a gap": 6,
   "quests with a gap": 97
  },
- "hash": "23ebbc0bdbda9577",
+ "hash": "210a4865fd5062a5",
  "recorded": {
   "newSpawns": 3,
   "questRewardsFromGame": 315
@@ -195,7 +195,7 @@
    "forever": true,
    "licence": "GPL-3.0 (see LICENSE-DATA.txt)",
    "name": "questie",
-   "ref": "a067bd2",
+   "ref": "f310acf",
    "repo": "Questie/QuestieDB",
    "title": "QuestieDB (WoW Forever)"
   },
@@ -233,7 +233,7 @@
    "forever": true,
    "licence": "MIT",
    "name": "att",
-   "ref": "110a17c",
+   "ref": "45b3564",
    "repo": "ATTWoWAddon/AllTheThings",
    "title": "AllTheThings (WoW Forever database)"
   },
@@ -257,7 +257,7 @@
    "forever": true,
    "licence": "CC BY-SA 4.0 (data; includes Blackthornes Farmer MIT, EG Link CC BY 4.0, Everloot CC BY-SA 4.0)",
    "name": "droptables",
-   "ref": "716715d",
+   "ref": "4a7d84a",
    "repo": "valcheffnet/DropTables",
    "title": "Drop Tables (WoW Forever loot counts)"
   },
