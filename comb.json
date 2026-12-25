@@ -1,7 +1,7 @@
 {
  "blocked": [],
- "checked": 75,
- "combed": 66,
+ "checked": 76,
+ "combed": 67,
  "log": [
   [
    "held",
@@ -7644,6 +7644,13 @@
    "held",
    "u526e7d695fad",
    "hz",
+   "c3658",
+   "stood 60 yd from every known spawn (needs 2 players)"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "hz",
    "o106319",
    "stood 60 yd from every known spawn (needs 2 players)"
   ],
@@ -7695,6 +7702,13 @@
    "item",
    "14125",
    "name 'Ritual Leggings of the Whale', the database says 'Ritual Leggings'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "14160",
+   "name 'Pagan Bands of Spirit', the database says 'Pagan Bands'"
   ],
   [
    "held",
@@ -7814,6 +7828,13 @@
    "item",
    "15594",
    "name 'Steadfast Cloak of the Whale', the database says 'Steadfast Cloak'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "15971",
+   "name 'Aboriginal Rod of Nature Protection', the database says 'Aboriginal Rod'"
   ],
   [
    "held",
@@ -8869,13 +8890,6 @@
    "held",
    "u673856c8f840",
    "ftime",
-   "11>21",
-   "337 s, the database says 488 s"
-  ],
-  [
-   "held",
-   "u673856c8f840",
-   "ftime",
    "11>70",
    "388 s, the database says 573 s"
   ],
@@ -8898,7 +8912,7 @@
    "u673856c8f840",
    "ftime",
    "3242>72",
-   "493 s, the database says 855 s"
+   "493 s, the database says 862 s"
   ],
   [
    "held",
@@ -8912,7 +8926,7 @@
    "u673856c8f840",
    "ftime",
    "559>69",
-   "198 s, the database says 316 s"
+   "198 s, the database says 320 s"
   ],
   [
    "held",
@@ -12446,6 +12460,13 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "1625",
+   "name '\u0418\u0437\u044b\u0441\u043a\u0430\u043d\u043d\u044b\u0439 \u0444\u043b\u0430\u043c\u0431\u0435\u0440\u0433 \u0441 \u043f\u0435\u0447\u0430\u0442\u044c\u044e \u0432\u044b\u043d\u043e\u0441\u043b\u0438\u0432\u043e\u0441\u0442\u0438', the database says 'Exquisite Flamberge'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "1630",
    "name '\u0421\u043b\u043e\u043c\u0430\u043d\u043d\u044b\u0439 \u044d\u043b\u0435\u043a\u0442\u0440\u043e\u0444\u043e\u043d\u0430\u0440\u044c', the database says 'Broken Electro-lantern'"
   ],
@@ -13496,6 +13517,20 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "270090",
+   "name '\u041f\u043e\u043d\u043e\u0436\u0438 \u0431\u0440\u043e\u0434\u044f\u0433\u0438', the database says \"Beggar's Leggings\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "270091",
+   "name '\u041f\u043e\u0442\u0440\u0435\u043f\u0430\u043d\u043d\u044b\u0435 \u043c\u0430\u043d\u0436\u0435\u0442\u044b \u043c\u043e\u0440\u0441\u043a\u043e\u0433\u043e \u0432\u043e\u043b\u043a\u0430', the database says \"Seadog's Battered Cuffs\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "2723",
    "name '\u0411\u0443\u0442\u044b\u043b\u043a\u0430 \"\u0414\u0430\u043b\u0430\u0440\u0430\u043d \u043d\u0443\u0430\u0440\"', the database says 'Bottle of Dalaran Noir'"
   ],
@@ -13778,6 +13813,27 @@
    "item",
    "277957",
    "name '\u041f\u0440\u0438\u043c\u0438\u0442\u0438\u0432\u043d\u044b\u0439 \u043a\u043b\u044e\u0447', the database says 'Primitive Key'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "277979",
+   "name '\u041e\u043a\u043e\u0440\u043e\u043a \u0438\u0437\u0432\u0435\u0440\u0433\u0430', the database says \"Mauler's Mutton\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "277980",
+   "name '\u041a\u043e\u0441\u0442\u044c \u043e\u0433\u0440\u0430', the database says 'Ogre Bone'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "277981",
+   "name '\u041f\u0430\u043c\u044f\u0442\u043d\u044b\u0439 \u0437\u0443\u0431 \u043e\u0433\u0440\u0430', the database says 'Souvenir Ogre Tooth'"
   ],
   [
    "held",
@@ -14259,8 +14315,22 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "3913",
+   "name '\u041d\u0430\u043f\u043e\u043b\u043d\u0435\u043d\u043d\u044b\u0439 \u0441\u0430\u043c\u043e\u0446\u0432\u0435\u0442 \u0414\u0443\u0448\u0438', the database says 'Filled Soul Gem'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "3915",
    "name '\u041e\u0436\u0435\u0440\u0435\u043b\u044c\u0435 \u041a\u0440\u043e\u0432\u0430\u0432\u044b\u0445 \u043a\u043e\u0441\u0442\u0435\u0439', the database says 'Bloody Bone Necklace'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "3916",
+   "name '\u041e\u0436\u0435\u0440\u0435\u043b\u044c\u0435 \u0420\u0430\u0441\u043a\u043e\u043b\u043e\u0442\u044b\u0445 \u043a\u043e\u0441\u0442\u0435\u0439', the database says 'Split Bone Necklace'"
   ],
   [
    "held",
@@ -14406,6 +14476,13 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "4129",
+   "name '\u041a\u043e\u043b\u043b\u0435\u043a\u0446\u0438\u043e\u043d\u043d\u044b\u0439 \u0449\u0438\u0442', the database says 'Collection Plate'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "4131",
    "name '\u041f\u043e\u044f\u0441 \u043f\u0440\u043e\u043a\u043b\u044f\u0442\u0438\u044f', the database says 'Belt of Corruption'"
   ],
@@ -14427,8 +14504,29 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "4134",
+   "name '\u0422\u0430\u0438\u043d\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439 \u043f\u043e\u0441\u043e\u0445 \u041d\u0438\u043c\u0431\u043e\u0439\u0438', the database says \"Nimboya's Mystical Staff\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "4135",
    "name '\u041a\u043e\u043b\u044c\u0446\u043e \u0438\u0437 \u043e\u043a\u0440\u043e\u0432\u0430\u0432\u043b\u0435\u043d\u043d\u043e\u0439 \u043a\u043e\u0441\u0442\u0438', the database says 'Bloodbone Band'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "4136",
+   "name '\u0421\u0430\u043f\u043e\u0433\u0438 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0427\u0435\u0440\u043d\u043e\u0433\u043e \u041a\u043e\u043f\u044c\u044f', the database says 'Darkspear Boots'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "4137",
+   "name '\u0411\u043e\u0442\u0438\u043d\u043a\u0438 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0427\u0435\u0440\u043d\u043e\u0433\u043e \u041a\u043e\u043f\u044c\u044f', the database says 'Darkspear Shoes'"
   ],
   [
    "held",
@@ -15008,6 +15106,13 @@
    "held",
    "u8c967cb1ffe0",
    "item",
+   "6723",
+   "name '\u041c\u0435\u0434\u0430\u043b\u044c \u0437\u0430 \u043e\u0442\u0432\u0430\u0433\u0443', the database says 'Medal of Courage'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
    "6804",
    "name '\u041c\u043e\u043b\u043e\u0442 \u0411\u0443\u0440\u0435\u0432\u0435\u0442\u0440\u0430', the database says 'Windstorm Hammer'"
   ],
@@ -15094,6 +15199,13 @@
    "item",
    "7463",
    "name '\u041a\u0443\u043b\u0430\u0447\u043d\u044b\u0439 \u0449\u0438\u0442 \u0447\u0430\u0441\u043e\u0432\u043e\u0433\u043e \u0441 \u0437\u0430\u0449\u0438\u0442\u043e\u0439 \u043e\u0442 \u043e\u0433\u043d\u044f', the database says 'Sentinel Buckler'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "item",
+   "7496",
+   "name '\u041f\u043e\u043b\u0435\u0432\u043e\u0439 \u043b\u0430\u0442\u043d\u044b\u0439 \u0449\u0438\u0442 \u0441 \u043c\u0435\u0442\u043a\u043e\u0439 \u0437\u0430\u0449\u0438\u0442\u043d\u0438\u043a\u0430', the database says 'Field Plate Shield'"
   ],
   [
    "held",
@@ -15988,6 +16100,13 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "14376",
+   "name '\u0420\u0430\u0437\u0432\u0435\u0434\u0447\u0438\u043a-\u0434\u0443\u0448\u0435\u0433\u0443\u0431', the database says 'Scout Manslayer'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "14377",
    "name '\u0420\u0430\u0437\u0432\u0435\u0434\u0447\u0438\u043a \u0422\u0430\u0440\u0440', the database says 'Scout Tharr'"
   ],
@@ -16395,7 +16514,7 @@
    "u8c967cb1ffe0",
    "npc",
    "1564",
-   "name '\u0427\u0435\u0440\u043d\u043e\u043a\u043d\u0438\u0436\u043d\u0438\u043a \u0438\u0437 \u0448\u0430\u0439\u043a\u0438 \u041a\u0440\u043e\u0432\u0430\u0432\u043e\u0433\u043e \u041f\u0430\u0440\u0443\u0441\u0430', the database says 'Bloodsail Warlock'"
+   "name '\u0427\u0435\u0440\u043d\u043e\u043a\u043d\u0438\u0436\u043d\u0438\u0446\u0430 \u0438\u0437 \u0448\u0430\u0439\u043a\u0438 \u041a\u0440\u043e\u0432\u0430\u0432\u043e\u0433\u043e \u041f\u0430\u0440\u0443\u0441\u0430', the database says 'Bloodsail Warlock'"
   ],
   [
    "held",
@@ -18691,7 +18810,7 @@
    "u8c967cb1ffe0",
    "npc",
    "3296",
-   "name '\u041e\u0440\u0433\u0440\u0438\u043c\u043c\u0430\u0440\u0441\u043a\u0438\u0439 \u0440\u0443\u0431\u0430\u043a\u0430', the database says 'Orgrimmar Grunt'"
+   "name '\u041e\u0440\u0433\u0440\u0438\u043c\u043c\u0430\u0440\u0441\u043a\u0430\u044f \u0440\u0443\u0431\u0430\u043a\u0430', the database says 'Orgrimmar Grunt'"
   ],
   [
    "held",
@@ -18923,6 +19042,13 @@
    "npc",
    "3573",
    "name '\u0422\u043e\u0442\u0435\u043c \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430 \u043c\u0430\u043d\u044b', the database says 'Mana Spring Totem'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "3624",
+   "name '\u0417\u044e\u0434\u0434', the database says 'Zudd'"
   ],
   [
    "held",
@@ -19726,6 +19852,13 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "5922",
+   "name '\u0422\u043e\u0442\u0435\u043c \u0441\u0438\u043b\u044b \u0437\u0435\u043c\u043b\u0438 III', the database says 'Strength of Earth Totem III'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "595",
    "name '\u041e\u0445\u043e\u0442\u043d\u0438\u043a \u0438\u0437 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u041a\u0440\u043e\u0432\u0430\u0432\u043e\u0433\u043e \u0421\u043a\u0430\u043b\u044c\u043f\u0430', the database says 'Bloodscalp Hunter'"
   ],
@@ -19915,6 +20048,13 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "678",
+   "name \"\u0418\u0437\u0432\u0435\u0440\u0433 \u0438\u0437 \u043a\u043b\u0430\u043d\u0430 \u041c\u043e\u0448'\u041e\u0433\u0433\", the database says \"Mosh'Ogg Mauler\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "6784",
    "name '\u041a\u0430\u043b\u044c\u0432\u0438\u043d \u041c\u043e\u043d\u0442\u0435\u0447\u0447\u0438', the database says 'Calvin Montague'"
   ],
@@ -19924,6 +20064,20 @@
    "npc",
    "6785",
    "name '\u0420\u0430\u0441\u0442\u043b\u0438\u043d \u041c\u0430\u0439\u043c', the database says 'Ratslin Maime'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "679",
+   "name \"\u0428\u0430\u043c\u0430\u043d \u0438\u0437 \u043a\u043b\u0430\u043d\u0430 \u041c\u043e\u0448'\u041e\u0433\u0433\", the database says \"Mosh'Ogg Shaman\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "680",
+   "name \"\u0412\u043e\u0436\u0434\u044c \u041c\u043e\u0448'\u041e\u0433\u0433\", the database says \"Mosh'Ogg Lord\""
   ],
   [
    "held",
@@ -20097,6 +20251,13 @@
    "held",
    "u8c967cb1ffe0",
    "npc",
+   "710",
+   "name \"\u0427\u0430\u0440\u043e\u0442\u0432\u043e\u0440 \u041c\u043e\u0448'\u041e\u0433\u0433\", the database says \"Mosh'Ogg Spellcrafter\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
    "715",
    "name '\u0425\u0435\u043c\u0438\u043d\u0433 \u042d\u0440\u043d\u0435\u0441\u0442\u0443\u044d\u0439', the database says 'Hemet Nesingwary'"
   ],
@@ -20197,6 +20358,13 @@
    "npc",
    "7382",
    "name '\u0420\u044b\u0436\u0430\u044f \u043f\u043e\u043b\u043e\u0441\u0430\u0442\u0430\u044f \u043a\u043e\u0448\u043a\u0430', the database says 'Orange Tabby'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "7414",
+   "name '\u0422\u043e\u0442\u0435\u043c \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430 \u043c\u0430\u043d\u044b II', the database says 'Mana Spring Totem II'"
   ],
   [
    "held",
@@ -20435,6 +20603,20 @@
    "npc",
    "8155",
    "name '\u041a\u0430\u0440\u0433\u0430\u0442\u0441\u043a\u0438\u0439 \u0440\u0443\u0431\u0430\u043a\u0430', the database says 'Kargath Grunt'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "8179",
+   "name '\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0438\u0441\u0446\u0435\u043b\u044f\u044e\u0449\u0438\u0439 \u0438\u0434\u043e\u043b', the database says 'Greater Healing Ward'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "npc",
+   "818",
+   "name \"\u041c\u0430\u0439'\u0417\u043e\u0442\", the database says \"Mai'Zoth\""
   ],
   [
    "held",
@@ -21547,6 +21729,13 @@
    "u8c967cb1ffe0",
    "obj",
    "2855",
+   "name '\u0414\u043e\u0431\u0440\u043e\u0442\u043d\u044b\u0439 \u0441\u0443\u043d\u0434\u0443\u043a', the database says 'Solid Chest'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "obj",
+   "2857",
    "name '\u0414\u043e\u0431\u0440\u043e\u0442\u043d\u044b\u0439 \u0441\u0443\u043d\u0434\u0443\u043a', the database says 'Solid Chest'"
   ],
   [
@@ -22785,6 +22974,13 @@
    "held",
    "u8c967cb1ffe0",
    "qst",
+   "573",
+   "title \"\u0427\u0430\u0440\u044b \u041c\u043e\u043a'\u0442\u0430\u0440\u0434\u0438\u043d\u0430\", the database says \"Mok'thardin's Enchantment\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
    "576",
    "title '\u0421\u043c\u043e\u0442\u0440\u0438 \u0432 \u043e\u0431\u0430', the database says 'Keep An Eye Out'"
   ],
@@ -22871,6 +23067,20 @@
    "qst",
    "591",
    "title '\u041e\u043a\u043e \u0420\u0430\u0437\u0443\u043c\u0430', the database says \"The Mind's Eye\""
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
+   "592",
+   "title '\u0421\u043f\u0430\u0441\u0435\u043d\u0438\u0435 \u0419\u0435\u043d\u043d\u0438\u043a\u0443', the database says 'Saving Yenniku'"
+  ],
+  [
+   "held",
+   "u8c967cb1ffe0",
+   "qst",
+   "593",
+   "title '\u041d\u0430\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u0435 \u0441\u0430\u043c\u043e\u0446\u0432\u0435\u0442\u0430 \u0414\u0443\u0448\u0438', the database says 'Filling the Soul Gem'"
   ],
   [
    "held",
@@ -39041,6 +39251,69 @@
    "obj",
    "175030",
    "name 'Chair', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "15210",
+   "name 'Raider Shortsword of the Wolf', the database says 'Raider Shortsword of the Falcon'"
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "2073",
+   "name 'Dwarven Hatchet of the Owl', the database says 'Dwarven Hatchet of the Wolf'"
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "2079",
+   "name \"Sergeant's Warhammer of Magic\", the database says \"Sergeant's Warhammer\""
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "6268",
+   "name 'Pioneer Tunic of the Gorilla', the database says 'Pioneer Tunic'"
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "6512",
+   "name \"Disciple's Robe of the Eagle\", the database says \"Disciple's Robe\""
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "6537",
+   "name 'Willow Boots of Magic', the database says 'Willow Boots'"
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "6542",
+   "name 'Willow Cape of Nature Protection', the database says 'Willow Cape'"
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "6559",
+   "name \"Bard's Buckler of the Eagle\", the database says \"Bard's Buckler\""
+  ],
+  [
+   "held",
+   "uaa16cc386245",
+   "item",
+   "9747",
+   "name 'Simple Britches of the Eagle', the database says 'Simple Britches'"
   ],
   [
    "held",
@@ -56406,6 +56679,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "10065",
+   "name '\u041a\u0440\u043e\u0432\u043e\u0442\u043a\u0430\u043d\u043d\u043e\u0435 \u043e\u0434\u0435\u044f\u043d\u0438\u0435 \u0441 \u043f\u0435\u0447\u0430\u0442\u044c\u044e \u0432\u044b\u043d\u043e\u0441\u043b\u0438\u0432\u043e\u0441\u0442\u0438', the database says 'Duskwoven Robe'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "10075",
    "name '\u041d\u0430\u043f\u043b\u0435\u0447 \u043f\u0440\u0430\u0432\u0435\u0434\u043d\u043e\u0441\u0442\u0438 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u0441\u043e\u0432\u044b', the database says 'Righteous Spaulders'"
   ],
@@ -56413,8 +56693,29 @@
    "held",
    "uf32e8563464f",
    "item",
+   "10097",
+   "name '\u0412\u0435\u043d\u0435\u0446 \u0441\u043e\u0432\u0435\u0442\u043d\u0438\u043a\u0430 \u0441 \u0437\u0430\u0449\u0438\u0442\u043e\u0439 \u043e\u0442 \u0441\u0438\u043b \u043f\u0440\u0438\u0440\u043e\u0434\u044b', the database says \"Councillor's Circlet\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "10101",
    "name '\u0428\u0442\u0430\u043d\u044b \u0441\u043e\u0432\u0435\u0442\u043d\u0438\u043a\u0430 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u0434\u0443\u0445\u0430', the database says \"Councillor's Pants\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10105",
+   "name '\u0411\u0440\u043e\u043d\u044f \u0441\u0442\u0440\u0430\u043d\u043d\u0438\u043a\u0430 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u043a\u0438\u0442\u0430', the database says \"Wanderer's Armor\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10113",
+   "name '\u041d\u0430\u043f\u043b\u0435\u0447\u043d\u0438\u043a\u0438 \u0441\u0442\u0440\u0430\u043d\u043d\u0438\u043a\u0430 \u0441 \u043c\u0435\u0442\u043a\u043e\u0439 \u0441\u0442\u0430\u0440\u0446\u0430', the database says \"Wanderer's Shoulders\""
   ],
   [
    "held",
@@ -56456,7 +56757,7 @@
    "uf32e8563464f",
    "item",
    "10170",
-   "name '\u041d\u0430\u043f\u043b\u0435\u0447\u044c\u0435 \u0445\u0440\u0430\u043c\u043e\u0432\u043d\u0438\u043a\u0430 \u0441 \u043c\u0435\u0442\u043a\u043e\u0439 \u0437\u0432\u0435\u0440\u044f', the database says 'Templar Pauldrons'"
+   "name '\u041d\u0430\u043f\u043b\u0435\u0447\u044c\u0435 \u0445\u0440\u0430\u043c\u043e\u0432\u043d\u0438\u043a\u0430 \u0441\u0432\u044f\u0449\u0435\u043d\u043d\u043e\u0433\u043e \u0433\u043d\u0435\u0432\u0430', the database says 'Templar Pauldrons'"
   ],
   [
    "held",
@@ -56539,6 +56840,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "10249",
+   "name '\u041f\u043b\u0430\u0449 \u043d\u0430\u0441\u0442\u0430\u0432\u043d\u0438\u043a\u0430 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u0441\u043e\u0432\u044b', the database says \"Master's Cloak\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "10258",
    "name '\u041d\u0430\u043a\u0438\u0434\u043a\u0430 \u0430\u0432\u0430\u043d\u0442\u044e\u0440\u0438\u0441\u0442\u0430 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u043c\u0430\u0440\u0442\u044b\u0448\u043a\u0438', the database says \"Adventurer's Cape\""
   ],
@@ -56554,7 +56862,7 @@
    "uf32e8563464f",
    "item",
    "10276",
-   "name '\u0418\u0437\u0443\u043c\u0440\u0443\u0434\u043d\u044b\u0435 \u0431\u0430\u0448\u043c\u0430\u043a\u0438 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u0441\u043e\u0432\u044b', the database says 'Emerald Sabatons'"
+   "name '\u0418\u0437\u0443\u043c\u0440\u0443\u0434\u043d\u044b\u0435 \u0431\u0430\u0448\u043c\u0430\u043a\u0438 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u0434\u0443\u0445\u0430', the database says 'Emerald Sabatons'"
   ],
   [
    "held",
@@ -56569,6 +56877,13 @@
    "item",
    "10284",
    "name '\u041f\u0440\u043e\u0441\u0442\u0430\u044f \u043c\u0443\u043a\u0430', the database says 'Simple Flour'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10285",
+   "name '\u0422\u0435\u043d\u0435\u0448\u0435\u043b\u043a', the database says 'Shadow Silk'"
   ],
   [
    "held",
@@ -56625,6 +56940,13 @@
    "item",
    "10372",
    "name '\u041f\u0440\u043e\u0447\u043d\u044b\u0439 \u043b\u0430\u0442\u043d\u044b\u0439 \u0448\u043b\u0435\u043c', the database says 'Imbued Plate Helmet'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "10376",
+   "name '\u0421\u0430\u043f\u043e\u0433\u0438 \u043a\u043e\u043c\u0430\u043d\u0434\u043e\u0440\u0430 \u0441 \u0437\u0430\u0449\u0438\u0442\u043e\u0439 \u043e\u0442 \u0442\u0430\u0439\u043d\u043e\u0439 \u043c\u0430\u0433\u0438\u0438', the database says \"Commander's Boots\""
   ],
   [
    "held",
@@ -57008,6 +57330,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "12008",
+   "name '\u041a\u043e\u043b\u044c\u0446\u043e \u0421\u0430\u0432\u0430\u043d\u043d\u044b \u0441 \u043c\u0435\u0442\u043a\u043e\u0439 \u043f\u0440\u043e\u0440\u043e\u043a\u0430', the database says 'Savannah Ring of the Boar'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "12037",
    "name '\u0422\u0430\u0438\u043d\u0441\u0442\u0432\u0435\u043d\u043d\u043e\u0435 \u043c\u044f\u0441\u043e', the database says 'Mystery Meat'"
   ],
@@ -57094,6 +57423,13 @@
    "item",
    "12231",
    "name '\u0420\u0435\u0446\u0435\u043f\u0442: \u043f\u043e\u0445\u043b\u0435\u0431\u043a\u0430 \"\u0414\u0436\u0443\u043d\u0433\u043b\u0438\"', the database says 'Recipe: Jungle Stew'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "12232",
+   "name '\u0420\u0435\u0446\u0435\u043f\u0442: \u0434\u0435\u0441\u0435\u0440\u0442 \u0438\u0437 \u043c\u0435\u0440\u0442\u0432\u0435\u0447\u0438\u043d\u044b', the database says 'Recipe: Carrion Surprise'"
   ],
   [
    "held",
@@ -57206,6 +57542,13 @@
    "item",
    "12685",
    "name '\u0427\u0435\u0440\u0442\u0435\u0436: \u0441\u0432\u0435\u0442\u043e\u0437\u0430\u0440\u043d\u044b\u0439 \u043f\u043e\u044f\u0441', the database says 'Plans: Radiant Belt'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "12693",
+   "name '\u0427\u0435\u0440\u0442\u0435\u0436: \u0442\u043e\u0440\u0438\u0435\u0432\u044b\u0435 \u0441\u0430\u043f\u043e\u0433\u0438', the database says 'Plans: Thorium Boots'"
   ],
   [
    "held",
@@ -57414,6 +57757,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "13344",
+   "name '\u0414\u0440\u0430\u043a\u043e\u0440\u0438\u0430\u043d\u0441\u043a\u0438\u0435 \u0440\u0443\u043a\u0430\u0432\u0438\u0446\u044b', the database says 'Dracorian Gauntlets'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "13345",
    "name '\u041f\u0435\u0447\u0430\u0442\u044c \u0420\u0438\u0432\u0435\u043d\u0434\u0435\u0440\u0430', the database says 'Seal of Rivendare'"
   ],
@@ -57463,8 +57813,29 @@
    "held",
    "uf32e8563464f",
    "item",
+   "13374",
+   "name '\u041e\u043f\u043b\u0435\u0447\u044c\u0435 \u0414\u0443\u0448\u0435\u043a\u0440\u0430\u0434\u0430', the database says 'Soulstealer Mantle'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "13376",
+   "name '\u041f\u043b\u0430\u0449 \u043a\u043e\u0440\u043e\u043b\u0435\u0432\u0441\u043a\u043e\u0433\u043e \u0441\u0443\u0434\u0430', the database says 'Royal Tribunal Cloak'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "13377",
    "name '\u042f\u0434\u0440\u0430 \u0434\u043b\u044f \u043c\u0438\u043d\u0438-\u043f\u0443\u0448\u043a\u0438', the database says 'Miniature Cannon Balls'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "13380",
+   "name '\u041f\u0435\u0440\u0435\u043d\u043e\u0441\u043d\u0430\u044f \u043f\u0443\u0448\u043a\u0430 \u0412\u0438\u043b\u043b\u0438', the database says \"Willey's Portable Howitzer\""
   ],
   [
    "held",
@@ -57514,6 +57885,13 @@
    "item",
    "13403",
    "name '\u0412\u0435\u0440\u0432\u0438\u0435 \u041c\u0440\u0430\u0447\u043d\u043e\u043a\u043b\u0438\u043d\u0430', the database says 'Grimgore Noose'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "13404",
+   "name '\u041c\u0430\u0441\u043a\u0430 \u041d\u0435\u043f\u0440\u043e\u0449\u0435\u043d\u043d\u044b\u0445', the database says 'Mask of the Unforgiven'"
   ],
   [
    "held",
@@ -57687,6 +58065,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "13823",
+   "name '\u0411\u043e\u0435\u0432\u043e\u0439 \u043f\u043e\u0441\u043e\u0445 \u0423\u043f\u043e\u0440\u0441\u0442\u0432\u0430', the database says 'Stout War Staff'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "13824",
    "name '\u0418\u0437\u043e\u0433\u043d\u0443\u0442\u044b\u0439 \u0434\u043b\u0438\u043d\u043d\u044b\u0439 \u043b\u0443\u043a', the database says 'Recurve Long Bow'"
   ],
@@ -57827,6 +58212,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "14176",
+   "name '\u0421\u0430\u043f\u043e\u0433\u0438 \u0441\u0442\u0440\u0430\u0436\u0430 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u043a\u0438\u0442\u0430', the database says \"Watcher's Boots\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "14190",
    "name '\u041d\u0435\u043f\u0440\u043e\u043c\u043e\u043a\u0430\u0435\u043c\u044b\u0439 \u0436\u0438\u043b\u0435\u0442 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u0434\u0443\u0445\u0430', the database says 'Raincaller Vest'"
   ],
@@ -57850,6 +58242,13 @@
    "item",
    "14375",
    "name '\u041c\u0430\u043d\u0436\u0435\u0442\u044b \u0446\u0432\u0435\u0442\u0430 \u043a\u0440\u043e\u0432\u0438', the database says 'Sanguine Cuffs'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "14377",
+   "name '\u041f\u043e\u0432\u044f\u0437\u043a\u0438 \u0446\u0432\u0435\u0442\u0430 \u043a\u0440\u043e\u0432\u0438', the database says 'Sanguine Handwraps'"
   ],
   [
    "held",
@@ -57995,6 +58394,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "14587",
+   "name '\u041e\u043f\u043b\u0435\u0447\u044c\u0435 \u0414\u043e\u043a\u0435\u0431\u0438', the database says 'Dokebi Mantle'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "14614",
    "name '\u041a\u0440\u043e\u0432\u043d\u043e\u043b\u0430\u0442\u043d\u044b\u0439 \u043f\u043e\u044f\u0441', the database says 'Bloodmail Belt'"
   ],
@@ -58072,6 +58478,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "14748",
+   "name '\u0413\u0440\u043e\u043c\u0430\u0434\u043d\u044b\u0435 \u043f\u043e\u043d\u043e\u0436\u0438', the database says 'Hulking Leggings'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "1478",
    "name '\u041e\u0445\u0440\u0430\u043d\u043d\u044b\u0439 \u0441\u0432\u0438\u0442\u043e\u043a II', the database says 'Scroll of Protection II'"
   ],
@@ -58116,6 +58529,13 @@
    "item",
    "15119",
    "name '\u0428\u0442\u0430\u043d\u044b \u0432\u044b\u0441\u043e\u043a\u043e\u0440\u043e\u0436\u0434\u0435\u043d\u043d\u044b\u0445', the database says 'Highborne Pants'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "15132",
+   "name '\u0411\u043e\u0435\u0432\u044b\u0435 \u043d\u0430\u0440\u0443\u0447\u0438 \u0443\u0431\u0438\u0439\u0446\u044b \u0441 \u043c\u0435\u0442\u043a\u043e\u0439 \u0447\u0430\u0440\u043e\u0442\u0432\u043e\u0440\u0446\u0430', the database says \"Cutthroat's Armguards\""
   ],
   [
    "held",
@@ -58212,6 +58632,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "15266",
+   "name '\u042f\u0440\u043e\u0441\u0442\u043d\u044b\u0439 \u043c\u0443\u0447\u0438\u0442\u0435\u043b\u044c \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u0442\u0438\u0433\u0440\u0430', the database says 'Fierce Mauler'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "15271",
    "name '\u041a\u043e\u043b\u043e\u0441\u0441\u0430\u043b\u044c\u043d\u044b\u0439 \u0442\u043e\u043f\u043e\u0440 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u0441\u0438\u043b\u044b', the database says 'Colossal Great Axe'"
   ],
@@ -58221,6 +58648,13 @@
    "item",
    "15275",
    "name '\u0427\u0443\u0434\u043e\u0442\u0432\u043e\u0440\u043d\u044b\u0439 \u043f\u043e\u0441\u043e\u0445 \u0441 \u043c\u0435\u0442\u043a\u043e\u0439 \u043f\u0440\u0435\u0441\u0442\u0443\u043f\u043d\u0438\u043a\u0430', the database says 'Thaumaturgist Staff'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "15276",
+   "name '\u0414\u043b\u0438\u043d\u043d\u044b\u0439 \u043f\u043e\u0441\u043e\u0445 \u043c\u0430\u0433\u0430 \u0441\u043e \u0437\u043d\u0430\u043a\u043e\u043c \u043c\u0435\u0434\u0432\u0435\u0434\u044f', the database says 'Magus Long Staff'"
   ],
   [
    "held",
@@ -58520,6 +58954,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "15894",
+   "name '\u0429\u0435\u0442\u0438\u043d\u0438\u0441\u0442\u044b\u0439 \u043a\u0443\u043b\u0430\u0447\u043d\u044b\u0439 \u0449\u0438\u0442', the database says 'Bristlebark Buckler'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "159",
    "name '\u041e\u0441\u0432\u0435\u0436\u0430\u044e\u0449\u0430\u044f \u043a\u043b\u044e\u0447\u0435\u0432\u0430\u044f \u0432\u043e\u0434\u0430', the database says 'Refreshing Spring Water'"
   ],
@@ -58529,6 +58970,13 @@
    "item",
    "15943",
    "name '\u041f\u0440\u043e\u0447\u043d\u044b\u0439 \u0449\u0438\u0442', the database says 'Imbued Shield'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "15974",
+   "name '\u042f\u0437\u044b\u0447\u0435\u0441\u043a\u0438\u0439 \u0436\u0435\u0437\u043b \u0441 \u0437\u0430\u0449\u0438\u0442\u043e\u0439 \u043e\u0442 \u0442\u0435\u043c\u043d\u043e\u0439 \u043c\u0430\u0433\u0438\u0438', the database says 'Pagan Rod'"
   ],
   [
    "held",
@@ -58737,6 +59185,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "16675",
+   "name '\u0421\u0430\u043f\u043e\u0433\u0438 \u0437\u0430\u0433\u043e\u043d\u0449\u0438\u043a\u0430', the database says \"Beaststalker's Boots\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "16677",
    "name '\u0428\u0430\u043f\u043a\u0430 \u0437\u0430\u0433\u043e\u043d\u0449\u0438\u043a\u0430', the database says \"Beaststalker's Cap\""
   ],
@@ -58830,6 +59285,13 @@
    "item",
    "16703",
    "name '\u041d\u0430\u0440\u0443\u0447\u0438 \u0411\u0430\u0433\u0440\u043e\u0432\u043e\u0433\u043e \u0422\u0443\u043c\u0430\u043d\u0430', the database says 'Dreadmist Bracers'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "16704",
+   "name '\u0421\u0430\u043d\u0434\u0430\u043b\u0438\u0438 \u0411\u0430\u0433\u0440\u043e\u0432\u043e\u0433\u043e \u0422\u0443\u043c\u0430\u043d\u0430', the database says 'Dreadmist Sandals'"
   ],
   [
    "held",
@@ -59026,6 +59488,13 @@
    "item",
    "1697",
    "name '\u0417\u0443\u0431 \u0445\u0438\u0449\u043d\u043e\u0433\u043e \u044f\u0449\u0435\u0440\u0430', the database says 'Keen Raptor Tooth'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "17008",
+   "name '\u041c\u0430\u043b\u0435\u043d\u044c\u043a\u0438\u0439 \u0441\u0432\u0438\u0442\u043e\u043a', the database says 'Small Scroll'"
   ],
   [
    "held",
@@ -59731,6 +60200,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "18717",
+   "name '\u041c\u043e\u043b\u043e\u0442 \u0432\u0435\u0440\u0445\u043e\u0432\u043d\u043e\u0433\u043e \u0440\u044b\u0446\u0430\u0440\u044f', the database says 'Hammer of the Grand Crusader'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "18718",
    "name '\u0428\u043b\u0435\u043c \u0432\u0435\u0440\u0445\u043e\u0432\u043d\u043e\u0433\u043e \u0440\u044b\u0446\u0430\u0440\u044f', the database says \"Grand Crusader's Helm\""
   ],
@@ -59852,6 +60328,13 @@
    "item",
    "200",
    "name '\u0423\u0442\u043e\u043b\u0449\u0435\u043d\u043d\u044b\u0439 \u043c\u0430\u0442\u0435\u0440\u0447\u0430\u0442\u044b\u0439 \u0436\u0438\u043b\u0435\u0442', the database says 'Thick Cloth Vest'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "20075",
+   "name '\u0420\u0435\u0446\u0435\u043f\u0442: \u0441\u044b\u0442\u043d\u0430\u044f \u043f\u043e\u0445\u043b\u0435\u0431\u043a\u0430 \u0438\u0437 \u043a\u0440\u043e\u043a\u043e\u043b\u0438\u0441\u043a\u0430', the database says 'Recipe: Heavy Crocolisk Stew'"
   ],
   [
    "held",
@@ -60062,6 +60545,13 @@
    "item",
    "213544",
    "name '\u0421\u0432\u0438\u0442\u043e\u043a: \u041a\u0410\u0427\u0415\u041d\u0418\u0420\u0415\u0412 \u0417\u0423\u041a\u0410\u0421', the database says 'Scroll: TOPAZ YORAK'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "213547",
+   "name '\u0421\u0432\u0438\u0442\u043e\u043a: \u0419\u041e\u0427\u0415\u041c \u041a\u0410\u041a', the database says 'Scroll: THAW WORDS'"
   ],
   [
    "held",
@@ -60368,6 +60858,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "22404",
+   "name '\u0427\u0435\u0441\u0430\u043b\u043a\u0430 \u0434\u043b\u044f \u0441\u043f\u0438\u043d\u044b \u0412\u0438\u043b\u043b\u0438', the database says \"Willey's Back Scratcher\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "22405",
    "name '\u041e\u043f\u043b\u0435\u0447\u044c\u0435 \u0410\u043b\u043e\u0433\u043e \u043e\u0440\u0434\u0435\u043d\u0430', the database says 'Mantle of the Scarlet Crusade'"
   ],
@@ -60482,6 +60979,13 @@
    "item",
    "2290",
    "name '\u0421\u0432\u0438\u0442\u043e\u043a \u0438\u043d\u0442\u0435\u043b\u043b\u0435\u043a\u0442\u0430 II', the database says 'Scroll of Intellect II'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "2295",
+   "name '\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u043a\u043b\u044b\u043a \u0432\u0435\u043f\u0440\u044f', the database says 'Large Boar Tusk'"
   ],
   [
    "held",
@@ -61271,6 +61775,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "253976",
+   "name '\u0412\u044b\u043a\u0440\u043e\u0439\u043a\u0430: \u0440\u0430\u0441\u0448\u0438\u0442\u044b\u0439 \u0431\u0435\u0437\u0443\u043f\u0440\u0435\u0447\u043d\u044b\u0439 \u0432\u0435\u043d\u0435\u0446', the database says 'Pattern: Filigreed Pristine Circlet'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "254432",
    "name '\u0420\u0435\u0437\u043d\u043e\u0439 \u0442\u043e\u0442\u0435\u043c \u043a\u0435\u043d\u0442\u0430\u0432\u0440\u043e\u0432', the database says 'Carved Centaur Totem'"
   ],
@@ -61455,6 +61966,13 @@
    "item",
    "270043",
    "name '\u041d\u0430\u0433\u0440\u0443\u0434\u043d\u044b\u0439 \u0434\u043e\u0441\u043f\u0435\u0445 \u0434\u0440\u0435\u043c\u043b\u044e\u0449\u0435\u0433\u043e', the database says \"Dreamer's Chestguard\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "270052",
+   "name '\u041a\u043e\u043b\u044c\u0446\u043e \u0442\u0440\u044f\u0441\u0438\u043d\u044b', the database says 'Swamp Ring'"
   ],
   [
    "held",
@@ -61740,6 +62258,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "273103",
+   "name '\u0427\u0435\u0440\u0442\u0435\u0436: \u0447\u0430\u0440\u043e\u0434\u0435\u0439\u0441\u043a\u0438\u0439 \u0443\u0442\u0438\u043b\u0438\u0437\u0430\u0442\u043e\u0440', the database says 'Blueprint: Arcane Salvager'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "273106",
    "name '\u0427\u0435\u0440\u0442\u0435\u0436: \u0442\u0435\u043f\u043b\u0438\u0446\u0430', the database says 'Blueprint: Greenhouse'"
   ],
@@ -61880,6 +62405,27 @@
    "held",
    "uf32e8563464f",
    "item",
+   "274078",
+   "name '\u041f\u0435\u0440\u0441\u0442\u0435\u043d\u044c \u0432\u0435\u043f\u0440\u044f', the database says 'Boar Signet'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "274152",
+   "name '\u041e\u0442\u0440\u0443\u0431\u043b\u0435\u043d\u043d\u0430\u044f \u0433\u043e\u043b\u043e\u0432\u0430 \u0420\u0443\u0433\u0443\u0433\u0430', the database says \"Roogug's Severed Head\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "274160",
+   "name '\u041c\u0435\u0442\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0439 \u0442\u043e\u043f\u043e\u0440\u0438\u043a \u0438\u0433\u043b\u043e\u0445\u0440\u044f\u043a\u0430', the database says 'Quilrager Throwing Axe'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "274491",
    "name '\u0412\u044b\u043a\u0440\u043e\u0439\u043a\u0430: \u043d\u0430\u043a\u043e\u043f\u044b\u0442\u043d\u0438\u043a\u0438 \u0434\u043b\u044f \u043a\u0435\u043d\u0442\u0430\u0432\u0440\u043e\u0432', the database says 'Pattern: Centaur Hoofwarmers'"
   ],
@@ -62006,6 +62552,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "276399",
+   "name '\u041b\u0430\u0442\u044b \u0431\u0430\u0441\u0442\u0438\u043e\u043d\u0430 \u0410\u043b\u043e\u0433\u043e \u043e\u0440\u0434\u0435\u043d\u0430', the database says 'Plate of the Scarlet Bastion'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "276403",
    "name '\u0410\u043b\u044b\u0439 \u043a\u043e\u0441\u0442\u043e\u043b\u043e\u043c', the database says 'Scarlet Bonebreaker'"
   ],
@@ -62113,6 +62666,20 @@
    "item",
    "2772",
    "name '\u0416\u0435\u043b\u0435\u0437\u043d\u0430\u044f \u0440\u0443\u0434\u0430', the database says 'Iron Ore'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "277203",
+   "name '\u041f\u043e\u0434\u0432\u0435\u0441\u043a\u0430 \u0443\u0447\u0435\u043d\u043e\u0433\u043e', the database says 'Scholarly Pendant'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "277204",
+   "name '\u0410\u043c\u0443\u043b\u0435\u0442 \u044d\u0440\u0443\u0434\u0438\u0442\u0430', the database says \"Erudite's Amulet\""
   ],
   [
    "held",
@@ -62748,6 +63315,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "3210",
+   "name '\u0413\u0440\u0443\u0431\u0430\u044f \u0441\u0435\u043a\u0438\u0440\u0430 \u0441 \u043f\u0435\u0447\u0430\u0442\u044c\u044e \u0432\u044b\u043d\u043e\u0441\u043b\u0438\u0432\u043e\u0441\u0442\u0438', the database says 'Brutal War Axe'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "3301",
    "name '\u041e\u0441\u0442\u0440\u044b\u0439 \u043a\u043b\u044b\u043a', the database says 'Sharp Canine'"
   ],
@@ -62785,6 +63359,13 @@
    "item",
    "3357",
    "name '\u0416\u0438\u0437\u043d\u0435\u043a\u043e\u0440\u0435\u043d\u044c', the database says 'Liferoot'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "3358",
+   "name '\u041a\u0430\u0434\u0433\u0430\u0440\u043e\u0432 \u0443\u0441', the database says \"Khadgar's Whisker\""
   ],
   [
    "held",
@@ -63140,6 +63721,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "3818",
+   "name '\u0411\u043b\u0435\u0434\u043d\u043e\u043b\u0438\u0441\u0442', the database says 'Fadeleaf'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "3827",
    "name '\u0417\u0435\u043b\u044c\u0435 \u043c\u0430\u043d\u044b', the database says 'Mana Potion'"
   ],
@@ -63273,6 +63861,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "3999",
+   "name '\u041c\u043d\u043e\u0433\u043e\u0441\u043b\u043e\u0439\u043d\u0430\u044f \u0447\u0435\u0448\u0443\u044f', the database says 'Laminated Scale Armor'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "4042",
    "name '\u041f\u0435\u0440\u0447\u0430\u0442\u043a\u0438 \u0437\u0430\u0440\u0438', the database says 'Aurora Gloves'"
   ],
@@ -63331,6 +63926,13 @@
    "item",
    "414",
    "name '\u0414\u0430\u043b\u0430\u0440\u0430\u043d\u0441\u043a\u0438\u0439 \u043e\u0441\u0442\u0440\u044b\u0439 \u0441\u044b\u0440', the database says 'Dalaran Sharp'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "4197",
+   "name '\u0411\u0435\u0440\u0438\u043b\u043b\u043e\u0432\u043e\u0435 \u043e\u043f\u043b\u0435\u0447\u044c\u0435', the database says 'Berylline Pads'"
   ],
   [
    "held",
@@ -63847,6 +64449,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "5016",
+   "name '\u0411\u0440\u044e\u043a\u0438 \u043c\u0430\u0441\u0442\u0435\u0440\u043e\u0432\u043e\u0433\u043e', the database says \"Artisan's Trousers\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "5042",
    "name '\u041e\u0431\u0435\u0440\u0442\u043e\u0447\u043d\u0430\u044f \u0431\u0443\u043c\u0430\u0433\u0430 \u0441 \u043a\u0440\u0430\u0441\u043d\u043e\u0439 \u043b\u0435\u043d\u0442\u043e\u0439', the database says 'Red Ribboned Wrapping Paper'"
   ],
@@ -64029,6 +64638,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "5500",
+   "name '\u0420\u0430\u0434\u0443\u0436\u043d\u0430\u044f \u0436\u0435\u043c\u0447\u0443\u0436\u0438\u043d\u0430', the database says 'Iridescent Pearl'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "5524",
    "name '\u0422\u043e\u043d\u043a\u043e\u0441\u0442\u0435\u043d\u043d\u044b\u0439 \u043c\u043e\u043b\u043b\u044e\u0441\u043a', the database says 'Thick-shelled Clam'"
   ],
@@ -64106,6 +64722,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "5785",
+   "name '\u0422\u043e\u043b\u0441\u0442\u0430\u044f \u0447\u0435\u0448\u0443\u044f \u043c\u0443\u0440\u043b\u043e\u043a\u0430', the database says 'Thick Murloc Scale'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "5788",
    "name '\u0412\u044b\u043a\u0440\u043e\u0439\u043a\u0430: \u0431\u0440\u043e\u043d\u044f \u0438\u0437 \u0442\u043e\u043b\u0441\u0442\u043e\u0439 \u0447\u0435\u0448\u0443\u0438 \u043c\u0443\u0440\u043b\u043e\u043a\u0430', the database says 'Pattern: Thick Murloc Armor'"
   ],
@@ -64136,6 +64759,13 @@
    "item",
    "5877",
    "name '\u0420\u0430\u0437\u0434\u0440\u043e\u0431\u043b\u0435\u043d\u043d\u044b\u0439 \u0441\u0438\u043b\u0438\u0442\u0438\u0434\u0441\u043a\u0438\u0439 \u043f\u0430\u043d\u0446\u0438\u0440\u044c', the database says 'Cracked Silithid Carapace'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "5884",
+   "name '\u0426\u0435\u043b\u044b\u0439 \u0433\u043b\u0430\u0437 \u043f\u0430\u0443\u043a\u0430 \u041c\u0433\u043b\u0438\u0441\u0442\u043e\u0439 \u043f\u0435\u0449\u0435\u0440\u044b', the database says 'Unpopped Darkmist Eye'"
   ],
   [
    "held",
@@ -64330,6 +64960,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "6408",
+   "name '\u041e\u0440\u0434\u0435\u043d\u0441\u043a\u0438\u0435 \u043f\u0435\u0440\u0447\u0430\u0442\u043a\u0438', the database says 'Insignia Gloves'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "6414",
    "name '\u041f\u0435\u0447\u0430\u0442\u044c \u0421\u0438\u043b\u044c\u0432\u0430\u043d\u044b', the database says 'Seal of Sylvanas'"
   ],
@@ -64386,8 +65023,50 @@
    "held",
    "uf32e8563464f",
    "item",
+   "6679",
+   "name '\u0411\u0440\u043e\u043d\u0435\u043a\u043e\u043b', the database says 'Armor Piercer'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6685",
+   "name '\u041e\u043f\u043b\u0435\u0447\u044c\u0435 \u0432\u0435\u0441\u0442\u043d\u0438\u043a\u0430 \u0441\u043c\u0435\u0440\u0442\u0438', the database says 'Death Speaker Mantle'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6687",
+   "name '\u0422\u0440\u0443\u043f\u043e\u0434\u0435\u043b', the database says 'Corpsemaker'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6692",
+   "name '\u0420\u0430\u0437\u0440\u0443\u0448\u0438\u0442\u0435\u043b\u044c \u0441 \u0437\u0443\u0431\u044c\u044f\u043c\u0438', the database says 'Pronged Reaver'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6696",
+   "name '\u041b\u0443\u043a \u043d\u043e\u0447\u043d\u043e\u0433\u043e \u043b\u043e\u0432\u0446\u0430', the database says 'Nightstalker Bow'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "6720",
    "name '\u0413\u043e\u043b\u043e\u0432\u043d\u043e\u0439 \u0443\u0431\u043e\u0440 \u043e\u0445\u043e\u0442\u043d\u0438\u043a\u0430 \u043d\u0430 \u0434\u0443\u0445\u043e\u0432', the database says 'Spirit Hunter Headdress'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6725",
+   "name '\u0423\u043a\u0440\u0430\u0448\u0435\u043d\u043d\u044b\u0439 \u043c\u0440\u0430\u043c\u043e\u0440\u043e\u043c \u043a\u0443\u043b\u0430\u0447\u043d\u044b\u0439 \u0449\u0438\u0442', the database says 'Marbled Buckler'"
   ],
   [
    "held",
@@ -64421,6 +65100,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "6742",
+   "name '\u0420\u0435\u043c\u0435\u043d\u044c \u041a\u0430\u043c\u0435\u043d\u043d\u043e\u0433\u043e \u041a\u0443\u043b\u0430\u043a\u0430', the database says 'Stonefist Girdle'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "6744",
    "name '\u041f\u0435\u0440\u0447\u0430\u0442\u043a\u0438 \u043a\u0430\u043f\u0435\u043b\u043b\u0430\u043d\u0430', the database says 'Gloves of Kapelan'"
   ],
@@ -64435,6 +65121,41 @@
    "held",
    "uf32e8563464f",
    "item",
+   "6748",
+   "name '\u041a\u043e\u043b\u044c\u0446\u043e \u041e\u0431\u0435\u0437\u044c\u044f\u043d\u044b', the database says 'Monkey Ring'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6749",
+   "name '\u041a\u043e\u043b\u044c\u0446\u043e \u0422\u0438\u0433\u0440\u0430', the database says 'Tiger Band'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6750",
+   "name '\u041a\u043e\u043b\u044c\u0446\u043e \u0417\u043c\u0435\u0438', the database says 'Snake Hoop'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6755",
+   "name '\u041c\u0430\u043b\u0435\u043d\u044c\u043a\u0430\u044f \u0448\u043a\u0430\u0442\u0443\u043b\u043a\u0430 \u0441 \u0441\u0430\u043c\u043e\u0446\u0432\u0435\u0442\u0430\u043c\u0438', the database says 'A Small Container of Gems'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6756",
+   "name '\u0428\u043a\u0430\u0442\u0443\u043b\u043a\u0430 \u0434\u043b\u044f \u0434\u0440\u0430\u0433\u043e\u0446\u0435\u043d\u043d\u043e\u0441\u0442\u0435\u0439', the database says 'Jewelry Box'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "6780",
    "name '\u0421\u0438\u0440\u0435\u043d\u0435\u0432\u044b\u0439 \u043a\u0443\u0448\u0430\u043a', the database says 'Lilac Sash'"
   ],
@@ -64444,6 +65165,27 @@
    "item",
    "6784",
    "name '\u0421\u043a\u0440\u0435\u043f\u043b\u0435\u043d\u043d\u044b\u0435 \u0431\u043e\u0435\u0432\u044b\u0435 \u0440\u0443\u043a\u0430\u0432\u0438\u0446\u044b', the database says 'Braced Handguards'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6797",
+   "name '\u0413\u043b\u0430\u0437\u043e\u043a\u043e\u043b', the database says 'Eyepoker'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6798",
+   "name '\u0420\u0430\u0437\u0440\u044b\u0432\u043d\u043e\u0439 \u0430\u0440\u043a\u0435\u0431\u0443\u0437', the database says 'Blasting Hackbut'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "6807",
+   "name '\u041f\u043e\u0445\u043b\u0435\u0431\u043a\u0430 \u0438\u0437 \u043b\u044f\u0433\u0443\u0448\u0430\u0447\u044c\u0438\u0445 \u043e\u043a\u043e\u0440\u043e\u0447\u043a\u043e\u0432', the database says 'Frog Leg Stew'"
   ],
   [
    "held",
@@ -64806,6 +65548,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "8294",
+   "name '\u0421\u0430\u043f\u043e\u0433\u0438 \u043f\u0443\u0442\u043d\u0438\u043a\u0430', the database says \"Traveler's Boots\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "8298",
    "name '\u041f\u0435\u0440\u0447\u0430\u0442\u043a\u0438 \u043f\u0443\u0442\u043d\u0438\u043a\u0430', the database says \"Traveler's Gloves\""
   ],
@@ -64829,6 +65578,13 @@
    "item",
    "8307",
    "name '\u0421\u0430\u043f\u043e\u0433\u0438 \u0433\u0435\u0440\u043e\u044f', the database says \"Hero's Boots\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "8312",
+   "name '\u0410\u043b\u0435\u0431\u0430\u0441\u0442\u0440\u043e\u0432\u0430\u044f \u043a\u0438\u0440\u0430\u0441\u0430', the database says 'Alabaster Breastplate'"
   ],
   [
    "held",
@@ -64918,6 +65674,13 @@
    "held",
    "uf32e8563464f",
    "item",
+   "8523",
+   "name '\u041d\u0430\u0431\u043e\u0440 \u0434\u043b\u044f \u043f\u043e\u043b\u0435\u0432\u044b\u0445 \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u0439', the database says 'Field Testing Kit'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "853",
    "name '\u0421\u0435\u043a\u0438\u0440\u0430', the database says 'Hatchet'"
   ],
@@ -64948,6 +65711,13 @@
    "item",
    "8766",
    "name '\u0421\u043b\u0430\u0432\u043d\u0430\u044f \u0443\u0442\u0440\u0435\u043d\u043d\u044f\u044f \u0440\u043e\u0441\u0430', the database says 'Morning Glory Dew'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "8831",
+   "name '\u041b\u0438\u043b\u043e\u0432\u044b\u0439 \u043b\u043e\u0442\u043e\u0441', the database says 'Purple Lotus'"
   ],
   [
    "held",
@@ -65198,6 +65968,20 @@
    "held",
    "uf32e8563464f",
    "item",
+   "9518",
+   "name '\u041a\u0440\u0443\u0448\u0438\u0442\u0435\u043b\u0438 \u041c\u0430\u0434\u0430', the database says \"Mud's Crushers\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "9519",
+   "name '\u0412\u044b\u0441\u043e\u043a\u0438\u0435 \u0431\u043e\u0442\u0438\u043d\u043a\u0438 \u0413\u0440\u044f\u0437\u043d\u043e\u043d\u043e\u0433\u0430', the database says 'Durtfeet Stompers'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
    "9535",
    "name '\u041e\u0433\u043d\u0435\u0441\u0432\u0430\u0440\u043d\u044b\u0435 \u043d\u0430\u0440\u0443\u0447\u0438', the database says 'Fire-welded Bracers'"
   ],
@@ -65214,6 +65998,13 @@
    "item",
    "9588",
    "name '\u0417\u043e\u043b\u043e\u0442\u043e\u0435 \u043a\u043e\u043b\u044c\u0446\u043e \u041d\u043e\u0433\u0433\u0430', the database says \"Nogg's Gold Ring\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "item",
+   "9622",
+   "name '\u041a\u043e\u043b\u044c\u0446\u043e \u0421\u043f\u0443\u0442\u0430\u043d\u043d\u043e\u0433\u043e \u0442\u0440\u043e\u0441\u0442\u043d\u0438\u043a\u0430', the database says 'Reedknot Ring'"
   ],
   [
    "held",
@@ -65886,6 +66677,13 @@
    "npc",
    "11039",
    "name '\u0413\u0435\u0440\u0446\u043e\u0433 \u041d\u0438\u043a\u043e\u043b\u0430\u0441 \u0417\u0432\u0435\u0440\u0435\u043d\u0445\u043e\u0444\u0444', the database says 'Duke Nicholas Zverenhoff'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "11044",
+   "name '\u0414\u043e\u043a\u0442\u043e\u0440 \u041c\u0430\u0440\u0442\u0438\u043d \u0424\u0435\u043b\u0431\u0435\u043d', the database says 'Doctor Martin Felben'"
   ],
   [
    "held",
@@ -67313,7 +68111,7 @@
    "uf32e8563464f",
    "npc",
    "15105",
-   "name '\u042d\u043c\u0438\u0441\u0441\u0430\u0440 \u0438\u0437 \u043a\u043b\u0430\u043d\u0430 \u041f\u0435\u0441\u043d\u0438 \u0412\u043e\u0439\u043d\u044b', the database says 'Warsong Emissary'"
+   "name '\u042d\u043c\u0438\u0441\u0441\u0430\u0440 \u043a\u043b\u0430\u043d\u0430 \u041f\u0435\u0441\u043d\u0438 \u0412\u043e\u0439\u043d\u044b', the database says 'Warsong Emissary'"
   ],
   [
    "held",
@@ -67774,6 +68572,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "2227",
+   "name '\u0428\u0430\u0440\u043b\u0438\u043d\u0434\u0440\u0430', the database says 'Sharlindra'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "2229",
    "name '\u041a\u0440\u0443\u0441\u043a', the database says 'Krusk'"
   ],
@@ -67923,6 +68728,13 @@
    "npc",
    "2305",
    "name '\u0428\u0442\u0435\u0439\u0433\u0435\u0440 \u0411\u043e\u043d\u0434\u0441', the database says 'Foreman Bonds'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "2308",
+   "name '\u042d\u043d\u0434\u0440\u044e \u0411\u0440\u0430\u0443\u043d\u0435\u043b\u043b', the database says 'Andrew Brownell'"
   ],
   [
    "held",
@@ -68231,6 +69043,13 @@
    "npc",
    "2419",
    "name '\u0421\u0442\u0440\u0430\u0436 \u0441\u043c\u0435\u0440\u0442\u0438 \u0413\u0443\u043c\u0431\u0435\u0440\u0442', the database says 'Deathguard Humbert'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "2425",
+   "name '\u0412\u0430\u0440\u0438\u043c\u0430\u0442\u0440\u0430\u0441', the database says 'Varimathras'"
   ],
   [
    "held",
@@ -68630,6 +69449,13 @@
    "npc",
    "2525",
    "name '\u0413\u043e\u0440\u043d\u044b\u0439 \u043f\u0435\u0445\u043e\u0442\u0438\u043d\u0435\u0446 \u0410\u043c\u0431\u0430\u0440\u0440', the database says 'Mountaineer Barn'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "253066",
+   "name '\u0423\u043c\u0430\u0440\u0430\u043a', the database says 'Umarak'"
   ],
   [
    "held",
@@ -69412,8 +70238,22 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "269454",
+   "name '\u042d\u043b\u0438\u0442\u043d\u044b\u0439 \u0431\u043e\u0435\u0446 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0427\u0435\u0440\u043d\u043e\u0433\u043e \u041a\u043e\u043f\u044c\u044f', the database says 'Darkspear Elite'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "269647",
    "name \"\u041c\u0443\u0441'\u0445\u0430\u043b\u0435\", the database says \"Mus'hale\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "270038",
+   "name '\u041a\u043e\u043b\u0434\u0435\u0440 \u0413\u0440\u0435\u0439', the database says 'Calder Gray'"
   ],
   [
    "held",
@@ -70049,6 +70889,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "2967",
+   "name '\u041a\u0435\u043d\u0442\u0430\u0432\u0440 \u0438\u0437 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0413\u0430\u043b\u0430\u043a', the database says 'Galak Centaur'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "2970",
    "name '\u041f\u0435\u0440\u0435\u043f\u0435\u043b\u044f\u0442\u043d\u0438\u043a', the database says 'Swoop'"
   ],
@@ -70205,6 +71052,13 @@
    "npc",
    "3084",
    "name '\u0421\u0442\u0440\u0430\u0436 \u0443\u0442\u0435\u0441\u043e\u0432', the database says 'Bluffwatcher'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "3099",
+   "name '\u041b\u044e\u0442\u044b\u0439 \u043f\u044f\u0442\u043d\u0438\u0441\u0442\u044b\u0439 \u0432\u0435\u043f\u0440\u044c', the database says 'Dire Mottled Boar'"
   ],
   [
    "held",
@@ -70623,6 +71477,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "3381",
+   "name '\u0413\u0440\u0430\u0431\u0438\u0442\u0435\u043b\u044c \u042e\u0436\u043d\u044b\u0445 \u043c\u043e\u0440\u0435\u0439', the database says 'Southsea Brigand'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "3387",
    "name '\u0414\u0436\u043e\u0440\u043d \u0417\u0430\u043a\u043b\u0438\u043d\u0430\u0442\u0435\u043b\u044c \u041d\u0435\u0431\u0435\u0441', the database says 'Jorn Skyseer'"
   ],
@@ -70918,7 +71779,7 @@
    "uf32e8563464f",
    "npc",
    "3501",
-   "name '\u041e\u0440\u0434\u044b\u043d\u0441\u043a\u0438\u0439 \u0441\u0442\u0440\u0430\u0436\u043d\u0438\u043a', the database says 'Horde Guard'"
+   "name '\u041e\u0440\u0434\u044b\u043d\u0441\u043a\u0430\u044f \u0441\u0442\u0440\u0430\u0436\u043d\u0438\u0446\u0430', the database says 'Horde Guard'"
   ],
   [
    "held",
@@ -72191,6 +73052,48 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "4358",
+   "name '\u041f\u0430\u0447\u043a\u0443\u043d \u0438\u0437 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0411\u043e\u043b\u043e\u0442\u043d\u043e\u0433\u043e \u041f\u043b\u0430\u0432\u043d\u0438\u043a\u0430', the database says 'Mirefin Puddlejumper'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4359",
+   "name '\u041c\u0443\u0440\u043b\u043e\u043a \u0438\u0437 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0411\u043e\u043b\u043e\u0442\u043d\u043e\u0433\u043e \u041f\u043b\u0430\u0432\u043d\u0438\u043a\u0430', the database says 'Mirefin Murloc'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4360",
+   "name '\u0412\u043e\u0438\u043d \u0438\u0437 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0411\u043e\u043b\u043e\u0442\u043d\u043e\u0433\u043e \u041f\u043b\u0430\u0432\u043d\u0438\u043a\u0430', the database says 'Mirefin Warrior'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4361",
+   "name '\u0413\u0440\u044f\u0437\u0435\u043a\u043e\u043f \u0438\u0437 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0411\u043e\u043b\u043e\u0442\u043d\u043e\u0433\u043e \u041f\u043b\u0430\u0432\u043d\u0438\u043a\u0430', the database says 'Mirefin Muckdweller'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4362",
+   "name '\u0411\u0435\u0440\u0435\u0433\u043e\u0432\u0438\u043a \u0438\u0437 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0411\u043e\u043b\u043e\u0442\u043d\u043e\u0433\u043e \u041f\u043b\u0430\u0432\u043d\u0438\u043a\u0430', the database says 'Mirefin Coastrunner'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4363",
+   "name '\u041e\u0440\u0430\u043a\u0443\u043b \u0438\u0437 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0411\u043e\u043b\u043e\u0442\u043d\u043e\u0433\u043e \u041f\u043b\u0430\u0432\u043d\u0438\u043a\u0430', the database says 'Mirefin Oracle'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "4364",
    "name '\u0412\u043e\u0438\u043d \u0438\u0437 \u043a\u043b\u0430\u043d\u0430 \u0421\u0442\u0440\u0430\u0448\u0430\u0437', the database says 'Strashaz Warrior'"
   ],
@@ -72226,8 +73129,36 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "4376",
+   "name '\u041f\u0430\u0443\u043a \u041c\u0433\u043b\u0438\u0441\u0442\u043e\u0439 \u043f\u0435\u0449\u0435\u0440\u044b', the database says 'Darkmist Spider'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4378",
+   "name '\u041f\u0430\u0443\u043a-\u043e\u0442\u0448\u0435\u043b\u044c\u043d\u0438\u043a \u041c\u0433\u043b\u0438\u0441\u0442\u043e\u0439 \u043f\u0435\u0449\u0435\u0440\u044b', the database says 'Darkmist Recluse'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "4382",
    "name '\u0421\u0443\u0445\u043e\u043b\u0438\u0441\u0442\u044b\u0439 \u043f\u043e\u043b\u0437\u0443\u043d', the database says 'Withervine Creeper'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4386",
+   "name '\u0421\u0443\u0445\u043e\u0434\u0440\u0435\u0432\u044b\u0439 \u0437\u0430\u0441\u043a\u043e\u0440\u0443\u0437\u043b\u044b\u0439 \u043f\u043e\u0442\u0440\u043e\u0448\u0438\u0442\u0435\u043b\u044c', the database says 'Withervine Bark Ripper'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4388",
+   "name '\u041c\u043e\u043b\u043e\u0434\u043e\u0439 \u0447\u0435\u0440\u043d\u044b\u0439 \u043a\u0440\u0435\u043f\u043a\u043e\u0437\u0443\u0431', the database says 'Young Murk Thresher'"
   ],
   [
    "held",
@@ -72247,8 +73178,50 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "4392",
+   "name '\u0420\u0430\u0437\u044a\u0435\u0434\u0430\u044e\u0449\u0438\u0439 \u0431\u043e\u043b\u043e\u0442\u043d\u044b\u0439 \u0441\u043b\u0438\u0437\u043d\u044e\u043a', the database says 'Corrosive Swamp Ooze'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4393",
+   "name '\u041a\u0438\u0441\u043b\u043e\u0442\u043d\u044b\u0439 \u0431\u043e\u043b\u043e\u0442\u043d\u044b\u0439 \u0441\u043b\u0438\u0437\u043d\u044e\u043a', the database says 'Acidic Swamp Ooze'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "4396",
    "name '\u0413\u043b\u0438\u043d\u0438\u0441\u0442\u0430\u044f \u0447\u0435\u0440\u0435\u043f\u0430\u0445\u0430', the database says 'Mudrock Tortoise'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4397",
+   "name '\u0413\u043b\u0438\u043d\u0438\u0441\u0442\u0430\u044f \u043a\u043e\u043b\u044e\u0447\u0430\u044f \u0447\u0435\u0440\u0435\u043f\u0430\u0445\u0430', the database says 'Mudrock Spikeshell'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4398",
+   "name '\u0413\u043b\u0438\u043d\u0438\u0441\u0442\u044b\u0439 \u0437\u0435\u043c\u043b\u0435\u0433\u043b\u043e\u0442', the database says 'Mudrock Burrower'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4402",
+   "name '\u0413\u0440\u044f\u0437\u043d\u043e\u043f\u0430\u043d\u0446\u0438\u0440\u043d\u044b\u0439 \u043a\u043b\u0435\u0448\u043d\u0435\u0445\u0432\u0430\u0442', the database says 'Muckshell Snapclaw'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4411",
+   "name '\u0421\u043a\u0440\u044b\u0442\u0435\u043d\u044c-\u0442\u0435\u043c\u043d\u043e\u0436\u0432\u0430\u043b', the database says 'Darkfang Lurker'"
   ],
   [
    "held",
@@ -72261,8 +73234,22 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "4413",
+   "name '\u041f\u0430\u0443\u043a-\u0442\u0435\u043c\u043d\u043e\u0436\u0432\u0430\u043b', the database says 'Darkfang Spider'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "4414",
    "name '\u042f\u0434\u043e\u043f\u043b\u044e\u0439-\u0442\u0435\u043c\u043d\u043e\u0436\u0432\u0430\u043b', the database says 'Darkfang Venomspitter'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4415",
+   "name '\u0413\u0438\u0433\u0430\u043d\u0442\u0441\u043a\u0438\u0439 \u043f\u0430\u0443\u043a-\u0442\u0435\u043c\u043d\u043e\u0436\u0432\u0430\u043b', the database says 'Giant Darkfang Spider'"
   ],
   [
    "held",
@@ -72277,6 +73264,13 @@
    "npc",
    "4430",
    "name '\u041c\u0435\u0445\u0430\u043d\u0438\u043a \u0433\u043d\u043e\u043c\u0441\u043a\u043e\u0433\u043e \u0433\u0430\u0440\u0430\u0436\u0430', the database says 'Gnome Pit Crewman'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4451",
+   "name '\u041e\u043b\u044c\u0434 \u041a\u0430\u043c\u0435\u043d\u043d\u043e\u0435 \u041a\u043e\u043f\u044c\u0435', the database says 'Auld Stonespire'"
   ],
   [
    "held",
@@ -72403,6 +73397,27 @@
    "npc",
    "4500",
    "name \"\u0412\u043b\u0430\u0441\u0442\u0438\u0442\u0435\u043b\u044c \u041c\u043e\u043a'\u041c\u043e\u0440\u043e\u043a\u043a\", the database says \"Overlord Mok'Morokk\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4501",
+   "name \"\u0414\u0440\u0430\u0437'\u0417\u0438\u043b\u0431\", the database says \"Draz'Zilb\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4502",
+   "name '\u0422\u0445\u0430\u0440\u0433', the database says 'Tharg'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4503",
+   "name '\u0414\u0440\u043e\u0431\u0438\u043b\u044c\u0449\u0438\u043a \u0413\u0440\u044f\u0437\u043d\u043e\u043d\u043e\u0433', the database says 'Mudcrush Durtfeet'"
   ],
   [
    "held",
@@ -72807,6 +73822,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "4677",
+   "name '\u0422\u044e\u0440\u0435\u043c\u0449\u0438\u043a \u0441\u0443\u0434\u0435\u0431', the database says 'Doomwarder'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "4678",
    "name '\u041f\u043e\u0436\u0438\u0440\u0430\u0442\u0435\u043b\u044c \u043c\u0430\u043d\u044b', the database says 'Mana Eater'"
   ],
@@ -72892,7 +73914,7 @@
    "uf32e8563464f",
    "npc",
    "4701",
-   "name '\u041f\u0440\u0438\u0440\u0443\u0447\u0435\u043d\u043d\u044b\u0439 \u043a\u043e\u0434\u043e', the database says 'Dying Kodo'"
+   "name '\u0423\u043c\u0438\u0440\u0430\u044e\u0449\u0438\u0439 \u043a\u043e\u0434\u043e', the database says 'Dying Kodo'"
   ],
   [
    "held",
@@ -73073,6 +74095,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "4834",
+   "name '\u0422\u0435\u0440\u0430\u043c\u043e\u0440\u0441\u043a\u0438\u0439 \u0441\u0435\u043a\u0440\u0435\u0442\u043d\u044b\u0439 \u0430\u0433\u0435\u043d\u0442', the database says 'Theramore Infiltrator'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "4844",
    "name '\u0422\u0435\u043d\u0435\u0433\u043e\u0440\u043d\u0441\u043a\u0438\u0439 \u0433\u0435\u043e\u0434\u0435\u0437\u0438\u0441\u0442', the database says 'Shadowforge Surveyor'"
   ],
@@ -73115,6 +74144,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "4879",
+   "name \"\u041e\u0433\u0433'\u043c\u0430\u0440\u0440\", the database says \"Ogg'marr\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "4883",
    "name '\u041a\u0440\u0430\u043a', the database says 'Krak'"
   ],
@@ -73124,6 +74160,20 @@
    "npc",
    "4884",
    "name '\u0417\u043b\u0443\u0440\u0433', the database says 'Zulrg'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4926",
+   "name '\u041a\u0440\u043e\u0433', the database says 'Krog'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4943",
+   "name '\u041c\u043e\u0437\u0430\u0440\u043d', the database says 'Mosarn'"
   ],
   [
    "held",
@@ -73143,8 +74193,57 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "4972",
+   "name '\u041a\u0430\u0433\u043e\u0440\u043e', the database says 'Kagoro'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4979",
+   "name '\u0422\u0435\u0440\u0430\u043c\u043e\u0440\u0441\u043a\u0438\u0439 \u0441\u0442\u0440\u0430\u0436\u043d\u0438\u043a', the database says 'Theramore Guard'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4980",
+   "name '\u041f\u0430\u0432\u0430\u043b \u0420\u0438\u0442', the database says 'Paval Reethe'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "4983",
+   "name '\u041e\u0433\u0440\u043e\u043d', the database says 'Ogron'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "501",
    "name '\u0422\u0440\u0430\u0432\u043d\u0438\u043a \u0441\u0442\u0430\u0438 \u0420\u0435\u0447\u043d\u043e\u0439 \u041b\u0430\u043f\u044b', the database says 'Riverpaw Herbalist'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "5044",
+   "name '\u0422\u0435\u0440\u0430\u043c\u043e\u0440\u0441\u043a\u0430\u044f \u0437\u0430\u0441\u0442\u0440\u0435\u043b\u044c\u0449\u0438\u0446\u0430', the database says 'Theramore Skirmisher'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "5045",
+   "name '\u0420\u044f\u0434\u043e\u0432\u043e\u0439 \u0425\u0430\u043b\u043b\u0430\u043d', the database says 'Private Hallan'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "5046",
+   "name '\u041b\u0435\u0439\u0442\u0435\u043d\u0430\u043d\u0442 \u041a\u0435\u043b\u0434\u0432\u0435\u043b\u043b', the database says 'Lieutenant Caldwell'"
   ],
   [
    "held",
@@ -73165,7 +74264,7 @@
    "uf32e8563464f",
    "npc",
    "5184",
-   "name '\u041a\u0430\u0440\u0430\u0443\u043b\u044c\u043d\u044b\u0439 \u0422\u0435\u0440\u0430\u043c\u043e\u0440\u0430', the database says 'Theramore Sentry'"
+   "name '\u041a\u0430\u0440\u0430\u0443\u043b\u044c\u043d\u0430\u044f \u0422\u0435\u0440\u0430\u043c\u043e\u0440\u0430', the database says 'Theramore Sentry'"
   ],
   [
    "held",
@@ -73180,6 +74279,13 @@
    "npc",
    "5198",
    "name '\u041f\u043e\u043b\u044f\u0440\u043d\u044b\u0439 \u0435\u0437\u0434\u043e\u0432\u043e\u0439 \u0432\u043e\u043b\u043a', the database says 'Arctic Riding Wolf'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "5204",
+   "name '\u0410\u043f\u0442\u0435\u043a\u0430\u0440\u044c \u0417\u0438\u043d\u0433', the database says 'Apothecary Zinge'"
   ],
   [
    "held",
@@ -73430,6 +74536,20 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "5696",
+   "name '\u0414\u0436\u0435\u0440\u0430\u0440\u0434 \u0410\u0431\u0435\u0440\u043d\u0430\u0442\u0438', the database says 'Gerard Abernathy'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "5700",
+   "name '\u0421\u0430\u043c\u0430\u043d\u0442\u0430 \u0428\u0435\u043a\u043b\u0442\u043e\u043d', the database says 'Samantha Shackleton'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "5701",
    "name '\u0421\u0435\u043b\u0438\u043d\u0430 \u0420\u0443\u0434\u043e\u043a\u043e\u043f', the database says 'Selina Pickman'"
   ],
@@ -73453,6 +74573,13 @@
    "npc",
    "5766",
    "name '\u0414\u0435\u0442\u0435\u043d\u044b\u0448 \u0437\u0438\u0449\u043d\u0438\u043a\u0430 \u0441\u0430\u0432\u0430\u043d\u043d\u044b', the database says 'Savannah Cub'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "5769",
+   "name '\u0412\u0435\u0440\u0445\u043e\u0432\u043d\u044b\u0439 \u0434\u0440\u0443\u0438\u0434 \u0425\u0430\u043c\u0443\u0443\u043b \u0420\u0443\u043d\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0422\u043e\u0442\u0435\u043c', the database says 'Arch Druid Hamuul Runetotem'"
   ],
   [
    "held",
@@ -73754,6 +74881,13 @@
    "npc",
    "6127",
    "name '\u0421\u043a\u0432\u0435\u0440\u043d\u043e\u043f\u043e\u0434\u0434\u0430\u043d\u043d\u044b\u0439 \u0438\u0437 \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0425\u0430\u043b\u0434\u0430\u0440\u0440', the database says 'Haldarr Felsworn'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "6132",
+   "name '\u0421\u043b\u0443\u0436\u0438\u0442\u0435\u043b\u044c \u043f\u043b\u0435\u043c\u0435\u043d\u0438 \u0418\u0433\u043b\u043e\u0448\u043a\u0443\u0440\u044b\u0445', the database says 'Razorfen Servitor'"
   ],
   [
    "held",
@@ -74069,6 +75203,13 @@
    "npc",
    "6746",
    "name '\u0425\u043e\u0437\u044f\u0439\u043a\u0430 \u0442\u0430\u0432\u0435\u0440\u043d\u044b \u041f\u0430\u043b\u0430', the database says 'Innkeeper Pala'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "6791",
+   "name '\u0425\u043e\u0437\u044f\u0438\u043d \u0442\u0430\u0432\u0435\u0440\u043d\u044b \u0412\u0438\u0445\u043b\u044e\u043d', the database says 'Innkeeper Wiley'"
   ],
   [
    "held",
@@ -74781,6 +75922,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "7683",
+   "name '\u0410\u043b\u0435\u0441\u0441\u0430\u043d\u0434\u0440\u043e \u041b\u0443\u043a\u0430', the database says 'Alessandro Luca'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "7714",
    "name '\u0425\u043e\u0437\u044f\u0438\u043d \u0442\u0430\u0432\u0435\u0440\u043d\u044b \u0411\u044b\u043a\u043a\u043e', the database says 'Innkeeper Byula'"
   ],
@@ -74839,6 +75987,13 @@
    "npc",
    "7824",
    "name '\u0411\u0443\u043b\u043a\u0440\u0435\u043a \u0414\u0435\u0441\u043d\u0438\u0446\u0430 \u0413\u043d\u0435\u0432\u0430', the database says 'Bulkrek Ragefist'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "7825",
+   "name '\u041e\u0440\u0430\u043d \u0417\u043c\u0435\u0438\u043d\u044b\u0435 \u041a\u043e\u043b\u044c\u0446\u0430', the database says 'Oran Snakewrithe'"
   ],
   [
    "held",
@@ -75061,6 +76216,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "8393",
+   "name '\u0422\u0435\u0440\u0441\u0430 \u041f\u0435\u0441\u043d\u044f \u0412\u0435\u0442\u0440\u0430', the database says 'Thersa Windsong'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "8395",
    "name '\u0421\u0430\u043d\u0430\u0442 \u041b\u0438\u043c-\u0419\u043e', the database says 'Sanath Lim-yo'"
   ],
@@ -75091,6 +76253,13 @@
    "npc",
    "8520",
    "name '\u0427\u0443\u043c\u043d\u043e\u0439 \u043e\u043f\u0443\u0441\u0442\u043e\u0448\u0438\u0442\u0435\u043b\u044c', the database says 'Plague Ravager'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
+   "8527",
+   "name '\u0421\u0442\u0440\u0430\u0436\u043d\u0438\u043a \u041f\u043b\u0435\u0442\u0438', the database says 'Scourge Guard'"
   ],
   [
    "held",
@@ -75607,6 +76776,13 @@
    "held",
    "uf32e8563464f",
    "npc",
+   "9558",
+   "name '\u041e\u0442\u0448\u0432\u0430\u0440\u0442\u0443\u0439', the database says 'Grimble'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "npc",
    "9559",
    "name '\u0413\u0440\u0438\u0437\u0437\u043b\u043e\u0443', the database says 'Grizzlowe'"
   ],
@@ -75721,6 +76897,20 @@
    "obj",
    "106318",
    "name '\u041f\u043e\u0431\u0438\u0442\u044b\u0439 \u0441\u0443\u043d\u0434\u0443\u043a', the database says 'Battered Chest'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "106638",
+   "name '\u0414\u0435\u0440\u0435\u0432\u044f\u043d\u043d\u044b\u0439 \u0441\u0442\u0443\u043b', the database says 'Wooden Chair'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "107041",
+   "name '\u0414\u0435\u0440\u0435\u0432\u044f\u043d\u043d\u044b\u0439 \u0441\u0442\u0443\u043b', the database says 'Wooden Chair'"
   ],
   [
    "held",
@@ -75874,6 +77064,13 @@
    "uf32e8563464f",
    "obj",
    "143989",
+   "name '\u041f\u043e\u0447\u0442\u043e\u0432\u044b\u0439 \u044f\u0449\u0438\u043a', the database says 'Mailbox'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "144125",
    "name '\u041f\u043e\u0447\u0442\u043e\u0432\u044b\u0439 \u044f\u0449\u0438\u043a', the database says 'Mailbox'"
   ],
   [
@@ -76377,6 +77574,13 @@
    "held",
    "uf32e8563464f",
    "obj",
+   "175731",
+   "name '\u0418\u0437\u0433\u043d\u0430\u043d\u0438\u0435 \u0412\u044b\u0441\u0448\u0438\u0445 \u044d\u043b\u044c\u0444\u043e\u0432', the database says 'Exile of the High Elves'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
    "175734",
    "name '\u0410\u0440\u0430\u0442\u043e\u0440 \u0438 \u0422\u0440\u043e\u043b\u043b\u044c\u0441\u043a\u0438\u0435 \u0412\u043e\u0439\u043d\u044b', the database says 'Arathor and the Troll Wars'"
   ],
@@ -76699,6 +77903,13 @@
    "held",
    "uf32e8563464f",
    "obj",
+   "178825",
+   "name '\u041a\u0430\u043c\u0435\u043d\u044c \u0432\u0441\u0442\u0440\u0435\u0447', the database says 'Meeting Stone'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
    "178832",
    "name '\u041a\u0430\u043c\u0435\u043d\u044c \u0432\u0441\u0442\u0440\u0435\u0447', the database says 'Meeting Stone'"
   ],
@@ -76904,6 +78115,48 @@
    "obj",
    "20807",
    "name '\u0414\u0440\u0435\u0432\u043d\u044f\u044f \u0436\u0430\u0440\u043e\u0432\u043d\u044f', the database says 'Ancient Brazier'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "20925",
+   "name '\u0421\u0443\u043d\u0434\u0443\u0447\u043e\u043a \u043a\u0430\u043f\u0438\u0442\u0430\u043d\u0430', the database says \"Captain's Footlocker\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "20985",
+   "name '\u0420\u044b\u0445\u043b\u0430\u044f \u0437\u0435\u043c\u043b\u044f', the database says 'Loose Dirt'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "20992",
+   "name '\u0427\u0435\u0440\u043d\u044b\u0439 \u0449\u0438\u0442', the database says 'Black Shield'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "21015",
+   "name '\u0421\u043b\u0435\u0434\u044b \u043a\u043e\u043f\u044b\u0442', the database says 'Hoofprints'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "21016",
+   "name '\u0421\u043b\u0435\u0434\u044b \u043a\u043e\u043f\u044b\u0442', the database says 'Hoofprints'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "21042",
+   "name '\u041a\u043e\u043a\u0430\u0440\u0434\u0430 \u0422\u0435\u0440\u0430\u043c\u043e\u0440\u0441\u043a\u043e\u0439 \u0441\u0442\u0440\u0430\u0436\u0438', the database says 'Theramore Guard Badge'"
   ],
   [
    "held",
@@ -77163,6 +78416,13 @@
    "obj",
    "423898",
    "name '\u0417\u0430\u0433\u0430\u0434\u043e\u0447\u043d\u0430\u044f \u043a\u043d\u0438\u0433\u0430', the database says 'Mysterious Book'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "obj",
+   "423900",
+   "name '\u041e\u0442\u0441\u044b\u0440\u0435\u0432\u0448\u0430\u044f \u043a\u043d\u0438\u0433\u0430', the database says 'Waterlogged Book'"
   ],
   [
    "held",
@@ -77847,8 +79107,22 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "1048",
+   "title '\u0412 \u043c\u043e\u043d\u0430\u0441\u0442\u044b\u0440\u044c \u0410\u043b\u043e\u0433\u043e \u043e\u0440\u0434\u0435\u043d\u0430', the database says 'Into The Scarlet Monastery'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "1098",
    "title '\u041f\u0440\u043e\u043f\u0430\u0432\u0448\u0438\u0435 \u0441\u0442\u0440\u0430\u0436\u0438 \u0441\u043c\u0435\u0440\u0442\u0438', the database says 'Deathstalkers in Shadowfang'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1102",
+   "title '\u041e\u0442\u043c\u0449\u0435\u043d\u0438\u0435 \u0433\u0440\u044f\u0434\u0435\u0442!', the database says 'A Vengeful Fate'"
   ],
   [
    "held",
@@ -77875,6 +79149,13 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "1109",
+   "title '\u0413\u0440\u0443\u0434\u044b \u0433\u0443\u0430\u043d\u043e', the database says 'Going, Going, Guano!'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "1110",
    "title '\u041e\u0431\u043b\u043e\u043c\u043a\u0438 \u0431\u043e\u043b\u0438\u0434\u043e\u0432', the database says 'Rocket Car Parts'"
   ],
@@ -77891,6 +79172,13 @@
    "qst",
    "1112",
    "title '\u0414\u0435\u0442\u0430\u043b\u0438 \u0434\u043b\u044f \u041a\u0440\u0435\u0439\u0432\u0435\u043b\u0430', the database says 'Parts for Kravel'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1113",
+   "title '\u0421\u0435\u0440\u0434\u0446\u0430 \u0414\u043e\u0431\u043b\u0435\u0441\u0442\u0438', the database says 'Hearts of Zeal'"
   ],
   [
    "held",
@@ -77933,6 +79221,13 @@
    "qst",
    "1136",
    "title '\u041b\u0435\u0434\u043e\u0447\u0440\u0435\u0432', the database says 'Frostmaw'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1144",
+   "title '\u0418\u043c\u043f\u043e\u0440\u0442\u0435\u0440 \u0412\u0438\u043b\u043b\u0438\u043a\u0441', the database says 'Willix the Importer'"
   ],
   [
    "held",
@@ -78029,6 +79324,13 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "1177",
+   "title '\u041c\u043e\u044f \u0433\u043e\u043b\u043e\u0434\u043d\u044b\u0439!', the database says 'Hungry!'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "1178",
    "title '\u0413\u043e\u0431\u043b\u0438\u043d\u0441\u043a\u0430\u044f \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430', the database says 'Goblin Sponsorship'"
   ],
@@ -78087,6 +79389,125 @@
    "qst",
    "1197",
    "title '\u0421\u0432\u044f\u0449\u0435\u043d\u043d\u043e\u0435 \u043f\u043b\u0430\u043c\u044f', the database says 'The Sacred Flame'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1201",
+   "title '\u0422\u0435\u0440\u0430\u043c\u043e\u0440\u0441\u043a\u0438\u0435 \u0448\u043f\u0438\u043e\u043d\u044b', the database says 'Theramore Spies'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1202",
+   "title '\u0414\u043e\u043a\u0438 \u0422\u0435\u0440\u0430\u043c\u043e\u0440\u0430', the database says 'The Theramore Docks'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1203",
+   "title '\u042f\u0440\u043b\u0443 \u043d\u0443\u0436\u0435\u043d \u043a\u043b\u0438\u043d\u043e\u043a', the database says 'Jarl Needs a Blade'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1206",
+   "title '\u042f\u0440\u043b\u0443 \u043d\u0443\u0436\u043d\u044b \u0433\u043b\u0430\u0437\u0430', the database says 'Jarl Needs Eyes'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1218",
+   "title '\u0410\u0440\u043e\u043c\u0430\u0442\u043d\u044b\u0435 \u0441\u043f\u0435\u0446\u0438\u0438', the database says 'Soothing Spices'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1221",
+   "title '\u041a\u043e\u0440\u043d\u0438 \u0421\u0438\u043d\u0435\u043b\u0438\u0441\u0442\u0430', the database says 'Blueleaf Tubers'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1238",
+   "title '\u041f\u043e\u0442\u0435\u0440\u044f\u043d\u043d\u044b\u0439 \u0440\u0430\u043f\u043e\u0440\u0442', the database says 'The Lost Report'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1239",
+   "title '\u041e\u0442\u0440\u0443\u0431\u043b\u0435\u043d\u043d\u0430\u044f \u0413\u043e\u043b\u043e\u0432\u0430', the database says 'The Severed Head'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1240",
+   "title '\u0422\u0440\u043e\u043b\u043b\u044c-\u0437\u043d\u0430\u0445\u0430\u0440\u044c', the database says 'The Troll Witchdoctor'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1251",
+   "title '\u0427\u0435\u0440\u043d\u044b\u0439 \u0449\u0438\u0442', the database says 'The Black Shield'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1268",
+   "title '\u041f\u043e\u0434\u043e\u0437\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u0441\u043b\u0435\u0434\u044b \u043a\u043e\u043f\u044b\u0442', the database says 'Suspicious Hoofprints'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1269",
+   "title '\u041b\u0435\u0439\u0442\u0435\u043d\u0430\u043d\u0442 \u041f\u0430\u0432\u0430\u043b \u0420\u0438\u0442', the database says 'Lieutenant Paval Reethe'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1273",
+   "title '\u0414\u043e\u043f\u0440\u043e\u0441 \u0420\u0438\u0442\u0430', the database says 'Questioning Reethe'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1276",
+   "title '\u0427\u0435\u0440\u043d\u044b\u0439 \u0429\u0438\u0442', the database says 'The Black Shield'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1321",
+   "title '\u0427\u0435\u0440\u043d\u044b\u0439 \u0449\u0438\u0442', the database says 'The Black Shield'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1322",
+   "title '\u0427\u0435\u0440\u043d\u044b\u0439 \u0429\u0438\u0442', the database says 'The Black Shield'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "1323",
+   "title '\u0427\u0435\u0440\u043d\u044b\u0439 \u0429\u0438\u0442', the database says 'The Black Shield'"
   ],
   [
    "held",
@@ -78379,8 +79800,29 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "232",
+   "title '\u041f\u043e\u0441\u044b\u043b\u043a\u0430 \u0434\u043b\u044f \u0430\u043f\u0442\u0435\u043a\u0430\u0440\u044f \u0417\u0438\u043d\u0433', the database says 'Errand for Apothecary Zinge'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "238",
+   "title '\u041f\u043e\u0441\u044b\u043b\u043a\u0430 \u0434\u043b\u044f \u0430\u043f\u0442\u0435\u043a\u0430\u0440\u044f \u0417\u0438\u043d\u0433', the database says 'Errand for Apothecary Zinge'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "24",
    "title '\u0413\u043e\u043b\u043e\u0432\u0430 \u0422\u0435\u043d\u0443\u043c\u0431\u0440\u044b', the database says \"Shadumbra's Head\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "243",
+   "title '\u041f\u043e\u0445\u043e\u0434 \u0432 \u043f\u0443\u0441\u0442\u044b\u043d\u044e', the database says 'Into the Field'"
   ],
   [
    "held",
@@ -78451,6 +79893,13 @@
    "qst",
    "2953",
    "title '\u0420\u0430\u0431\u043e\u0442\u0430 \u0434\u043b\u044f \u0427\u0438\u0441\u0442\u0435\u0440\u0430', the database says 'More Sparklematic Action'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "3341",
+   "title '\u0414\u0430 \u0441\u0433\u0438\u043d\u0435\u0442 \u0425\u043b\u0430\u0434\u043e\u0432\u0435\u0439', the database says 'Bring the End'"
   ],
   [
    "held",
@@ -78577,6 +80026,13 @@
    "qst",
    "4904",
    "title '\u0414\u043e\u043b\u0433\u043e\u0436\u0434\u0430\u043d\u043d\u0430\u044f \u0441\u0432\u043e\u0431\u043e\u0434\u0430', the database says 'Free at Last'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "495",
+   "title '\u041a\u043e\u0440\u043e\u043d\u0430 \u0412\u043e\u043b\u0438', the database says 'The Crown of Will'"
   ],
   [
    "held",
@@ -79037,6 +80493,20 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "6521",
+   "title '\u041d\u0435\u0447\u0435\u0441\u0442\u0438\u0432\u044b\u0439 \u0441\u043e\u044e\u0437', the database says 'An Unholy Alliance'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "6522",
+   "title '\u041d\u0435\u0447\u0435\u0441\u0442\u0438\u0432\u044b\u0439 \u0441\u043e\u044e\u0437', the database says 'An Unholy Alliance'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "6544",
    "title '\u041d\u0430\u043b\u0435\u0442 \u0422\u043e\u0440\u0435\u043a\u0430', the database says \"Torek's Assault\""
   ],
@@ -79205,8 +80675,22 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "78142",
+   "title '\u0417\u0430\u0433\u043e\u0432\u043e\u0440\u044b \u0438 \u0447\u0430\u0440\u044b', the database says 'Bewitchments and Glamours'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "78149",
    "title '\u042f\u0440\u043e\u0441\u0442\u044c \u0437\u0435\u043c\u043b\u0438', the database says 'Fury of the Land'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "78150",
+   "title '\u041f\u043e\u043a\u0440\u043e\u0432\u0438\u0442\u0435\u043b\u044c \u0431\u0438\u0431\u043b\u0438\u043e\u0442\u0435\u043a\u0438', the database says 'Friend of the Library'"
   ],
   [
    "held",
@@ -79261,6 +80745,34 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "79947",
+   "title '\u0413\u0435\u043e\u043c\u0430\u043d\u0442\u0438\u044f: \u0438\u0441\u0442\u0438\u043d\u044b, \u0432\u044b\u0441\u0435\u0447\u0435\u043d\u043d\u044b\u0435 \u0432 \u043a\u0430\u043c\u043d\u0435', the database says 'Geomancy: The Stone-Cold Truth'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "79950",
+   "title '\u0414\u0435\u043c\u043e\u043d\u044b \u0438 \u0432\u044b', the database says 'Demons and You'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "79952",
+   "title '\u0420\u0432\u043b-\u0440\u0432\u043b-\u0440\u0432\u043b!', the database says 'RwlRwlRwlRwl!'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "79953",
+   "title '\u0414\u0435\u043c\u043e\u043d\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043f\u0438\u0442\u043e\u043c\u0446\u044b: \u0441\u043e\u0434\u0435\u0440\u0436\u0430\u043d\u0438\u0435 \u0438 \u0443\u0445\u043e\u0434 \u0434\u043b\u044f \u043b\u0443\u0434\u0434\u0438\u0442\u043e\u0432', the database says \"A Ludite's Guide to Caring for Your Demonic Pet\""
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "79974",
    "title '\u041c\u043e\u043a\u0440\u0430\u044f \u0440\u0430\u0431\u043e\u0442\u0430', the database says 'Wet Job'"
   ],
@@ -79291,6 +80803,13 @@
    "qst",
    "80001",
    "title '\u0420\u0430\u0441\u0442\u043e\u043f\u043a\u0430', the database says 'Rekindle'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "81947",
+   "title '\u041a\u0440\u043e\u0432\u0430\u0432\u043e\u0435 \u0441\u0432\u044f\u0442\u0438\u043b\u0438\u0449\u0435', the database says 'Sanguine Sorcery'"
   ],
   [
    "held",
@@ -79597,6 +81116,13 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "96988",
+   "title '\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u0441\u0438\u043b\u044b', the database says 'Source of Power'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "97047",
    "title '\u041a\u043e\u043a \u0432 \u043a\u043b\u0435\u0442\u043a\u0435', the database says 'The Cook in the Cage'"
   ],
@@ -79674,6 +81200,13 @@
    "held",
    "uf32e8563464f",
    "qst",
+   "97985",
+   "title '\u0413\u0440\u043e\u0445\u043e\u0447\u0443\u0449\u0438\u0435 \u0441\u0435\u0440\u0434\u0446\u0430', the database says 'Thundering Hearts'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
    "98069",
    "title '\u0423\u043a\u0440\u0430\u0434\u0435\u043d\u043d\u044b\u0435 \u043f\u0440\u0438\u043f\u0430\u0441\u044b \u0412\u043e\u043b\u044c\u043d\u043e\u0433\u043e \u0412\u0435\u0442\u0440\u0430', the database says 'Stolen Freewind Supplies'"
   ],
@@ -79697,6 +81230,13 @@
    "qst",
    "98095",
    "title '\u0426\u0435\u043d\u043d\u044b\u0435 \u0442\u043e\u0447\u043a\u0438', the database says 'Valuable Vantages'"
+  ],
+  [
+   "held",
+   "uf32e8563464f",
+   "qst",
+   "98192",
+   "title '\u0421\u0434\u0438\u0440\u0430\u0439 \u043a\u043e\u0436\u0443 \u0430\u043a\u043a\u0443\u0440\u0430\u0442\u043d\u043e, \u043d\u043e \u0441\u0438\u043b\u044c\u043d\u043e', the database says 'Skin Careful, Skin Sharp'"
   ],
   [
    "held",
@@ -79818,8 +81358,8 @@
    "removed": 2
   },
   "u526e7d695fad": {
-   "held": 113,
-   "ok": 3985,
+   "held": 116,
+   "ok": 4165,
    "removed": 35
   },
   "u61d6b1f8015a": {
@@ -79828,8 +81368,8 @@
    "removed": 0
   },
   "u673856c8f840": {
-   "held": 92,
-   "ok": 2707,
+   "held": 91,
+   "ok": 2713,
    "removed": 65
   },
   "u6dc422ef42ba": {
@@ -79848,13 +81388,13 @@
    "removed": 76
   },
   "u8c967cb1ffe0": {
-   "held": 1626,
-   "ok": 964,
+   "held": 1654,
+   "ok": 983,
    "removed": 0
   },
   "u93a104862cce": {
    "held": 0,
-   "ok": 2549,
+   "ok": 2591,
    "removed": 74
   },
   "u9d49447a6009": {
@@ -79865,6 +81405,11 @@
   "ua33bbe570418": {
    "held": 57,
    "ok": 2534,
+   "removed": 0
+  },
+  "uaa16cc386245": {
+   "held": 9,
+   "ok": 64,
    "removed": 0
   },
   "uae51eaa1f37e": {
@@ -79898,8 +81443,8 @@
    "removed": 0
   },
   "uf32e8563464f": {
-   "held": 3331,
-   "ok": 3725,
+   "held": 3512,
+   "ok": 3993,
    "removed": 1
   },
   "ufd99585026ee": {
