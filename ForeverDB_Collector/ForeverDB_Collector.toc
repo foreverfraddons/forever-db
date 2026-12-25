@@ -6,7 +6,7 @@
 ## IconTexture: Interface\AddOns\ForeverDB_Collector\icon
 ## X-Extra-Files: icon.tga
 ## Author: Fatedfr
-## Version: 2026.12.25.328
+## Version: 2026.12.25.329
 ## SavedVariables: DBCollectorData, ForeverDBBugs, DBCollectorLocal
 ## OptionalDeps: ForeverDB
 ## X-License: GPL-3.0
