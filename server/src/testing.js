@@ -57,7 +57,8 @@ function cleanEv(ev) {
   const n = {};
   if (ev.n && typeof ev.n === "object") for (const [k, v] of Object.entries(ev.n).slice(0, 12)) if (k.length <= 80 && PROOF.test(k)) n[k] = Math.max(0, Math.min(36000, Math.ceil(Number(v) || 0)));
   const num = (v, hi) => Math.max(0, Math.min(hi, Math.floor(Number(v) || 0)));
-  return { t: num(ev.t, 86400), need: num(ev.need, 86400), st: num(ev.st, 4e9) || 0, ok: sig(ev.ok), miss: sig(ev.miss), n,
+  // need = 0: every step ticked and every sign seen (addon 1.3.0, R-3); a missing need stays null, never a 0
+  return { t: num(ev.t, 86400), need: ev.need === undefined || ev.need === null || ev.need === "" ? null : num(ev.need, 86400), st: num(ev.st, 4e9) || 0, ok: sig(ev.ok), miss: sig(ev.miss), n,
     shots: (Array.isArray(ev.shots) ? ev.shots : []).map((v) => num(v, 4e9)).filter(Boolean).slice(0, 6) };
 }
 const clampInt = (v, lo, hi, d) => { const n = Number(v); return Number.isInteger(n) && n >= lo && n <= hi ? n : d; };
@@ -293,15 +294,20 @@ export class Testing {
     const fail = row.r !== "ok";
     if (!ev) why.push("Nothing seen in game (answered without the test running)");
     else {
+      let seenOne = false;                                                 // at least one of the test's signs really there
       for (const sgn of test.pr || []) {
         const { k, need } = needOf(sgn);
-        if (fail && (k === "window" || k === "picture")) continue;
         let have = Math.ceil(Number(ev.n[sgn]) || 0);
         if (k === "picture") have = Math.min(have, row.pics || 0);          // only pictures that really arrived count
-        if (!ev.ok.includes(sgn) || have < need) why.push("Not seen: " + sgn + " (" + have + " of " + need + ")");
+        const there = ev.ok.includes(sgn) && have >= need;
+        if (fail && (k === "window" || k === "picture")) { if (there && k === "window") seenOne = true; continue; }   // (a seen window counts for "Not working")
+        if (there) seenOne = true;
+        else why.push("Not seen: " + sgn + " (" + have + " of " + need + ")");
       }
+      // every step ticked (need = 0) with a sign really seen: done before the time is up (R-3); a test with only a question still needs the time
+      const stepsDone = ev.need === 0 && seenOne;
       const tn = timeNeed(test.m, row.r);
-      if (ev.t < tn) why.push(`Played ${ev.t} s of ${tn} s`);
+      if (ev.t < tn && !stepsDone) why.push(`Played ${ev.t} s of ${tn} s`);
       // (the answer's time can't be later than when it arrived: a time set ahead can't make room for more play)
       const at = Math.min(row.at || 0, Math.floor((row.recv || Date.now()) / 1000));
       if (!ev.st) why.push("Start time not seen");
@@ -355,6 +361,15 @@ export class Testing {
   }
 
   // ------------------------------------------------------------------ testers
+  // R-3: answers sent before the server knew need = 0 are worked out again, once
+  stepsDoneOnce() {
+    if (this.hub.one("SELECT v FROM meta WHERE k = 'testing_r3'")) return false;
+    // (CC Tester 1.2.0's Proof.lua always sent need >= 10, so a stored 0 is a real "all steps done")
+    const rows = this.hub.rows("SELECT w, id, rev FROM tresults WHERE c = 'wait' AND void IS NULL AND ev LIKE '%\"need\":0,%'");
+    for (const r of rows) this.recheck(r.w, r.id, r.rev);
+    this.hub.sql.exec("INSERT INTO meta (k, v) VALUES ('testing_r3', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
+    return rows.length > 0;
+  }
   shared(v) {
     if (this.cache && this.cache.v === v) return this.cache.value;
     this.sweep();
@@ -408,6 +423,8 @@ export class Testing {
     return value;
   }
   state(url, w) {
+    // (the one-off R-3 recheck: one meta row per server start, then nothing; it bumps the version so every app fetches again)
+    if (!this.r3done) { this.r3done = true; if (this.stepsDoneOnce()) this.bump(); }
     const v = this.ver();
     const asked = url.searchParams.get("v");
     // the app's own check: the version and who it is (a tester removed or added changes the answer)

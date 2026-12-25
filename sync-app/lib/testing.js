@@ -144,7 +144,8 @@ function cleanEv(ev) {
   const sig = (a) => list(a).filter((x) => typeof x === "string" && x.length <= 80 && PROOF.test(x)).slice(0, 8);
   const n = {};
   if (ev.n && typeof ev.n === "object" && !Array.isArray(ev.n)) for (const [k, v] of Object.entries(ev.n).slice(0, 12)) if (k.length <= 80 && PROOF.test(k)) n[k] = Math.max(0, Math.min(36000, Math.ceil(num(v))));
-  return { t: Math.max(0, Math.floor(num(ev.t))), need: Math.max(0, Math.floor(num(ev.need))), st: Math.max(0, Math.floor(num(ev.st))), ok: sig(ev.ok), miss: sig(ev.miss), n,
+  // (need = 0: every step ticked, R-3; missing stays null so the server never takes it for a 0)
+  return { t: Math.max(0, Math.floor(num(ev.t))), need: ev.need === undefined || ev.need === null ? null : Math.max(0, Math.floor(num(ev.need))), st: Math.max(0, Math.floor(num(ev.st))), ok: sig(ev.ok), miss: sig(ev.miss), n,
     shots: list(ev.shots).map((x) => Math.floor(num(x))).filter((x) => x > 0).slice(0, 6) };
 }
 // which answers go to the server: not confirmed at this time yet; a refused one only again when the test list or its

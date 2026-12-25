@@ -246,6 +246,7 @@ const devTests = (async () => {
   check("testing: answers read from every account (a broken file skipped)", mine.length === 2 && m1 && m1.r === "fail" && m1.u === -1 && m1.x === 'Broke "here"\nsecond line é' && m1.got === true && m1.lv === 60);
   const st = { got: { abcdefghijk1: 1766000000 }, failed: {} };
   check("testing: what the game saw read and cleaned", m1.ev && m1.ev.t === 61 && m1.ev.ok.join() === "fight:3" && m1.ev.n["fight:3"] === 3 && m1.ev.shots[0] === 1766000010 && Array.isArray(m1.ev.miss), m1.ev);
+  check("testing: a missing time needed stays apart from 0 (all steps done)", testing.cleanEv({ t: 5 }).need === null && testing.cleanEv({ t: 5, need: 0 }).need === 0 && testing.cleanEv({ need: 120 }).need === 120);
   check("testing: confirmed ones aren't sent again", testing.pending(mine, st, 1).map((m) => m.rid).join() === "abcdefghijk3");
   st.failed.abcdefghijk3 = { why: "no", at: 1766000500, v: 1 };
   check("testing: a refused one waits for a new list or a new answer", !testing.pending(mine, st, 1).length && testing.pending(mine, st, 2).length === 1);

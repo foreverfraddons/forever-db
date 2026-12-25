@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.33",
+    "date": "2026-12-25",
+    "lines": [
+      "Testing: a test marked done in CC Tester with every step ticked now counts right away, even before its timer runs out (as long as the game saw what the test asks for).",
+      "Dev portal: the release version now also shows for B.O.A.B., EverArrow and CC Tester."
+    ]
+  },
+  {
     "version": "1.0.32",
     "date": "2026-12-24",
     "lines": [

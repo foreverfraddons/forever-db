@@ -356,7 +356,7 @@ function openWaiting(key) {
   else {
     const facts = el("div", "facts");
     const mins = (s) => (s >= 60 ? Math.floor(s / 60) + " min " : "") + (s % 60) + " s";
-    facts.append(fact("Time played", `${mins(ev.t)} of ${mins(ev.need || 0)}`), fact("Started", ev.st ? new Date(ev.st * 1000).toLocaleString() : "-"), fact("Answered", new Date(x.at * 1000).toLocaleString()));
+    facts.append(fact("Time played", ev.need === 0 ? `${mins(ev.t)}, all steps done` : `${mins(ev.t)} of ${mins(ev.need || 0)}`), fact("Started", ev.st ? new Date(ev.st * 1000).toLocaleString() : "-"), fact("Answered", new Date(x.at * 1000).toLocaleString()));
     v.append(facts);
     const signs = el("ul", "steps");
     for (const sg of t.pr || []) { const have = (ev.n || {})[sg] || 0; signs.append(el("li", "", ((ev.ok || []).includes(sg) ? "✓ " : "✗ ") + String(sg).split("=").pop() + " (" + have + ")")); }

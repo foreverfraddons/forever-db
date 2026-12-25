@@ -1246,8 +1246,15 @@ async function devFollowTick() {
   } finally { devFollowBusy = false; }
 }
 // release version of each repo's main folder (folder named like the repository, else the repo name itself)
+// (R-2: repos whose folder has another name are listed under the repository's name too)
+const REPO_FOLDER = { BOAB: "CCBOAB", Testerfr: "CCTester" };
+function releaseVersions(wow) {
+  const out = devrepos.versions(wow, ["Questicus", "EyeKneed", "iNeed", "CommandCenter", "HealAssist", "GuildRaffle", "EverArrow", "CCBOAB", "CCTester"]);
+  for (const [repo, folder] of Object.entries(REPO_FOLDER)) if (out[folder]) out[repo] = out[folder];
+  return out;
+}
 const devPublic = () => Object.assign({}, devState, { appVersion: app.getVersion(),
-  release: col.isWowPath(settings.wowPath) ? devrepos.versions(settings.wowPath, ["Questicus", "EyeKneed", "iNeed", "CommandCenter", "HealAssist", "GuildRaffle"]) : {},
+  release: col.isWowPath(settings.wowPath) ? releaseVersions(settings.wowPath) : {},
   installed: col.isWowPath(settings.wowPath) ? devrepos.status(settings.wowPath) : {}, follow: settings.devFollow || {} });
 ipcMain.handle("dev-me", async () => { await devMe(); return devPublic(); });
 ipcMain.handle("dev-login", async (_, name, password) => {
