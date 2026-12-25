@@ -21,6 +21,10 @@ const DEFAULT_REPOS = [
   ["foreverfraddons/CommandCenter", "Command Center"],
   ["foreverfraddons/HealAssist", "HealAssist"],
 ];
+// added after the list was seeded: each goes in once, so one the owner removes with his admin tool stays removed
+const LATER_REPOS = [
+  ["foreverfraddons/BOAB", "B.O.A.B."],
+];
 const CACHE_MS = 30000;
 
 const json = (data, status = 200, extra = {}) =>
@@ -70,6 +74,12 @@ export class Dev {
     if (!hub.one("SELECT COUNT(*) AS n FROM devrepos").n && !hub.one("SELECT 1 AS x FROM devrepos WHERE repo = '-'")) {
       for (const [repo, name] of DEFAULT_REPOS) sql.exec("INSERT OR IGNORE INTO devrepos (repo, name, added) VALUES (?, ?, ?)", repo, name, Date.now());
       sql.exec("INSERT OR IGNORE INTO devrepos (repo, name, added) VALUES ('-', 'seeded', ?)", Date.now());   // seed once only
+    }
+    for (const [repo, name] of LATER_REPOS) {
+      const key = "devrepo:" + repo;
+      if (hub.one("SELECT 1 AS x FROM meta WHERE k = ?", key)) continue;
+      if (!hub.one("SELECT 1 AS x FROM devrepos WHERE lower(repo) = lower(?)", repo)) sql.exec("INSERT INTO devrepos (repo, name, added) VALUES (?, ?, ?)", repo, name, Date.now());
+      sql.exec("INSERT OR IGNORE INTO meta (k, v) VALUES (?, '1')", key);
     }
   }
 
