@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-24",
  "blue": [
   {
    "id": "b1222",
@@ -283,6 +283,21 @@
   }
  ],
  "eco": [
+  {
+   "id": "eprices51",
+   "date": "2026-12-24",
+   "title": "Herbs and flasks fell, Dark Iron rose",
+   "kind": "news",
+   "state": "falls",
+   "url": "https://umbralmarket.com/forever/market/report/2026-w51",
+   "intro": "Auction house prices from December 14 to 20, as one price site measured them for Alliance on PvE realms in the US and Europe. Your realm can differ.",
+   "steps": [
+    "Dreamfoil lost 45 to 50%, from about 73 silver to 37 to 40. Plaguebloom and Blindweed fell by 38 to 52%.",
+    "Black Lotus is about a third cheaper. The big raid flasks cost around 40% less, so making them to sell brings less too.",
+    "Dark Iron Ore went up 42 to 55%, to about 58 to 62 silver each.",
+    "Cured Rugged Hide fell by 36 to 50%. Look at your own auction house before you farm or sell."
+   ]
+  },
   {
    "id": "e1222",
    "date": "2026-12-22",
