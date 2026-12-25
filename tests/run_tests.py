@@ -1491,6 +1491,43 @@ def feature_checks(tmp, check):
     gone = F.crafted_drops(dc)
     check("R-15: crafted gear with no chance anywhere leaves the drops, everything else stays",
           gone == [[1, "Made Helm", 2], [5, "Chest too", 2]] and set(dc["drop"]) == {2, 3, 4, 6, 7, 8} and set(dc["odrop"]) == {6})
+    # R-16: heights on the terrain under a city aren't given out; the recording and the sighting stay
+    left = []
+    zs = {"c1": [[1, 100, 100, 20.0, 500, 500, 90.0]], "c2": [[1, 100, 100, 20.0, 104, 100, 0.0]], "c3": [[0, 100, 100, 20.0]], "c5": [[1, 100, 100, 6.0]]}
+    row = lambda x, y, z, u="u1", n=1: (1, x, y, z, n, u)
+    hw = {"c1": [row(102, 100, -4), row(102, 100, -4, "u2"), row(101, 101, 19), row(300, 300, -4)], "c2": [row(102, 100, -4)],
+          "c3": [row(102, 100, -4)], "c4": [row(102, 100, -4)], "c5": [row(100, 100, 0.0), row(100, 100, 12.1)], "c6": [row(1, 1, 1)]}
+    iw = F.heights(hw, zs, left)
+    check("R-16: a height off every spawn within 10 yd goes, any other stays (another spawn's floor, another map, no spawn near, 6 yd)",
+          [p[1:4] for p in iw["c1"]] == [[101, 101, 19], [300, 300, -4]] and all(k in iw for k in ("c2", "c3", "c4", "c6"))
+          and [p[3] for p in iw["c5"]] == [0.0] and [p[0] for p in left] == ["c1", "c5"])
+    low = F.heights({"c1": [row(100 + 4 * i, 100, -4, "u%d" % j) for i in range(-2, 3) for j in range(3)] + [row(100, 100, 20)]}, zs)
+    check("R-16: wrong heights don't push the right one off the list", low == {"c1": [[1, 100, 100, 20, 1]]})
+    sp16 = {"spw": {"c1": [[1, 100, 100]]}, "spwz": {"c1": [[1, 100, 100, 20.0]]}}
+    x16 = {"hz": {"c1": [row(102, 100, -4)]}, "npcmiss": {"c1": {(1, 100, 100): {"a": (T0, {"s1"}), "b": (T0, {"s2"}), "c": (T0, {"s3"})}}}}
+    sp16["ihz"] = F.heights(x16["hz"], sp16["spwz"])
+    check("R-16: somebody who stood there still confirms the NPC (npcok), marks don't take him out",
+          sp16["ihz"] == {} and F.presence(sp16, x16, None, T0 + 60) == ({}, {"c1": [[1, 100, 100]]}))
+    # R-17: the addon has every seller, quest and chest of an item
+    import slice as SL
+    spec = json.load(open(os.path.join(ROOT, "slices", "forever.json"), encoding="utf-8"))
+    d17 = {"vend": {2320: list(range(1, 131))}, "rew": {5: list(range(1, 60))}, "odrop": {6: [[i, 100 - i] for i in range(60)]},
+           "drop": {7: [[i, 900 - i] for i in range(100)]}, "seen": {"c90": {"7": [1, 2]}}}
+    s17 = SL.make_slice(d17, spec)
+    check("R-17: no limit on vend, rew and odrop; drop keeps its best 40 and what was recorded",
+          len(s17["vend"][2320]) == 130 and len(s17["rew"][5]) == 59 and len(s17["odrop"][6]) == 120 and len(s17["drop"][7]) == 82)
+    # Questicus V2 2026-12-24: no character names in recorded/ (a public repo)
+    rd = os.path.join(tmp, "names"); os.makedirs(rd)
+    st = lambda *n: [["t", i] for i in n]
+    code = B.name_code("Testchar-Some Realm")
+    json.dump({"route": {"Testchar-Some Realm": st(1, 2), code: st(2, 3), "Other-": st(9)}, "gold": {"1": 2}}, open(os.path.join(rd, "qrec-a.QuesticusCollect.json"), "w"))
+    got = B.keep_recordings([("x/qrec-a.lua", "QuesticusCollect", {"route": {"Testchar-Some Realm": st(3, 4)}}),
+                             ("x/qrec-b.lua", "QuesticusCollect", {"route": {"New One-R": st(5)}})], rd)
+    text = "".join(open(os.path.join(rd, f)).read() for f in os.listdir(rd))
+    check("names: the route log goes under Questicus' number, in kept files and new ones, no step lost, the rest as it was",
+          got[0][2] == {"route": {code: st(1, 2, 3, 4), B.name_code("other-"): st(9)}, "gold": {"1": 2}}
+          and got[1][2] == {"route": {B.name_code("new one-r"): st(5)}} and not re.search("Testchar|Other|New One", text)
+          and B.name_code("ab") == "#%d" % ((5381 * 33 + 97) * 33 + 98))
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))

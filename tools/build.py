@@ -212,6 +212,28 @@ def json_keys(v):
     return v
 
 
+def name_code(k):
+    """Questicus' number for a character (its Author.lua hash of "name-realm", lower case): "#719441572" """
+    h = 5381
+    for b in str(k).encode("utf-8").lower():         # (bytes: only A-Z go down, like Lua's lower)
+        h = (h * 33 + b) % 4294967296
+    return "#%d" % h
+
+
+def no_names(v):
+    """Questicus' route log had the character's name as its key before its repo update #339: the number Questicus writes
+    now goes in its place, here and in what older versions still send (this repo is public). No step is lost."""
+    r = v.get("route") if isinstance(v, dict) else None
+    if not isinstance(r, dict) or all(str(k).startswith("#") for k in r):
+        return v
+    out = {k: s for k, s in r.items() if str(k).startswith("#")}
+    for k, steps in sorted((str(k), s) for k, s in r.items() if not str(k).startswith("#")):
+        c = name_code(k)
+        # (what is under the number already was logged later)
+        out[c] = high_water(steps, out[c], ("route", c)) if c in out else steps
+    return dict(v, route=out)
+
+
 AH_TABLES = ("ah", "ahsold", "ahseen")
 
 
@@ -226,17 +248,27 @@ def keep_recordings(recs, folder):
         with open(path, encoding="utf-8") as f:
             kept[os.path.basename(path)[:-5]] = json.load(f)
     changed = 0
+
+    def write(name):
+        with open(os.path.join(folder, name + ".json"), "w", encoding="utf-8") as f:
+            json.dump(kept[name], f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)
+
+    for name, v in kept.items():
+        clean = no_names(v)
+        if clean is not v:
+            kept[name] = clean
+            write(name)
+            changed += 1
     for path, var, v in recs:
         name = "%s.%s" % (os.path.splitext(os.path.basename(path))[0], var)
-        v = json_keys(v)
+        v = no_names(json_keys(v))
         if isinstance(v, dict) and any(k in v for k in AH_TABLES):
             # auction house scans are archived by tools/economy.py (GitHub releases), never kept in git
             v = {k: x for k, x in v.items() if k not in AH_TABLES}
         merged = high_water(kept[name], v) if name in kept else v
         if kept.get(name) != merged:
             kept[name] = merged
-            with open(os.path.join(folder, name + ".json"), "w", encoding="utf-8") as f:
-                json.dump(merged, f, separators=(",", ":"), ensure_ascii=False, sort_keys=True)
+            write(name)
             changed += 1
     print("recordings kept: %d (%d updated) in %s" % (len(kept), changed, folder))
     return [(os.path.join(folder, n + ".json"), n.rsplit(".", 1)[-1], v) for n, v in sorted(kept.items())]
@@ -790,7 +822,9 @@ def apply_extra(db, x, names=frozenset()):
     if not x:
         return {}
     import features
-    db["ihz"] = features.heights(x.get("hz") or {})
+    wrong = []
+    db["ihz"] = features.heights(x.get("hz") or {}, db.get("spwz"), wrong)
+    print("heights: %d keys, %d spots on the wrong floor left out" % (len(db["ihz"]), len(wrong)))
     # (master only, for working out timetables: {route: [[s, w, m, realm, at], ...]}, oldest first)
     db["shipobs"] = {k: [v[q] for q in sorted(v, key=lambda q: (q[1], q[0]))] for k, v in sorted((x.get("ship") or {}).items())}
     db["idg"] = features.dungeon_learn(x.get("dg") or {}, names)
@@ -2107,7 +2141,7 @@ def more_tables(db, agg, recs=()):
                                                          row[1] if len(row) > 1 and row[1] else old[2]]
     db["ptrn"] = ptrn
 
-    # fvend[npc] = "f" / "d" / "fd": sells food / drink (every vendor, not capped like vend)
+    # fvend[npc] = "f" / "d" / "fd": sells food / drink
     food = {int(v) for v in ((db.get("spf") or {}).get("Food") or {}).values() if str(v).isdigit()}
     drink = {int(v) for v in ((db.get("spf") or {}).get("Drink") or {}).values() if str(v).isdigit()}
     fvend = {}
@@ -2302,7 +2336,7 @@ def more_tables(db, agg, recs=()):
             if c is not None:
                 p_["cost"] = c
                 costs += 1
-    # avend[npc] = "a" / "b" / "ab": sells arrows / bullets (every vendor, not capped like vend)
+    # avend[npc] = "a" / "b" / "ab": sells arrows / bullets
     item, avend = db.get("item") or {}, {}
     def ammo(i):
         r = item.get(i) if i in item else item.get(int(i)) if str(i).isdigit() else None

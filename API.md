@@ -43,7 +43,7 @@ for at least one more schema before it goes. Changes are announced in the releas
 | `GetItem(id)` | `{ id, name, quality, reqLevel, itemLevel, class, subclass, slot, icon }` |
 | `GetQuest(id)` | `{ id, title, level, minLevel, givers, enders ("c123" / "o45"), preQuestSingle, preQuestGroup, exclusiveTo, breadcrumbFor, nextInChain, flags (QuestFlags), gaps, secret }` |
 | `QuestFlags(id)` | `{ letters, breadcrumb, exclusive, unobtainable, noKnownStart, eventOnly, classOnly, allianceOnly, hordeOnly, repeatable }` - see `qflag` |
-| `GetDrops(item)` | `{ { source = "c123" / "o45" / "i67", chance (0-1, nil = rate unknown), looted (corpses / opens behind the chance, nil for server-database rates), recent = { chance, looted } (the last 4 weeks, when players recorded it) }, ... }` best chance first |
+| `GetDrops(item)` | `{ { source = "c123" / "o45" / "i67", chance (0-1, nil = rate unknown), looted (corpses / opens behind the chance, nil for server-database rates), recent = { chance, looted } (the last 4 weeks, when players recorded it) }, ... }` best chance first. At most the 40 best creatures an item, plus every one recorded in game (all: `ForeverDBFull.drop`) |
 | `GetSources(item)` | `{ drops (GetDrops), vendors {npc}, quests {quests that reward it}, recipes {spells that make it}, startsQuest }` |
 | `GetRecipe(spell)` | `{ spell, skill (skill line), learnAt, yellow, green, grey, makes (item), reagents {[item] = count}, trainers {npc}, recipeItems {item} }` |
 | `RecipesFor(item)` | `{ spell, ... }` the recipes that make the item |

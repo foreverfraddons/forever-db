@@ -453,11 +453,22 @@ def treasures(db, place, gnodes, loot=None):
 
 # ------------------------------------------------------------------ R-4 heights where players interact
 HZ_XY, HZ_Z, HZ_KEEP = 3.0, 2.0, 4
+HZ_SPAWN, HZ_FLOOR = 10.0, 6.0
 
 
-def heights(hz):
+def _wrong_floor(rows, i, x, y, z):
+    """True when the key has spawns with a known height within HZ_SPAWN yd and every one of them is more than HZ_FLOOR
+    yd higher or lower. The game tells no addon how high you stand: EverArrow reads it from the walking map, whose bare
+    terrain under Orgrimmar and Stormwind it took for the floor (R-16)."""
+    near = [r[j + 2] for r in rows or () if isinstance(r, list) and len(r) >= 4 and r[0] == i for j in range(1, len(r) - 2, 3)
+            if _nums(*r[j:j + 3]) and (r[j] - x) ** 2 + (r[j + 1] - y) ** 2 <= HZ_SPAWN ** 2]
+    return bool(near) and all(abs(h - z) > HZ_FLOOR for h in near)
+
+
+def heights(hz, spwz=None, left=None):
     """players' spots -> ihz[key] = [[i, x, y, z, n], ...]: spots within HZ_XY yd and HZ_Z yd of height merged
-    (weighted by visits), n = how many players saw it there; the HZ_KEEP spots most players saw, most first"""
+    (weighted by visits), n = how many players saw it there; the HZ_KEEP spots most players saw, most first. A spot on
+    the wrong floor (_wrong_floor) isn't given out (-> left): the recording stays, and still counts as a sighting (presence)"""
     out = {}
     for key, rows in hz.items():
         groups = []                              # [i, sx, sy, sz, w, players]
@@ -471,8 +482,13 @@ def heights(hz):
             else:
                 groups.append([i, x * n, y * n, z * n, n, {who}])
         groups.sort(key=lambda g: (-len(g[5]), -g[4]))
-        out[key] = [[g[0], round(g[1] / g[4], 1), round(g[2] / g[4], 1), round(g[3] / g[4], 1), len(g[5])]
-                    for g in groups[:HZ_KEEP]]
+        spots = [[g[0], round(g[1] / g[4], 1), round(g[2] / g[4], 1), round(g[3] / g[4], 1), len(g[5])] for g in groups]
+        known = _get(spwz or {}, key)
+        good = [p for p in spots if not _wrong_floor(known, *p[:4])]
+        if left is not None:
+            left += [[key] + p for p in spots if p not in good]
+        if good:
+            out[key] = good[:HZ_KEEP]
     return out
 
 
