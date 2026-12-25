@@ -154,9 +154,25 @@ SPOT_TABLES = ("sp", "qsp", "area", "zcross", "zcrossDel", "rare")
 LOG_TABLES = ("route", "ship", "npcok")       # (npcok: a sighting counts for good, EverArrow r95)
 
 
+NOW_TABLES = (("runCur",),)                   # (the dungeon run going on: over = empty)
+
+
+def _is_map(path):
+    """tables of a recording that are {id or level: ...}: its own tables, and what Questicus keeps per character level"""
+    return len(path) == 1 or (len(path) == 2 and path[0] == "qrw") or (len(path) == 3 and path[0] == "qinfo" and path[2] == "xl")
+
+
 def high_water(old, new, path=()):
     """Merge two snapshots of the same recording: numbers never go down, dict keys are only added, spot lists
     gain the new spots, other lists / rows and text take the newest non-empty value."""
+    # an empty Lua table is read as [], and {[1] = x, [2] = y} as [x, y]. A recorder that starts afresh has {} for every
+    # table: that never takes out what was kept (2026-12-25; only NOW_TABLES go empty). A map (_is_map) is one whichever
+    # way it was read; any other filled list can be a whole row, which replaces the old one
+    if path[:1] not in NOW_TABLES and type(old) in (dict, list) and type(new) in (dict, list) and old != new:
+        if not new:
+            return old
+        if list in (type(old), type(new)) and _is_map(path):
+            old, new = json_keys(as_dict(old)), json_keys(as_dict(new))
     if isinstance(old, dict) and isinstance(new, dict):
         if len(path) == 2 and path[0] == "froute":       # a hand-set loop: one whole entry, the newest (a "del" goes too)
             return new if (new.get("t") or 0) >= (old.get("t") or 0) else old

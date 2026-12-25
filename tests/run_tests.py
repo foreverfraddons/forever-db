@@ -1528,6 +1528,21 @@ def feature_checks(tmp, check):
           got[0][2] == {"route": {code: st(1, 2, 3, 4), B.name_code("other-"): st(9)}, "gold": {"1": 2}}
           and got[1][2] == {"route": {B.name_code("new one-r"): st(5)}} and not re.search("Testchar|Other|New One", text)
           and B.name_code("ab") == "#%d" % ((5381 * 33 + 97) * 33 + 98))
+    hw_ = lambda o, n: B.high_water(json.loads(json.dumps(o)), n)
+    full = {"route": {"#1": [["t", 1]]}, "npc": {"6": ["Kobold"]}, "loot": {"c:6": {"n": 3, "i": {"2589": 1}}}, "runCur": {"m": 36}, "recent": ["a"]}
+    check("recordings: an empty table of a fresh recorder takes nothing out; a run that is over does go",
+          hw_(full, {"route": [], "npc": [], "loot": {"c:6": {"n": 4, "i": []}}, "runCur": [], "recent": []})
+          == {"route": {"#1": [["t", 1]]}, "npc": {"6": ["Kobold"]}, "loot": {"c:6": {"n": 4, "i": {"2589": 1}}}, "runCur": [], "recent": ["a"]})
+    check("recordings: a table with only the first entries (read as a list) adds to the kept one; a full row still replaces",
+          hw_({"npc": {"6": ["K", 1], "1": ["W", 1]}}, {"npc": [["Wolf", 5]]}) == {"npc": {"6": ["K", 1], "1": ["Wolf", 5]}}
+          and hw_({"npc": [["Wolf", 5]]}, {"npc": {"6": ["K", 1]}}) == {"npc": {"1": ["Wolf", 5], "6": ["K", 1]}}
+          and hw_({"npc": [["A", 1], ["B", 2]]}, {"npc": [["A", 3]]}) == {"npc": {"1": ["A", 3], "2": ["B", 2]}}
+          and hw_({"vend": {"9": {"5": {"1": 82, "3": 7}}}}, {"vend": {"9": {"5": [73, 1, 7]}}}) == {"vend": {"9": {"5": [73, 1, 7]}}})
+    lv = lambda *n: {str(i): [i, 10 * i] for i in n}
+    check("recordings: rewards and XP kept per level survive a fresh recorder that has only level 1",
+          hw_({"qrw": {"783": lv(1, 3, 5)}, "qinfo": {"7": {"xl": {"1": 80, "6": 60}}}}, {"qrw": {"783": [[1, 10]]}, "qinfo": {"7": {"xl": [80]}}})
+          == {"qrw": {"783": lv(1, 3, 5)}, "qinfo": {"7": {"xl": {"1": 80, "6": 60}}}}
+          and hw_({"qrw": {"783": [[1, 10], [2, 20]]}}, {"qrw": {"783": lv(5)}}) == {"qrw": {"783": lv(1, 2, 5)}})
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))
