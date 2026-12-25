@@ -7757,7 +7757,7 @@
    "u526e7d695fad",
    "item",
    "15223",
-   "name 'Jagged Star of Healing', the database says 'Jagged Star'"
+   "name 'Jagged Star of the Tiger', the database says 'Jagged Star'"
   ],
   [
    "held",
@@ -7779,6 +7779,13 @@
    "item",
    "15248",
    "name 'Gleaming Claymore of the Bear', the database says 'Gleaming Claymore'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "15259",
+   "name 'Hefty Battlehammer of Stamina', the database says 'Hefty Battlehammer'"
   ],
   [
    "held",
@@ -7897,7 +7904,7 @@
    "u526e7d695fad",
    "item",
    "3740",
-   "name 'Decapitating Sword of Stamina', the database says 'Decapitating Sword'"
+   "name 'Decapitating Sword of Magic', the database says 'Decapitating Sword'"
   ],
   [
    "held",
@@ -8192,6 +8199,13 @@
    "item",
    "9802",
    "name 'Superior Boots of Strength', the database says 'Superior Boots'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
+   "9810",
+   "name 'Fortified Boots of the Gorilla', the database says 'Fortified Boots'"
   ],
   [
    "held",
@@ -44219,6 +44233,13 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "10311",
+   "name 'Muster: Oranges Kampfhemd', the database says 'Pattern: Orange Martial Shirt'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "10314",
    "name 'Muster: Lavendelfarbenes Magiestoffhemd', the database says 'Pattern: Lavender Mageweave Shirt'"
   ],
@@ -44228,6 +44249,13 @@
    "item",
    "10317",
    "name 'Muster: Rosa Magiestoffhemd', the database says 'Pattern: Pink Mageweave Shirt'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "10325",
+   "name 'Muster: Wei\u00dfes Hochzeitskleid', the database says 'Pattern: White Wedding Dress'"
   ],
   [
    "held",
@@ -47208,6 +47236,34 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "252783",
+   "name 'Muster: Mystisches mittleres R\u00fcstungsset', the database says 'Pattern: Mystic Medium Armor Kit'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "252784",
+   "name 'Muster: Kraftvolles mittleres R\u00fcstungsset', the database says 'Pattern: Forceful Medium Armor Kit'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "252811",
+   "name 'Muster: Mystisches schweres R\u00fcstungsset', the database says 'Pattern: Mystic Heavy Armor Kit'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "252812",
+   "name 'Muster: Kraftvolles schweres R\u00fcstungsset', the database says 'Pattern: Forceful Heavy Armor Kit'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "252819",
    "name 'Muster: Lederhelm der Weisheit', the database says \"Pattern: Wisdom's Leather Helm\""
   ],
@@ -48580,6 +48636,34 @@
    "held",
    "ud6ffba990f0b",
    "item",
+   "278079",
+   "name 'Kr\u00e4uterb\u00fcndel', the database says 'Bundle of Herbs'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "278080",
+   "name 'B\u00fcndel getrockneter Zedernzweige', the database says 'Bundle of Dried Cedar Twigs'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "278081",
+   "name 'Sehnenfaden', the database says 'Sinew Thread'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "278083",
+   "name 'Zeremonieller Feuerstein und Zunder', the database says 'Ceremonial Flint and Tinder'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
    "2782",
    "name 'Verschlissener Doppelbogen', the database says 'Mishandled Recurve Bow'"
   ],
@@ -48603,6 +48687,13 @@
    "item",
    "280363",
    "name 'Nachtklauenmantelung', the database says 'Nightclaw Mantle'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "281040",
+   "name 'Vorbereitetes R\u00e4ucherwerk', the database says 'Prepared Incense'"
   ],
   [
    "held",
@@ -50591,6 +50682,13 @@
    "item",
    "6369",
    "name 'Rezept: Steinschuppenkabeljau', the database says 'Recipe: Rockscale Cod'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "item",
+   "6377",
+   "name 'Formel: Stiefel - Schwache Beweglichkeit', the database says 'Formula: Enchant Boots - Minor Agility'"
   ],
   [
    "held",
@@ -52668,6 +52766,13 @@
    "held",
    "ud6ffba990f0b",
    "npc",
+   "3002",
+   "name 'Krum Stonehoof', the database says 'Kurm Stonehoof'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
    "3035",
    "name 'Flachlandpuma', the database says 'Flatland Cougar'"
   ],
@@ -53671,6 +53776,13 @@
    "npc",
    "4196",
    "name 'Silithidschwarm', the database says 'Silithid Swarm'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "npc",
+   "4310",
+   "name 'Cor Grimmtotem', the database says 'Cor Grimtotem'"
   ],
   [
    "held",
@@ -54929,6 +55041,20 @@
    "held",
    "ud6ffba990f0b",
    "qst",
+   "5722",
+   "title 'Die Suche nach dem verloren gegangenen Ranzen', the database says 'Searching for the Lost Satchel'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "5723",
+   "title 'Die Kraft des Feindes wird auf die Probe gestellt', the database says \"Testing an Enemy's Strength\""
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
    "5726",
    "title 'Verborgene Feinde', the database says 'Hidden Enemies'"
   ],
@@ -55176,6 +55302,13 @@
    "qst",
    "7061",
    "title 'Das Winterhauchfest', the database says 'The Feast of Winter Veil'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "744",
+   "title 'Vorbereitungen auf die Zeremonie', the database says 'Preparation for Ceremony'"
   ],
   [
    "held",
@@ -55834,6 +55967,13 @@
    "qst",
    "97326",
    "title 'Felsen zum Faulenzen', the database says 'Rocks to Rests'"
+  ],
+  [
+   "held",
+   "ud6ffba990f0b",
+   "qst",
+   "97485",
+   "title 'Traditionen von Thunder Bluff', the database says 'Traditions of the Bluff'"
   ],
   [
    "held",
@@ -81358,18 +81498,18 @@
    "removed": 2
   },
   "u526e7d695fad": {
-   "held": 116,
-   "ok": 4165,
+   "held": 118,
+   "ok": 4219,
    "removed": 35
   },
   "u61d6b1f8015a": {
    "held": 28,
-   "ok": 1125,
+   "ok": 1129,
    "removed": 0
   },
   "u673856c8f840": {
    "held": 91,
-   "ok": 2713,
+   "ok": 2717,
    "removed": 65
   },
   "u6dc422ef42ba": {
@@ -81394,7 +81534,7 @@
   },
   "u93a104862cce": {
    "held": 0,
-   "ok": 2591,
+   "ok": 2748,
    "removed": 74
   },
   "u9d49447a6009": {
@@ -81428,8 +81568,8 @@
    "removed": 1
   },
   "ud6ffba990f0b": {
-   "held": 1670,
-   "ok": 2426,
+   "held": 1688,
+   "ok": 2468,
    "removed": 0
   },
   "udee98454002d": {
