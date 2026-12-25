@@ -1543,6 +1543,13 @@ def feature_checks(tmp, check):
           hw_({"qrw": {"783": lv(1, 3, 5)}, "qinfo": {"7": {"xl": {"1": 80, "6": 60}}}}, {"qrw": {"783": [[1, 10]]}, "qinfo": {"7": {"xl": [80]}}})
           == {"qrw": {"783": lv(1, 3, 5)}, "qinfo": {"7": {"xl": {"1": 80, "6": 60}}}}
           and hw_({"qrw": {"783": [[1, 10], [2, 20]]}}, {"qrw": {"783": lv(5)}}) == {"qrw": {"783": lv(1, 2, 5)}})
+    # every folder has its picture for the game's AddOns list, and the sync app is told to fetch it
+    tocs = [("slices/%s.toc" % f, "slices/icon.tga", n) for f, n in (("forever", "ForeverDB"), ("forever_full", "ForeverDB_Full"), ("forever_locales", "ForeverDB_Locales"))]
+    tocs += [("%s/%s.toc" % (n, n), n + "/icon.tga", n) for n in sorted(os.listdir(ROOT)) if os.path.exists(os.path.join(ROOT, n, n + ".toc"))]
+    noicon = [t for t, pic, n in tocs if "## IconTexture: Interface\\AddOns\\%s\\icon\n" % n not in open(os.path.join(ROOT, t)).read().replace("\r", "")
+              or not re.search(r"(?m)^## X-Extra-Files:.*\bicon\.tga\b", open(os.path.join(ROOT, t)).read())
+              or open(os.path.join(ROOT, pic), "rb").read(18)[2:3] != b"\x02" or os.path.getsize(os.path.join(ROOT, pic)) < 18 + 64 * 64 * 4]
+    check("AddOns list: every folder has an icon (%d folders)" % len(tocs), len(tocs) == 10 and noicon == [])
     # secrets: only with a source line
     fx = os.path.join(tmp, "fx-secret.json")
     json.dump({"secret": {"o200": "Behind the falls", "o300": "No source"}, "_about_secret_o200": "warcraft.wiki.gg/wiki/X"}, open(fx, "w"))

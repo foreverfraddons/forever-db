@@ -3,6 +3,8 @@
 ## Category: ForeverDB
 ## Group: ForeverDB
 ## Notes: Names of NPCs, objects, items and quests in 9 languages for ForeverDB. Loaded only when an addon asks for it (global ForeverDBLocale).
+## IconTexture: Interface\AddOns\ForeverDB_Locales\icon
+## X-Extra-Files: icon.tga
 ## Author: Fatedfr
 ## Version: 0
 ## LoadOnDemand: 1

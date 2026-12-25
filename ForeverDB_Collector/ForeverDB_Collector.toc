@@ -3,6 +3,8 @@
 ## Category: ForeverDB
 ## Group: ForeverDB
 ## Notes: DBCollector - notes game data ForeverDB doesn't have yet (loot, vendors, quest givers, NPCs, map spots) while you play, so the database keeps growing. Game data only; asks once, off any time with /dbc. Also /bug: report a bug in any of Fatedfr's addons.
+## IconTexture: Interface\AddOns\ForeverDB_Collector\icon
+## X-Extra-Files: icon.tga
 ## Author: Fatedfr
 ## Version: 2026.12.25.325
 ## SavedVariables: DBCollectorData, ForeverDBBugs, DBCollectorLocal

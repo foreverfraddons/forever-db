@@ -281,6 +281,7 @@ jobs:
             if [ -f "slices/$name.toc" ] && [ -n "$toc" ]; then cp "slices/$name.toc" "out/$name/$target/$toc"; fi
             python tools/slice.py "$spec" dist/forever.json "out/$name/$target"
             cp LICENSE-DATA.txt "out/$name/$target/"
+            cp slices/icon.tga "out/$name/$target/"      # the picture in the game's AddOns list (IconTexture)
             for lic in work/src/cmangos/LICENSE.md work/src/questie/gpl-3.0.md; do if [ -f "$lic" ]; then cp "$lic" "out/$name/$target/LICENSE-GPL.txt"; break; fi; done
             if [ -f work/src/pfquest/LICENSE ]; then cp work/src/pfquest/LICENSE "out/$name/$target/LICENSE-pfQuest.txt"; fi
             if [ -f work/src/att/LICENSE ]; then cp work/src/att/LICENSE "out/$name/$target/LICENSE-AllTheThings.txt"; fi
