@@ -5,7 +5,8 @@
 ## IconTexture: Interface\AddOns\ForeverDB_Nav_Instances\icon
 ## X-Extra-Files: icon.tga
 ## Author: Fatedfr
-## Version: 2026.12.24.320
+## Version: 2026.12.25.326
+## X-Data-Hash: e4f96a04f42a44fc
 ## LoadOnDemand: 1
 ## X-Client-Build: 1.60.1.71542
 ## X-License: GPL-3.0 (like ForeverDB). The data comes from the game client's world files.

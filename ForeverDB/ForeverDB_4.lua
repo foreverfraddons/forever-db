@@ -1920,7 +1920,7 @@ t[93551]={4294967381,0,{93510},nil,nil,nil,nil,{265375},nil,nil,616,nil,nil,nil,
 t[93552]={0,0,{92461},nil,nil,nil,nil,nil,nil,{258772},16593,nil,nil,nil,{2778,50,2779,50}}
 t[93567]={0,0,{92102},nil,nil,nil,96558,nil,nil,nil,616,nil,nil,nil,nil,{[2482]={275,510}}}
 t[93568]={0,0,nil,nil,nil,nil,nil,nil,nil,{259461},16651}
-t[93572]={0,0,{93685},nil,nil,nil,nil,nil,nil,nil,4}
+t[93572]={0,0,{93685},nil,nil,nil,93686,nil,nil,nil,4,nil,nil,nil,nil,{[1419]={520,356}}}
 t[93574]={0,0,nil,nil,nil,nil,nil,nil,nil,{259893},16651}
 t[93584]={0,0,nil,nil,nil,nil,nil,{249551,264570},nil,nil,616}
 t[93585]={4294967373,0,nil,nil,nil,nil,nil,nil,nil,nil,8,nil,nil,nil,nil,{[1435]={260,315}}}
@@ -1937,8 +1937,8 @@ t[93678]={0,0,{93465},nil,nil,nil,93679,nil,nil,nil,405,nil,nil,nil,nil,nil,nil,
 t[93679]={0,0,{93678},nil,nil,nil,93684,nil,nil,nil,8,nil,nil,nil,nil,{[1435]={247,315}}}
 t[93680]={8589934770,0,nil,nil,nil,nil,nil,nil,nil,{279469},279}
 t[93684]={0,0,{93679},nil,nil,nil,93685,nil,nil,nil,4}
-t[93685]={0,0,{93684},nil,nil,nil,93686,nil,nil,{8244},4}
-t[93686]={0,0,{93685},nil,nil,nil,nil,nil,nil,{8244},4,nil,1}
+t[93685]={0,0,{93684},nil,nil,nil,93572,nil,nil,{8244},4}
+t[93686]={0,0,{93572},nil,nil,nil,nil,nil,nil,{8244},4,nil,1}
 t[93735]={8589934770,0,{92700},nil,nil,nil,93737,nil,nil,nil,16593,nil,nil,nil,{2778,100}}
 t[93736]={8589934770,0,{92700},nil,nil,nil,nil,nil,nil,{262357},16593,nil,nil,nil,{2778,50}}
 t[93737]={8589934770,0,{93735},nil,nil,nil,93738,{256083},nil,{260880,260881,260883},16593,nil,nil,nil,{2778,100}}
@@ -3097,6 +3097,7 @@ t[99141]={8589934770,0,nil,nil,nil,nil,nil,nil,nil,{286200,286201,286202},85,nil
 t[99142]={8589934770,0,{5482},nil,nil,nil,nil,nil,nil,{286204},85,nil,nil,nil,{68,100}}
 t[99143]={4294967373,0,nil,nil,nil,nil,nil,nil,nil,{286209},12}
 t[99144]={8589934770,0,nil,nil,nil,nil,nil,nil,nil,nil,85,nil,nil,nil,{68,100},{[1420]={390,488}}}
+t[99145]={0,0,nil,nil,nil,nil,nil,nil,nil,nil,-22}
 t[99152]={8589934770,0,{96896},nil,nil,nil,nil,nil,nil,{286259},85,nil,nil,nil,{68,100}}
 t[99153]={8589934770,0,{96896},nil,nil,nil,nil,nil,nil,{286269},85,nil,nil,nil,{68,100}}
 t[99156]={8589934770,0,{356},nil,nil,nil,92422,nil,nil,{286326},85,nil,nil,nil,{68,100}}
@@ -9900,6 +9901,7 @@ t[257551]="AH"
 t[257554]="AH"
 t[257558]="A"
 t[257591]="A"
+t[257595]="A"
 t[257597]="A"
 t[257648]="H"
 t[257655]="H"
