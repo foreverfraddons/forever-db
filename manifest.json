@@ -1,7 +1,7 @@
 {
  "build": "2026-12-25",
  "chainPrereqs": 159,
- "combed": 67,
+ "combed": 68,
  "counts": {
   "abord": 833,
   "ach": 493,
@@ -36,22 +36,22 @@
   "ftime": 928,
   "ftimeEst": 253,
   "fvend": 350,
-  "gaps": 172,
+  "gaps": 171,
   "gevent": 99,
   "gift": 9,
   "glock": 53,
   "gnode": 152,
   "gofish": 33,
   "gofocus": 2805,
-  "gold": 3221,
+  "gold": 3222,
   "golock": 830,
   "hol": 23,
   "idg": 8,
   "idis": 12116,
-  "idrop": 2768,
+  "idrop": 2769,
   "ieff": 9049,
   "iflight": 2,
-  "ihz": 1021,
+  "ihz": 1029,
   "iinfo": 19470,
   "ind": 502,
   "iprice": 17618,
@@ -75,12 +75,12 @@
   "note": 6,
   "npc": 15114,
   "npcgone": 0,
-  "npcok": 1575,
+  "npcok": 1597,
   "nrep": 1416,
   "nspell": 3861,
   "nsvc": 3461,
   "nyi": 506,
-  "obj": 12597,
+  "obj": 12599,
   "odrop": 3788,
   "oskill": 53,
   "osummon": 0,
@@ -121,8 +121,8 @@
   "rprice": 1517,
   "sbuild": 1,
   "secret": 0,
-  "seen": 4024,
-  "seenr": 2073,
+  "seen": 4028,
+  "seenr": 2081,
   "seff": 4008,
   "sfitem": 18,
   "sfobj": 137,
@@ -138,7 +138,7 @@
   "spell": 33186,
   "spf": 34,
   "spfar": 67,
-  "spm": 8900,
+  "spm": 8907,
   "spw": 15878,
   "spwz": 15111,
   "spz": 16548,
@@ -180,15 +180,15 @@
  "fixes": 84,
  "gaps": {
   "npcs with a gap": 68,
-  "objects with a gap": 7,
+  "objects with a gap": 6,
   "quests with a gap": 97
  },
- "hash": "c20cf75bb6f0ba26",
+ "hash": "8886c7e4ebbd0114",
  "recorded": {
   "newSpawns": 3,
   "questRewardsFromGame": 315
  },
- "recordings": 71,
+ "recordings": 72,
  "schema": 1,
  "sourceList": [
   {
@@ -286,5 +286,5 @@
   }
  ],
  "sources": "WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings",
- "waitingForComb": 76
+ "waitingForComb": 77
 }

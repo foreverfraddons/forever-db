@@ -6,17 +6,18 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | --- | --- |
 | quests with a gap | 97 |
 | npcs with a gap | 68 |
-| objects with a gap | 7 |
+| objects with a gap | 6 |
 
 ## Where players stood vs the database (ihz)
 
-1014 spots checked against the known spawns: 9 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
+1023 spots checked against the known spawns: 10 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
 | c10182 | Rexxar | 1 | -1095.3 | 2028.9 | 1357 | 1 |
 | c10182 | Rexxar | 1 | -2285.8 | 2391.5 | 942 | 1 |
 | c10182 | Rexxar | 1 | -2436.8 | 2338.4 | 785 | 1 |
+| c10666 | Gordo | 0 | 2093.5 | 800.8 | 302 | 1 |
 | c3222 | Brave Wildrunner | 1 | -2209.3 | -396.9 | 143 | 1 |
 | c1738 | Deathguard Terrence | 0 | 2228.6 | 255.0 | 131 | 1 |
 | c3367 | Felika | 1 | 1737.3 | -4447.9 | 114 | 1 |
@@ -70,13 +71,13 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 | Hyjal Summit | 3 | 0 | 0 | 3 | 3 | 0 | 0 | 93314 The Gods of the Summit (st), 99600 The Darkness Below (st), 99602 The Wild King Must Die (st) |
 | (quest category 262: class / profession / event) | 80 | 3 | 2 | 0 | 0 | 0 | 0 | 94779 Divine Grace (g), 94825 Confounding Flash (ge), 94826 Confounding Flash (ge) |
 | Darkspear Islands | 34 | 2 | 3 | 0 | 0 | 0 | 0 | 98913 Theramore Basic Care Package (ge), 98914 Darkspear's Standard Care Package (ge), 98915 Darkspear's Advanced Care Package (e) |
-| (quest category 22: class / profession / event) | 75 | 1 | 1 | 1 | 1 | 0 | 0 | 79637 A Ticking Present (ge), 99145 A Winter Veil Gift (st) |
 | Alterac Valley | 86 | 2 | 0 | 1 | 1 | 0 | 0 | 6901 Launch the Attack! (st), 7221 Speak with Prospector Stonehewer (g), 7222 Speak with Voggah Deathgrip (g) |
 | Warsong Gulch | 64 | 2 | 2 | 0 | 0 | 0 | 0 | 8290 Vanquish the Invaders (ge), 8295 Quell the Silverwing Usurpers (ge) |
 | (quest category 366: class / profession / event) | 72 | 0 | 2 | 2 | 0 | 0 | 0 | 98977 Mossheart the Elder (es), 98983 Frostleaf the Elder (es) |
 | Krol'dok Stronghold | 15 | 2 | 2 | 0 | 0 | 0 | 0 | 94969 Krol'dok No More! (ge), 95056 Krol'dok No More! (ge) |
 | Excavation Site: Wetlands | 14 | 0 | 0 | 2 | 2 | 0 | 0 | 95647 Lost in the Thicket Things (t), 95772 Songblade Search (t), 95795 Fallen in the Fen (s) |
 | Dire Maul | 39 | 2 | 1 | 0 | 0 | 0 | 0 | 1318 Unfinished Gordok Business (ge), 84555 Nostro's Compendium (g) |
+| (quest category 22: class / profession / event) | 75 | 1 | 1 | 0 | 1 | 0 | 0 | 79637 A Ticking Present (ge), 99145 A Winter Veil Gift (t) |
 | Eastern Plaguelands | 115 | 1 | 1 | 1 | 0 | 0 | 0 | 8946 Proof of Life (s), 9378 DND FLAG The Dread Citadel - Naxxramas (ge) |
 | (quest category 368: class / profession / event) | 31 | 0 | 1 | 2 | 0 | 0 | 0 | 9292 Cracked Necrotic Crystal (s), 9310 Faint Necrotic Crystal (s), 98471 Message from the Supreme Magister (e) |
 | Arathi Highlands | 58 | 1 | 1 | 0 | 0 | 0 | 0 | 636 Legends of the Earth (ge) |
