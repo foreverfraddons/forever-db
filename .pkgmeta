@@ -10,6 +10,7 @@ move-folders:
   ForeverDB/ForeverDB_Nav_Instances: ForeverDB_Nav_Instances
 
 ignore:
+  - curseforge-art
   - tools
   - tests
   - slices
