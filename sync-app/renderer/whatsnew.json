@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.0.35",
+    "date": "2026-12-26",
+    "lines": [
+      "Dev portal: the new names - Psst! (was CC Messenger) and Guinea Pig (was CC Tester); Command Center is no longer in the list.",
+      "Dev portal: Psst! test builds arrive again after its repository was renamed, and one repository that can't be reached no longer holds up the others.",
+      "Dev portal: the release version also shows for AltOrders, Welcome Mat and Psst!, and \"Back to release\" keeps pictures and music you added under Media.",
+      "Testing: ready for Guinea Pig's new folder (the old CC Tester folder keeps working)."
+    ]
+  },
+  {
     "version": "1.0.34",
     "date": "2026-12-25",
     "lines": [

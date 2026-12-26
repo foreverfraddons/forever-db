@@ -43,7 +43,7 @@ document.addEventListener("keydown", (e) => {
     if (onDev) go(lastPage); else { lastPage = ($$(".page").find((p) => !p.hidden) || { id: "page-dashboard" }).id.slice(5); go("dev"); }
   }
 });
-let devRepos = [], devInfo = null, devLoading = false;
+let devRepos = [], devReposLoaded = false, devInfo = null, devLoading = false;
 const devCommits = {};            // repo -> { branch, list, error }
 const devOpenLists = new Set();   // repos whose "choose a specific update" list is open
 const devNotes = {};              // repo -> { text, kind } shown on the card after an action
@@ -81,7 +81,7 @@ async function loadDevRepos(quiet) {
     devInfo = r;
     if (!r.dev) { devTab(false); showDev(); return; }
     if (!r.ok) { $("#devStatus").textContent = "Couldn't reach the server - trying again shortly."; return; }
-    devRepos = r.repos;
+    devRepos = r.repos; devReposLoaded = true;
     for (const repo of devRepos) {
       const inst = r.installed[repo.repo];
       const branch = (devCommits[repo.repo] && devCommits[repo.repo].branch) || r.follow[repo.repo] || (inst && inst.branch) || repo.branch;
@@ -221,6 +221,25 @@ function renderDev() {
     }
     det.append(list);
     card.append(det);
+    box.append(card);
+  }
+  // a test build of a repository that is no longer in the portal (Command Center, 2026-12-25): only the way back
+  for (const [repo, inst] of Object.entries(devReposLoaded ? installed : {})) {
+    if (devRepos.some((r) => r.repo.toLowerCase() === repo.toLowerCase())) continue;
+    const card = el("div", "card repo");
+    const head = el("div", "repo-head"); head.append(el("h2", "", (inst.folders || [repo.split("/")[1]]).join(", ")));
+    card.append(head, el("p", "muted", "This test build's repository (" + repo + ") is no longer in the dev portal. Go back to the release version, or keep it as it is."));
+    const opts = el("div", "opts");
+    const armed = devConfirm[repo] && Date.now() - devConfirm[repo] < 6000;
+    const back = el("button", "btn" + (armed ? " danger" : " ghost"), armed ? "Click again to go back to the release" : "Back to the release version");
+    back.disabled = !!busy;
+    back.addEventListener("click", () => {
+      if (!armed) { devConfirm[repo] = Date.now(); renderDev(); setTimeout(renderDev, 6100); return; }
+      delete devConfirm[repo]; devRestore(repo);
+    });
+    opts.append(back); card.append(opts);
+    const note = devNotes[repo];
+    if (note) card.append(el("div", "note " + (note.kind || ""), note.text));
     box.append(card);
   }
   $("#page-dev").scrollTop = scroll;

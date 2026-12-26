@@ -14,6 +14,11 @@ const path = require("path");
 const zlib = require("zlib");
 
 const MARK = ".fdbsync-dev.json";
+// repositories renamed on GitHub: a test build installed from the old name belongs to the new one (requests-sync-app R-6)
+const RENAMED = { "foreverfraddons/ccmessenger": "foreverfraddons/Psst-" };
+// repositories taken out of the portal: no longer followed (their test builds can still go back to the release)
+const REMOVED = ["foreverfraddons/commandcenter"];
+const repoName = (r) => RENAMED[String(r || "").toLowerCase()] || r;
 const TMP = ".fdbsync-new", OLD = ".fdbsync-old";
 const NAME_OK = /^[A-Za-z0-9_\-.]+$/;
 
@@ -115,6 +120,8 @@ function status(wow) {
   for (const n of names) {
     const m = markerOf(path.join(addonsDir(wow), n));
     if (!m || !m.repo) continue;
+    m.repo = repoName(m.repo);
+    delete m.media;                                        // (only restore() needs it; it reads the marker itself)
     const s = out[m.repo] || (out[m.repo] = Object.assign({}, m, { folders: [], version: tocVersion(path.join(addonsDir(wow), n, n + ".toc")) }));
     s.folders.push(n);
     s.backups = (s.backups || 0) + (fs.existsSync(path.join(backupDir(wow), n)) ? 1 : 0);
@@ -129,7 +136,9 @@ function install(wow, repo, info, zipBuf) {
   const folders = addonFolders(unzip(zipBuf));
   const names = Object.keys(folders);
   if (!names.length) throw new Error("No addon folder found in " + repo + ".");
-  const mark = { repo, branch: info.branch || "", sha: info.sha, number: info.number || null, message: info.message || "", at: Date.now() };
+  const mark = { repo, branch: info.branch || "", sha: info.sha, number: info.number || null, message: info.message || "", at: Date.now(), media: {} };
+  // the repository's own Media files, so "back to release" carries over only what the player added (not the test build's art)
+  for (const n of names) mark.media[n] = folders[n].map((f) => f.rel).filter((r) => /^media\//i.test(r)).slice(0, 5000);
   fs.mkdirSync(backupDir(wow), { recursive: true });
   try {
     for (const n of names) {
@@ -162,7 +171,7 @@ function install(wow, repo, info, zipBuf) {
           if (head.startsWith(APP_MARK)) fs.copyFileSync(src, path.join(tmp, e.name));
         }
       }
-      fs.writeFileSync(path.join(tmp, MARK), JSON.stringify(mark, null, 1));
+      fs.writeFileSync(path.join(tmp, MARK), JSON.stringify(Object.assign({}, mark, { media: mark.media[n] }), null, 1));
     }
     for (const n of names) {
       const tmp = path.join(root, n + TMP), live = path.join(root, n), old = path.join(root, n + OLD), bak = path.join(backupDir(wow), n);
@@ -177,7 +186,7 @@ function install(wow, repo, info, zipBuf) {
   } finally {
     for (const n of names) fs.rmSync(path.join(root, n + TMP), { recursive: true, force: true });
   }
-  return Object.assign(mark, { folders: names });
+  return Object.assign(mark, { folders: names, media: undefined });
 }
 
 // back to the release copy that was kept; a folder with no kept copy is removed (reinstall it from CurseForge)
@@ -188,6 +197,17 @@ function restore(wow, repo) {
   const restored = [], removed = [];
   for (const n of s.folders) {
     const live = path.join(root, n), bak = path.join(backupDir(wow), n), old = path.join(root, n + OLD);
+    // the player's own files under Media\ added since (Welcome Mat's pictures and music, R-7) go back with the release copy
+    if (fs.existsSync(bak)) {
+      const m = markerOf(live) || {};
+      const have = new Set(listFiles(bak).concat(Array.isArray(m.media) ? m.media : []).map((r) => r.toLowerCase()));
+      for (const rel of listFiles(live)) {
+        if (!/^media\//i.test(rel) || have.has(rel.toLowerCase())) continue;
+        const dest = path.join(bak, ...rel.split("/"));
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.copyFileSync(path.join(live, ...rel.split("/")), dest);
+      }
+    }
     fs.rmSync(old, { recursive: true, force: true });
     fs.renameSync(live, old);
     if (fs.existsSync(bak)) { fs.renameSync(bak, live); restored.push(n); } else removed.push(n);
@@ -196,4 +216,4 @@ function restore(wow, repo) {
   return { restored, removed };
 }
 
-module.exports = { unzip, ignoredPaths, addonFolders, status, install, restore, versions, tocVersion, MARK };
+module.exports = { repoName, RENAMED, REMOVED, unzip, ignoredPaths, addonFolders, status, install, restore, versions, tocVersion, MARK };

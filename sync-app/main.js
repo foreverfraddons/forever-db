@@ -43,6 +43,13 @@ function loadSettings() {
   }, readJson("settings.json", {}));
   if (!/^[0-9a-f]{48}$/.test(settings.install)) settings.install = crypto.randomBytes(24).toString("hex");
   if (!col.isWowPath(settings.wowPath)) settings.wowPath = col.findWow();
+  // a followed repository that was renamed on GitHub is followed under its new name (R-6: CC Messenger -> Psst-);
+  // one taken out of the portal isn't followed any more (Command Center, 2026-12-25)
+  for (const old of Object.keys(settings.devFollow || {})) {
+    if (devrepos.REMOVED.includes(old.toLowerCase())) { delete settings.devFollow[old]; continue; }
+    const now = devrepos.repoName(old);
+    if (now !== old) { if (!settings.devFollow[now]) settings.devFollow[now] = settings.devFollow[old]; delete settings.devFollow[old]; }
+  }
   writeJson("settings.json", settings);
   history = readJson("history.json", []);
 }
@@ -284,7 +291,7 @@ function schedule() {
       watcher = fs.watch(path.join(settings.wowPath, "WTF", "Account"), { recursive: true }, (_, name) => {
         if (name && String(name).endsWith("ForeverDB_Collector.lua")) { clearTimeout(wait); wait = setTimeout(() => syncNow("game"), 8000); }
         // the tester addon's answers: sent a moment after the game saved them
-        if (name && String(name).endsWith("CCTester.lua")) { clearTimeout(waitT); waitT = setTimeout(() => testingTick(false), 8000); }
+        if (name && /(CCTester|GuineaPig)\.lua$/.test(String(name))) { clearTimeout(waitT); waitT = setTimeout(() => testingTick(false), 8000); }
       });
     } catch (e) { watcher = null; }
   }
@@ -1236,21 +1243,28 @@ async function devFollowTick() {
     if (!devState.dev && Date.now() - devState.checked > 5 * 60000) await devMe();
     if (!devState.dev) return;
     const installed = devrepos.status(settings.wowPath);
+    const errs = [];
+    // (one repository that fails - taken off the list, renamed, GitHub busy - no longer holds up the others: R-6)
     for (const [repo, branch] of Object.entries(follow)) {
-      const h = await devApi("head?repo=" + encodeURIComponent(repo) + "&branch=" + encodeURIComponent(branch));
-      const have = installed[repo];
-      if (h.sha && (!have || have.sha !== h.sha)) await devInstall(repo, branch, h.sha, h.message, true, h.number);
+      try {
+        const h = await devApi("head?repo=" + encodeURIComponent(repo) + "&branch=" + encodeURIComponent(branch));
+        const have = installed[repo];
+        if (h.sha && (!have || have.sha !== h.sha)) await devInstall(repo, branch, h.sha, h.message, true, h.number);
+      } catch (e) { errs.push(repo.split("/")[1] + ": " + String(e.message || e)); }
     }
+    devState.message = errs.length ? "Following: " + errs.join("; ") : (/^Following: /.test(devState.message || "") ? "" : devState.message);
   } catch (e) {
     devState.message = "Following: " + String(e.message || e);
   } finally { devFollowBusy = false; }
 }
 // release version of each repo's main folder (folder named like the repository, else the repo name itself)
-// (R-2: repos whose folder has another name are listed under the repository's name too)
-const REPO_FOLDER = { BOAB: "CCBOAB", Testerfr: "CCTester" };
+// (R-2: repos whose folder has another name are listed under the repository's name too; the new folder first, then the old one,
+// until each rename has shipped - Guinea Pig, Psst!. Command Center is no longer in the portal, 2026-12-25)
+const REPO_FOLDER = { BOAB: ["CCBOAB"], Testerfr: ["GuineaPig", "CCTester"], "Psst-": ["PsstMessenger", "CCMessenger"] };
 function releaseVersions(wow) {
-  const out = devrepos.versions(wow, ["Questicus", "EyeKneed", "iNeed", "CommandCenter", "HealAssist", "GuildRaffle", "EverArrow", "CCBOAB", "CCTester"]);
-  for (const [repo, folder] of Object.entries(REPO_FOLDER)) if (out[folder]) out[repo] = out[folder];
+  const out = devrepos.versions(wow, ["Questicus", "EyeKneed", "iNeed", "HealAssist", "GuildRaffle", "EverArrow", "AltOrders", "WelcomeMat",
+    "CCBOAB", "GuineaPig", "CCTester", "PsstMessenger", "CCMessenger"]);
+  for (const [repo, folders] of Object.entries(REPO_FOLDER)) { const f = folders.find((x) => out[x]); if (f) out[repo] = out[f]; }
   return out;
 }
 const devPublic = () => Object.assign({}, devState, { appVersion: app.getVersion(),

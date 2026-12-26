@@ -18,16 +18,23 @@ const PBKDF2_ROUNDS = 100000;            // the most Workers allow
 const DEFAULT_REPOS = [
   ["foreverfraddons/Questicus", "Questicus"],
   ["foreverfraddons/iNeed", "EyeKneed"],
-  ["foreverfraddons/CommandCenter", "Command Center"],
   ["foreverfraddons/HealAssist", "HealAssist"],
 ];
 // added after the list was seeded: each goes in once, so one the owner removes with his admin tool stays removed
 const LATER_REPOS = [
   ["foreverfraddons/BOAB", "B.O.A.B."],
-  ["foreverfraddons/CCMessenger", "CC Messenger"],
+  ["foreverfraddons/Psst-", "Psst!"],
   ["foreverfraddons/AltOrders", "AltOrders"],
   ["foreverfraddons/WelcomeMat", "Welcome Mat"],
 ];
+// changes to repos already in the list, each done once (Jeffrey 2026-12-25: the new addon names, Command Center out of the portal)
+const REPO_RENAMES = [
+  ["foreverfraddons/CCMessenger", "foreverfraddons/Psst-", "Psst!"],       // CC Messenger is Psst! (the repository was renamed on GitHub)
+];
+const REPO_NAMES = [
+  ["foreverfraddons/Testerfr", "Guinea Pig"],                               // CC Tester is Guinea Pig
+];
+const REPO_REMOVED = ["foreverfraddons/CommandCenter"];
 const CACHE_MS = 30000;
 
 const json = (data, status = 200, extra = {}) =>
@@ -78,6 +85,17 @@ export class Dev {
       for (const [repo, name] of DEFAULT_REPOS) sql.exec("INSERT OR IGNORE INTO devrepos (repo, name, added) VALUES (?, ?, ?)", repo, name, Date.now());
       sql.exec("INSERT OR IGNORE INTO devrepos (repo, name, added) VALUES ('-', 'seeded', ?)", Date.now());   // seed once only
     }
+    const once = (key, fn) => { if (hub.one("SELECT 1 AS x FROM meta WHERE k = ?", key)) return; fn(); sql.exec("INSERT OR IGNORE INTO meta (k, v) VALUES (?, '1')", key); };
+    for (const [from, to, name] of REPO_RENAMES) once("devrepo-renamed:" + from, () => {
+      sql.exec("INSERT OR IGNORE INTO meta (k, v) VALUES (?, '1')", "devrepo:" + to);     // (one the owner removed stays removed)
+      const old = hub.one("SELECT added FROM devrepos WHERE lower(repo) = lower(?)", from);
+      if (!old) return;
+      sql.exec("DELETE FROM devrepos WHERE lower(repo) = lower(?)", from);
+      sql.exec("INSERT INTO devrepos (repo, name, added) VALUES (?, ?, ?) ON CONFLICT (repo) DO UPDATE SET name = excluded.name", to, name, old.added);
+      sql.exec("INSERT OR IGNORE INTO meta (k, v) VALUES (?, '1')", "devrepo:" + to);
+    });
+    for (const [repo, name] of REPO_NAMES) once("devrepo-name:" + repo + ":" + name, () => sql.exec("UPDATE devrepos SET name = ? WHERE lower(repo) = lower(?)", name, repo));
+    for (const repo of REPO_REMOVED) once("devrepo-removed:" + repo, () => sql.exec("DELETE FROM devrepos WHERE lower(repo) = lower(?)", repo));
     for (const [repo, name] of LATER_REPOS) {
       const key = "devrepo:" + repo;
       if (hub.one("SELECT 1 AS x FROM meta WHERE k = ?", key)) continue;

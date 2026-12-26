@@ -193,11 +193,11 @@ function errorBlock(e, n) {
 // Addon folder (and for Command Center the file) -> the chat that owns it; slugs as in the shared _Chat Jobs folder
 const CHATS = {
   "command-center": "Command Center hub", unitframes: "Unit Frames", minimap: "Minimap", buffwatcher: "BuffWatcher", itemmenu: "ItemMenu",
-  meter: "Damage Meter", summoner: "Summoner", rotational: "Rotational", questicus: "Questicus", eyekneed: "EyeKneed", everarrow: "EverArrow",
-  "forever-db": "Forever DB", "bug-reporter": "Bug reporter", ccplates: "CCPlates", boab: "B.O.A.B.", buttonbox: "Button Box",
-  photographer: "Photographer", reminders: "Reminders", messenger: "Messenger", healassist: "HealAssist", radialz: "Radialz",
+  meter: "Tally", summoner: "Summoner", rotational: "Rotational", questicus: "Questicus", eyekneed: "EyeKneed", everarrow: "EverArrow",
+  "forever-db": "Forever DB", "bug-reporter": "Bug reporter", ccplates: "Overhead", boab: "B.O.A.B.", buttonbox: "Junk Drawer",
+  photographer: "Say Cheese", reminders: "Nudge", messenger: "Psst!", healassist: "HealAssist", radialz: "Radialz",
   lexicon: "Lexicon", stinkyfart: "StinkyFart",
-  cctester: "CC Tester", "sync-app": "ForeverDB Sync", leaderlockbox: "LeaderLockbox", altorders: "AltOrders",
+  cctester: "Guinea Pig", "sync-app": "ForeverDB Sync", leaderlockbox: "LeaderLockbox", altorders: "AltOrders",
   // (Crawler Compendium was retired 2026-12-25 - its chat is gone, so it isn't offered any more)
 };
 const CC_FILES = { "unitframes.lua": "unitframes", "minimap.lua": "minimap", "buffwatcher.lua": "buffwatcher", "itemmenu.lua": "itemmenu",
@@ -206,7 +206,9 @@ const FOLDERS = { commandcenter: "command-center", questicus: "questicus", quest
   everarrow: "everarrow", everarrowdev: "everarrow", ccplates: "ccplates", ccboab: "boab", ccbuttonbox: "buttonbox", ccphotographer: "photographer",
   ccreminders: "reminders", ccmessenger: "messenger", healassist: "healassist", radialz: "radialz",
   lexiconchat: "lexicon", stinkyfart: "stinkyfart", foreverdb_bugbutton: "bug-reporter",
-  cctester: "cctester", leaderlockbox: "leaderlockbox", altorders: "altorders", itemrightclickmenu: "itemmenu" };
+  cctester: "cctester", leaderlockbox: "leaderlockbox",
+  // the new folders of the 2026-12-25 renames (the old ones above stay until each has shipped)
+  psstmessenger: "messenger", junkdrawer: "buttonbox", nudge: "reminders", tally: "meter", overhead: "ccplates", guineapig: "cctester", saycheese: "photographer", altorders: "altorders", itemrightclickmenu: "itemmenu" };
 // folder (+ file inside it, when known) -> slug; null when it isn't one of Fatedfr's addons
 function chatOf(folder, file) {
   const f = String(folder || "").toLowerCase();

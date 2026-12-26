@@ -103,13 +103,18 @@ function loadLists(dir, good) {
 }
 
 // ------------------------------------------------------------------ the game's side
-const cctDir = (wowPath) => path.join(wowPath, "Interface", "AddOns", "CCTester");
-const installed = (wowPath) => !!wowPath && fs.existsSync(path.join(cctDir(wowPath), "CCTester.toc"));
+// CC Tester is becoming Guinea Pig (2026-12-25, R-4): its new folder first, the old one until the rename has shipped
+const TESTER_FOLDERS = ["GuineaPig", "CCTester"];
+const cctDir = (wowPath) => {
+  for (const f of TESTER_FOLDERS) { const d = path.join(wowPath, "Interface", "AddOns", f); if (fs.existsSync(path.join(d, f + ".toc"))) return d; }
+  return path.join(wowPath, "Interface", "AddOns", TESTER_FOLDERS[1]);
+};
+const installed = (wowPath) => !!wowPath && TESTER_FOLDERS.some((f) => fs.existsSync(path.join(wowPath, "Interface", "AddOns", f, f + ".toc")));
 const svFiles = (wowPath) => {
   const root = path.join(wowPath, "WTF", "Account");
   let names = [];
   try { names = fs.readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name); } catch (e) { return []; }
-  return names.map((n) => path.join(root, n, "SavedVariables", "CCTester.lua")).filter((f) => fs.existsSync(f));
+  return names.flatMap((n) => TESTER_FOLDERS.map((f) => path.join(root, n, "SavedVariables", f + ".lua"))).filter((f) => fs.existsSync(f));
 };
 const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
 // every answer kept in game (CCTesterDB.mine), from every account: [{ rid, id, rev, r, u, x, at, av, gv, cl, lv, fa, got }]
@@ -119,7 +124,7 @@ function readMine(wowPath) {
     let text;
     try { text = fs.readFileSync(file, "utf8"); } catch (e) { continue; }
     if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
-    const b = lua.block(text, "CCTesterDB");
+    const b = lua.block(text, "GuineaPigDB") || lua.block(text, "CCTesterDB");
     if (!b) continue;
     let data;
     try { data = lua.parse(b.slice(b.indexOf("{"))); } catch (e) { continue; }
@@ -181,6 +186,7 @@ function testsLua(wowPath, list, at) {
     L.push(`    s = { ${(Array.isArray(t.s) ? t.s : []).map(luaStr).join(", ")} } },`);
   }
   L.push("} }");
+  L.push("GuineaPigTests = CCTesterTests");                 // (the same list under Guinea Pig's name too, whichever the addon reads)
   return writeLua(path.join(cctDir(wowPath), "Tests.lua"), L);
 }
 // CCTester\Results.lua: who I am and my points, which answers arrived / were refused, everyone's answers, the board
@@ -205,7 +211,7 @@ function resultsLua(wowPath, s) {
   for (const b of (s.board || []).slice(0, 100)) {
     L.push(`    { ${b.me ? "me = true, " : ""}w = ${luaStr(String(b.w || "").slice(0, 40))}, p = ${int(b.p)}, ok = ${int(b.ok)}, fail = ${int(b.fail)}, at = ${int(b.at)} },`);
   }
-  L.push("  },", "}");
+  L.push("  },", "}", "GuineaPigResults = CCTesterResults");
   return writeLua(path.join(cctDir(wowPath), "Results.lua"), L);
 }
 

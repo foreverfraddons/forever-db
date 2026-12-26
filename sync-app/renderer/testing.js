@@ -85,7 +85,7 @@ function renderTestingList() {
     warn.append(el("b", "", (tst.problems.length === 1 ? "A test list has" : tst.problems.length + " test lists have") + " a problem - testers keep the last good copy:"));
     for (const p of tst.problems) warn.append(el("p", "", p.error + (p.kept ? "" : " (no good copy yet: its tests aren't sent)")));
   } else if (isOwner() && tst.missingDir) warn.append(el("p", "", "No _Testing folder yet in Documents\\ForeverDB Bug Tickets - the chats put their tests-<slug>.json there."));
-  if (!tst.installed) warn.append(el("p", "", "The CC Tester addon isn't in this PC's game folder, so nothing is written into the game. You can still answer here."));
+  if (!tst.installed) warn.append(el("p", "", "The Guinea Pig addon (formerly CC Tester) isn't in this PC's game folder, so nothing is written into the game. You can still answer here."));
   warn.hidden = !warn.children.length;
 
   const box = $("#tstRows"); box.replaceChildren();
@@ -142,7 +142,7 @@ function openTest(id, keepDraft) {
   v.append(el("p", "muted", `About ${t.m || 5} minutes · ${DIFF[t.h || 1] || ""} · ${TRAV[t.g || 0] || ""} · ${GRP[t.o || 0] || ""}`));
   if (t.needs) v.append(el("h3", "", "You need"), el("p", "", t.needs));
   if (t.q) v.append(el("h3", "", "Question"), el("p", "", t.q + " (answer it in your feedback)"));
-  if ((t.pr || []).length) v.append(el("p", "muted", "Proof the game watches for: " + t.pr.map((x) => String(x).split("=").pop()).join(", ") + ". Press Start test in CC Tester first."));
+  if ((t.pr || []).length) v.append(el("p", "muted", "Proof the game watches for: " + t.pr.map((x) => String(x).split("=").pop()).join(", ") + ". Press Start test in Guinea Pig first."));
   v.append(el("h3", "", "Steps"));
   const ol = el("ol", "steps"); for (const s of t.s || []) ol.append(el("li", "", s)); v.append(ol);
   v.append(el("h3", "", "What should happen"), el("div", "said", t.x));
@@ -244,7 +244,7 @@ function answerBox(t) {
   });
   row.append(save, msg);
   if (t.closed) box.append(el("p", "muted", "This test is closed, but your answer still counts."));
-  box.append(el("p", "muted", "Answering in CC Tester with the test running counts best: while a test runs it watches the time played, the place, fights, bosses, casts, open windows and proof pictures. No names, chat or list of your addons are sent. An answer from here, or one missing something, waits for the developer's OK."));
+  box.append(el("p", "muted", "Answering in Guinea Pig with the test running counts best: while a test runs it watches the time played, the place, fights, bosses, casts, open windows and proof pictures. No names, chat or list of your addons are sent. An answer from here, or one missing something, waits for the developer's OK."));
   box.append(pick, ta, row);
   return box;
 }

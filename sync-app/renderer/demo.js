@@ -35,7 +35,7 @@ if (!window.api) {
         T("everarrow-group-kills", "EverArrow", "everarrow", "Dungeon map in a group: kills by others", "change", 3, { needs: "A dungeon group", pr: ["dungeon", "group"], q: "How many kills did the others get?" }),
         T("questicus-route-order", "Questicus", "questicus", "Route order in Durotar", "new", 2, { rev: 2 }),
         T("boab-bank-tab", "B.O.A.B.", "boab", "Bank tab sorts like the bags", "change", 2),
-        T("sync-app-window", "CC Tester", "sync-app", "The tester itself", "new", 1, { v: "1.0.0" }),
+        T("sync-app-window", "Guinea Pig", "sync-app", "The tester itself", "new", 1, { v: "1.0.0" }),
         T("lexicon-autocorrect", "Lexicon", "lexicon", "Autocorrect leaves names alone", "fix", 2, { closed: true })],
       by: {
         "everarrow-loot-moves-you": [{ w: "Morrowgar", rev: 1, r: "fail", u: -1, x: "In Ragefire it jumped me to the last boss after the first pull.\nAfter /reload it was fine again.", at: S - 2 * H, av: "0.6.79", cl: "WARRIOR", lv: 15, p: 16 },
@@ -48,7 +48,7 @@ if (!window.api) {
           why: "Not seen: dungeon (12 of 60); Played 95 s of 240 s; One of his first 10 answers", ev: { t: 95, need: 240, st: S - 3 * H - 400, ok: ["group"], miss: ["dungeon"], n: { group: 80, dungeon: 12 }, shots: [] } },
         { w: "Morrowgar", id: "boab-bank-tab", rev: 1, r: "fail", u: -1, x: "The bank tab didn't sort at all.", at: S - 1 * H, av: "0.6.79", p: 4, pics: 0, t: "Bank tab sorts like the bags", n: "B.O.A.B.", same: [],
           why: "Picked at random for a look", ev: { t: 300, need: 120, st: S - 2 * H, ok: ["bank"], miss: [], n: { bank: 2 }, shots: [] } }] : [],
-      earned: { Tinkwick: [{ id: "sync-app-window", rev: 1, n: "CC Tester", t: "The tester itself", p: 4, at: S - 26 * H }, { id: "boab-old", rev: 2, n: "B.O.A.B.", t: "Bank search", p: 3, at: S - 90 * H }], Morrowgar: [{ id: "everarrow-loot-moves-you", rev: 1, n: "EverArrow", t: "Dungeon map follows you when you loot", p: 16, at: S - 2 * H }] },
+      earned: { Tinkwick: [{ id: "sync-app-window", rev: 1, n: "Guinea Pig", t: "The tester itself", p: 4, at: S - 26 * H }, { id: "boab-old", rev: 2, n: "B.O.A.B.", t: "Bank search", p: 3, at: S - 90 * H }], Morrowgar: [{ id: "everarrow-loot-moves-you", rev: 1, n: "EverArrow", t: "Dungeon map follows you when you loot", p: 16, at: S - 2 * H }] },
       board: [{ w: "Morrowgar", p: 12, ok: 9, fail: 3, at: S - 2 * H }, { me: true, w: "Tinkwick", p: 7, ok: 7, fail: 0, at: S - 26 * H }, { w: "Ossa", p: 5, ok: 4, fail: 1, at: S - 5 * H }, { w: "Brakk", p: 2, ok: 1, fail: 1, at: S - 80 * H }],
     };
     window.DEMO_TST = () => ({ role: d.role, waiting: d.waiting, me: d.me, list: d.list, by: d.by, board: d.board, earned: d.earned, cents: d.cents, checked: now - 20000, installed: true, toSend: 0, owner: role === "owner",
@@ -106,7 +106,8 @@ if (!window.api) {
     devFollow: () => ok(window.DEMO_DEV), shots: () => ok({ files: [] }), setBg: () => ok(state), pickImage: () => ok({ ok: false }), bgImage: () => ok({ ok: false }), updateInstall: () => ok(false), openLink: () => {}, window: () => {}, onState: () => {},
   };
   window.DEMO_DEV = new URLSearchParams(location.search).get("dev") === "open"
-    ? { dev: "Kovarel", installed: { "foreverfraddons/Questicus": { repo: "foreverfraddons/Questicus", branch: "main", sha: "8".repeat(40), number: 311, version: "0.9.041", message: "Escort steps keep their pin after /reload", at: Date.now() - 600000 } }, release: { iNeed: "1.4.2" }, appVersion: "1.0.14", follow: { "foreverfraddons/Questicus": "main" } }
+    ? { dev: "Kovarel", installed: { "foreverfraddons/Questicus": { repo: "foreverfraddons/Questicus", branch: "main", sha: "8".repeat(40), number: 311, version: "0.9.041", message: "Escort steps keep their pin after /reload", at: Date.now() - 600000 },
+      "foreverfraddons/CommandCenter": { repo: "foreverfraddons/CommandCenter", branch: "main", sha: "9".repeat(40), number: 54, folders: ["CommandCenter"], at: Date.now() - 86400000 } }, release: { iNeed: "1.4.2" }, appVersion: "1.0.14", follow: { "foreverfraddons/Questicus": "main" } }
     : { dev: null, installed: {}, follow: {} };
   state.bugs = { waiting: [{ rid: "k2", title: "Bags don't open after /reload", addon: "B.O.A.B.", at: now - 3 * 60000, shots: 1 }, { rid: "k3", title: "Map pins vanish", addon: "Questicus", at: now - 40 * 60000, shots: 0, refused: "Too many reports from this PC today - try again tomorrow." }],
     mine: [{ ticket: 43, title: "Arrow points through the wall in Ragefire", addonTitle: "Questicus", status: "need-info", unread: 2, reply: "Which floor were you on when it happened?", created: now - 2 * day, updated: now - 0.3 * day },

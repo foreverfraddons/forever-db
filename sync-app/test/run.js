@@ -159,6 +159,7 @@ const devTests = (async () => {
   devrepos.install(w, "foreverfraddons/Questicus", Object.assign({}, info, { sha: "b".repeat(40) }), zipBuf);
   check("dev: files the app wrote into the addon folder are carried over, others not", fs.readFileSync(path.join(ao, "Questicus", "Results.lua"), "utf8").includes("X = 1")
     && !fs.existsSync(path.join(ao, "Questicus", "Other.lua")));
+  check("dev: install records the repository's Media files in its marker", (() => { const m = JSON.parse(fs.readFileSync(path.join(ao, "Questicus", ".fdbsync-dev.json"), "utf8")); return Array.isArray(m.media); })());
   check("dev: a second test build doesn't overwrite the release backup", fs.readFileSync(path.join(w, "_ForeverDB-Sync-backups", "Questicus", "Core.lua"), "utf8") === "-- release core"
     && devrepos.status(w)["foreverfraddons/Questicus"].sha === "b".repeat(40));
   check("dev: nothing left behind in AddOns", fs.readdirSync(ao).sort().join() === "Questicus,Questicus_deDE");
@@ -170,6 +171,47 @@ const devTests = (async () => {
   check("dev: a broken download changes nothing", bad && fs.readFileSync(path.join(ao, "Questicus", "Core.lua"), "utf8") === "-- release core");
 })();
 
+
+// 2026-12-25 renames: a test build from the old Psst! repo name, Guinea Pig's folder, the player's own Media files on "back to release"
+{
+  check("dev: renamed repository maps to its new name", devrepos.repoName("foreverfraddons/CCMessenger") === "foreverfraddons/Psst-" && devrepos.repoName("foreverfraddons/Questicus") === "foreverfraddons/Questicus");
+  const w2 = path.join(tmp, "wowren"), ao2 = path.join(w2, "Interface", "AddOns");
+  fs.mkdirSync(path.join(ao2, "PsstMessenger"), { recursive: true });
+  fs.writeFileSync(path.join(ao2, "PsstMessenger", "PsstMessenger.toc"), "## Version: 2.1.0\n");
+  fs.writeFileSync(path.join(ao2, "PsstMessenger", ".fdbsync-dev.json"), JSON.stringify({ repo: "foreverfraddons/CCMessenger", sha: "a".repeat(40) }));
+  const st = devrepos.status(w2);
+  check("dev: an install from the old name shows under the new one", st["foreverfraddons/Psst-"] && !st["foreverfraddons/CCMessenger"] && st["foreverfraddons/Psst-"].folders[0] === "PsstMessenger");
+  // back to release keeps Media files the player added during a test build
+  const bak = path.join(w2, "_ForeverDB-Sync-backups", "PsstMessenger");
+  fs.mkdirSync(path.join(bak, "Media"), { recursive: true });
+  fs.writeFileSync(path.join(bak, "PsstMessenger.toc"), "## Version: 2.0.0\n");
+  fs.mkdirSync(path.join(ao2, "PsstMessenger", "Media", "Images"), { recursive: true });
+  fs.writeFileSync(path.join(ao2, "PsstMessenger", "Media", "Images", "mine.tga"), "player's picture");
+  const back = devrepos.restore(w2, "foreverfraddons/Psst-");
+  check("dev: back to release keeps the player's own Media files", back.restored.join() === "PsstMessenger" && fs.readFileSync(path.join(ao2, "PsstMessenger", "Media", "Images", "mine.tga"), "utf8") === "player's picture"
+    && /2\.0\.0/.test(fs.readFileSync(path.join(ao2, "PsstMessenger", "PsstMessenger.toc"), "utf8")));
+  // the marker lists the repository's own Media files: going back keeps only what the player added
+  {
+    const w3 = path.join(tmp, "wowmedia"), live = path.join(w3, "Interface", "AddOns", "WelcomeMat"), bk = path.join(w3, "_ForeverDB-Sync-backups", "WelcomeMat");
+    fs.mkdirSync(path.join(live, "Media", "Images"), { recursive: true }); fs.mkdirSync(bk, { recursive: true });
+    fs.writeFileSync(path.join(bk, "WelcomeMat.toc"), "## Version: 0.1.0\n");
+    fs.writeFileSync(path.join(live, "WelcomeMat.toc"), "## Version: 0.1.9\n");
+    fs.writeFileSync(path.join(live, "Media", "Images", "repo-art.tga"), "test build art");
+    fs.writeFileSync(path.join(live, "Media", "Images", "my-photo.tga"), "the player's");
+    fs.writeFileSync(path.join(live, ".fdbsync-dev.json"), JSON.stringify({ repo: "foreverfraddons/WelcomeMat", sha: "b".repeat(40), media: ["Media/Images/repo-art.tga"] }));
+    devrepos.restore(w3, "foreverfraddons/WelcomeMat");
+    check("dev: back to release keeps the player's files, not the test build's art", fs.existsSync(path.join(live, "Media", "Images", "my-photo.tga")) && !fs.existsSync(path.join(live, "Media", "Images", "repo-art.tga")));
+  }
+  const testing2 = require("../lib/testing");
+  const gp = path.join(tmp, "wowgp"), gpa = path.join(gp, "Interface", "AddOns", "GuineaPig");
+  fs.mkdirSync(gpa, { recursive: true });
+  check("testing: Guinea Pig not there yet", !testing2.installed(gp));
+  fs.writeFileSync(path.join(gpa, "GuineaPig.toc"), "## Version: 2.0.0\n");
+  check("testing: Guinea Pig's new folder is found and written to", testing2.installed(gp) && testing2.testsLua(gp, [], 5) && fs.existsSync(path.join(gpa, "Tests.lua")));
+  const sv2 = path.join(gp, "WTF", "Account", "A", "SavedVariables"); fs.mkdirSync(sv2, { recursive: true });
+  fs.writeFileSync(path.join(sv2, "GuineaPig.lua"), 'GuineaPigDB = {\n["mine"] = {\n["x@1"] = { ["rid"] = "gp0000000001", ["id"] = "sync-app-window", ["rev"] = 1, ["r"] = "ok", ["at"] = 1766000000 },\n},\n}\n');
+  check("testing: answers read from GuineaPig.lua / GuineaPigDB", testing2.readMine(gp).map((m) => m.rid).join() === "gp0000000001");
+}
 
 // Testing (CC Tester, R-1): the chats' test lists checked like tests.py, the addon's files, the answers kept in game
 {

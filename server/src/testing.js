@@ -92,7 +92,7 @@ export class Testing {
     hub.sql.exec("CREATE INDEX IF NOT EXISTS tresults_w ON tresults (w)");
     // the tester addon's repository in the dev portal list (requests-sync-app.md R-1 #6), once
     if (!hub.one("SELECT v FROM meta WHERE k = 'testerfr_repo'")) {
-      hub.sql.exec("INSERT OR IGNORE INTO devrepos (repo, name, added) VALUES ('foreverfraddons/Testerfr', 'CC Tester', ?)", Date.now());
+      hub.sql.exec("INSERT OR IGNORE INTO devrepos (repo, name, added) VALUES ('foreverfraddons/Testerfr', 'Guinea Pig', ?)", Date.now());
       hub.sql.exec("INSERT INTO meta (k, v) VALUES ('testerfr_repo', '1') ON CONFLICT(k) DO UPDATE SET v = '1'");
     }
     this.cache = null;            // { v, value } - the shared part of testing/state, worked out once per change
