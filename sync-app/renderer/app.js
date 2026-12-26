@@ -117,9 +117,13 @@ function renderDev() {
     const card = el("div", "card repo");
     const head = el("div", "repo-head");
     head.append(el("h2", "", repo.name));
+    // what the addon is (from the server; plain text)
+    const aboutLine = repo.about ? el("p", "repo-about", String(repo.about)) : null;
     if (repo.error) {
       head.append(el("span", "chip bad", "Can't reach it right now"));
-      card.append(head, el("p", "muted", "GitHub didn't answer for " + repo.repo + ". The page tries again by itself."));
+      card.append(head);
+      if (aboutLine) card.append(aboutLine);
+      card.append(el("p", "muted", "GitHub didn't answer for " + repo.repo + ". The page tries again by itself."));
       box.append(card); continue;
     }
     const c = devCommits[repo.repo] || { branch: repo.branch };
@@ -139,6 +143,7 @@ function renderDev() {
     else chip = el("span", "chip warn", newer ? newer + " new update" + (newer === 1 ? "" : "s") : "New update ready");
     head.append(chip);
     card.append(head);
+    if (aboutLine) card.append(aboutLine);
 
     // what you have, in plain words
     const now = el("div", "now-on");

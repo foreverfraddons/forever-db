@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.0.37",
+    "date": "2026-12-26",
+    "lines": [
+      "Dev portal: each addon's card now says what the addon is."
+    ]
+  },
+  {
     "version": "1.0.36",
     "date": "2026-12-26",
     "lines": [

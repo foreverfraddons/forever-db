@@ -36,6 +36,21 @@ const REPO_NAMES = [
   ["foreverfraddons/Testerfr", "Guinea Pig"],                               // CC Tester is Guinea Pig
 ];
 const REPO_REMOVED = ["foreverfraddons/CommandCenter"];
+// what each addon is, shown on its card (Jeffrey 2026-12-26: "Provide a description of what each addon is in the dev portal").
+// A repository not listed here shows its GitHub description instead.
+const ABOUT = {
+  "foreverfraddons/questicus": "A questing guide. It plans the quickest route through your quests for your level, shows one step at a time with waypoints and map info, and points out gear upgrades along the way.",
+  "foreverfraddons/ineed": "An \"I need...\" button. Find the nearest repairs, food and water, innkeeper, banker, mailbox, flight master, stable master or your trainers, and get led there. It also has farming routes for herbs, ore and more.",
+  "foreverfraddons/healassist": "Healing frames for party and raid: click a member to heal with the right spell and rank, cure buttons, debuffs, heal-over-time timers and a glow when they're in reach.",
+  "foreverfraddons/everarrow": "The arrow that leads you to your objective, used by Questicus, EyeKneed and AltOrders. An arrow and a route line that take you around walls and up stairs; it also follows Questie, map pins or the game's own quest tracking.",
+  "foreverfraddons/boab": "Bag of All Bags. All your bags in one window, sorted into boxes and tabs, with search, your bank from anywhere, the guild bank, your other characters' bags, currencies and gold.",
+  "foreverfraddons/psst-": "Whispers and chats that work like a messenger app: pop-up chat windows or a full Messages tab in the chat box, a profile for each player and your history with them.",
+  "foreverfraddons/altorders": "Work orders between your own characters. Send a crafting, farming or mailing order to the right alt, see who already has the materials, get led to farm or buy what's missing, and follow each order's progress.",
+  "foreverfraddons/welcomemat": "A login and AFK screen laid over the game. Pick the information panels you want, move and style them, add music, camera turns and your character with an emote; share your layout with others.",
+  "foreverfraddons/itemrightclickmenu": "Alt + right-click any item in your bags or in chat for a menu: open all, preview, link it, copy its name, Wowhead link, where it comes from, mark it unwanted, delete several, disenchant or pick a lock.",
+  "foreverfraddons/testerfr": "For testers. The list of things to check in game for every addon: say whether each works, leave feedback, earn points. It syncs with ForeverDB Sync by itself.",
+};
+const about = (repo, gh) => String(ABOUT[String(repo).toLowerCase()] || (gh && gh.description) || "").replace(/\s+/g, " ").trim().slice(0, 400);
 const CACHE_MS = 30000;
 
 const json = (data, status = 200, extra = {}) =>
@@ -174,10 +189,10 @@ export class Dev {
       try {
         const info = await this.gh("repos/" + repo, 5 * 60000);
         const branches = await this.gh("repos/" + repo + "/branches?per_page=30");
-        out.push({ repo, name, branch: info.default_branch, private: !!info.private, url: info.html_url, pushed: info.pushed_at,
+        out.push({ repo, name, about: about(repo, info), branch: info.default_branch, private: !!info.private, url: info.html_url, pushed: info.pushed_at,
           branches: branches.map((b) => ({ name: b.name, sha: b.commit && b.commit.sha })) });
       } catch (e) {
-        out.push({ repo, name, error: String(e.message || e) });
+        out.push({ repo, name, about: about(repo), error: String(e.message || e) });
       }
     }
     return out;

@@ -457,3 +457,4 @@ nav button[hidden] { display: none; }
 .routebox { margin-bottom: 12px; } .routebox .routeshot { border: 1px solid var(--line); border-radius: 10px; padding: 0; background: var(--bg); cursor: zoom-in; display: block; max-width: 100%; }
 .routebox .routeshot img { display: block; max-width: 100%; border-radius: 10px; }
 .routepic { width: 100%; max-width: 520px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; display: block; }
+.repo-about { margin: -4px 0 12px; color: var(--text2); font-size: 13px; line-height: 1.45; max-width: 760px; }
