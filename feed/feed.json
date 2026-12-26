@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "blue": [
   {
    "id": "b1222",
@@ -284,6 +284,21 @@
  ],
  "eco": [
   {
+   "id": "eweekly",
+   "date": "2026-12-25",
+   "title": "In Demand: the weekly satchel",
+   "kind": "unusual",
+   "state": "works",
+   "lv": 60,
+   "url": "https://warcraftmaps.com/guides/solo-farming",
+   "intro": "Pix Xizzix in Booty Bay pays an Undermine Satchel for a dungeon errand, once a week.",
+   "steps": [
+    "Take the quest before your first dungeon of the week: it asks for other dungeons after each weekly reset.",
+    "Since the December 22 reset it's Plague Records: Balnazzar and Baron Rivendare in Stratholme, Darkmaster Gandling in Scholomance. Bring a group.",
+    "Sell the grey treasure in the satchel to a vendor: 10 to 100 gold. The best ones can't be traded since December 7."
+   ]
+  },
+  {
    "id": "eprices51",
    "date": "2026-12-24",
    "title": "Herbs and flasks fell, Dark Iron rose",
@@ -296,6 +311,20 @@
     "Black Lotus is about a third cheaper. The big raid flasks cost around 40% less, so making them to sell brings less too.",
     "Dark Iron Ore went up 42 to 55%, to about 58 to 62 silver each.",
     "Cured Rugged Hide fell by 36 to 50%. Look at your own auction house before you farm or sell."
+   ]
+  },
+  {
+   "id": "echili",
+   "date": "2026-12-22",
+   "title": "Chili and weapon oils got weaker",
+   "kind": "nerf",
+   "state": "falls",
+   "url": "https://foreverchanges.pro/patch-notes",
+   "intro": "Spell power no longer raises the damage of some popular consumables. Players found it in the game's files; it isn't in Blizzard's notes.",
+   "steps": [
+    "Dragonbreath Chili, Shadow Oil, Frost Oil, Arcane Infused Gem and Venomhide Poison: spell power adds nothing to them now.",
+    "The chili's own base damage stays the same.",
+    "If you make these to sell, look at your auction house first: fewer players may want them."
    ]
   },
   {
@@ -525,20 +554,6 @@
     "Open one and see what it asks for before you sell it.",
     "Cheap to fill: hand it in to your faction's trade representative for Merchant's Favor, which buys recipes.",
     "Dear to fill: sell the crate in the auction house, still empty."
-   ]
-  },
-  {
-   "id": "eweekly",
-   "date": "2026-12-10",
-   "title": "In Demand: the weekly satchel",
-   "kind": "unusual",
-   "state": "works",
-   "lv": 58,
-   "url": "https://rankedboost.com/world-of-warcraft/forever/gold-farming/level-60/",
-   "intro": "Pix Xizzix in Booty Bay pays an Undermine Satchel for a dungeon errand, once a week.",
-   "steps": [
-    "Take the quest before your first dungeon of the week.",
-    "Sell the grey treasure in the satchel to a vendor. The best ones can't be traded since December 7."
    ]
   },
   {
