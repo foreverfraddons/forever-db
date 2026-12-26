@@ -8134,6 +8134,13 @@
    "held",
    "u526e7d695fad",
    "item",
+   "6591",
+   "name 'Battleforge Wristguards of the Wolf', the database says 'Battleforge Wristguards'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "item",
    "6595",
    "name 'Battleforge Gauntlets of the Knight', the database says 'Battleforge Gauntlets'"
   ],
@@ -8325,6 +8332,13 @@
    "obj",
    "106319",
    "name 'Belgrave', the database says 'Battered Chest'"
+  ],
+  [
+   "held",
+   "u526e7d695fad",
+   "obj",
+   "1731",
+   "name 'Koshka Koshechka', the database says 'Copper Vein'"
   ],
   [
    "held",
@@ -9641,6 +9655,13 @@
    "resp",
    "c257910",
    "impossible respawn {'lo': 60, 'n': 0, 's': 0}"
+  ],
+  [
+   "removed",
+   "u673856c8f840",
+   "resp",
+   "c257916",
+   "impossible respawn {'lo': 5, 'n': 0, 's': 0}"
   ],
   [
    "removed",
@@ -86196,12 +86217,12 @@
   },
   "u4f815cc1a4b6": {
    "held": 78,
-   "ok": 2137,
+   "ok": 2156,
    "removed": 2
   },
   "u526e7d695fad": {
-   "held": 118,
-   "ok": 4219,
+   "held": 120,
+   "ok": 4348,
    "removed": 35
   },
   "u61d6b1f8015a": {
@@ -86211,8 +86232,8 @@
   },
   "u673856c8f840": {
    "held": 92,
-   "ok": 2732,
-   "removed": 65
+   "ok": 2759,
+   "removed": 66
   },
   "u6dc422ef42ba": {
    "held": 22,
@@ -86236,7 +86257,7 @@
   },
   "u93a104862cce": {
    "held": 0,
-   "ok": 3003,
+   "ok": 3010,
    "removed": 75
   },
   "u9d49447a6009": {
