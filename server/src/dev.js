@@ -26,6 +26,7 @@ const LATER_REPOS = [
   ["foreverfraddons/Psst-", "Psst!"],
   ["foreverfraddons/AltOrders", "AltOrders"],
   ["foreverfraddons/WelcomeMat", "Welcome Mat"],
+  ["foreverfraddons/ItemRightClickMenu", "ItemRightClickMenu"],
 ];
 // changes to repos already in the list, each done once (Jeffrey 2026-12-25: the new addon names, Command Center out of the portal)
 const REPO_RENAMES = [
