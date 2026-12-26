@@ -26,6 +26,7 @@ const LATER_REPOS = [
   ["foreverfraddons/BOAB", "B.O.A.B."],
   ["foreverfraddons/CCMessenger", "CC Messenger"],
   ["foreverfraddons/AltOrders", "AltOrders"],
+  ["foreverfraddons/WelcomeMat", "Welcome Mat"],
 ];
 const CACHE_MS = 30000;
 
