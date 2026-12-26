@@ -113,7 +113,7 @@ export class Routes {
         continue;
       }
       if (old) { got[id] = old.status; continue; }                 // already here: its answer stands (a changed route has a new id)
-      const key = String(e.key || ""), n = points(e.n), was = points(e.was), i = num(e.i, 0, 1000);
+      const key = String(e.key || ""), n = points(e.n), was = points(e.was), i = num(e.i, 0, 100000);       // (continents go past 1000: Zephras Isle is 2991)
       if (!KEY.test(key)) { failed[id] = "The route's key isn't right."; continue; }
       if (!n) { failed[id] = "The route's points aren't right."; continue; }
       if (i === null || t === null) { failed[id] = "The route's map or time isn't right."; continue; }

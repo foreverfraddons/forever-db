@@ -34,6 +34,8 @@ def good(r):
     if not isinstance(r, dict):
         return False
     n = r.get("n")
+    if any(isinstance(r.get(k), bool) for k in ("i", "t", "at")):     # (True is an int in Python)
+        return False
     return ( KEY.match(str(r.get("key", ""))) and isinstance(r.get("i"), int) and isinstance(r.get("t"), int)
             and isinstance(r.get("at"), int) and isinstance(n, list) and 6 <= len(n) <= 450 and len(n) % 3 == 0
             and all(isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v) < 20000 for v in n))
