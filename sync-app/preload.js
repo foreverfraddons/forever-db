@@ -15,7 +15,7 @@ contextBridge.exposeInMainWorld("api", {
   inbox: call("inbox"), inboxRead: call("inbox-read"), bugThread: call("bug-thread"), pickAttach: call("pick-attach"), bugReply: call("bug-reply"),
   bugThanks: call("bug-thanks"), bugDropFiles: call("bug-drop-files"), bugFile: call("bug-file"), dmGet: call("dm-get"), dmSend: call("dm-send"),
   ownerDms: call("owner-dms"), ownerDm: call("owner-dm"), ownerDmSend: call("owner-dm-send"), ownerMsg: call("owner-msg"), ownerBugSeen: call("owner-bug-seen"), ownerFilesDelete: call("owner-files-delete"),
-  testing: call("testing"), testingAnswer: call("testing-answer"), testingClose: call("testing-close"), testingSend: call("testing-send"), testingVoid: call("testing-void"), testingApprove: call("testing-approve"), testingShot: call("testing-shot"), testingOpenDir: call("testing-open-dir"),
+  testing: call("testing"), testingAnswer: call("testing-answer"), testingClose: call("testing-close"), testingSend: call("testing-send"), testingVoid: call("testing-void"), testingApprove: call("testing-approve"), testingShot: call("testing-shot"), routesDecide: call("routes-decide"), routesShot: call("routes-shot"), testingOpenDir: call("testing-open-dir"),
   whatsNew: call("whatsnew"), whatsNewSeen: call("whatsnew-seen"),
   dbOverview: call("db-overview"), dbRows: call("db-rows"), openLink: call("open-link"),
   window: (what) => ipcRenderer.send("window", what),

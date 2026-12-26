@@ -94,6 +94,21 @@ jobs:
           python tools/comb.py --incoming incoming --db forever.json.gz --fixes fixes.json --out combed --report COMB.md --json comb.json
           cat COMB.md >> "$GITHUB_STEP_SUMMARY"
 
+      # farming routes testers changed in EyeKneed and Jeffrey approved in ForeverDB Sync (requests-sync-app R-8): a source of
+      # their own, not through the comb (froute stays OWN_ONLY there). Server not reachable: the last committed copy stays.
+      - name: Keep the approved farming routes (comb rewrites combed/)
+        run: |
+          mkdir -p combed
+          git checkout HEAD -- combed/routes-approved.DBCollectorData.json 2>/dev/null || true
+
+      - name: Approved farming routes
+        if: vars.SYNC_URL != ''
+        env:
+          EXPORT_KEY: ${{ secrets.SYNC_EXPORT_KEY }}
+        run: |
+          python tools/approved_routes.py "${{ vars.SYNC_URL }}" --db forever.json.gz --out combed/routes-approved.DBCollectorData.json \
+            || { echo "::warning::could not fetch the approved farming routes - kept the last copy"; git checkout HEAD -- combed/routes-approved.DBCollectorData.json 2>/dev/null || true; }
+
       - name: Commit what passed
         id: commit
         run: |

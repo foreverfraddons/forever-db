@@ -168,6 +168,15 @@ function writeSent(wowPath, receipts, clear, bugs, extra = {}) {
   lines.push("DBCollectorBugsRetry = {");
   for (const [rid, why] of Object.entries(extra.retry || {})) if (/^[0-9a-z]{12}$/.test(rid)) lines.push(`  ["${rid}"] = ${luaStr(String(why || "not sent yet").slice(0, 120))},`);
   lines.push("}");
+  // (R-8) the server's role for this PC: who may change farming routes in EyeKneed; left out while unknown
+  if (["tester", "owner", "none"].includes(extra.role)) lines.push(`DBCollectorRole = "${extra.role}"`);
+  // the answers on this PC's changed farming routes (EyeKneed tells the tester once)
+  lines.push("DBCollectorRoutes = {");
+  for (const [id, a] of Object.entries(extra.routes || {})) {
+    if (!/^[0-9A-Za-z]{12}$/.test(id) || !a) continue;
+    lines.push(a.ok ? `  ["${id}"] = { ok = true },` : `  ["${id}"] = { ok = false, x = ${luaStr(String(a.x || "").slice(0, 200).replace(/\|/g, "||"))} },`);
+  }
+  lines.push("}");
   // written whole or not at all (a cut-off Sent.lua is a Lua error in game)
   const tmp = path.join(dir, "Sent.lua.tmp");
   fs.writeFileSync(tmp, lines.join("\r\n") + "\r\n", "ascii");
@@ -208,4 +217,7 @@ function writeNews(wowPath, reports, outDone) {
 }
 const collectorInstalled = (wowPath) => fs.existsSync(path.join(wowPath, "Interface", "AddOns", "ForeverDB_Collector", "DBCollector.lua"));
 
-module.exports = { TABLES, LABELS, dropSentScans, replaceFile, findWow, isWowPath, svFiles, readBatch, readBatches, writeSent, writeNews, luaStr, collectorInstalled };
+// does a Sent.lua hold receipts? (lines end in \r\n)
+const sentHasReceipts = (text) => /DBCollectorSent = \{\s*\[/.test(String(text || ""));
+
+module.exports = { sentHasReceipts, TABLES, LABELS, dropSentScans, replaceFile, findWow, isWowPath, svFiles, readBatch, readBatches, writeSent, writeNews, luaStr, collectorInstalled };

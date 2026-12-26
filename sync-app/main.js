@@ -13,6 +13,7 @@ const devrepos = require("./lib/devrepos");
 const bugs = require("./lib/bugs");
 const presence = require("./lib/presence");
 const testing = require("./lib/testing");
+const routes = require("./lib/routes");
 const { spawn } = require("child_process");
 
 const SERVER_FILE = "https://raw.githubusercontent.com/foreverfraddons/forever-db/main/sync-app/server.json";
@@ -145,6 +146,7 @@ async function syncNow(reason) {
     }
     // the collector learns that this PC uploads, and (if chosen) which batches it may clear
     col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts(), sentExtra());
+    keepSentDone(done); sentRoleSaid = routeRole(); sentRoutesSaid = JSON.stringify(routeAnswers());
     status.last = { at: Date.now(), ok: true, sent, entries };
     status.message = (sent ? `Sent ${entries.toLocaleString()} new entr${entries === 1 ? "y" : "ies"}.` : waiting || capped ? "" : "Everything is already sent.")
       + (waiting ? `${sent ? " " : ""}Your newest data goes out in ${Math.max(1, Math.round(retryIn / 60))} min (the server takes one copy every 5 minutes).` : "")
@@ -159,7 +161,7 @@ async function syncNow(reason) {
     status.message = String(e.message || e) + bugNote;
     if (reason === "manual") history.push({ at: Date.now(), ok: false, error: status.message });
     // bug reports that went out still need their receipt in game
-    if ((bugsSent || Object.keys(sentExtra().failed).length || Object.keys(sentExtra().retry).length) && col.isWowPath(settings.wowPath)) { try { col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts(), sentExtra()); } catch (err) { /* next sync */ } }
+    if ((bugsSent || Object.keys(sentExtra().failed).length || Object.keys(sentExtra().retry).length) && col.isWowPath(settings.wowPath)) { try { col.writeSent(settings.wowPath, done, settings.clearAfterSend, bugReceipts(), sentExtra()); keepSentDone(done); sentRoleSaid = routeRole(); sentRoutesSaid = JSON.stringify(routeAnswers()); } catch (err) { /* next sync */ } }
   }
   // what the game queued (answers, thanks, read) after the data: a slow file never holds the sync up (review-4)
   try {
@@ -291,7 +293,7 @@ function schedule() {
       watcher = fs.watch(path.join(settings.wowPath, "WTF", "Account"), { recursive: true }, (_, name) => {
         if (name && String(name).endsWith("ForeverDB_Collector.lua")) { clearTimeout(wait); wait = setTimeout(() => syncNow("game"), 8000); }
         // the tester addon's answers: sent a moment after the game saved them
-        if (name && /(CCTester|GuineaPig)\.lua$/.test(String(name))) { clearTimeout(waitT); waitT = setTimeout(() => testingTick(false), 8000); }
+        if (name && /(CCTester|GuineaPig|EyeKneed)\.lua$/.test(String(name))) { clearTimeout(waitT); waitT = setTimeout(() => testingTick(false), 8000); }
       });
     } catch (e) { watcher = null; }
   }
@@ -449,7 +451,9 @@ function sentExtra() {
   const failed = {}, d = bugData(), here = new Set(bugWaiting.map((r) => r.rid));
   const retry = {};
   for (const [rid, f] of Object.entries(d.failed)) if (here.has(rid) && f && f.why) (f.soft ? retry : failed)[rid] = f.why;
-  return { every: Math.max(5, Number(settings.everyMinutes) || 30), failed, retry };
+  // (R-8) the server's role for this PC (null until known: the global is left out, EyeKneed then goes by Guinea Pig's file) and
+  // the answers on this PC's changed farming routes
+  return { every: Math.max(5, Number(settings.everyMinutes) || 30), failed, retry, role: routeRole(), routes: routeAnswers() };
 }
 function bugReceipts() {
   const out = {}, old = Date.now() - 90 * 86400000;
@@ -941,13 +945,13 @@ function testingSummary() {
   const toTest = open.filter((t) => !mine.has(t.id + "@" + t.rev)).length;
   let fails = 0;
   if (tS().role === "owner") { const by = liveBy(s.by); for (const t of open) fails += (by[t.id] || []).filter((r) => r.rev === t.rev && r.r !== "ok").length; }
-  const waitN = tS().role === "owner" ? (s.waiting || []).length : 0;
+  const waitN = tS().role === "owner" ? (s.waiting || []).length + ((routesPublic() || {}).list || []).length : 0;
   return { role: tS().role, toTest, fails, waitN, problems: tRun.problems.length };
 }
 function testingPublic() {
   const s = tS().server || {};
   return { role: tS().role && tS().role !== "none" ? tS().role : null, me: s.me || null, list: s.list || [], by: s.by || {}, board: s.board || [],
-    earned: s.earned || {}, cents: Number(s.cents) || testing.CENTS, waiting: s.waiting || [],
+    earned: s.earned || {}, cents: Number(s.cents) || testing.CENTS, waiting: s.waiting || [], routes: routesPublic(),
     problems: tRun.problems, error: tRun.error, checked: tRun.checked, installed: col.isWowPath(settings.wowPath) && testing.installed(settings.wowPath),
     toSend: tS().appPending.length, signedIn: !!devState.dev, owner: owner.on, missingDir: tRun.missingDir, dir: testingDir() };
 }
@@ -1072,7 +1076,137 @@ function notifyFails(s0, before) {
     if (win && !win.isDestroyed() && !win.isFocused()) win.flashFrame(true);
   } catch (e) { /* the tab shows them */ }
 }
+// ------------------------------------------------------------------ farming routes changed by testers (R-8, EyeKneed r89)
+// Testers "lock in" a changed route in EyeKneed's editor (EyeKneedCollect.redits, with a picture); this app sends it, the
+// owner approves or refuses it here, and the answer goes back into the game in Sent.lua (DBCollectorRoutes). Sent.lua also tells
+// the game the server's role for this PC (DBCollectorRole), so EyeKneed knows who may open the editor.
+let rStore = null;
+const rS = () => rStore || (rStore = Object.assign({ sent: {}, shots: {}, answers: {}, ownerV: "", owner: null, seenWait: [], seeded: false, askedAt: 0 }, readJson("routes.json", {})));
+const saveRoutes = () => writeJson("routes.json", rS());
+// the receipts of the last Sent.lua the sync wrote, kept on disk: Sent.lua is written again between syncs (role, route
+// answers) without losing a receipt the game hasn't read yet
+let lastSentDone;                  // (read from disk the first time it's needed: the app's folder is known by then)
+const keepSentDone = (done) => { lastSentDone = done.map((b) => ({ id: b.id, epoch: b.epoch, saved: b.saved, ahUpTo: b.ahUpTo })); writeJson("sent-done.json", lastSentDone); };
+// none kept yet (first start of this version): safe only when the Sent.lua there holds no receipts
+function sentHasReceipts() {
+  try { return col.sentHasReceipts(fs.readFileSync(path.join(settings.wowPath, "Interface", "AddOns", "ForeverDB_Collector", "Sent.lua"), "utf8")); }
+  catch (e) { return false; }
+}
+let sentRoleSaid = null, sentRoutesSaid = "";
+function routeRole() { const r = tS().role; return r === "tester" || r === "owner" ? r : r === "none" ? "none" : null; }
+// answers for this PC's own route ids (kept 60 days)
+function routeAnswers() {
+  const out = {}, old = Date.now() - 60 * 86400000;
+  for (const [id, a] of Object.entries(rS().answers)) if (a && (a.at || 0) > old) out[id] = { ok: !!a.ok, x: a.ok ? "" : String(a.x || "") };
+  return out;
+}
+// Sent.lua again when the role or an answer changed (with the last sync's receipts, so nothing the game still needs is lost)
+function rewriteSent() {
+  if (!col.isWowPath(settings.wowPath)) return;
+  if (lastSentDone === undefined) { const d = readJson("sent-done.json", null); lastSentDone = Array.isArray(d) ? d : null; }
+  if (!lastSentDone) { if (sentHasReceipts()) return; lastSentDone = []; }
+  const role = routeRole(), ans = JSON.stringify(routeAnswers());
+  if (role === sentRoleSaid && ans === sentRoutesSaid) return;
+  try { if (col.writeSent(settings.wowPath, lastSentDone, settings.clearAfterSend, bugReceipts(), sentExtra())) { sentRoleSaid = role; sentRoutesSaid = ans; } } catch (e) { /* next time */ }
+}
+async function routesRun() {
+  const wow = col.isWowPath(settings.wowPath) ? settings.wowPath : "";
+  const role = routeRole();
+  let changed = false;
+  if ((role === "tester" || role === "owner") && wow) {
+    const info = {};
+    const edits = routes.readEdits(wow, info);
+    const here = new Set(edits.map((e) => e.id));
+    // new ones go out; a "taken back" one only while the server still has it waiting (any other answer is final)
+    const send = edits.filter((e) => { const s = rS().sent[e.id]; return !s || (e.gone && s === "wait"); });
+    if (send.length) {
+      try {
+        for (let i = 0; i < send.length; i += 50) {
+          const r = await api("routes/edits", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ edits: send.slice(i, i + 50) }) });
+          for (const [id, st] of Object.entries(r.got || {})) { rS().sent[id] = String(st); changed = true; }
+          for (const [id, why] of Object.entries(r.failed || {})) { rS().sent[id] = "refused"; rS().answers[id] = { ok: false, x: String(why).slice(0, 200), at: Date.now() }; changed = true; }
+          // r.retry (too many waiting): left unsent, tried again on a later check, the game isn't told anything
+        }
+      } catch (e) { if (e.status !== 403) tRun.error = "Sending changed routes: " + String(e.message || e); }
+    }
+    // the picture of each waiting one, once (only Jeffrey sees it)
+    let shotFiles = null;
+    for (const e of edits) {
+      if (e.gone || !e.shot || rS().sent[e.id] !== "wait" || rS().shots[e.id]) continue;
+      rS().shots[e.id] = true; changed = true;
+      if (!shotFiles) { try { shotFiles = fs.readdirSync(path.join(wow, "Screenshots")); } catch (err) { shotFiles = []; } }
+      const f = bugs.findShot(wow, { t: e.shot }, shotFiles);
+      const data = f && bugs.prepareShot(f, nativeImage);
+      if (!data) continue;
+      try { await api("routes/shot", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: e.id, data }) }); }
+      catch (err) { if (!(err.answered && err.status >= 400 && err.status < 500)) { delete rS().shots[e.id]; break; } }
+    }
+    // answers: asked while one of ours waits (every 2 minutes)
+    const waiting = Object.entries(rS().sent).some(([id, st]) => st === "wait" && here.has(id));
+    if (waiting && Date.now() - rS().askedAt > 120000) {
+      rS().askedAt = Date.now();
+      try {
+        const r = await api("routes/answers");
+        for (const [id, a] of Object.entries(r.answers || {})) {
+          // only this PC's own routes (the tester's other PCs get theirs)
+          if (!/^[0-9A-Za-z]{12}$/.test(id) || !(here.has(id) || rS().sent[id]) || (rS().answers[id] && rS().answers[id].ok === !!a.ok)) continue;
+          rS().answers[id] = { ok: !!a.ok, x: String(a.x || "").slice(0, 200), at: Date.now() }; rS().sent[id] = a.ok ? "ok" : "refused"; changed = true;
+        }
+      } catch (e) { /* next time */ }
+    }
+    // forget what's long gone from the game and the answers older than 60 days
+    const old = Date.now() - 60 * 86400000;
+    for (const id of Object.keys(rS().answers)) if ((rS().answers[id].at || 0) < old) { delete rS().answers[id]; changed = true; }
+    // (not when a saved file couldn't be read this time: the pictures sent would be forgotten and sent again)
+    if (!info.broken) for (const id of Object.keys(rS().sent)) if (!here.has(id) && !rS().answers[id]) { delete rS().sent[id]; delete rS().shots[id]; changed = true; }
+  }
+  // the owner: the routes waiting for him (a version number: two small rows when nothing changed)
+  if (role === "owner") {
+    try {
+      const r = await api("owner/routes" + (rS().ownerV ? "?v=" + encodeURIComponent(rS().ownerV) : ""));
+      if (!r.same) {
+        rS().owner = { list: r.list || [], recent: r.recent || [] }; rS().ownerV = String(r.v || ""); changed = true;
+        notifyRoutes(rS().owner.list);
+      }
+    } catch (e) { /* next time */ }
+  } else if (rS().owner) { rS().owner = null; rS().ownerV = ""; changed = true; }
+  if (changed) saveRoutes();
+  rewriteSent();
+}
+function notifyRoutes(list) {
+  const seen = new Set(rS().seenWait), fresh = list.filter((x) => !seen.has(x.id));
+  rS().seenWait = list.map((x) => x.id).concat([...seen]).slice(0, 2000);
+  if (!rS().seeded) { rS().seeded = true; return; }
+  if (!fresh.length) return;
+  try {
+    if (Notification.isSupported()) {
+      const f = fresh[0];
+      const n = new Notification({ title: fresh.length === 1 ? "Route change to look at: " + (f.name || "a farming route") : fresh.length + " route changes to look at",
+        body: fresh.length === 1 ? (f.w + " - " + (f.zone || "") + ", " + f.stops + " stops, " + f.len + " yards (was " + f.waslen + ")").slice(0, 180) : "Open ForeverDB Sync - Testing - Routes.", icon: path.join(__dirname, "build", "icon.png") });
+      n.on("click", () => { win.show(); win.focus(); win.webContents.send("go", "testing", "routes"); });
+      n.show();
+    }
+  } catch (e) { /* the tab shows them */ }
+}
+function routesPublic() { const o = rS().owner; return o ? { list: o.list, recent: o.recent } : null; }
+ipcMain.handle("routes-decide", async (_, id, ok, x) => ownerCall(async () => {
+  await api("owner/route", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: String(id || ""), ok: ok === true, x: String(x || "").slice(0, 200) }) });
+  rS().ownerV = ""; await testingTick(true);       // (in turn with the scheduled check, never beside it)
+  return { routes: routesPublic() };
+}));
+ipcMain.handle("routes-shot", async (_, id) => ownerCall(async () => {
+  const r = await api("owner/rshot?id=" + encodeURIComponent(String(id || "")));
+  if (!/^\/9j\/[A-Za-z0-9+/=]+$/.test(String(r.data || ""))) throw new Error("Not a picture.");
+  return { url: "data:image/jpeg;base64," + r.data };
+}));
+
 async function testingRun(force) {
+  // (routes are checked even when the test list's check failed)
+  try { await testingRunInner(force); } finally {
+    try { await routesRun(); } catch (e) { tRun.error = tRun.error || "Routes: " + String(e.message || e); }
+  }
+}
+async function testingRunInner(force) {
   const wow = col.isWowPath(settings.wowPath) ? settings.wowPath : "";
   // who this PC is: asked again every 5 minutes while it is nobody (offline at start must not leave Testing off - review R-1 #8)
   if (!devState.dev && Date.now() - devState.checked > 5 * 60000) await devMe();
@@ -1262,7 +1396,7 @@ async function devFollowTick() {
 // until each rename has shipped - Guinea Pig, Psst!. Command Center is no longer in the portal, 2026-12-25)
 const REPO_FOLDER = { BOAB: ["CCBOAB"], Testerfr: ["GuineaPig", "CCTester"], "Psst-": ["PsstMessenger", "CCMessenger"] };
 function releaseVersions(wow) {
-  const out = devrepos.versions(wow, ["Questicus", "EyeKneed", "iNeed", "HealAssist", "GuildRaffle", "EverArrow", "AltOrders", "WelcomeMat",
+  const out = devrepos.versions(wow, ["Questicus", "EyeKneed", "iNeed", "HealAssist", "GuildRaffle", "EverArrow", "AltOrders", "WelcomeMat", "ItemRightClickMenu",
     "CCBOAB", "GuineaPig", "CCTester", "PsstMessenger", "CCMessenger"]);
   for (const [repo, folders] of Object.entries(REPO_FOLDER)) { const f = folders.find((x) => out[x]); if (f) out[repo] = out[f]; }
   return out;

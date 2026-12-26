@@ -454,3 +454,6 @@ nav button[hidden] { display: none; }
 .seg { flex-wrap: wrap; } .seg button { flex: 1 1 auto; padding: 7px 5px; }
 .voidrow .chip { white-space: normal; line-height: 1.35; }
 .answer { min-width: 0; overflow-wrap: anywhere; }
+.routebox { margin-bottom: 12px; } .routebox .routeshot { border: 1px solid var(--line); border-radius: 10px; padding: 0; background: var(--bg); cursor: zoom-in; display: block; max-width: 100%; }
+.routebox .routeshot img { display: block; max-width: 100%; border-radius: 10px; }
+.routepic { width: 100%; max-width: 520px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; display: block; }

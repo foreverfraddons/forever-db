@@ -1100,7 +1100,7 @@ document.addEventListener("DOMContentLoaded", async function start() {
     if (devPageOpen() && was && !(s.dev && s.dev.busy)) loadDevRepos(true);
     else if (devPageOpen() && before !== JSON.stringify(s.dev)) renderDev();
   });
-  if (window.api.onGo) window.api.onGo((page, id) => { if (TITLES[page]) { go(page); if (page === "tickets" && id) openTicket(id); if (page === "reports" && id) openReport(id); if (page === "messages" && id) loadMessages(id); if (page === "testing" && id) setTimeout(() => { tstView = "fails"; loadTesting(false).then(() => openTest(id)); }, 50); } });
+  if (window.api.onGo) window.api.onGo((page, id) => { if (TITLES[page]) { go(page); if (page === "tickets" && id) openTicket(id); if (page === "reports" && id) openReport(id); if (page === "messages" && id) loadMessages(id); if (page === "testing" && id) setTimeout(() => { tstView = id === "routes" ? "routes" : "fails"; loadTesting(false).then(() => { if (id === "routes") { tstRouteOpen = ""; const f = ((tst && tst.routes) || {}).list; if (f && f[0]) openRoute(f[0].id); renderTestingList(); } else openTest(id); }); }, 50); } });
   refreshOnline(); setInterval(refreshOnline, 5 * 60000);
   setInterval(render, 60000);
   connectChat();

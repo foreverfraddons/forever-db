@@ -37,10 +37,11 @@ async function loadTesting(refresh) {
     return;
   }
   if (isOwner() && tstView === "todo" && !tstSig) tstView = (tst.waiting || []).length ? "waitok" : "fails";
-  const sig = JSON.stringify([tst.list, tst.by, tst.waiting]);
+  const sig = JSON.stringify([tst.list, tst.by, tst.waiting, tst.routes]);
   const changed = sig !== tstSig; tstSig = sig;
   renderTestingList();
   if (tstOpen && changed && !typing()) openTest(tstOpen, true);
+  else if (tstView === "routes") { if (changed && !typing()) { const l = (tst.routes || {}).list || []; const k = l.some((e) => e.id === tstRouteOpen) ? tstRouteOpen : l[0] && l[0].id; if (k) openRoute(k); else $("#tstView").replaceChildren(el("div", "empty", "No changed farming routes waiting.")); } }
   else if (tstView === "waitok") { if (changed && !typing()) { const k = (tst.waiting || []).some((e) => waitKey(e) === tstWaitOpen) ? tstWaitOpen : (tst.waiting || [])[0] && waitKey(tst.waiting[0]); if (k) openWaiting(k); } }
   else if (!tstOpen) { const first = rowsFor(tstView)[0]; if (tstView === "board") renderBoard(); else if (tstView === "earn") renderEarnings(); else if (first) openTest(first.id); }
 }
@@ -60,6 +61,9 @@ function renderTestingList() {
   const all = tst.list || [];
   $("#tstFailsTab").hidden = !isOwner();
   $("#tstWaitTab").hidden = !isOwner();
+  $("#tstRoutesTab").hidden = !isOwner();
+  $("#tstRoutesN").textContent = String(((tst.routes || {}).list || []).length || "");
+  if (!isOwner() && tstView === "routes") tstView = "todo";
   $("#tstWaitN").textContent = String((tst.waiting || []).length || "");
   if (!isOwner() && tstView === "waitok") tstView = "todo";
   if (!isOwner() && tstView === "fails") tstView = "todo";
@@ -90,6 +94,19 @@ function renderTestingList() {
 
   const box = $("#tstRows"); box.replaceChildren();
   if (sidePage()) { box.append(el("div", "empty", tstView === "earn" ? "Your earnings are on the right." : "The board is on the right.")); return; }
+  if (tstView === "routes") {
+    const q = $("#tstSearch").value.trim().toLowerCase();
+    const rs = ((tst.routes || {}).list || []).filter((x) => !q || `${x.name} ${x.zone} ${x.w}`.toLowerCase().includes(q));
+    for (const x of rs) {
+      const b = el("button", "tix" + (x.id === tstRouteOpen ? " on" : ""));
+      b.append(el("b", "", (x.name || "Farming route") + (x.zone ? " - " + x.zone : "")), el("span", "chip warn", "Waiting"));
+      b.append(el("small", "", `${x.w} · ${x.stops} stops, ${fmt(x.len)} yards (was ${x.wasstops} stops, ${fmt(x.waslen)} yards) · ${tWhen(Math.floor(x.recv / 1000))}`));
+      b.addEventListener("click", () => openRoute(x.id));
+      box.append(b);
+    }
+    if (!rs.length) box.append(el("div", "empty", ((tst.routes || {}).list || []).length ? "Nothing matches." : "No changed farming routes waiting."));
+    return;
+  }
   if (tstView === "waitok") {
     const q = $("#tstSearch").value.trim().toLowerCase(), addon = $("#tstAddon").value;
     const ws = (tst.waiting || []).filter((x) => (!addon || String(x.id).startsWith(addon + "-")) && (!q || `${x.t} ${x.n} ${x.w} ${x.x}`.toLowerCase().includes(q)));
@@ -185,7 +202,7 @@ function voidControls(r) {
   if (r.void) {
     row.append(el("span", "chip bad", "Voided: " + r.void + (r.hidden ? "" : " (a changed answer since - earns 0)") + " · was " + ptsText(r.pts || 0)));
     const lift = el("button", "btn ghost", "Lift the void");
-    lift.addEventListener("click", async () => { lift.disabled = true; const x = await window.api.testingVoid(r.w, t.id, r.rev, null); if (!x.ok) { lift.disabled = false; say.textContent = "Didn't work: " + x.error; return; } tst = x; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); renderTestingList(); openTest(t.id); });
+    lift.addEventListener("click", async () => { lift.disabled = true; const x = await window.api.testingVoid(r.w, t.id, r.rev, null); if (!x.ok) { lift.disabled = false; say.textContent = "Didn't work: " + x.error; return; } tst = x; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting, tst.routes]); renderTestingList(); openTest(t.id); });
     row.append(lift, say);
     return row;
   }
@@ -201,7 +218,7 @@ function voidControls(r) {
       go2.disabled = true;
       const x = await window.api.testingVoid(r.w, t.id, r.rev, why.value.trim());
       if (!x.ok) { go2.disabled = false; say.textContent = "Didn't work: " + x.error; return; }
-      tst = x; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); renderTestingList(); openTest(t.id);
+      tst = x; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting, tst.routes]); renderTestingList(); openTest(t.id);
     });
     row.prepend(why); row.append(go2, no); why.focus();
   });
@@ -237,7 +254,7 @@ function answerBox(t) {
     const r = await window.api.testingAnswer(t.id, t.rev, d.r, d.u, d.x);
     save.disabled = false;
     if (!r.ok) { msg.className = "note bad"; msg.textContent = "Not sent: " + r.error; return; }
-    tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); tstDraft = null;
+    tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting, tst.routes]); tstDraft = null;
     const waiting = r.toSend > 0;
     renderTestingList(); openTest(t.id);
     const m2 = $("#tstView .answerbox .note"); if (m2) { m2.hidden = false; m2.className = "note"; m2.textContent = waiting ? "Saved here - it goes out when the server can be reached." : "Sent. It shows in the game after a /reload."; }
@@ -261,13 +278,13 @@ function ownerBox(t) {
     const r = await window.api.testingClose(t.id, !t.closed);
     close.disabled = false;
     if (!r.ok) return say("Didn't work: " + r.error, true);
-    tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); renderTestingList(); openTest(t.id);
+    tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting, tst.routes]); renderTestingList(); openTest(t.id);
   });
   row.append(close);
   if (t.byOwner) {
     const follow = el("button", "btn ghost", "Follow the chat's file");
     follow.title = "Open or closed as " + "tests-" + t.a + ".json says";
-    follow.addEventListener("click", async () => { const r = await window.api.testingClose(t.id, null); if (!r.ok) return say("Didn't work: " + r.error, true); tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); renderTestingList(); openTest(t.id); });
+    follow.addEventListener("click", async () => { const r = await window.api.testingClose(t.id, null); if (!r.ok) return say("Didn't work: " + r.error, true); tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting, tst.routes]); renderTestingList(); openTest(t.id); });
     row.append(follow);
   }
   if (failsOf(t).length) {
@@ -333,6 +350,71 @@ function renderEarnings() {
     for (const b of board) list(earned[b.w] || [], `${b.w}${b.me ? " (you)" : ""} - ${money(b.p)}${b.wait ? " (+" + ptsText(b.wait) + " waiting)" : ""}`);
   } else list(earned[me.name] || [], "Your tests");
 }
+// testers' changed farming routes (EyeKneed, R-8): the picture large (or the two ways drawn from the numbers), Approve / Refuse
+let tstRouteOpen = "";
+function routeDrawing(x) {
+  // old way red, new way gold, stops as dots - a stand-in when there's no picture
+  const NS = "http://www.w3.org/2000/svg", ways = [[x.was || [], "#ff8f8f"], [x.n || [], "#f2c66d"]];
+  const pts = ways.flatMap(([n]) => { const o = []; for (let j = 0; j + 2 < n.length; j += 3) o.push([n[j], n[j + 1]]); return o; });
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 400 260"); svg.setAttribute("class", "routepic"); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "The old way in red and the new way in gold, drawn from the route's points");
+  if (pts.length < 2) return svg;
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const k = Math.min(380 / Math.max(1, x1 - x0), 240 / Math.max(1, y1 - y0));
+  const P = (px, py) => [10 + (px - x0) * k, 10 + (py - y0) * k];
+  for (const [n, color] of ways) {
+    if (n.length < 6) continue;
+    const pl = document.createElementNS(NS, "polyline"), dots = [];
+    const coords = [];
+    for (let j = 0; j + 2 < n.length; j += 3) { const [a, b] = P(n[j], n[j + 1]); coords.push(a.toFixed(1) + "," + b.toFixed(1)); if (n[j + 2] === 0) dots.push([a, b]); }
+    pl.setAttribute("points", coords.join(" ")); pl.setAttribute("fill", "none"); pl.setAttribute("stroke", color); pl.setAttribute("stroke-width", "2.5"); pl.setAttribute("stroke-linejoin", "round");
+    svg.append(pl);
+    for (const [a, b] of dots) { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", a); c.setAttribute("cy", b); c.setAttribute("r", "4"); c.setAttribute("fill", color); svg.append(c); }
+  }
+  return svg;
+}
+function openRoute(id) {
+  const x = ((tst.routes || {}).list || []).find((e) => e.id === id);
+  const v = $("#tstView"); v.replaceChildren(); v.scrollTop = 0;
+  if (!x) { tstRouteOpen = ""; v.append(el("div", "empty", "Pick a route on the left.")); return; }
+  tstRouteOpen = id; renderTestingList();
+  const head = el("div", "tkhead"); head.append(el("h2", "", (x.name || "Farming route") + (x.zone ? " - " + x.zone : ""))); v.append(head);
+  const chips = el("div", "chips"); chips.append(el("span", "chip", x.w), el("span", "chip warn", "Waiting for you"), el("span", "chip", "EyeKneed " + (x.v ? "r" + x.v : "")));
+  v.append(chips);
+  const facts = el("div", "facts");
+  facts.append(fact("Stops", `${x.wasstops} -> ${x.stops}`), fact("Yards", `${fmt(x.waslen)} -> ${fmt(x.len)}`), fact("Changed", x.t ? new Date(x.t * 1000).toLocaleString() : "-"));
+  v.append(facts);
+  const pic = el("div", "routebox"), ph = el("h3", "", x.pic ? "The tester's picture (only you see it)" : "No picture came with it - a rough sketch from the route's points");
+  v.append(ph, pic);
+  if (x.pic) {
+    pic.append(el("span", "muted", "loading ..."));
+    window.api.routesShot(x.id).then((r) => {
+      if (!r.ok) { ph.textContent = "The picture couldn't be loaded - a rough sketch from the route's points"; pic.replaceChildren(routeDrawing(x)); return; }
+      const btn = el("button", "routeshot"); btn.setAttribute("aria-label", "The route's picture, full size");
+      const im = el("img"); im.src = r.url; im.alt = "The changed route on the map"; btn.append(im);
+      btn.addEventListener("click", () => { $("#lightImg").src = r.url; $("#lightbox").hidden = false; $("#lightClose").focus(); });
+      pic.replaceChildren(btn);
+    });
+  } else pic.append(routeDrawing(x));
+  v.append(el("p", "muted", "Red: the way everyone has now. Gold: the tester's way. Approved, it reaches everyone with the next ForeverDB build."));
+  const row = el("div", "tkactions"), msg = el("p", "note"); msg.hidden = true;
+  const say = (text, bad) => { msg.hidden = false; msg.className = "note" + (bad ? " bad" : ""); msg.textContent = text; };
+  const after = (r) => {
+    if (!r.ok) return say("Didn't work: " + r.error, true);
+    tst.routes = r.routes; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting, tst.routes]);
+    const next = ((tst.routes || {}).list || [])[0];
+    renderTestingList(); if (next) openRoute(next.id); else { tstRouteOpen = ""; v.replaceChildren(el("div", "empty", "No changed farming routes waiting.")); }
+  };
+  const ok = el("button", "btn primary", "Approve");
+  ok.addEventListener("click", async () => { ok.disabled = true; after(await window.api.routesDecide(x.id, true, "")); });
+  const why = el("input", "in grow"); why.placeholder = "Why not (optional - the tester sees it)"; why.maxLength = 200; why.setAttribute("aria-label", "Why this route is refused");
+  const no = el("button", "btn", "Refuse");
+  no.addEventListener("click", async () => { no.disabled = true; after(await window.api.routesDecide(x.id, false, why.value.trim())); });
+  row.append(ok); const row2 = el("div", "tkactions"); row2.append(why, no);
+  v.append(row, row2, msg);
+}
 // Jeffrey's list of answers waiting for his OK: what was seen and what wasn't, the reasons, the pictures; Approve / Void
 function openWaiting(key) {
   const x = (tst.waiting || []).find((e) => waitKey(e) === key);
@@ -378,7 +460,7 @@ function openWaiting(key) {
   }
   const row = el("div", "tkactions"), msg = el("p", "note"); msg.hidden = true;
   const say = (text, bad) => { msg.hidden = false; msg.className = "note" + (bad ? " bad" : ""); msg.textContent = text; };
-  const after = (r) => { if (!r.ok) return say("Didn't work: " + r.error, true); tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting]); const next = (tst.waiting || [])[0]; renderTestingList(); if (next) openWaiting(waitKey(next)); else { tstWaitOpen = ""; v.replaceChildren(el("div", "empty", "Nothing is waiting for your OK.")); } };
+  const after = (r) => { if (!r.ok) return say("Didn't work: " + r.error, true); tst = r; tstSig = JSON.stringify([tst.list, tst.by, tst.waiting, tst.routes]); const next = (tst.waiting || [])[0]; renderTestingList(); if (next) openWaiting(waitKey(next)); else { tstWaitOpen = ""; v.replaceChildren(el("div", "empty", "Nothing is waiting for your OK.")); } };
   const ok = el("button", "btn primary", "Approve"), all = el("button", "btn", "Approve all of " + x.w);
   ok.addEventListener("click", async () => { ok.disabled = true; after(await window.api.testingApprove(x.w, x.id, x.rev)); });
   all.addEventListener("click", async () => { all.disabled = true; after(await window.api.testingApprove(x.w, null, null)); });
@@ -394,6 +476,7 @@ $$("#tstViews button").forEach((b) => b.addEventListener("click", () => {
   renderTestingList();
   if (tstView === "board") renderBoard();
   else if (tstView === "earn") renderEarnings();
+  else if (tstView === "routes") { tstRouteOpen = ""; const f = ((tst.routes || {}).list || [])[0]; if (f) openRoute(f.id); else $("#tstView").replaceChildren(el("div", "empty", "No changed farming routes waiting.")); }
   else if (tstView === "waitok") { tstWaitOpen = ""; const f = (tst.waiting || [])[0]; if (f) openWaiting(waitKey(f)); else $("#tstView").replaceChildren(el("div", "empty", "Nothing is waiting for your OK.")); }
   else { const first = rowsFor(tstView)[0]; if (first) openTest(first.id); else $("#tstView").replaceChildren(el("div", "empty", "Pick a test on the left.")); }
 }));

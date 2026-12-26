@@ -213,6 +213,47 @@ const devTests = (async () => {
   check("testing: answers read from GuineaPig.lua / GuineaPigDB", testing2.readMine(gp).map((m) => m.rid).join() === "gp0000000001");
 }
 
+// R-8: testers' changed farming routes (EyeKneedCollect.redits) and Sent.lua's role / answers
+{
+  const routesLib = require("../lib/routes");
+  const w4 = path.join(tmp, "wowroutes"), sv = path.join(w4, "WTF", "Account", "ACC", "SavedVariables");
+  fs.mkdirSync(sv, { recursive: true });
+  fs.writeFileSync(path.join(sv, "EyeKneed.lua"), [
+    "EyeKneedDB = { [\"x\"] = 1 }",
+    "EyeKneedCollect = {",
+    "\t[\"froute\"] = { [\"9:9:1\"] = { [\"t\"] = 5 } },",
+    "\t[\"redits\"] = {",
+    "\t\t[\"2770+2771:14:1\"] = {",
+    "\t\t\t[\"id\"] = \"Ab12Cd34Ef56\",", "\t\t\t[\"i\"] = 1,",
+    "\t\t\t[\"n\"] = { 100, 200, 0, 150, 260, 1, 220, 300, 0 },", "\t\t\t[\"was\"] = { 90, 190, 0, 230, 310, 0 },",
+    "\t\t\t[\"name\"] = \"Copper } Ore -- not a comment\",", "\t\t\t[\"zone\"] = \"Durotar\",", "\t\t\t[\"t\"] = 1766700000,", "\t\t\t[\"shot\"] = 1766700010,",
+    "\t\t\t[\"old\"] = { \"Zz00Zz00Zz00\", \"bad\" },", "\t\t\t[\"pic\"] = true,",
+    "\t\t},",
+    "\t\t[\"2589:215:1\"] = { [\"id\"] = \"Gg11Gg11Gg11\", [\"gone\"] = true, [\"t\"] = 1766700100 },",
+    "\t\t[\"x:1:1\"] = { [\"id\"] = \"short\" },",
+    "\t},", "\t[\"other\"] = { 1, 2, 3 },", "}", ""].join("\r\n"));
+  const ed = routesLib.readEdits(w4);
+  const a = ed.find((e) => e.id === "Ab12Cd34Ef56"), g = ed.find((e) => e.id === "Gg11Gg11Gg11");
+  check("routes: changed routes read from EyeKneedCollect.redits only (braces in text, bad ids left out)", ed.length === 2 && a && a.key === "2770+2771:14:1" && a.n.length === 9 && a.was.length === 6
+    && a.name === "Copper } Ore -- not a comment" && a.shot === 1766700010 && a.old.join() === "Zz00Zz00Zz00" && g && g.gone === true && !("pic" in a), ed);
+  check("routes: no redits / no file = nothing", routesLib.readEdits(path.join(tmp, "nowow")).length === 0);
+  const w5 = path.join(tmp, "wowsent"), cdir = path.join(w5, "Interface", "AddOns", "ForeverDB_Collector");
+  fs.mkdirSync(cdir, { recursive: true });
+  col.writeSent(w5, [], false, {}, { role: "tester", routes: { Ab12Cd34Ef56: { ok: true }, Gg11Gg11Gg11: { ok: false, x: 'Goes "through" the |cff wall' }, bad: { ok: true } } });
+  const st5 = fs.readFileSync(path.join(cdir, "Sent.lua"), "latin1");
+  const rd5 = (name) => { const t = st5.slice(st5.indexOf(name + " = ")); return lua.parse(t.slice(t.indexOf("{"))); };
+  const rr = rd5("DBCollectorRoutes");
+  check("routes: Sent.lua tells the role and the answers (a | shows as itself)", /^DBCollectorRole = "tester"\r$/m.test(st5) && rr.Ab12Cd34Ef56.ok === true && rr.Gg11Gg11Gg11.ok === false
+    && rr.Gg11Gg11Gg11.x === 'Goes "through" the ||cff wall' && !rr.bad, st5);
+  check("routes: a Sent.lua with no receipts is seen as none", !col.sentHasReceipts(st5));
+  col.writeSent(w5, [{ id: "abc", epoch: 1766700000, saved: 1766700100, ahUpTo: 1766700050 }], true, {}, {});
+  check("routes: a Sent.lua with receipts (\\r\\n lines) is seen as holding them", col.sentHasReceipts(fs.readFileSync(path.join(cdir, "Sent.lua"), "latin1")));
+  col.writeSent(w5, [], false, {}, {});
+  check("routes: role left out while unknown", !/DBCollectorRole/.test(fs.readFileSync(path.join(cdir, "Sent.lua"), "latin1")));
+  col.writeSent(w5, [], false, {}, { role: "admin" });
+  check("routes: only tester / owner / none", !/DBCollectorRole/.test(fs.readFileSync(path.join(cdir, "Sent.lua"), "latin1")));
+}
+
 // Testing (CC Tester, R-1): the chats' test lists checked like tests.py, the addon's files, the answers kept in game
 {
   const testing = require("../lib/testing");

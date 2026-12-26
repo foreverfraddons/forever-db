@@ -10,6 +10,7 @@
 //   /v1/bugs, /v1/owner/*  bug reports from the game and the owner's ticket inbox (bugs.js)
 //   /v1/inbox, /v1/dm, /v1/bugs/thread|reply|file|thanks|seen  ticket conversations, messages, the bell (talk.js)
 //   /v1/dev/*, /v1/admin/* dev portal and the owner's admin tool (dev.js)
+//   /v1/routes/*, /v1/owner/routes|route|rshot, /v1/export/routes  farming routes changed by testers (routes.js)
 //
 // A user is the SHA-256 of the random "install key" the app makes on first start: no account, no e-mail,
 // no character names. Uploaded files are named by that hash, never by anything the client sends.
@@ -19,6 +20,7 @@ import { Bugs } from "./bugs.js";
 import { Collectors } from "./collectors.js";
 import { Talk } from "./talk.js";
 import { Testing } from "./testing.js";
+import { Routes } from "./routes.js";
 
 // the body as text, or null once it passes max bytes (read piece by piece, so a body sent without a
 // content-length can't be bigger than max in memory either; audit 2026-12-13)
@@ -109,6 +111,7 @@ export class Hub extends DurableObject {
     this.collectors = new Collectors(this);
     this.talk = new Talk(this);
     this.testing = new Testing(this);
+    this.routes = new Routes(this);
   }
 
   rows(q, ...args) { const c = this.sql.exec(q, ...args); const out = c.toArray(); this.reads += c.rowsRead || 0; return out; }
@@ -147,6 +150,7 @@ export class Hub extends DurableObject {
     try {
       if (path === "stats" && request.method === "GET") return json(this.cached("stats", 60000, () => this.stats()));
       if (path === "export" && request.method === "GET") return this.exportData(request, url);
+      if (path === "export/routes" && request.method === "GET") return this.routes.exportRoutes(request);
       if (path === "mod" && request.method === "POST") return this.mod(request);
       if (path.startsWith("admin/owners")) return this.bugs.admin(path, request, CORS);
       if (path.startsWith("admin/")) return this.dev.admin(path, request);
@@ -158,6 +162,7 @@ export class Hub extends DurableObject {
       if (path === "upload" && request.method === "POST") return this.upload(request, url, u);
       if (path.startsWith("dev/")) return this.dev.handle(path, request, url, u);
       if (path === "presence" || path === "owner/collectors" || path === "owner/collector") return this.collectors.handle(path, request, url, u);
+      if (path.startsWith("routes/") || path === "owner/routes" || path === "owner/route" || path === "owner/rshot") return this.routes.handle(path, request, url, u);
       if (path.startsWith("testing/") || path === "owner/tests" || path === "owner/test" || path === "owner/void" || path === "owner/approve" || path === "owner/tshot") return this.testing.handle(path, request, url, u);
       if (Talk.ROUTES.has(path)) return this.talk.handle(path, request, url, u);
       if (path === "bugs" || path.startsWith("bugs/") || path.startsWith("owner/")) return this.bugs.handle(path, request, url, u);

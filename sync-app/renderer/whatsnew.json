@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.36",
+    "date": "2026-12-26",
+    "lines": [
+      "Testers: farming routes you change and lock in with EyeKneed's editor are sent to the developer with their picture; his answer shows in game after a /reload.",
+      "Developer: a Routes list in the Testing tab - each changed route with the tester's picture (or a sketch of both ways), stops and yards before and after, Approve or Refuse.",
+      "Dev portal: the release version also shows for ItemRightClickMenu."
+    ]
+  },
+  {
     "version": "1.0.35",
     "date": "2026-12-26",
     "lines": [
