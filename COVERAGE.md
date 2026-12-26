@@ -1,4 +1,4 @@
-# What ForeverDB still lacks (ForeverDB 2026-12-25)
+# What ForeverDB still lacks (ForeverDB 2026-12-26)
 
 Quests, quest givers / enders, vendors and trainers the database has no giver, ender, spot, details or name for yet. ForeverDB_Collector fills these in as players meet them (the gaps are also in the database itself: `gaps`). Letters: g no giver, e no ender, s giver without a spot, t ender without a spot, x no quest details, n no title / name.
 
@@ -10,17 +10,19 @@ Quests, quest givers / enders, vendors and trainers the database has no giver, e
 
 ## Where players stood vs the database (ihz)
 
-1024 spots checked against the known spawns: 10 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
+1055 spots checked against the known spawns: 12 more than 40 yd from every known spawn of what they talked to / looted (a moved or missing spawn), 0 more than a floor (6 yd) off the known spawn height.
 
 | Key | Name | Continent | x | y | yd off | players |
 | --- | --- | --- | --- | --- | --- | --- |
 | c10182 | Rexxar | 1 | -1095.3 | 2028.9 | 1357 | 1 |
 | c10182 | Rexxar | 1 | -2285.8 | 2391.5 | 942 | 1 |
 | c10182 | Rexxar | 1 | -2436.8 | 2338.4 | 785 | 1 |
+| c10666 | Gordo | 0 | 2199.1 | 654.2 | 433 | 1 |
 | c10666 | Gordo | 0 | 2093.5 | 800.8 | 302 | 1 |
 | c3222 | Brave Wildrunner | 1 | -2209.3 | -396.9 | 143 | 1 |
 | c1738 | Deathguard Terrence | 0 | 2228.6 | 255.0 | 131 | 1 |
 | c3367 | Felika | 1 | 1737.3 | -4447.9 | 114 | 1 |
+| c10665 | Junior Apothecary Holland | 0 | 2315.5 | 397.3 | 65 | 1 |
 | c10881 | Bluff Runner Windstrider | 1 | -1289.8 | 101.9 | 57 | 1 |
 | o2043 | Khadgar's Whisker | 0 | -1850.0 | -3047.2 | 54 | 1 |
 | c10665 | Junior Apothecary Holland | 0 | 2397.8 | 397.1 | 52 | 1 |
